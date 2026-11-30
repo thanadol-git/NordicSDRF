@@ -142,8 +142,14 @@ The numbers behind each chart are in `tables/<country>.tsv`. Regenerate with
 `python scripts/update_status.py`; redraw the charts alone from `tables/` with
 `python scripts/plot_status.py`.
 
-A Catan-style hex board of country strength with Nordic co-authorship roads
-(openable as a Cursor canvas; not a geographic map) lives in
+### Proteomics board (Catan-style)
+
+Hex number = covered PXDs (local annotated + in corpus). Blue bars are Nordic
+co-authorship roads (width ∝ shared datasets). Not a geographic map.
+
+![Proteomics board: covered PXDs and Nordic co-authorship roads](status/plots/proteomics_catan.svg)
+
+Interactive Cursor canvas:
 [`status/canvases/ProteomicsCatanBoard.canvas.tsx`](status/canvases/ProteomicsCatanBoard.canvas.tsx).
 
 ### Nordic countries — listed PXDs
