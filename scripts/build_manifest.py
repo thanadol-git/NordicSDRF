@@ -58,6 +58,9 @@ DEMONYMS = {
     "kazakhstan": ["Kazakh", "Kazakhstani"], "uzbekistan": ["Uzbek", "Uzbekistani"],
     "kyrgyzstan": ["Kyrgyz", "Kirghiz"], "tajikistan": ["Tajik", "Tajikistani"],
     "turkmenistan": ["Turkmen", "Turkmenistani"],
+    "australia": ["Australian"], "new_zealand": ["New Zealander", "Kiwi"],
+    "papua_new_guinea": ["Papua New Guinean", "PNG"], "fiji": ["Fijian"],
+    "samoa": ["Samoan"], "tonga": ["Tongan"], "vanuatu": ["Ni-Vanuatu", "Vanuatuan"],
 }
 
 # Extra PRIDE `countries` spellings (beyond display name / demonyms).
@@ -66,6 +69,8 @@ COUNTRY_ALIASES = {
     "uae": ["UAE", "U.A.E.", "United Arab Emirates"],
     "saudi_arabia": ["KSA", "Kingdom of Saudi Arabia"],
     "palestine": ["State of Palestine", "Palestinian Territory", "Palestine, State of"],
+    "new_zealand": ["NZ", "Aotearoa"],
+    "papua_new_guinea": ["PNG", "Papua New Guinea"],
 }
 
 
