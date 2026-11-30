@@ -1,0 +1,48 @@
+# Round 1
+$ parse_sdrf validate-sdrf -s /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD033257.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: SIMR_3058 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: SIMR_3066 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD033257.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD033257.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD033257.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[passage number]', 'characteristics[culture medium]', 'characteristics[sample storage temperature]']
+Conditions (3): dict_keys(['SIMR_3058', 'SIMR_3066', 'dimethyl sulfoxide'])
+Files per condition: dict_values([9, 10, 10])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 29 times.
+WARNING: "No sample number identifier" occurred 58 times.
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD033257.sdrf.tsv
+exit code: 0
+
+# Round 2 (after cleavage agent change from Trypsin/P|Lys-C/P to Trypsin|Lys-C, per reconcile)
+$ sdrf-tools reconcile /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD033257.sdrf.tsv --record evidence/pride.json --accession PXD033257
+PXD033257: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD033257.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: SIMR_3058 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: SIMR_3066 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD033257.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD033257.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD033257.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[passage number]', 'characteristics[culture medium]', 'characteristics[sample storage temperature]']
+Conditions (3): dict_keys(['SIMR_3058', 'SIMR_3066', 'dimethyl sulfoxide'])
+Files per condition: dict_values([9, 10, 10])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 29 times.
+WARNING: "No sample number identifier" occurred 58 times.
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD033257.sdrf.tsv
+exit code: 0
+

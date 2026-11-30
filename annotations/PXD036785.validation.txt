@@ -1,0 +1,25 @@
+## Round 1
+$ parse_sdrf validate-sdrf -s PXD036785.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit_code: 0
+
+$ sdrf-tools structure PXD036785.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit_code: 0
+
+$ (cd scratchpad/PXD036785/openms) parse_sdrf convert-openms -s PXD036785.sdrf.tsv -t2
+PROCESSING: PXD036785.sdrf.tsv
+Factor columns: ['factor value[phenotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]']
+Conditions (2): dict_keys(['parental', 'sorafenib resistant'])
+Files per condition: dict_values([6, 6])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+WARNING: "No sample number identifier" occurred 24 times.
+SUCCESS (WARNINGS=2): PXD036785.sdrf.tsv
+exit_code: 0
+$ sdrf-tools reconcile PXD036785.sdrf.tsv --record /home/thanadol/Documents/GitHub/sdrf-skills/scratchpad/PXD036785/evidence/pride.json --accession PXD036785
+PXD036785: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Lys-C' but the record's digest names Trypsin
+exit_code: 1
+
