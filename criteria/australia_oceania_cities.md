@@ -75,15 +75,15 @@ Suggested Australia start order: Melbourne → Sydney → Brisbane → Adelaide 
 
 ## Papua New Guinea, Fiji, Samoa, Tonga, Vanuatu
 
-| Country | Search terms | PRIDE hits | Notes |
-|---|---|---:|---|
-| Papua New Guinea | "Papua New Guinea", "Port Moresby" | 4 / 0 | Expect mostly sample geography or diaspora — require `countries`. |
-| Fiji | Fiji, Suva | 4 / 4 | Confirm affiliation; may be archaeology / sample origin. |
-| Samoa | Samoa | 2 | Tiny stub. |
-| Tonga | Tonga | 2 | Tiny stub; watch botanical / place-name collisions. |
-| Vanuatu | Vanuatu | 1 | Tiny stub. |
+| Country | Search terms | PRIDE hits | Confirmed (2026-11-30) | Notes |
+|---|---|---:|---:|---|
+| Papua New Guinea | "Papua New Guinea", "Port Moresby" | 4 / 0 | 0 | pacific-1: all 4 rejected (sample geography / foreign labs). |
+| Fiji | Fiji, Suva | 4 / 4 | 0 | 0/8 confirmed after country filter. |
+| Samoa | Samoa | 2 | 0 | pacific-1: American Samoa + Woods Hole; not independent Samoa labs. |
+| Tonga | Tonga | 2 | 0 | pacific-1: keyword collisions only. |
+| Vanuatu | Vanuatu | 1 | 0 | pacific-1: French archaeology sample geography. |
 
-Worth a country-filter pass only after Australia and New Zealand manifests exist.
+Manifests stay empty. Triage: `results/oceania/pacific_first_batch.md`.
 
 ## Building manifests
 
