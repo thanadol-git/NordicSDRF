@@ -142,17 +142,6 @@ The numbers behind each chart are in `tables/<country>.tsv`. Regenerate with
 `python scripts/update_status.py`; redraw the charts alone from `tables/` with
 `python scripts/plot_status.py`.
 
-### Proteomics board (Catan-style)
-
-Nordic labs are the large hex island with co-authorship roads (width ∝ shared
-datasets). Other regions are smaller satellite islands. Hex numbers are covered
-PXDs (local annotated + in corpus). Not a geographic map.
-
-![Proteomics board: covered PXDs and Nordic co-authorship roads](status/plots/proteomics_catan.svg)
-
-Interactive Cursor canvas:
-[`status/canvases/ProteomicsCatanBoard.canvas.tsx`](status/canvases/ProteomicsCatanBoard.canvas.tsx).
-
 ### Nordic countries — listed PXDs
 
 ![Nordic countries — listed PXDs: SDRF progress by country](status/plots/overview.svg)
