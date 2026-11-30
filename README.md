@@ -51,7 +51,7 @@ NordicSDRF/
 ├── affinity_pad/              # all public PRIDE affinity-archive PADs, one list per technology
 │   └── <platform>.txt          #   (Olink platforms, somascan, nulisa, other) — build_pad_manifest.py
 ├── results/                   # sdrf-metascreen output, resumable TSV + .log per city
-│   ├── pride_hits/<country>/<city>.txt   # raw PRIDE keyword candidates (update_status.py)
+│   ├── pride_hits/<country>/<city>.txt   # raw PRIDE keyword hits; pride_hits count is country-filtered
 │   ├── logs/                  # headless annotation traces (gitignored)
 │   └── sweden/
 │       ├── <city>_screen.tsv
@@ -129,8 +129,9 @@ blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` i
 `datasets/` — never published upstream as a draft), *In corpus* (already under
 `datasets/`, checked against local checkout (2026-11-30)),
 *Screened*, *To do*.
-A city without a manifest shows a dashed outline sized by its raw PRIDE full-text
-hit count (unioned over `search_terms` in `config.yml`, queried 2026-11-30). *Affinity PAD*
+A city without a manifest shows a dashed outline sized by its country-confirmed
+PRIDE hit count (`search_terms` keyword union, then the same country filter as
+`build_manifest.py`, queried 2026-11-30). *Affinity PAD*
 is every public dataset in PRIDE's affinity archive, one row per technology
 (Olink platforms, SomaScan, NULISA, Other; `affinity_pad/<platform>.txt`, rebuilt by
 `python scripts/build_pad_manifest.py`). Regional search terms live in

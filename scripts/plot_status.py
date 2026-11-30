@@ -50,7 +50,7 @@ CATEGORIES = [
     ("screened", "Screened", "#c98500", "#c98500"),
     ("todo", "To do", "#8a8983", "#6b6a65"),
 ]
-UNCURATED_LABEL = "PRIDE hits, not curated yet"
+UNCURATED_LABEL = "country-confirmed PRIDE hits, not curated yet"
 
 # Layout, in px (horizontal per-city charts).
 WIDTH = 860
@@ -149,11 +149,11 @@ def cell(row: dict, key: str) -> int | None:
 
 # --------------------------------------------------------------------------- plots
 def bar_total(city: dict) -> tuple[int, bool]:
-    """(bar length in PXDs, curated?) — the manifest if it has PXDs, else raw PRIDE hits.
+    """(bar length in PXDs, curated?) — the manifest if it has PXDs, else confirmed PRIDE hits.
 
     An empty curated row (all category counts 0, including an empty
-    `lists/<country>/<city>.txt`) falls back to the dashed PRIDE-hits outline
-    so newly scoped cities still show scale on the charts.
+    `lists/<country>/<city>.txt`) falls back to the dashed country-confirmed
+    PRIDE-hits outline so newly scoped cities still show scale on the charts.
     """
     cats = [cell(city, k) for k, *_ in CATEGORIES]
     if any(v is not None for v in cats):
