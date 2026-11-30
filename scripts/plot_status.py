@@ -18,6 +18,7 @@ Two steps, both defined here so the table format lives in one place:
        status/plots/middle_east.svg  horizontal stacked bar per Middle East country
        status/plots/central_asia.svg horizontal stacked bar per Central Asia country
        status/plots/oceania.svg      horizontal stacked bar per Australia/Oceania country
+       status/plots/proteomics_catan.svg  Catan board (via plot_catan.py)
      Stdlib only.
 
     python scripts/plot_status.py                    # redraw region overviews + country charts
@@ -419,7 +420,9 @@ REGION_OVERVIEWS = (
 
 
 def write_plots(countries: list[str] | None = None) -> list[Path]:
-    """tables/*.tsv -> region overviews + per-country charts (all regions)."""
+    """tables/*.tsv -> region overviews + per-country charts + Catan board."""
+    from plot_catan import write_catan_plot  # local import avoids a cycle with update_status
+
     PLOT_DIR.mkdir(parents=True, exist_ok=True)
     written = []
     all_rows = read_tables()
@@ -433,7 +436,11 @@ def write_plots(countries: list[str] | None = None) -> list[Path]:
         path = PLOT_DIR / f"{country['country']}.svg"
         path.write_text(country_svg(country, cities))
         written.append(path)
+
+    written.append(write_catan_plot())
     return written
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--country", action="append", help="limit to one or more countries (repeatable)")

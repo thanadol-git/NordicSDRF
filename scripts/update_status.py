@@ -522,6 +522,22 @@ def country_plot(country: str, cdata: dict, plots_dir: str, *, collapsed: bool =
     )
 
 
+def catan_plot(plots_dir: str) -> str:
+    """Catan-style proteomics board (listed PXD hexes + Nordic co-authorship roads)."""
+    return (
+        "### Proteomics board (Catan-style)\n\n"
+        "Nordic labs are the large hex island with co-authorship roads (width ∝ shared\n"
+        "datasets). Other regions are smaller satellite islands. Hex numbers are\n"
+        "**listed** PXDs (country proteomics footprint from the city tables), not only\n"
+        "local annotations. Not a geographic map.\n\n"
+        f"![Proteomics board: listed PXDs and Nordic co-authorship roads]"
+        f"({plots_dir}/proteomics_catan.svg)\n\n"
+        "Interactive Cursor canvas:\n"
+        "[`status/canvases/ProteomicsCatanBoard.canvas.tsx`]"
+        "(status/canvases/ProteomicsCatanBoard.canvas.tsx)."
+    )
+
+
 def overview_plot(plots_dir: str) -> str:
     """Nordic-country horizontal stacked bars, drawn by plot_status.py."""
     title = "Nordic countries — listed PXDs"
@@ -615,8 +631,8 @@ def render_status_block(cfg: dict) -> str:
     central_asia = countries_in_region(cfg, "central_asia")
     oceania = countries_in_region(cfg, "oceania")
     # Per-country charts stay in status/markdowns/ + status/plots/; README only
-    # shows region overviews (with a link to those pages).
-    parts = [intro, overview_plot("status/plots")]
+    # shows Catan + region overviews (with a link to those pages).
+    parts = [intro, catan_plot("status/plots"), overview_plot("status/plots")]
     if sea:
         parts.append(sea_plot("status/plots"))
     if south_asia:
@@ -795,7 +811,8 @@ def main() -> None:
     write_tables(cfg, breakdowns)
     write_plots()
     print(f"\nupdated {CONFIG.name}, README.md status block, status/markdowns/, tables/, "
-          f"status/plots/overview.svg + sea.svg + south_asia.svg + middle_east.svg + central_asia.svg + oceania.svg + per-country charts"
+          f"status/plots/proteomics_catan.svg + overview.svg + sea.svg + south_asia.svg + "
+          f"middle_east.svg + central_asia.svg + oceania.svg + per-country charts"
           + ("" if args.no_pride else f", raw candidate lists in {args.hits_dir}/"))
 
 if __name__ == "__main__":
