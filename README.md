@@ -144,8 +144,9 @@ The numbers behind each chart are in `tables/<country>.tsv`. Regenerate with
 
 ### Proteomics board (Catan-style)
 
-Hex number = covered PXDs (local annotated + in corpus). Blue bars are Nordic
-co-authorship roads (width ∝ shared datasets). Not a geographic map.
+Nordic labs are the large hex island with co-authorship roads (width ∝ shared
+datasets). Other regions are smaller satellite islands. Hex numbers are covered
+PXDs (local annotated + in corpus). Not a geographic map.
 
 ![Proteomics board: covered PXDs and Nordic co-authorship roads](status/plots/proteomics_catan.svg)
 
