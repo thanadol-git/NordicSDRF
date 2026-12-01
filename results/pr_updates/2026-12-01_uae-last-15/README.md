@@ -59,6 +59,8 @@ uses an unverified numeric scan mode, so DDA/DIA remains unresolved. See
 `annotations/evidence/PXD079661/raw_method_inspection.md`. These records
 remain unapproved until their source gaps are resolved.
 
+For `PXD077759`, one deposited RAW archive contains a Bruker ImpacTEM/otofControl method, which conflicts with the accession's `timsTOF` instrument field. The numeric scan-mode code and run-level MS course subtypes remain unresolved; see `annotations/evidence/PXD077759/raw_method_inspection.md`.
+
 For `PXD073897`, two deposited processing archives establish the cell line
 for 32 of 62 RAW files, but do not decode the letter-coded treatment groups.
 The verified file mapping is saved in
