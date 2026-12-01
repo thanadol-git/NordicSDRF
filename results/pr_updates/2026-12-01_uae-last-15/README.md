@@ -6,7 +6,7 @@ Selected the 15 highest distinct accessions across `lists/uae/*.txt` on
 
 - 3 have local SDRFs: `PXD051250`, `PXD070849`, and `PXD078124`.
 - 1 already has a community corpus SDRF: `PXD069033`.
-- 3 have evidence blockers; 8 remain pending.
+- 4 have evidence blockers; 7 remain pending.
 
 `results/uae/last15_source_audit.tsv` records the city-candidate evidence,
 source links, and screening state for the 13 accessions requiring work. The
@@ -36,8 +36,13 @@ resolve independent culture or donor replication, so the annotation makes no
 donor-level claim. `annotations/PXD078124.review.json` records that limitation.
 
 `PXD051730` has a PRIDE-sourced inventory of eight RAW, eight PEAK, and one
-RESULT file; sample mapping is still being assessed. Public PRIDE project and
-file APIs are now accessible with an approved network command.
+RESULT file. An eight-row draft passed deterministic validation, but independent
+review rejected it because the `1-1`/`2-1` replicate relationship and
+Mock/Rnase control mapping lack sample-level evidence. The draft and review are
+preserved under `annotations/evidence/PXD051730/` and
+`annotations/PXD051730.review.json`; the accession is blocked pending a sample
+key. Public PRIDE project and file APIs are accessible with an approved
+network command.
 
 The title of `PXD078124` mentions metabolomics, but its [indexed project
 abstract](https://www.omicsdi.org/dataset/pride/PXD078124) describes paired
