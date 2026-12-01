@@ -8,22 +8,25 @@ Selected the 15 highest distinct accessions across `lists/uae/*.txt` on
 - 1 already has a community corpus SDRF: `PXD069033`.
 - 13 require annotation.
 
-`results/uae/last15_source_audit.tsv` records the available city-candidate
-evidence and PRIDE project links for all 13, with publication links confirmed
-for five. The title field is only the excerpt stored in the earlier candidate
-scan, not a complete project record. `PXD050411.evidence.md` records methods
-from its open publication for use after the deposited file list is available.
+`results/uae/last15_source_audit.tsv` records the city-candidate evidence,
+source links, and current annotation state for the 13 pending accessions. The
+title field is only the excerpt stored in the earlier candidate scan.
+
+As of 2026-12-01, `PXD050411` has a 16-row draft SDRF and an accession-bound
+ProteomeXchange file manifest. Structural validation passed, but independent
+review failed because the four raw files in each condition are not explicitly
+mapped to biological sources, and the online ontology check could not run.
+The draft is not approved. `PXD051730` has a PRIDE-sourced inventory of eight
+RAW, eight PEAK, and one RESULT file; sample mapping is still being assessed.
+PRIDE project pages for `PXD070849` and `PXD079661` are also readable in the
+in-app browser. Individual file inventories for these two are not yet saved.
 
 The title of `PXD078124` mentions metabolomics, but its [indexed project
 abstract](https://www.omicsdi.org/dataset/pride/PXD078124) describes paired
 proteomic and metabolomic analysis. Its proteomics component still needs to be
 checked against the deposited files; it was not excluded based on the title.
 
-Annotation is awaiting source records. This environment could not resolve the
-PRIDE API host, and the PRIDE project page loaded without project details or a
-file list. Publication-level technical methods gathered for `PXD050411` are
-explicitly separated from row-level claims. No sample-to-file mapping or
-ontology value has been inferred from accession numbers or study titles. Provide the public
-PRIDE project records and deposited file lists for the 13 pending PXDs, plus
-papers and supplements where available, before building SDRFs. Then run the
-`sdrf-skills` build, validation, and independent review workflow per PXD.
+The in-app browser can now read some PRIDE project pages and the PRIDE file
+API. Direct shell DNS/API access still fails. Continue collecting accession-bound
+file lists and sample-level evidence, then run the `sdrf-skills` build,
+validation, and independent review workflow for each new SDRF.
