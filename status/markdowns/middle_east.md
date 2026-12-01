@@ -11,7 +11,7 @@ Per-country pages: [Country status pages](status/markdowns/)
 ### Countries
 
 - [Israel](israel.md) — in progress
-- [Turkey](turkey.md) — scoped
+- [Turkey](turkey.md) — in progress
 - [Saudi Arabia](saudi_arabia.md) — scoped
 - [Egypt](egypt.md) — scoped
 - [Iran](iran.md) — in progress

@@ -127,7 +127,7 @@ blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` i
 [`bigbio/sdrf-annotated-datasets`](https://github.com/bigbio/sdrf-annotated-datasets)),
 *Blocked* (local or batch-tracker blocker **and** not already in `sandbox/` or
 `datasets/` — never published upstream as a draft), *In corpus* (already under
-`datasets/`, checked against local checkout (2026-11-30)),
+`datasets/`, checked against GitHub bigbio/sdrf-annotated-datasets (2026-12-01)),
 *Screened*, *To do*.
 A city without a manifest shows a dashed outline sized by its country-confirmed
 PRIDE hit count (`search_terms` keyword union, then the same country filter as
@@ -149,7 +149,7 @@ datasets). Other regions are smaller satellite islands. Hex numbers are
 **listed** PXDs (country proteomics footprint from the city tables), not only
 local annotations. Not a geographic map.
 
-![Proteomics board: covered PXDs and Nordic co-authorship roads](status/plots/proteomics_catan.svg)
+![Proteomics board: listed PXDs and Nordic co-authorship roads](status/plots/proteomics_catan.svg)
 
 Interactive Cursor canvas:
 [`status/canvases/ProteomicsCatanBoard.canvas.tsx`](status/canvases/ProteomicsCatanBoard.canvas.tsx).

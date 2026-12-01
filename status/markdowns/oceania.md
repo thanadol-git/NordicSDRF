@@ -11,7 +11,7 @@ Per-country pages: [Country status pages](status/markdowns/)
 ### Countries
 
 - [Australia](australia.md) — in progress
-- [New Zealand](new_zealand.md) — scoped
+- [New Zealand](new_zealand.md) — in progress
 - [Papua New Guinea](papua_new_guinea.md) — not started
 - [Fiji](fiji.md) — not started
 - [Samoa](samoa.md) — not started
