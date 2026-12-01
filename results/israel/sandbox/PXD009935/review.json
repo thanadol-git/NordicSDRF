@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "results/israel/sandbox/PXD009935/PXD009935.sdrf.tsv",
+  "artifact_sha256": "7d2820abbac8def30c4e18b71b5a544c1f9c2234e7b3090e3927eedb2ec9e73f",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue. Six deposited immunopeptidomics raw files are represented once each.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent; did not read producer transcript or reasoning."
+  },
+  "evidence_manifest": "results/israel/sandbox/PXD009935/evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Current sdrf-skills revision f97622a; TERMS.tsv, templates.yaml and active ms-proteomics 1.1.0, human 1.1.0, cell-lines 1.1.0, immunopeptidomics 1.0.0, oncology-metadata 1.0.0 YAML inspected. Official parse_sdrf validator accepted six rows and 34 columns; no row-shape, duplicate identifier, structured-value, or required-column error."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official validator with --use_ols_cache_only accepted controlled values and accessions. Offline sdrf-tools check: 5 terms checked, 2 verified, 0 hallucinated, 0 mismatches, 0 wrong ontology, 0 UNIMOD swaps. Unique modified forms UNIMOD:35 and UNIMOD:1 agree with MaxQuant summary and paper; MS:1000422 is the HCD/beam-type CID term."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project PXD009935 record and accession-matched files.json reviewed. Deposited MaxQuant summary maps Seq51734-36 to A549_UT_1-3 and Seq51737-39 to A549_T+I_1-3, enzyme mode Unspecific, oxidation(M)/protein N-terminal acetylation. Javitt et al., Front Immunol 2019 doi:10.3389/fimmu.2019.00141, Methods and Results support A549, 24-hour TNF-alpha/IFN-gamma, W6/32 HLA-I purification, Q Exactive Plus, DDA top 10 and HCD; Cellosaurus CVCL_0023 supports A-549, lung adenocarcinoma, lung origin, male, 58Y."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All seven files.json records carry projectAccessions=[PXD009935]. Six are RAW and one is MaxQuant_Output.zip SEARCH. Set of six SDRF comment[data file] values exactly equals the six RAW fileName values; each occurs once, with no non-raw file used."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Six unique source names, six assays, six raw files. Three untreated and three TNF-alpha plus IFN-gamma biological replicates numbered 1-3, one technical replicate and fraction 1 per assay. MaxQuant experiment names and paper triplicate design agree. Deposited UT-3 is retained although the paper excluded it from downstream comparative analysis after low peptide yield."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every populated claim was checked against accession-matched PRIDE, MaxQuant, paper or Cellosaurus evidence. No sample-level HLA type, passage number, staging, or fractionation method is asserted without evidence. Cleavage-agent not applicable follows unspecific enzyme mode; paper describes native HLA-bound peptides."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s results/israel/sandbox/PXD009935/PXD009935.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t immunopeptidomics -t oncology-metadata --use_ols_cache_only exited 0: Everything seems to be fine. sdrf-tools score exited 0: 91/100; sdrf-tools check --offline exited 0: CLEAN. Online check could not run because sandbox DNS could not resolve www.ebi.ac.uk; offline check and official OLS-cache validator ran. The known reconcile warning for not applicable cleavage agent conflicts with deposited Unspecific enzyme mode and does not invalidate the annotation."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[cytokine stimulation] rows 1-6",
+      "message": "Factor lacks a matching characteristics or comment column; treatment groups are nonetheless clearly represented and source supported.",
+      "evidence": "sdrf-tools score design advisory; MaxQuant summary maps UT and T+I groups. Correction criterion: optionally add a supported treatment characteristics column if the contribution workflow requires one."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD009935.sdrf.tsv",
+  "artifact_sha256": "7d2820abbac8def30c4e18b71b5a544c1f9c2234e7b3090e3927eedb2ec9e73f",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue across the six deposited A549 immunopeptidomics runs.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated subagent; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": "annotations/PXD009935.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv, templates.yaml, and active base/sample-metadata/ms-proteomics/human/cell-lines/immunopeptidomics/clinical-metadata/oncology-metadata YAML. Official five-template validator exit 0; structure exit 0; six rows all have 34 fields, with template versions matching manifest."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official validator with OLS cache exit 0 and sdrf-tools offline check CLEAN: zero hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. Unique structured terms include PRIDE:0000627, MS:1002634, MS:1000422, UNIMOD:35 and UNIMOD:1; Cellosaurus CVCL_0023 independently identifies A-549, lung adenocarcinoma, male, 58Y."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project accession PXD009935 identifies human A549 immunopeptidomics after TNF/IFN stimulation. Deposited MaxQuant summary.txt independently maps each Seq51734-51739 run to untreated or T+I replicate 1-3 and records unspecific search plus oxidation (M)/acetyl (Protein N-term). The paper Methods identify W6/32 HLA-I purification, Q Exactive Plus, DDA top 10 and HCD; Cellosaurus CVCL_0023 supports donor-derived descriptors."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every entry in scratchpad/PXD009935/files.json declares projectAccessions=[PXD009935]. Six RAW file names exactly equal the six unique comment[data file] values; the only additional deposited file, MaxQuant_Output.zip, is SEARCH output."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Six assays comprise three untreated and three TNF-alpha plus IFN-gamma runs; MaxQuant experiment names and paper identify biological replicates 1-3. One raw acquisition per replicate, technical replicate 1, fraction 1, label-free. UT-3 was deposited although omitted from a downstream publication comparison."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No per-sample HLA genotype is asserted from cohort-level discussion. No unstated disease stage, culture passage, ancestry, per-run chromatography, or other unsupported specifics are added. Constant cell-line donor metadata is identified by Cellosaurus, and each run-specific treatment/replicate comes from deposited summary.txt."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD009935.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t immunopeptidomics -t oncology-metadata --use_ols_cache_only: exit 0, Everything seems to be fine. sdrf-tools check --offline: exit 0 CLEAN; score: exit 0, 91/100; structure: exit 0 OK."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[cytokine stimulation], rows 2-7",
+      "message": "Quality scorer notes the factor has no matching characteristics or comment column.",
+      "evidence": "sdrf-tools score reports this advisory, while the treatment assignments are directly supported by deposited MaxQuant experiment names and the paper."
+    }
+  ]
+}

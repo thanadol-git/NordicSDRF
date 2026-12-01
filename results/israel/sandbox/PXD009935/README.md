@@ -1,0 +1,5 @@
+# PXD009935 annotation
+
+The deposited MaxQuant `summary.txt` inside `MaxQuant_Output.zip` maps all six RAW files to A549 untreated (`UT_1`–`UT_3`) or TNFα/IFNγ-treated (`T+I_1`–`T+I_3`) biological replicates. The six-row SDRF retains UT-3 because its RAW file is deposited, although the publication excluded it from some downstream comparisons because of low peptide yield. The paper supports HLA class I purification with W6/32, Q Exactive Plus, DDA top 10 and HCD. The deposited search uses unspecific enzyme mode and variable oxidation and N-terminal acetylation.
+
+The independent reviewer passed the sandbox artifact at SHA-256 `7d2820abbac8def30c4e18b71b5a544c1f9c2234e7b3090e3927eedb2ec9e73f`. `parse_sdrf` validation, `sdrf-tools structure`, and the offline term check passed. `sdrf-tools reconcile` flags `not applicable` in the cleavage-agent field, despite MaxQuant's explicit unspecific enzyme mode; this is a false positive of that heuristic check. The SDRF is copied byte-for-byte to `annotations/PXD009935.sdrf.tsv` for path-specific review.
