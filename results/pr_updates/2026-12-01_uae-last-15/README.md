@@ -6,7 +6,7 @@ Selected the 15 highest distinct accessions across `lists/uae/*.txt` on
 
 - 3 have local SDRFs: `PXD051250`, `PXD070849`, and `PXD078124`.
 - 1 already has a community corpus SDRF: `PXD069033`.
-- 6 have evidence blockers; 5 remain pending.
+- 7 have evidence blockers; 4 remain pending.
 
 `results/uae/last15_source_audit.tsv` records the city-candidate evidence,
 source links, and screening state for the 13 accessions requiring work. The
@@ -43,6 +43,8 @@ preserved under `annotations/evidence/PXD051730/` and
 `annotations/PXD051730.review.json`; the accession is blocked pending a sample
 key. Public PRIDE project and file APIs are accessible with an approved
 network command.
+
+For `PXD045926`, the deposited MaxQuant summary matches 68 of 69 RAW files exactly and identifies 26 control, 26 tobacco-user, and 16 oral-cancer experiment IDs, versus the paper's 25/25/15 participants. The unmatched deposited run is `Control_02-6165.d.zip`. The `_R` meaning and acquisition category remain unverified. The accession is blocked; see `annotations/PXD045926.BLOCKED.md` and the run mapping in `annotations/evidence/PXD045926/maxquant_run_map.tsv`.
 
 The remaining accessions have accession-checked PRIDE project and
 deposited-file inventories. Their remaining source gaps are recorded per row
