@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "artifact": "results/israel/sandbox/PXD027596/PXD027596.sdrf.tsv",
+  "artifact_sha256": "63b1e3c69b82f8af326e9d191ccea5b18d722ae3e2e2aa994a7a7ec8b3fdf890",
+  "verdict": "FAIL",
+  "summary": "The nine RAW files map cleanly to nine SDRF rows and the official template validator exits successfully, but an asserted acquisition method lacks accession-specific evidence, the disease field omits the documented cancer state for metastatic mice, and independent ontology/hallucination checking could not complete.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; no producer transcript or verdict read"
+  },
+  "spec_revision": "f97622a521464cfa385c2a8d5d79cf937c56c3f9",
+  "evidence_manifest": "results/israel/sandbox/PXD027596/evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and templates.yaml plus ms-proteomics 1.1.0, vertebrates 1.1.0, oncology-metadata 1.0.0 YAML. The 28-column TSV has uniform row width and nine unique source names, assay names, and RAW file names. parse_sdrf validate-sdrf exited 0 with only a C57BL/6 cache warning."
+    },
+    "ontology_integrity": {
+      "status": "unverified",
+      "evidence": "The official offline validator warned that C57BL/6 was not found in its NCBITaxon cache. sdrf-tools check could not complete its OLS search because www.ebi.ac.uk DNS resolution failed, so every controlled term could not be independently resolved."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "The accession-matched PRIDE project record documents mouse lung, trypsin, and Q Exactive HF, and the paper Figure 6 documents three proteomics groups with n=3 individual mice each. Neither the PRIDE project protocol nor the accessible paper evidence establishes Data-dependent acquisition for these RAWs. PRIDE disease is breast cancer and Figure 6 identifies PyMT-injected metastatic mice, while the six metastatic rows say disease not available."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every entry in scratchpad/PXD027596/files.json has projectAccessions [PXD027596]. Its nine .raw names exactly equal the nine distinct comment[data file] values; the tenth file is combined.rar and is appropriately excluded. scratchpad/PXD027596/raw_scope.json also lists the same nine RAW names."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed three recruited metastatic, three resident metastatic, and three resident naive rows. Paper Figure 6 states n=3 individual mice per proteomics group, consistent with one RAW per row. Numeric suffixes establish file identities but not a cross-group mouse pairing."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The six metastatic mice have documented PyMT breast cancer lung metastasis context, yet disease is marked not available. Conversely, Data-dependent acquisition is asserted despite the evidence manifest itself calling it provisional and unsupported by accession-specific methods."
+    },
+    "deterministic_validation": {
+      "status": "unverified",
+      "evidence": "parse_sdrf validate-sdrf -s results/israel/sandbox/PXD027596/PXD027596.sdrf.tsv -t ms-proteomics -t vertebrates -t oncology-metadata --use_ols_cache_only exited 0 with C57BL/6 NCBITaxon-cache warning. sdrf-tools score exited 0 with 93/100 and flagged factor columns lacking matching characteristics/comment columns; its 'missing required modification parameters' message conflicts with template YAML, which marks that column recommended. sdrf-tools check exited 1 before reporting findings because OLS DNS lookup failed."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "comment[proteomics data acquisition method], rows 1-9",
+      "message": "Data-dependent acquisition is asserted without accession-specific support.",
+      "evidence": "The manifest calls this selection provisional; the PRIDE project protocol lists LC-MS hardware and scan resolutions but no DDA method, and the paper evidence reviewed does not supply one.",
+      "correction_criterion": "Confirm DDA from an accession-linked method, RAW metadata, or deposited search parameters and cite it; otherwise do not present this as a verified acquisition method."
+    },
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "characteristics[disease], rows 1-6 (breast_iEOS and breast_rEOS)",
+      "message": "The disease value is 'not available' despite documented breast cancer metastasis in the source animals.",
+      "evidence": "PRIDE PXD027596 project.json declares breast cancer (DOID:1612), and paper Figure 6 describes proteomics samples from PyMT-injected metastatic lungs.",
+      "correction_criterion": "Represent the documented donor disease state with a supported ontology term, or cite specific evidence that the disease field should remain unknown for these mice."
+    },
+    {
+      "severity": "important",
+      "category": "deterministic_validation",
+      "location": "file-level",
+      "message": "Required independent hallucination/ontology check did not complete.",
+      "evidence": "sdrf-tools check exited 1 during an OLS exact search for Mus musculus because www.ebi.ac.uk DNS resolution failed; the offline parser also warned C57BL/6 was absent from its local NCBITaxon cache.",
+      "correction_criterion": "Rerun the checker when OLS is reachable or use an equivalent accession-aware ontology verification, and resolve or document the strain warning before approval."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "characteristics[strain or breed], rows 1-9",
+      "message": "C57BL/6 is inferred from study context rather than tied to each proteomics RAW.",
+      "evidence": "The paper describes both BALB/c and C57BL/6 models and Figure 6 identifies PyMT-injected mice; the manuscript links PyMT to C57BL/6, but the accession file list has no per-RAW strain field.",
+      "correction_criterion": "Keep the strain only if the PyMT/naive proteomics cohort linkage is documented explicitly, and record that evidence in the manifest."
+    }
+  ]
+}
