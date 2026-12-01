@@ -11,19 +11,19 @@ Per-country pages: [Country status pages](status/markdowns/)
 ### Countries
 
 - [South Africa](south_africa.md) — in progress
-- [Kenya](kenya.md) — scoped
-- [Nigeria](nigeria.md) — scoped
+- [Kenya](kenya.md) — in progress
+- [Nigeria](nigeria.md) — in progress
 - [Malawi](malawi.md) — not started
 - [Uganda](uganda.md) — scoped
 - [Sudan](sudan.md) — not started
 - [Ghana](ghana.md) — not started
-- [Tunisia](tunisia.md) — scoped
+- [Tunisia](tunisia.md) — in progress
 - [Senegal](senegal.md) — not started
 - [Mozambique](mozambique.md) — not started
 - [Ethiopia](ethiopia.md) — not started
 - [Tanzania](tanzania.md) — not started
 - [Cameroon](cameroon.md) — not started
-- [Morocco](morocco.md) — scoped
+- [Morocco](morocco.md) — in progress
 - [Madagascar](madagascar.md) — not started
 - [Mauritius](mauritius.md) — not started
 - [Burkina Faso](burkina_faso.md) — not started
