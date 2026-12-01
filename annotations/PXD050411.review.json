@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD050411.sdrf.tsv",
+  "artifact_sha256": "7b56ca738ab37db84301e8f4be82799699e1a4971aec6964e4aa45aca23e154d",
+  "verdict": "FAIL",
+  "summary": "The file is structurally valid, but the four runs in each group are asserted to be technical replicates of one biological sample without sample-level evidence. The archived file list and all controlled terms could not be independently verified from accession-bound primary records.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh subagent context; reviewed only original request, artifact, specification, evidence manifest, cited publication, local accession-scoped file extract, and deterministic outputs."
+  },
+  "evidence_manifest": "annotations/PXD050411.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Active declaration is ms-proteomics v1.1.0, inheriting sample-metadata v1.0.0 and base v1.1.0. Official parse_sdrf validate-sdrf returned exit 0. Sixteen rows each have 29 fields and 16 distinct assay names."},
+    "ontology_integrity": {"status": "unverified", "evidence": "sdrf-tools check --offline returned CLEAN but verified only 3 of 7 unique terms. Online check failed on DNS resolution for www.ebi.ac.uk; the other controlled terms were not independently resolved for label, ontology family, and obsolete status."},
+    "source_evidence": {"status": "fail", "evidence": "Boucherabine et al. 2024, PMC11238212, Methods lines 169-195 supports species, strains, extraction methods, timsTOF, CID, scan range, trypsin, search modifications, 20 ppm and MaxLFQ. It states samples were prepared and run in quadruplicates; it does not identify each raw file as a technical replicate from the same biological source. Results line 278 describes four biological replicates for metabolomics."},
+    "file_mapping": {"status": "unverified", "evidence": "All 16 comment[data file] values are unique and exactly match the 16 names in annotations/evidence/PXD050411/files.json. That JSON is an unscoped array of filenames with no returned projectAccessions, accession, title, source response, or raw-file category; therefore its PXD050411 identity and completeness against the repository cannot be asserted. OmicsDI's PXD050411 page shows 17 total files and the first five listed raw names, but did not expose a complete primary inventory in this review."},
+    "design_consistency": {"status": "fail", "evidence": "Recomputed four groups of four runs, but each group has one source name and biological replicate 1 with technical replicates 1-4. The paper's quadruplicate language does not establish that grouping as one biological sample with four technical injections."},
+    "omission_safety": {"status": "fail", "evidence": "The manifest itself says exact biological versus technical distinction is not explicitly mapped for each raw file, yet the SDRF makes a per-file technical replicate assertion in all 16 rows."},
+    "deterministic_validation": {"status": "unverified", "evidence": "Official parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exited 0; sdrf-tools score exited 0 with 94/100; sdrf-tools check --offline exited 0 but verified only 3/7 terms; mandatory online sdrf-tools check failed due DNS failure at www.ebi.ac.uk."}
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "All rows: source name, characteristics[biological replicate], comment[technical replicate]",
+      "message": "Four runs per strain/extraction group are modeled as technical replicates of one biological sample, although the publication does not map raw files to biological sources and the manifest explicitly calls this uncertain.",
+      "evidence": "PMC11238212 Methods says samples were prepared and run in quadruplicates (lines 174, 189), Results calls replicates technical for the extraction comparison (line 206), and metabolomics section calls four biological replicates (line 278). None provides per-raw-file sample provenance.",
+      "correction_criterion": "Obtain a submitter or sample-level mapping establishing biological and technical replicate identities, or revise identifiers to avoid asserting unsupported biological-source and technical-replicate relationships while remaining spec valid."
+    },
+    {
+      "severity": "important",
+      "category": "file_mapping",
+      "location": "annotations/evidence/PXD050411/files.json and comment[data file] all rows",
+      "message": "The 16-file match is against a detached name array, not an accession-bound repository response. Repository completeness and raw-file classification remain unverified.",
+      "evidence": "The local JSON contains only 16 filename strings; the cited ProteomeCentral page could not be opened by the review browser. The independent OmicsDI PXD050411 page shows 17 total files and the first five names only.",
+      "correction_criterion": "Capture and verify an accession-bound ProteomeXchange or PRIDE file response for PXD050411 showing all files, their categories, and the 16 exact raw names; reconcile any mismatch."
+    },
+    {
+      "severity": "important",
+      "category": "ontology_integrity",
+      "location": "Controlled-value columns across all rows",
+      "message": "Four of seven unique controlled terms were not independently resolved; the online checker could not run.",
+      "evidence": "Offline sdrf-tools check reports Terms checked: 7, Verified: 3; online check exited 1 on OLS DNS failure.",
+      "correction_criterion": "Resolve each unique controlled term with a current ontology source or a complete trusted cache, confirming label, accession, ontology family and non-obsolete status, then rerun the checker."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "comment[fragment mass tolerance] column",
+      "message": "The recommended fragment mass tolerance is absent.",
+      "evidence": "sdrf-tools score reports 94/100 and this missing recommended column; the cited Methods gives no fragment mass tolerance.",
+      "correction_criterion": "Add only if a source supplies the value; otherwise omission is appropriate."
+    }
+  ]
+}

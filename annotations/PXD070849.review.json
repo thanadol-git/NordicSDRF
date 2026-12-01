@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD070849.sdrf.tsv",
+  "artifact_sha256": "7183702b59d95d9041cda8647f1d26519965c39f2825d4712a91a128def850b6",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue in the 36-row PXD070849 SDRF.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; producer transcript and reasoning were not read."
+  },
+  "evidence_manifest": "annotations/PXD070849.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Pinned sdrf-skills revision f97622a; inspected TERMS.tsv, templates.yaml, and active ms-proteomics, human, dia-acquisition v1.1.0 YAML. The 36 rows have consistent shape, three template declarations, required columns, valid special values, and unique assay/data-file pairs."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Online sdrf-tools check verified all four controlled terms, with zero hallucinated terms, label mismatches, wrong ontologies, or UNIMOD swaps. Human, dentin, Orbitrap Exploris 480, and Trypsin agree with the PXD070849 PRIDE record and active templates."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Independently checked accession identity in PRIDE project.json and all 37 file entries. The accession-scoped project record supports human dentin, caries-free donor teeth, pooled EDTA extracts, the four workflows, SP4 versus in-gel digestion, and Orbitrap Exploris 480. The published article/PRIDE record supports the four-method comparison and DIA acquisition. Unknown donor age/sex/disease are not asserted at sample level."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 37 PRIDE file-list entries declare projectAccessions=['PXD070849']. Exactly 36 are RAW files and all 36 occur once in comment[data file]; there are zero missing, duplicate, or unmatched RAW filenames. The one ZIP is correctly omitted."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed workflow counts from filenames and SDRF: six unfractionated EDTA, eight GelFrac/SDS-PAGE, ten HpH, and twelve SCX RAW runs. Each workflow has one pooled biological source, with distinct fractions for GelFrac, HpH and SCX. Fraction identifiers are unique within each fractionated workflow; no donor-level comparisons or biological replicates are fabricated."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked nontrivial values against the accession-scoped PRIDE record, deposited filename prefixes, and cited article. The SDRF avoids assigning the cohort's 15–25-year age range or donor sex to a pooled sample. Omitted DIA window details and demographics are recommended metadata, not required claims."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD070849.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition --use_ols_cache_only exited 0; sdrf-tools check exited 0 (4/4 verified, CLEAN); sdrf-tools score exited 0 (96/100)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design provenance",
+      "location": "comment[technical replicate], rows 1-6",
+      "message": "The six unfractionated files are numbered as technical runs of one pooled source, but the available project metadata does not state whether they are repeated injections or separately prepared aliquots.",
+      "evidence": "PRIDE filenames are EDTA_1 through EDTA_5 and EDTA_Dentin_NoFrac; the accession-scoped protocol describes an unfractionated pooled workflow but has no run-to-preparation table. These values distinguish six assays without asserting donor-level replication."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD053261.sdrf.tsv",
+  "dataset": "PXD053261",
+  "sources": [
+    {"id": "pride-project", "kind": "repository", "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD053261", "local_copy": "annotations/evidence/PXD053261/project.json"},
+    {"id": "pride-files", "kind": "repository", "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD053261/files/all", "local_copy": "annotations/evidence/PXD053261/files.json"},
+    {"id": "paper", "kind": "publication", "location": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338131/"},
+    {"id": "bt549", "kind": "cell-line-registry", "location": "https://www.cellosaurus.org/CVCL_1092"},
+    {"id": "hs578t", "kind": "cell-line-registry", "location": "https://www.cellosaurus.org/CVCL_0332"}
+  ],
+  "claims": [
+    {"location": "comment[data file] rows 1-8", "value": "Eight exact RAW filenames", "source_ids": ["pride-files"], "evidence": "Each source file has projectAccessions containing PXD053261 and fileCategory.value RAW; the filename parser asserts the full eight-file set."},
+    {"location": "characteristics[cell line], factor value[cell line], rows 1-8", "value": "BT-549 or Hs 578T", "source_ids": ["paper", "pride-files", "bt549", "hs578t"], "evidence": "The RIME Methods identify both lines and file names encode Bt549 or Hs578t."},
+    {"location": "characteristics[cellosaurus accession], characteristics[sex], characteristics[age], rows 1-8", "value": "CVCL_1092/72Y and CVCL_0332/74Y; both female", "source_ids": ["bt549", "hs578t"], "evidence": "The respective Cellosaurus entries give accession, donor sex, and age at sampling."},
+    {"location": "characteristics[biological replicate], rows 1-8", "value": "1 or 2", "source_ids": ["paper", "pride-project", "pride-files"], "evidence": "Paper and PRIDE sample protocol say two biological RIME replicates; every cell-line/bait file set has R1 and R2."},
+    {"location": "comment[bait] and factor value[bait], rows 1-8", "value": "FOXC1 or IgG", "source_ids": ["paper", "pride-project", "pride-files"], "evidence": "Paper and PRIDE protocol describe anti-FOXC1 pull-down and matched IgG controls; each filename encodes FOXC1 or IgG."},
+    {"location": "comment[instrument] and comment[cleavage agent details], rows 1-8", "value": "Q Exactive HF and trypsin", "source_ids": ["pride-project", "paper"], "evidence": "PRIDE instrument field gives Q Exactive HF; paper RIME Methods state on-bead tryptic digest."},
+    {"location": "characteristics[organism part] and characteristics[disease], rows 1-8", "value": "breast and breast cancer", "source_ids": ["bt549", "hs578t", "paper"], "evidence": "Both lines are breast carcinoma lines; paper describes triple-negative breast cancer."}
+  ],
+  "limitations": [
+    "Neither paper nor PRIDE record states DDA explicitly; required acquisition value is inferred from the Q Exactive HF RIME run and .msf search files. Independent review must decide if this is sufficient.",
+    "No deposited method details establish dissociation method, precursor/fragment tolerances, or searched modifications; reserved 'not available' is used where permitted.",
+    "The R1/R2 filename suffixes are interpreted as the two biological replicates explicitly described by the paper and PRIDE protocol.",
+    "The SDRF parser warns that Cellosaurus names BT-549 and Hs 578T are not in its CLO/BTO/EFO list; their identities and accessions were checked directly in Cellosaurus."
+  ]
+}

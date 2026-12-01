@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "artifact": "/home/thanadol.sutantiwani@Olink.local/Github/NordicSDRF/annotations/PXD050411.sdrf.tsv",
+  "dataset": "PXD050411",
+  "sources": [
+    {
+      "id": "px",
+      "kind": "repository",
+      "location": "https://proteomecentral.proteomexchange.org/?pxid=PXD050411 (v2, full dataset file list, 17 files)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11238212/ (Boucherabine et al., 2024)"
+    },
+    {
+      "id": "local-files",
+      "kind": "repository-extract",
+      "location": "/home/thanadol.sutantiwani@Olink.local/Github/NordicSDRF/annotations/evidence/PXD050411/files.json"
+    },
+    {
+      "id": "px-xml",
+      "kind": "repository-announcement",
+      "location": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?src=PCUI&outputMode=XML&ID=PXD050411-2&announcementXML=Submission_2024-10-22_06:54:14.905.xml",
+      "local_transcription": "annotations/evidence/PXD050411/proteomexchange_manifest.json"
+    },
+    {
+      "id": "pride-api",
+      "kind": "repository-project",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD050411",
+      "access_note": "Read in the in-app browser on 2026-12-01; direct shell access still fails."
+    }
+  ],
+  "claims": [
+    {
+      "location": "characteristics[organism] all rows",
+      "value": "Staphylococcus aureus",
+      "source_ids": [
+        "px",
+        "paper"
+      ],
+      "evidence": "ProteomeCentral species list and paper Methods identify S. aureus strains."
+    },
+    {
+      "location": "comment[data file] rows 1-16",
+      "value": "16 deposited .d.zip raw archives",
+      "source_ids": [
+        "px",
+        "px-xml",
+        "local-files"
+      ],
+      "evidence": "PXD050411 v2 announcement XML DatasetFileList contains 16 MS:1002846 Associated raw file URI entries and one MS:1002849 Search engine output file URI combined.zip. All 16 raw names match the SDRF exactly."
+    },
+    {
+      "location": "characteristics[strain or breed] and factor value[strain or breed] rows 1-16",
+      "value": "ATCC 43300 or ATCC 25923",
+      "source_ids": [
+        "px",
+        "paper"
+      ],
+      "evidence": "Raw file prefixes MRSA/MSSA; paper Methods identify MRSA ATCC43300 and MSSA ATCC25923."
+    },
+    {
+      "location": "characteristics[extraction method] and factor value[extraction method] rows 1-16",
+      "value": "methanol extraction or urea extraction",
+      "source_ids": [
+        "px",
+        "paper"
+      ],
+      "evidence": "Raw names use M/U codes; the paper compares methanol and urea extraction. M=methanol and U=urea is an inference from names plus methods, not an explicit legend."
+    },
+    {
+      "location": "comment[technical replicate] rows 1-16",
+      "value": "1-4 per group",
+      "source_ids": [
+        "px",
+        "paper"
+      ],
+      "evidence": "Raw names end in 01-04 in each group; paper says samples/run quadruplicates and describes proteomic technical reproducibility. Exact biological vs technical distinction is not explicitly mapped for each raw file."
+    },
+    {
+      "location": "comment[instrument], acquisition, dissociation, cleavage, tolerance, modifications all rows",
+      "value": "timsTOF, auto-MS/MS/CID, trypsin, 20 ppm, Carbamidomethyl C fixed, Oxidation M and Acetyl protein N-term variable",
+      "source_ids": [
+        "paper",
+        "px"
+      ],
+      "evidence": "Paper Methods LC-MS/MS and Data processing sections; ProteomeCentral instrument list. Ontology accessions use existing locally validated SDRF terms."
+    },
+    {
+      "location": "comment[label] all rows",
+      "value": "label free sample",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Paper reports MaxLFQ label-free quantitation."
+    }
+  ],
+  "limitations": [
+    "PRIDE project API became readable in the in-app browser on 2026-12-01, but its sample protocol does not map raw files to biological sources. Direct shell access still fails; the complete accession-bound file manifest comes from ProteomeCentral.",
+    "No explicit deposited legend expands M/U; extraction mapping is inferred from filenames and the two methods in the paper.",
+    "Paper describes quadruplicate sample preparation and runs and calls an extraction-method comparison technical replicates; it does not map each raw file to a biological source or distinguish preparation from repeat injection. Current four-technical-replicates-per-source model failed independent review and is not approved for release.",
+    "Offline ontology check verified three of seven controlled terms; online OLS check failed because www.ebi.ac.uk could not be resolved from this task.",
+    "Paper results focus on MRSA U/M and MRSA/MSSA M, but deposited raw files also include four MSSA-U files; all raw files are included.",
+    "No direct inspection of combined.zip search parameters or instrument raw metadata was possible."
+  ]
+}
