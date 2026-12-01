@@ -4,9 +4,9 @@ Selected the 15 highest distinct accessions across `lists/uae/*.txt` on
 2026-12-01. The selection and per-PXD state are in
 `results/queue/2026-12-01_uae-last-15.txt`.
 
-- 2 have local SDRFs: `PXD051250` and `PXD070849`.
+- 3 have local SDRFs: `PXD051250`, `PXD070849`, and `PXD078124`.
 - 1 already has a community corpus SDRF: `PXD069033`.
-- 3 have evidence blockers; 9 remain pending.
+- 3 have evidence blockers; 8 remain pending.
 
 `results/uae/last15_source_audit.tsv` records the city-candidate evidence,
 source links, and screening state for the 13 accessions requiring work. The
@@ -28,16 +28,21 @@ The published Methods support a pooled human dentin source, four fractionation
 workflows, and DIA acquisition. Validation and independent review passed;
 the hash-bound review report is `annotations/PXD070849.review.json`.
 
+`PXD078124` has an eight-row annotation for four iPSC and four neuron DIA
+runs, covering every deposited RAW file once. The sample codes and PRIDE
+protocol support the cell-type mapping. Structure, template, and online
+ontology validation passed, as did independent review. The source does not
+resolve independent culture or donor replication, so the annotation makes no
+donor-level claim. `annotations/PXD078124.review.json` records that limitation.
+
 `PXD051730` has a PRIDE-sourced inventory of eight RAW, eight PEAK, and one
 RESULT file; sample mapping is still being assessed. Public PRIDE project and
-file APIs are now accessible with an approved network command. `PXD078124`
-explicitly states DIA in its protocol, but the neuron replicate codes need
-mapping.
+file APIs are now accessible with an approved network command.
 
 The title of `PXD078124` mentions metabolomics, but its [indexed project
 abstract](https://www.omicsdi.org/dataset/pride/PXD078124) describes paired
-proteomic and metabolomic analysis. Its proteomics component still needs to be
-checked against the deposited files; it was not excluded based on the title.
+proteomic and metabolomic analysis. The deposited proteomics RAW files were
+checked against the accession-bound PRIDE file list.
 
 Continue collecting accession-bound file lists and sample-level evidence, then
 run the `sdrf-skills` build, validation, and independent review workflow for
