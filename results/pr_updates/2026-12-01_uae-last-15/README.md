@@ -6,7 +6,7 @@ Selected the 15 highest distinct accessions across `lists/uae/*.txt` on
 
 - 3 have local SDRFs: `PXD051250`, `PXD070849`, and `PXD078124`.
 - 1 already has a community corpus SDRF: `PXD069033`.
-- 7 have evidence blockers; 4 remain pending.
+- 8 have evidence blockers; 3 remain pending.
 
 `results/uae/last15_source_audit.tsv` records the city-candidate evidence,
 source links, and screening state for the 13 accessions requiring work. The
@@ -60,6 +60,8 @@ uses an unverified numeric scan mode, so DDA/DIA remains unresolved. See
 remain unapproved until their source gaps are resolved.
 
 For `PXD077759`, one deposited RAW archive contains a Bruker ImpacTEM/otofControl method, which conflicts with the accession's `timsTOF` instrument field. The numeric scan-mode code and run-level MS course subtypes remain unresolved; see `annotations/evidence/PXD077759/raw_method_inspection.md`.
+
+For `PXD071424`, the 96 isolate IDs are not mapped to the published blood, skin, and nasal groups. Both publisher supplements were checked; they contain a ROC figure and a biomarker AUC table, with no isolate key. The accession is blocked; see `annotations/PXD071424.BLOCKED.md`.
 
 For `PXD073897`, two deposited processing archives establish the cell line
 for 32 of 62 RAW files, but do not decode the letter-coded treatment groups.
