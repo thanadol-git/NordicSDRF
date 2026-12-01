@@ -6,7 +6,7 @@ Selected the 15 highest distinct accessions across `lists/uae/*.txt` on
 
 - 3 have local SDRFs: `PXD051250`, `PXD070849`, and `PXD078124`.
 - 1 already has a community corpus SDRF: `PXD069033`.
-- 5 have evidence blockers; 6 remain pending.
+- 6 have evidence blockers; 5 remain pending.
 
 `results/uae/last15_source_audit.tsv` records the city-candidate evidence,
 source links, and screening state for the 13 accessions requiring work. The
@@ -54,6 +54,12 @@ channel-to-sample key, so that accession is now blocked. `PXD079661` filenames
 encode tissue and treatment, while its accession lists software in the
 instrument field and does not specify the acquisition method. These records
 remain unapproved until their source gaps are resolved.
+
+For `PXD073897`, two deposited processing archives establish the cell line
+for 32 of 62 RAW files, but do not decode the letter-coded treatment groups.
+The verified file mapping is saved in
+`annotations/evidence/PXD073897/verified_cell_line_map.tsv`; the accession is
+blocked pending a treatment and replicate key.
 
 The title of `PXD078124` mentions metabolomics, but its [indexed project
 abstract](https://www.omicsdi.org/dataset/pride/PXD078124) describes paired
