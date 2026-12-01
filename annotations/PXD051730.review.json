@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD051730.sdrf.tsv",
+  "artifact_sha256": "0a272fc7905c72e5bcc7a279e4db6b905f0b0a7ba8f977131d0effde960357b0",
+  "verdict": "FAIL",
+  "summary": "The eight RAW files map exactly, and deterministic format validation passes, but the replicate design is internally inconsistent and a material control dimension is unrepresented.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; no producer transcript or reasoning was read."
+  },
+  "evidence_manifest": "annotations/PXD051730.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Inspected TERMS.tsv and active ms-proteomics@1.1.0 and vertebrates@1.1.0 templates; eight rows have consistent width, required columns, valid structured modification syntax, and distinct source and assay names. parse_sdrf validation exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Offline sdrf-tools check found 0 hallucinations, 0 label mismatches, and 0 wrong ontologies among its cached checks. Supplied accession-specific online check exited 0 and verified 10/10 terms CLEAN. Controlled values include MS:1001911 Q Exactive, MS:1001251 Trypsin, MS:1001309 Lys-C, MS:1000422 HCD, and UNIMOD:4/35/1 with matching labels."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-matched local copies of PRIDE project, PRIDE file list, and cited paper excerpt. PRIDE supports mouse, Q Exactive, DDA/HCD, trypsin/Lys-C, tolerances and search modifications; the ChIRP-MS excerpt identifies WT and beta-actin KO MEFs. Direct remote retrieval was unavailable in this sandbox."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All PRIDE file entries list projectAccessions PXD051730. Exactly eight unique .raw files exist in the accession-specific list and exactly eight unique SDRF comment[data file] values match them, with no missing, extra, or non-raw mapping."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "The eight rows comprise four KO and four WT files. KO-1-1 and KO-2-1 (also WT-1-1 and WT-2-1) have distinct source names and RAW files but identical biological replicate 1 and technical replicate 1 under the same recorded genotype. Mock and Rnase are distinct file-name groups in both genotypes but are not encoded as a factor or sample characteristic."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The SDRF reduces eight labeled runs to genotype alone. The Mock and Rnase tokens are present in accession-scoped RAW names and imply a material control dimension even though the exact protocols are not documented at sample level; this distinction is absent from structured annotations."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Local parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only exited 0 (Everything seems to be fine); local sdrf-tools check --offline exited 0 CLEAN; local score exited 0, 100/100. Supplied online sdrf-tools check exited 0, 10/10 verified, CLEAN."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "characteristics[biological replicate] and comment[technical replicate], rows 1-2 and 5-6",
+      "message": "Each 1-1/2-1 pair has distinct source and assay names and distinct RAW files, yet both rows are assigned biological replicate 1 and technical replicate 1 under the same genotype. This leaves their replicate relationship contradictory or undocumented.",
+      "evidence": "The accession-scoped PRIDE list contains 230126-KO-1-1.raw, 230126-KO-2-1.raw, 230126-WT-1-1.raw, and 230126-WT-2-1.raw. The paper excerpt and PRIDE project record do not define what 1-1 and 2-1 mean.",
+      "correction_criterion": "Establish from sample records whether each pair represents independent biological replicates or repeat injections, and assign replicate identifiers accordingly; if unsupported, revise the design representation without claiming a relationship not evidenced."
+    },
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "factor value[genotype], rows 1-8; absent control/condition factor",
+      "message": "Mock and Rnase labeled runs are mixed with unlabeled 1-1/2-1 runs under genotype alone, losing a material control dimension of the experiment.",
+      "evidence": "The accession-scoped PRIDE RAW list has KO and WT files with Mock, Rnase, 1-1, and 2-1 tokens; the manifest expressly notes the control tokens but does not document their exact sample-level protocols.",
+      "correction_criterion": "Encode the supported run-group labels as a factor or characteristic without inventing treatment protocols, or provide evidence that these labels do not denote distinct experimental conditions."
+    }
+  ]
+}

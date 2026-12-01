@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD078124.sdrf.tsv",
+  "artifact_sha256": "14190a663ce25db0a37f109f2046bce838beeacabc5c8a6acb3be506cca76852",
+  "verdict": "PASS",
+  "summary": "Independent adversarial review found no blocker or important issue in the eight-run human iPSC and neuron DIA SDRF. The supplied online ontology check passed; an independent local retry of that network-dependent check was blocked by DNS.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; no producer transcript, reasoning, verdict, or previous review report read."
+  },
+  "evidence_manifest": "annotations/PXD078124.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Pinned f97622a TERMS.tsv and base/sample-metadata/ms-proteomics/human/cell-lines/dia-acquisition v1.1.0 template YAML inspected. Four declared active templates match the human cell-line DIA assay. Eight rows each have 30 cells; required anchors, structured NT/AC and version values, ordered factors, and repeated cleavage-agent values are present. parse_sdrf and sdrf-tools structure exit 0. Modification parameters are recommended in YAML, notwithstanding score output calling them required."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Supplied same-artifact online sdrf-tools check exited 0 with 10/10 terms verified. Local offline parse_sdrf exited 0 with only induced pluripotent stem cell cache warning; Cellosaurus CVCL_RM92 primary record confirms CBiPSC6.2 and A18945 synonym. Instrument MS:1003028 and cleavage MS:1001251/MS:1001309 match pinned template examples and accession-scoped PRIDE record. The iPSC derived cell line term is EFO:0005740; neuron is CL:0000540. No obsolete or mismatched label observed."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-scoped annotations/evidence/PXD078124/project.json and PRIDE file list; project accession and every file projectAccessions are PXD078124. Project protocol supports Gibco A18945 human iPSCs, neuronal differentiation, DIA, Exploris 480, and Trypsin/Lys-C. Cellosaurus primary page links A18945 to CBiPSC6.2/CVCL_RM92. No per-sample donor sex, age, passage, or independent culture count was asserted."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE file list has eight RAW entries and one SEARCH ZIP, all accession PXD078124. The eight distinct SDRF data files equal the RAW-name set exactly; no duplicate, missing, unmatched, or non-raw mapping."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 8 rows: four WT_IPSC and four WT_neurons; one assay and RAW file per row, eight unique source names, one cell-type factor distinguishing the two groups. Each row says biological replicate 1 and technical replicate 1; these values do not claim independent donor replication. Fraction 1 and label-free values are uniform. Project gives no sample-level replicate provenance, so inferential replicate counts remain unresolved."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked every populated biological and technical value against accession-scoped project, RAW-name labels, pinned templates, or Cellosaurus. Age, sex, passage, and disease use not available where sample-level evidence is lacking. No specific neuron subtype, donor phenotype, donor-level replication, or prep-condition assignment was added from cohort summaries."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Independent parse_sdrf validate-sdrf with ms-proteomics, human, cell-lines, dia-acquisition and --use_ols_cache_only exited 0 (one iPSC cache warning); sdrf-tools structure exited 0; score exited 0 at 95/100. Supplied same-file online sdrf-tools check exited 0 (10/10 verified); independent online retry failed only because local sandbox DNS could not resolve www.ebi.ac.uk. Reconcile MAJOR cleavage_agent_incomplete is a reader issue: direct header/row inspection shows both Trypsin and Lys-C columns in all rows."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "characteristics[biological replicate] rows 1-8",
+      "message": "The source data do not establish which runs represent independent cultures or repeat injections, so the biological replicate structure is unresolved.",
+      "evidence": "Four filenames per cell type, all biological replicate and technical replicate values are 1; PRIDE project narrative lacks sample-level replicate mapping. Correction criterion: retain neutral annotation until an accession-scoped sample sheet identifies independent cultures, then number biological and technical replicates accordingly."
+    },
+    {
+      "severity": "minor",
+      "category": "validation",
+      "location": "comment[cleavage agent details] columns 26-27, rows 1-8",
+      "message": "Reconcile reports cleavage_agent_incomplete despite both agents being present; consumers of the reconcile result may misread this SDRF.",
+      "evidence": "Each row contains adjacent NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309. The pinned reconciliation command emits MAJOR, while its CLI combines duplicate header values with a pipe. Correction criterion: update the reconcile reader to recognize both agents without changing evidence-backed SDRF values."
+    },
+    {
+      "severity": "minor",
+      "category": "validation",
+      "location": "file",
+      "message": "The local online ontology retry could not complete because DNS resolution to EBI failed.",
+      "evidence": "sdrf-tools check raised requests ConnectionError for www.ebi.ac.uk; the provided same-file online run exited 0 with 10/10 verified. Correction criterion: rerun online check in network-enabled environment if reproducibility of the reviewer check is required."
+    }
+  ]
+}

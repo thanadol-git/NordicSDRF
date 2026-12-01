@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD070849.sdrf.tsv",
+  "dataset": "PXD070849",
+  "sources": [
+    {"id": "pride-project", "kind": "repository", "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD070849", "local_copy": "annotations/evidence/PXD070849/project.json"},
+    {"id": "pride-files", "kind": "repository", "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD070849/files", "local_copy": "annotations/evidence/PXD070849/files.json"},
+    {"id": "paper", "kind": "publication", "location": "https://doi.org/10.1021/acs.jproteome.5c01067"}
+  ],
+  "claims": [
+    {"location": "source name and characteristics[biological replicate], rows 1-36", "value": "pooled human dentin split among four processing workflows", "source_ids": ["paper", "pride-project"], "evidence": "The published Methods say protein extracts from 100 caries-free permanent teeth were collected, pooled, and used in parallel unfractionated, SDS-PAGE, SCX, and high-pH reversed-phase strategies. Source names distinguish workflow aliquots of that pool."},
+    {"location": "comment[data file] and assay name, rows 1-36", "value": "36 exact RAW filenames", "source_ids": ["pride-files"], "evidence": "The accession-scoped PRIDE file list has 36 RAW entries. The builder asserts uniqueness and the DIA_Prot_50cm_ filename pattern, then emits one row per RAW entry."},
+    {"location": "comment[fractionation workflow] and factor value[fractionation workflow], rows 1-36", "value": "unfractionated, SDS-PAGE, SCX, or high-pH reversed-phase chromatography", "source_ids": ["paper", "pride-project", "pride-files"], "evidence": "The paper and project protocol define the four strategies; filenames encode EDTA, GelFrac, SCX, or HpH."},
+    {"location": "comment[proteomics data acquisition method], rows 1-36", "value": "Data-independent acquisition", "source_ids": ["paper", "pride-files"], "evidence": "The paper LC-MS/MS Methods explicitly state data-independent acquisition. All deposited RAW names begin DIA_Prot_50cm_."},
+    {"location": "comment[instrument], rows 1-36", "value": "Orbitrap Exploris 480", "source_ids": ["paper", "pride-project"], "evidence": "The paper LC-MS/MS Methods and accession-scoped project instrument term identify the Orbitrap Exploris 480."},
+    {"location": "comment[cleavage agent details], rows 1-36", "value": "trypsin", "source_ids": ["paper", "pride-project"], "evidence": "The paper describes trypsin in the in-gel digestion and LysC/trypsin digestion for SP4 peptide preparations."}
+  ],
+  "limitations": [
+    "The 100 teeth are reported as pooled; no per-donor sex, exact age, or systemic disease assignment is provided, so these columns use not available. The cohort age range is 15-25 years but cannot be assigned to this pooled source as a single age.",
+    "Fraction identifiers are sequential within each deposited workflow group, because filenames include flow-through, wash, and combined fractions. They identify distinct deposited fractions rather than claiming the original bench fraction number.",
+    "Unfractionated EDTA names _1 through _5 plus _Dentin_NoFrac are modeled as technical runs of the pooled no-fractionation aliquot; the project and paper do not give an explicit run-to-preparation table.",
+    "The DIA template validator accepts the plain ontology label Data-independent acquisition, while it rejects the equivalent NT=Data-independent acquisition;AC=PRIDE:0000450 form. The parent ms-proteomics template and online check accept the ontology term."
+  ]
+}
