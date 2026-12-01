@@ -2,9 +2,12 @@
 """Refresh the campaign numbers from PRIDE and the working tree.
 
 Reads config.yml, then for every city:
-  * pride_hits  - union of accessions returned by the PRIDE Archive v2 full-text
-                  search for each of the city's `search_terms` (written to
-                  results/pride_hits/<country>/<city>.txt as a raw candidate list)
+  * pride_hits  - country-confirmed count: keyword-search the city's `search_terms`,
+                  then keep only accessions whose PRIDE record confirms the country
+                  (same rules as build_manifest.py). Raw keyword accessions still go
+                  to results/pride_hits/<country>/<city>.txt; evidence rows update
+                  results/<country>/<city>_candidates.tsv. With --no-pride, recount
+                  from an existing candidates.tsv when present.
   * pxd_count   - lines in the curated manifest (`pxd_list`, or `lists/<country>/<city>.txt`
                   if that file exists), if the city is scoped
   * in_corpus   - manifest PXDs that already have an SDRF under datasets/ in
@@ -26,7 +29,8 @@ the per-city bar charts in status/plots/<country>.svg from those tables
 (scripts/plot_status.py).
 
     python scripts/update_status.py              # everything
-    python scripts/update_status.py --no-pride   # offline: manifests + annotations only
+    python scripts/update_status.py --no-pride   # offline: manifests + annotations;
+                                                 # also recounts pride_hits from candidates.tsv
     python scripts/update_status.py --country denmark --dry-run
     python scripts/update_status.py --no-pride --corpus github   # authoritative corpus check
 """
@@ -48,12 +52,14 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_manifest import classify, country_display_name, get_json  # noqa: E402
 from plot_status import CATEGORIES, write_plots, write_tables  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config.yml"
 README = ROOT / "README.md"
-PRIDE_SEARCH = "https://www.ebi.ac.uk/pride/ws/archive/v2/search/projects"
+PRIDE_API = "https://www.ebi.ac.uk/pride/ws/archive/v2"
+PRIDE_SEARCH = f"{PRIDE_API}/search/projects"
 PAGE_SIZE = 100
 ACCESSION_RE = re.compile(r"^(PXD|PRD|MSV|RPXD|PAD)\d+$")
 MACHINE_KEYS = ("pxd_count", "pride_hits", "in_corpus", "sandbox", "screened", "annotated", "blocked")
@@ -86,7 +92,95 @@ def pride_search(term: str, *, retries: int = 3) -> set[str]:
         page += 1
 
 
-def collect_pride_hits(country: str, slug: str, city: dict, out_dir: Path) -> int:
+def candidates_path(country: str, slug: str) -> Path:
+    return ROOT / "results" / country / f"{slug}_candidates.tsv"
+
+
+def load_candidate_rows(country: str, slug: str) -> dict[str, dict[str, str]]:
+    """accession -> {verdict, evidence, in_corpus, title} from a prior filter pass."""
+    path = candidates_path(country, slug)
+    if not path.exists():
+        return {}
+    with path.open(newline="") as fh:
+        return {
+            row["accession"]: row
+            for row in csv.DictReader(fh, delimiter="\t")
+            if row.get("accession")
+        }
+
+
+def confirmed_count_from_candidates(country: str, slug: str) -> int | None:
+    """Confirmed (non-legacy) PXD count from candidates.tsv, or None if missing."""
+    rows = load_candidate_rows(country, slug)
+    if not rows:
+        path = candidates_path(country, slug)
+        return 0 if path.exists() else None
+    return sum(1 for row in rows.values() if row.get("verdict") == "confirmed")
+
+
+def write_candidate_rows(country: str, slug: str, rows: list[tuple[str, str, str, str, str]]) -> None:
+    path = candidates_path(country, slug)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t")
+        w.writerow(["accession", "verdict", "evidence", "in_corpus", "title"])
+        w.writerows(rows)
+
+
+def country_filter_hits(
+    country: str,
+    slug: str,
+    city: dict,
+    cdata: dict,
+    accessions: set[str],
+    corpus: set[str],
+) -> int:
+    """Keep only country-confirmed PXDs; reuse/update results/.../_candidates.tsv."""
+    display = country_display_name(country, cdata)
+    country_terms = list(dict.fromkeys(
+        t for c in (cdata.get("cities") or {}).values() for t in (c.get("search_terms") or [])
+    )) or list(city.get("search_terms") or [city.get("name", slug)])
+    prior = load_candidate_rows(country, slug)
+    rows: list[tuple[str, str, str, str, str]] = []
+    confirmed = 0
+    fetched = 0
+    for acc in sorted(accessions):
+        cached = prior.get(acc)
+        if cached and cached.get("verdict") in {"confirmed", "rejected", "legacy_id"}:
+            verdict = cached["verdict"]
+            evidence = cached.get("evidence", "")
+            title = cached.get("title", "")
+            in_corp = "yes" if acc in corpus else (cached.get("in_corpus") or "")
+        else:
+            rec, _ = get_json(f"{PRIDE_API}/projects/{acc}")
+            fetched += 1
+            if not rec:
+                rows.append((acc, "error", "record fetch failed", "", ""))
+                continue
+            ok, evidence = classify(rec, country, country_terms, display_name=display)
+            legacy = not acc.startswith("PXD")
+            verdict = "legacy_id" if legacy and ok else "confirmed" if ok else "rejected"
+            title = (rec.get("title") or "")[:100]
+            in_corp = "yes" if acc in corpus else ""
+        rows.append((acc, verdict, evidence, in_corp, title))
+        if verdict == "confirmed":
+            confirmed += 1
+    write_candidate_rows(country, slug, rows)
+    reused = len(accessions) - fetched
+    print(f"    country filter: {confirmed} confirmed / {len(accessions)} raw "
+          f"(reused {reused}, fetched {fetched})")
+    return confirmed
+
+
+def collect_pride_hits(
+    country: str,
+    slug: str,
+    city: dict,
+    cdata: dict,
+    out_dir: Path,
+    corpus: set[str],
+) -> int:
+    """Keyword-search PRIDE, write raw hits, return country-confirmed count."""
     union: set[str] = set()
     for term in city.get("search_terms") or [city.get("name", slug)]:
         hits = pride_search(term)
@@ -95,7 +189,10 @@ def collect_pride_hits(country: str, slug: str, city: dict, out_dir: Path) -> in
     out = out_dir / country / f"{slug}.txt"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(sorted(union)) + ("\n" if union else ""))
-    return len(union)
+    if not union:
+        write_candidate_rows(country, slug, [])
+        return 0
+    return country_filter_hits(country, slug, city, cdata, union, corpus)
 
 
 # --------------------------------------------------------------------------- community corpus
@@ -425,6 +522,22 @@ def country_plot(country: str, cdata: dict, plots_dir: str, *, collapsed: bool =
     )
 
 
+def catan_plot(plots_dir: str) -> str:
+    """Catan-style proteomics board (listed PXD hexes + Nordic co-authorship roads)."""
+    return (
+        "### Proteomics board (Catan-style)\n\n"
+        "Nordic labs are the large hex island with co-authorship roads (width ∝ shared\n"
+        "datasets). Other regions are smaller satellite islands. Hex numbers are\n"
+        "**listed** PXDs (country proteomics footprint from the city tables), not only\n"
+        "local annotations. Not a geographic map.\n\n"
+        f"![Proteomics board: listed PXDs and Nordic co-authorship roads]"
+        f"({plots_dir}/proteomics_catan.svg)\n\n"
+        "Interactive Cursor canvas:\n"
+        "[`status/canvases/ProteomicsCatanBoard.canvas.tsx`]"
+        "(status/canvases/ProteomicsCatanBoard.canvas.tsx)."
+    )
+
+
 def overview_plot(plots_dir: str) -> str:
     """Nordic-country horizontal stacked bars, drawn by plot_status.py."""
     title = "Nordic countries — listed PXDs"
@@ -478,6 +591,11 @@ def central_asia_plot(plots_dir: str) -> str:
     return region_plot("Central Asia — listed PXDs", "central_asia.svg", plots_dir)
 
 
+def oceania_plot(plots_dir: str) -> str:
+    """Australia and Oceania region overview (horizontal bars), matching SEA/Nordic layout."""
+    return region_plot("Australia and Oceania — listed PXDs", "oceania.svg", plots_dir)
+
+
 def countries_in_region(cfg: dict, region: str) -> list[tuple[str, dict]]:
     return [(c, d) for c, d in cfg["countries"].items() if d.get("region", "nordic") == region]
 
@@ -485,7 +603,7 @@ def countries_in_region(cfg: dict, region: str) -> list[tuple[str, dict]]:
 def render_status_block(cfg: dict) -> str:
     queried = cfg.get("pride_hits_queried", "unknown date")
     intro = (f"Region overviews are shown below. Per-country city charts (Nordic, SEA, South Asia,\n"
-             f"Middle East, Central Asia) live in {MARKDOWNS_LINK} (and `status/plots/<country>.svg`).\n"
+             f"Middle East, Central Asia, Australia and Oceania) live in {MARKDOWNS_LINK} (and `status/plots/<country>.svg`).\n"
              f"A curated city's bar is its manifest (`lists/<country>/<city>.txt`),\n"
              f"split so every PXD sits in exactly one block: *Local SDRF* (a local file without a\n"
              f"blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` in\n"
@@ -494,13 +612,14 @@ def render_status_block(cfg: dict) -> str:
              f"`datasets/` — never published upstream as a draft), *In corpus* (already under\n"
              f"`datasets/`, checked against {cfg.get('corpus_source', 'the local checkout')}),\n"
              f"*Screened*, *To do*.\n"
-             f"A city without a manifest shows a dashed outline sized by its raw PRIDE full-text\n"
-             f"hit count (unioned over `search_terms` in `config.yml`, queried {queried}). *Affinity PAD*\n"
+             f"A city without a manifest shows a dashed outline sized by its country-confirmed\n"
+             f"PRIDE hit count (`search_terms` keyword union, then the same country filter as\n"
+             f"`build_manifest.py`, queried {queried}). *Affinity PAD*\n"
              f"is every public dataset in PRIDE's affinity archive, one row per technology\n"
              f"(Olink platforms, SomaScan, NULISA, Other; `affinity_pad/<platform>.txt`, rebuilt by\n"
              f"`python scripts/build_pad_manifest.py`). Regional search terms live in\n"
              f"`criteria/sea_cities.md`, `criteria/south_asia_cities.md`, `criteria/middleeast_cities.md`,\n"
-             f"`criteria/central_asia_cities.md` / `config.yml`.\n"
+             f"`criteria/central_asia_cities.md`, `criteria/australia_oceania_cities.md` / `config.yml`.\n"
              f"*To do* is ready for annotation; *Blocked* PXDs need missing metadata before a sandbox or datasets PR.\n"
              f"The numbers behind each chart are in `tables/<country>.tsv`. Regenerate with\n"
              f"`python scripts/update_status.py`; redraw the charts alone from `tables/` with\n"
@@ -510,9 +629,10 @@ def render_status_block(cfg: dict) -> str:
     south_asia = countries_in_region(cfg, "south_asia")
     middle_east = countries_in_region(cfg, "middle_east")
     central_asia = countries_in_region(cfg, "central_asia")
+    oceania = countries_in_region(cfg, "oceania")
     # Per-country charts stay in status/markdowns/ + status/plots/; README only
-    # shows region overviews (with a link to those pages).
-    parts = [intro, overview_plot("status/plots")]
+    # shows Catan + region overviews (with a link to those pages).
+    parts = [intro, catan_plot("status/plots"), overview_plot("status/plots")]
     if sea:
         parts.append(sea_plot("status/plots"))
     if south_asia:
@@ -521,6 +641,8 @@ def render_status_block(cfg: dict) -> str:
         parts.append(middle_east_plot("status/plots"))
     if central_asia:
         parts.append(central_asia_plot("status/plots"))
+    if oceania:
+        parts.append(oceania_plot("status/plots"))
     for c, d in affinity:
         # Affinity is a single multi-row chart; keep it open with a link under the image.
         title = f"{display_name(c, d)} — {human_status(d.get('status'))}"
@@ -598,6 +720,10 @@ def write_status_pages(cfg: dict, dry_run: bool) -> None:
         cfg, pages_dir, region="central_asia", filename="central_asia.md",
         heading="Central Asia", plot_md=central_asia_plot("../plots"),
     )
+    write_region_index_page(
+        cfg, pages_dir, region="oceania", filename="oceania.md",
+        heading="Australia and Oceania", plot_md=oceania_plot("../plots"),
+    )
 
 
 # --------------------------------------------------------------------------- main
@@ -646,9 +772,16 @@ def main() -> None:
             elif not city.get("pxd_list"):
                 discovered_lists[(country, slug)] = path
                 city["pxd_list"] = path
-            if not args.no_pride and cdata.get("pride_search", True):
-                print(f"  {city.get('name', slug)} — PRIDE search")
-                n["pride_hits"] = collect_pride_hits(country, slug, city, ROOT / args.hits_dir)
+            if cdata.get("pride_search", True):
+                if not args.no_pride:
+                    print(f"  {city.get('name', slug)} — PRIDE search + country filter")
+                    n["pride_hits"] = collect_pride_hits(
+                        country, slug, city, cdata, ROOT / args.hits_dir, corpus
+                    )
+                else:
+                    conf = confirmed_count_from_candidates(country, slug)
+                    if conf is not None:
+                        n["pride_hits"] = conf
             numbers[(country, slug)] = n
             city.update(n)
             listed += n.get("pxd_count") or 0
@@ -678,7 +811,8 @@ def main() -> None:
     write_tables(cfg, breakdowns)
     write_plots()
     print(f"\nupdated {CONFIG.name}, README.md status block, status/markdowns/, tables/, "
-          f"status/plots/overview.svg + sea.svg + south_asia.svg + middle_east.svg + central_asia.svg + per-country charts"
+          f"status/plots/proteomics_catan.svg + overview.svg + sea.svg + south_asia.svg + "
+          f"middle_east.svg + central_asia.svg + oceania.svg + per-country charts"
           + ("" if args.no_pride else f", raw candidate lists in {args.hits_dir}/"))
 
 if __name__ == "__main__":

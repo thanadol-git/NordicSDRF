@@ -17,6 +17,8 @@ Two steps, both defined here so the table format lives in one place:
        status/plots/south_asia.svg   horizontal stacked bar per South Asia country
        status/plots/middle_east.svg  horizontal stacked bar per Middle East country
        status/plots/central_asia.svg horizontal stacked bar per Central Asia country
+       status/plots/oceania.svg      horizontal stacked bar per Australia/Oceania country
+       status/plots/proteomics_catan.svg  Catan board (via plot_catan.py)
      Stdlib only.
 
     python scripts/plot_status.py                    # redraw region overviews + country charts
@@ -49,7 +51,7 @@ CATEGORIES = [
     ("screened", "Screened", "#c98500", "#c98500"),
     ("todo", "To do", "#8a8983", "#6b6a65"),
 ]
-UNCURATED_LABEL = "PRIDE hits, not curated yet"
+UNCURATED_LABEL = "country-confirmed PRIDE hits, not curated yet"
 
 # Layout, in px (horizontal per-city charts).
 WIDTH = 860
@@ -85,7 +87,7 @@ def human_status(status: str | None) -> str:
 
 
 def country_region(cdata: dict | None = None, row: dict | None = None) -> str:
-    """Campaign region: nordic | sea | south_asia | middle_east | central_asia | affinity (default nordic)."""
+    """Campaign region: nordic | sea | south_asia | middle_east | central_asia | oceania | affinity (default nordic)."""
     if cdata and cdata.get("region"):
         return cdata["region"]
     if row and row.get("region"):
@@ -148,10 +150,17 @@ def cell(row: dict, key: str) -> int | None:
 
 # --------------------------------------------------------------------------- plots
 def bar_total(city: dict) -> tuple[int, bool]:
-    """(bar length in PXDs, curated?) — the manifest if there is one, else raw PRIDE hits."""
+    """(bar length in PXDs, curated?) — the manifest if it has PXDs, else confirmed PRIDE hits.
+
+    An empty curated row (all category counts 0, including an empty
+    `lists/<country>/<city>.txt`) falls back to the dashed country-confirmed
+    PRIDE-hits outline so newly scoped cities still show scale on the charts.
+    """
     cats = [cell(city, k) for k, *_ in CATEGORIES]
     if any(v is not None for v in cats):
-        return sum(v or 0 for v in cats), True
+        total = sum(v or 0 for v in cats)
+        if total > 0:
+            return total, True
     return cell(city, "pride_hits") or 0, False
 
 
@@ -272,7 +281,7 @@ def region_overview_svg(
         totals = country_category_totals(cities)
         series.append({
             "city": country.get("name") or country["country"].title(),
-            "pride_hits": "",
+            "pride_hits": str(sum(cell(c, "pride_hits") or 0 for c in cities)),
             "listed": str(sum(totals.values())),
             **{k: str(totals[k]) for k, *_ in CATEGORIES},
         })
@@ -308,11 +317,18 @@ def region_overview_svg(
         ty = y + BAR_H / 2 + 4
         cname = escape(country_row["city"])
         out.append(f'<text class="city" x="12" y="{ty}">{cname}</text>')
-        total, _ = bar_total(country_row)
+        total, curated = bar_total(country_row)
         widths = row_widths(country_row, px_per_pxd)
         x = name_w
-        if total == 0:
-            out.append(f'<text class="total" x="{x + 6:.1f}" y="{ty}">0 listed</text>')
+        if not curated:
+            w = widths[0] if widths else 0
+            if total:
+                out.append(
+                    f'<rect class="uncurated" fill="none" stroke="#8a8983" x="{x}" y="{y + 0.75}" '
+                    f'width="{max(w, 2):.1f}" height="{BAR_H - 1.5}" rx="3">'
+                    f'<title>{cname} · {UNCURATED_LABEL}: {total}</title></rect>'
+                )
+            out.append(f'<text class="total" x="{x + w + 6:.1f}" y="{ty}">{total} PRIDE hits</text>')
             continue
         for (key, label, light, _), w in zip(CATEGORIES, widths):
             n = cell(country_row, key) or 0
@@ -383,17 +399,30 @@ def central_asia_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
     )
 
 
+def oceania_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
+    """Australia and Oceania region overview (horizontal bars), matching Nordic/SEA style."""
+    return region_overview_svg(
+        rows,
+        region="oceania",
+        title="Australia and Oceania — listed PXDs",
+        aria_label="Australia and Oceania SDRF progress by country",
+    )
+
+
 REGION_OVERVIEWS = (
     ("nordic", "overview.svg", overview_svg),
     ("sea", "sea.svg", sea_overview_svg),
     ("south_asia", "south_asia.svg", south_asia_overview_svg),
     ("middle_east", "middle_east.svg", middle_east_overview_svg),
     ("central_asia", "central_asia.svg", central_asia_overview_svg),
+    ("oceania", "oceania.svg", oceania_overview_svg),
 )
 
 
 def write_plots(countries: list[str] | None = None) -> list[Path]:
-    """tables/*.tsv -> region overviews + per-country charts (all regions)."""
+    """tables/*.tsv -> region overviews + per-country charts + Catan board."""
+    from plot_catan import write_catan_plot  # local import avoids a cycle with update_status
+
     PLOT_DIR.mkdir(parents=True, exist_ok=True)
     written = []
     all_rows = read_tables()
@@ -407,7 +436,11 @@ def write_plots(countries: list[str] | None = None) -> list[Path]:
         path = PLOT_DIR / f"{country['country']}.svg"
         path.write_text(country_svg(country, cities))
         written.append(path)
+
+    written.append(write_catan_plot())
     return written
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--country", action="append", help="limit to one or more countries (repeatable)")

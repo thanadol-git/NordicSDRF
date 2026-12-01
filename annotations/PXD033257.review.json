@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD033257.sdrf.tsv",
+  "artifact_sha256": "0ef7e15372e0ce4e553d9588cd269b74eb701b805d15ffe65be45ea72573638e",
+  "verdict": "PASS",
+  "summary": "Independent adversarial review of the PXD033257 SDRF (MCF-7 treated with SIMR_3058, SIMR_3066 or DMSO; 29 Bruker timsTOF DDA label-free runs) found no blocker or important issues. All 29 deposited .d runs map one-to-one to SDRF rows, every controlled term resolves, and every nontrivial value traces to PRIDE, the deposited MaxQuant output, raw-file metadata or Cellosaurus. Five minor findings remain (disease term less specific than the Cellosaurus NCIt mapping allows, cell type left 'not available' although PRIDE declares epithelial cell, dissociation term generic CID, optional developmental stage absent, non-conventional source names).",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh subagent context dispatched by the caller with only the original request, SDRF, evidence manifest, validation output and spec root; no producer transcript, reasoning or verdict was read. Zip central directories and the PRIDE project record were re-fetched independently."
+  },
+  "evidence_manifest": "annotations/PXD033257.evidence.json",
+  "confidence": 0.85,
+  "coverage": {
+    "deposited_runs": 29,
+    "annotated_runs": 29,
+    "matched_runs": 29,
+    "fraction": 1.0,
+    "missing": [],
+    "invented": []
+  },
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived independently from templates.yaml: ms-proteomics 1.1.0 (technology) + human 1.1.0 (sample) + cell-lines 1.1.0 (experiment; requires technology + sample layers). DDA acquisition, so dia-acquisition does not apply; no clinical cohort, so clinical/oncology-metadata do not apply. SDRF declares exactly these three, v1.1.0. All required columns present (source name, organism, organism part, biological replicate, disease, cell line, cellosaurus accession, assay name, technology type, technical replicate, data file, instrument, cleavage agent, label, fraction identifier, acquisition method, factor value). sdrf-tools structure: column order and template declaration consistent. Reserved words ('not available') only in columns that allow them (cell type, passage number, sample storage temperature). source name + assay name unique; 29 rows x 43 columns, no empty cells or trailing whitespace (validator). Modification strings use NT/AC/TA|PP/MT syntax."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 16/16 accession-bearing terms verified, 0 hallucinated/label mismatch/wrong ontology/UNIMOD swaps. Free-text controlled values resolved by exact OLS lookup: MONDO:0006256 invasive breast carcinoma (not obsolete), UBERON:0000310 breast, UBERON:0000175 pleural effusion, HANCESTRO:0005 European ancestry, NCIT:C185409 Dulbecco's Modified Eagle Medium, NCIT:C437 Dimethyl Sulfoxide, PATO:0000383 female; 'cell line' and 'proteomic profiling by mass spectrometry' are from the template value lists; CVCL_0031 = MCF-7 in the Cellosaurus record. SIMR_3058/SIMR_3066 have no NCIT/EFO term (validator warning-level only; correctly not forced onto a wrong term). Disease specificity noted as a minor finding (MONDO:0004953 carries the exact NCIT:C4194 xref)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE record re-fetched (accession/title PXD033257 match): MCF-7, DMEM+10% FBS, DTT 1 mM, IAA 5.5 mM, Lys-C then trypsin, timsTOF (MS:1003229), DDA with MS/MS switching, label free, precursor tolerance 20 ppm. Abstract (PMID 35728772): compound-treated vs DMSO-treated control MCF-7. MaxQuant summary.txt (both searches): Trypsin/P;LysC/P, fixed Carbamidomethyl (C), variable Oxidation (M);Acetyl (Protein N-term), multiplicity 1; SDRF correctly follows the deposited search over the PRIDE prose that calls N-term acetylation fixed. parameters.txt: MS/MS tol. (TOF) 40 ppm, MaxQuant 1.6.17.0. Raw metadata: configuration.hss 'timsTOF SN:1844426.00196', collision-cell CID parameters, SampleInfo.xml SampleID 3066_1-01 Position 19 Volume 10. Cellosaurus CVCL_0031: OX 9606, SX Female, AG 69Y, Population Caucasian, derived from metastatic pleural effusion, DI NCIt C4194, CA cancer cell line. Donor-level values (age, sex, ancestry) are cell-line attributes applied uniformly, not inferred from cohort summaries."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Central directories of SIMR_3058_raw_files.zip and SIMR_3066_raw_files.zip re-read independently by HTTP range requests (no archive download); listing byte-identical to the producer's ziplist.txt. 29 unique .d directories (9 x 3058_*, 10 x 3066_*, 10 x CR*); the 10 CR*.d runs appear in both archives with identical names and identical analysis.baf sizes, i.e. the same acquisitions. audit-existing coverage: 29 deposited, 29 annotated, 29 matched, 0 missing, 0 invented; no duplicate comment[data file]. 3058_5-02 (run 1818) is absent from the archive and from the MaxQuant summary (A1-A9). Referencing the .d folder name follows spec README (Bruker .d is a single logical entity). All files are vendor raw (.baf-based .d), no peak lists."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 3 conditions (SIMR_3058, SIMR_3066, DMSO vehicle control) x 5 samples = 15 source names; each sample injected twice (-01/-02, same autosampler position in run name) = technical replicates 1/2, except SIMR_3058 sample 5 with one injection -> 9 + 10 + 10 = 29 runs, matching convert-openms (9/10/10) and MaxQuant experiments A1-A9, B1-B10, C1-C10. factor value[treatment] equals characteristics[treatment] on every row. Label free, fraction 1 throughout (single-shot injections). Controls shared between the two MaxQuant searches are annotated once, which is correct for a single SDRF. Independence of the 5 biological replicates is not stated in available text; the manifest records this limitation and integer numbering is the conventional representation."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every non-reserved value traced to a cited source (manifest-coverage: all 29 valued columns covered; claims re-opened and checked). No unsupported specificity: generic timsTOF kept instead of guessing Pro/fleX from serial; dose, exposure time, passage and storage temperature left 'not available' because only the abstract is open; SIMR compounds not mapped to an unrelated ontology term; N-term acetyl recorded as variable per search output. Omitted material evidence found only at minor level: PRIDE organismParts lists CL:0000066 epithelial cell (cell type left 'not available'); developmental stage 'adult' derivable from AG 69Y (optional column)."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run by reviewer on sha256 0ef7e153...638e: `parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines` exit 0 (2 warnings: SIMR_3058/SIMR_3066 not in ncit;efo); `sdrf-tools check` exit 0 CLEAN 16/16; `sdrf-tools score` exit 0, 99/100; `sdrf-tools structure` exit 0; `sdrf-tools schema-check` on evidence manifest valid; `sdrf-tools manifest-coverage` all 29 columns covered; `sdrf-tools audit-existing --runs <independent zip listing>` coverage 29/29. Producer's convert-openms run (exit 0) also consistent."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology_specificity",
+      "location": "characteristics[disease], rows 1-29",
+      "message": "'invasive breast carcinoma' (MONDO:0006256, xref NCIT:C9245) is a parent of the term Cellosaurus actually cites. The manifest's statement that NCIt C4194 'maps to' MONDO:0006256 is inaccurate.",
+      "evidence": "Cellosaurus CVCL_0031 DI: NCIt C4194 'Invasive breast carcinoma of no special type'. OLS: MONDO:0004953 'invasive ductal breast carcinoma' carries database_cross_reference NCIT:C4194 and synonym 'invasive ductal carcinoma, NST'. Correction: use 'invasive ductal breast carcinoma' (MONDO:0004953) or keep the parent and fix the manifest claim."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[cell type], rows 1-29",
+      "message": "Cell type is 'not available' although the deposit declares epithelial cells.",
+      "evidence": "PRIDE project record organismParts: CL:0000066 'Epithelial cell' (plus BTO:0000214 cell culture). Column is recommended, so the reserved word is valid. Correction: 'epithelial cell' (CL:0000066), citing the PRIDE record."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology_specificity",
+      "location": "comment[dissociation method], rows 1-29",
+      "message": "Generic 'collision-induced dissociation' (MS:1000133) is used; Q-TOF collision-cell fragmentation is beam-type CID (MS:1000422).",
+      "evidence": "Raw method microTOFQImpacTemAcquisition.method sets collision-cell parameters (CollisionCell_Lens, CIDEnergyCollision, Collision_Bias_Set). MS:1000133 is a correct superclass and is common for Bruker SDRFs; MS:1000422 would be more specific."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file (characteristics[developmental stage] absent)",
+      "message": "Optional cell-lines column developmental stage is absent; 'adult' is derivable from the donor age.",
+      "evidence": "sdrf-tools score lists it as the only completeness gap; Cellosaurus AG 69Y."
+    },
+    {
+      "severity": "minor",
+      "category": "convention",
+      "location": "source name, rows 1-29",
+      "message": "Source names ('MCF-7 SIMR_3058 1', 'MCF-7 DMSO 1') do not follow the <ACCESSION>-Sample-<n> convention.",
+      "evidence": "sdrf-tools audit-existing finding source_name_convention (minor). Names are unique per biological sample, so the spec rule is met."
+    }
+  ]
+}

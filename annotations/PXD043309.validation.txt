@@ -1,0 +1,47 @@
+$ parse_sdrf validate-sdrf -s PXD043309.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: MGB4 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: doxorubicin and MGB4 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure PXD043309.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ (in scratch openms/) parse_sdrf convert-openms -s PXD043309.sdrf.tsv -t2
+PROCESSING: PXD043309.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[passage number]', 'characteristics[culture medium]', 'characteristics[sample storage temperature]']
+Conditions (4): dict_keys(['control', 'MGB4', 'doxorubicin', 'doxorubicin and MGB4'])
+Files per condition: dict_values([3, 3, 3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+WARNING: "No sample number identifier" occurred 24 times.
+SUCCESS (WARNINGS=2): PXD043309.sdrf.tsv
+exit code: 0
+=== Round 2 (cleavage agent order changed to Trypsin, Lys-C so convert-openms takes trypsin) ===
+$ parse_sdrf validate-sdrf -s PXD043309.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: MGB4 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: doxorubicin and MGB4 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure PXD043309.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ (in scratch openms/) parse_sdrf convert-openms -s PXD043309.sdrf.tsv -t2
+PROCESSING: PXD043309.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[passage number]', 'characteristics[culture medium]', 'characteristics[sample storage temperature]']
+Conditions (4): dict_keys(['control', 'MGB4', 'doxorubicin', 'doxorubicin and MGB4'])
+Files per condition: dict_values([3, 3, 3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+WARNING: "No sample number identifier" occurred 24 times.
+SUCCESS (WARNINGS=2): PXD043309.sdrf.tsv
+exit code: 0
+$ sdrf-tools reconcile PXD043309.sdrf.tsv --record evidence/pride.json --accession PXD043309
+PXD043309: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Lys-C' but the record's digest names Trypsin
+exit code: 1
+NOTE: the protocol text reads '1 µg of lysyl-endopeptidase LysC (1:100, w/w) was added ... before digesting with 1 µg trypsin'; the cleavage_agent_contradicted finding is a keyword-matching false positive and the value is kept.

@@ -51,7 +51,7 @@ NordicSDRF/
 ├── affinity_pad/              # all public PRIDE affinity-archive PADs, one list per technology
 │   └── <platform>.txt          #   (Olink platforms, somascan, nulisa, other) — build_pad_manifest.py
 ├── results/                   # sdrf-metascreen output, resumable TSV + .log per city
-│   ├── pride_hits/<country>/<city>.txt   # raw PRIDE keyword candidates (update_status.py)
+│   ├── pride_hits/<country>/<city>.txt   # raw PRIDE keyword hits; pride_hits count is country-filtered
 │   ├── logs/                  # headless annotation traces (gitignored)
 │   └── sweden/
 │       ├── <city>_screen.tsv
@@ -72,7 +72,8 @@ NordicSDRF/
 │   ├── plots/south_asia.svg    # horizontal stacked bar per South Asia country
 │   ├── plots/middle_east.svg   # horizontal stacked bar per Middle East country
 │   ├── plots/central_asia.svg  # horizontal stacked bar per Central Asia country
-│   ├── plots/<country>.svg     # per-country city charts (Nordic / SEA / South Asia / Middle East / Central Asia / Affinity)
+│   ├── plots/oceania.svg       # horizontal stacked bar per Australia/Oceania country
+│   ├── plots/<country>.svg     # per-country city charts (Nordic / SEA / South Asia / Middle East / Central Asia / Oceania / Affinity)
 │   └── plots/authorship.svg    # who-publishes-with-whom network across all manifests
 ├── criteria/
 │   ├── nordic_cities.md        # cities × institutions × search terms × rough PRIDE hit counts, all 5 countries
@@ -80,7 +81,8 @@ NordicSDRF/
 │   ├── sea_cities.md           # SEA country/city inventory (now also in config.yml, region: sea)
 │   ├── south_asia_cities.md    # South Asia inventory (also in config.yml, region: south_asia)
 │   ├── middleeast_cities.md    # Middle East inventory (also in config.yml, region: middle_east)
-│   └── central_asia_cities.md  # Central Asia inventory (also in config.yml, region: central_asia)
+│   ├── central_asia_cities.md  # Central Asia inventory (also in config.yml, region: central_asia)
+│   └── australia_oceania_cities.md  # Australia / Oceania inventory (also in config.yml, region: oceania)
 ├── docs/
 │   └── workflow.md             # local GPU, Codex, Claude, Slurm, how to watch a run
 └── scripts/
@@ -118,7 +120,7 @@ trace, or refresh the numbers from files on this machine (no tokens), see
 
 <!-- status:begin -->
 Region overviews are shown below. Per-country city charts (Nordic, SEA, South Asia,
-Middle East, Central Asia) live in [Country status pages](status/markdowns/) (and `status/plots/<country>.svg`).
+Middle East, Central Asia, Australia and Oceania) live in [Country status pages](status/markdowns/) (and `status/plots/<country>.svg`).
 A curated city's bar is its manifest (`lists/<country>/<city>.txt`),
 split so every PXD sits in exactly one block: *Local SDRF* (a local file without a
 blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` in
@@ -127,17 +129,30 @@ blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` i
 `datasets/` — never published upstream as a draft), *In corpus* (already under
 `datasets/`, checked against GitHub bigbio/sdrf-annotated-datasets (2026-12-01)),
 *Screened*, *To do*.
-A city without a manifest shows a dashed outline sized by its raw PRIDE full-text
-hit count (unioned over `search_terms` in `config.yml`, queried 2026-11-27). *Affinity PAD*
+A city without a manifest shows a dashed outline sized by its country-confirmed
+PRIDE hit count (`search_terms` keyword union, then the same country filter as
+`build_manifest.py`, queried 2026-11-30). *Affinity PAD*
 is every public dataset in PRIDE's affinity archive, one row per technology
 (Olink platforms, SomaScan, NULISA, Other; `affinity_pad/<platform>.txt`, rebuilt by
 `python scripts/build_pad_manifest.py`). Regional search terms live in
 `criteria/sea_cities.md`, `criteria/south_asia_cities.md`, `criteria/middleeast_cities.md`,
-`criteria/central_asia_cities.md` / `config.yml`.
+`criteria/central_asia_cities.md`, `criteria/australia_oceania_cities.md` / `config.yml`.
 *To do* is ready for annotation; *Blocked* PXDs need missing metadata before a sandbox or datasets PR.
 The numbers behind each chart are in `tables/<country>.tsv`. Regenerate with
 `python scripts/update_status.py`; redraw the charts alone from `tables/` with
 `python scripts/plot_status.py`.
+
+### Proteomics board (Catan-style)
+
+Nordic labs are the large hex island with co-authorship roads (width ∝ shared
+datasets). Other regions are smaller satellite islands. Hex numbers are
+**listed** PXDs (country proteomics footprint from the city tables), not only
+local annotations. Not a geographic map.
+
+![Proteomics board: listed PXDs and Nordic co-authorship roads](status/plots/proteomics_catan.svg)
+
+Interactive Cursor canvas:
+[`status/canvases/ProteomicsCatanBoard.canvas.tsx`](status/canvases/ProteomicsCatanBoard.canvas.tsx).
 
 ### Nordic countries — listed PXDs
 
@@ -166,6 +181,12 @@ Per-country pages: [Country status pages](status/markdowns/)
 ### Central Asia — listed PXDs
 
 ![Central Asia — listed PXDs: SDRF progress by country](status/plots/central_asia.svg)
+
+Per-country pages: [Country status pages](status/markdowns/)
+
+### Australia and Oceania — listed PXDs
+
+![Australia and Oceania — listed PXDs: SDRF progress by country](status/plots/oceania.svg)
 
 Per-country pages: [Country status pages](status/markdowns/)
 

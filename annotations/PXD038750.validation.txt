@@ -1,0 +1,73 @@
+## Round 1 (scratchpad build, with characteristics[individual]=donor 1)
+$ parse_sdrf validate-sdrf -s PXD038750.sdrf.tsv -t human@1.1.0 -t ms-proteomics@1.1.0
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 790, in main
+    cli()
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 302, in validate_sdrf
+    errors.extend(validator.validate(sdrf_df, template, use_ols_cache_only, skip_ontology=skip_ontology))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/sdrf/schemas/validator.py", line 214, in validate
+    raise ValueError(f"Schema '{schema_name}' not found in registry")
+ValueError: Schema 'human@1.1.0' not found in registry
+exit code: 1
+$ sdrf-tools structure PXD038750.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -s PXD038750.sdrf.tsv -t2
+PROCESSING: ../PXD038750.sdrf.tsv
+Factor columns: ['factor value[extraction method]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (2): dict_keys(['methanol:chloroform extraction', 'methanol precipitation'])
+Files per condition: dict_values([3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+WARNING: "No sample number identifier" occurred 12 times.
+SUCCESS (WARNINGS=2): ../PXD038750.sdrf.tsv
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD038750.sdrf.tsv -t human -t ms-proteomics
+ERROR: Value 'donor 1' does not match required pattern
+There were validation errors.
+exit code: 1
+
+## Round 2 (characteristics[individual] removed) — final
+$ parse_sdrf validate-sdrf -s PXD038750.sdrf.tsv -t human -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+$ sdrf-tools structure PXD038750.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -s PXD038750.sdrf.tsv -t2
+PROCESSING: ../PXD038750.sdrf.tsv
+Factor columns: ['factor value[extraction method]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]']
+Conditions (2): dict_keys(['methanol:chloroform extraction', 'methanol precipitation'])
+Files per condition: dict_values([3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+WARNING: "No sample number identifier" occurred 12 times.
+SUCCESS (WARNINGS=2): ../PXD038750.sdrf.tsv
+exit code: 0
+## Final file in annotations/
+$ parse_sdrf validate-sdrf -s PXD038750.sdrf.tsv -t human -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
