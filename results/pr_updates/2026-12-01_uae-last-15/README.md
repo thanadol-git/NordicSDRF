@@ -44,6 +44,15 @@ preserved under `annotations/evidence/PXD051730/` and
 key. Public PRIDE project and file APIs are accessible with an approved
 network command.
 
+The seven pending accessions now have accession-checked PRIDE project and
+deposited-file inventories. Their remaining source gaps are recorded per row
+in `results/uae/last15_source_audit.tsv`. Published papers establish DIA for
+`PXD071424` and the Pos/Neg differentiation contrast for `PXD078584`, but
+do not map every deposited run to the study groups. `PXD079661` filenames
+encode tissue and treatment, while its accession lists software in the
+instrument field and does not specify the acquisition method. These records
+are still pending rather than approved SDRFs.
+
 The title of `PXD078124` mentions metabolomics, but its [indexed project
 abstract](https://www.omicsdi.org/dataset/pride/PXD078124) describes paired
 proteomic and metabolomic analysis. The deposited proteomics RAW files were
