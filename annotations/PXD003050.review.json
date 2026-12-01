@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD003050.sdrf.tsv",
+  "artifact_sha256": "d5c491d7c9756f6afbffad6cf233e53e65a043fbf9381292dc5a5a041b4ae735",
+  "verdict": "PASS",
+  "summary": "Independent accession-scoped review found no blocking or important issues. The offline validator warns that Wistar is absent from its local NCBITaxon cache, although the active vertebrates template lists Wistar and the publication explicitly identifies Wistar rats.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": "annotations/PXD003050.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and active base/sample-metadata/ms-proteomics/vertebrates v1.1.0 YAML. All 12 rows have 30 cells, required columns and two template declarations; no empty cells, whitespace, or duplicate source+assay pairs. Official combined and individual template validators passed with only Wistar cache warning."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official cached ontology validation accepted all annotated controlled fields except Wistar cache warning. Wistar is explicitly listed in vertebrates v1.1.0 template examples and in publication section 2.3. Offline sdrf-tools check reports zero hallucinated terms, label mismatches, wrong ontology terms, or UNIMOD swaps. Structured accessions and labels for DDA, TripleTOF 5600, trypsin, CID, Carbamidomethyl C fixed, and Oxidation M variable are consistent with template and source."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-matching PRIDE project JSON, PRIDE file list (all projectAccessions PXD003050), and PMC5397609 XML (article title and PXD003050 occurrence checked). Project sample protocol gives 5/12-day cultured Sertoli cells in triplicates and fractionation. Paper sections 2.3-2.6 and 2.8 corroborate Wistar, testis-derived Sertoli cells, NE-PER separation, trypsin, TripleTOF 5600 IDA/CID and search settings."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 12 deposited PRIDE RAW-category mzML filenames for PXD003050 appear once each in comment[data file]; no missing, duplicate, unmatched, or SEARCH pep.xml files."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Twelve assays form 2 source ages x 3 culture replicates x 2 cellular fractions. Six source names each have one nucleus and one cytoplasm assay; fractions are 1 and 2 consistently, technical replicate is 1, biological replicate matches filename suffix, and factor values match age/fraction filenames."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked every unique nontrivial value against cited PRIDE protocol, accession-bound filenames, publication, and active templates. No age-specific disease, precise developmental-stage ontology, or ambiguous lysine modification was invented; developmental stage uses allowed not available and disease uses allowed not applicable."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only exited 0 with Wistar warning; individual template runs yielded the same pass/warning; sdrf-tools check --offline reported CLEAN, zero hallucinations or mismatches; sdrf-tools score returned 89/100. Online sdrf-tools check could not reach OLS due sandbox DNS, so the offline mode was used."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology_cache",
+      "location": "characteristics[strain or breed], rows 1-12",
+      "message": "The official offline validator warns that Wistar is absent from its NCBITaxon cache.",
+      "evidence": "The active vertebrates template explicitly lists Wistar as a strain example, and publication section 2.3 names Wistar rats. No SDRF correction is needed; update cache if warning-free validation is required."
+    }
+  ]
+}

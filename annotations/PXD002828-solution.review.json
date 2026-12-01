@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD002828-solution.sdrf.tsv",
+  "artifact_sha256": "0f7645d7a68ebc52c825ab848e5985c55df4d9e5d38bc107ea5cb326e6969fed",
+  "verdict": "PASS",
+  "summary": "Independent review of the declared two-file in-solution subset found no blocking or important issue.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent reviewer; no producer transcript or reasoning read"
+  },
+  "evidence_manifest": "annotations/PXD002828-solution.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Compared header and values with TERMS.tsv and base, sample-metadata, ms-proteomics 1.1.0, and invertebrates 1.1.0 YAML. Two rows have 28 filled columns, unique source/assay/file names, two declared active templates; official validator passed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "NCBI Taxonomy 63366 and PRIDE project organism list support species A; PRIDE project organism list supports NCBI 63367 species B. PRIDE BTO:0000863 supports midgut; EFO adult term is documented by EMBL-EBI BioSamples; MS/PRIDE/UNIMOD accessions and labels are consistent with template and source methods. Offline sdrf-tools check found zero hallucinations or mismatches; four values were not in its local cache."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened PRIDE PXD002828 project record and published article https://link.springer.com/article/10.1186/s12864-018-4729-3 (Methods lines 211, 221-237): 100 midguts per species, adult sugar-fed mosquitoes, separate in-solution digestion, LTQ XL top-seven DDA with CID, trypsin, carbamidomethyl C, oxidation M, and 5000 ppm/2 Da search tolerances."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE files.json has 102 records, all projectAccessions PXD002828; 51 distinct RAW filenames. The declared subset maps to exactly one SpeciesA.raw and one SpeciesB.raw, both categorized RAW; neither repeats. Other 49 RAW files are outside the explicitly declared subset."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Two rows represent one pooled midgut sample and one assay each for species A and B; biological and technical replicate indexes are 1 within each species, fraction identifier 1, both label free. Species is the only factor and is not internally confounded by annotated acquisition parameters."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked all annotated values against PRIDE protocol and article. No donor-level attributes, sex, gel-band mapping, or ambiguous SpeciesA1 replicate were asserted. The evidence manifest explicitly limits scope to SpeciesA.raw and SpeciesB.raw."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t invertebrates --use_ols_cache_only: Everything seems to be fine; sdrf-tools check --offline: CLEAN (2/6 terms cache verified); sdrf-tools score: 100/100. Online sdrf-tools check could not run because sandbox DNS could not resolve www.ebi.ac.uk; web/PRIDE evidence supplied independent term checks."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "scope",
+      "location": "annotations/PXD002828-solution.sdrf.tsv (file level)",
+      "message": "The artifact covers only the two stated in-solution RAW files, while the PRIDE record contains 51 RAW files.",
+      "evidence": "Evidence manifest limitations document exclusion of SpeciesA1.raw and 48 SpeciesMA/MB gel-run files. Retain the explicit subset designation when sharing or contributing this SDRF; annotate other files separately if full-deposit coverage is required.",
+      "correction_criterion": "No change needed for this declared subset; full-deposit claim would require separately evidenced additional rows."
+    }
+  ]
+}
