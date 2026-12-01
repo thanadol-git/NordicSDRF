@@ -1,0 +1,35 @@
+---
+description: Status refresh, tables, charts, and Catan board regeneration
+globs: scripts/{update_status,plot_status,plot_catan,plot_authorship}.py,tables/**,status/**,README.md,config.yml
+alwaysApply: false
+---
+
+# Status and plots
+
+`config.yml` + `lists/` + `annotations/` are inputs. Numbers and charts are
+generated — don't hand-edit `tables/*.tsv` or `status/plots/*.svg` expecting
+them to stick.
+
+## Refresh
+
+```bash
+python3 scripts/update_status.py --no-pride --corpus github   # full refresh
+python3 scripts/plot_status.py                               # charts + Catan from tables/
+python3 scripts/plot_catan.py                                # Catan only
+```
+
+`update_status.py` rewrites the README block between `<!-- status:begin -->`
+and `<!-- status:end -->`, including the Catan section. Put lasting README
+prose **outside** those markers.
+
+## Layout
+
+| Path | Role |
+|---|---|
+| `tables/countries.tsv`, `tables/<country>.tsv` | Numbers for plots |
+| `status/plots/*.svg` | Region + per-country bars; `proteomics_catan.svg` |
+| `status/markdowns/` | Per-country pages |
+| `scripts/plot_catan.py` | Catan board (called from `write_plots`) |
+
+Catan hex numbers = **listed** PXDs (country footprint), not only local annotations.
+Roads = Nordic co-authorship from `tables/authorship_*.tsv`.

@@ -1,0 +1,30 @@
+---
+description: NordicSDRF campaign tracker — role, repos, and hard don'ts
+alwaysApply: true
+---
+
+# NordicSDRF core
+
+This repo is a **campaign tracker**, not an annotation engine. Screening,
+annotate, validate, review, and contribute live in sibling `../sdrf-skills`.
+Finished SDRFs go upstream to `bigbio/sdrf-annotated-datasets` via `sdrf-contribute`.
+
+## Session repos
+
+Attach: `NordicSDRF`, `sdrf-skills`, `bigbio/sdrf-annotated-datasets`.
+Do **not** also attach the fork `thanadol-git/sdrf-annotated-datasets` (name collision).
+
+## Python
+
+- Prefer `python3` or `.venv/bin/python` / `../sdrf-skills/.venv/bin/python`
+- Run scripts from repo root: `python3 scripts/<name>.py`
+- Tracker needs PyYAML; validation tools (`parse_sdrf`, `review-gate`) live in `sdrf-skills`
+
+## Do not
+
+- Reimplement annotate / validate / review here — use `sdrf-skills` skills
+- Hand-edit machine fields in `config.yml` (`pxd_count`, `annotated`, `blocked`, …) — `update_status.py` owns them
+- Put legacy `PRD*` ids in city manifests; resolve or drop
+- Trust keyword-only PRIDE hits without country confirmation on the record
+- Share scratch dirs across concurrent PXDs (`scratchpad/<PXD>/`)
+- Commit `results/logs/`, `.venv/`, or scratchpads (gitignored)

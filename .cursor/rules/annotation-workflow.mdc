@@ -1,0 +1,35 @@
+---
+description: Manifests, annotation tiers, queue, and contribution conventions
+globs: lists/**,annotations/**,results/**,affinity_pad/**,criteria/**,docs/workflow.md,scripts/{build_manifest,daily_queue,check_existing_coverage,local_triage,annotate_*}*
+alwaysApply: false
+---
+
+# Annotation workflow
+
+Details: `docs/workflow.md`. Skills: `sdrf-metascreen`, `sdrf-annotate`,
+`sdrf-validate`, `sdrf-fix`, `sdrf-review`, `sdrf-adversarial-review`,
+`sdrf-contribute` (from `sdrf-skills`).
+
+## Paths
+
+- Manifests: `lists/<country>/<city>.txt` — lowercase + underscores; **one PXD per line**
+- PAD track: `affinity_pad/<platform>.txt`
+- Outputs: `annotations/<PXD>.sdrf.tsv`, `<PXD>.report.md`, `<PXD>.BLOCKED.md`
+- Queue: `python3 scripts/daily_queue.py <country>` (does not start jobs)
+
+## Tiers (cheapest first)
+
+1. Local — `check_existing_coverage.py`, `local_triage.py`, `build_manifest.py` (no final include/exclude; no SDRFs)
+2. Codex — `sdrf-metascreen` / fix / validate
+3. Claude — `sdrf-annotate` + review; done only after adversarial review / `review-gate`
+
+## Manifests
+
+Build with `python3 scripts/build_manifest.py <country> <city>`. Country must be
+confirmed on the PRIDE record (keyword hits alone are not enough). Prefer English
+`search_terms` from `config.yml` / `criteria/*_cities.md`.
+
+## Upstream
+
+Contribute to `bigbio/sdrf-annotated-datasets` (`sandbox/` drafts → `datasets/`).
+Prefer GitHub REST / attached BigBio repo for PRs when `gh pr create` is unavailable.
