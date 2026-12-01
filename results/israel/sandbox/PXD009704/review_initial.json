@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "results/israel/sandbox/PXD009704/PXD009704.sdrf.tsv",
+  "artifact_sha256": "f7e74abe00bd600b968d6b5c9f08ec84629bbd696448c021b4d05be69eddd90f",
+  "verdict": "FAIL",
+  "summary": "The deposited PRIDE metadata explicitly supplies whole body (BTO:0001489) for organism part, but all eight SDRF rows mark that required field not applicable.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; inspected only the accession-scoped artifact, evidence, deposited source files, specification, and deterministic outputs."
+  },
+  "evidence_manifest": "results/israel/sandbox/PXD009704/evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and active base/sample-metadata/ms-proteomics/invertebrates v1.1.0 templates; eight rows and 26 columns have valid shape, declared templates, distinct assay/data files, and no blank cells. Official parse_sdrf validator exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official cached validator reported only unresolved free-text treatments and CF512 strain. Explicit PRIDE:0000627, MS:1000556 and MS:1001251 match stated labels; NCBI species and adult stage validated without warning. sdrf-tools check --offline exited 0 with no hallucinations, label mismatches, or wrong-ontology terms."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession-scoped PRIDE project PXD009704 and publication PMC6073070 corroborate CF512, 1-day adult, EV versus daf-2 RNAi, trypsin, LTQ Orbitrap XL, and label-free LC-MS/MS. MaxQuant evidence.txt has the per-RAW experiment/fraction associations; DDA remains an acknowledged inference."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every entry in files.json has projectAccessions [PXD009704]. Eight deposited RAW names match eight unique SDRF data files exactly; the remaining two files are SEARCH txt.rar and OTHER workbook."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "MaxQuant evidence.txt maps Seq31896-31899 to EV fractions 1-4 and Seq31900-31903 to daf fractions 1-4 with uniform assignment per RAW; PRIDE protocol explains four gel slices per lane and combination of two independent experiments, so one source per condition is conservative."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "PRIDE project.json for PXD009704 gives organismParts BTO:0001489 Whole body and repeats whole body in sampleAttributes, whereas characteristics[organism part] is not applicable in rows 1-8."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t invertebrates --use_ols_cache_only exited 0, with only three unresolved free-text label warnings. sdrf-tools check --offline exited 0; score exited 0 at 99/100. Online sdrf-tools check could not run because DNS was unavailable."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "characteristics[organism part], rows 1-8",
+      "message": "Replace not applicable with the documented whole-body organism part, or provide a source-backed reason it cannot describe these samples.",
+      "evidence": "Accession-matched PRIDE project.json has organismParts [{accession: BTO:0001489, name: Whole body}] and sampleAttributes organism part = whole body; the experiment starts from 100,000 whole CF512 worms."
+    }
+  ]
+}

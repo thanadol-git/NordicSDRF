@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "results/israel/sandbox/PXD009704/PXD009704.sdrf.tsv",
+  "artifact_sha256": "a319a169c20578c73a2d64a0c8c60032f4f4041f70f40ba05df3d252fd8b0c8c",
+  "verdict": "FAIL",
+  "summary": "Accession-matched file mapping and core condition design check out, but deposited MaxQuant search modifications are omitted from a recommended SDRF field.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": "results/israel/sandbox/PXD009704/evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Template manifest independently supports ms-proteomics 1.1.0 plus invertebrates 1.1.0; eight rows have consistent shape. parse_sdrf validation exited 0 with ontology cache warnings only."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Accession-backed acquisition PRIDE:0000627, instrument MS:1000556 and trypsin MS:1001251 match template terms and PRIDE project; remaining EV/daf-2 RNAi and CF512 labels are exact source-supported free text, though absent from local OLS cache. Offline hallucination check found no swaps or mismatches."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PXD009704 project title/accession and all file projectAccessions verified; project protocol supports organism, strain, whole body, trypsin, Orbitrap XL and two independent experiments. Accession-matched MaxQuant evidence.txt supports each Raw File/Experiment/Fraction mapping. Publication PMC6073070 supports one-day-old adult CF512 and EV control."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 8 SDRF comment[data file] values are distinct and equal the 8 .raw names in accession-matched PRIDE files.json; no extra or absent RAW files."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Four EV gel-slice fractions and four daf gel-slice fractions, each numbered 1-4, correspond to two source names and one assay per RAW file. No independent biological replicate per RAW file is asserted."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The active ms-proteomics 1.1.0 template recommends comment[modification parameters]; accession-matched txt.rar contains explicit fixed and variable search modifications, but the SDRF has no modification parameters column."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t invertebrates --use_ols_cache_only exited 0; sdrf-tools score exited 0 (99/100, reports missing modification parameters); sdrf-tools check --offline exited 0 CLEAN. Online check could not resolve www.ebi.ac.uk in sandbox."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "omission",
+      "location": "header and all rows: absent comment[modification parameters] columns",
+      "message": "Record the deposited search modifications for each assay.",
+      "evidence": "PXD009704 txt.rar:txt/parameters.txt states fixed Carbamidomethyl (C); txt/summary.txt states variable Oxidation (M) and Acetyl (Protein N-term) for all eight RAW files. The active ms-proteomics template marks modification parameters recommended. Correction criterion: add repeated comment[modification parameters] columns with valid structured CV values for the fixed and variable modifications, or document a source-backed reason they cannot be represented."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "all rows: characteristics[biological replicate] and absent characteristics[pooled sample]",
+      "message": "Clarify whether the two independent experiments were pooled before the eight RAW files.",
+      "evidence": "PRIDE sample protocol says the top two sucrose fractions from two independent experiments were combined, but does not unambiguously link each experiment to a gel lane or RAW file. Correction criterion: if material from biological experiments was pooled, annotate characteristics[pooled sample] accordingly; otherwise retain replicate 1 only with evidence for the mapping."
+    }
+  ]
+}

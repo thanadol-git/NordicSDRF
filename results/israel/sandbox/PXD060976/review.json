@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "results/israel/sandbox/PXD060976/PXD060976.sdrf.tsv",
+  "artifact_sha256": "12a6fac25f0254679af71d982a436bca4f77f3fa4478c013a4894acfcd64b297",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue. All 21 TMT channels map to the accession-matched deposited key and both deposited RAW files; the apparent triplicate/four-set discrepancy is resolved by the publication, which describes four replicate comparisons for the B2_5 versus U1 experiment.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh subagent reviewing the artifact, specification, accession-scoped source files, and source publication; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": "results/israel/sandbox/PXD060976/evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and templates.yaml plus base, ms-proteomics, and vertebrates active YAML at f97622a521464cfa385c2a8d5d79cf937c56c3f9. The 21 rows have 26 populated columns, correct v1.1.0 template declarations, valid structured NT/AC terms, unique source/assay/label combinations, and no empty cells. Official parse_sdrf validator exited 0 with no warnings."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "The active template validator with local OLS cache accepted organism, anatomy, PRIDE acquisition and TMT labels, MS instrument, trypsin, and beam-type CID/HCD terms without warning. Accession-matched PRIDE structured records directly give MS:1003028 and PRIDE:0000627; published method describes HCD. No term appears more specific than the sources."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-matched project.json (accession PXD060976), files.json (all projectAccessions exactly PXD060976), and files_description.xlsx. Project gives mouse sciatic nerve axoplasm, Orbitrap Exploris 480, on-bead trypsin, and TMTpro16. Deposited key gives all 21 source/channel/set assignments. Publication at https://pmc.ncbi.nlm.nih.gov/articles/PMC12456964/ describes HCD and four replicate comparisons for B2_5 versus U1."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 21 SDRF rows use exactly the two project RAW files, with 9 channels in S20220110-38_FTMSms2hcd.raw and 12 in S20250203-09_FTMSms2hcd.raw. Every workbook channel matched one and only one SDRF file/label row; no deposited RAW file was omitted or non-RAW file included."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed experiment 1 as 3 biotin, 3 1-75, and 3 76-166 sets; experiment 2 as 4 biotin, 4 1-75, and 4 U1 sets. Set numbers and TMT labels agree row by row with the deposited key. Biological replicate 4 in experiment 2 is corroborated by the publication despite a contradictory workbook heading. Technical replicate and fraction are consistently 1."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Age, sex, strain, mass tolerances, and modifications are not invented. The paper and PRIDE project do not assign these properties to specific pull-down channels. The workbook labels the biotin-only control but gives no further bait composition; the SDRF does not assert one."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only exited 0, no warnings. sdrf-tools score exited 0, 95/100; its notes concern a recommended modification column and unmatched free-text factor name, not active-template validation errors. sdrf-tools check --offline exited 0 CLEAN. Online check could not reach OLS because this sandbox has no DNS."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "scratchpad/PXD060976/files_description.xlsx, Sheet1 second RAW heading",
+      "message": "The heading calls the 12-plex run biological triplicates although its channel table has four sets per bait.",
+      "evidence": "The paper describes four replicate comparisons for B2_5 versus U1; the 12 explicit channel rows and SDRF agree. Retain the accession-scoped source citation so the conflict remains visible."
+    },
+    {
+      "severity": "minor",
+      "category": "source terminology",
+      "location": "factor value[RNA bait], experiment 1 rows for 76-166",
+      "message": "The workbook names the 3-prime construct 76-166 while the PRIDE project description calls it 75-166.",
+      "evidence": "The SDRF follows the channel-specific deposited key. If exact construct boundary becomes critical, verify it with the submitter or primary sequence."
+    }
+  ]
+}

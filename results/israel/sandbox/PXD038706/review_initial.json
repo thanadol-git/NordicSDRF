@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "artifact": "results/israel/sandbox/PXD038706/PXD038706.sdrf.tsv",
+  "artifact_sha256": "f06eaad985f2b90bbaa6cf424d7c65e8d671f49427a75ebd5cf8256f5efe0bce",
+  "verdict": "FAIL",
+  "summary": "Nine RAW files are mapped correctly and the official cached validator passes, but the assayed material is misclassified and FCCP treatment is recorded as a growth condition. The auxiliary hallucination check could not complete because OLS was unreachable.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer; no producer transcript or verdict read"
+  },
+  "evidence_manifest": "results/israel/sandbox/PXD038706/evidence.json",
+  "spec_revision": "f97622a521464cfa385c2a8d5d79cf937c56c3f9",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics and plants v1.1.0 template headers and values accepted by parse_sdrf; 9 rows of 27 columns, no row-shape or duplicate assay/data-file issue. Modification parameters are recommended in YAML, despite sdrf-tools score describing them as required."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf validation with OLS cache found no warnings for organism names or NT/AC terms; controlled terms agree with active template ontology families. Live OLS cross-check was unavailable."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE project PXD038706, accession-scoped file keys, and Levin et al. 2023 section “MS of thylakoids from cells locked in STII” support groups, biological repeats, instrument, HCD and FCCP. Levin et al. 2021 Methods support trypsin. They describe isolated thylakoid membranes as analyzed material, whereas the SDRF says cell."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 9 PRIDE file records labeled RAW have projectAccessions [PXD038706], and map one-to-one to all 9 comment[data file] values; no missing, duplicate, non-RAW, or unmatched files. Deposited file keys independently map sequence numbers 77612-20 to groups and replicates."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Three biological repeats in each of Chlamydomonas LL, Chlorella HL, Chlorella LL; one assay/file per repeat. Growth illumination and subsequent FCCP state-II induction are distinct conditions in the paper, but combined under characteristics[growth condition]."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "Assayed thylakoid material is omitted from a dedicated characteristic and instead material type asserts cell. FCCP treatment is not represented in characteristics[treatment], and precise growth intensities (100 vs 2000 µmol photons m−2 s−1) are not retained."
+    },
+    "deterministic_validation": {
+      "status": "unverified",
+      "evidence": "parse_sdrf validate-sdrf -s results/israel/sandbox/PXD038706/PXD038706.sdrf.tsv -t ms-proteomics -t plants --use_ols_cache_only exited 0 with “Everything seems to be fine.” sdrf-tools score exited 0, 96/100. sdrf-tools check exited 1 because DNS resolution of www.ebi.ac.uk for OLS failed; it did not produce a check verdict."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "characteristics[material type], rows 1-9",
+      "message": "The SDRF classifies the assayed material as “cell,” but the paper says thylakoid membranes were isolated and analyzed by MS. Use the template’s “organism part” material type or an otherwise justified value that describes the input material.",
+      "evidence": "Levin et al. 2023, “MS of thylakoids from cells locked in STII,” states a small-scale thylakoid preparation was performed and thylakoids analyzed by MS (https://onlinelibrary.wiley.com/doi/full/10.1111/tpj.16241). The sample-metadata template defines material type as the biological material being analyzed and allows “organism part.”",
+      "correction_criterion": "Set material type to the assayed thylakoid material category, consistently across all nine rows."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "characteristics[growth condition], rows 1-9",
+      "message": "FCCP-induced state II is an acute experimental treatment, not a condition under which cells were grown. Separate it from the low/high growth-light condition and record it as treatment metadata.",
+      "evidence": "Levin et al. 2023 Methods describes LL/HL growth separately from 20-minute 20 µM FCCP induction of STII (https://onlinelibrary.wiley.com/doi/full/10.1111/tpj.16241). The plants template recommends characteristics[treatment].",
+      "correction_criterion": "Keep growth light in growth condition and represent FCCP/STII induction in an appropriate treatment characteristic for all nine samples, without implying a different per-file assignment."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[growth condition], rows 1-9",
+      "message": "The exact LL/HL illumination intensities are absent, reducing reproducibility of the central comparison.",
+      "evidence": "PRIDE project sampleProcessingProtocol and Levin et al. 2023 Methods specify LL 100 and HL 2000 µmol photons m−2 s−1.",
+      "correction_criterion": "Include the corresponding intensities with units in the growth condition for each group."
+    }
+  ]
+}

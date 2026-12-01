@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "artifact": "results/israel/sandbox/PXD027596/PXD027596.sdrf.tsv",
+  "dataset": "PXD027596",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "scratchpad/PXD027596/project.json (https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD027596)"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "scratchpad/PXD027596/files.json (https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD027596/files?page=0&pageSize=1000)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://aacrjournals.org/cancerres/article-pdf/81/21/5555/3085072/5555.pdf"
+    }
+  ],
+  "claims": [
+    {
+      "location": "all sample rows, organism, organism part and cell type",
+      "value": "Mus musculus lung eosinophils",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "PRIDE organism and organ fields specify mouse lung; paper Figure 6 states sorted lung eosinophils for proteomics."
+    },
+    {
+      "location": "factor value[metastasis status] and factor value[eosinophil subset], all rows",
+      "value": "naive resident, metastatic resident, metastatic recruited",
+      "source_ids": [
+        "paper",
+        "pride_files"
+      ],
+      "evidence": "Paper Figure 6 identifies three proteomics groups: naive eosinophils, metastatic Siglec-Fint resident and Siglec-Fhi recruited; PRIDE RAW basenames explicitly include naive, breast_rEOS, breast_iEOS."
+    },
+    {
+      "location": "characteristics[biological replicate], all rows",
+      "value": "3 individual mice per group",
+      "source_ids": [
+        "paper",
+        "pride_files"
+      ],
+      "evidence": "Paper Figure 6 states n=3 individual mice per group; each group has three separate RAW names with numeric suffixes."
+    },
+    {
+      "location": "comment[instrument], cleavage agent, all rows",
+      "value": "Q Exactive HF and trypsin",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "PRIDE sample processing protocol names Q Exactive HF and trypsin."
+    },
+    {
+      "location": "characteristics[strain or breed], all rows",
+      "value": "C57BL/6",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Paper describes PyMT-injected C57BL/6 model; exact strain mapping of every RAW is inferred from study context."
+    }
+  ],
+  "limitations": [
+    "Data-dependent acquisition is a provisional selection needed by the MS template; accession-specific method evidence is not explicit in PRIDE or main paper.",
+    "The C57BL/6 strain may not be sample-specific for every RAW; the local validator warns it is absent from its NCBITaxon cache.",
+    "Mouse sex and developmental stage are not provided per proteomics sample.",
+    "Mass tolerances and search modifications not read from deposited combined.rar.",
+    "No explicit accession-scoped file key links every suffix number to a specific individual mouse, though the group labels and n=3 are corroborated."
+  ]
+}

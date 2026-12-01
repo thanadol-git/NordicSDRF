@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "artifact": "results/israel/sandbox/PXD038706/PXD038706.sdrf.tsv",
+  "artifact_sha256": "1762ab4acab7af198c7d973b314a4b4ce8f453257b71a43e86c4a8ff17a71b83",
+  "verdict": "FAIL",
+  "summary": "Nine deposited RAW files map cleanly to the three published groups, but treatment ontology integrity is unresolved; independent approval is withheld.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent given original task, artifact, specification, and evidence manifest only"
+  },
+  "evidence_manifest": "results/israel/sandbox/PXD038706/evidence.json",
+  "spec_revision": "f97622a521464cfa385c2a8d5d79cf937c56c3f9",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics 1.1.0 and plants 1.1.0 are active according to templates.yaml at f97622a; inherited sample-metadata 1.0.0 and base 1.1.0 checked. Required columns, nine row shapes, identifiers, template version format, and allowed reserved values pass parse_sdrf."
+    },
+    "ontology_integrity": {
+      "status": "fail",
+      "evidence": "All nine characteristics[treatment] values are FCCP; the inherited sample-metadata treatment validator permits NCIT/EFO and parse_sdrf reports that FCCP is not found in either local vocabulary. No accession or exact accepted label was verified."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession-matched PRIDE project/files records and both accession-scoped deposited file keys were inspected. Levin et al. 2023 doi:10.1111/tpj.16241 Experimental Procedures lines 478-480 and 504-510 link FCCP/STII, three repeats per group, Q Exactive HF, HCD and PXD038706; Levin et al. 2021 doi:10.1111/tpj.15232 sample preparation lines 462-465 states trypsin."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 24 PRIDE file entries declare projectAccessions=[PXD038706]. All nine RAW filenames exactly equal the nine distinct comment[data file] values; deposited file keys map Seq77612-14 to Chlamy 1-3, Seq77615-17 to HL Ohadii 1-3, Seq77618-20 to LL Ohadii 1-3."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Three biological repeats in each of Chlamydomonas LL, Chlorella HL, and Chlorella LL; one technical replicate and one fraction per biological sample. Species and light are confounded for the Chlamydomonas comparison, accurately reflected by the available groups."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Treatment and method claims cross-checked against the paper; no sample-level age/stage/strain was asserted. Missing mass tolerances are marked not available. Phospho LFQ modifications lack extracted search parameter evidence and are not asserted."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s <artifact> -t ms-proteomics -t plants --use_ols_cache_only exited 0 with one FCCP NCIT/EFO warning. sdrf-tools score exited 0 (96/100); its \u201cmissing required modification parameters\u201d message conflicts with template YAML, where that column is recommended. sdrf-tools check could not complete because runtime network DNS for OLS failed."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "ontology_integrity",
+      "location": "characteristics[treatment], rows 1-9",
+      "message": "FCCP is supported by the study but unresolved as a treatment term in the active template\u2019s NCIT/EFO vocabularies. The validator warns on every row.",
+      "evidence": "sample-metadata/1.0.0/sample-metadata.yaml specifies NCIT/EFO; parse_sdrf warns \u201cFCCP ... not found in ... ncit;efo\u201d. 2023 paper confirms FCCP treatment.",
+      "correction_criterion": "Use a verified, non-obsolete permitted ontology term with exact label/accession if one exists, or document and resolve the vocabulary gap in the template/validator before approval."
+    },
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "factor value[light condition], rows 1-9",
+      "message": "The factor values have no same-named characteristics/comment column; the data are still understandable through characteristics[growth condition].",
+      "evidence": "sdrf-tools score reports \u201cFactor value factor value[light condition] has no matching characteristics or comment column\u201d.",
+      "correction_criterion": "Add a corresponding sample metadata field or use a factor name matching the existing growth-condition field if consistent with SDRF rules."
+    }
+  ]
+}

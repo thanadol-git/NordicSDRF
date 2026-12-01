@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "artifact": "results/israel/sandbox/PXD009935/PXD009935.sdrf.tsv",
+  "dataset": "PXD009935",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "scratchpad/PXD009935/project.json (https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD009935)"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "scratchpad/PXD009935/files.json (https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD009935/files?page=0&pageSize=1000)"
+    },
+    {
+      "id": "maxquant_summary",
+      "kind": "deposited search output",
+      "location": "scratchpad/PXD009935/MaxQuant_Output.zip:summary.txt (https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/10/PXD009935/MaxQuant_Output.zip)"
+    },
+    {
+      "id": "maxquant_parameters",
+      "kind": "deposited search output",
+      "location": "scratchpad/PXD009935/MaxQuant_Output.zip:parameters.txt (same URL)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2019.00141/full"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "reference database",
+      "location": "https://www.cellosaurus.org/CVCL_0023"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name, comment[data file], characteristics[biological replicate], factor value[cytokine stimulation] rows 1-6",
+      "value": "Seq51734-51736 untreated 1-3; Seq51737-51739 TNF-alpha plus IFN-gamma 1-3",
+      "source_ids": [
+        "pride_files",
+        "maxquant_summary",
+        "paper"
+      ],
+      "evidence": "MaxQuant summary maps each Seq number to an A549_UT or A549_T+I experiment and replicate number; paper identifies T+I and three biological replicates."
+    },
+    {
+      "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[organism part], characteristics[disease], characteristics[age], characteristics[sex]",
+      "value": "A549 (CVCL_0023), human lung adenocarcinoma, 58Y male donor",
+      "source_ids": [
+        "paper",
+        "cellosaurus"
+      ],
+      "evidence": "Paper identifies A549 lung cancer cells; Cellosaurus CVCL_0023 identifies tissue, disease and donor metadata."
+    },
+    {
+      "location": "characteristics[mhc protein complex], characteristics[immunopeptidome enrichment method], characteristics[antibody enrichment]",
+      "value": "MHC class I, W6/32 immunoaffinity purification",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods specify W6/32 on protein A beads for HLA-I complexes, with HLA-bound peptide elution."
+    },
+    {
+      "location": "comment[instrument], comment[proteomics data acquisition method], comment[dissociation method]",
+      "value": "Q Exactive Plus, DDA top 10, HCD",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods explicitly name Q Exactive Plus, data-dependent top 10 and higher-energy collision dissociation."
+    },
+    {
+      "location": "comment[cleavage agent details], comment[modification parameters]",
+      "value": "not applicable; variable oxidation on M and protein N-terminal acetylation",
+      "source_ids": [
+        "maxquant_summary",
+        "maxquant_parameters",
+        "paper"
+      ],
+      "evidence": "MaxQuant summary enzyme mode Unspecific with blank Enzyme; parameters and summary list exactly two variable modifications and no fixed modifications."
+    }
+  ],
+  "limitations": [
+    "No per-sample HLA genotype is asserted; the paper discusses the A549 haplotype but the deposited run summary has no independent sample-level typing.",
+    "The untreated third replicate is retained because its raw file is deposited, although the paper excluded it from a downstream comparison for low peptide yield.",
+    "sdrf-tools reconcile flags the valid not applicable cleavage-agent sentinel as unsupported; the deposited MaxQuant summary explicitly uses unspecific enzyme mode."
+  ]
+}

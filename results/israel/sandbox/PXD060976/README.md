@@ -1,0 +1,3 @@
+# PXD060976 draft
+
+The deposited `files_description.xlsx` maps every used TMT channel in both RAW files. The SDRF has 21 rows: nine from the first run and twelve from the second. Unused TMTpro16 channels are represented only in the source table to keep the channel map complete for the builder. The second run's heading says triplicates although the channel table lists four numbered sets per bait. Independent review passed for SHA-256 `12a6fac25f0254679af71d982a436bca4f77f3fa4478c013a4894acfcd64b297`; the identical SDRF is promoted to `annotations/PXD060976.sdrf.tsv`. The review report is retained here.
