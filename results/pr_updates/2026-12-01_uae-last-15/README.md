@@ -53,8 +53,10 @@ in `results/uae/last15_source_audit.tsv`. Published papers establish DIA for
 do not map every deposited run to the study groups. The PXD078584 mzTab result
 establishes nine TMT reporter channels for its 11 fraction runs but lacks a
 channel-to-sample key, so that accession is now blocked. `PXD079661` filenames
-encode tissue and treatment, while its accession lists software in the
-instrument field and does not specify the acquisition method. These records
+encode tissue and treatment. Its accession lists software in the instrument
+field; one embedded RAW method confirms a Bruker nanoElute/OTOF setup but
+uses an unverified numeric scan mode, so DDA/DIA remains unresolved. See
+`annotations/evidence/PXD079661/raw_method_inspection.md`. These records
 remain unapproved until their source gaps are resolved.
 
 For `PXD073897`, two deposited processing archives establish the cell line
