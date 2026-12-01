@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000644.sdrf.tsv",
+  "artifact_sha256": "26b0d09c25e5b44df6e2ac24e1b644e653209177b1ac5343f3c6920e2031b52d",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue. The 92 rows represent four pooled channels in each of 23 accession-bound Orbitrap RAW files.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent, no producer transcript or reasoning consulted"
+  },
+  "evidence_manifest": "annotations/PXD000644.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and active base 1.1.0, sample-metadata 1.0.0, ms-proteomics 1.1.0 templates; 27 columns, 92 equal-width rows, unique assay names, no duplicate sample/file/label combinations; official ms-proteomics validator passed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf ontology validation using OLS cache passed; offline sdrf-tools check reported 0 hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. Structured accessions match instrument MS:1001742, HCD MS:1000422, trypsin MS:1001251, PRIDE DDA:0000627, and cited UNIMOD modifications."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Independently read accession PXD000644 PRIDE project/files records and PMC4397091 paper: Methods state AH75, four biological triplicate pools, control/20/60/120 min to iTRAQ 114/115/116/117, trypsin, 24-well OFFGEL, LTQ Orbitrap Velos top-20 HCD, 20 ppm and 0.1 Da search tolerances and specified modifications."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 24 PRIDE file entries have projectAccessions PXD000644; 23 are RAW and one is SEARCH. The 23 unique SDRF data files exactly equal the 23 RAW filenames, with each occurring in four channel rows. No RAW fraction 14 is deposited."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 4 pooled sources x 23 deposited fractions = 92 assay rows; each file has 114/115/116/117 exactly once, unique assay name, matching time and fraction number. Biological triplicates pooled before iTRAQ and are not represented as separate rows."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked all nontrivial unique values against the paper and PRIDE records. SDRF does not assert missing fraction 14, separate biological replicates, QTOF data, or unsupported cysteine search modification. Control sampling time is not applicable."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD000644.sdrf.tsv -t ms-proteomics --use_ols_cache_only: exit 0, Everything seems to be fine. Well done.; sdrf-tools check --offline: exit 0 CLEAN; sdrf-tools score: exit 0 100/100. Online sdrf-tools check was unavailable due DNS, so offline mode was used."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "characteristics[biological replicate], rows 1-92",
+      "message": "Value 1 denotes the sole post-pooling assay source, but could be read as an individual biological replicate. Consider pooled if the template convention for pooled study samples is clarified.",
+      "evidence": "Paper Methods says biological triplicates were pooled before iTRAQ; characteristics[pooled sample] already says pooled throughout."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD002296.sdrf.tsv",
+  "artifact_sha256": "c1490ca80d8dec7d32288b634188c5460f23196f1e5fca5f9ea2055c31bf7750",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. Eight A/B raw runs map one-to-one; paper resolves project-level instrument conflict for this dataset.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated subagent; no producer transcript or reasoning read."
+  },
+  "evidence_manifest": "annotations/PXD002296.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics 1.1.0 and vertebrates 1.1.0 active; combined parse_sdrf validator reports only Holtzman warning. Eight 28-column rows, no blanks or duplicate source/assay pairs; required columns, version, template syntax and structured values present."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Combined validator cache recognizes controlled terms except free-text Holtzman strain (warning only); MS:1003096 independently resolves to Orbitrap Velos Pro in accession-scoped OLS response. Species and epididymis match accession-scoped PRIDE CV fields; other controlled values use standard PRIDE, MS and UNIMOD labels/accessions with no detected swap."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession-scoped PRIDE project identifies male Holtzman rat epididymal fluid, tryptic digest and PXD002296. Kadam et al. 2020 sections 2.6 and 3.4 identify A=beads alone, B=TSA70 beads, four replicates per run, LTQ Orbitrap Velos Pro DDA/CID, search tolerances and PTMs. Article explicitly links these samples to PXD002296; method is more specific than conflicting PRIDE project instrument field Q Exactive."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 10 files in annotations/evidence/PXD002296/files.json assert projectAccessions=[PXD002296]; exactly eight RAW names Sample_A01..04 and Sample_B01..04 each occur once in SDRF. Two MSF search outputs correctly excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Eight assays in two bait groups, four runs each, technical replicate numbers 1-4 per group. No independent animal/collection identifiers reported; one biological replicate identifier per bait condition avoids inventing biological independence. Each row has nonfractionated identifier 1 and label free sample."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No per-animal age, disease, independent biological replicate count or unsupported clinical attributes asserted. Article-specific instrument and settings are attributed to the same accession; A/B group mapping is explicit in paper. Disease and developmental stage use allowed unknown/not-applicable values."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only exited 0 with only Holtzman warning; sdrf-tools check --offline --spec TERMS.tsv CLEAN (7 terms checked, 0 hallucinations/swaps); sdrf-tools score 96/100. Online check could not run because OLS DNS unavailable; offline check completed."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[strain or breed], rows 1-8",
+      "message": "Holtzman is a source-supported free-text strain but is absent from the bundled NCBITaxon cache.",
+      "evidence": "PRIDE sampleProcessingProtocol explicitly names male Holtzman rats; combined validator emits a warning only.",
+      "correction_criterion": "Retain source spelling or add a valid accession if an authoritative strain term becomes available."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD002397-maldi.sdrf.tsv",
+  "artifact_sha256": "ad05236a7875c0b358331a190b0fc509dbe2272462b1d09d0e163872f6403e5f",
+  "verdict": "PASS",
+  "summary": "Independent review of the three deposited MALDI archive rows found no blocking or important issue.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer; producer transcript and assessment were not used. Specification checkout f97622a521464cfa385c2a8d5d79cf937c56c3f9."
+  },
+  "evidence_manifest": "annotations/PXD002397-maldi.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and templates.yaml at f97622a521464cfa385c2a8d5d79cf937c56c3f9; independently selected ms-proteomics 1.1.0 and plants 1.1.0 from the MALDI plant specimen and declaration. Official validate-sdrf returned exit 0. Three rows have 24 fields each, unique source/assay/file values, and required template columns."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official ontology-cache validation returned exit 0 and sdrf-tools check --offline reported zero hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. Unique accessions PRIDE:0000627, MS:1001555, MS:1001251, UNIMOD:4 and UNIMOD:35 agree with labels and relevant template ontology families; repository record independently supplies NEWT:4232 and BTO:0001097 for sunflower pollen."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project PXD002397 sample attributes give sunflower pollen. Its protocols and the primary PLOS article Methods state trypsin, iodoacetamide, Autoflex II MALDI TOF/TOF, top-ten-intensity MS/MS selection, 0.5 Da precursor and 1.2 Da fragment tolerances, fixed carbamidomethyl C and variable oxidation M. PLOS results assign MALDI identification to spots 2, 4, 6, 7."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Asserted projectAccessions=['PXD002397'] on all 16 PRIDE file entries. The three SDRF data files spot2.rar, spot4.rar, and spot67MALDI.rar occur once each as category RAW; none is category SEARCH. The remaining RAW archives spot1.rar, spot3.rar, spot5.rar correspond to the separately handled LC-ESI identification path."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Three archive rows represent spot 2, spot 4, and the deposited combined 6/7 archive, for four MALDI-identified gel spots. All have one technical replicate, label-free handling, one assigned fraction per archive, and a shared unknown biological replicate identifier; no factor values are asserted."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "The article reports no source plant count, biological preparation count, or developmental stage, so no donor or developmental specifics are asserted. Patient disease and demographic traits are not transferred to the plant sample. The exact laser-induced dissociation ontology term is not asserted."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Fresh commands: parse_sdrf validate-sdrf -s annotations/PXD002397-maldi.sdrf.tsv -t ms-proteomics -t plants --use_ols_cache_only (exit 0, 'Everything seems to be fine'); sdrf-tools check annotations/PXD002397-maldi.sdrf.tsv --offline (exit 0, CLEAN); sdrf-tools score annotations/PXD002397-maldi.sdrf.tsv (exit 0, 95/100). Supplied validation.txt also records structure OK."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "file_mapping",
+      "location": "row 3, comment[data file]",
+      "message": "The contents of spot67MALDI.rar were not independently inspected; the spot 6/7 grouping is inferred from its PRIDE archive name and the publication's spot assignments.",
+      "evidence": "PRIDE lists spot67MALDI.rar as RAW; the paper identifies spots 6 and 7 by MALDI, but archive-host access was unavailable. Correction criterion: inspect archive internals if the deposited run count is needed."
+    }
+  ]
+}
