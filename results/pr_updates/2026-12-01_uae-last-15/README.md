@@ -6,7 +6,7 @@ Selected the 15 highest distinct accessions across `lists/uae/*.txt` on
 
 - 3 have local SDRFs: `PXD051250`, `PXD070849`, and `PXD078124`.
 - 1 already has a community corpus SDRF: `PXD069033`.
-- 4 have evidence blockers; 7 remain pending.
+- 5 have evidence blockers; 6 remain pending.
 
 `results/uae/last15_source_audit.tsv` records the city-candidate evidence,
 source links, and screening state for the 13 accessions requiring work. The
@@ -44,14 +44,16 @@ preserved under `annotations/evidence/PXD051730/` and
 key. Public PRIDE project and file APIs are accessible with an approved
 network command.
 
-The seven pending accessions now have accession-checked PRIDE project and
+The remaining accessions have accession-checked PRIDE project and
 deposited-file inventories. Their remaining source gaps are recorded per row
 in `results/uae/last15_source_audit.tsv`. Published papers establish DIA for
 `PXD071424` and the Pos/Neg differentiation contrast for `PXD078584`, but
-do not map every deposited run to the study groups. `PXD079661` filenames
+do not map every deposited run to the study groups. The PXD078584 mzTab result
+establishes nine TMT reporter channels for its 11 fraction runs but lacks a
+channel-to-sample key, so that accession is now blocked. `PXD079661` filenames
 encode tissue and treatment, while its accession lists software in the
 instrument field and does not specify the acquisition method. These records
-are still pending rather than approved SDRFs.
+remain unapproved until their source gaps are resolved.
 
 The title of `PXD078124` mentions metabolomics, but its [indexed project
 abstract](https://www.omicsdi.org/dataset/pride/PXD078124) describes paired
