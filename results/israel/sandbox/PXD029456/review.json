@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "artifact": "results/israel/sandbox/PXD029456/PXD029456.sdrf.tsv",
+  "artifact_sha256": "e48e349122f39f038cf66ff23f330d6dfd6607f2d6a3c2174d581c05ebb119ca",
+  "verdict": "FAIL",
+  "summary": "The ten RAW files map exactly, but the SDRF omits an experimentally distinct background control and asserts acquisition details that conflict with or exceed the available evidence.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer; no producer transcript or verdict read",
+    "spec_revision": "f97622a521464cfa385c2a8d5d79cf937c56c3f9"
+  },
+  "evidence_manifest": "results/israel/sandbox/PXD029456/evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Active templates independently confirmed as ms-proteomics 1.1.0, human 1.1.0, and cell-lines 1.1.0 from HEK293 human LC-MS data. All template-required columns are present; ten rows each have 28 fields. The score tool incorrectly calls modification parameters required, whereas ms-proteomics YAML marks it recommended."},
+    "ontology_integrity": {"status": "unverified", "evidence": "Cellosaurus confirms HEK293=CVCL_0045; project record confirms MS:1002523 for Q Exactive HF. Offline parse_sdrf warns that Sulfopin is absent from the ncit/efo cache. Online sdrf-tools check could not run because DNS/network access failed, preventing full term verification."},
+    "source_evidence": {"status": "fail", "evidence": "Accession-scoped PRIDE project says Q Exactive HF, whereas the linked paper's RNA-protein pulldown LC-MS Methods says Q Exactive Plus (PMC9529182 lines 208-211). Neither project nor that paper documents data-dependent acquisition for this particular PXD; the paper's DDA-like method is in the rat parathyroid experiment section."},
+    "file_mapping": {"status": "pass", "evidence": "The accession-scoped PRIDE files.json has 11 entries, each with projectAccessions=[PXD029456]: exactly ten RAW files plus txt.zip SEARCH. All ten RAW basenames occur exactly once in the SDRF; txt.zip is excluded."},
+    "design_consistency": {"status": "fail", "evidence": "Three Con, three FK, three Sulfo, and one Background runs are represented. The publication says the background used nonbiotinylated RNA with cell extracts, while treatment runs used biotinylated PTH 3'-UTR RNA, but no SDRF field distinguishes these inputs."},
+    "omission_safety": {"status": "fail", "evidence": "The manuscript's distinct background bait is omitted. PRIDE's accession-specific dataProcessingProtocol explicitly lists fixed cysteine carbamidomethylation and variable methionine oxidation, protein N-terminal acetylation, and N/Q deamidation, but the recommended multiple comment[modification parameters] columns are absent."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -s results/israel/sandbox/PXD029456/PXD029456.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only exited 0 with Sulfopin ontology-cache warning. sdrf-tools score exited 0 (96/100). sdrf-tools check exited 1 solely on DNS resolution failure to www.ebi.ac.uk."}
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "row 2, QEP2_13378_TNA_Background_140321.raw, and all treatment rows",
+      "message": "The background control's nonbiotinylated RNA input is not represented, making it appear otherwise identical in assay design to the PTH 3'-UTR pulldowns except for an unavailable treatment.",
+      "evidence": "PMC9529182 RNA-Protein Pulldown and MS Methods (lines 208-210): nonbiotinylated RNA was incubated with cell extracts as background control; treatment samples used biotinylated PTH 3'-UTR RNA.",
+      "correction_criterion": "Add a clear assay or sample-level annotation distinguishing nonbiotinylated background RNA from biotinylated PTH 3'-UTR RNA, without inventing the background treatment."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "comment[instrument], all rows",
+      "message": "The instrument is disputed between accession-specific PRIDE metadata and the linked publication.",
+      "evidence": "PXD029456 project.json sampleProcessingProtocol and instruments specify Q Exactive HF (MS:1002523), but PMC9529182 lines 208-211 specify Q Exactive Plus for the RNA-protein pulldown MS.",
+      "correction_criterion": "Resolve the discrepancy against accession-specific raw-file headers or another primary record; retain the value only with documented evidence for these ten files."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "comment[proteomics data acquisition method], all rows",
+      "message": "Data-dependent acquisition is asserted without evidence tied to this dataset.",
+      "evidence": "PXD029456 project.json gives no acquisition method. PMC9529182's MS/MS selection details occur in the separate rat parathyroid MS section (lines 181-186), while the RNA pulldown section (208-211) only says LC-MS.",
+      "correction_criterion": "Confirm DDA from these RAW headers, acquisition method, or accession-specific supplementary methods; otherwise use a spec-compliant uncertainty representation rather than assert DDA."
+    },
+    {
+      "severity": "minor",
+      "category": "omission_safety",
+      "location": "missing comment[modification parameters] columns",
+      "message": "Known MaxQuant search modifications are omitted from recommended SDRF metadata.",
+      "evidence": "PXD029456 project.json dataProcessingProtocol explicitly lists fixed cysteine carbamidomethylation and variable methionine oxidation, protein N-terminal acetylation, and asparagine/glutamine deamidation. The ms-proteomics 1.1.0 YAML marks comment[modification parameters] recommended and multiple.",
+      "correction_criterion": "Add one properly formatted modification column per documented search modification if this artifact aims to capture available processing metadata."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology_integrity",
+      "location": "characteristics[treatment] and factor value[treatment], Sulfo rows",
+      "message": "Sulfopin is not recognized in the offline NCIT/EFO cache.",
+      "evidence": "Official parse_sdrf validator warns on Sulfopin in characteristics[treatment]; the primary project and paper both use the same compound name.",
+      "correction_criterion": "Keep the source name with provenance, or provide an appropriate current ontology term if independently verified."
+    }
+  ]
+}

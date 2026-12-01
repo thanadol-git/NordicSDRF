@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "artifact": "results/israel/sandbox/PXD029456/PXD029456.sdrf.tsv",
+  "dataset": "PXD029456",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "scratchpad/PXD029456/project.json (https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD029456)"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "scratchpad/PXD029456/files.json (https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD029456/files?page=0&pageSize=1000)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9529182/"
+    }
+  ],
+  "claims": [
+    {
+      "location": "characteristics[organism], characteristics[cell line], characteristics[cellosaurus accession], all rows",
+      "value": "Homo sapiens; HEK293; CVCL_0045",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "PRIDE sample-processing protocol names HEK293; Cellosaurus lookup HEK293 gives CVCL_0045."
+    },
+    {
+      "location": "comment[data file], rows 1-10",
+      "value": "ten .raw names",
+      "source_ids": [
+        "pride_files"
+      ],
+      "evidence": "Accession-scoped PRIDE file list contains exactly ten RAW entries, each named in SDRF."
+    },
+    {
+      "location": "characteristics[treatment], factor value[treatment], nine treatment rows",
+      "value": "forskolin, dimethyl sulfoxide, Sulfopin",
+      "source_ids": [
+        "pride_project",
+        "pride_files",
+        "paper"
+      ],
+      "evidence": "PRIDE sample-processing protocol names the three exposures, with DMSO as vehicle; filenames contain FK, Con, Sulfo and replicate digits 1-3. FK/Con/Sulfo expansion is supported by the project protocol but not an explicit deposited file-key."
+    },
+    {
+      "location": "comment[instrument] and comment[cleavage agent details], all rows",
+      "value": "Q Exactive HF and trypsin",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "PRIDE sample-processing protocol specifies Q Exactive HF and tryptic digestion."
+    },
+    {
+      "location": "Background row treatment",
+      "value": "not available",
+      "source_ids": [
+        "pride_files"
+      ],
+      "evidence": "File is named Background; exact biological input and treatment are not defined by the project record."
+    }
+  ],
+  "limitations": [
+    "Treatment filename abbreviation mapping FK/Con/Sulfo is inferred from protocol wording rather than explicit file key.",
+    "Background run bait, input, and treatment are not defined.",
+    "No deposited sample-level donor age/sex details.",
+    "Sulfopin is not in the local treatment ontology cache; deterministic validator warns.",
+    "Mass tolerances and modification settings were not extracted from the large deposited txt.zip."
+  ]
+}
