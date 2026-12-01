@@ -173,8 +173,51 @@ def block_widths(counts: list[int], px_per_pxd: float) -> list[float]:
 def row_widths(city: dict, px_per_pxd: float) -> list[float]:
     total, curated = bar_total(city)
     if not curated:
-        return [total * px_per_pxd]
+        return [max(total * px_per_pxd, MIN_BLOCK_PX * len(str(total)) + 10) if total else 0]
     return block_widths([cell(city, k) or 0 for k, *_ in CATEGORIES], px_per_pxd)
+
+
+def todo_colour() -> str:
+    return next(light for key, _, light, _ in CATEGORIES if key == "todo")
+
+
+def remaining_subtitle(
+    *,
+    listed: int,
+    annotated: int,
+    sandbox: int,
+    blocked: int,
+    listed_todo: int,
+    uncurated: int,
+    queried: str,
+) -> str:
+    """Lead with how many PXDs still need work, including uncurated PRIDE hits."""
+    still = listed_todo + uncurated
+    if listed == 0 and uncurated:
+        return (f"{uncurated} to do (PRIDE hits, not yet in a city manifest) · "
+                f"PRIDE queried {escape(queried)}")
+    sub = (f"{still} to do · {listed} listed · {annotated} local SDRFs · "
+           f"{sandbox} sandbox · {blocked} blocked (not in sandbox)")
+    if uncurated:
+        sub += f" · {uncurated} not yet in a city manifest"
+    return sub + f" · PRIDE queried {escape(queried)}"
+
+
+def draw_uncurated_bar(out: list[str], cname: str, x: float, y: float, ty: float,
+                       w: float, total: int) -> None:
+    """Uncurated PRIDE hits are the work queue — draw them as To do, not an empty outline."""
+    fill = todo_colour()
+    bw = max(w, 2)
+    out.append(
+        f'<rect class="c-todo" fill="{fill}" x="{x:.1f}" y="{y}" '
+        f'width="{max(bw - 1, 1):.1f}" height="{BAR_H}" rx="2">'
+        f'<title>{cname} · To do: {total}</title></rect>'
+    )
+    if bw >= MIN_BLOCK_PX * len(str(total)) + 10:
+        out.append(
+            f'<text class="seg" x="{x + (bw - 1) / 2:.1f}" y="{ty}" text-anchor="middle">{total}</text>'
+        )
+    out.append(f'<text class="total" x="{x + bw + 6:.1f}" y="{ty}">{total} to do</text>')
 
 
 def legend_items() -> list[tuple[str, str, str]]:
@@ -217,19 +260,22 @@ def country_svg(country: dict, cities: list[dict]) -> str:
         px_per_pxd *= span / widest
 
     totals = {k: sum(cell(c, k) or 0 for c in cities) for k, *_ in CATEGORIES}
+    uncurated = sum(bar_total(c)[0] for c in cities if not bar_total(c)[1])
     name = country.get("name") or country["country"].title()
     queried = country.get("pride_hits_queried") or "unknown date"
     legend_svg, legend_bottom = layout_legend()
     height = legend_bottom + len(cities) * (BAR_H + ROW_GAP) + 8
+    sub = remaining_subtitle(
+        listed=sum(totals.values()), annotated=totals["annotated"], sandbox=totals["sandbox"],
+        blocked=totals["blocked"], listed_todo=totals["todo"], uncurated=uncurated, queried=queried,
+    )
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
         f'viewBox="0 0 {WIDTH} {height}" role="img" aria-label="{escape(name)} SDRF progress by city">',
         f"<style>{STYLE}</style>",
         f'<rect class="bg" width="{WIDTH}" height="{height}" rx="6"/>',
         f'<text class="title" x="12" y="22">{escape(name)} — {escape(human_status(country.get("status")))}</text>',
-        f'<text class="sub" x="12" y="40">{sum(totals.values())} listed · {totals["annotated"]} local SDRFs · '
-        f'{totals["sandbox"]} sandbox · {totals["todo"]} to do · {totals["blocked"]} blocked '
-        f'(not in sandbox) · PRIDE queried {escape(queried)}</text>',
+        f'<text class="sub" x="12" y="40">{sub}</text>',
         *legend_svg,
     ]
 
@@ -242,11 +288,7 @@ def country_svg(country: dict, cities: list[dict]) -> str:
         widths = row_widths(city, px_per_pxd)
         x = name_w
         if not curated:
-            w = widths[0]
-            if total:
-                out.append(f'<rect class="uncurated" fill="none" stroke="#8a8983" x="{x}" y="{y + 0.75}" width="{max(w, 2):.1f}" '
-                           f'height="{BAR_H - 1.5}" rx="3"><title>{cname} · {UNCURATED_LABEL}: {total}</title></rect>')
-            out.append(f'<text class="total" x="{x + w + 6:.1f}" y="{ty}">{total} PRIDE hits</text>')
+            draw_uncurated_bar(out, cname, x, y, ty, widths[0] if widths else 0, total)
             continue
         for (key, label, light, _), w in zip(CATEGORIES, widths):
             n = cell(city, key) or 0
@@ -286,6 +328,10 @@ def region_overview_svg(
             "listed": str(sum(totals.values())),
             **{k: str(totals[k]) for k, *_ in CATEGORIES},
         })
+    # Region overviews are the "how many should I do" chart: drop empty stubs and
+    # put the largest remaining queues first.
+    series = [c for c in series if bar_total(c)[0] > 0]
+    series.sort(key=lambda c: (-bar_total(c)[0], c["city"]))
 
     name_w = max(NAME_W, 12 + 8 * max((len(c["city"]) for c in series), default=0) + 12)
     span = WIDTH - name_w - TOTAL_W - 12
@@ -297,9 +343,14 @@ def region_overview_svg(
         px_per_pxd *= span / widest
 
     grand = {k: sum(cell(c, k) or 0 for c in series) for k, *_ in CATEGORIES}
+    uncurated = sum(bar_total(c)[0] for c in series if not bar_total(c)[1])
     queried = next((c.get("pride_hits_queried") for c, _ in rows if c.get("pride_hits_queried")), "unknown date")
     legend_svg, legend_bottom = layout_legend()
     height = legend_bottom + max(len(series), 1) * (BAR_H + ROW_GAP) + 8
+    sub = remaining_subtitle(
+        listed=sum(grand.values()), annotated=grand["annotated"], sandbox=grand["sandbox"],
+        blocked=grand["blocked"], listed_todo=grand["todo"], uncurated=uncurated, queried=queried,
+    )
 
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
@@ -307,9 +358,7 @@ def region_overview_svg(
         f"<style>{STYLE}</style>",
         f'<rect class="bg" width="{WIDTH}" height="{height}" rx="6"/>',
         f'<text class="title" x="12" y="22">{escape(title)}</text>',
-        f'<text class="sub" x="12" y="40">{sum(grand.values())} listed · {grand["annotated"]} local SDRFs · '
-        f'{grand["sandbox"]} sandbox · {grand["todo"]} to do · {grand["blocked"]} blocked '
-        f'(not in sandbox) · PRIDE queried {escape(queried)}</text>',
+        f'<text class="sub" x="12" y="40">{sub}</text>',
         *legend_svg,
     ]
 
@@ -322,14 +371,7 @@ def region_overview_svg(
         widths = row_widths(country_row, px_per_pxd)
         x = name_w
         if not curated:
-            w = widths[0] if widths else 0
-            if total:
-                out.append(
-                    f'<rect class="uncurated" fill="none" stroke="#8a8983" x="{x}" y="{y + 0.75}" '
-                    f'width="{max(w, 2):.1f}" height="{BAR_H - 1.5}" rx="3">'
-                    f'<title>{cname} · {UNCURATED_LABEL}: {total}</title></rect>'
-                )
-            out.append(f'<text class="total" x="{x + w + 6:.1f}" y="{ty}">{total} PRIDE hits</text>')
+            draw_uncurated_bar(out, cname, x, y, ty, widths[0] if widths else 0, total)
             continue
         for (key, label, light, _), w in zip(CATEGORIES, widths):
             n = cell(country_row, key) or 0
