@@ -4,29 +4,41 @@ Selected the 15 highest distinct accessions across `lists/uae/*.txt` on
 2026-12-01. The selection and per-PXD state are in
 `results/queue/2026-12-01_uae-last-15.txt`.
 
-- 1 already has a local SDRF: `PXD051250`.
+- 2 have local SDRFs: `PXD051250` and `PXD070849`.
 - 1 already has a community corpus SDRF: `PXD069033`.
-- 13 require annotation.
+- 3 have evidence blockers; 9 remain pending.
 
 `results/uae/last15_source_audit.tsv` records the city-candidate evidence,
-source links, and current annotation state for the 13 pending accessions. The
+source links, and screening state for the 13 accessions requiring work. The
 title field is only the excerpt stored in the earlier candidate scan.
 
 As of 2026-12-01, `PXD050411` has a 16-row draft SDRF and an accession-bound
-ProteomeXchange file manifest. Structural validation passed, but independent
-review failed because the four raw files in each condition are not explicitly
-mapped to biological sources, and the online ontology check could not run.
-The draft is not approved. `PXD051730` has a PRIDE-sourced inventory of eight
-RAW, eight PEAK, and one RESULT file; sample mapping is still being assessed.
-PRIDE project pages for `PXD070849` and `PXD079661` are also readable in the
-in-app browser. Individual file inventories for these two are not yet saved.
+ProteomeXchange file manifest. Structural validation and the later online
+ontology check passed (8/8 clean), but independent review failed because the
+four raw files in each condition are not explicitly mapped to biological
+sources. The draft is not approved. `PXD053261` has an eight-row draft that
+passed structure and online checks (10/10 clean); independent review rejected
+its inferred DDA acquisition term. `PXD069737` has a deposited TMT mzTab and
+RAW inventory, but no channel-to-condition key was found in the records
+inspected. All three are marked blocked in the queue, with their specific
+evidence needs recorded alongside the drafts or source files.
+
+`PXD070849` has a 36-row annotation covering every deposited RAW file once.
+The published Methods support a pooled human dentin source, four fractionation
+workflows, and DIA acquisition. Validation and independent review passed;
+the hash-bound review report is `annotations/PXD070849.review.json`.
+
+`PXD051730` has a PRIDE-sourced inventory of eight RAW, eight PEAK, and one
+RESULT file; sample mapping is still being assessed. Public PRIDE project and
+file APIs are now accessible with an approved network command. `PXD078124`
+explicitly states DIA in its protocol, but the neuron replicate codes need
+mapping.
 
 The title of `PXD078124` mentions metabolomics, but its [indexed project
 abstract](https://www.omicsdi.org/dataset/pride/PXD078124) describes paired
 proteomic and metabolomic analysis. Its proteomics component still needs to be
 checked against the deposited files; it was not excluded based on the title.
 
-The in-app browser can now read some PRIDE project pages and the PRIDE file
-API. Direct shell DNS/API access still fails. Continue collecting accession-bound
-file lists and sample-level evidence, then run the `sdrf-skills` build,
-validation, and independent review workflow for each new SDRF.
+Continue collecting accession-bound file lists and sample-level evidence, then
+run the `sdrf-skills` build, validation, and independent review workflow for
+each new SDRF.

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD053261.sdrf.tsv",
+  "artifact_sha256": "35cfa1de00fa7f57d3f260f1f351a90fc741f197956996ef23d80d68416c86f9",
+  "verdict": "FAIL",
+  "summary": "The eight-run file mapping and experimental design are supported, but the stated data-dependent acquisition method is not established by the cited sources.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer; no producer transcript or verdict consulted"
+  },
+  "evidence_manifest": "annotations/PXD053261.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Pinned spec f97622a; declared ms-proteomics, human, and cell-lines templates are applicable. Eight rows each have 33 fields. parse_sdrf and sdrf-tools structure exit 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "parse_sdrf cache-only validation exits 0. Its two cell-line label warnings concern BT-549 and Hs 578T; Cellosaurus CVCL_1092 and CVCL_0332 confirm those names and accessions. Offline sdrf-tools check reports zero hallucinations or label mismatches."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "The accession-scoped PRIDE project record names Q Exactive HF and on-bead tryptic digestion, and the publication identifies two-replicate FOXC1 RIME with IgG controls. Neither the project record, publication evidence, nor the accession-scoped file list states the acquisition mode. The evidence manifest explicitly acknowledges that DDA is inferred from instrument/RIME/.msf files."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 16 PRIDE file records identify PXD053261. Their eight RAW filenames exactly equal the eight distinct comment[data file] values; the other eight are SEARCH .msf files."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 2 cell lines x 2 baits x 2 biological replicates = 8 unique raw acquisitions. R1/R2 and FOXC1/IgG match each filename and the two-replicate PRIDE protocol."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "All eight rows assert NT=Data-dependent acquisition;AC=PRIDE:0000627 at greater specificity than the cited experiment evidence supports."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Local parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines --use_ols_cache_only exits 0 with cell-line label warnings; sdrf-tools structure exits 0; score 98/100; offline sdrf-tools check exits 0 with CLEAN. Supplied online sdrf-tools check is 10/10 clean; a local online rerun could not resolve www.ebi.ac.uk because network access is restricted. These checks do not verify acquisition provenance."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "comment[proteomics data acquisition method], rows 1-8",
+      "message": "Data-dependent acquisition is asserted without direct evidence for these runs.",
+      "evidence": "The accession-scoped project record lists Q Exactive HF but no acquisition mode; the paper and PRIDE protocol describe RIME, and the files include .raw and .msf, none of which distinguish DDA from other modes. The evidence manifest explicitly labels DDA an inference.",
+      "correction_criterion": "Obtain run-level evidence, such as acquisition metadata extracted from the eight RAW files or an instrument method, that confirms DDA for every run; otherwise use a supported PRIDE acquisition term if the pinned template permits one."
+    }
+  ]
+}
