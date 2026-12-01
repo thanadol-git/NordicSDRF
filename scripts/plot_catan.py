@@ -55,6 +55,12 @@ SHORT = {
     "kazakhstan": "Kazakhstan",
     "australia": "Australia",
     "new_zealand": "NZ",
+    "south_africa": "S. Africa",
+    "kenya": "Kenya",
+    "nigeria": "Nigeria",
+    "ghana": "Ghana",
+    "tunisia": "Tunisia",
+    "uganda": "Uganda",
 }
 
 REGIONS = [
@@ -64,6 +70,7 @@ REGIONS = [
     ("sea", "SEA"),
     ("central_asia", "Central Asia"),
     ("oceania", "Oceania"),
+    ("africa", "Africa"),
 ]
 REGION_CLASS = {
     "nordic": "r-nordic",
@@ -72,6 +79,7 @@ REGION_CLASS = {
     "sea": "r-sea",
     "central_asia": "r-ca",
     "oceania": "r-oc",
+    "africa": "r-af",
 }
 
 HEX_N = 44
@@ -90,6 +98,7 @@ ISLAND = {
     "sea": (860, 430),
     "oceania": (560, 490),
     "central_asia": (620, 100),
+    "africa": (200, 520),
 }
 
 
@@ -219,7 +228,7 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
     total_road = sum(l["shared"] for l in links)
     date_note = queried or "from tables/"
 
-    W, H = 1020, 640
+    W, H = 1020, 720
     parts: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}" role="img" aria-label="Proteomics Catan board">\n'
@@ -241,7 +250,7 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         "  .hex-stroke { stroke: #0b0b0b; stroke-width: 1.3; stroke-opacity: 0.26; }\n"
         "  .pip { fill: #0b0b0b; }\n"
         "  .r-nordic { fill: #2a78d6; } .r-me { fill: #d95926; } .r-sa { fill: #c98500; }\n"
-        "  .r-sea { fill: #199e70; } .r-ca { fill: #6b4ea3; } .r-oc { fill: #0f7f8c; }\n"
+        "  .r-sea { fill: #199e70; } .r-ca { fill: #6b4ea3; } .r-oc { fill: #0f7f8c; } .r-af { fill: #e11d48; }\n"
         "  .rule { stroke: #e8e7e2; stroke-width: 1; }\n"
         '  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }\n'
         "  @media (prefers-color-scheme: dark) {\n"
@@ -253,7 +262,7 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         "    .token-bg { fill: #2a2a28; stroke: #5a5954; }\n"
         "    .hex-stroke { stroke: #ffffff; stroke-opacity: 0.26; } .rule { stroke: #3a3a37; }\n"
         "    .r-nordic { fill: #3987e5; } .r-me { fill: #d95926; } .r-sa { fill: #c98500; }\n"
-        "    .r-sea { fill: #199e70; } .r-ca { fill: #7d5fb5; } .r-oc { fill: #2eb8c7; }\n"
+        "    .r-sea { fill: #199e70; } .r-ca { fill: #7d5fb5; } .r-oc { fill: #2eb8c7; } .r-af { fill: #fb7185; }\n"
         "  }\n"
         "</style>\n"
         f'<rect class="bg" width="{W}" height="{H}" rx="8"/>\n'

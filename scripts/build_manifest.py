@@ -61,6 +61,17 @@ DEMONYMS = {
     "australia": ["Australian"], "new_zealand": ["New Zealander", "Kiwi"],
     "papua_new_guinea": ["Papua New Guinean", "PNG"], "fiji": ["Fijian"],
     "samoa": ["Samoan"], "tonga": ["Tongan"], "vanuatu": ["Ni-Vanuatu", "Vanuatuan"],
+    "south_africa": ["South African"], "kenya": ["Kenyan"], "nigeria": ["Nigerian"],
+    "malawi": ["Malawian"], "uganda": ["Ugandan"], "sudan": ["Sudanese"],
+    "ghana": ["Ghanaian"], "tunisia": ["Tunisian"], "senegal": ["Senegalese"],
+    "mozambique": ["Mozambican"], "ethiopia": ["Ethiopian"], "tanzania": ["Tanzanian"],
+    "cameroon": ["Cameroonian"], "morocco": ["Moroccan"], "madagascar": ["Malagasy", "Madagascan"],
+    "mauritius": ["Mauritian"], "burkina_faso": ["Burkinabe", "Burkinabé"],
+    "eswatini": ["Swazi", "Swati"], "algeria": ["Algerian"], "namibia": ["Namibian"],
+    "rwanda": ["Rwandan"], "zambia": ["Zambian"], "cote_divoire": ["Ivorian"],
+    "gabon": ["Gabonese"], "liberia": ["Liberian"], "mali": ["Malian"],
+    "benin": ["Beninese"], "zimbabwe": ["Zimbabwean"], "botswana": ["Botswana", "Motswana"],
+    "libya": ["Libyan"], "angola": ["Angolan"], "drc": ["Congolese"],
 }
 
 # Extra PRIDE `countries` spellings (beyond display name / demonyms).
@@ -71,6 +82,10 @@ COUNTRY_ALIASES = {
     "palestine": ["State of Palestine", "Palestinian Territory", "Palestine, State of"],
     "new_zealand": ["NZ", "Aotearoa"],
     "papua_new_guinea": ["PNG", "Papua New Guinea"],
+    "south_africa": ["RSA", "Republic of South Africa"],
+    "cote_divoire": ["Ivory Coast", "Cote d'Ivoire", "Cote dIvoire"],
+    "eswatini": ["Swaziland"],
+    "drc": ["DR Congo", "Congo, The Democratic Republic of the", "Congo (Kinshasa)"],
 }
 
 

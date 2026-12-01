@@ -18,6 +18,7 @@ Two steps, both defined here so the table format lives in one place:
        status/plots/middle_east.svg  horizontal stacked bar per Middle East country
        status/plots/central_asia.svg horizontal stacked bar per Central Asia country
        status/plots/oceania.svg      horizontal stacked bar per Australia/Oceania country
+       status/plots/africa.svg       horizontal stacked bar per African country
        status/plots/proteomics_catan.svg  Catan board (via plot_catan.py)
      Stdlib only.
 
@@ -87,7 +88,7 @@ def human_status(status: str | None) -> str:
 
 
 def country_region(cdata: dict | None = None, row: dict | None = None) -> str:
-    """Campaign region: nordic | sea | south_asia | middle_east | central_asia | oceania | affinity (default nordic)."""
+    """Campaign region: nordic | sea | south_asia | middle_east | central_asia | oceania | africa | affinity (default nordic)."""
     if cdata and cdata.get("region"):
         return cdata["region"]
     if row and row.get("region"):
@@ -409,6 +410,16 @@ def oceania_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
     )
 
 
+def africa_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
+    """Africa region overview (horizontal bars), matching Nordic/SEA style."""
+    return region_overview_svg(
+        rows,
+        region="africa",
+        title="Africa — listed PXDs",
+        aria_label="Africa SDRF progress by country",
+    )
+
+
 REGION_OVERVIEWS = (
     ("nordic", "overview.svg", overview_svg),
     ("sea", "sea.svg", sea_overview_svg),
@@ -416,6 +427,7 @@ REGION_OVERVIEWS = (
     ("middle_east", "middle_east.svg", middle_east_overview_svg),
     ("central_asia", "central_asia.svg", central_asia_overview_svg),
     ("oceania", "oceania.svg", oceania_overview_svg),
+    ("africa", "africa.svg", africa_overview_svg),
 )
 
 
