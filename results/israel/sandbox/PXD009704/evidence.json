@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "artifact": "results/israel/sandbox/PXD009704/PXD009704.sdrf.tsv",
+  "dataset": "PXD009704",
+  "sources": [
+    {"id": "pride_project", "kind": "repository", "location": "scratchpad/PXD009704/project.json (https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD009704)"},
+    {"id": "pride_files", "kind": "repository", "location": "scratchpad/PXD009704/files.json (https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD009704/files?page=0&pageSize=1000)"},
+    {"id": "maxquant_evidence", "kind": "deposited search output", "location": "scratchpad/PXD009704/txt.rar:txt/evidence.txt (https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/05/PXD009704/txt.rar)"},
+    {"id": "results_workbook", "kind": "deposited results", "location": "scratchpad/PXD009704/MSResults.xlsx (https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/05/PXD009704/MSResults-IIS-mediatedmodulationofDIGsproteomeinCelegans.xlsx)"},
+    {"id": "publication", "kind": "publication", "location": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6073070/"}
+  ],
+  "claims": [
+    {"location": "comment[data file], comment[fraction identifier] and source name, rows 1-8", "value": "Seq31896-31899 are EV fractions 1-4; Seq31900-31903 are daf fractions 1-4", "source_ids": ["pride_files", "maxquant_evidence"], "evidence": "MaxQuant evidence.txt has Raw File, Fraction and Experiment columns. Every evidence row for each of the eight RAW stems has the same fraction and condition, with EV for the first four and daf for the latter four."},
+    {"location": "characteristics[organism], characteristics[organism part], characteristics[strain or breed], characteristics[treatment] and factor value[treatment]", "value": "whole-body CF512 Caenorhabditis elegans, EV control versus daf-2 RNAi", "source_ids": ["pride_project", "maxquant_evidence", "publication"], "evidence": "PRIDE sample protocol states CF512 worms treated with daf-2 RNAi or left untreated, and accession-matched organismParts and sampleAttributes state whole body; MaxQuant identifies EV and daf experiment groups; publication identifies EV as untreated control."},
+    {"location": "comment[instrument] and comment[cleavage agent details]", "value": "LTQ Orbitrap XL and trypsin", "source_ids": ["pride_project", "maxquant_evidence"], "evidence": "PRIDE sample protocol explicitly names LTQ-OrbitrapXL and trypsin; MaxQuant summary identifies Trypsin/P."},
+    {"location": "characteristics[developmental stage]", "value": "adult", "source_ids": ["publication"], "evidence": "Publication describes one-day-old CF512 worms for this experiment."}
+  ],
+  "limitations": [
+    "The PRIDE record states that two independent experiments were processed, but does not state whether they were combined before gel lanes or otherwise link each experiment to a RAW file. The SDRF records one biological sample per condition and does not claim independent biological replicates.",
+    "DDA is inferred from conventional shotgun MaxQuant identification and MS/MS evidence, not explicitly described as such in the PRIDE project or cited paper.",
+    "The local ontology cache does not resolve the exact EV and daf-2 RNAi treatment labels or the CF512 strain label. These are evidence-backed free text labels."
+  ]
+}
