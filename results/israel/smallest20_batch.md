@@ -1,0 +1,7 @@
+# Israel: 20 smallest untouched PRIDE RAW deposits
+
+Started 2026-12-01 on `codex/israel-smallest-20`. The [tracker](smallest20_batch.tsv) ranks 20 distinct, confirmed Israeli PXDs by the **sum of PRIDE RAW-classified file sizes** (bytes), ascending. Ties use accession order. Candidates are deduplicated across Haifa, Jerusalem, Rehovot, and Tel Aviv. The selection excludes accessions flagged in the community corpus, accessions present in the current `sdrf-annotated-datasets` `upstream/main`, and local annotations. It also excludes PXD020884: its sole RAW-classified file is a Skyline `.sky` project, not mass spectra. The next eligible accession, PXD027596, enters the twentieth position.
+
+All 165 otherwise eligible accession-scoped PRIDE file lists were fetched on 2026-12-01. Every file's `projectAccessions` includes its selected accession; all RAW sizes are present. The selection script is `scripts/batches/select_israel_smallest20.py`, and the 20 selected project records were fetched and accession checked. Cached PRIDE records live in ignored `scratchpad/<PXD>/` directories and are not themselves a contribution.
+
+`annotation_status` records progress. A status of `queued: evidence review` means the project has been selected and its deposit has been fetched, but no SDRF has passed validation and independent review. An SDRF is added to `annotations/` only after that gate; ambiguous source mappings can be documented under `results/israel/sandbox/`.
