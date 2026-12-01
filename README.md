@@ -73,7 +73,8 @@ NordicSDRF/
 │   ├── plots/middle_east.svg   # horizontal stacked bar per Middle East country
 │   ├── plots/central_asia.svg  # horizontal stacked bar per Central Asia country
 │   ├── plots/oceania.svg       # horizontal stacked bar per Australia/Oceania country
-│   ├── plots/<country>.svg     # per-country city charts (Nordic / SEA / South Asia / Middle East / Central Asia / Oceania / Affinity)
+│   ├── plots/africa.svg        # horizontal stacked bar per African country
+│   ├── plots/<country>.svg     # per-country city charts (Nordic / SEA / South Asia / Middle East / Central Asia / Oceania / Africa / Affinity)
 │   └── plots/authorship.svg    # who-publishes-with-whom network across all manifests
 ├── criteria/
 │   ├── nordic_cities.md        # cities × institutions × search terms × rough PRIDE hit counts, all 5 countries
@@ -82,7 +83,8 @@ NordicSDRF/
 │   ├── south_asia_cities.md    # South Asia inventory (also in config.yml, region: south_asia)
 │   ├── middleeast_cities.md    # Middle East inventory (also in config.yml, region: middle_east)
 │   ├── central_asia_cities.md  # Central Asia inventory (also in config.yml, region: central_asia)
-│   └── australia_oceania_cities.md  # Australia / Oceania inventory (also in config.yml, region: oceania)
+│   ├── australia_oceania_cities.md  # Australia / Oceania inventory (also in config.yml, region: oceania)
+│   └── africa_cities.md        # Africa inventory (also in config.yml, region: africa)
 ├── docs/
 │   └── workflow.md             # local GPU, Codex, Claude, Slurm, how to watch a run
 └── scripts/
@@ -120,7 +122,7 @@ trace, or refresh the numbers from files on this machine (no tokens), see
 
 <!-- status:begin -->
 Region overviews are shown below. Per-country city charts (Nordic, SEA, South Asia,
-Middle East, Central Asia, Australia and Oceania) live in [Country status pages](status/markdowns/) (and `status/plots/<country>.svg`).
+Middle East, Central Asia, Australia and Oceania, Africa) live in [Country status pages](status/markdowns/) (and `status/plots/<country>.svg`).
 A curated city's bar is its manifest (`lists/<country>/<city>.txt`),
 split so every PXD sits in exactly one block: *Local SDRF* (a local file without a
 blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` in
@@ -136,7 +138,8 @@ is every public dataset in PRIDE's affinity archive, one row per technology
 (Olink platforms, SomaScan, NULISA, Other; `affinity_pad/<platform>.txt`, rebuilt by
 `python scripts/build_pad_manifest.py`). Regional search terms live in
 `criteria/sea_cities.md`, `criteria/south_asia_cities.md`, `criteria/middleeast_cities.md`,
-`criteria/central_asia_cities.md`, `criteria/australia_oceania_cities.md` / `config.yml`.
+`criteria/central_asia_cities.md`, `criteria/australia_oceania_cities.md`,
+`criteria/africa_cities.md` / `config.yml`.
 *To do* is ready for annotation; *Blocked* PXDs need missing metadata before a sandbox or datasets PR.
 The numbers behind each chart are in `tables/<country>.tsv`. Regenerate with
 `python scripts/update_status.py`; redraw the charts alone from `tables/` with
@@ -187,6 +190,12 @@ Per-country pages: [Country status pages](status/markdowns/)
 ### Australia and Oceania — listed PXDs
 
 ![Australia and Oceania — listed PXDs: SDRF progress by country](status/plots/oceania.svg)
+
+Per-country pages: [Country status pages](status/markdowns/)
+
+### Africa — listed PXDs
+
+![Africa — listed PXDs: SDRF progress by country](status/plots/africa.svg)
 
 Per-country pages: [Country status pages](status/markdowns/)
 

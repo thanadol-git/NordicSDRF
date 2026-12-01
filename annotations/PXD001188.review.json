@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD001188.sdrf.tsv",
+  "artifact_sha256": "f03562625aeed2575e77a7d2331805a7caa6f5952a22fba4f09df169938e0c13",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. The 16 RAW files map one-to-one to four strains with four biological replicates each.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; producer transcript and assessment were not consulted."
+  },
+  "evidence_manifest": "annotations/PXD001188.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and templates.yaml plus base@1.1.0, sample-metadata@1.0.0, and ms-proteomics@1.1.0 YAML. The declared ms-proteomics template is appropriate for bacterial label-free DDA. Official parse_sdrf validation exited 0; 16 rows have consistent shape, required columns, and unique assay/data-file identifiers."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "PRIDE project identifies Mycobacterium tuberculosis (NEWT:1773) and LTQ Orbitrap Velos (MS:1001742). Template examples and cached official validator support DDA PRIDE:0000627, Trypsin MS:1001251, label free sample, and the Unimod terms for carbamidomethyl (4), oxidation (35), and acetylation (1). Offline hallucination check reports zero hallucinated terms, label mismatches, wrong ontology, or UNIMOD swaps. Online OLS was unavailable due to DNS failure."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PXD001188 project record and PMC4933181 article (PMID 27151218) identify the four strains, 16 RAW runs, four biological replicates per strain, label-free DDA, LTQ Orbitrap Velos, trypsin digestion, 10 ppm/0.5 Da search tolerances, and the three searched modifications. RAW stems identify strain and replicate for every row."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 17 PRIDE file records identify PXD001188. The 16 distinct RAW-category filenames exactly equal the 16 SDRF data-file values, each once; the remaining txt.zip SEARCH archive is correctly excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed four factor levels (BND-433, JAL-2287, H37Ra, H37Rv) with biological replicate numbers 1-4 each, one assay and one technical replicate per source, one fraction identifier per assay, and no duplicate raw files."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported per-sample age, disease, or molecular taxonomy detail was asserted. Organism part is not applicable to whole-cell bacterial lysates. Claimed fraction identifier 1 reflects no reported upstream fractionation; C18 cleanup and LC separation are not separate sample fractions."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD001188.sdrf.tsv -t ms-proteomics --use_ols_cache_only exited 0; sdrf-tools check --offline exited 0 (CLEAN); sdrf-tools score exited 0 (96/100). Online sdrf-tools check could not run because EBI OLS DNS resolution failed, so offline mode was used."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "factor value[strain], rows 1-16",
+      "message": "The strain factor has no matching characteristics[strain] column, which sdrf-tools score flags as a design issue.",
+      "evidence": "The factor values are supported by PRIDE and RAW stems; adding the matching sample characteristic would improve representation but is not required by the active template."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD002774.sdrf.tsv",
+  "artifact_sha256": "c43556687e7994a2282129a3a14b7af93526f721a9759617cb527c88a566c413",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues in the 72-row iTRAQ SDRF.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; no producer transcript or verdict used; sdrf-skills spec revision f97622a521464cfa385c2a8d5d79cf937c56c3f9."
+  },
+  "evidence_manifest": "annotations/PXD002774.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv, templates.yaml and active ms-proteomics 1.1.0, human 1.1.0, clinical-metadata 1.0.0, oncology-metadata 1.0.0 YAML; 33 columns in each of 73 lines; no missing required values or duplicate assay names; official four-template parser passed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Offline sdrf-tools check reports 0 hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. PRIDE project confirms retina BTO:0001175, human NEWT:9606, retinoblastoma DOID:768, instrument MS:1001742; Unimod primary records verify Methylthio UNIMOD:39 at C and iTRAQ4plex UNIMOD:214 at K and N-term; remaining terms passed official cached template ontology validation."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened PRIDE project record and the cited Clinical Proteomics paper (doi:10.1186/s12014-016-9128-7), Methods: five donor retinas pooled, five tumors pooled; 114/115 and 116/117 are technical splits; 18 SCX fractions; LTQ Orbitrap Velos DDA/HCD; trypsin, MMTS, iTRAQ K/N-term, oxidation M; 20 ppm and 0.1 Da."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE file list has projectAccessions PXD002774 in all 21 records, of which exactly 18 are RAW files named Retino_INV_iTRAQ_1.raw through _18.raw. SDRF maps all 18 with four channels each; no missing or extra raw filenames."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 72 unique assays = 18 fractions x four iTRAQ channels; one pooled biological source per disease group, two technical splits per group, each fraction represented once per channel. Both disease factor values agree with source and characteristics."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "All asserted biological and technical fields trace to PRIDE or paper; donor-level age and sex omitted as unavailable for pooled rows. No unsupported individual-level replicate claim. Optional collision energy omitted; no unsupported precision was added."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD002774.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata --use_ols_cache_only: exit 0. sdrf-tools check --offline: exit 0 CLEAN. sdrf-tools score: exit 0, 96/100. Online sdrf-tools check could not connect to OLS due to sandbox DNS; required ontology validation was performed with cache and primary sources."
+    }
+  },
+  "findings": []
+}

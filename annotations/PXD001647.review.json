@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD001647.sdrf.tsv",
+  "artifact_sha256": "281e6307a4650ed90f699de46efb65562d5bbe8ac842aba8dbd4d75bfa893feb",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. Eight RAW files represent gel bands 9-16 of one pooled Anopheles stephensi salivary gland sample.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated subagent; did not edit SDRF or use producer reasoning. Spec checkout f97622a521464cfa385c2a8d5d79cf937c56c3f9."
+  },
+  "evidence_manifest": "annotations/PXD001647.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and templates.yaml plus ms-proteomics and invertebrates v1.1.0 YAML. Eight rows each have 25 columns; order, repeated modification/template columns, required values, reserved words and fraction integers conform. structure exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf template validation with local OLS cache exited 0. PRIDE:0000627 is the ms-proteomics DDA example; MS:1000704, MS:1001251, UNIMOD:4 and UNIMOD:35 have matching labels and roles. sdrf-tools check --offline found zero hallucinations, label mismatches, wrong ontologies or UNIMOD swaps."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-bound project.json and PMC4122192.xml. Methods 2.1-2.4 support species, salivary gland, 100-pair female pooled sample, adult stage, gel separation, Bruker micrOTOF-Q II, DDA, trypsin, 0.05 Da fragment tolerance and variable carbamidomethyl C/oxidation M. The article does not identify a strain."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 40 entries in files.json carry projectAccessions PXD001647. Its eight RAW .baf files are analysis_5086 through analysis_5093, and all appear exactly once in the SDRF. PEAK files Sample9_5086 through Sample16_5093 establish original gel-band numbers; each SDRF fraction ID is 9 through 16 respectively. No peak/result file is used as RAW."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "One biological source and replicate, pooled from 100 gland pairs, gives eight fraction rows with distinct assays and RAW files. The deposited subset covers gel bands 9-16 of 16 reported bands. No experimental comparison warrants a factor value column; score's design advisory is expected."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported per-sample values or cohort-level disease assigned. Precursor tolerance is omitted because the record gives 0.05 Da or 10 ppm without run-specific choice; strain is not available. Reduction and alkylation reagents are documented but optional and do not change the core annotation."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD001647.sdrf.tsv -t ms-proteomics -t invertebrates --use_ols_cache_only: exit 0, 'Everything seems to be fine'; sdrf-tools check --offline: exit 0 CLEAN; sdrf-tools structure: exit 0; sdrf-tools score: exit 0, 89/100; sdrf-tools reconcile against project.json: exit 0, no contradictions."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "comment[precursor mass tolerance]",
+      "message": "Recommended column omitted because the source states two alternative tolerances without identifying which applies to these runs.",
+      "evidence": "PMC4122192.xml Methods 2.4: peptide mass tolerance ±0.05 Da or 10 ppm; manifest records this ambiguity."
+    }
+  ]
+}

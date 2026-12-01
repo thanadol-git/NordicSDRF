@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD002774.sdrf.tsv",
+  "dataset": "PXD002774",
+  "sources": [
+    {"id": "pride_project", "kind": "repository", "location": "annotations/evidence/PXD002774/project.json"},
+    {"id": "pride_files", "kind": "repository", "location": "annotations/evidence/PXD002774/files.json"},
+    {"id": "paper", "kind": "publication", "location": "https://link.springer.com/article/10.1186/s12014-016-9128-7"},
+    {"id": "unimod_mmts", "kind": "ontology", "location": "https://www.unimod.org/modifications_view.php?editid1=39"},
+    {"id": "unimod_itraq", "kind": "ontology", "location": "https://www.unimod.org/modifications_view.php?editid1=214"}
+  ],
+  "claims": [
+    {"location": "source name, comment[label], comment[technical replicate], and factor value[disease] rows 1-72", "value": "Pooled normal retina (n=5) in iTRAQ114 and 115, pooled retinoblastoma (n=5) in iTRAQ116 and 117; each pair is a technical split", "source_ids": ["pride_project", "paper"], "evidence": "PRIDE sample processing protocol and paper Methods (iTRAQ labeling) explicitly map the four reporters to the two pooled sources and identify the splits as technical replicates."},
+    {"location": "comment[data file] and comment[fraction identifier] rows 1-72", "value": "18 SCX fractions, Retino_INV_iTRAQ_1.raw through Retino_INV_iTRAQ_18.raw, each shared by four iTRAQ channels", "source_ids": ["pride_files", "paper"], "evidence": "Paper Methods reports 18 SCX fractions. PRIDE file list contains exactly the 18 numbered Thermo RAW files and all belong to PXD002774."},
+    {"location": "characteristics[organism], characteristics[organism part], characteristics[pooled sample], and characteristics[disease] rows 1-72", "value": "Pooled human normal retina and pooled human retinoblastoma tissue", "source_ids": ["pride_project", "paper"], "evidence": "Paper Methods describes normal retinas and primary retinoblastoma tissues, five contributors pooled per group."},
+    {"location": "comment[instrument], comment[proteomics data acquisition method], comment[dissociation method], and mass tolerances rows 1-72", "value": "LTQ Orbitrap Velos, DDA, HCD, 20 ppm precursor and 0.1 Da fragment tolerance", "source_ids": ["pride_project", "paper"], "evidence": "Paper Methods LC-MS/MS and protein identification sections name instrument, top-20 DDA, high energy collision dissociation, and search tolerances; PRIDE structured instrument agrees."},
+    {"location": "comment[cleavage agent details] and comment[modification parameters] rows 1-72", "value": "Trypsin, fixed methylthio C and iTRAQ4plex K/N-term, variable oxidation M", "source_ids": ["paper", "unimod_mmts", "unimod_itraq"], "evidence": "Paper Methods specifies trypsin, methylsulfenylation with MMTS, static iTRAQ at peptide N-terminus and lysine, and dynamic methionine oxidation. Unimod identifies MMTS as Methylthio (39) and iTRAQ4plex as 214."}
+  ],
+  "limitations": [
+    "The two groups each pool five individuals; individual sex and age are unavailable at row level and are marked not available. Biological replicate 1 identifies each single pooled source, while channel splits are technical replicates.",
+    "PRIDE sample protocol calls the MMTS reaction carbamidomethylation, whereas the paper correctly describes methylsulfenylation and the MMTS reagent. Methylthio (UNIMOD:39) follows the reagent and published search settings.",
+    "The paper reports normalized collision energy of 41%, but the template validator rejected the percent format; the optional collision-energy column is omitted rather than encoded inaccurately."
+  ]
+}
