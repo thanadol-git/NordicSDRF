@@ -6,7 +6,7 @@ Selected the 15 highest distinct accessions across `lists/uae/*.txt` on
 
 - 3 have local SDRFs: `PXD051250`, `PXD070849`, and `PXD078124`.
 - 1 already has a community corpus SDRF: `PXD069033`.
-- 9 have evidence blockers; 2 remain pending.
+- 11 have evidence blockers; none remain unscreened.
 
 `results/uae/last15_source_audit.tsv` records the city-candidate evidence,
 source links, and screening state for the 13 accessions requiring work. The
@@ -56,10 +56,10 @@ channel-to-sample key, so that accession is now blocked. `PXD079661` filenames
 encode tissue and treatment. Its accession lists software in the instrument
 field; one embedded RAW method confirms a Bruker nanoElute/OTOF setup but
 uses an unverified numeric scan mode, so DDA/DIA remains unresolved. See
-`annotations/evidence/PXD079661/raw_method_inspection.md`. These records
-remain unapproved until their source gaps are resolved.
+`annotations/evidence/PXD079661/raw_method_inspection.md`. These records are blocked until their source gaps are resolved; see
+`annotations/PXD079661.BLOCKED.md`.
 
-For `PXD077759`, one deposited RAW archive contains a Bruker ImpacTEM/otofControl method, which conflicts with the accession's `timsTOF` instrument field. The numeric scan-mode code and run-level MS course subtypes remain unresolved; see `annotations/evidence/PXD077759/raw_method_inspection.md`.
+For `PXD077759`, one deposited RAW archive contains a Bruker ImpacTEM/otofControl method, which conflicts with the accession's `timsTOF` instrument field. The numeric scan-mode code and run-level MS course subtypes remain unresolved; see `annotations/PXD077759.BLOCKED.md` and `annotations/evidence/PXD077759/raw_method_inspection.md`.
 
 For `PXD052027`, the publisher's authentic supplementary DOCX contains differential-protein tables but no A/B-code-to-treatment key; an unrelated BioStudies file with the same name was excluded. The accession is blocked; see `annotations/PXD052027.BLOCKED.md`.
 
