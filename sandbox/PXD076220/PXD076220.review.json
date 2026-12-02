@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD076220/PXD076220.sdrf.tsv",
+  "artifact_sha256": "62b8d3ff44bc889d581883405c51625bd89e30b6099158335e681b4a9690a9b9",
+  "verdict": "FAIL",
+  "summary": "Independent review found three important issues: the applicable vertebrates template is absent, QC biological annotations are unsupported, and infection status lacks a matching source characteristic.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; no producer transcript or reasoning read."
+  },
+  "evidence_manifest": "sandbox/PXD076220/PXD076220.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "fail",
+      "evidence": "Bos taurus is a non-human vertebrate. ms-proteomics template directs use of an organism template; vertebrates v1.1.0 requires characteristics[developmental stage]. Validation with -t ms-proteomics -t dia-acquisition -t vertebrates exits 1: required developmental stage column missing."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Structured MS:1003230 timsTOF Pro 2, MS:1001251 Trypsin, and UNIMOD:4 Carbamidomethyl agree with source protocol and known labels. Other controlled labels correspond to Bos taurus, blood serum, DIA, and label free sample. sdrf-tools check --offline reports zero hallucinations, label mismatches, wrong ontology, or UNIMOD swaps; its offline cache checked three terms."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PXD076220 PRIDE project JSON and Frontiers article doi:10.3389/fvets.2026.1787282 support the 20 serum pools, groups, instrument, DIA, digestion, and fixed modification. Neither deposited project record nor publication specifies composition of QC-Mix; evidence manifest explicitly says QC source composition is not deposited."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "scratchpad/PXD076220/files.json has 27 entries, each projectAccessions=[PXD076220], including 24 RAW .d.zip files. SDRF has exactly 24 unique data files, matching the RAW filenames one for one; no unmatched or duplicate mapping."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Twenty unique biological pools map to 10 positive and 10 negative files. Four QC injections share QC-Mix with technical replicate values 1-4. sdrf-tools score reports factor value[Mycoplasma bovis infection status] lacks matching characteristics/comment column."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "QC organism/organism part/pooled-sample values assert undeposited source properties. Non-human vertebrate sample metadata requirement is omitted. Published supplementary Table 1 reportedly contains farm/breed pooling details, but no per-file mapping was verified, so those values were not inferred."
+    },
+    "deterministic_validation": {
+      "status": "fail",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t dia-acquisition --use_ols_cache_only exits 0. Adding applicable -t vertebrates exits 1 due to missing developmental stage. sdrf-tools check --offline exits 0 CLEAN; online check could not run because DNS for www.ebi.ac.uk is unavailable. sdrf-tools score exits 0, quality 84/100 with factor pairing issue."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "spec_compliance",
+      "location": "header and all 24 rows",
+      "message": "Apply the vertebrates v1.1.0 sample template for Bos taurus and supply its required characteristics[developmental stage] column.",
+      "evidence": "The ms-proteomics YAML says combine with an organism template, and vertebrates YAML covers non-human mammals and marks developmental stage required. Three-template parse_sdrf validation fails on the missing column. Use only a sourced developmental stage, or the template-permitted not available value if sample-specific stage is unknown."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "rows 1-4, characteristics[organism], characteristics[organism part], characteristics[pooled sample]",
+      "message": "QC-Mix biological source is not established by the deposited evidence. Replace unsupported biological annotations with permitted unknown/not-applicable values or cite direct evidence proving the QC mixture composition.",
+      "evidence": "Evidence manifest states original QC source composition is not deposited. PRIDE filename only identifies QC-Mix; the project protocol and publication describe pooled study samples, not this QC material."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "factor value[Mycoplasma bovis infection status] rows 5-24",
+      "message": "Add a matching characteristic or comment that records the infection-status factor at the same sample level, then rerun the design check.",
+      "evidence": "Current factor has 10 positive and 10 negative pools while characteristics[disease] is not available in all rows. sdrf-tools score explicitly reports no matching characteristics/comment column for this factor."
+    },
+    {
+      "severity": "minor",
+      "category": "omission_safety",
+      "location": "header; comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width]",
+      "message": "Consider adding directly documented DIA parameters, which the dia-acquisition template recommends.",
+      "evidence": "PRIDE sample processing protocol gives 400-1200 m/z and 32 windows of 25 Th; these columns are recommended rather than required."
+    }
+  ]
+}

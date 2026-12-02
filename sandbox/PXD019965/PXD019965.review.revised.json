@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD019965/PXD019965.sdrf.tsv",
+  "artifact_sha256": "629b87cbff8e072e85a8b69bbd25da55f997034743ff75424145d424fd65b77f",
+  "verdict": "FAIL",
+  "summary": "Four accession-matched .wiff primary files are mapped, but their required .wiff.scan companions are omitted from the SDRF; the evidence manifest itself claims those companions are annotated. The ontology checking helper could not complete because OLS DNS resolution failed.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; producer transcript and prior review not read."
+  },
+  "evidence_manifest": "sandbox/PXD019965/PXD019965.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics v1.1.0 is the sole applicable active template; inherited base v1.1.0 and sample-metadata v1.0.0 checked. 21 columns, four nonempty rows, unique source/assay/file pairs, and parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only reported success."
+    },
+    "ontology_integrity": {
+      "status": "unverified",
+      "evidence": "PRIDE project records organism NEWT:294, BTO:0000221 and instrument MS:1002533, consistent with the SDRF; cached parse_sdrf validation passed. Independent sdrf-tools check could not resolve OLS due to DNS failure, so all unique controlled values could not be independently checked for label, accession and obsolescence."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession-verified scratchpad/PXD019965/project.json documents four named P. fluorescens isolates, whole cell lysates, TripleTOF 6600 IDA, trypsin and iodoacetamide. PRIDE file list has projectAccessions PXD019965 on all 21 records. No sample-level demographic values asserted."
+    },
+    "file_mapping": {
+      "status": "fail",
+      "evidence": "All four .wiff primary names exactly match deposited files, but four paired .wiff.scan RAW companions in the same PXD019965 file list are absent from comment[associated data file]. TERMS.tsv line 122 defines this column for .wiff.scan companion files."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Four SDRF rows equal four distinct source names, assay names, primary .wiff files and isolate factor levels H06-H09. One run per isolate; no extra replicate or fraction is claimed."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "Evidence manifest claims comment[associated data file] rows 1-4 contain matching .wiff.scan files, while the actual header has no such column. This material raw-data dependency is omitted."
+    },
+    "deterministic_validation": {
+      "status": "unverified",
+      "evidence": "Official parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only reported success; sdrf-tools score returned 88/100. sdrf-tools check exited 1 because www.ebi.ac.uk DNS resolution failed before ontology checking completed."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "file_mapping",
+      "location": "Rows 2-5, missing comment[associated data file] column",
+      "message": "Add the corresponding deposited .wiff.scan companion for each .wiff raw file.",
+      "evidence": "PRIDE PXD019965 file list has exactly four .wiff.scan RAW records paired by stem with four .wiff records; TERMS.tsv defines comment[associated data file] for this vendor format. Evidence manifest says this column is present, but SDRF header omits it.",
+      "correction_criterion": "Add comment[associated data file] with exact accession-matched .wiff.scan filenames for H06-H09; then rerun validation and independent review."
+    },
+    {
+      "severity": "important",
+      "category": "ontology_integrity",
+      "location": "Controlled-value columns, rows 2-5",
+      "message": "Complete independent ontology checking when OLS or an authoritative local cache is available.",
+      "evidence": "sdrf-tools check failed with socket.gaierror while querying OLS for Pseudomonas fluorescens, so it produced no complete result.",
+      "correction_criterion": "Run sdrf-tools check successfully or independently resolve all unique controlled values against authoritative ontology data."
+    }
+  ]
+}

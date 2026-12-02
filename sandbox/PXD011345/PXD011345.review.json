@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD011345/PXD011345.sdrf.tsv",
+  "artifact_sha256": "4cb7efced01482efd12382a9fc0c07787c1f923252982ed868ead44ffc54d161",
+  "verdict": "PASS",
+  "summary": "Independent review of all 16 iTRAQ channels found the paper Table 1 assignments, deposited raw-file mapping, and stated processing metadata consistent with the SDRF. No blocking or important findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; no producer transcript or verdict used."
+  },
+  "evidence_manifest": "sandbox/PXD011345/PXD011345.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and active ms-proteomics 1.1.0 template with inherited sample-metadata 1.0.0 and base 1.1.0. The file has 25 columns and 16 complete, unique source/assay rows; official template validation passed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf ontology validation using its OLS cache passed for ms-proteomics. Unique controlled values include NCBITaxon Escherichia coli (NEWT:562 in PRIDE), PRIDE DDA, MS TripleTOF 6600 and Trypsin, iTRAQ 8-plex channels, and UNIMOD:4 carbamidomethyl; their labels and accessions are consistent with the PRIDE project protocols and template. Offline sdrf-tools check found zero hallucinated terms, label mismatches, wrong ontologies, or UNIMOD swaps."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Paper Table 1 at https://doi.org/10.1080/20013078.2019.1632099 lists all 16 experiment/channel/strain/R-or-RF/preparation combinations and each matches the SDRF. PRIDE PXD011345 project.json identifies E. coli, TripleTOF 6600, top-40 DDA, trypsin digestion, iodoacetamide alkylation, and iTRAQ 8-plex. The paper describes DGC/SEC crude inputs and purified EV fractions."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Each of the six records in accession-scoped scratchpad/PXD011345/files.json declares projectAccessions [PXD011345]. The four RAW records are exactly the two .wiff primary files and their two .wiff.scan companions used by the SDRF. Two .group SEARCH files are appropriately omitted. Each .wiff has eight distinct iTRAQ channels and the matching scan companion."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 16 unique conditions: 2 strains x 2 iron conditions x 4 EV preparations, one channel per condition. The eight UPEC channels occur only in experiment 1 and the eight Nissle channels only in experiment 2; each run uses channels 113, 114, 115, 116, 117, 118, 119, and 121 exactly once. Biological and technical replicate IDs of 1 describe one recorded sample and acquisition per condition; no independent replicate count is asserted."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked each biological and technical field against paper Table 1 and PRIDE project/file metadata. The SDRF does not assert sample-specific age, sex, disease, or unreported extra replicates. Missing recommended mass-tolerance columns are not populated with invented values."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD011345/PXD011345.sdrf.tsv -t ms-proteomics --use_ols_cache_only: exit 0, 'Everything seems to be fine.' sdrf-tools check --offline: exit 0, CLEAN. sdrf-tools score: exit 0, 88/100 (Good). The default networked sdrf-tools check could not resolve www.ebi.ac.uk; the supported offline mode completed successfully."
+    }
+  },
+  "findings": []
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD033361/PXD033361.sdrf.tsv",
+  "artifact_sha256": "78a364dd8139fe2d5dc9710be568196f68b2e1e41a0b175d802b0aba72bb59c4",
+  "verdict": "FAIL",
+  "summary": "The 28 raw runs are mapped completely, but cell-line template requirements, pooled-source and SCX-fraction semantics, and sample-to-run replicate provenance remain unresolved.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh subagent reviewer; inspected artifact, specification, accession-scoped PRIDE records and deposited sample document without producer transcript."
+  },
+  "evidence_manifest": null,
+  "checks": {
+    "spec_compliance": {
+      "status": "fail",
+      "evidence": "Declared ms-proteomics@1.1.0 validator passes, but the applicable human@1.1.0 plus cell-lines@1.1.0 union fails: cellosaurus accession, age and sex columns are missing and pooled-library cell-line values are empty. The 10 SCX fractions also all use fraction identifier 1."
+    },
+    "ontology_integrity": {
+      "status": "unverified",
+      "evidence": "sdrf-tools check --offline checked four terms and verified one with no reported hallucinations; live OLS lookup failed because www.ebi.ac.uk DNS could not resolve. Project terms explicitly support human, breast cancer cell line, breast cancer, TripleTOF 6600, and SWATH. Complete ontology status and specificity remain unverified."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "The deposited Samples_decription.docx lists samples 231 1-6, BT 1-6, and MCF 1-6 with collection dates; the raw filenames instead use per-line numeric codes 4, 5, 10, 11, 19, 20 (BT uses 15, 16 in place of 19, 20). No accession-scoped crosswalk establishes that these filename codes are biological replicate identifiers or maps them to the six documented collections."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 28 unique comment[data file] .wiff names and 28 matching .wiff.scan associated names occur in files.json, whose 61 entries all identify PXD033361. These account for all 56 RAW-category entries; the five other deposited files are PEAK, SEARCH, FASTA, or OTHER."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "18 SWATH runs split six each across three cell lines; 10 DDA SCX library runs have distinct NaCl elutions but are presented as ten separate sources with the same fraction identifier 1. The deposited protocol describes one pooled digest separated into ten SCX fractions."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The SDRF omits required Cellosaurus provenance and converts unverified raw-file numeric tokens into biological replicate identifiers. The pooled digest source is fragmented into ten apparent biological sources."
+    },
+    "deterministic_validation": {
+      "status": "fail",
+      "evidence": "parse_sdrf validate-sdrf --use_ols_cache_only: ms-proteomics exit 0; ms-proteomics + human + cell-lines exit 1; ms-proteomics + dia-acquisition exit 1 because DDA library rows conflict with DIA-only acquisition rule. sdrf-tools check --offline exit 0; sdrf-tools score exit 0, 88/100. Online sdrf-tools check exit 1 due DNS failure."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "template_compliance",
+      "location": "header; rows 1-28; characteristics[cell line] rows 1-10",
+      "message": "The table describes cultured human breast cancer cell lines but declares only the generic MS template and fails the applicable human plus cell-lines validation.",
+      "evidence": "The template manifest says cell-lines requires technology and organism templates; cell-lines@1.1.0 requires characteristics[cellosaurus accession], and human@1.1.0 requires characteristics[age] and characteristics[sex]. The validator reports these columns missing and empty cell line in the ten pooled-library rows.",
+      "correction_criterion": "Represent study and library provenance in a template-conformant way, add the required columns with evidence-supported values or allowed missing-value tokens, declare the applicable templates, and obtain a passing union validation."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "characteristics[biological replicate] rows 11-28",
+      "message": "The biological replicate values are taken from raw-file numeric codes without a demonstrated link to the six documented collections per cell line.",
+      "evidence": "Samples_decription.docx names 231 1-6, BT 1-6, and MCF 1-6, whereas the SDRF uses 231 and MCF values 4, 5, 10, 11, 19, 20 and BT values 4, 5, 10, 11, 15, 16. The project record and files.json do not provide a crosswalk.",
+      "correction_criterion": "Find a source-supported crosswalk from each raw run to the documented sample and collection, then use biological replicate identifiers reflecting that evidence; otherwise avoid asserting that the filename numeric codes are biological replicates."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "source name and comment[fraction identifier] rows 1-10",
+      "message": "One pooled SCX digest is represented as ten distinct biological sources, each with fraction identifier 1.",
+      "evidence": "The PRIDE data processing protocol says a pooled digest was applied to an SCX column and eluted at ten salt concentrations. The ms-proteomics template defines fraction identifier as the fraction number, with each fraction mapping to one data file.",
+      "correction_criterion": "Use one stable pooled source identifier across the ten library runs and assign ten distinct fraction identifiers in their documented elution order, preserving salt concentration as separate metadata."
+    },
+    {
+      "severity": "minor",
+      "category": "acquisition_metadata",
+      "location": "comment[proteomics data acquisition method] rows 11-28",
+      "message": "The SWATH method is entered as plain Data-independent acquisition, losing the specific SWATH term present in the project record.",
+      "evidence": "The project record lists experiment type SWATH MS (PRIDE:0000447), and the dia-acquisition template permits NT=SWATH MS;AC=PRIDE:0000447.",
+      "correction_criterion": "Use the evidenced SWATH MS term for DIA study rows if the template representation allows it."
+    }
+  ]
+}
