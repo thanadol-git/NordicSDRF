@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD020013.sdrf.tsv",
+  "artifact_sha256": "7379a18509881b49ca523ecdd0656edc48a0c43228f203ce9c24ff18cb599924",
+  "verdict": "PASS",
+  "summary": "Independent re-review of the revised SDRF (mass tolerances now 'not available') found no blocking or important issues; four minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent without producer transcript; restarted from scratch on the revised artifact, prior review of the old hash discarded"
+  },
+  "evidence_manifest": "annotations/PXD020013.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "41 lines x 32 columns, uniform shape. Active templates derived from templates.yaml: ms-proteomics 1.1.0 (technology) + vertebrates 1.1.0 (sample; Bothrops is a reptile) over sample-metadata/base. Every required column of base, sample-metadata, vertebrates and ms-proteomics is present. 'parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates' and default validation both exit 0; 'sdrf-tools structure' OK. Reserved words used correctly (not applicable / not available)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "'sdrf-tools check': 11/11 terms verified, 0 hallucinated/mismatched/UNIMOD swaps. OLS4 exact lookups: NCBITaxon:2815652 'Bothrops bilineatus smaragdinus', UBERON:0013112 'viper venom', EFO:0001272 'adult', EFO:0000635 'organism part'; none obsolete. MS:1002634 Q Exactive Plus, MS:1002481 HCD, MS:1001251 Trypsin, PRIDE:0000627 DDA, PRIDE:0000563 RP, PRIDE:0000599 IAA, UNIMOD:4, UNIMOD:35 verified by check. Subspecies specificity justified by abstract and Table S3."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "pride.json and files.json accession = PXD020013; Table S3 title (Peru, Chanchamayo/Junin) matches PRIDE title 'Bothrops bilineatus (Peru)'. Instrument, DDA Top10, NCE 28 and 400-1600 m/z confirmed in raw headers of files 01 and 40 (identical). Adult stage from Table S3 header. Trypsin and RP-HPLC+SDS-PAGE from sampleProcessingProtocol. Carbamidomethyl/IAA supported by PRIDE MOD:00397 and C(+57.02) in Table S3 despite 'carboxymethylated' prose. M(ox) present 17x in Table S3. 'sdrf-tools reconcile --record pride.json' exit 0. Tolerances honestly 'not available' (no search params deposited)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "40 comment[data file] values, 0 duplicates, exact set match with the 40 .raw files in files.json; the only other deposited file (supplementary xlsx) is correctly excluded. Assay names unique and match file stems."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Single venom source (one source name, biological replicate 1) fractionated into 40 runs; fraction identifier 1..40 unique per row, technical replicate 1. Single condition, so no factor value column is warranted; no confounders possible within one sample."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Previously fabricated tolerances (10 ppm / 0.02 Da) are now 'not available' on all 40 rows and the manifest states why. Sex and strain left 'not available'; locality not forced into strain. Every remaining value traced to PRIDE, raw headers, abstract or Table S3. Omissions noted below as minor only."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (default and -t ms-proteomics -t vertebrates): exit 0. sdrf-tools check: CLEAN, exit 0. sdrf-tools score: 95/100, exit 0. sdrf-tools structure: exit 0. sdrf-tools reconcile --record: exit 0. sdrf-tools schema-check evidence manifest: valid. convert-openms fails on 'not available' tolerances; that converter is not a validation requirement."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "comment[fractionation method] rows 1-40",
+      "message": "Only RP-HPLC is recorded; the protocol is two-step (RP-HPLC then SDS-PAGE bands). Consider noting the SDS-PAGE step if a suitable term/structure is available.",
+      "evidence": "PRIDE sampleProcessingProtocol: 'decomplexed by RP-HPLC and SDS-PAGE, protein bands were digested'."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[fraction identifier] rows 1-40",
+      "message": "Fraction identifiers are sequential file positions, not mapped HPLC peak/gel band IDs; acceptable as unique per-run identifiers but not traceable to Figure 2 peaks.",
+      "evidence": "No per-file peak/band map in deposit; manifest limitation acknowledges this."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "comment[modification parameters]",
+      "message": "Table S3 legend reports pyroglutamic acid (Z); Gln->pyro-Glu is not listed. Leave out unless the search settings are confirmed, since modification parameters describe the search, not observations.",
+      "evidence": "Table S3 legend: 'Z, pyroglutamic acid; M(ox), oxidized methionine'."
+    },
+    {
+      "severity": "minor",
+      "category": "interoperability",
+      "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] rows 1-40",
+      "message": "'not available' is correct, but parse_sdrf convert-openms cannot run on this file; downstream reanalysis needs user-supplied tolerances.",
+      "evidence": "Validation log: convert-openms ValueError 'Cannot read precursor mass tolerance: not available'."
+    }
+  ]
+}
