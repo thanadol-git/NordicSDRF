@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD051985/PXD051985.sdrf.tsv",
+  "dataset": "PXD051985",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD051985"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD051985/files/all"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://www.mdpi.com/1422-0067/25/12/6423"
+    },
+    {
+      "id": "cell_ontology",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/ontologies/cl/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCL_0000084"
+    },
+    {
+      "id": "unimod_766",
+      "kind": "modification_ontology",
+      "location": "https://www.unimod.org/modifications_view.php?editid1=766"
+    }
+  ],
+  "claims": [
+    {
+      "location": "rows 1-47: comment[data file], source name, characteristics[individual]",
+      "value": "47 unique RAW files and deposited patient codes",
+      "source_ids": [
+        "pride_files"
+      ],
+      "evidence": "PRIDE lists 47 RAW files. Each filename contains one Z/K patient code and meranie1, consistent with one measurement per patient sample. Source name and individual preserve that deposited code."
+    },
+    {
+      "location": "rows 1-47: factor value[patient cohort], characteristics[disease]",
+      "value": "20 healthy, 8 benign, 8 luminal A, 8 luminal B, 3 TNBC",
+      "source_ids": [
+        "pride_files",
+        "paper"
+      ],
+      "evidence": "The five group suffixes in RAW filenames exactly reproduce the paper Methods cohort counts. Cancer groups are breast carcinoma; benign diagnoses are not assigned at file level, so disease is not available for those 8 rows."
+    },
+    {
+      "location": "rows 1-47: characteristics[organism], characteristics[organism part], characteristics[cell type], characteristics[sex]",
+      "value": "human peripheral blood CD8-enriched T cells; women in healthy and breast cancer groups; benign-group sex not available",
+      "source_ids": [
+        "pride_project",
+        "paper",
+        "cell_ontology"
+      ],
+      "evidence": "Paper Methods 4.1 explicitly describes women in the control and breast cancer groups, while leaving benign-group sex unreported. Methods 4.3-4.4 describe blood and magnetic-bead enrichment of CD8+ T lymphocytes. Generic T cell ontology term avoids assuming alpha-beta lineage."
+    },
+    {
+      "location": "rows 1-47: comment[instrument], comment[cleavage agent details], comment[dissociation method], comment[proteomics data acquisition method], comment[modification parameters], mass tolerances",
+      "value": "Orbitrap Exploris 480, trypsin, HCD, inferred DDA, fixed carbamidomethyl C, variable oxidation M, N-terminal acetylation and Met-loss+Acetyl, 10 ppm precursor, 0.02 Da fragment",
+      "source_ids": [
+        "pride_project",
+        "paper",
+        "unimod_766"
+      ],
+      "evidence": "PRIDE instrument record and paper Methods 4.5-4.7 specify instrument, preparation, HCD and search settings, including variable Met-loss+Acetyl. DDA is inferred from Methods 4.6 precursor selection by charge and intensity filters for MS/MS; not explicitly named. UNIMOD:766 defines Met-loss+Acetyl on M at protein N-terminus."
+    }
+  ],
+  "limitations": [
+    "Patient-specific ages are not reported; paper cohort means/ranges were not copied into individual rows.",
+    "Benign breast conditions are not specified per deposited patient code, so disease is not available for those rows; cohort retains benign classification.",
+    "The CD8+ selection method supports an enriched T-cell sample but does not prove all cells are CD8-positive alpha-beta T cells; generic T cell ontology value is used.",
+    "DDA assignment is a method inference from MS/MS precursor selection, not an explicit acronym in the source.",
+    "Sex is not reported for the eight benign-group patient codes; those rows use not available, while healthy and breast cancer groups use the paper-supported female assignment."
+  ]
+}
