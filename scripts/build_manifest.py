@@ -79,6 +79,13 @@ DEMONYMS = {
     "chile": ["Chilean"], "colombia": ["Colombian"], "peru": ["Peruvian"],
     "uruguay": ["Uruguayan"], "venezuela": ["Venezuelan"], "ecuador": ["Ecuadorian"],
     "paraguay": ["Paraguayan"], "bolivia": ["Bolivian"],
+    "costa_rica": ["Costa Rican"], "panama": ["Panamanian"],
+    "belize": ["Belizean"], "nicaragua": ["Nicaraguan"],
+    "guatemala": ["Guatemalan"], "el_salvador": ["Salvadoran", "Salvadorean"],
+    "honduras": ["Honduran"],
+    # Skip demonym "American" — affiliation noise (e.g. American University of …).
+    "usa": [], "canada": ["Canadian"],
+    "mexico": ["Mexican"], "greenland": ["Greenlandic"],
 }
 
 # Extra PRIDE `countries` spellings (beyond display name / demonyms).
@@ -98,6 +105,13 @@ COUNTRY_ALIASES = {
     "hong_kong": ["Hong Kong SAR", "HK", "Hong Kong Special Administrative Region"],
     "macau": ["Macao", "Macao SAR", "Macau SAR", "Macao Special Administrative Region"],
     "brazil": ["Brasil"],
+    "costa_rica": ["Costa Rica"],
+    "panama": ["Panamá", "Republic of Panama"],
+    "el_salvador": ["Salvador"],
+    # Avoid 2-letter codes (US/CA) — they are affiliation substrings ("university", …).
+    "usa": ["United States", "USA", "United States of America", "U.S.A."],
+    "mexico": ["México", "Estados Unidos Mexicanos"],
+    "greenland": ["Kalaallit Nunaat", "Grønland"],
 }
 
 

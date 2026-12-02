@@ -611,6 +611,16 @@ def south_america_plot(plots_dir: str) -> str:
     return region_plot("South America — listed PXDs", "south_america.svg", plots_dir)
 
 
+def central_america_plot(plots_dir: str) -> str:
+    """Central America region overview (horizontal bars), matching SEA/Nordic layout."""
+    return region_plot("Central America — listed PXDs", "central_america.svg", plots_dir)
+
+
+def north_america_plot(plots_dir: str) -> str:
+    """North America region overview (horizontal bars), matching SEA/Nordic layout."""
+    return region_plot("North America — listed PXDs", "north_america.svg", plots_dir)
+
+
 def countries_in_region(cfg: dict, region: str) -> list[tuple[str, dict]]:
     return [(c, d) for c, d in cfg["countries"].items() if d.get("region", "nordic") == region]
 
@@ -618,7 +628,8 @@ def countries_in_region(cfg: dict, region: str) -> list[tuple[str, dict]]:
 def render_status_block(cfg: dict) -> str:
     queried = cfg.get("pride_hits_queried", "unknown date")
     intro = (f"Region overviews are shown below. Per-country city charts (Nordic, SEA, South Asia,\n"
-             f"Middle East, Central Asia, Australia and Oceania, Africa, East Asia, South America) live in {MARKDOWNS_LINK} (and `status/plots/<country>.svg`).\n"
+             f"Middle East, Central Asia, Australia and Oceania, Africa, East Asia, South America,\n"
+             f"Central America, North America) live in {MARKDOWNS_LINK} (and `status/plots/<country>.svg`).\n"
              f"A curated city's bar is its manifest (`lists/<country>/<city>.txt`),\n"
              f"split so every PXD sits in exactly one block: *Local SDRF* (a local file without a\n"
              f"blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` in\n"
@@ -636,7 +647,8 @@ def render_status_block(cfg: dict) -> str:
              f"`criteria/sea_cities.md`, `criteria/south_asia_cities.md`, `criteria/middleeast_cities.md`,\n"
              f"`criteria/central_asia_cities.md`, `criteria/australia_oceania_cities.md`,\n"
              f"`criteria/africa_cities.md`, `criteria/east_asia_cities.md`,\n"
-             f"`criteria/south_america_cities.md` / `config.yml`.\n"
+             f"`criteria/south_america_cities.md`, `criteria/central_america_cities.md`,\n"
+             f"`criteria/north_america_cities.md` / `config.yml`.\n"
              f"*To do* is ready for annotation; *Blocked* PXDs need missing metadata before a sandbox or datasets PR.\n"
              f"The numbers behind each chart are in `tables/<country>.tsv`. Regenerate with\n"
              f"`python scripts/update_status.py`; redraw the charts alone from `tables/` with\n"
@@ -650,6 +662,8 @@ def render_status_block(cfg: dict) -> str:
     africa = countries_in_region(cfg, "africa")
     east_asia = countries_in_region(cfg, "east_asia")
     south_america = countries_in_region(cfg, "south_america")
+    central_america = countries_in_region(cfg, "central_america")
+    north_america = countries_in_region(cfg, "north_america")
     # Per-country charts stay in status/markdowns/ + status/plots/; README only
     # shows Catan + region overviews (with a link to those pages).
     parts = [intro, catan_plot("status/plots"), overview_plot("status/plots")]
@@ -669,6 +683,10 @@ def render_status_block(cfg: dict) -> str:
         parts.append(east_asia_plot("status/plots"))
     if south_america:
         parts.append(south_america_plot("status/plots"))
+    if central_america:
+        parts.append(central_america_plot("status/plots"))
+    if north_america:
+        parts.append(north_america_plot("status/plots"))
     for c, d in affinity:
         # Affinity is a single multi-row chart; keep it open with a link under the image.
         title = f"{display_name(c, d)} — {human_status(d.get('status'))}"
@@ -762,6 +780,14 @@ def write_status_pages(cfg: dict, dry_run: bool) -> None:
         cfg, pages_dir, region="south_america", filename="south_america.md",
         heading="South America", plot_md=south_america_plot("../plots"),
     )
+    write_region_index_page(
+        cfg, pages_dir, region="central_america", filename="central_america.md",
+        heading="Central America", plot_md=central_america_plot("../plots"),
+    )
+    write_region_page(
+        cfg, pages_dir, region="north_america", filename="north_america.md",
+        heading="North America", plot_md=north_america_plot("../plots"),
+    )
 
 
 # --------------------------------------------------------------------------- main
@@ -851,7 +877,8 @@ def main() -> None:
     print(f"\nupdated {CONFIG.name}, README.md status block, status/markdowns/, tables/, "
           f"status/plots/proteomics_catan.svg + overview.svg + sea.svg + south_asia.svg + "
           f"middle_east.svg + central_asia.svg + oceania.svg + africa.svg + "
-          f"east_asia.svg + south_america.svg + per-country charts"
+          f"east_asia.svg + south_america.svg + central_america.svg + "
+          f"north_america.svg + per-country charts"
           + ("" if args.no_pride else f", raw candidate lists in {args.hits_dir}/"))
 
 if __name__ == "__main__":

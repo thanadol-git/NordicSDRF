@@ -78,6 +78,17 @@ SHORT = {
     "ecuador": "Ecuador",
     "paraguay": "Paraguay",
     "bolivia": "Bolivia",
+    "costa_rica": "Costa Rica",
+    "panama": "Panama",
+    "belize": "Belize",
+    "nicaragua": "Nicaragua",
+    "guatemala": "Guatemala",
+    "el_salvador": "El Salvador",
+    "honduras": "Honduras",
+    "usa": "USA",
+    "canada": "Canada",
+    "mexico": "Mexico",
+    "greenland": "Greenland",
 }
 
 REGIONS = [
@@ -90,6 +101,8 @@ REGIONS = [
     ("africa", "Africa"),
     ("east_asia", "East Asia"),
     ("south_america", "South America"),
+    ("central_america", "Central America"),
+    ("north_america", "North America"),
 ]
 REGION_CLASS = {
     "nordic": "r-nordic",
@@ -101,6 +114,8 @@ REGION_CLASS = {
     "africa": "r-af",
     "east_asia": "r-ea",
     "south_america": "r-sam",
+    "central_america": "r-cam",
+    "north_america": "r-nam",
 }
 
 HEX_N = 44
@@ -122,6 +137,8 @@ ISLAND = {
     "africa": (200, 520),
     "east_asia": (420, 100),
     "south_america": (400, 560),
+    "central_america": (280, 560),
+    "north_america": (120, 200),
 }
 
 
@@ -274,7 +291,8 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         "  .pip { fill: #0b0b0b; }\n"
         "  .r-nordic { fill: #2a78d6; } .r-me { fill: #d95926; } .r-sa { fill: #c98500; }\n"
         "  .r-sea { fill: #199e70; } .r-ca { fill: #6b4ea3; } .r-oc { fill: #0f7f8c; } .r-af { fill: #e11d48; }\n"
-        "  .r-ea { fill: #db2777; } .r-sam { fill: #65a30d; }\n"
+        "  .r-ea { fill: #db2777; } .r-sam { fill: #65a30d; } .r-cam { fill: #0891b2; }\n"
+        "  .r-nam { fill: #4f46e5; }\n"
         "  .rule { stroke: #e8e7e2; stroke-width: 1; }\n"
         '  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }\n'
         "  @media (prefers-color-scheme: dark) {\n"
@@ -287,7 +305,8 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         "    .hex-stroke { stroke: #ffffff; stroke-opacity: 0.26; } .rule { stroke: #3a3a37; }\n"
         "    .r-nordic { fill: #3987e5; } .r-me { fill: #d95926; } .r-sa { fill: #c98500; }\n"
         "    .r-sea { fill: #199e70; } .r-ca { fill: #7d5fb5; } .r-oc { fill: #2eb8c7; } .r-af { fill: #fb7185; }\n"
-        "    .r-ea { fill: #f472b6; } .r-sam { fill: #a3e635; }\n"
+        "    .r-ea { fill: #f472b6; } .r-sam { fill: #a3e635; } .r-cam { fill: #22d3ee; }\n"
+        "    .r-nam { fill: #818cf8; }\n"
         "  }\n"
         "</style>\n"
         f'<rect class="bg" width="{W}" height="{H}" rx="8"/>\n'
