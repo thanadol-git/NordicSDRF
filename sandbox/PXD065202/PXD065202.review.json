@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD065202/PXD065202.sdrf.tsv",
+  "artifact_sha256": "436eb97903b5d888747f0a5ea7545ec7843b7e84534c96ad57deabe0dfb9b975",
+  "verdict": "FAIL",
+  "summary": "The four raw-file mappings and technical annotations are largely supported, but the SDRF omits deposited organism-part metadata and asserts biological replicate identifiers without resolving whether the four group-level acquisitions represent individual samples or pools.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh independent subagent; reviewed original request, accession-scoped evidence, specification and artifact without producer transcript or verdict."
+  },
+  "evidence_manifest": "sandbox/PXD065202/PXD065202.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and templates.yaml; the artifact declares ms-proteomics v1.1.0, whose inheritance includes sample-metadata v1.0.0 and base v1.1.0. Four rows have 22 fields each, no empty cells or duplicate source/assay/file names. Official ms-proteomics template validation passed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "The official cached OLS validator accepted the controlled terms. Checked unique accession-label pairs: PRIDE:0000627 Data-dependent acquisition, MS:1002533 TripleTOF 6600, MS:1001251 Trypsin, and UNIMOD:4 Carbamidomethyl; PRIDE project supplies NCBITaxon/NEWT:38949 Perna canaliculus. Offline sdrf-tools check found zero hallucinations, label mismatches, wrong ontologies, or UNIMOD swaps."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "The accession-matched PRIDE project describes whole body (BTO:0001489); paper methods describe homogenized mussel tissue. The paper and filename groups establish season and high/low Vibrio comparisons but do not map the four group-named MS files to specific individual biological replicates or pools."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 12 PRIDE file records in scratchpad/PXD065202/files.json have projectAccessions exactly [PXD065202]. Four unique .wiff names map one-to-one to all four SDRF rows. Four .wiff.scan files are companion parts with matching stems; four .group files are SEARCH, not acquisition files. No unmatched .wiff file."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "The four rows form a balanced 2x2 season by Vibrio-abundance grid with one .wiff per cell. The 1-4 biological replicate numbers are not traceable to sample IDs or pooling status; the paper's six replicates of 13 mussels describe 16S processing, not a mapping to these four proteomics files."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The project records whole body as organism part but every SDRF row says not available; the four numeric biological replicate IDs add unsupported granularity. Other omitted recommended tolerances have no sourced values and are acceptable omissions."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s artifact -t ms-proteomics --use_ols_cache_only: exit 0, 'Everything seems to be fine. Well done.' sdrf-tools score: 88/100. sdrf-tools check --offline: CLEAN with 0 hallucinations. Online sdrf-tools check could not complete because www.ebi.ac.uk DNS resolution was unavailable; offline check completed."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "characteristics[organism part], rows 1-4",
+      "message": "The SDRF says 'not available' despite accession-level deposited organism-part metadata.",
+      "evidence": "scratchpad/PXD065202/project.json identifies organismParts as BTO:0001489 Whole body, and the paper's protein-recovery method uses homogenized mussel tissue. The metadata value is available for this accession, although its fit to the filtered proteomics aliquot should be checked.",
+      "correction_criterion": "Use the supported whole-body term if it accurately describes the proteomics source material, or document accession-specific evidence explaining why that deposited annotation is inapplicable."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "characteristics[biological replicate], rows 1-4",
+      "message": "Distinct numeric biological replicate IDs imply four resolved biological sample units, while the files identify only four condition-level groups.",
+      "evidence": "The .wiff basenames are Summer/Winter x high/low abundance. Neither the PRIDE record nor the cited paper maps each run to an individual mussel, identifies a pool, or states that the four numbers are true replicate identifiers. The manifest explicitly says replicate count and pooling are not established.",
+      "correction_criterion": "Establish the biological source and pooling status for each .wiff from sample-level records, then encode genuine replicate IDs or pooled status as appropriate; do not infer replicate numbers from row order."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD015625/PXD015625.sdrf.tsv",
+  "artifact_sha256": "66fc1384d991f230a8bad567b1128cc28ab7e9d2d79486e8214fda6dac061fd8",
+  "verdict": "PASS",
+  "summary": "The revised 36-row iTRAQ design matches the deposited channel key, all six raw runs and six scan companions, and the project protocols. No blocking or important finding remains.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh independent reviewer context; producer transcript and prior review report were not used."
+  },
+  "evidence_manifest": "sandbox/PXD015625/PXD015625.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "The declared and independently checked active template is ms-proteomics v1.1.0, inheriting sample-metadata v1.0.0 and base v1.1.0. There are 21 consistently shaped columns, 36 complete rows, and unique source-name/assay-name pairs. Official parse_sdrf validation and sdrf-tools structure both passed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "The official validator passed with its OLS cache. Four unique structured accessions were inspected: PRIDE:0000627 (data-dependent acquisition), MS:1002533 (TripleTOF 6600), MS:1001251 (Trypsin), and UNIMOD:4 (Carbamidomethyl). The instrument accession is also present in the accession-matched PRIDE project record; trypsin and carbamidomethyl are supported by the sample and search protocols. The offline hallucination check found no swaps or mismatches. Live OLS lookup was unavailable in the shell environment."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession-matched scratchpad/PXD015625/project.json describes biofilm proteogenomics, reference-pool iTRAQ 8-plex labeling, trypsin digestion, iodoacetamide alkylation, TripleTOF 6600, and top-40 MS/MS acquisition. Deposited ITRAQ_label.txt directly maps five B identifiers plus a reference channel for each of three pools. Description.docx corroborates environmental biofilms and sampling context; no unsupported per-B time point is asserted."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 24 PRIDE file-list entries identify projectAccessions=['PXD015625']. Its RAW category contains exactly six .wiff primary files and their six same-stem .wiff.scan companions. Every primary and companion appears in the SDRF; each primary has six channel rows and no non-raw file is used."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "The direct channel map has six occupied channels per pool, including one reference and five distinct B samples. Across two dated runs per pool, the SDRF has 3 pools x 2 runs x 6 channels = 36 rows, 15 unique B study samples each observed twice, and 6 reference-channel observations. All 36 source/channel assignments match the key, and technical replicate 1/2 follows the 171026/171027 paired files for each pool. Unused iTRAQ channels are not represented."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "The source material supplies cohort collection days but no per-B day mapping; the SDRF correctly omits a time-course factor. Mixed microbial biofilms are not mislabeled as only the structured PRIDE organism 'Uncultured phormidium sp.' Unknown reference-pool membership is not fabricated."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only: exit 0, 'Everything seems to be fine'; sdrf-tools structure: exit 0; sdrf-tools check --offline: exit 0, CLEAN with zero hallucinations, label mismatches, wrong ontology, or UNIMOD swaps; sdrf-tools score: exit 0, 76/100; sdrf-tools reconcile --record scratchpad/PXD015625/project.json --accession PXD015625: exit 0, all annotated values agree. Live sdrf-tools check could not complete because shell DNS to www.ebi.ac.uk is unavailable."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "metadata completeness",
+      "location": "file-level template choice and environmental sample columns",
+      "message": "The environmental biofilm context is absent from the sample columns. Consider adding the aquatic metaproteomics water template and evidence-backed environmental medium/location fields in a future enhancement.",
+      "evidence": "PRIDE project description and Description.docx identify Wai-iti River cobble biofilms; water v1.0.0 extends the metaproteomics template, while ms-proteomics v1.1.0 is a usable-alone minimum."
+    }
+  ]
+}

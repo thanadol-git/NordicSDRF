@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD019965/PXD019965.sdrf.tsv",
+  "artifact_sha256": "08f9d5d373d83dfe75cf1d9d9f48a21aaa9c41c8f2b1b0d4c3935bf8777673dc",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue. Four named isolates map one-to-one to four .wiff raw files and their four required .wiff.scan companions.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated sub-agent review; producer transcript and prior verdicts not consulted."
+  },
+  "evidence_manifest": "sandbox/PXD019965/PXD019965.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "22 columns and four complete data rows; ms-proteomics v1.1.0 is the applicable technology template. Base, sample-metadata and ms-proteomics YAML and TERMS.tsv inspected. parse_sdrf validates without errors."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "parse_sdrf ms-proteomics v1.1.0 cache validation succeeded; sdrf-tools check --offline: 4 terms checked, 1 verified, 0 hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. Organism NEWT:294, BTO:0000221, instrument MS:1002533 and protocol-backed trypsin/IDA were cross-checked against accession-verified project metadata."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "scratchpad/PXD019965/project.json accession is PXD019965. Protocol explicitly names PFR46H06-H09, whole-cell cultures, nanoLC TripleTOF 6600, information-dependent acquisition, iodoacetamide alkylation, and trypsin digestion; sampleAttributes include Pseudomonas fluorescens and BTO:0000221. No within-isolate replicate count is asserted."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 21 source file records have projectAccessions=[PXD019965]. All four deposited .wiff raw files are used exactly once, with their four .wiff.scan files matched exactly once as associated data files. Thirteen nonraw analysis/database files are appropriately omitted."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Four unique isolate factors/source names, four assays, one raw run per isolate, technical replicate 1 for each. Biological replicate labels 1-4 distinguish the four independent isolate samples; no repeated culture or within-isolate replication is claimed."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Reviewed all 22 columns against accession-scoped project and file records. No per-isolate demographic, treatment, or culture-replicate values were extrapolated from cohort metadata. The mandatory fraction identifier 1 records the single documented run per sample; no fractionation evidence appears."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD019965/PXD019965.sdrf.tsv -t ms-proteomics --use_ols_cache_only: exit 0. sdrf-tools check sandbox/PXD019965/PXD019965.sdrf.tsv --offline: exit 0, CLEAN. sdrf-tools score: exit 0, 88/100. Online check could not resolve www.ebi.ac.uk in sandbox; offline check succeeded."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[biological replicate] rows 1-4",
+      "message": "Numbers 1-4 identify four different isolates; they do not establish replicate cultures within any isolate.",
+      "evidence": "Project protocol names the four isolates and the deposited files provide one .wiff run per isolate. Interpret or document replication at that granularity."
+    }
+  ]
+}
