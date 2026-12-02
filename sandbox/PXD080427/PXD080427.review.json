@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD080427/PXD080427.sdrf.tsv",
+  "artifact_sha256": "8b325bebf78a663c4862ba03467fa75d9c9959101bb71fc7f221004626af5b7a",
+  "verdict": "FAIL",
+  "summary": "Independent checks passed structure, active-template validation, ontology terms, and exact RAW-file coverage. Contribution is blocked by unresolved specimen identity and unconfirmed sample-level yield labels.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated subagent review; producer claims treated as untrusted and checks rerun."
+  },
+  "evidence_manifest": "sandbox/PXD080427/PXD080427.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "25 columns, 193 rows with uniform width; active ms-proteomics, vertebrates, dia-acquisition v1.1.0 template columns present; no empty cells or duplicate source/assay identifiers; official validator exit 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Independent sdrf-tools check exit 0: 4/4 unique terms verified, zero label mismatches, wrong ontology, or hallucinations. All controlled values conform to active template rules."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PXD080427 project JSON title and description say serum, while sampleProcessingProtocol and sampleAttributes organism part say plasma. Project description gives high/low cohort groups but no per-sample H/L mapping."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json has projectAccessions PXD080427 for all 194 entries; 193 are category RAW and one is SEARCH. All 193 distinct SDRF data files exactly match 193 distinct deposited RAW names; no missing, extra, duplicate, or non-raw mapping."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "193 unique source and assay names, 96 H and 97 L file codes, matching the cohort total. These counts do not establish that each RAW is a distinct mare, nor that H/L denotes the sample-level yield grouping."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "No deposited sample key or linked publication in project.json resolves the high/low filename interpretation or the serum/plasma conflict. Rows assert those values as confirmed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s artifact -t ms-proteomics -t vertebrates -t dia-acquisition --use_ols_cache_only exited 0; sdrf-tools check exited 0 with 4/4 terms CLEAN; sdrf-tools score exited 0, 84/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "characteristics[organism part], rows 1-193",
+      "message": "Specimen identity is contradictory: the project title and description call the studied material serum, but the sample processing protocol and structured organism-part value call it blood plasma.",
+      "evidence": "scratchpad/PXD080427/project.json title, projectDescription, sampleProcessingProtocol, sampleAttributes, and organismParts.",
+      "correction_criterion": "Obtain submitter confirmation or a sample-level source establishing serum versus plasma, then annotate the confirmed material consistently."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "factor value[lactation performance], rows 1-193; source name and comment[data file] mapping",
+      "message": "High/low yield labels are inferred from H/L filename codes without a deposited sample key explicitly linking codes to yield groups. The one-file-per-mare assumption is likewise unverified.",
+      "evidence": "scratchpad/PXD080427/project.json describes 193 mares and two yield groups; scratchpad/PXD080427/files.json lists 193 RAW files with H/L codes but no sample metadata or file-to-mare key.",
+      "correction_criterion": "Obtain an accession-scoped sample sheet, supplementary table, or submitter confirmation mapping every RAW file to mare and yield group; revise any labels and replicate IDs that differ."
+    },
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "factor value[lactation performance] column",
+      "message": "The quality scorer reports no matching characteristics or comment column for this factor.",
+      "evidence": "sdrf-tools score: Design 75/100, factor value has no matching characteristics or comment column.",
+      "correction_criterion": "If supported by a sample key, consider a corresponding sample-level characteristic for lactation performance; the factor column itself remains structurally valid."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD010054/PXD010054.sdrf.tsv",
+  "artifact_sha256": "9ebea5f0f6d8af55ccc0a8bfbcdd3dc92d70de50c27d85a5a41ed312f1a5d5f3",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. Accession-scoped cached PRIDE and article responses were checked because live endpoints were unreachable.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; producer transcript and prior report were not used as evidence."
+  },
+  "evidence_manifest": "sandbox/PXD010054/PXD010054.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and active ms-proteomics 1.1.0 template plus inherited sample-metadata 1.0.0 and base 1.1.0. All 91 TSV lines have 27 cells; required columns, structured values, row shape, and unique assay names conform."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf validation with OLS cache passed. Offline sdrf-tools checked 10 terms with no hallucinated term, label mismatch, wrong ontology, or UNIMOD swap. Controlled labels/accessions for Q Exactive, trypsin, HCD, DDA, hpHRP, TMT channels and five modifications were inspected against template families; UNIMOD:737 is the mass-equivalent TMT6plex term used for the paper's TMT10plex search modifications."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Independently reopened scratchpad/PXD010054/project.json (accession PXD010054), files.json (all 13 projectAccessions PXD010054), and article.xml (PMCID PMC6989132; text explicitly cites PXD010054). The article states three replicates each of P-8, 400g, and 1600g and lists nine TMT channels respectively; Methods state DDA, Q Exactive, trypsin, HCD, ten high-pH fractions, Mascot 20 ppm/0.1 Da tolerances, and all five modifications. Channel order within each strain is an acknowledged inference. Live PRIDE/Europe PMC retrieval was unavailable due DNS/web access failures."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE cache lists exactly ten RAW files P17071_F1.raw through P17071_F10.raw. SDRF has exactly those ten unique data files, nine channel rows per file. Three additional project files are .pep.xml, .prot.xml, and .msf analysis outputs and correctly have no raw-data rows."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 90 unique assays = ten fractions times nine channels; nine sources = three strains times three biological replicates. Each source occurs in all fractions, each file has each channel exactly once, and technical replicate is consistently 1. TMT131 is not assigned in the paper and has no row."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Claims were compared at sample-level granularity with the article. The SDRF avoids unsupported age, sex, geography, time, and TMT131 annotations. Strain and channel assignments follow the paper's ordered respectively sentence; the manifest states this inferential limit. Organism part is marked not applicable for bacterial cells."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s <artifact> -t ms-proteomics --use_ols_cache_only exited 0: Everything seems to be fine. sdrf-tools check --offline <artifact> exited 0: CLEAN (10 terms checked, zero errors). sdrf-tools score <artifact> exited 0: 100/100. Online sdrf-tools check could not run because www.ebi.ac.uk DNS resolution failed."
+    }
+  },
+  "findings": []
+}
