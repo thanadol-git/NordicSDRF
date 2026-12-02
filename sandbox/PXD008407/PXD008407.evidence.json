@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD008407/PXD008407.sdrf.tsv",
+  "dataset": "PXD008407",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD008407"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD008407/files?page=0&pageSize=1000"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://www.mdpi.com/2227-7382/6/1/1"
+    },
+    {
+      "id": "supplement_listing",
+      "kind": "publication",
+      "location": "https://www.mdpi.com/2227-7382/6/1/1/s1"
+    }
+  ],
+  "claims": [
+    {
+      "location": "rows 1-40: comment[data file], source name, characteristics[individual], comment[technical replicate]",
+      "value": "40 RAW archives from 20 uniquely coded urine patients, two LC-MS runs per patient",
+      "source_ids": [
+        "pride_files",
+        "paper"
+      ],
+      "evidence": "PRIDE lists 40 RAW ZIP archives. Filename prefix plus numeric code yields 20 subjects, each with exactly two entries. Paper Methods 2.4 explicitly says two 120-minute LC-MS runs per sample and 40 chromatograms."
+    },
+    {
+      "location": "rows 1-40: characteristics[organism], characteristics[organism part], characteristics[sex], characteristics[age]",
+      "value": "male human urine; per-patient age not available",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "Paper Methods 2.1 states all patients male and Methods 2.2 says first morning urine. Only group age means are present in accessible article; patient ages are in an inaccessible supplement."
+    },
+    {
+      "location": "BC and RC rows: characteristics[disease], factor value[disease]",
+      "value": "bladder cancer or kidney cancer",
+      "source_ids": [
+        "pride_files",
+        "paper"
+      ],
+      "evidence": "BC and RC filename prefixes correspond to the named bladder and renal cancer cohorts; five unique patients occur under each prefix."
+    },
+    {
+      "location": "PC rows: characteristics[disease], factor value[disease]",
+      "value": "not available",
+      "source_ids": [
+        "pride_files",
+        "paper",
+        "supplement_listing"
+      ],
+      "evidence": "Ten unique PC patient IDs cover the paper’s prostate cancer and benign hyperplasia arms, but the accessible filename list and article provide no patient-ID key. Do not equate every PC-prefix run with prostate cancer."
+    },
+    {
+      "location": "rows 1-40: characteristics[spiked compound]",
+      "value": "25 fmol/uL yeast alcohol dehydrogenase digest internal standard",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "PRIDE sample processing protocol and paper Methods 2.2 explicitly report addition of ADH digest (UniProt P00330) at 25 fmol/uL."
+    },
+    {
+      "location": "rows 1-40: comment[instrument], comment[proteomics data acquisition method], comment[cleavage agent details], comment[modification parameters]",
+      "value": "Synapt MSE DIA, trypsin, carbamidomethyl C fixed and oxidation M variable",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "PRIDE data processing and paper Methods 2.4 identify Synapt G2Si MSE, trypsin digestion, and the PLGS search modification settings."
+    }
+  ],
+  "limitations": [
+    "This is a partial biological annotation: 10 PC-coded patients cannot be separated into prostate cancer versus benign prostatic hyperplasia without a patient-code clinical key.",
+    "The supplementary clinical table is advertised by the paper but could not be retrieved from the available source access.",
+    "The article gives only group age summaries, so all patient ages are not available.",
+    "The paper reports 32 total urine samples across analyses, while the deposited LC-MS subset contains 20 patients and 40 runs."
+  ]
+}

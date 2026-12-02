@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD029575/PXD029575.sdrf.tsv",
+  "artifact_sha256": "dd4473e50dea6ce7c72b3506e08a07166be3253ef5da98cb916040291d83ce04",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue. The deposited RAW-file prefixes support four seven-run arms; pooled-run identity remains unknown and is not asserted.",
+  "reviewer_context": {"independent": true, "context": "Fresh isolated reviewer agent; no producer reasoning or transcript read."},
+  "evidence_manifest": "sandbox/PXD029575/PXD029575.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Read TERMS.tsv and ms-proteomics/vertebrates v1.1.0 template YAML; 35 columns, 28 rows of width 35, required columns and two template declarations present. Official combined-template validation exited 0."},
+    "ontology_integrity": {"status": "pass", "evidence": "Official cached-OLS validation exited 0; only warning is Wistar not found in ncbitaxon although vertebrates template explicitly lists Wistar as a strain example. Offline sdrf-tools check found 0 hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. Controlled MS, PRIDE, and UNIMOD accessions correspond to their labels in the templates."},
+    "source_evidence": {"status": "pass", "evidence": "Accession-scoped PRIDE project JSON identifies PXD029575 and directly documents adult male Wistar PFC synaptosol, six-week CSIS, three-week fluoxetine, 8 rats/group with one pooled pair and 7 LC-MS/MS samples/group, Q Exactive Plus Top10 HCD, FASP/trypsin, and MaxQuant modifications/tolerances. Publication DOI 10.1016/j.jprot.2023.104925 identifies this PXD in its data availability statement. Per-run pool identity and individual-rat IDs are not asserted."},
+    "file_mapping": {"status": "pass", "evidence": "Every entry in scratchpad/PXD029575/files_all.json has projectAccessions=[PXD029575]. Exactly 28 unique .raw files are listed; their names equal the 28 unique comment[data file] values with no missing, extra, or duplicate mapping."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed seven C, seven CF, seven IS, and seven ISF RAW runs. Factors form the documented 2x2 CSIS/fluoxetine design; 14 no-isolation versus 14 six-week isolation and 14 untreated versus 14 fluoxetine. Biological replicate labels follow unique filename suffixes within arms and are not represented as animal identifiers; no technical or peptide fractions are claimed."},
+    "omission_safety": {"status": "pass", "evidence": "Unknown pooled-file identity is recorded as not available in all rows, with no attempt to choose a pooled run. No sample-level ages, rat identifiers, doses, or unwarranted disease diagnoses were added. Per-run group mapping uses the deposited C/CF/IS/ISF names and matched seven-run arm counts, with the inference disclosed in the manifest."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -s artifact -t ms-proteomics -t vertebrates --use_ols_cache_only exited 0 with Wistar warning; sdrf-tools check --offline artifact exited 0 CLEAN; sdrf-tools score artifact exited 0 at 100/100."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "provenance", "location": "factor value[chronic social isolation] and factor value[fluoxetine treatment], rows 1-28", "message": "Per-file group mapping is inferred from C/CF/IS/ISF prefixes because the deposition lacks an explicit sample key.", "evidence": "PRIDE project describes four arms and seven LC-MS/MS samples per arm; the 28 RAW filenames cluster as seven per prefix. Keep the inference disclosed in the manifest; a depositor sample key would resolve it directly."}
+  ]
+}

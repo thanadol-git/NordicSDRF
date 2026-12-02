@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD008407/PXD008407.sdrf.tsv",
+  "artifact_sha256": "44fab599156917c0677d24b273a889f320aa9efc33a18bc9f2bf5507a5e1bba6",
+  "verdict": "PASS",
+  "summary": "Independent positional review found no blocking or important issues across 40 RAW files and 20 patient-coded samples.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; no producer transcript or reasoning read. Re-evaluated duplicate columns using csv.reader after detecting DictReader key collision."
+  },
+  "evidence_manifest": "sandbox/PXD008407/PXD008407.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv, templates.yaml and active ms-proteomics 1.1.0, human 1.1.0, clinical-metadata 1.0.0, dia-acquisition 1.1.0 templates. All 41 TSV records have 29 fields. Four repeated template columns identify the four active templates. Two repeated modification columns at indices 26-27 satisfy multiple cardinality; all rows contain fixed Carbamidomethyl C and variable Oxidation M."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official four-template validator exited 0 in local-cache mode; only warning is exact label bladder cancer absent from local cache. Disease Ontology DOID:11054 gives bladder cancer as an exact synonym of urinary bladder cancer; kidney cancer is MONDO:0002367. UNIMOD:4 Carbamidomethyl and UNIMOD:35 Oxidation verified against Unimod; MS:1001782 Synapt MS and MS:1001251 Trypsin align with PRIDE project instrument and protocol. No obsolete or over-specific terms used."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession-scoped project.json accession PXD008407 and all 203 files_all.json entries projectAccessions PXD008407. PRIDE protocols and article Methods 2.1-2.4 support male human urine, 25 fmol/uL ADH digest, trypsin, Synapt G2Si MSE DIA, two LC-MS runs per sample, and fixed Carbamidomethyl C plus variable Oxidation M. BC and RC file prefixes match paper cohort abbreviations. PC-coded patients remain not available for disease because PCa/BPH patient-ID key is unavailable."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Exact multiset equality between all 40 PRIDE .raw.zip file names and all 40 comment[data file] values; no missing, extra or duplicate raw files. Every assay name equals its data-file name without .zip."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "20 distinct patient-coded source names, each appearing in two runs with technical replicate values 1 and 2; 5 BC, 10 PC, 5 RC patients. Disease and factor values agree row-wise (10 bladder cancer, 20 not available, 10 kidney cancer). Fraction identifier 1 throughout matches unfractionated runs."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No sample-level age or PCa/BPH diagnosis inferred from group summaries. All disease, sex, organism, urine, spike, acquisition, digestion, instrument, and modification values trace to PRIDE accession records or article Methods. Supplementary clinical table listing was checked; no patient-code mapping available in accession-scoped evidence."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf with ms-proteomics, human, clinical-metadata and dia-acquisition --use_ols_cache_only exited 0, with only bladder cancer cache warning. sdrf-tools score exited 0 at 95/100. sdrf-tools check attempted but could not contact OLS because DNS/network unavailable; ontology warning investigated against Disease Ontology directly."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology_cache",
+      "location": "characteristics[disease], BC rows",
+      "message": "Local validator cache warns that bladder cancer is absent from its exact-label list.",
+      "evidence": "Disease Ontology DOID:11054 records bladder cancer as an exact synonym of urinary bladder cancer; the term is appropriately broad for the reported BC cohort."
+    }
+  ]
+}
