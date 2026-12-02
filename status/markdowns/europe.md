@@ -23,7 +23,6 @@ Per-country pages: [Country status pages](status/markdowns/)
 - [Czechia](czechia.md) — in progress
 - [Poland](poland.md) — in progress
 - [Portugal](portugal.md) — scoped
-- [Russia](russia.md) — in progress
 - [Greece](greece.md) — in progress
 - [Hungary](hungary.md) — scoped
 - [Romania](romania.md) — scoped

@@ -10,8 +10,9 @@ records that confirm the country).
 
 Scope: **non-Nordic Europe**. Sweden, Denmark, Norway, Finland, and Iceland
 stay under `region: nordic`. Turkey, Cyprus, Israel, and the rest of the
-Middle East stay under `region: middle_east`. Suggested order is by likely
-curated PXD count, not by geography.
+Middle East stay under `region: middle_east`. **Russia is its own region**
+(`region: russia`, plot `russia_region.svg`) and is **not** listed here.
+Suggested order is by likely curated PXD count, not by geography.
 
 **"PRIDE hits"** is `total_records` from the PRIDE Archive v2 full-text search
 (`/pride/ws/archive/v2/search/projects?keyword=<term>`), queried 2026-12-02.
@@ -47,10 +48,9 @@ are the next tier.
 | 11 | Czechia | `czechia` | Prague | 279 / 488 (`Czech Republic`) | `lists/czechia/prague.txt` |
 | 12 | Poland | `poland` | Warsaw | 411 | `lists/poland/warsaw.txt` |
 | 13 | Portugal | `portugal` | Lisbon | 256 | `lists/portugal/lisbon.txt` |
-| 14 | Russia | `russia` | Moscow | 289 | `lists/russia/moscow.txt` |
-| 15 | Greece | `greece` | Athens | 135 | `lists/greece/athens.txt` |
-| 16 | Hungary | `hungary` | Budapest | 30 | `lists/hungary/budapest.txt` |
-| 17 | Romania | `romania` | Bucharest | 37 | `lists/romania/bucharest.txt` |
+| 14 | Greece | `greece` | Athens | 135 | `lists/greece/athens.txt` |
+| 15 | Hungary | `hungary` | Budapest | 30 | `lists/hungary/budapest.txt` |
+| 16 | Romania | `romania` | Bucharest | 37 | `lists/romania/bucharest.txt` |
 
 ## Germany / United Kingdom / Switzerland — largest
 
@@ -71,7 +71,7 @@ are the next tier.
 | Austria | Vienna | 697 | |
 | Belgium | Ghent, Leuven, "KU Leuven", Brussels | 253 / 97 / 68 / 37 | |
 
-## Ireland, Czechia, Poland, Portugal, Russia, Greece, Hungary, Romania
+## Ireland, Czechia, Poland, Portugal, Greece, Hungary, Romania
 
 | Country | Search terms | PRIDE hits | Notes |
 |---|---|---:|---|
@@ -79,10 +79,11 @@ are the next tier.
 | Czechia | Prague, Czechia, "Czech Republic" | 131 / 279 / 488 | Accept both country spellings in the filter. |
 | Poland | Warsaw, Poland | 145 / 411 | |
 | Portugal | Lisbon, Portugal | 29 / 256 | |
-| Russia | Moscow, Russia | 119 / 289 | Tracked here (not Asia). |
 | Greece | Athens, Greece | 112 / 135 | |
 | Hungary | Budapest, Hungary | 9 / 30 | Small. |
 | Romania | Bucharest, Romania | 11 / 37 | Small. |
+
+Russia is tracked under `region: russia` (see `config.yml` / `lists/russia/moscow.txt`).
 
 ## Building manifests
 

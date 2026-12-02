@@ -24,6 +24,7 @@ Two steps, both defined here so the table format lives in one place:
        status/plots/central_america.svg horizontal stacked bar per Central American country
        status/plots/north_america.svg horizontal stacked bar per North American country
        status/plots/europe.svg       horizontal stacked bar per European country
+       status/plots/russia_region.svg horizontal stacked bar for Russia (own region)
        status/plots/proteomics_catan.svg  Catan board (via plot_catan.py)
      Stdlib only.
 
@@ -93,7 +94,7 @@ def human_status(status: str | None) -> str:
 
 
 def country_region(cdata: dict | None = None, row: dict | None = None) -> str:
-    """Campaign region: nordic | sea | south_asia | middle_east | central_asia | oceania | africa | east_asia | south_america | central_america | north_america | europe | affinity (default nordic)."""
+    """Campaign region: nordic | sea | south_asia | middle_east | central_asia | oceania | africa | east_asia | south_america | central_america | north_america | europe | russia | affinity (default nordic)."""
     if cdata and cdata.get("region"):
         return cdata["region"]
     if row and row.get("region"):
@@ -517,6 +518,16 @@ def europe_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
     )
 
 
+def russia_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
+    """Russia region overview (horizontal bars), matching Nordic/SEA style."""
+    return region_overview_svg(
+        rows,
+        region="russia",
+        title="Russia — listed PXDs",
+        aria_label="Russia SDRF progress by country",
+    )
+
+
 REGION_OVERVIEWS = (
     ("nordic", "overview.svg", overview_svg),
     ("sea", "sea.svg", sea_overview_svg),
@@ -530,6 +541,7 @@ REGION_OVERVIEWS = (
     ("central_america", "central_america.svg", central_america_overview_svg),
     ("north_america", "north_america.svg", north_america_overview_svg),
     ("europe", "europe.svg", europe_overview_svg),
+    ("russia", "russia_region.svg", russia_overview_svg),
 )
 
 

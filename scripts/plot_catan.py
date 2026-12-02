@@ -173,6 +173,7 @@ REGIONS = [
     ("central_america", "Central America"),
     ("north_america", "North America"),
     ("europe", "Europe"),
+    ("russia", "Russia"),
 ]
 REGION_CLASS = {
     "nordic": "r-nordic",
@@ -187,6 +188,7 @@ REGION_CLASS = {
     "central_america": "r-cam",
     "north_america": "r-nam",
     "europe": "r-eu",
+    "russia": "r-ru",
 }
 
 # One hex size for every country (Nordic and satellite islands alike).
@@ -199,27 +201,55 @@ NORDIC_AXIAL = {
     "iceland": (-1, 0),
 }
 # Gap between island bounding circles (px).
-ISLAND_GAP = 16
+ISLAND_GAP = 12
 # Board area for islands (compact side panel; top clears 2-row legend).
-BOARD = (168, 118, 1760, 1180)  # x0, y0, x1, y1
+BOARD = (168, 118, 1700, 1120)  # x0, y0, x1, y1
 # Pull projected islands toward their centroid (1 = full Mercator span).
-MAP_COMPRESS = 0.66
+MAP_COMPRESS = 0.55
 
 # Compressed Mercator centroids — map order kept, distances shortened.
 REGION_LONLAT: dict[str, tuple[float, float]] = {
-    "north_america": (-55.0, 48.0),
-    "central_america": (-48.0, 22.0),
-    "south_america": (-35.0, -5.0),
-    "nordic": (12.0, 62.0),
-    "europe": (5.0, 48.0),
-    "africa": (15.0, 8.0),
-    "middle_east": (35.0, 30.0),
-    "central_asia": (48.0, 42.0),
-    "south_asia": (55.0, 20.0),
-    "east_asia": (75.0, 36.0),
-    "sea": (72.0, 10.0),
-    "oceania": (88.0, -12.0),
+    "north_america": (-60.0, 50.0),
+    "central_america": (-52.0, 20.0),
+    "south_america": (-40.0, -12.0),
+    "nordic": (10.0, 64.0),
+    "europe": (8.0, 48.0),
+    "russia": (70.0, 60.0),
+    "africa": (15.0, 5.0),
+    "middle_east": (45.0, 28.0),
+    "central_asia": (62.0, 44.0),
+    "east_asia": (118.0, 38.0),
+    "south_asia": (72.0, 16.0),
+    "sea": (108.0, 6.0),
+    "oceania": (140.0, -22.0),
 }
+
+# (north, south) pairs that must keep north above south after packing (SVG y).
+MAP_NS_ORDER = (
+    ("nordic", "europe"),
+    ("europe", "africa"),
+    ("north_america", "central_america"),
+    ("central_america", "south_america"),
+    ("russia", "central_asia"),
+    ("russia", "east_asia"),
+    ("central_asia", "south_asia"),
+    ("east_asia", "south_asia"),
+    ("east_asia", "sea"),
+    ("south_asia", "oceania"),
+    ("sea", "oceania"),
+)
+# (west, east) pairs that must keep west left of east after packing (SVG x).
+MAP_WE_ORDER = (
+    ("north_america", "europe"),
+    ("south_america", "africa"),
+    ("africa", "middle_east"),
+    ("middle_east", "south_asia"),
+    ("south_asia", "sea"),
+    ("south_asia", "east_asia"),
+    ("central_asia", "east_asia"),
+    ("sea", "oceania"),
+    ("east_asia", "oceania"),
+)
 
 
 def _read_countries() -> list[dict]:
@@ -419,6 +449,91 @@ def _pack_islands(
             )
         if not moved:
             break
+
+    def _clamp() -> None:
+        for rid in ids:
+            cx, cy = origins[rid]
+            r = radii[rid]
+            origins[rid] = (
+                min(max(cx, x0 + r), x1 - r),
+                min(max(cy, y0 + r + 16), y1 - r),
+            )
+
+    def _separate(rounds: int) -> None:
+        for _ in range(rounds):
+            moved = False
+            for i, a in enumerate(ids):
+                ax, ay = origins[a]
+                ar = radii[a]
+                for b in ids[i + 1 :]:
+                    bx, by = origins[b]
+                    br = radii[b]
+                    dx, dy = bx - ax, by - ay
+                    dist = math.hypot(dx, dy) or 0.01
+                    need = ar + br + ISLAND_GAP
+                    if dist >= need:
+                        continue
+                    push = (need - dist) / 2.0 + 1.0
+                    ux, uy = dx / dist, dy / dist
+                    wa, wb = br / (ar + br), ar / (ar + br)
+                    origins[a] = (ax - ux * push * 2 * wa, ay - uy * push * 2 * wa)
+                    origins[b] = (bx + ux * push * 2 * wb, by + uy * push * 2 * wb)
+                    ax, ay = origins[a]
+                    moved = True
+            _clamp()
+            if not moved:
+                break
+
+    # 3) Re-assert N/S and W/E map order, alternating with separation.
+    def _enforce_ns() -> bool:
+        fixed = False
+        for north, south in MAP_NS_ORDER:
+            if north not in origins or south not in origins:
+                continue
+            nx, ny = origins[north]
+            sx, sy = origins[south]
+            need = radii[north] + radii[south] + ISLAND_GAP
+            # SVG y grows downward: north must have smaller y, with clearance.
+            if sy >= ny + need * 0.55:
+                continue
+            mid = (ny + sy) / 2.0
+            gap = need * 0.55 / 2.0
+            dx = 12.0 if abs(nx - sx) < 1 else 0.0
+            origins[north] = (nx - dx, mid - gap)
+            origins[south] = (sx + dx, mid + gap)
+            fixed = True
+        _clamp()
+        return fixed
+
+    def _enforce_we() -> bool:
+        fixed = False
+        for west, east in MAP_WE_ORDER:
+            if west not in origins or east not in origins:
+                continue
+            wx, wy = origins[west]
+            ex, ey = origins[east]
+            need = radii[west] + radii[east] + ISLAND_GAP
+            # SVG x grows rightward: west must have smaller x, with clearance.
+            if ex >= wx + need * 0.55:
+                continue
+            mid = (wx + ex) / 2.0
+            gap = need * 0.55 / 2.0
+            dy = 12.0 if abs(wy - ey) < 1 else 0.0
+            origins[west] = (mid - gap, wy - dy)
+            origins[east] = (mid + gap, ey + dy)
+            fixed = True
+        _clamp()
+        return fixed
+
+    for _ in range(14):
+        changed = _enforce_ns() | _enforce_we()
+        _separate(120)
+        if not changed:
+            if not (_enforce_ns() | _enforce_we()):
+                break
+            _separate(120)
+    # Final clearance pass (order already asserted).
+    _separate(200)
     return origins
 
 
@@ -553,8 +668,8 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}" role="img" aria-label="Proteomics Catan board">\n'
         "<style>\n"
-        "  .bg { fill: #faf6ef; }\n"
-        "  .panel { fill: #ffffff; stroke: #eadfce; stroke-width: 1; }\n"
+        "  .bg { fill: #ffffff; }\n"
+        "  .panel { fill: #fafafa; stroke: #eceae4; stroke-width: 1; }\n"
         "  .title { fill: #0b0b0b; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }\n"
         "  .sub, .legend, .stat-l, .foot { fill: #5c5b56; font-size: 12.5px; }\n"
         "  .island { font-size: 14px; font-weight: 700; fill: #1c1b19; }\n"
@@ -566,17 +681,17 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         "paint-order: stroke fill; stroke: rgba(0,0,0,0.55); stroke-width: 3.2px; stroke-linejoin: round; }\n"
         "  .hex-label-sm { fill: #ffffff; font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; "
         "paint-order: stroke fill; stroke: rgba(0,0,0,0.55); stroke-width: 3.2px; stroke-linejoin: round; }\n"
-        "  .road-bed { stroke: #faf6ef; stroke-linecap: round; }\n"
-        "  .road { stroke: #9a6230; stroke-linecap: round; }\n"
-        "  .road-pip { fill: #ffffff; stroke: #9a6230; stroke-width: 2; }\n"
-        "  .token-bg { fill: #ffffff; stroke: #3d3428; stroke-width: 1.4; }\n"
-        "  .hex-tile { fill-opacity: 1; stroke: #fffaf3; stroke-width: 2.4; stroke-linejoin: round; paint-order: stroke fill; }\n"
-        "  .todo-arc { fill: #d2c4b0; fill-opacity: 0.48; }\n"
+        "  .road-bed { stroke: #ffffff; stroke-linecap: round; }\n"
+        "  .road { stroke: #b87333; stroke-linecap: round; }\n"
+        "  .road-pip { fill: #ffffff; stroke: #b87333; stroke-width: 2; }\n"
+        "  .token-bg { fill: #ffffff; stroke: #44403a; stroke-width: 1.35; }\n"
+        "  .hex-tile { fill-opacity: 1; stroke: #ffffff; stroke-width: 2.6; stroke-linejoin: round; paint-order: stroke fill; }\n"
+        "  .todo-arc { fill: #ddd6cc; fill-opacity: 0.52; }\n"
         "  .pip { fill: #0b0b0b; }\n"
-        "  .r-nordic { fill: #3f7d5a; } .r-me { fill: #e07a2f; } .r-sa { fill: #d4a017; }\n"
-        "  .r-sea { fill: #2f8f6b; } .r-ca { fill: #c4842b; } .r-oc { fill: #3a8f7c; } .r-af { fill: #c45c2a; }\n"
-        "  .r-ea { fill: #c46b3a; } .r-sam { fill: #6a9a32; } .r-cam { fill: #b8892e; }\n"
-        "  .r-nam { fill: #5b7c3a; } .r-eu { fill: #d4742a; }\n"
+        "  .r-nordic { fill: #5fad78; } .r-me { fill: #f08c42; } .r-sa { fill: #e8b84a; }\n"
+        "  .r-sea { fill: #4db892; } .r-ca { fill: #d9a04a; } .r-oc { fill: #55b8a4; } .r-af { fill: #e07a4a; }\n"
+        "  .r-ea { fill: #e09060; } .r-sam { fill: #8fc24a; } .r-cam { fill: #d4a84a; }\n"
+        "  .r-nam { fill: #7aaf55; } .r-eu { fill: #f09448; } .r-ru { fill: #c4a35a; }\n"
         "  .rule { stroke: #e8e7e2; stroke-width: 1; }\n"
         '  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }\n'
         "  @media (prefers-color-scheme: dark) {\n"
@@ -591,10 +706,10 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         "    .hex-label, .hex-label-sm { fill: #ffffff; stroke: rgba(0,0,0,0.75); }\n"
         "    .todo-arc { fill: #8a8983; fill-opacity: 0.45; }\n"
         "    .rule { stroke: #3a3a37; }\n"
-        "    .r-nordic { fill: #4f9a6e; } .r-me { fill: #f08a3d; } .r-sa { fill: #e0b020; }\n"
-        "    .r-sea { fill: #3cab80; } .r-ca { fill: #d99a3a; } .r-oc { fill: #48a994; } .r-af { fill: #d96c38; }\n"
-        "    .r-ea { fill: #d67c48; } .r-sam { fill: #7eb03c; } .r-cam { fill: #c99a3a; }\n"
-        "    .r-nam { fill: #6e9448; } .r-eu { fill: #e88838; }\n"
+        "    .r-nordic { fill: #6fbd88; } .r-me { fill: #f59c55; } .r-sa { fill: #edc45a; }\n"
+        "    .r-sea { fill: #5fc4a0; } .r-ca { fill: #e0ae58; } .r-oc { fill: #62c4b0; } .r-af { fill: #e88a58; }\n"
+        "    .r-ea { fill: #e8a070; } .r-sam { fill: #9ece58; } .r-cam { fill: #deb858; }\n"
+        "    .r-nam { fill: #8abe65; } .r-eu { fill: #f5a458; } .r-ru { fill: #d4b56a; }\n"
         "  }\n"
         "</style>\n"
         f'<rect class="bg" width="{W}" height="{H}" rx="8"/>\n'

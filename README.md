@@ -79,6 +79,7 @@ NordicSDRF/
 │   ├── plots/central_america.svg # horizontal stacked bar per Central American country
 │   ├── plots/north_america.svg # horizontal stacked bar per North American country
 │   ├── plots/europe.svg        # horizontal stacked bar per European country (non-Nordic)
+│   ├── plots/russia_region.svg # Russia as its own region overview
 │   ├── plots/<country>.svg     # per-country city charts (all campaign regions + Affinity)
 │   └── plots/authorship.svg    # who-publishes-with-whom network across all manifests
 ├── criteria/
@@ -133,7 +134,7 @@ trace, or refresh the numbers from files on this machine (no tokens), see
 <!-- status:begin -->
 Region overviews are shown below. Per-country city charts (Nordic, SEA, South Asia,
 Middle East, Central Asia, Australia and Oceania, Africa, East Asia, South America,
-Central America, North America, Europe) live in [Country status pages](status/markdowns/) (and `status/plots/<country>.svg`).
+Central America, North America, Europe, Russia) live in [Country status pages](status/markdowns/) (and `status/plots/<country>.svg`).
 A curated city's bar is its manifest (`lists/<country>/<city>.txt`),
 split so every PXD sits in exactly one block: *Local SDRF* (a local file without a
 blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` in
@@ -239,6 +240,12 @@ Per-country pages: [Country status pages](status/markdowns/)
 ### Europe — listed PXDs
 
 ![Europe — listed PXDs: SDRF progress by country](status/plots/europe.svg)
+
+Per-country pages: [Country status pages](status/markdowns/)
+
+### Russia — listed PXDs
+
+![Russia — listed PXDs: SDRF progress by country](status/plots/russia_region.svg)
 
 Per-country pages: [Country status pages](status/markdowns/)
 

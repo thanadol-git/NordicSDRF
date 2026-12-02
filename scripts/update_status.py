@@ -626,6 +626,11 @@ def europe_plot(plots_dir: str) -> str:
     return region_plot("Europe — listed PXDs", "europe.svg", plots_dir)
 
 
+def russia_region_plot(plots_dir: str) -> str:
+    """Russia region overview (own region, not Europe). File avoids clashing with russia.svg."""
+    return region_plot("Russia — listed PXDs", "russia_region.svg", plots_dir)
+
+
 def countries_in_region(cfg: dict, region: str) -> list[tuple[str, dict]]:
     return [(c, d) for c, d in cfg["countries"].items() if d.get("region", "nordic") == region]
 
@@ -634,7 +639,7 @@ def render_status_block(cfg: dict) -> str:
     queried = cfg.get("pride_hits_queried", "unknown date")
     intro = (f"Region overviews are shown below. Per-country city charts (Nordic, SEA, South Asia,\n"
              f"Middle East, Central Asia, Australia and Oceania, Africa, East Asia, South America,\n"
-             f"Central America, North America, Europe) live in {MARKDOWNS_LINK} (and `status/plots/<country>.svg`).\n"
+             f"Central America, North America, Europe, Russia) live in {MARKDOWNS_LINK} (and `status/plots/<country>.svg`).\n"
              f"A curated city's bar is its manifest (`lists/<country>/<city>.txt`),\n"
              f"split so every PXD sits in exactly one block: *Local SDRF* (a local file without a\n"
              f"blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` in\n"
@@ -670,6 +675,7 @@ def render_status_block(cfg: dict) -> str:
     central_america = countries_in_region(cfg, "central_america")
     north_america = countries_in_region(cfg, "north_america")
     europe = countries_in_region(cfg, "europe")
+    russia_region = countries_in_region(cfg, "russia")
     # Per-country charts stay in status/markdowns/ + status/plots/; README only
     # shows Catan + region overviews (with a link to those pages).
     parts = [intro, catan_plot("status/plots"), overview_plot("status/plots")]
@@ -695,6 +701,8 @@ def render_status_block(cfg: dict) -> str:
         parts.append(north_america_plot("status/plots"))
     if europe:
         parts.append(europe_plot("status/plots"))
+    if russia_region:
+        parts.append(russia_region_plot("status/plots"))
     for c, d in affinity:
         # Affinity is a single multi-row chart; keep it open with a link under the image.
         title = f"{display_name(c, d)} — {human_status(d.get('status'))}"
@@ -800,6 +808,10 @@ def write_status_pages(cfg: dict, dry_run: bool) -> None:
         cfg, pages_dir, region="europe", filename="europe.md",
         heading="Europe", plot_md=europe_plot("../plots"),
     )
+    write_region_index_page(
+        cfg, pages_dir, region="russia", filename="russia_region.md",
+        heading="Russia", plot_md=russia_region_plot("../plots"),
+    )
 
 
 # --------------------------------------------------------------------------- main
@@ -890,7 +902,7 @@ def main() -> None:
           f"status/plots/proteomics_catan.svg + overview.svg + sea.svg + south_asia.svg + "
           f"middle_east.svg + central_asia.svg + oceania.svg + africa.svg + "
           f"east_asia.svg + south_america.svg + central_america.svg + "
-          f"north_america.svg + europe.svg + per-country charts"
+          f"north_america.svg + europe.svg + russia_region.svg + per-country charts"
           + ("" if args.no_pride else f", raw candidate lists in {args.hits_dir}/"))
 
 if __name__ == "__main__":
