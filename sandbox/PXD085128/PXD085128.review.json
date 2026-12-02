@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD085128/PXD085128.sdrf.tsv",
+  "artifact_sha256": "0b6ac325dc9e6f593457e048460692f5a12af0ee9e9e9bf724e1411f146cf3cd",
+  "verdict": "FAIL",
+  "summary": "Independent review found an unsupported digestion assertion, omitted source-backed biological and enrichment metadata, and an unavailable required independent checker.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh subagent context; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": "sandbox/PXD085128/PXD085128.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TSV has 4 equal-width data rows; active templates ms-proteomics, human, cell-lines at v1.1.0; parse_sdrf validator exited 0 with only HeLa S3 ontology warning. Score mentions absent modification parameters as required, but current ms-proteomics YAML line 300 marks it recommended."
+    },
+    "ontology_integrity": {
+      "status": "unverified",
+      "evidence": "Cellosaurus CVCL_0058 confirms HeLa S3 identity; offline parse_sdrf warns CLO/BTO/EFO cannot resolve HeLa S3. Full OLS resolution for all controlled values was unavailable because independent sdrf-tools check failed DNS resolution."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Accession-matched cached PRIDE project record names HeLa synchronization, TiO2 enrichment, DDA/PRM, and Q Exactive HF, but does not name a digestion enzyme. Evidence manifest explicitly says Trypsin is unconfirmed."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Each of 4 distinct SDRF data files matches exactly one RAW-category file among accession-verified scratchpad/PXD085128/files.json records; no extra or missing RAW names."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "4 runs: 2 mitosis and 2 cytokinesis; one DDA and one PRM each; run names pair stage and acquisition. Replicate indices in run names are 3 (mitosis) and 1 (cytokinesis), so replicate provenance remains limited."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "PRIDE project record lists cervix carcinoma and TiO2 phosphopeptide enrichment; Cellosaurus CVCL_0058 lists female donor and 30Y6M age. The table leaves disease/age/sex unavailable and has no enrichment process column."
+    },
+    "deterministic_validation": {
+      "status": "fail",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines --use_ols_cache_only exited 0 with one HeLa S3 warning; sdrf-tools score exited 0 (89/100); sdrf-tools check exited 1 when OLS host www.ebi.ac.uk DNS resolution failed, so required check could not complete."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "rows 1-4, comment[cleavage agent details]",
+      "message": "Trypsin is asserted without dataset-specific evidence.",
+      "evidence": "The PRIDE project sample-processing protocol names synchronization and TiO2 enrichment but no digestion enzyme; the evidence manifest itself says Trypsin is unconfirmed.",
+      "correction_criterion": "Verify digestion reagent from a deposited protocol, search result, or publication; then use the supported term, or handle unknown per the template without inventing Trypsin."
+    },
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "rows 1-4, characteristics[disease]",
+      "message": "Known cell-line disease is marked not available.",
+      "evidence": "The accession-matched PRIDE project record lists DOID:2893 cervix carcinoma, and Cellosaurus CVCL_0058 identifies cervical adenocarcinoma. Cell-lines template requires disease of original donor tissue.",
+      "correction_criterion": "Populate a verified ontology term for the HeLa S3 donor-tissue disease and cite the source."
+    },
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "rows 1-4, missing characteristics[enrichment process]",
+      "message": "Documented phosphopeptide enrichment is omitted.",
+      "evidence": "PRIDE project sample-processing protocol explicitly says TiO2-based affinity enrichment of phosphopeptides; TERMS.tsv defines enrichment process for this purpose.",
+      "correction_criterion": "Add an appropriate supported enrichment-process term or field value, with clear source provenance."
+    },
+    {
+      "severity": "important",
+      "category": "deterministic_validation",
+      "location": "file",
+      "message": "Required independent hallucination check did not complete.",
+      "evidence": "sdrf-tools check failed at OLS DNS lookup for Homo sapiens.",
+      "correction_criterion": "Rerun sdrf-tools check in a network-enabled context and resolve any reported findings."
+    },
+    {
+      "severity": "minor",
+      "category": "omission_safety",
+      "location": "rows 1-4, characteristics[age] and characteristics[sex]",
+      "message": "Cellosaurus donor metadata is available but unrepresented.",
+      "evidence": "Cellosaurus CVCL_0058 reports female and 30Y6M at sampling; the active human template defines these as donor metadata.",
+      "correction_criterion": "Review whether donor metadata should be populated from Cellosaurus, with source attribution."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "missing comment[modification parameters]",
+      "message": "Phosphorylation search modifications are not recorded.",
+      "evidence": "PRIDE project identifiedPTMStrings lists phosphorylated residue (MOD:00696); current ms-proteomics YAML marks modification parameters recommended, despite sdrf-tools score describing the absent column as required.",
+      "correction_criterion": "If search parameters can be verified from deposited result files, add the specific modification parameters; do not infer search settings solely from project-level PTM metadata."
+    }
+  ]
+}

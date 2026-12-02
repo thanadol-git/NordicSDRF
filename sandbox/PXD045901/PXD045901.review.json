@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD045901/PXD045901.sdrf.tsv",
+  "artifact_sha256": "49a0ce3b7513c3072f70c43ab8c00aa1a7f7c606af1ec4c9281acecaa20143da",
+  "verdict": "FAIL",
+  "summary": "The 63-row file validates and maps to every deposited RAW file, but omits a documented cleavage enzyme and three known search modifications. Online ontology verification was unavailable in this review environment.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": "sandbox/PXD045901/PXD045901.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and active base 1.1.0, sample-metadata 1.0.0, ms-proteomics 1.1.0, human 1.1.0, clinical-metadata 1.0.0 templates. Official parse_sdrf with the three declared templates and OLS cache exited 0. 63 rows have 24 fields, no empty cells, and unique source/assay/file names. Modification parameters are recommended in the ms-proteomics YAML; the score tool incorrectly calls them required."
+    },
+    "ontology_integrity": {
+      "status": "unverified",
+      "evidence": "Official validator with --use_ols_cache_only accepted controlled values, and PRIDE project supplies timsTOF MS:1003229 and saliva BTO:0001202. Live OLS lookup was unavailable due network DNS failure; sdrf-tools check --offline reports CLEAN but verifies 0 terms. Current labels, obsolescence, and ancestry could not be independently confirmed for every unique term."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE PXD045901 project JSON and the publication support saliva, all-male cohort, DDA, timsTOF (PRIDE structured field), 20 ppm, and the 30/33 cohorts. Publication Methods says digestion used Lys-C followed by trypsin and Data analysis specifies three search modifications. See findings."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Accession-scoped scratchpad/PXD045901/files.json has 64 records, every projectAccessions=[PXD045901]: 63 RAW and one SEARCH. Exactly 63 unique comment[data file] values equal the 63 RAW fileName values; none missing, extra, or duplicated."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 63 unique source names, individual IDs, assays and raw files: 30 C/never smoker and 33 T/medwakh smoker. Biological replicate numbers are 1-30 and 1-33 within groups, technical replicate 1 and fraction 1 per sample. Paper reports no samples omitted and the same 30/33 counts."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "Publication and PRIDE data-processing protocol explicitly document Lys-C plus trypsin digestion and variable N-terminal acetylation/oxidation plus fixed cysteine carbamidomethylation, but the SDRF only shows Trypsin and has no modification parameters columns."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s <artifact> -t ms-proteomics -t human -t clinical-metadata --use_ols_cache_only: exit 0, Everything seems to be fine. sdrf-tools score: exit 0, 90/100. sdrf-tools check --offline --spec <TERMS.tsv>: exit 0, CLEAN (verified 0 terms). Online check failed on DNS connection, not an artifact finding."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "comment[cleavage agent details], rows 1-63",
+      "message": "Only Trypsin is recorded, omitting Lys-C used in the sequential sample digestion.",
+      "evidence": "Publication Methods, Protein digestion and peptide purification: 1 µg Lys-C for 3 h, then 1 µg trypsin overnight (https://link.springer.com/article/10.1186/s12014-024-09520-6). The active ms-proteomics template lists NT=Lys-C;AC=MS:1001309 as a valid value.",
+      "correction_criterion": "Represent both documented cleavage agents in a spec-valid way for all affected rows, and revalidate."
+    },
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "file-level: absent comment[modification parameters] columns",
+      "message": "Known database-search modifications are missing despite the active template recommending this metadata.",
+      "evidence": "Publication Data analysis and PRIDE dataProcessingProtocol specify variable protein N-terminal acetylation and methionine oxidation, and fixed cysteine carbamidomethylation. ms-proteomics 1.1.0 recommends comment[modification parameters] with one column per modification.",
+      "correction_criterion": "Add and correctly encode the three documented search modifications for applicable rows using validated Unimod or PSI-MOD terms; revalidate."
+    }
+  ]
+}

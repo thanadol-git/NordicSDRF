@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD038052/PXD038052.sdrf.tsv",
+  "artifact_sha256": "caa22651c534f09d4256215017449511444adf84bb6d6b6f48518ac468dc0325",
+  "verdict": "FAIL",
+  "summary": "The 16-run design and file mapping are coherent, but a required controlled cell-line value is unresolved by the specified ontology validator and data-dependent acquisition is not supported by the sources available for independent review.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh independent reviewer; producer transcript and prior review were not read."
+  },
+  "evidence_manifest": "sandbox/PXD038052/PXD038052.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "29 columns, 16 equal-width rows, three active v1.1.0 templates (ms-proteomics, invertebrates, cell-lines), no duplicate rows; official validator exited 0 with one ontology warning."
+    },
+    "ontology_integrity": {
+      "status": "fail",
+      "evidence": "Official validator: Schneider 2 in characteristics[cell line] not found in clo;bto;efo. Cellosaurus CVCL_Z232 confirms the biological identity and lists BTO, CLO and EFO cross-references, but the SDRF cell-line column does not contain a resolving accession."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "The linked publication (doi:10.1111/php.13916, Methods) supports S2 cells, two technical repeats per single biological replicate, Q Exactive, trypsin, 10 ppm and all three modifications. The accessible ProteomeXchange PXD038052 record supports 16 RAW files and search-file construct labels. Neither cited source or the evidence manifest establishes data-dependent acquisition for these runs."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "ProteomeXchange PXD038052 lists 16 associated RAW files. SDRF has each Sample1–8 base and _2 RAW name exactly once, with corresponding 16 unique assay names; search-output names support dark/light and construct mapping."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Eight conditions are four constructs crossed with dark/light; each has one biological replicate and technical replicate 1 and 2, matching publication Methods and deposited file names."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "All rows assert PRIDE:0000627 Data-dependent acquisition although the source manifest contains no evidence for that method and the paper's methods do not name it. Missing recommended cellosaurus name and fragment mass tolerance are not unsafe omissions."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t invertebrates -t cell-lines --use_ols_cache_only exited 0 with Schneider 2 warning; sdrf-tools check --offline exited 0 (3/6 terms verified, zero hallucinations); sdrf-tools score returned 89/100. Online sdrf-tools check could not run because DNS for www.ebi.ac.uk is unavailable."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "ontology_integrity",
+      "location": "characteristics[cell line], rows 1-16",
+      "message": "Schneider 2 does not resolve in the template's CLO/BTO/EFO validator.",
+      "evidence": "Official validation warning; Cellosaurus CVCL_Z232 identifies Schneider 2 and links BTO:0001677 and EFO:0001233. https://www.cellosaurus.org/CVCL_Z232",
+      "correction_criterion": "Use an exact current CLO/BTO/EFO term label or accession-backed NT/AC value for this same line, then rerun the official validator and remove the warning."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "comment[proteomics data acquisition method], rows 1-16",
+      "message": "Data-dependent acquisition is a specific assertion without run-level or publication support in the reviewed sources.",
+      "evidence": "The PXD038052 manifest has no acquisition-method claim; publication Methods report LC-MS/MS on Q Exactive and search parameters without specifying DDA. https://onlinelibrary.wiley.com/doi/full/10.1111/php.13916",
+      "correction_criterion": "Provide accession-matched PRIDE protocol or RAW scan-method evidence explicitly establishing DDA for all 16 runs, or annotate only a supported method in a way allowed by the active template."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "sandbox/PXD038052/PXD038052.evidence.json",
+      "message": "The manifest attributes the technical-repeat claim to Publication Methods but does not include the publication in sources or source_ids.",
+      "evidence": "Publication Methods explicitly states two technical repeats for single biological replicates; manifest currently lists only pride_project and pride_files for that claim.",
+      "correction_criterion": "Add doi:10.1111/php.13916 to the manifest and cite it for the replicate claim."
+    }
+  ]
+}
