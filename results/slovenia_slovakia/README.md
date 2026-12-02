@@ -19,3 +19,5 @@ PXD024150 remains pending after independent review found a mismatch between the 
 Further triage found eight individual mzML files in PXD045481, correcting its initial one-archive count. The paper describes four assays per medium but does not state whether those are independent oocyte pools or repeat acquisitions. PXD080129 deposits a 30-row SDRF, yet every row names the same sample and capacity group despite its protocol describing four embryogenic cell lines; its source-to-line mapping needs more evidence. Both stay pending.
 
 PXD002472 adds 64 reviewed rows from two deposited biological-replicate archives. WT/EG filename prefixes, first/second bioprocess phase, and eight gel bands per sample are mapped from the archives and PRIDE protocol. Shared fragment tolerance is not available because MaxQuant lists both ITMS and FTMS settings without a per-file analyzer map.
+
+PXD071266 has a pre-existing 90-row community SDRF covering every RAW file. The current validator rejects its `characteristics[sample type]` value `study sample`. This batch does not replace that community annotation without a re-annotation decision.
