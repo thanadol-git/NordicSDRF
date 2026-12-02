@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD014212/PXD014212.sdrf.tsv",
+  "dataset": "PXD014212",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD014212"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD014212/files?page=0&pageSize=100"
+    },
+    {
+      "id": "deposited_metadata",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/10/PXD014212/metadata.txt"
+    },
+    {
+      "id": "deposited_parameters",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2019/10/PXD014212/maxquant_parameters.txt"
+    }
+  ],
+  "claims": [
+    {
+      "location": "rows 1-30: comment[data file]",
+      "value": "30 deposited Bruker .d.zip RAW archives",
+      "source_ids": [
+        "pride_files",
+        "deposited_metadata"
+      ],
+      "evidence": "The deposited metadata has 30 file names and each exactly matches one RAW-category entry in the accession-scoped PRIDE list."
+    },
+    {
+      "location": "rows 1-30: source name, characteristics[biological replicate], characteristics[growth condition], factor value[growth condition]",
+      "value": "9 low (4 \u00b0C), 12 control (22 \u00b0C), 9 high (30 \u00b0C)",
+      "source_ids": [
+        "deposited_metadata",
+        "pride_project"
+      ],
+      "evidence": "The deposited metadata maps every file to Type LOW, CONTROL, or HIGH and Temp. 4, 22, or 30; the project description independently states the same group counts and temperatures."
+    },
+    {
+      "location": "rows 1-30: characteristics[organism], characteristics[organism part], characteristics[material type]",
+      "value": "Malus domestica shoot-derived chloroplast preparations",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "The project registers Malus domestica and states chloroplasts were isolated from apple microshoots."
+    },
+    {
+      "location": "rows 1-30: comment[instrument], comment[proteomics data acquisition method], comment[dissociation method], comment[cleavage agent details]",
+      "value": "maXis; DDA; CID; trypsin",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "The project registers maXis and describes data-dependent auto-MS/MS, CID collision energy, and trypsin digestion."
+    },
+    {
+      "location": "rows 1-30: comment[fragment mass tolerance]",
+      "value": "40 ppm",
+      "source_ids": [
+        "pride_project",
+        "deposited_parameters"
+      ],
+      "evidence": "The project description states MS/MS tolerance 40 ppm (TOF); the deposited MaxQuant parameter file confirms MS/MS tol. (TOF) 40 ppm."
+    },
+    {
+      "location": "rows 1-30: comment[label], comment[fraction identifier]",
+      "value": "label free sample; 1",
+      "source_ids": [
+        "pride_project",
+        "pride_files"
+      ],
+      "evidence": "The project describes label-free quantification; each named preparation has one deposited RAW archive."
+    },
+    {
+      "location": "rows 1-30: characteristics[pooled sample]",
+      "value": "pooled",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "The sample processing protocol says each of the 30 separate chloroplast preparations was isolated from 3 g of pooled Malus domestica microshoots."
+    }
+  ],
+  "limitations": [
+    "Each chloroplast preparation derives from pooled microshoot material, but the contributing shoot identities are not deposited; replicate indexes are assigned within group to the 30 separate preparations.",
+    "The exact cultivar and ontology-mappable developmental stage are not established for every source.",
+    "The deposited parameter summary does not distinguish the complete fixed and variable search-modification list or a precursor tolerance, so these are omitted.",
+    "Each .d.zip RAW archive is treated as one Bruker acquisition; internal contents were not downloaded."
+  ]
+}

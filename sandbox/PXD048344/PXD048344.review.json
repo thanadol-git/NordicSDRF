@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD048344/PXD048344.sdrf.tsv",
+  "artifact_sha256": "ec1d5abdb789b5a3c5a073454744cd677f74e7aa00421e657958d7dda6a754f8",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues in the 23-row chorionic-villus DIA SDRF.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; no producer transcript, reasoning, verdict, or summary consulted."
+  },
+  "evidence_manifest": "sandbox/PXD048344/PXD048344.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv, templates.yaml, and the active ms-proteomics 1.1.0, human 1.1.0, clinical-metadata 1.0.0, and dia-acquisition 1.1.0 YAML files. All 23 rows have 29 fields. Four repeated template columns declare the expected revisions, and the two modification columns are permitted multiple cardinality. The four-template official validator exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "The four-template parse_sdrf ontology validation passed using its OLS cache. Offline sdrf-tools check reported CLEAN, zero hallucinated terms, zero label mismatches, zero wrong ontology families, and zero UNIMOD swaps. Project CV records directly support Synapt MS (MS:1001782), chorionic villus (UBERON:0007106/BTO:0001161), human (NEWT:9606), and data-independent acquisition (PRIDE:0000450); preparation and processing protocols support trypsin and both modification terms."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened the accession-specific PRIDE project and file-list snapshots, asserting project accession PXD048344 for the project and every file entry. The 871-byte deposited SDRF snapshot matches the file-list size and explicitly maps Jou F6-F8 to RPL 1-3, SA F1-F10 to RPL 4-13, and Cont F1-F10 to Control 1-10. PRIDE project text supports fresh frozen human chorionic villi, 13 RPL cases and 10 controls, single-replicate label-free UDMSE on Synapt G2-Si, trypsin, and fixed carbamidomethyl C plus variable oxidation M. Unknown sample-level age and sex remain not available."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 23 PRIDE entries categorized RAW have projectAccessions [PXD048344]. The 23 comment[data file] values are unique and equal that RAW filename set, with no missing, extra, or non-RAW files. Assay names follow the corresponding .raw archive stem."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 23 unique source/individual identifiers: 10 normal controls and 13 miscarriage cases. Each row's group and biological-replicate index matches its line in deposited SDRF.txt after normalizing spaces to underscores. Technical replicate and fraction identifier are 1 for every one-file assay, consistent with the project protocol's single technical replicate and no fractionation. Disease factor equals disease characteristic for every row."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No Jou subtype, per-file maternal age, fetal sex, search tolerance, or unsupported DIA window is asserted. The recommended ancestry/developmental-stage and numeric mass-tolerance columns are absent where accession-specific source evidence does not establish values. All nontrivial included biological and technical values trace to the accession-specific deposited design or PRIDE project protocol."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD048344/PXD048344.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t dia-acquisition --use_ols_cache_only exited 0: Everything seems to be fine. sdrf-tools check sandbox/PXD048344/PXD048344.sdrf.tsv --offline exited 0: CLEAN. sdrf-tools score sandbox/PXD048344/PXD048344.sdrf.tsv exited 0: 95/100."
+    }
+  },
+  "findings": []
+}
