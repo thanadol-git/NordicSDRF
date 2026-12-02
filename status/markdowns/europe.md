@@ -15,7 +15,7 @@ Per-country pages: [Country status pages](status/markdowns/)
 - [Switzerland](switzerland.md) — in progress
 - [France](france.md) — scoped
 - [Netherlands](netherlands.md) — in progress
-- [Spain](spain.md) — scoped
+- [Spain](spain.md) — in progress
 - [Italy](italy.md) — in progress
 - [Austria](austria.md) — in progress
 - [Belgium](belgium.md) — in progress
