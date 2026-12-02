@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD048344/PXD048344.sdrf.tsv",
+  "dataset": "PXD048344",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD048344"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD048344/files?page=0&pageSize=100"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://onlinelibrary.wiley.com/doi/abs/10.1002/prca.202400020"
+    },
+    {
+      "id": "deposited_design",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/08/PXD048344/SDRF.txt"
+    },
+    {
+      "id": "deposited_design_snapshot",
+      "kind": "repository",
+      "location": "sandbox/PXD048344/deposited_SDRF.txt"
+    }
+  ],
+  "claims": [
+    {
+      "location": "rows 1-23: comment[data file], source name, characteristics[individual]",
+      "value": "23 unique Cont_F, SA_F, or Jou_F Waters RAW archives",
+      "source_ids": [
+        "pride_files"
+      ],
+      "evidence": "PRIDE lists exactly 23 RAW-category .raw.zip entries: ten Cont_F, ten SA_F, three Jou_F. File stems supply unique sample aliases."
+    },
+    {
+      "location": "rows 1-23: characteristics[disease], factor value[disease]",
+      "value": "ten normal controls; thirteen miscarriage cases",
+      "source_ids": [
+        "deposited_design_snapshot",
+        "deposited_design",
+        "pride_project",
+        "pride_files",
+        "paper"
+      ],
+      "evidence": "Deposited SDRF.txt explicitly lists Jou F6/F7/F8 as RPL 1/2/3, SA F1–F10 as RPL 4–13, and Cont F1–F10 as Control 1–10. Those stems match the 23 RAW archives after space/underscore normalization."
+    },
+    {
+      "location": "rows 1-23: characteristics[organism], characteristics[organism part], characteristics[material type]",
+      "value": "Homo sapiens; fresh frozen chorionic villus tissue",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "Project and paper describe fresh frozen human chorionic villi, and PRIDE registers chorionic villus."
+    },
+    {
+      "location": "rows 1-23: characteristics[age], characteristics[sex]",
+      "value": "not available",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "Project reports only maternal cohort age medians/ranges and no per-file age or fetal sex; chorionic villus is conceptus-derived tissue."
+    },
+    {
+      "location": "rows 1-23: characteristics[biological replicate]",
+      "value": "deposited sample indices RPL 1–13 and Control 1–10",
+      "source_ids": [
+        "deposited_design_snapshot",
+        "deposited_design",
+        "pride_files"
+      ],
+      "evidence": "Deposited SDRF.txt supplies explicit unique sample indices: Jou F6–F8 are RPL 1–3, SA F1–F10 are RPL 4–13, and Cont F1–F10 are Control 1–10."
+    },
+    {
+      "location": "rows 1-23: comment[instrument], comment[proteomics data acquisition method], comment[cleavage agent details]",
+      "value": "Synapt MS; DIA UDMSE; trypsin",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "PRIDE registers Synapt MS and explicitly describes Synapt G2-Si UDMSE acquisition and trypsin; article abstract confirms label-free DIA."
+    },
+    {
+      "location": "rows 1-23: comment[modification parameters]",
+      "value": "Carbamidomethyl C fixed; Oxidation M variable",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "Deposited data processing protocol explicitly names fixed carbamidomethyl C and variable oxidation M."
+    }
+  ],
+  "limitations": [
+    "The 871-byte deposited SDRF.txt was captured as browser-rendered plain text from the PRIDE archive URL on 2026-12-02 and saved with CRLF line endings; its size matches the PRIDE file-list metadata. Displayed names use spaces where RAW archive names use underscores; source aliases and dates were cross-checked.",
+    "The Jou prefix is not expanded into a syndrome or genetic diagnosis. The linked publisher supplement returned HTTP 403 here and was not used.",
+    "Maternal age summaries cannot be assigned to individual files, and fetal sex is unknown.",
+    "Search mass tolerances are set to auto in the project protocol, so no numerical tolerance is asserted.",
+    "Each .raw.zip is treated as one deposited Waters RAW archive; internal contents were not downloaded."
+  ]
+}
