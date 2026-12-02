@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD047121/PXD047121.sdrf.tsv",
+  "artifact_sha256": "56491f8ec0e0c06b42d8696c79c55466ede1e2809268c7feba1d2853c2c7afe5",
+  "verdict": "FAIL",
+  "summary": "The file passes the official template validator, but unsupported method and replicate values and an unverified repository file mapping prevent independent approval.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; producer transcript and reasoning were not read."
+  },
+  "evidence_manifest": "sandbox/PXD047121/PXD047121.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "20 data rows, 20 unique assay names and file names, 4 source names with 5 rows each. ms-proteomics and vertebrates v1.1.0 are the active technology and sample templates. Official parse_sdrf validate-sdrf with both templates and --use_ols_cache_only exited 0. The optional/recommended modification parameters column is absent."},
+    "ontology_integrity": {"status": "unverified", "evidence": "Official cached OLS validation passed, but independent sdrf-tools check could not resolve OLS due to DNS failure. Unique controlled terms were not independently checked for label, accession, and obsolescence."},
+    "source_evidence": {"status": "fail", "evidence": "Publication Methods describe zebrafish skeletal muscle, in-gel digestion, and Q Exactive but do not name a protease, data-dependent acquisition, or per-run replicate identities. The evidence manifest explicitly calls Trypsin an inference."},
+    "file_mapping": {"status": "unverified", "evidence": "All 20 SDRF file names are unique and have .raw suffixes, but the PRIDE file-list API could not be opened from this review environment. No accession-scoped fetched file list was available to compare exact deposited names or completeness."},
+    "design_consistency": {"status": "fail", "evidence": "SDRF has 4 pull-down groups x 5 numbered fractions, all biological and technical replicate values equal 1. Publication Methods state measurements in duplicates, while evidence manifest says technical replication is unresolved; deposited per-run replicate identity was not established."},
+    "omission_safety": {"status": "fail", "evidence": "Specific cleavage agent and acquisition mode exceed the granularity supported by the cited Methods and the evidence manifest. Replicate numbering also asserts sample relationships absent from cited evidence."},
+    "deterministic_validation": {"status": "partial", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only exited 0: Everything seems to be fine. sdrf-tools score exited 0 with 83/100. sdrf-tools check exited 1 because DNS resolution of www.ebi.ac.uk failed before completing ontology checks."}
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "comment[cleavage agent details], rows 1-20",
+      "message": "Trypsin is asserted for every run without source evidence.",
+      "evidence": "The evidence manifest states that the digestion reagent is not named in the PRIDE protocol or paper and that Trypsin is an inference. The publication Methods say only that bands were digested in-gel.",
+      "correction_criterion": "Confirm the protease from deposited search parameters, raw metadata, or submitter protocol; otherwise use the template's allowed unavailable value."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "characteristics[biological replicate] and comment[technical replicate], rows 1-20",
+      "message": "Replicate identifiers are assigned despite unresolved biological sample and technical run relationships.",
+      "evidence": "The paper states that samples were analyzed in duplicates. The evidence manifest states that one raw file per group/fraction is visible and technical replication remains unresolved. Every SDRF row assigns biological replicate 1 and technical replicate 1.",
+      "correction_criterion": "Establish sample and run relationships from accession-scoped deposited metadata or submitter information, then encode the actual replicate identifiers or document that only one deposited run per fraction exists."
+    },
+    {
+      "severity": "important",
+      "category": "file_mapping",
+      "location": "comment[data file], rows 1-20",
+      "message": "Exact match and completeness against deposited raw files are unverified.",
+      "evidence": "The 20 names are internally unique, but this review could not access the PRIDE file-list API; the manifest's filename claim cannot substitute for the file list.",
+      "correction_criterion": "Compare all SDRF data-file values against a fresh PXD047121-identified PRIDE file-list response, confirming raw category, exact spelling, and no missing raw files."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "comment[proteomics data acquisition method], rows 1-20",
+      "message": "Data-dependent acquisition is specified without an identified supporting method statement.",
+      "evidence": "The publication Methods identify a Q Exactive LC-MS/MS instrument but do not state DDA. The evidence manifest does not include an acquisition-mode claim.",
+      "correction_criterion": "Confirm DDA from raw instrument methods or deposited acquisition protocol; otherwise use an allowed unavailable value."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "comment[modification parameters], file-level",
+      "message": "Recommended search modification parameters are absent.",
+      "evidence": "ms-proteomics v1.1.0 YAML marks the column recommended; sdrf-tools score flags it, while the official validator passes.",
+      "correction_criterion": "Add supported fixed or variable modifications if deposited search parameters are available."
+    }
+  ]
+}

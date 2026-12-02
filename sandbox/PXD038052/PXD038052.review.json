@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD038052/PXD038052.sdrf.tsv",
+  "artifact_sha256": "e699de0f5e87ac71d8743a36e7d6dddfa7cf64e4dff4bcd241ef21ffa2a1aa2c",
+  "verdict": "FAIL",
+  "summary": "The eight filename pairs are technical repeats of single biological replicates, but the SDRF represents them as 16 biological replicates. The organism-part value also describes the culture rather than anatomical origin. The official template validator exits 0 with one cell-line warning; the additional hallucination check could not complete because its live OLS call failed DNS resolution.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; no producer transcript or reasoning read."
+  },
+  "evidence_manifest": "sandbox/PXD038052/PXD038052.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Inspected current TERMS.tsv, templates.yaml, and base, sample-metadata, ms-proteomics, invertebrates, and cell-lines template YAMLs. The declared three active templates are appropriate. Official parse_sdrf validation exited 0 with one warning."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official offline ontology validation found only Schneider 2 unresolved in CLO/BTO/EFO; Cellosaurus CVCL_Z232 confirms Schneider 2, S2 synonym, and Drosophila melanogaster origin (https://www.cellosaurus.org/CVCL_Z232)."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "The linked article explicitly states: 'Our MS analysis included two technical repeats for single biological replicates' (Methods, https://onlinelibrary.wiley.com/doi/full/10.1111/php.13916). The SDRF instead assigns each second RAW file biological replicate 2."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "16 unique SDRF RAW filenames cover Sample1-8 and Sample1-8_2 exactly once. ProteomeXchange PXD038052 lists 16 associated raw files, all with these names, plus 16 search output files and two other files (https://proteomecentral.proteomexchange.org/ui?pxid=PXD038052)."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "The article reports two technical repeats per single biological replicate; this yields eight sample conditions with two technical runs each. The SDRF encodes 16 unique source names, biological replicates 1 and 2, and technical replicate 1 for every row."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The manifest's own limitation says suffix _2 is not explicit and treats it as biological replicate 2, while the article explicitly identifies technical repeats. The organism-part value 'cell culture' exceeds the anatomical meaning defined by the template; no anatomical sampled part is established by the cited sources."
+    },
+    "deterministic_validation": {
+      "status": "unverified",
+      "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD038052/PXD038052.sdrf.tsv -t ms-proteomics -t invertebrates -t cell-lines --use_ols_cache_only exited 0 with one Schneider 2 ontology warning. sdrf-tools score returned 89/100. sdrf-tools check could not complete because its live OLS request failed DNS resolution for www.ebi.ac.uk."
+    }
+  },
+  "findings": [
+    {
+      "severity": "blocker",
+      "category": "design_consistency",
+      "location": "All 16 rows: source name, characteristics[biological replicate], comment[technical replicate]; especially rows 2, 4, 6, 8, 10, 12, 14, 16",
+      "message": "Each _2 RAW file is encoded as a second biological replicate, although the publication says the MS data have two technical repeats for single biological replicates. Use one source name and one biological replicate identifier per Sample1-8 pair, with technical replicate values 1 and 2 for the two acquisition runs.",
+      "evidence": "Methods, Preparation of samples for large-scale mass spectrometry: https://onlinelibrary.wiley.com/doi/full/10.1111/php.13916 ; base template states source name identifies the biological sample and technical replicate identifies repeated runs."
+    },
+    {
+      "severity": "important",
+      "category": "spec_compliance",
+      "location": "All 16 rows: characteristics[organism part]",
+      "message": "'cell culture' describes sample material or growth context, not a normalized anatomical part. Use 'not applicable' when no anatomical organism part can be assigned from the experiment, or use a specifically supported anatomical term. Do not infer the original embryo provenance of the established cell line as the sampled anatomical part.",
+      "evidence": "sample-metadata template defines organism part as 'Main normalized anatomical term for the sample' and permits not applicable. The article studies cultured S2 cells (https://onlinelibrary.wiley.com/doi/full/10.1111/php.13916); Cellosaurus lists whole embryo as the line's historical site of origin (https://www.cellosaurus.org/CVCL_Z232)."
+    }
+  ]
+}
