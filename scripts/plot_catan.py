@@ -26,86 +26,138 @@ ROOT = Path(__file__).resolve().parents[1]
 TABLE_DIR = ROOT / "tables"
 PLOT_PATH = ROOT / "status" / "plots" / "proteomics_catan.svg"
 
+# ISO 3166-1 alpha-3 labels for this plot only (not used elsewhere).
 SHORT = {
-    "sweden": "Sweden",
-    "denmark": "Denmark",
-    "norway": "Norway",
-    "finland": "Finland",
-    "iceland": "Iceland",
-    "singapore": "Singapore",
-    "thailand": "Thailand",
-    "malaysia": "Malaysia",
-    "vietnam": "Vietnam",
-    "philippines": "PH",
-    "india": "India",
-    "pakistan": "Pakistan",
-    "nepal": "Nepal",
-    "sri_lanka": "Sri Lanka",
-    "israel": "Israel",
-    "turkey": "Turkey",
-    "saudi_arabia": "Saudi",
-    "egypt": "Egypt",
-    "iran": "Iran",
-    "uae": "UAE",
-    "qatar": "Qatar",
-    "lebanon": "Lebanon",
-    "cyprus": "Cyprus",
-    "kuwait": "Kuwait",
-    "jordan": "Jordan",
-    "kazakhstan": "Kazakhstan",
-    "australia": "Australia",
-    "new_zealand": "NZ",
-    "south_africa": "S. Africa",
-    "kenya": "Kenya",
-    "nigeria": "Nigeria",
-    "ghana": "Ghana",
-    "tunisia": "Tunisia",
-    "uganda": "Uganda",
-    "china": "China",
-    "japan": "Japan",
-    "south_korea": "S. Korea",
-    "taiwan": "Taiwan",
-    "hong_kong": "HK",
-    "macau": "Macau",
-    "mongolia": "Mongolia",
-    "brazil": "Brazil",
-    "argentina": "Argentina",
-    "chile": "Chile",
-    "colombia": "Colombia",
-    "peru": "Peru",
-    "uruguay": "Uruguay",
-    "venezuela": "Venezuela",
-    "ecuador": "Ecuador",
-    "paraguay": "Paraguay",
-    "bolivia": "Bolivia",
-    "costa_rica": "Costa Rica",
-    "panama": "Panama",
-    "belize": "Belize",
-    "nicaragua": "Nicaragua",
-    "guatemala": "Guatemala",
-    "el_salvador": "El Salvador",
-    "honduras": "Honduras",
+    "sweden": "SWE",
+    "denmark": "DNK",
+    "norway": "NOR",
+    "finland": "FIN",
+    "iceland": "ISL",
+    "singapore": "SGP",
+    "thailand": "THA",
+    "malaysia": "MYS",
+    "vietnam": "VNM",
+    "philippines": "PHL",
+    "indonesia": "IDN",
+    "myanmar": "MMR",
+    "laos": "LAO",
+    "cambodia": "KHM",
+    "brunei": "BRN",
+    "timor_leste": "TLS",
+    "india": "IND",
+    "pakistan": "PAK",
+    "nepal": "NPL",
+    "sri_lanka": "LKA",
+    "bangladesh": "BGD",
+    "bhutan": "BTN",
+    "maldives": "MDV",
+    "afghanistan": "AFG",
+    "israel": "ISR",
+    "turkey": "TUR",
+    "saudi_arabia": "SAU",
+    "egypt": "EGY",
+    "iran": "IRN",
+    "uae": "ARE",
+    "qatar": "QAT",
+    "lebanon": "LBN",
+    "cyprus": "CYP",
+    "kuwait": "KWT",
+    "jordan": "JOR",
+    "syria": "SYR",
+    "iraq": "IRQ",
+    "oman": "OMN",
+    "yemen": "YEM",
+    "bahrain": "BHR",
+    "palestine": "PSE",
+    "kazakhstan": "KAZ",
+    "uzbekistan": "UZB",
+    "kyrgyzstan": "KGZ",
+    "tajikistan": "TJK",
+    "turkmenistan": "TKM",
+    "australia": "AUS",
+    "new_zealand": "NZL",
+    "papua_new_guinea": "PNG",
+    "fiji": "FJI",
+    "samoa": "WSM",
+    "tonga": "TON",
+    "vanuatu": "VUT",
+    "south_africa": "ZAF",
+    "kenya": "KEN",
+    "nigeria": "NGA",
+    "malawi": "MWI",
+    "uganda": "UGA",
+    "sudan": "SDN",
+    "ghana": "GHA",
+    "tunisia": "TUN",
+    "senegal": "SEN",
+    "mozambique": "MOZ",
+    "ethiopia": "ETH",
+    "tanzania": "TZA",
+    "cameroon": "CMR",
+    "morocco": "MAR",
+    "madagascar": "MDG",
+    "mauritius": "MUS",
+    "burkina_faso": "BFA",
+    "eswatini": "SWZ",
+    "algeria": "DZA",
+    "namibia": "NAM",
+    "rwanda": "RWA",
+    "zambia": "ZMB",
+    "cote_divoire": "CIV",
+    "gabon": "GAB",
+    "liberia": "LBR",
+    "mali": "MLI",
+    "benin": "BEN",
+    "zimbabwe": "ZWE",
+    "botswana": "BWA",
+    "libya": "LBY",
+    "angola": "AGO",
+    "drc": "COD",
+    "china": "CHN",
+    "japan": "JPN",
+    "south_korea": "KOR",
+    "taiwan": "TWN",
+    "hong_kong": "HKG",
+    "macau": "MAC",
+    "mongolia": "MNG",
+    "brazil": "BRA",
+    "argentina": "ARG",
+    "chile": "CHL",
+    "colombia": "COL",
+    "peru": "PER",
+    "uruguay": "URY",
+    "venezuela": "VEN",
+    "ecuador": "ECU",
+    "paraguay": "PRY",
+    "bolivia": "BOL",
+    "costa_rica": "CRI",
+    "panama": "PAN",
+    "belize": "BLZ",
+    "nicaragua": "NIC",
+    "guatemala": "GTM",
+    "el_salvador": "SLV",
+    "honduras": "HND",
     "usa": "USA",
-    "canada": "Canada",
-    "mexico": "Mexico",
-    "greenland": "Greenland",
-    "germany": "DE",
-    "united_kingdom": "UK",
-    "switzerland": "CH",
-    "france": "FR",
-    "netherlands": "NL",
-    "spain": "Spain",
-    "italy": "Italy",
-    "austria": "Austria",
-    "belgium": "Belgium",
-    "ireland": "Ireland",
-    "czechia": "Czechia",
-    "poland": "Poland",
-    "portugal": "Portugal",
-    "russia": "Russia",
-    "greece": "Greece",
-    "hungary": "Hungary",
-    "romania": "Romania",
+    "canada": "CAN",
+    "mexico": "MEX",
+    "greenland": "GRL",
+    "germany": "DEU",
+    "united_kingdom": "GBR",
+    "switzerland": "CHE",
+    "france": "FRA",
+    "netherlands": "NLD",
+    "spain": "ESP",
+    "italy": "ITA",
+    "austria": "AUT",
+    "belgium": "BEL",
+    "ireland": "IRL",
+    "czechia": "CZE",
+    "poland": "POL",
+    "portugal": "PRT",
+    "russia": "RUS",
+    "greece": "GRC",
+    "hungary": "HUN",
+    "romania": "ROU",
 }
 
 REGIONS = [
@@ -138,7 +190,7 @@ REGION_CLASS = {
 }
 
 # One hex size for every country (Nordic and satellite islands alike).
-HEX_SIZE = 36
+HEX_SIZE = 52
 NORDIC_AXIAL = {
     "denmark": (0, 0),
     "sweden": (1, 0),
@@ -147,26 +199,26 @@ NORDIC_AXIAL = {
     "iceland": (-1, 0),
 }
 # Gap between island bounding circles (px).
-ISLAND_GAP = 24
-# Board area for islands (left panel reserved for stats; top clears 2-row legend).
-# Wide aspect ≈ world map.
-BOARD = (200, 130, 1680, 1100)  # x0, y0, x1, y1 — room for larger equal hexes
+ISLAND_GAP = 16
+# Board area for islands (compact side panel; top clears 2-row legend).
+BOARD = (168, 118, 1760, 1180)  # x0, y0, x1, y1
+# Pull projected islands toward their centroid (1 = full Mercator span).
+MAP_COMPRESS = 0.66
 
-# Region centroids (lon, lat) for a schematic Mercator board.
-# Slightly stylized so large islands (Nordic / Europe / ME) still read as a map.
+# Compressed Mercator centroids — map order kept, distances shortened.
 REGION_LONLAT: dict[str, tuple[float, float]] = {
-    "north_america": (-100.0, 55.0),
-    "central_america": (-90.0, 18.0),
-    "south_america": (-58.0, -18.0),
-    "nordic": (18.0, 70.0),
-    "europe": (8.0, 48.0),
-    "africa": (20.0, 2.0),
-    "middle_east": (50.0, 29.0),
-    "central_asia": (70.0, 45.0),
-    "south_asia": (80.0, 20.0),
-    "east_asia": (120.0, 38.0),
-    "sea": (115.0, 6.0),
-    "oceania": (148.0, -26.0),
+    "north_america": (-55.0, 48.0),
+    "central_america": (-48.0, 22.0),
+    "south_america": (-35.0, -5.0),
+    "nordic": (12.0, 62.0),
+    "europe": (5.0, 48.0),
+    "africa": (15.0, 8.0),
+    "middle_east": (35.0, 30.0),
+    "central_asia": (48.0, 42.0),
+    "south_asia": (55.0, 20.0),
+    "east_asia": (75.0, 36.0),
+    "sea": (72.0, 10.0),
+    "oceania": (88.0, -12.0),
 }
 
 
@@ -275,7 +327,7 @@ def _island_radius(n: int, size: float) -> float:
     """Bounding radius from island origin to outer hex vertex (+ label room)."""
     rings = _spiral_rings(n)
     # Pointy-top: farthest neighbor center ≈ size * sqrt(3) * rings
-    return size * math.sqrt(3) * rings + size + 16
+    return size * math.sqrt(3) * rings + size + 10
 
 
 def _mercator_xy(lon: float, lat: float) -> tuple[float, float]:
@@ -324,9 +376,19 @@ def _pack_islands(
         origins[rid] = (cx, cy)
         radii[rid] = radius
 
-    # 2) Separate overlapping circles with small geographic-preserving pushes.
+    # Pull islands toward the pack centroid so the map reads denser / more prominent.
+    if origins:
+        mean_x = sum(p[0] for p in origins.values()) / len(origins)
+        mean_y = sum(p[1] for p in origins.values()) / len(origins)
+        for rid, (cx, cy) in list(origins.items()):
+            origins[rid] = (
+                mean_x + (cx - mean_x) * MAP_COMPRESS,
+                mean_y + (cy - mean_y) * MAP_COMPRESS,
+            )
+
+    # 2) Separate overlapping circles with geographic-preserving pushes.
     ids = [rid for rid, _ in specs]
-    for _ in range(80):
+    for _ in range(400):
         moved = False
         for i, a in enumerate(ids):
             ax, ay = origins[a]
@@ -339,12 +401,12 @@ def _pack_islands(
                 need = ar + br + ISLAND_GAP
                 if dist >= need:
                     continue
-                push = (need - dist) + 0.5
+                push = (need - dist) / 2.0 + 1.0
                 ux, uy = dx / dist, dy / dist
                 # Smaller islands move more so big continents keep their map seat.
                 wa, wb = br / (ar + br), ar / (ar + br)
-                origins[a] = (ax - ux * push * wa, ay - uy * push * wa)
-                origins[b] = (bx + ux * push * wb, by + uy * push * wb)
+                origins[a] = (ax - ux * push * 2 * wa, ay - uy * push * 2 * wa)
+                origins[b] = (bx + ux * push * 2 * wb, by + uy * push * 2 * wb)
                 ax, ay = origins[a]
                 moved = True
         # Keep islands inside the board after each pass.
@@ -353,7 +415,7 @@ def _pack_islands(
             r = radii[rid]
             origins[rid] = (
                 min(max(cx, x0 + r), x1 - r),
-                min(max(cy, y0 + r + 12), y1 - r),
+                min(max(cy, y0 + r + 16), y1 - r),
             )
         if not moved:
             break
@@ -438,18 +500,49 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
                 px, py = _axial_to_pixel(q, r, size)
                 layout[n["id"]] = (ox + px, oy + py, size)
 
-    # Fit canvas to packed islands (+ margins / chrome).
+    # Scale + recenter the whole map so hexes dominate the canvas.
+    x0, y0, x1, y1 = BOARD
     if layout:
         xs = [xy[0] for xy in layout.values()]
         ys = [xy[1] for xy in layout.values()]
-        hs = [xy[2] for xy in layout.values()]
-        max_h = max(hs)
-        content_right = max(xs) + max_h + 40
-        content_bottom = max(ys) + max_h + 48
+        hs0 = next(iter(layout.values()))[2]
+        pad = hs0 + 8
+        min_x, max_x = min(xs) - pad, max(xs) + pad
+        min_y, max_y = min(ys) - pad - 16, max(ys) + pad  # -16 for island titles
+        src_w = max(1.0, max_x - min_x)
+        src_h = max(1.0, max_y - min_y)
+        dst_w = max(1.0, x1 - x0)
+        dst_h = max(1.0, y1 - y0)
+        scale = min(dst_w / src_w, dst_h / src_h)
+        # Keep hexes from becoming unreadably small; allow growth up to ~1.35×.
+        scale = max(0.92, min(1.35, scale))
+        cx_src = (min_x + max_x) / 2
+        cy_src = (min_y + max_y) / 2
+        cx_dst = (x0 + x1) / 2
+        cy_dst = (y0 + y1) / 2
+
+        def _map_xy(x: float, y: float) -> tuple[float, float]:
+            return (cx_dst + (x - cx_src) * scale, cy_dst + (y - cy_src) * scale)
+
+        layout = {
+            cid: (*_map_xy(x, y), s * scale)
+            for cid, (x, y, s) in layout.items()
+        }
+        origins = {rid: _map_xy(ox, oy) for rid, (ox, oy) in origins.items()}
+        sizes = {rid: s * scale for rid, s in sizes.items()}
+        radii = {rid: r * scale for rid, r in radii.items()}
+
+    # Fit canvas tightly around the scaled board + chrome.
+    if layout:
+        xs = [xy[0] for xy in layout.values()]
+        ys = [xy[1] for xy in layout.values()]
+        max_h = max(xy[2] for xy in layout.values())
+        content_right = max(xs) + max_h + 24
+        content_bottom = max(ys) + max_h + 32
     else:
         content_right, content_bottom = 900, 600
-    W = int(max(1200, content_right + 24))
-    H = int(max(820, content_bottom + 36))
+    W = int(max(1180, content_right + 16))
+    H = int(max(820, content_bottom + 24))
 
     max_shared = links[0]["shared"] if links else 1
     total_listed = sum(n["listed"] for n in visible)
@@ -460,38 +553,43 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}" role="img" aria-label="Proteomics Catan board">\n'
         "<style>\n"
-        "  .bg { fill: #fcfcfb; }\n"
-        "  .panel { fill: #f4f3ef; }\n"
-        "  .title { fill: #0b0b0b; font-size: 18px; font-weight: 600; }\n"
-        "  .sub, .legend, .island, .stat-l, .foot { fill: #52514e; font-size: 11.5px; }\n"
-        "  .stat-v { fill: #0b0b0b; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }\n"
-        "  .token { fill: #0b0b0b; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }\n"
-        "  .token-sm { fill: #0b0b0b; font-size: 9px; font-weight: 600; font-variant-numeric: tabular-nums; }\n"
-        "  .road-num { fill: #0b0b0b; font-size: 9px; font-weight: 600; font-variant-numeric: tabular-nums; }\n"
-        "  .hex-label { fill: #0b0b0b; font-size: 10px; font-weight: 600; }\n"
-        "  .hex-label-sm { fill: #0b0b0b; font-size: 9px; font-weight: 600; }\n"
-        "  .road-bed { stroke: #fcfcfb; stroke-linecap: round; }\n"
-        "  .road { stroke: #8b5a2b; stroke-linecap: round; }\n"
-        "  .road-pip { fill: #fcfcfb; stroke: #8b5a2b; stroke-width: 1.5; }\n"
-        "  .token-bg { fill: #fcfcfb; stroke: #bdbbb3; stroke-width: 1.1; }\n"
-        "  .hex-tile { fill-opacity: 0.88; stroke: #fcfcfb; stroke-width: 1.4; stroke-linejoin: round; paint-order: stroke fill; }\n"
-        "  .todo-arc { fill: #8a8983; fill-opacity: 0.92; }\n"
+        "  .bg { fill: #f7f6f2; }\n"
+        "  .panel { fill: #ffffff; stroke: #e4e2db; stroke-width: 1; }\n"
+        "  .title { fill: #0b0b0b; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }\n"
+        "  .sub, .legend, .stat-l, .foot { fill: #5c5b56; font-size: 12.5px; }\n"
+        "  .island { font-size: 14px; font-weight: 700; fill: #1c1b19; }\n"
+        "  .stat-v { fill: #0b0b0b; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }\n"
+        "  .token { fill: #0b0b0b; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }\n"
+        "  .token-sm { fill: #0b0b0b; font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }\n"
+        "  .road-num { fill: #0b0b0b; font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }\n"
+        "  .hex-label { fill: #ffffff; font-size: 12px; font-weight: 800; "
+        "paint-order: stroke fill; stroke: rgba(0,0,0,0.55); stroke-width: 3.2px; stroke-linejoin: round; }\n"
+        "  .hex-label-sm { fill: #ffffff; font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; "
+        "paint-order: stroke fill; stroke: rgba(0,0,0,0.55); stroke-width: 3.2px; stroke-linejoin: round; }\n"
+        "  .road-bed { stroke: #f7f6f2; stroke-linecap: round; }\n"
+        "  .road { stroke: #6b4423; stroke-linecap: round; }\n"
+        "  .road-pip { fill: #ffffff; stroke: #6b4423; stroke-width: 2; }\n"
+        "  .token-bg { fill: #ffffff; stroke: #2a2926; stroke-width: 1.4; }\n"
+        "  .hex-tile { fill-opacity: 1; stroke: #ffffff; stroke-width: 2.4; stroke-linejoin: round; paint-order: stroke fill; }\n"
+        "  .todo-arc { fill: #c4c3bd; fill-opacity: 0.55; }\n"
         "  .pip { fill: #0b0b0b; }\n"
-        "  .r-nordic { fill: #2a78d6; } .r-me { fill: #d95926; } .r-sa { fill: #c98500; }\n"
-        "  .r-sea { fill: #199e70; } .r-ca { fill: #6b4ea3; } .r-oc { fill: #0f7f8c; } .r-af { fill: #e11d48; }\n"
-        "  .r-ea { fill: #db2777; } .r-sam { fill: #65a30d; } .r-cam { fill: #0891b2; }\n"
-        "  .r-nam { fill: #4f46e5; } .r-eu { fill: #b45309; }\n"
+        "  .r-nordic { fill: #1d6fd0; } .r-me { fill: #e04e16; } .r-sa { fill: #d09200; }\n"
+        "  .r-sea { fill: #0f9a68; } .r-ca { fill: #6a3fb8; } .r-oc { fill: #0b8a97; } .r-af { fill: #e11d48; }\n"
+        "  .r-ea { fill: #d61f6c; } .r-sam { fill: #5b9f0b; } .r-cam { fill: #0284a8; }\n"
+        "  .r-nam { fill: #4338ca; } .r-eu { fill: #c2410c; }\n"
         "  .rule { stroke: #e8e7e2; stroke-width: 1; }\n"
         '  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }\n'
         "  @media (prefers-color-scheme: dark) {\n"
         "    .bg { fill: #1a1a19; } .panel { fill: #242422; }\n"
         "    .title, .stat-v, .token, .token-sm, .hex-label, .hex-label-sm, .road-num, .pip { fill: #ffffff; }\n"
         "    .sub, .legend, .island, .stat-l, .foot { fill: #c3c2b7; }\n"
-        "    .road-bed { stroke: #1a1a19; } .road { stroke: #c48a4a; }\n"
-        "    .road-pip { fill: #1a1a19; stroke: #c48a4a; }\n"
-        "    .token-bg { fill: #2a2a28; stroke: #5a5954; }\n"
+        "    .island { fill: #f5f4ef; }\n"
+        "    .road-bed { stroke: #1a1a19; } .road { stroke: #d4a574; }\n"
+        "    .road-pip { fill: #1a1a19; stroke: #d4a574; }\n"
+        "    .token-bg { fill: #2a2a28; stroke: #d8d6ce; }\n"
         "    .hex-tile { stroke: #1a1a19; }\n"
-        "    .todo-arc { fill: #6b6a65; }\n"
+        "    .hex-label, .hex-label-sm { fill: #ffffff; stroke: rgba(0,0,0,0.75); }\n"
+        "    .todo-arc { fill: #8a8983; fill-opacity: 0.45; }\n"
         "    .rule { stroke: #3a3a37; }\n"
         "    .r-nordic { fill: #3987e5; } .r-me { fill: #d95926; } .r-sa { fill: #c98500; }\n"
         "    .r-sea { fill: #199e70; } .r-ca { fill: #7d5fb5; } .r-oc { fill: #2eb8c7; } .r-af { fill: #fb7185; }\n"
@@ -607,21 +705,21 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
                 f'<title>{label}: {n["todo"]} To do / {n["listed"]} listed '
                 f'({100 * todo_frac:.0f}%)</title></path>\n'
             )
-        tr = 11.5
+        tr = max(12.0, hs * 0.28)
         parts.append(
-            f'<circle class="token-bg" cx="{cx:.2f}" cy="{cy - hs * 0.12:.2f}" r="{tr}"/>\n'
+            f'<circle class="token-bg" cx="{cx:.2f}" cy="{cy - hs * 0.14:.2f}" r="{tr:.2f}"/>\n'
         )
         parts.append(
-            f'<text class="token" x="{cx:.2f}" y="{cy - hs * 0.12 + 4:.2f}" text-anchor="middle">'
+            f'<text class="token" x="{cx:.2f}" y="{cy - hs * 0.14 + tr * 0.35:.2f}" text-anchor="middle">'
             f'{n["listed"]}</text>\n'
         )
         parts.append(
-            f'<text class="hex-label-sm" x="{cx:.2f}" y="{cy + hs * 0.55:.2f}" text-anchor="middle">'
+            f'<text class="hex-label-sm" x="{cx:.2f}" y="{cy + hs * 0.52:.2f}" text-anchor="middle">'
             f"{label}</text>\n"
         )
 
     used: list[tuple[float, float]] = []
-    road_hex = float(HEX_SIZE)
+    road_hex = next((layout[n["id"]][2] for n in visible if n["region"] == "nordic"), float(HEX_SIZE))
     for l in links:
         if l["a"] not in layout or l["b"] not in layout:
             continue
