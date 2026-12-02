@@ -26,3 +26,28 @@ Per-country pages: [Country status pages](status/markdowns/)
 - [Greece](greece.md) — in progress
 - [Hungary](hungary.md) — scoped
 - [Romania](romania.md) — scoped
+- [Slovakia](slovakia.md) — scoped
+- [Croatia](croatia.md) — scoped
+- [Slovenia](slovenia.md) — in progress
+- [Bulgaria](bulgaria.md) — scoped
+- [Serbia](serbia.md) — scoped
+- [Lithuania](lithuania.md) — in progress
+- [Latvia](latvia.md) — in progress
+- [Estonia](estonia.md) — in progress
+- [Luxembourg](luxembourg.md) — in progress
+- [Ukraine](ukraine.md) — not started
+- [Belarus](belarus.md) — not started
+- [Moldova](moldova.md) — not started
+- [Bosnia and Herzegovina](bosnia_herzegovina.md) — not started
+- [North Macedonia](north_macedonia.md) — scoped
+- [Albania](albania.md) — not started
+- [Montenegro](montenegro.md) — scoped
+- [Kosovo](kosovo.md) — not started
+- [Malta](malta.md) — not started
+- [Georgia](georgia.md) — not started
+- [Armenia](armenia.md) — scoped
+- [Azerbaijan](azerbaijan.md) — not started
+- [Liechtenstein](liechtenstein.md) — not started
+- [Monaco](monaco.md) — scoped
+- [Andorra](andorra.md) — not started
+- [San Marino](san_marino.md) — not started

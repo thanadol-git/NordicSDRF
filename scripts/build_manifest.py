@@ -96,6 +96,19 @@ DEMONYMS = {
     "ireland": ["Irish"], "czechia": ["Czech"], "poland": ["Polish"],
     "portugal": ["Portuguese"], "russia": ["Russian"], "greece": ["Greek"],
     "hungary": ["Hungarian"], "romania": ["Romanian"],
+    "slovakia": ["Slovak"], "croatia": ["Croatian"], "slovenia": ["Slovenian"],
+    "bulgaria": ["Bulgarian"], "serbia": ["Serbian"],
+    "lithuania": ["Lithuanian"], "latvia": ["Latvian"], "estonia": ["Estonian"],
+    "luxembourg": ["Luxembourgish", "Luxembourger"],
+    "belarus": ["Belarusian", "Belarusan"], "moldova": ["Moldovan"],
+    "bosnia_herzegovina": ["Bosnian", "Herzegovinian"],
+    "north_macedonia": ["Macedonian"], "albania": ["Albanian"],
+    "montenegro": ["Montenegrin"], "kosovo": ["Kosovar"],
+    "malta": ["Maltese"],
+    "georgia": ["Georgian"], "armenia": ["Armenian"], "azerbaijan": ["Azerbaijani", "Azeri"],
+    "liechtenstein": ["Liechtensteiner"], "monaco": ["Monégasque", "Monegasque"],
+    "andorra": ["Andorran"], "san_marino": ["Sammarinese"],
+    "ukraine": ["Ukrainian"],
 }
 
 # Extra PRIDE `countries` spellings (beyond display name / demonyms).
@@ -128,6 +141,17 @@ COUNTRY_ALIASES = {
     "netherlands": ["The Netherlands", "Holland"],
     "czechia": ["Czech Republic", "Czechia"],
     "germany": ["Deutschland"],
+    "bosnia_herzegovina": ["Bosnia", "Bosnia-Herzegovina", "BiH"],
+    "north_macedonia": ["Macedonia, Republic of", "FYROM", "Republic of North Macedonia"],
+    "moldova": ["Republic of Moldova", "Moldova, Republic of"],
+    "belarus": ["Belarus", "Byelorussia", "Republic of Belarus"],
+    "ukraine": ["Ukraine"],
+    "kosovo": ["Republic of Kosovo", "Kosovo"],
+    "georgia": ["Republic of Georgia", "Sakartvelo", "Georgia (country)"],
+    "armenia": ["Republic of Armenia"],
+    "azerbaijan": ["Republic of Azerbaijan"],
+    "san_marino": ["Republic of San Marino"],
+    "luxembourg": ["Grand Duchy of Luxembourg", "Luxemburg"],
 }
 
 
@@ -192,7 +216,11 @@ def classify(rec: dict, country_slug: str, terms: list[str], *,
             low = re.sub(r"\binner[\s-]+mongoli(?:a|an)\b", "", aff, flags=re.I).lower()
         else:
             low = aff.lower()
-        hit = next((n for n in needles if n and n in low), None)
+        use = needles
+        if country_slug == "georgia":
+            # Bare "Georgia" is the US state / University of Georgia.
+            use = [n for n in needles if n not in {"georgia"}]
+        hit = next((n for n in use if n and n in low), None)
         if hit:
             return True, f"affiliation~'{hit}': {aff[:90]}"
     affs = " ; ".join((p.get("affiliation") or "")[:60] for p in people) or "(no affiliation)"
