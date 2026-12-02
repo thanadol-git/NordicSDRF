@@ -784,7 +784,7 @@ def write_status_pages(cfg: dict, dry_run: bool) -> None:
         cfg, pages_dir, region="central_america", filename="central_america.md",
         heading="Central America", plot_md=central_america_plot("../plots"),
     )
-    write_region_page(
+    write_region_index_page(
         cfg, pages_dir, region="north_america", filename="north_america.md",
         heading="North America", plot_md=north_america_plot("../plots"),
     )

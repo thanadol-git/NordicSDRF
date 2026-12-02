@@ -131,7 +131,7 @@ trace, or refresh the numbers from files on this machine (no tokens), see
 <!-- status:begin -->
 Region overviews are shown below. Per-country city charts (Nordic, SEA, South Asia,
 Middle East, Central Asia, Australia and Oceania, Africa, East Asia, South America,
-Central America) live in [Country status pages](status/markdowns/) (and `status/plots/<country>.svg`).
+Central America, North America) live in [Country status pages](status/markdowns/) (and `status/plots/<country>.svg`).
 A curated city's bar is its manifest (`lists/<country>/<city>.txt`),
 split so every PXD sits in exactly one block: *Local SDRF* (a local file without a
 blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` in
@@ -225,6 +225,12 @@ Per-country pages: [Country status pages](status/markdowns/)
 ### Central America — listed PXDs
 
 ![Central America — listed PXDs: SDRF progress by country](status/plots/central_america.svg)
+
+Per-country pages: [Country status pages](status/markdowns/)
+
+### North America — listed PXDs
+
+![North America — listed PXDs: SDRF progress by country](status/plots/north_america.svg)
 
 Per-country pages: [Country status pages](status/markdowns/)
 

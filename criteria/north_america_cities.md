@@ -62,7 +62,7 @@ names, then filter on country.
 | Stanford | Stanford | Stanford University | 229 | Separate from SF Bay list. |
 | Bethesda | Bethesda, NIH | NIH / NCI campus | 98 / 233 | NIH keyword is noisy — country filter mandatory. |
 | San Diego | "San Diego", Scripps | Scripps; UCSD | 205 / 158 | |
-| New York | "New York", Columbia, "Memorial Sloan" | Columbia; MSKCC | 269 / — / — | |
+| New York | "New York", "Columbia University", "Memorial Sloan" | Columbia; MSKCC | 269 / — / — | Prefer `Columbia University` over bare `Columbia` (UBC false positives). |
 | Chicago | Chicago, "University of Chicago", Northwestern | UChicago; Northwestern | 189 / — / — | |
 
 Suggested USA start order: Boston → Seattle → Bethesda → San Francisco →
