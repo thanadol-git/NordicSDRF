@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -184,7 +185,13 @@ def classify(rec: dict, country_slug: str, terms: list[str], *,
     needles = [t.lower() for t in [cname, *DEMONYMS.get(country_slug, []), *aliases, *terms] if t]
     for p in people:
         aff = (p.get("affiliation") or "")
-        low = aff.lower()
+        # Inner Mongolia is an autonomous region of China, not the country of
+        # Mongolia. Keep genuine Ulaanbaatar/Mongolia mentions elsewhere in a
+        # multi-affiliation string available for matching.
+        if country_slug == "mongolia":
+            low = re.sub(r"\binner[\s-]+mongoli(?:a|an)\b", "", aff, flags=re.I).lower()
+        else:
+            low = aff.lower()
         hit = next((n for n in needles if n and n in low), None)
         if hit:
             return True, f"affiliation~'{hit}': {aff[:90]}"

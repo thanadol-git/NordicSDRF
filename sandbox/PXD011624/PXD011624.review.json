@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD011624/PXD011624.sdrf.tsv",
+  "artifact_sha256": "9625eea0a1c0f4df8f4d8d66244e5fc218e34caa91644d69424dbd335e2331d0",
+  "verdict": "FAIL",
+  "summary": "The file is structurally valid, the deposited Skyline document confirms the SDRF instrument, and all nine RAW files match. The A/B/C groups still cannot be mapped to the paper’s parental P-8, adapted 400g, and adapted 1600g lines.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Independent reviewer context; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": null,
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics 1.1.0 is the active template, extending sample-metadata 1.0.0 and base 1.1.0. The official offline parse_sdrf validator returned 'Everything seems to be fine'; all 10 TSV lines have 20 fields. Modification parameters is present with the permitted 'not available' value."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "The offline official template validator accepted the controlled values. The organism label resolves to NCBI Taxonomy 767468 (https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=767468). PRIDE acquisition term and PSI-MS instrument/trypsin accessions are consistent with template examples, project.json, and the deposited Skyline document."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE project PXD011624 describes PRM validation, triplicate extracts, trypsin, and a Q Exactive entry. The deposited P17258_zhengshi.sky independently links all nine RAW filenames to instrument model Q Exactive, resolving the paper's generic PRM Q-Exactive Plus statement for these deposited runs. The paper (https://journals.asm.org/doi/10.1128/mSystems.00853-19) identifies parental P-8, adapted 400g, and adapted 1600g samples, but project.json, files.json, and the Skyline replicate names do not map deposited groups A/B/C to those biological conditions."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 11 files.json records assert projectAccessions=[PXD011624]. Its nine RAW filenames exactly equal the nine distinct comment[data file] values, one per SDRF row; transition.txt and the Skyline .sky file are non-RAW and correctly excluded. The deposited .sky file's nine sample_file paths match the same nine RAW basenames."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "The SDRF has nine rows, three A, three B, and three C, with biological replicate numbers 1-3 in each letter group and technical replicate 1. The paper supports three biological replicates but the A/B/C-to-parental/400g/1600g mapping is absent. sdrf-tools score 84/100 flags that factor value[deposited group code] has no corresponding characteristics or comment column."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The primary comparison in the paper is parental P-8 versus 400g versus 1600g adapted lines. The SDRF gives only opaque A/B/C codes, and the deposited Skyline document labels replicates only A1 through C3, so a user cannot identify condition-specific samples. Assigning these lines by letter alone would be unsupported; obtain a submitter-provided mapping or other primary evidence before adding condition values."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only passed; sdrf-tools score returned 84/100. A producer-supplied deterministic run of sdrf-tools check with network access reported CLEAN, 5/5 terms verified, zero ontology issues. Independent rerun from this reviewer environment stalled on OLS access; this limitation does not affect the remaining source-evidence FAIL."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "factor value[deposited group code], rows 2-10",
+      "message": "The A/B/C groups do not identify which files are parental P-8, adapted 400g, or adapted 1600g, the comparison central to the paper.",
+      "evidence": "The paper describes all three lines; project.json and files.json give no A/B/C mapping. The score tool also reports an unmatched factor column.",
+      "correction_criterion": "Establish each group-to-condition mapping from source evidence, then annotate the biological condition for each row and use an interpretable factor value; retain uncertainty if the mapping cannot be proven."
+    }
+  ]
+}
