@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD059083/PXD059083.sdrf.tsv",
+  "artifact_sha256": "ceab8d7fb9a77558e9d88d1f5cc4c9a78e12c390b0b162dcd48261202ec607d4",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. The 20 channel rows cover all 10 deposited RAW files and reflect the published forward/reverse label swaps.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated subagent; no producer transcript or verdict read."
+  },
+  "evidence_manifest": "sandbox/PXD059083/PXD059083.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv, template manifest and base/sample-metadata/ms-proteomics/human YAML at f97622a521464cfa385c2a8d5d79cf937c56c3f9. Two active templates, ms-proteomics and human, match the file declarations; official validator exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Unique structured terms align with the cited ontology families: CL:0000084 T cell, PRIDE:0000627 DDA, MS:1003028 Orbitrap Exploris 480, MS:1001251 Trypsin, UNIMOD:4/35/1 modification labels. PRIDE project confirms instrument, paper confirms biology and method; offline sdrf-tools check found zero hallucinations or mismatches. Human, blood, normal, and dimethyl channels were accepted by official cached validator."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession-scoped PRIDE project record verified as PXD059083. Publication DOI 10.1038/s41467-025-67762-w, Fig. 4 and Methods, supports GGACU, UUAUU (ARE), TNF 3-prime UTR, nine-donor pooled T-cell lysate, F/R light/medium swaps, Orbitrap Exploris 480 DDA, trypsin, 4.5/20 ppm tolerances and three listed search modifications."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Accession-scoped files.json: every entry projectAccessions=[PXD059083]; all 10 deposited .raw names occur exactly twice (DIMETHYL0 and DIMETHYL4), with no missing or extra RAW files. Four non-RAW MaxQuant archives are appropriately excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 20 assay rows, 10 unique RAW runs, 10 source names, 3 probe identities (4 GGACU, 8 ARE, 8 TNF rows), 10 control and 10 m6A channels, F/R technical replicates 1/2, pooled biological replicate throughout. No independent donor pools inferred from acquisition dates."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked each nontrivial value against accession PRIDE record and publication; no unsupported per-donor sex/age, biological replication, or probe-specific acquisition inferred. Activation duration is documented but optional and constant across the experiment."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human --use_ols_cache_only exited 0 (Everything seems to be fine). sdrf-tools score exited 0: 91/100; sdrf-tools check --offline exited 0: CLEAN, 0 hallucinations/mismatches. Online check could not resolve EBI host in sandbox, so offline mode was used."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "all rows, optional characteristics[treatment] or sampling context",
+      "message": "Activation and expansion for seven days before pooling is not encoded.",
+      "evidence": "Publication Methods, Human T cells section: the RNA pulldown T cells from nine donors were activated and expanded separately for seven days; this is constant across the dataset and an optional annotation."
+    }
+  ]
+}
