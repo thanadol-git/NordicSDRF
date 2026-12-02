@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD003003/PXD003003.sdrf.tsv",
+  "artifact_sha256": "33af106189beab812f6bb57d40ccbcbf982c5b3add7a701cd433c1b62e7de0e7",
+  "verdict": "FAIL",
+  "summary": "The nine deposited RAW archives and nine mzML exports are matched by name, but archive-level rows collapse four gel fractions and repeat acquisitions, and mzML exports are misclassified as auxiliary files. The human template also fails required columns.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; no producer transcript, verdict, or summary consulted."
+  },
+  "evidence_manifest": null,
+  "checks": {
+    "spec_compliance": {"status": "fail", "evidence": "ms-proteomics 1.1.0 template says each electrophoretic fraction gets its own row and one data file; all nine rows use fraction 1 despite four gel fractions per replicate. human 1.1.0 validation fails on missing age and sex columns."},
+    "ontology_integrity": {"status": "pass", "evidence": "Official parse_sdrf ms-proteomics validation with OLS cache passed. Instrument and trypsin accessions match PRIDE project instrument and protocol; acquisition method matches top-6/top-8 data-dependent CID scans. Free-text custom vesicle fraction labels were checked against project description."},
+    "source_evidence": {"status": "fail", "evidence": "PRIDE project PXD003003 protocol explicitly states 3 biological replicates for each of macro, micro, and nano vesicles, four molecular-weight gel fractions per replicate, and a second data-dependent analysis of each fraction. These details are not represented accurately in the 9 archive-level SDRF rows."},
+    "file_mapping": {"status": "fail", "evidence": "scratchpad/PXD003003/files.json: every entry asserts projectAccessions=[PXD003003]. All 9 RAW ZIP and 9 PEAK mzML names appear once; 3 SEARCH .msf files are appropriately omitted. However mzML exports are independent converted data, not auxiliary files needed to read the RAW ZIP, per TERMS.tsv definition of associated data file."},
+    "design_consistency": {"status": "fail", "evidence": "Rows encode a 3 biological replicate x 3 vesicle fraction design, but all four gel fractions and second analyses are collapsed into one assay per source, with technical replicate and fraction identifier fixed at 1."},
+    "omission_safety": {"status": "fail", "evidence": "Fraction identifier 1 for every row and a single technical replicate assert an un-fractionated single-acquisition representation contradicted by the project protocol; the archive contents or mzML spectra would be needed to map individual runs exactly."},
+    "deterministic_validation": {"status": "fail", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exited 0; combined -t ms-proteomics -t human exited 1 (missing characteristics[age] and characteristics[sex]); sdrf-tools score exited 0, 87/100; sdrf-tools check exited 1 because OLS DNS resolution failed, so that check could not complete."}
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "rows 2-10, comment[fraction identifier], comment[technical replicate], assay name and comment[data file]",
+      "message": "Each ZIP-level row collapses the four SDS-PAGE molecular-weight fractions and second analysis described for its biological replicate. Fraction identifier is 1 on every row.",
+      "evidence": "PXD003003 project.json sampleProcessingProtocol: each biological replicate was fractionated into four molecular-weight gel fractions per lane; each fraction was subjected to a second analysis using eight data-dependent CID scans per scan set. ms-proteomics 1.1.0 template requires each fraction to have its own row and each fraction to map to one data file.",
+      "correction_criterion": "Inspect RAW ZIP contents or mzML scan/run structure; map each identifiable acquisition to its actual gel fraction and repeat analysis. If archive-level mapping cannot be resolved, avoid unsupported fraction and technical replicate assertions and document the limitation."
+    },
+    {
+      "severity": "important",
+      "category": "file_mapping",
+      "location": "rows 2-10, comment[associated data file]",
+      "message": "The nine mzML exports are represented as auxiliary files required to read the corresponding RAW ZIPs.",
+      "evidence": "PRIDE files.json categorizes each mzML as PEAK and each ZIP as RAW. TERMS.tsv defines associated data file as an auxiliary file required to read the primary file, such as a .wiff.scan companion to a .wiff; a converted mzML export does not meet that definition.",
+      "correction_criterion": "Remove or remap the mzML exports using an SDRF field or separate representation intended for converted data, retaining exact one-to-one name provenance."
+    },
+    {
+      "severity": "important",
+      "category": "spec_compliance",
+      "location": "header and all rows, comment[sdrf template]",
+      "message": "Human sample template was not declared or satisfied; combined official validation reports missing characteristics[age] and characteristics[sex].",
+      "evidence": "The material is Homo sapiens placenta. ms-proteomics 1.1.0 documentation says to combine with an organism template; human 1.1.0 is the applicable organism template. parse_sdrf -t ms-proteomics -t human exits 1 with both missing required columns.",
+      "correction_criterion": "Add human v1.1.0 to the template declaration and the required columns, using not available for unsupported donor-level values as permitted; rerun combined validation."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "header, comment[modification parameters]",
+      "message": "The recommended modification parameters column is absent despite protocol evidence of in-gel reduction and alkylation; specific searched modifications are not given.",
+      "evidence": "sdrf-tools score reports it missing, while ms-proteomics 1.1.0 YAML marks it recommended rather than required. The PRIDE protocol does not identify searched modification terms.",
+      "correction_criterion": "Add only if search settings in the .msf files establish the actual modification terms; otherwise leave absent."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD076220/PXD076220.sdrf.tsv",
+  "artifact_sha256": "f2a884e7e6965ced2361c52331fefb1f62c2f7748ddc0d5717b7cf6b35e4cbc2",
+  "verdict": "FAIL",
+  "summary": "The file validates structurally and all 24 deposited raw files are mapped, but the study pools are encoded as reference pools, the analyzed vesicle fraction is not represented, and documented search modifications and digestion details are omitted.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer; no producer transcript or prior review read"
+  },
+  "evidence_manifest": "sandbox/PXD076220/PXD076220.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Read TERMS.tsv and active base/sample-metadata/ms-proteomics/vertebrates/dia-acquisition template YAML; official parse_sdrf validator exit 0."},
+    "ontology_integrity": {"status": "pass", "evidence": "Official validator with local OLS cache accepted controlled values; sdrf-tools check --offline reported one verified term and no mismatches. Remaining named CV terms carry standard MS and UNIMOD accessions."},
+    "source_evidence": {"status": "fail", "evidence": "Reopened accession-matched PRIDE project snapshot and Ross et al. 2026 Frontiers article, sections 2.4-2.7. The represented analyte and protocol are incomplete."},
+    "file_mapping": {"status": "pass", "evidence": "Asserted all 27 cached PRIDE file records have projectAccessions=['PXD076220']; 24 Associated raw file URI .d.zip names exactly equal the 24 distinct comment[data file] values, with no extras or missing files."},
+    "design_consistency": {"status": "fail", "evidence": "Recomputed 10 positive pools, 10 negative pools, four QC runs. All 20 independent study pools use biological replicate='pooled', while the active sample-metadata template reserves that value for pooled reference samples."},
+    "omission_safety": {"status": "fail", "evidence": "The article explicitly identifies serum-derived small extracellular vesicles, a trypsin/Lys-C digest, and several fixed/variable search modifications; the SDRF omits those distinctions."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates -t dia-acquisition --use_ols_cache_only: exit 0; sdrf-tools check --offline: exit 0 CLEAN; sdrf-tools score: exit 0, 80/100. Online sdrf-tools check could not resolve EBI DNS in this environment."}
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "characteristics[biological replicate], study rows 5-24",
+      "message": "Each distinct study pool is marked 'pooled' as its biological replicate, obscuring the 10 independent pooled experimental units per condition.",
+      "evidence": "sample-metadata v1.0.0 states integer replicate IDs starting at 1 and 'pooled' for pooled reference samples only; Ross et al. section 2.4 reports 10 separate pools per infection group.",
+      "correction_criterion": "Assign 1-10 at the pool level within each infection group while retaining characteristics[pooled sample]='pooled'."
+    },
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "study rows 5-24, sample material metadata",
+      "message": "The SDRF says blood serum is the organism part but does not identify that the measured material was isolated small extracellular vesicles from serum.",
+      "evidence": "Ross et al. sections 2.4-2.5 describe size exclusion isolation of sEV, pooling fractions 8-10, lysis of concentrated EVs, and proteomics of their cargo; current rows contain only blood serum anatomy.",
+      "correction_criterion": "Represent sEV enrichment or analyzed material in an appropriate supported SDRF field while retaining serum as the anatomical source. Cite the publication in the evidence manifest."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "comment[cleavage agent details], rows 1-24",
+      "message": "Trypsin alone omits the Lys-C component of the actual mixed digest.",
+      "evidence": "Ross et al. section 2.5 and PRIDE sampleProcessingProtocol state a trypsin/Lys-C mix; the active ms-proteomics template lists both Trypsin (MS:1001251) and Lys-C (MS:1001309) as valid values.",
+      "correction_criterion": "Encode both cleavage agents using template-compatible representation, or document the mix in a suitable additional field if cleavage-agent cardinality forbids two values; update provenance accordingly."
+    },
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "comment[modification parameters], rows 1-24",
+      "message": "Only fixed cysteine carbamidomethylation is recorded although the documented search used several additional variable modifications.",
+      "evidence": "Ross et al. section 2.7 lists variable carbamidomethyl (N-term), carbamyl (N-term), carbamylation (KR), deamidation (NQ), and oxidation (M). The ms-proteomics template permits multiple modification columns.",
+      "correction_criterion": "Add separate template-compatible columns for supported documented search modifications, with correct targets and fixed/variable status, or explicitly justify any omissions."
+    },
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "study design metadata, rows 5-24",
+      "message": "Farm and collection period differ substantially by infection group and could confound the comparison, but those design features are absent from the SDRF and evidence manifest.",
+      "evidence": "Ross et al. section 2.1: negative cattle were sampled May 2020 from two farms; positive cattle were sampled December 2020-March 2021 from a different farm. Per-pool farm/breed mapping may be in Supplementary Table 1, which was not accessible during this review.",
+      "correction_criterion": "If per-pool supplementary mapping is available, annotate supported farm/breed and sampling details; otherwise state this confounding and mapping limitation in the evidence manifest."
+    }
+  ]
+}

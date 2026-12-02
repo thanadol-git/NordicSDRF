@@ -1,0 +1,56 @@
+=== sdrf-tools reconcile ===
+PXD020013: every annotated value agrees with the deposit record.
+EXIT:0
+
+=== parse_sdrf validate-sdrf ===
+Everything seems to be fine. Well done.
+EXIT:0
+
+=== sdrf-tools structure ===
+Structure OK: acquisition, template declaration and column order are consistent.
+EXIT:0
+
+=== parse_sdrf convert-openms ===
+PROCESSING: ../../../annotations/PXD020013.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 90, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 135, in openms_convert
+    self._process_tolerances(row, f2c, raw)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 191, in _process_tolerances
+    raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+ValueError: Cannot read precursor mass tolerance: not available
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 790, in main
+    cli()
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 93, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+EXIT:1
+(expected fail: precursor mass tolerance not available — no deposited search params)

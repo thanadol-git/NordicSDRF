@@ -26,41 +26,139 @@ ROOT = Path(__file__).resolve().parents[1]
 TABLE_DIR = ROOT / "tables"
 PLOT_PATH = ROOT / "status" / "plots" / "proteomics_catan.svg"
 
+# ISO 3166-1 alpha-3 labels for this plot only (not used elsewhere).
 SHORT = {
-    "sweden": "Sweden",
-    "denmark": "Denmark",
-    "norway": "Norway",
-    "finland": "Finland",
-    "iceland": "Iceland",
-    "singapore": "Singapore",
-    "thailand": "Thailand",
-    "malaysia": "Malaysia",
-    "vietnam": "Vietnam",
-    "philippines": "PH",
-    "india": "India",
-    "pakistan": "Pakistan",
-    "nepal": "Nepal",
-    "sri_lanka": "Sri Lanka",
-    "israel": "Israel",
-    "turkey": "Turkey",
-    "saudi_arabia": "Saudi",
-    "egypt": "Egypt",
-    "iran": "Iran",
-    "uae": "UAE",
-    "qatar": "Qatar",
-    "lebanon": "Lebanon",
-    "cyprus": "Cyprus",
-    "kuwait": "Kuwait",
-    "jordan": "Jordan",
-    "kazakhstan": "Kazakhstan",
-    "australia": "Australia",
-    "new_zealand": "NZ",
-    "south_africa": "S. Africa",
-    "kenya": "Kenya",
-    "nigeria": "Nigeria",
-    "ghana": "Ghana",
-    "tunisia": "Tunisia",
-    "uganda": "Uganda",
+    "sweden": "SWE",
+    "denmark": "DNK",
+    "norway": "NOR",
+    "finland": "FIN",
+    "iceland": "ISL",
+    "singapore": "SGP",
+    "thailand": "THA",
+    "malaysia": "MYS",
+    "vietnam": "VNM",
+    "philippines": "PHL",
+    "indonesia": "IDN",
+    "myanmar": "MMR",
+    "laos": "LAO",
+    "cambodia": "KHM",
+    "brunei": "BRN",
+    "timor_leste": "TLS",
+    "india": "IND",
+    "pakistan": "PAK",
+    "nepal": "NPL",
+    "sri_lanka": "LKA",
+    "bangladesh": "BGD",
+    "bhutan": "BTN",
+    "maldives": "MDV",
+    "afghanistan": "AFG",
+    "israel": "ISR",
+    "turkey": "TUR",
+    "saudi_arabia": "SAU",
+    "egypt": "EGY",
+    "iran": "IRN",
+    "uae": "ARE",
+    "qatar": "QAT",
+    "lebanon": "LBN",
+    "cyprus": "CYP",
+    "kuwait": "KWT",
+    "jordan": "JOR",
+    "syria": "SYR",
+    "iraq": "IRQ",
+    "oman": "OMN",
+    "yemen": "YEM",
+    "bahrain": "BHR",
+    "palestine": "PSE",
+    "kazakhstan": "KAZ",
+    "uzbekistan": "UZB",
+    "kyrgyzstan": "KGZ",
+    "tajikistan": "TJK",
+    "turkmenistan": "TKM",
+    "australia": "AUS",
+    "new_zealand": "NZL",
+    "papua_new_guinea": "PNG",
+    "fiji": "FJI",
+    "samoa": "WSM",
+    "tonga": "TON",
+    "vanuatu": "VUT",
+    "south_africa": "ZAF",
+    "kenya": "KEN",
+    "nigeria": "NGA",
+    "malawi": "MWI",
+    "uganda": "UGA",
+    "sudan": "SDN",
+    "ghana": "GHA",
+    "tunisia": "TUN",
+    "senegal": "SEN",
+    "mozambique": "MOZ",
+    "ethiopia": "ETH",
+    "tanzania": "TZA",
+    "cameroon": "CMR",
+    "morocco": "MAR",
+    "madagascar": "MDG",
+    "mauritius": "MUS",
+    "burkina_faso": "BFA",
+    "eswatini": "SWZ",
+    "algeria": "DZA",
+    "namibia": "NAM",
+    "rwanda": "RWA",
+    "zambia": "ZMB",
+    "cote_divoire": "CIV",
+    "gabon": "GAB",
+    "liberia": "LBR",
+    "mali": "MLI",
+    "benin": "BEN",
+    "zimbabwe": "ZWE",
+    "botswana": "BWA",
+    "libya": "LBY",
+    "angola": "AGO",
+    "drc": "COD",
+    "china": "CHN",
+    "japan": "JPN",
+    "south_korea": "KOR",
+    "taiwan": "TWN",
+    "hong_kong": "HKG",
+    "macau": "MAC",
+    "mongolia": "MNG",
+    "brazil": "BRA",
+    "argentina": "ARG",
+    "chile": "CHL",
+    "colombia": "COL",
+    "peru": "PER",
+    "uruguay": "URY",
+    "venezuela": "VEN",
+    "ecuador": "ECU",
+    "paraguay": "PRY",
+    "bolivia": "BOL",
+    "costa_rica": "CRI",
+    "panama": "PAN",
+    "belize": "BLZ",
+    "nicaragua": "NIC",
+    "guatemala": "GTM",
+    "el_salvador": "SLV",
+    "honduras": "HND",
+    "usa": "USA",
+    "canada": "CAN",
+    "mexico": "MEX",
+    "cuba": "CUB",
+    "greenland": "GRL",
+    "germany": "DEU",
+    "united_kingdom": "GBR",
+    "switzerland": "CHE",
+    "france": "FRA",
+    "netherlands": "NLD",
+    "spain": "ESP",
+    "italy": "ITA",
+    "austria": "AUT",
+    "belgium": "BEL",
+    "ireland": "IRL",
+    "czechia": "CZE",
+    "poland": "POL",
+    "portugal": "PRT",
+    "russia": "RUS",
+    "greece": "GRC",
+    "hungary": "HUN",
+    "romania": "ROU",
 }
 
 REGIONS = [
@@ -71,6 +169,13 @@ REGIONS = [
     ("central_asia", "Central Asia"),
     ("oceania", "Oceania"),
     ("africa", "Africa"),
+    ("east_asia", "East Asia"),
+    ("south_america", "South America"),
+    ("central_america", "Central America"),
+    ("caribbean", "Caribbean"),
+    ("north_america", "North America"),
+    ("europe", "Europe"),
+    ("russia", "Russia"),
 ]
 REGION_CLASS = {
     "nordic": "r-nordic",
@@ -80,10 +185,17 @@ REGION_CLASS = {
     "central_asia": "r-ca",
     "oceania": "r-oc",
     "africa": "r-af",
+    "east_asia": "r-ea",
+    "south_america": "r-sam",
+    "central_america": "r-cam",
+    "caribbean": "r-car",
+    "north_america": "r-nam",
+    "europe": "r-eu",
+    "russia": "r-ru",
 }
 
-HEX_N = 44
-HEX_S = 30
+# One hex size for every country (Nordic and satellite islands alike).
+HEX_SIZE = 52
 NORDIC_AXIAL = {
     "denmark": (0, 0),
     "sweden": (1, 0),
@@ -91,15 +203,66 @@ NORDIC_AXIAL = {
     "finland": (1, -1),
     "iceland": (-1, 0),
 }
-ISLAND = {
-    "nordic": (280, 320),
-    "middle_east": (620, 280),
-    "south_asia": (860, 200),
-    "sea": (860, 430),
-    "oceania": (560, 490),
-    "central_asia": (620, 100),
-    "africa": (200, 520),
+# Gap between island bounding circles (px).
+ISLAND_GAP = 10
+# Soft circle pack (hex-aware pass cleans real tile collisions afterward).
+PACK_RADIUS_SCALE = 0.95
+# Board area for islands (compact side panel; top clears 2-row legend).
+BOARD = (168, 118, 1700, 1120)  # x0, y0, x1, y1
+# Pull projected islands toward their centroid (1 = full Mercator span).
+MAP_COMPRESS = 0.48
+
+# Compressed Mercator centroids — map order kept, distances shortened.
+REGION_LONLAT: dict[str, tuple[float, float]] = {
+    "north_america": (-58.0, 50.0),
+    "central_america": (-52.0, 15.0),
+    "caribbean": (-42.0, 20.0),
+    "south_america": (-48.0, -14.0),
+    "nordic": (10.0, 64.0),
+    "europe": (8.0, 48.0),
+    "russia": (70.0, 60.0),
+    "africa": (15.0, 5.0),
+    "middle_east": (45.0, 28.0),
+    "central_asia": (62.0, 44.0),
+    "east_asia": (118.0, 38.0),
+    "south_asia": (72.0, 16.0),
+    "sea": (108.0, 6.0),
+    "oceania": (140.0, -22.0),
 }
+
+# (north, south) pairs that must keep north above south after packing (SVG y).
+MAP_NS_ORDER = (
+    ("nordic", "europe"),
+    ("europe", "africa"),
+    ("north_america", "central_america"),
+    ("north_america", "caribbean"),
+    ("central_america", "south_america"),
+    ("caribbean", "south_america"),
+    ("russia", "central_asia"),
+    ("russia", "east_asia"),
+    ("central_asia", "south_asia"),
+    ("east_asia", "south_asia"),
+    ("east_asia", "sea"),
+    ("south_asia", "oceania"),
+    ("sea", "oceania"),
+)
+# (west, east) pairs that must keep west left of east after packing (SVG x).
+MAP_WE_ORDER = (
+    ("north_america", "europe"),
+    ("central_america", "caribbean"),
+    ("central_america", "africa"),
+    ("central_america", "europe"),
+    ("caribbean", "africa"),
+    ("caribbean", "europe"),
+    ("south_america", "africa"),
+    ("africa", "middle_east"),
+    ("middle_east", "south_asia"),
+    ("south_asia", "sea"),
+    ("south_asia", "east_asia"),
+    ("central_asia", "east_asia"),
+    ("sea", "oceania"),
+    ("east_asia", "oceania"),
+)
 
 
 def _read_countries() -> list[dict]:
@@ -132,6 +295,7 @@ def _nodes() -> list[dict]:
                 "listed": m["listed"],
                 "annotated": m["annotated"],
                 "in_corpus": m["in_corpus"],
+                "todo": m["todo"],
                 "covered": m["annotated"] + m["in_corpus"],
             }
         )
@@ -162,7 +326,11 @@ def _nordic_roads(valid: set[str]) -> list[dict]:
 
 
 def _axial_to_pixel(q: float, r: float, size: float) -> tuple[float, float]:
-    return (size * 1.5 * q, size * (math.sqrt(3) / 2 * q + math.sqrt(3) * r))
+    """Pointy-top axial → pixel (matches `_hex_points` vertex angles)."""
+    return (
+        size * math.sqrt(3) * (q + r / 2.0),
+        size * 1.5 * r,
+    )
 
 
 def _spiral_cells(n: int) -> list[tuple[int, int]]:
@@ -183,11 +351,372 @@ def _spiral_cells(n: int) -> list[tuple[int, int]]:
     return out
 
 
+def _spiral_rings(n: int) -> int:
+    if n <= 1:
+        return 0
+    ring, count = 0, 1
+    while count < n:
+        ring += 1
+        count += 6 * ring
+    return ring
+
+
+def _hex_size_for(rid: str, n: int) -> float:
+    """Uniform hex size across every country / region."""
+    return float(HEX_SIZE)
+
+
+def _island_radius(n: int, size: float) -> float:
+    """Bounding radius from island origin to outer hex vertex (+ label room)."""
+    rings = _spiral_rings(n)
+    # Pointy-top: farthest neighbor center ≈ size * sqrt(3) * rings
+    return size * math.sqrt(3) * rings + size + 10
+
+
+def _mercator_xy(lon: float, lat: float) -> tuple[float, float]:
+    """Spherical Mercator in unitless map space (x=lon, y=mercator(lat))."""
+    # Clamp latitude so polar regions stay finite (Nordic ~63° is fine).
+    lat = max(-85.0, min(85.0, lat))
+    lat_rad = math.radians(lat)
+    return lon, math.degrees(math.log(math.tan(math.pi / 4.0 + lat_rad / 2.0)))
+
+
+def _pack_islands(
+    specs: list[tuple[str, float]],
+    board: tuple[float, float, float, float],
+) -> dict[str, tuple[float, float]]:
+    """Place islands on a Mercator-style world map, then resolve overlaps."""
+    x0, y0, x1, y1 = board
+    if not specs:
+        return {}
+
+    # 1) Project region centroids.
+    proj: dict[str, tuple[float, float, float]] = {}
+    for rid, radius in specs:
+        lon, lat = REGION_LONLAT.get(rid, (0.0, 20.0))
+        mx, my = _mercator_xy(lon, lat)
+        proj[rid] = (mx, my, radius)
+
+    xs = [p[0] for p in proj.values()]
+    ys = [p[1] for p in proj.values()]
+    min_x, max_x = min(xs), max(xs)
+    min_y, max_y = min(ys), max(ys)
+    # Pad projection range so edge islands keep their radius inside the board.
+    max_r = max(r for _, _, r in proj.values())
+    pad_x = max_r + 8
+    pad_y = max_r + 18  # room for island title above
+    bw = max(1.0, (x1 - x0) - 2 * pad_x)
+    bh = max(1.0, (y1 - y0) - 2 * pad_y)
+    span_x = max(1e-6, max_x - min_x)
+    span_y = max(1e-6, max_y - min_y)
+
+    origins: dict[str, tuple[float, float]] = {}
+    radii: dict[str, float] = {}
+    for rid, (mx, my, radius) in proj.items():
+        # Mercator y increases north; SVG y increases down → flip.
+        cx = x0 + pad_x + (mx - min_x) / span_x * bw
+        cy = y1 - pad_y - (my - min_y) / span_y * bh
+        origins[rid] = (cx, cy)
+        radii[rid] = radius
+
+    # Pull islands toward the pack centroid so the map reads denser / more prominent.
+    if origins:
+        mean_x = sum(p[0] for p in origins.values()) / len(origins)
+        mean_y = sum(p[1] for p in origins.values()) / len(origins)
+        for rid, (cx, cy) in list(origins.items()):
+            origins[rid] = (
+                mean_x + (cx - mean_x) * MAP_COMPRESS,
+                mean_y + (cy - mean_y) * MAP_COMPRESS,
+            )
+
+    # 2) Separate overlapping circles with geographic-preserving pushes.
+    ids = [rid for rid, _ in specs]
+    for _ in range(400):
+        moved = False
+        for i, a in enumerate(ids):
+            ax, ay = origins[a]
+            ar = radii[a]
+            for b in ids[i + 1 :]:
+                bx, by = origins[b]
+                br = radii[b]
+                dx, dy = bx - ax, by - ay
+                dist = math.hypot(dx, dy) or 0.01
+                need = (ar + br) * PACK_RADIUS_SCALE + ISLAND_GAP
+                if dist >= need:
+                    continue
+                push = (need - dist) / 2.0 + 1.0
+                ux, uy = dx / dist, dy / dist
+                # Smaller islands move more so big continents keep their map seat.
+                wa, wb = br / (ar + br), ar / (ar + br)
+                origins[a] = (ax - ux * push * 2 * wa, ay - uy * push * 2 * wa)
+                origins[b] = (bx + ux * push * 2 * wb, by + uy * push * 2 * wb)
+                ax, ay = origins[a]
+                moved = True
+        # Keep islands inside the board after each pass.
+        for rid in ids:
+            cx, cy = origins[rid]
+            r = radii[rid] * PACK_RADIUS_SCALE
+            origins[rid] = (
+                min(max(cx, x0 + r), x1 - r),
+                min(max(cy, y0 + r + 16), y1 - r),
+            )
+        if not moved:
+            break
+
+    def _clamp() -> None:
+        for rid in ids:
+            cx, cy = origins[rid]
+            r = radii[rid] * PACK_RADIUS_SCALE
+            origins[rid] = (
+                min(max(cx, x0 + r), x1 - r),
+                min(max(cy, y0 + r + 16), y1 - r),
+            )
+
+    def _separate(rounds: int) -> None:
+        for _ in range(rounds):
+            moved = False
+            for i, a in enumerate(ids):
+                ax, ay = origins[a]
+                ar = radii[a]
+                for b in ids[i + 1 :]:
+                    bx, by = origins[b]
+                    br = radii[b]
+                    dx, dy = bx - ax, by - ay
+                    dist = math.hypot(dx, dy) or 0.01
+                    need = (ar + br) * PACK_RADIUS_SCALE + ISLAND_GAP
+                    if dist >= need:
+                        continue
+                    push = (need - dist) / 2.0 + 1.0
+                    ux, uy = dx / dist, dy / dist
+                    wa, wb = br / (ar + br), ar / (ar + br)
+                    origins[a] = (ax - ux * push * 2 * wa, ay - uy * push * 2 * wa)
+                    origins[b] = (bx + ux * push * 2 * wb, by + uy * push * 2 * wb)
+                    ax, ay = origins[a]
+                    moved = True
+            _clamp()
+            if not moved:
+                break
+
+    # 3) Re-assert N/S and W/E map order, alternating with separation.
+    def _enforce_ns() -> bool:
+        fixed = False
+        for north, south in MAP_NS_ORDER:
+            if north not in origins or south not in origins:
+                continue
+            nx, ny = origins[north]
+            sx, sy = origins[south]
+            need = (radii[north] + radii[south]) * PACK_RADIUS_SCALE + ISLAND_GAP
+            # SVG y grows downward: north must have smaller y, with clearance.
+            if sy >= ny + need * 0.72:
+                continue
+            mid = (ny + sy) / 2.0
+            gap = need * 0.72 / 2.0
+            dx = 12.0 if abs(nx - sx) < 1 else 0.0
+            origins[north] = (nx - dx, mid - gap)
+            origins[south] = (sx + dx, mid + gap)
+            fixed = True
+        _clamp()
+        return fixed
+
+    def _enforce_we() -> bool:
+        fixed = False
+        for west, east in MAP_WE_ORDER:
+            if west not in origins or east not in origins:
+                continue
+            wx, wy = origins[west]
+            ex, ey = origins[east]
+            need = (radii[west] + radii[east]) * PACK_RADIUS_SCALE + ISLAND_GAP
+            # SVG x grows rightward: west must have smaller x, with clearance.
+            if ex >= wx + need * 0.72:
+                continue
+            mid = (wx + ex) / 2.0
+            gap = need * 0.72 / 2.0
+            dy = 12.0 if abs(wy - ey) < 1 else 0.0
+            origins[west] = (mid - gap, wy - dy)
+            origins[east] = (mid + gap, ey + dy)
+            fixed = True
+        _clamp()
+        return fixed
+
+    def _enforce_americas_stack() -> bool:
+        """Keep Central America between North and South America (same column)."""
+        needed = ("north_america", "central_america", "south_america")
+        if any(r not in origins for r in needed):
+            return False
+        nx, ny = origins["north_america"]
+        cx, cy = origins["central_america"]
+        sx, sy = origins["south_america"]
+        rn = radii["north_america"]
+        rc = radii["central_america"]
+        rs = radii["south_america"]
+        # Shared Americas longitude ≈ mean of NA/SA.
+        tx = (nx + sx) / 2.0
+        # Vertical stack with clearance.
+        gap_nc = ((rn + rc) * PACK_RADIUS_SCALE + ISLAND_GAP) * 0.72
+        gap_cs = ((rc + rs) * PACK_RADIUS_SCALE + ISLAND_GAP) * 0.72
+        # Place CA midway in the free band between NA and SA.
+        top = ny + gap_nc
+        bot = sy - gap_cs
+        if bot < top:
+            # Not enough room: expand NA/SA apart around CA.
+            mid = (ny + sy) / 2.0
+            origins["north_america"] = (tx, mid - gap_nc - rc * 0.1)
+            origins["south_america"] = (tx, mid + gap_cs + rc * 0.1)
+            nx, ny = origins["north_america"]
+            sx, sy = origins["south_america"]
+            top = ny + gap_nc
+            bot = sy - gap_cs
+        ty = (top + bot) / 2.0
+        moved = (
+            abs(cx - tx) > 1.5
+            or abs(cy - ty) > 1.5
+            or abs(nx - tx) > 1.5
+            or abs(sx - tx) > 1.5
+        )
+        origins["north_america"] = (tx, ny)
+        origins["central_america"] = (tx, ty)
+        origins["south_america"] = (tx, sy)
+        _clamp()
+        return moved
+
+    def _enforce_caribbean_east() -> bool:
+        """Keep Caribbean just east of Central America, near the same latitude."""
+        if "caribbean" not in origins or "central_america" not in origins:
+            return False
+        cx, cy = origins["central_america"]
+        kx, ky = origins["caribbean"]
+        need = (radii["central_america"] + radii["caribbean"]) * PACK_RADIUS_SCALE + ISLAND_GAP
+        tx = cx + need * 0.72
+        ty = cy - radii["caribbean"] * 0.15
+        moved = abs(kx - tx) > 1.5 or abs(ky - ty) > 1.5
+        origins["caribbean"] = (tx, ty)
+        _clamp()
+        return moved
+
+    for _ in range(14):
+        changed = (
+            _enforce_ns()
+            | _enforce_we()
+            | _enforce_americas_stack()
+            | _enforce_caribbean_east()
+        )
+        _separate(120)
+        if not changed:
+            if not (
+                _enforce_ns()
+                | _enforce_we()
+                | _enforce_americas_stack()
+                | _enforce_caribbean_east()
+            ):
+                break
+            _separate(120)
+    # Final clearance pass (order already asserted).
+    _separate(200)
+    _enforce_americas_stack()
+    _enforce_caribbean_east()
+    _separate(80)
+    return origins
+
+
+def _resolve_cross_island_hexes(
+    origins: dict[str, tuple[float, float]],
+    by_region: dict[str, list[dict]],
+    sizes: dict[str, float],
+    board: tuple[float, float, float, float],
+    rounds: int = 160,
+) -> None:
+    """Nudge island origins until no hex centers from different islands collide."""
+    x0, y0, x1, y1 = board
+    ids = [rid for rid in origins if rid in by_region]
+    # Clear water ≈ one hex flat-to-flat between islands.
+    min_sep = float(HEX_SIZE) * math.sqrt(3) * 1.08
+
+    def _cells(rid: str) -> list[tuple[float, float]]:
+        ox, oy = origins[rid]
+        size = sizes[rid]
+        members = by_region[rid]
+        out: list[tuple[float, float]] = []
+        if rid == "nordic":
+            for n in members:
+                q, r = NORDIC_AXIAL.get(n["id"], (0, 0))
+                px, py = _axial_to_pixel(q, r, size)
+                out.append((ox + px, oy + py))
+        else:
+            for _, (q, r) in zip(members, _spiral_cells(len(members))):
+                px, py = _axial_to_pixel(q, r, size)
+                out.append((ox + px, oy + py))
+        return out
+
+    for _ in range(rounds):
+        moved = False
+        cells = {rid: _cells(rid) for rid in ids}
+        for i, a in enumerate(ids):
+            for b in ids[i + 1 :]:
+                worst = 0.0
+                wx = wy = 0.0
+                for ax, ay in cells[a]:
+                    for bx, by in cells[b]:
+                        d = math.hypot(bx - ax, by - ay) or 0.01
+                        if d >= min_sep:
+                            continue
+                        push = min_sep - d
+                        if push > worst:
+                            worst = push
+                            wx, wy = (bx - ax) / d, (by - ay) / d
+                if worst <= 0:
+                    continue
+                # Split the push; smaller islands yield more.
+                na, nb = max(1, len(cells[a])), max(1, len(cells[b]))
+                wa, wb = nb / (na + nb), na / (na + nb)
+                ax, ay = origins[a]
+                bx, by = origins[b]
+                origins[a] = (ax - wx * worst * wa, ay - wy * worst * wa)
+                origins[b] = (bx + wx * worst * wb, by + wy * worst * wb)
+                moved = True
+        for rid in ids:
+            cx, cy = origins[rid]
+            r = sizes[rid] + 8
+            origins[rid] = (
+                min(max(cx, x0 + r), x1 - r),
+                min(max(cy, y0 + r + 16), y1 - r),
+            )
+        if not moved:
+            break
+
+
 def _hex_points(cx: float, cy: float, size: float) -> str:
+    # Pointy-top vertices (30°, 90°, …) — same orientation as `_axial_to_pixel`.
     return " ".join(
         f"{cx + size * math.cos(math.radians(60 * i - 30)):.2f},"
         f"{cy + size * math.sin(math.radians(60 * i - 30)):.2f}"
         for i in range(6)
+    )
+
+
+def _pie_slice_path(cx: float, cy: float, radius: float, fraction: float) -> str | None:
+    """Pizza wedge from 12 o'clock, clockwise, covering `fraction` of the circle."""
+    fraction = max(0.0, min(1.0, fraction))
+    if fraction <= 0:
+        return None
+    if fraction >= 1:
+        # Full disk.
+        return (
+            f"M {cx - radius:.2f},{cy:.2f} "
+            f"a {radius:.2f},{radius:.2f} 0 1,1 {2 * radius:.2f},0 "
+            f"a {radius:.2f},{radius:.2f} 0 1,1 {-2 * radius:.2f},0 Z"
+        )
+    # Start at top (-90°); sweep clockwise (SVG sweep-flag=1).
+    start = -math.pi / 2
+    sweep = 2 * math.pi * fraction
+    end = start + sweep
+    x1 = cx + radius * math.cos(start)
+    y1 = cy + radius * math.sin(start)
+    x2 = cx + radius * math.cos(end)
+    y2 = cy + radius * math.sin(end)
+    large = 1 if sweep > math.pi else 0
+    return (
+        f"M {cx:.2f},{cy:.2f} L {x1:.2f},{y1:.2f} "
+        f"A {radius:.2f},{radius:.2f} 0 {large},1 {x2:.2f},{y2:.2f} Z"
     )
 
 
@@ -202,125 +731,286 @@ def _road_endpoints(ax: float, ay: float, bx: float, by: float, size: float):
 
 def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) -> str:
     visible = [n for n in nodes if n["listed"] > 0]
+    by_region: dict[str, list[dict]] = {}
+    for n in visible:
+        by_region.setdefault(n["region"], []).append(n)
+    for rid in by_region:
+        by_region[rid].sort(key=lambda n: (-n["listed"], -n["covered"]))
+
+    sizes: dict[str, float] = {}
+    radii: dict[str, float] = {}
+    for rid, members in by_region.items():
+        sizes[rid] = _hex_size_for(rid, len(members))
+        radii[rid] = _island_radius(len(members), sizes[rid])
+
+    origins = _pack_islands(
+        [(rid, radii[rid]) for rid, _ in REGIONS if rid in by_region],
+        BOARD,
+    )
+    _resolve_cross_island_hexes(origins, by_region, sizes, BOARD)
+
+    def _pin_americas_column() -> None:
+        if not all(r in origins for r in ("north_america", "central_america", "south_america")):
+            return
+        nx, ny = origins["north_america"]
+        _, cy = origins["central_america"]
+        sx, sy = origins["south_america"]
+        tx = (nx + sx) / 2.0
+        if not (ny < cy < sy):
+            cy = (ny + sy) / 2.0
+        origins["north_america"] = (tx, ny)
+        origins["central_america"] = (tx, cy)
+        origins["south_america"] = (tx, sy)
+        if "caribbean" in origins:
+            need = (
+                (radii["central_america"] + radii["caribbean"]) * PACK_RADIUS_SCALE
+                + ISLAND_GAP
+            )
+            origins["caribbean"] = (tx + need * 0.72, cy - radii["caribbean"] * 0.15)
+
+    _pin_americas_column()
+    _resolve_cross_island_hexes(origins, by_region, sizes, BOARD, rounds=40)
+
     layout: dict[str, tuple[float, float, float]] = {}
-    for rid, _ in REGIONS:
-        origin = ISLAND[rid]
-        members = sorted(
-            [n for n in visible if n["region"] == rid],
-            key=lambda n: (-n["listed"], -n["covered"]),
-        )
-        if not members:
-            continue
-        size = float(HEX_N if rid == "nordic" else HEX_S)
+    for rid, members in by_region.items():
+        ox, oy = origins[rid]
+        size = sizes[rid]
         if rid == "nordic":
             for n in members:
                 q, r = NORDIC_AXIAL.get(n["id"], (0, 0))
                 px, py = _axial_to_pixel(q, r, size)
-                layout[n["id"]] = (origin[0] + px, origin[1] + py, size)
+                layout[n["id"]] = (ox + px, oy + py, size)
         else:
             for n, (q, r) in zip(members, _spiral_cells(len(members))):
                 px, py = _axial_to_pixel(q, r, size)
-                layout[n["id"]] = (origin[0] + px, origin[1] + py, size)
+                layout[n["id"]] = (ox + px, oy + py, size)
 
-    max_listed = max((n["listed"] for n in visible), default=1) or 1
+    # Scale + recenter the whole map so hexes dominate the canvas.
+    x0, y0, x1, y1 = BOARD
+    if layout:
+        xs = [xy[0] for xy in layout.values()]
+        ys = [xy[1] for xy in layout.values()]
+        hs0 = next(iter(layout.values()))[2]
+        pad = hs0 + 8
+        min_x, max_x = min(xs) - pad, max(xs) + pad
+        min_y, max_y = min(ys) - pad - 16, max(ys) + pad  # -16 for island titles
+        src_w = max(1.0, max_x - min_x)
+        src_h = max(1.0, max_y - min_y)
+        dst_w = max(1.0, x1 - x0)
+        dst_h = max(1.0, y1 - y0)
+        scale = min(dst_w / src_w, dst_h / src_h)
+        # Dense pack → grow into the board; cap keeps labels readable.
+        scale = max(0.92, min(1.55, scale))
+        cx_src = (min_x + max_x) / 2
+        cy_src = (min_y + max_y) / 2
+        cx_dst = (x0 + x1) / 2
+        cy_dst = (y0 + y1) / 2
+
+        def _map_xy(x: float, y: float) -> tuple[float, float]:
+            return (cx_dst + (x - cx_src) * scale, cy_dst + (y - cy_src) * scale)
+
+        layout = {
+            cid: (*_map_xy(x, y), s * scale)
+            for cid, (x, y, s) in layout.items()
+        }
+        origins = {rid: _map_xy(ox, oy) for rid, (ox, oy) in origins.items()}
+        sizes = {rid: s * scale for rid, s in sizes.items()}
+        radii = {rid: r * scale for rid, r in radii.items()}
+
+    # Fit canvas tightly around the scaled board + chrome.
+    if layout:
+        xs = [xy[0] for xy in layout.values()]
+        ys = [xy[1] for xy in layout.values()]
+        max_h = max(xy[2] for xy in layout.values())
+        content_right = max(xs) + max_h + 24
+        content_bottom = max(ys) + max_h + 32
+    else:
+        content_right, content_bottom = 900, 600
+    W = int(max(1180, content_right + 16))
+    H = int(max(820, content_bottom + 24))
+
     max_shared = links[0]["shared"] if links else 1
     total_listed = sum(n["listed"] for n in visible)
     total_road = sum(l["shared"] for l in links)
     date_note = queried or "from tables/"
 
-    W, H = 1020, 720
     parts: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
-        f'viewBox="0 0 {W} {H}" role="img" aria-label="Proteomics Catan board">\n'
+        f'viewBox="0 0 {W} {H}" role="img" aria-label="SDRF Catan board">\n'
         "<style>\n"
-        "  .bg { fill: #fcfcfb; }\n"
-        "  .panel { fill: #f4f3ef; }\n"
-        "  .title { fill: #0b0b0b; font-size: 18px; font-weight: 600; }\n"
-        "  .sub, .legend, .island, .stat-l, .foot { fill: #52514e; font-size: 11.5px; }\n"
-        "  .stat-v { fill: #0b0b0b; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }\n"
-        "  .token { fill: #0b0b0b; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }\n"
-        "  .token-sm { fill: #0b0b0b; font-size: 9px; font-weight: 600; font-variant-numeric: tabular-nums; }\n"
-        "  .road-num { fill: #0b0b0b; font-size: 9px; font-weight: 600; font-variant-numeric: tabular-nums; }\n"
-        "  .hex-label { fill: #0b0b0b; font-size: 10px; font-weight: 600; }\n"
-        "  .hex-label-sm { fill: #0b0b0b; font-size: 8px; font-weight: 600; }\n"
-        "  .road-bed { stroke: #fcfcfb; stroke-linecap: round; }\n"
-        "  .road { stroke: #8b5a2b; stroke-linecap: round; }\n"
-        "  .road-pip { fill: #fcfcfb; stroke: #8b5a2b; stroke-width: 1.5; }\n"
-        "  .token-bg { fill: #fcfcfb; stroke: #bdbbb3; stroke-width: 1.1; }\n"
-        "  .hex-stroke { stroke: #0b0b0b; stroke-width: 1.3; stroke-opacity: 0.26; }\n"
+        "  .bg { fill: #ffffff; }\n"
+        "  .panel { fill: #fafafa; stroke: #eceae4; stroke-width: 1; }\n"
+        "  .title { fill: #0b0b0b; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }\n"
+        "  .sub, .legend, .stat-l, .foot { fill: #5c5b56; font-size: 12.5px; }\n"
+        "  .island { font-size: 14px; font-weight: 700; fill: #1c1b19; }\n"
+        "  .stat-v { fill: #0b0b0b; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }\n"
+        "  .token { fill: #0b0b0b; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }\n"
+        "  .token-sm { fill: #0b0b0b; font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }\n"
+        "  .road-num { fill: #0b0b0b; font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }\n"
+        "  .hex-label { fill: #ffffff; font-size: 12px; font-weight: 800; "
+        "paint-order: stroke fill; stroke: rgba(0,0,0,0.55); stroke-width: 3.2px; stroke-linejoin: round; }\n"
+        "  .hex-label-sm { fill: #ffffff; font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; "
+        "paint-order: stroke fill; stroke: rgba(0,0,0,0.55); stroke-width: 3.2px; stroke-linejoin: round; }\n"
+        "  .road-bed { stroke: #ffffff; stroke-linecap: round; }\n"
+        "  .road { stroke: #b87333; stroke-linecap: round; }\n"
+        "  .road-pip { fill: #ffffff; stroke: #b87333; stroke-width: 2; }\n"
+        "  .token-bg { fill: #ffffff; stroke: #44403a; stroke-width: 1.35; }\n"
+        "  .hex-tile { fill-opacity: 1; stroke: #ffffff; stroke-width: 2.6; stroke-linejoin: round; paint-order: stroke fill; }\n"
+        "  .todo-arc { fill: #ddd6cc; fill-opacity: 0.52; }\n"
         "  .pip { fill: #0b0b0b; }\n"
-        "  .r-nordic { fill: #2a78d6; } .r-me { fill: #d95926; } .r-sa { fill: #c98500; }\n"
-        "  .r-sea { fill: #199e70; } .r-ca { fill: #6b4ea3; } .r-oc { fill: #0f7f8c; } .r-af { fill: #e11d48; }\n"
+        "  .r-nordic { fill: #5fad78; } .r-me { fill: #f08c42; } .r-sa { fill: #e8b84a; }\n"
+        "  .r-sea { fill: #4db892; } .r-ca { fill: #d9a04a; } .r-oc { fill: #55b8a4; } .r-af { fill: #e07a4a; }\n"
+        "  .r-ea { fill: #e09060; } .r-sam { fill: #8fc24a; } .r-cam { fill: #d4a84a; }\n"
+        "  .r-car { fill: #4aa8a0; } .r-nam { fill: #7aaf55; } .r-eu { fill: #f09448; } .r-ru { fill: #c4a35a; }\n"
         "  .rule { stroke: #e8e7e2; stroke-width: 1; }\n"
         '  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }\n'
         "  @media (prefers-color-scheme: dark) {\n"
         "    .bg { fill: #1a1a19; } .panel { fill: #242422; }\n"
         "    .title, .stat-v, .token, .token-sm, .hex-label, .hex-label-sm, .road-num, .pip { fill: #ffffff; }\n"
         "    .sub, .legend, .island, .stat-l, .foot { fill: #c3c2b7; }\n"
-        "    .road-bed { stroke: #1a1a19; } .road { stroke: #c48a4a; }\n"
-        "    .road-pip { fill: #1a1a19; stroke: #c48a4a; }\n"
-        "    .token-bg { fill: #2a2a28; stroke: #5a5954; }\n"
-        "    .hex-stroke { stroke: #ffffff; stroke-opacity: 0.26; } .rule { stroke: #3a3a37; }\n"
-        "    .r-nordic { fill: #3987e5; } .r-me { fill: #d95926; } .r-sa { fill: #c98500; }\n"
-        "    .r-sea { fill: #199e70; } .r-ca { fill: #7d5fb5; } .r-oc { fill: #2eb8c7; } .r-af { fill: #fb7185; }\n"
+        "    .island { fill: #f5f4ef; }\n"
+        "    .road-bed { stroke: #1a1a19; } .road { stroke: #d4a574; }\n"
+        "    .road-pip { fill: #1a1a19; stroke: #d4a574; }\n"
+        "    .token-bg { fill: #2a2a28; stroke: #d8d6ce; }\n"
+        "    .hex-tile { stroke: #1a1a19; }\n"
+        "    .hex-label, .hex-label-sm { fill: #ffffff; stroke: rgba(0,0,0,0.75); }\n"
+        "    .todo-arc { fill: #8a8983; fill-opacity: 0.45; }\n"
+        "    .rule { stroke: #3a3a37; }\n"
+        "    .r-nordic { fill: #6fbd88; } .r-me { fill: #f59c55; } .r-sa { fill: #edc45a; }\n"
+        "    .r-sea { fill: #5fc4a0; } .r-ca { fill: #e0ae58; } .r-oc { fill: #62c4b0; } .r-af { fill: #e88a58; }\n"
+        "    .r-ea { fill: #e8a070; } .r-sam { fill: #9ece58; } .r-cam { fill: #deb858; }\n"
+        "    .r-car { fill: #58b8b0; } .r-nam { fill: #8abe65; } .r-eu { fill: #f5a458; } .r-ru { fill: #d4b56a; }\n"
         "  }\n"
         "</style>\n"
         f'<rect class="bg" width="{W}" height="{H}" rx="8"/>\n'
     ]
 
-    parts.append('<text class="title" x="24" y="36">Proteomics Catan board</text>\n')
+    parts.append('<text class="title" x="24" y="36">SDRF Catan board</text>\n')
     parts.append(
-        '<text class="sub" x="24" y="54">Hex number = listed PXDs (country proteomics footprint) · '
-        f"Nordic co-authorship roads · {date_note}</text>\n"
+        '<text class="sub" x="24" y="54">Hex = listed PXDs · grey pizza = To do share · '
+        f"Mercator islands · Nordic co-authorship roads · {date_note}</text>\n"
     )
-    lx = 24.0
-    for rid, label in REGIONS:
-        if not any(n["region"] == rid for n in visible):
+
+    # Wrapping region legend (two rows max).
+    legend_items = [(rid, label) for rid, label in REGIONS if rid in by_region]
+    legend_items.append(("__todo__", "To do"))
+    legend_items.append(("__road__", "road"))
+    lx, ly = 24.0, 72.0
+    row_limit = W - 40
+    for rid, label in legend_items:
+        width = 14 + len(label) * 6.3 + 12
+        if lx + width > row_limit and lx > 24:
+            lx = 24.0
+            ly += 18
+        if rid == "__road__":
+            parts.append(
+                f'<line class="road" x1="{lx:.1f}" y1="{ly - 1:.1f}" '
+                f'x2="{lx + 18:.1f}" y2="{ly - 1:.1f}" stroke-width="5"/>\n'
+            )
+            parts.append(f'<text class="legend" x="{lx + 24:.1f}" y="{ly:.1f}">road</text>\n')
+            lx += width
+            continue
+        if rid == "__todo__":
+            parts.append(
+                f'<path class="todo-arc" d="M {lx + 5:.1f},{ly - 4:.1f} '
+                f"L {lx + 5:.1f},{ly - 11:.1f} "
+                f'A 7,7 0 0,1 {lx + 11:.1f},{ly - 4:.1f} Z"/>\n'
+            )
+            parts.append(f'<text class="legend" x="{lx + 16:.1f}" y="{ly:.1f}">To do</text>\n')
+            lx += width
             continue
         parts.append(
-            f'<polygon class="{REGION_CLASS[rid]}" points="{lx+5:.1f},68 {lx+10:.1f},71 '
-            f'{lx+10:.1f},75 {lx+5:.1f},78 {lx:.1f},75 {lx:.1f},71" opacity="0.9"/>\n'
+            f'<polygon class="{REGION_CLASS[rid]} hex-tile" points="'
+            f"{lx + 5:.1f},{ly - 9:.1f} {lx + 10:.1f},{ly - 6:.1f} "
+            f"{lx + 10:.1f},{ly - 2:.1f} {lx + 5:.1f},{ly + 1:.1f} "
+            f'{lx:.1f},{ly - 2:.1f} {lx:.1f},{ly - 6:.1f}"/>\n'
         )
-        parts.append(f'<text class="legend" x="{lx+14:.1f}" y="77">{label}</text>\n')
-        lx += 14 + len(label) * 6.3 + 10
-    parts.append(f'<line class="road" x1="{lx:.1f}" y1="73" x2="{lx+20:.1f}" y2="73" stroke-width="5"/>\n')
-    parts.append(f'<text class="legend" x="{lx+26:.1f}" y="77">road</text>\n')
-    parts.append(f'<line class="rule" x1="24" y1="92" x2="{W-24}" y2="92"/>\n')
+        parts.append(f'<text class="legend" x="{lx + 14:.1f}" y="{ly:.1f}">{label}</text>\n')
+        lx += width
+    rule_y = ly + 14
+    parts.append(f'<line class="rule" x1="24" y1="{rule_y:.1f}" x2="{W - 24}" y2="{rule_y:.1f}"/>\n')
 
-    parts.append('<rect class="panel" x="24" y="110" width="160" height="150" rx="6"/>\n')
-    parts.append(f'<text class="stat-v" x="38" y="145">{len(visible)}</text>\n')
-    parts.append('<text class="stat-l" x="38" y="162">countries</text>\n')
-    parts.append(f'<text class="stat-v" x="38" y="196">{total_listed}</text>\n')
-    parts.append('<text class="stat-l" x="38" y="213">listed PXDs</text>\n')
-    parts.append(f'<text class="stat-v" x="38" y="247">{total_road}</text>\n')
-    parts.append('<text class="stat-l" x="38" y="264">road weight</text>\n')
+    panel_top = rule_y + 16
+    parts.append(f'<rect class="panel" x="24" y="{panel_top:.1f}" width="160" height="150" rx="6"/>\n')
+    parts.append(f'<text class="stat-v" x="38" y="{panel_top + 35:.1f}">{len(visible)}</text>\n')
+    parts.append(f'<text class="stat-l" x="38" y="{panel_top + 52:.1f}">countries</text>\n')
+    parts.append(f'<text class="stat-v" x="38" y="{panel_top + 86:.1f}">{total_listed}</text>\n')
+    parts.append(f'<text class="stat-l" x="38" y="{panel_top + 103:.1f}">listed PXDs</text>\n')
+    parts.append(f'<text class="stat-v" x="38" y="{panel_top + 137:.1f}">{total_road}</text>\n')
+    parts.append(f'<text class="stat-l" x="38" y="{panel_top + 154:.1f}">road weight</text>\n')
 
-    parts.append('<rect class="panel" x="24" y="276" width="160" height="130" rx="6"/>\n')
-    parts.append('<text class="legend" x="38" y="298" font-weight="600">Strongest roads</text>\n')
-    yy = 320
+    roads_top = panel_top + 166
+    parts.append(f'<rect class="panel" x="24" y="{roads_top:.1f}" width="160" height="130" rx="6"/>\n')
+    parts.append(
+        f'<text class="legend" x="38" y="{roads_top + 22:.1f}" font-weight="600">Strongest roads</text>\n'
+    )
+    yy = roads_top + 44
     for l in links[:4]:
         a = SHORT.get(l["a"], l["a"])
         b = SHORT.get(l["b"], l["b"])
-        parts.append(f'<text class="legend" x="38" y="{yy}">{a}–{b}</text>\n')
-        parts.append(f'<text class="token-sm" x="170" y="{yy}" text-anchor="end">{l["shared"]}</text>\n')
+        parts.append(f'<text class="legend" x="38" y="{yy:.1f}">{a}–{b}</text>\n')
+        parts.append(
+            f'<text class="token-sm" x="170" y="{yy:.1f}" text-anchor="end">{l["shared"]}</text>\n'
+        )
         yy += 20
 
     for rid, label in REGIONS:
-        if not any(n["region"] == rid for n in visible):
+        if rid not in origins:
             continue
-        ox, oy = ISLAND[rid]
-        size = HEX_N if rid == "nordic" else HEX_S
+        members = by_region[rid]
+        top_y = min(layout[n["id"]][1] - layout[n["id"]][2] for n in members)
+        ox, _ = origins[rid]
         parts.append(
-            f'<text class="island" x="{ox:.1f}" y="{oy - size * 1.9:.1f}" text-anchor="middle">{label}</text>\n'
+            f'<text class="island" x="{ox:.1f}" y="{top_y - 10:.1f}" '
+            f'text-anchor="middle">{label}</text>\n'
+        )
+
+    # Hex tiles (flat region colour) + grey To-do pizza, then roads on top.
+    parts.append("<defs>\n")
+    for n in visible:
+        cx, cy, hs = layout[n["id"]]
+        clip_id = f"clip-{n['id']}"
+        parts.append(
+            f'<clipPath id="{clip_id}"><polygon points="{_hex_points(cx, cy, hs)}"/></clipPath>\n'
+        )
+    parts.append("</defs>\n")
+
+    for n in sorted(visible, key=lambda x: x["listed"]):
+        cx, cy, hs = layout[n["id"]]
+        cls = REGION_CLASS[n["region"]]
+        label = SHORT.get(n["id"], n["name"])
+        pts = _hex_points(cx, cy, hs)
+        parts.append(f'<polygon class="{cls} hex-tile" points="{pts}"/>\n')
+        listed = max(n["listed"], 1)
+        todo_frac = min(1.0, n["todo"] / listed) if n["listed"] else 0.0
+        pie = _pie_slice_path(cx, cy, hs, todo_frac)
+        if pie:
+            parts.append(
+                f'<path class="todo-arc" clip-path="url(#clip-{n["id"]})" d="{pie}">'
+                f'<title>{label}: {n["todo"]} To do / {n["listed"]} listed '
+                f'({100 * todo_frac:.0f}%)</title></path>\n'
+            )
+        tr = max(12.0, hs * 0.28)
+        parts.append(
+            f'<circle class="token-bg" cx="{cx:.2f}" cy="{cy - hs * 0.14:.2f}" r="{tr:.2f}"/>\n'
+        )
+        parts.append(
+            f'<text class="token" x="{cx:.2f}" y="{cy - hs * 0.14 + tr * 0.35:.2f}" text-anchor="middle">'
+            f'{n["listed"]}</text>\n'
+        )
+        parts.append(
+            f'<text class="hex-label-sm" x="{cx:.2f}" y="{cy + hs * 0.52:.2f}" text-anchor="middle">'
+            f"{label}</text>\n"
         )
 
     used: list[tuple[float, float]] = []
+    road_hex = next((layout[n["id"]][2] for n in visible if n["region"] == "nordic"), float(HEX_SIZE))
     for l in links:
         if l["a"] not in layout or l["b"] not in layout:
             continue
         ax, ay, _ = layout[l["a"]]
         bx, by, _ = layout[l["b"]]
-        x1, y1, x2, y2, px, py = _road_endpoints(ax, ay, bx, by, HEX_N)
+        x1, y1, x2, y2, px, py = _road_endpoints(ax, ay, bx, by, road_hex)
         t = l["shared"] / max_shared
         sw = 5.5 + 13 * t
         mx, my = (x1 + x2) / 2, (y1 + y2) / 2
@@ -344,41 +1034,8 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
             f'{l["shared"]}</text>\n'
         )
 
-    for n in sorted(visible, key=lambda x: x["listed"]):
-        cx, cy, hs = layout[n["id"]]
-        opacity = 0.36 + 0.54 * (math.log1p(n["listed"]) / math.log1p(max_listed))
-        cls = REGION_CLASS[n["region"]]
-        label = SHORT.get(n["id"], n["name"])
-        big = hs >= 40
-        parts.append(
-            f'<polygon class="{cls} hex-stroke" points="{_hex_points(cx, cy, hs - 1.3)}" '
-            f'fill-opacity="{opacity:.3f}"/>\n'
-        )
-        tr = 13 if big else 9.5
-        parts.append(
-            f'<circle class="token-bg" cx="{cx:.2f}" cy="{cy - hs * 0.06:.2f}" r="{tr}"/>\n'
-        )
-        tcls = "token" if big else "token-sm"
-        parts.append(
-            f'<text class="{tcls}" x="{cx:.2f}" y="{cy - hs * 0.06 + 4:.2f}" text-anchor="middle">'
-            f'{n["listed"]}</text>\n'
-        )
-        if big and n["listed"] >= 50:
-            pips = max(1, min(5, int(round(math.log1p(n["listed"]) / math.log1p(max_listed) * 5))))
-            pip_y = cy - hs * 0.06 + tr + 5.5
-            span = (pips - 1) * 3.4
-            for i in range(pips):
-                parts.append(
-                    f'<circle class="pip" cx="{cx - span / 2 + i * 3.4:.2f}" cy="{pip_y:.2f}" r="1.2"/>\n'
-                )
-        lcls = "hex-label" if big else "hex-label-sm"
-        parts.append(
-            f'<text class="{lcls}" x="{cx:.2f}" y="{cy + hs * 0.58:.2f}" text-anchor="middle">'
-            f"{label}</text>\n"
-        )
-
     parts.append(
-        f'<text class="foot" x="24" y="{H - 16}">Hex = listed PXDs from country tables. '
+        f'<text class="foot" x="24" y="{H - 16}">Hex colour = region · grey pizza = To do / listed. '
         "Roads = Nordic co-authorship. Interactive: "
         "status/canvases/ProteomicsCatanBoard.canvas.tsx</text>\n"
     )

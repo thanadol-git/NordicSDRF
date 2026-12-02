@@ -1,258 +1,515 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="720" viewBox="0 0 1020 720" role="img" aria-label="Proteomics Catan board">
+<svg xmlns="http://www.w3.org/2000/svg" width="1697" height="1167" viewBox="0 0 1697 1167" role="img" aria-label="SDRF Catan board">
 <style>
-  .bg { fill: #fcfcfb; }
-  .panel { fill: #f4f3ef; }
-  .title { fill: #0b0b0b; font-size: 18px; font-weight: 600; }
-  .sub, .legend, .island, .stat-l, .foot { fill: #52514e; font-size: 11.5px; }
-  .stat-v { fill: #0b0b0b; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .token { fill: #0b0b0b; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .token-sm { fill: #0b0b0b; font-size: 9px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .road-num { fill: #0b0b0b; font-size: 9px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .hex-label { fill: #0b0b0b; font-size: 10px; font-weight: 600; }
-  .hex-label-sm { fill: #0b0b0b; font-size: 8px; font-weight: 600; }
-  .road-bed { stroke: #fcfcfb; stroke-linecap: round; }
-  .road { stroke: #8b5a2b; stroke-linecap: round; }
-  .road-pip { fill: #fcfcfb; stroke: #8b5a2b; stroke-width: 1.5; }
-  .token-bg { fill: #fcfcfb; stroke: #bdbbb3; stroke-width: 1.1; }
-  .hex-stroke { stroke: #0b0b0b; stroke-width: 1.3; stroke-opacity: 0.26; }
+  .bg { fill: #ffffff; }
+  .panel { fill: #fafafa; stroke: #eceae4; stroke-width: 1; }
+  .title { fill: #0b0b0b; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .sub, .legend, .stat-l, .foot { fill: #5c5b56; font-size: 12.5px; }
+  .island { font-size: 14px; font-weight: 700; fill: #1c1b19; }
+  .stat-v { fill: #0b0b0b; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .token { fill: #0b0b0b; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .token-sm { fill: #0b0b0b; font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .road-num { fill: #0b0b0b; font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .hex-label { fill: #ffffff; font-size: 12px; font-weight: 800; paint-order: stroke fill; stroke: rgba(0,0,0,0.55); stroke-width: 3.2px; stroke-linejoin: round; }
+  .hex-label-sm { fill: #ffffff; font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; paint-order: stroke fill; stroke: rgba(0,0,0,0.55); stroke-width: 3.2px; stroke-linejoin: round; }
+  .road-bed { stroke: #ffffff; stroke-linecap: round; }
+  .road { stroke: #b87333; stroke-linecap: round; }
+  .road-pip { fill: #ffffff; stroke: #b87333; stroke-width: 2; }
+  .token-bg { fill: #ffffff; stroke: #44403a; stroke-width: 1.35; }
+  .hex-tile { fill-opacity: 1; stroke: #ffffff; stroke-width: 2.6; stroke-linejoin: round; paint-order: stroke fill; }
+  .todo-arc { fill: #ddd6cc; fill-opacity: 0.52; }
   .pip { fill: #0b0b0b; }
-  .r-nordic { fill: #2a78d6; } .r-me { fill: #d95926; } .r-sa { fill: #c98500; }
-  .r-sea { fill: #199e70; } .r-ca { fill: #6b4ea3; } .r-oc { fill: #0f7f8c; } .r-af { fill: #e11d48; }
+  .r-nordic { fill: #5fad78; } .r-me { fill: #f08c42; } .r-sa { fill: #e8b84a; }
+  .r-sea { fill: #4db892; } .r-ca { fill: #d9a04a; } .r-oc { fill: #55b8a4; } .r-af { fill: #e07a4a; }
+  .r-ea { fill: #e09060; } .r-sam { fill: #8fc24a; } .r-cam { fill: #d4a84a; }
+  .r-car { fill: #4aa8a0; } .r-nam { fill: #7aaf55; } .r-eu { fill: #f09448; } .r-ru { fill: #c4a35a; }
   .rule { stroke: #e8e7e2; stroke-width: 1; }
   text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
   @media (prefers-color-scheme: dark) {
     .bg { fill: #1a1a19; } .panel { fill: #242422; }
     .title, .stat-v, .token, .token-sm, .hex-label, .hex-label-sm, .road-num, .pip { fill: #ffffff; }
     .sub, .legend, .island, .stat-l, .foot { fill: #c3c2b7; }
-    .road-bed { stroke: #1a1a19; } .road { stroke: #c48a4a; }
-    .road-pip { fill: #1a1a19; stroke: #c48a4a; }
-    .token-bg { fill: #2a2a28; stroke: #5a5954; }
-    .hex-stroke { stroke: #ffffff; stroke-opacity: 0.26; } .rule { stroke: #3a3a37; }
-    .r-nordic { fill: #3987e5; } .r-me { fill: #d95926; } .r-sa { fill: #c98500; }
-    .r-sea { fill: #199e70; } .r-ca { fill: #7d5fb5; } .r-oc { fill: #2eb8c7; } .r-af { fill: #fb7185; }
+    .island { fill: #f5f4ef; }
+    .road-bed { stroke: #1a1a19; } .road { stroke: #d4a574; }
+    .road-pip { fill: #1a1a19; stroke: #d4a574; }
+    .token-bg { fill: #2a2a28; stroke: #d8d6ce; }
+    .hex-tile { stroke: #1a1a19; }
+    .hex-label, .hex-label-sm { fill: #ffffff; stroke: rgba(0,0,0,0.75); }
+    .todo-arc { fill: #8a8983; fill-opacity: 0.45; }
+    .rule { stroke: #3a3a37; }
+    .r-nordic { fill: #6fbd88; } .r-me { fill: #f59c55; } .r-sa { fill: #edc45a; }
+    .r-sea { fill: #5fc4a0; } .r-ca { fill: #e0ae58; } .r-oc { fill: #62c4b0; } .r-af { fill: #e88a58; }
+    .r-ea { fill: #e8a070; } .r-sam { fill: #9ece58; } .r-cam { fill: #deb858; }
+    .r-car { fill: #58b8b0; } .r-nam { fill: #8abe65; } .r-eu { fill: #f5a458; } .r-ru { fill: #d4b56a; }
   }
 </style>
-<rect class="bg" width="1020" height="720" rx="8"/>
-<text class="title" x="24" y="36">Proteomics Catan board</text>
-<text class="sub" x="24" y="54">Hex number = listed PXDs (country proteomics footprint) · Nordic co-authorship roads · 2026-12-01</text>
-<polygon class="r-nordic" points="29.0,68 34.0,71 34.0,75 29.0,78 24.0,75 24.0,71" opacity="0.9"/>
-<text class="legend" x="38.0" y="77">Nordic</text>
-<polygon class="r-me" points="90.8,68 95.8,71 95.8,75 90.8,78 85.8,75 85.8,71" opacity="0.9"/>
-<text class="legend" x="99.8" y="77">Middle East</text>
-<polygon class="r-sa" points="184.1,68 189.1,71 189.1,75 184.1,78 179.1,75 179.1,71" opacity="0.9"/>
-<text class="legend" x="193.1" y="77">South Asia</text>
-<polygon class="r-sea" points="271.1,68 276.1,71 276.1,75 271.1,78 266.1,75 266.1,71" opacity="0.9"/>
-<text class="legend" x="280.1" y="77">SEA</text>
-<polygon class="r-ca" points="314.0,68 319.0,71 319.0,75 314.0,78 309.0,75 309.0,71" opacity="0.9"/>
-<text class="legend" x="323.0" y="77">Central Asia</text>
-<polygon class="r-oc" points="413.6,68 418.6,71 418.6,75 413.6,78 408.6,75 408.6,71" opacity="0.9"/>
-<text class="legend" x="422.6" y="77">Oceania</text>
-<polygon class="r-af" points="481.7,68 486.7,71 486.7,75 481.7,78 476.7,75 476.7,71" opacity="0.9"/>
-<text class="legend" x="490.7" y="77">Africa</text>
-<line class="road" x1="538.5" y1="73" x2="558.5" y2="73" stroke-width="5"/>
-<text class="legend" x="564.5" y="77">road</text>
-<line class="rule" x1="24" y1="92" x2="996" y2="92"/>
-<rect class="panel" x="24" y="110" width="160" height="150" rx="6"/>
-<text class="stat-v" x="38" y="145">34</text>
-<text class="stat-l" x="38" y="162">countries</text>
-<text class="stat-v" x="38" y="196">4994</text>
-<text class="stat-l" x="38" y="213">listed PXDs</text>
-<text class="stat-v" x="38" y="247">1142</text>
-<text class="stat-l" x="38" y="264">road weight</text>
-<rect class="panel" x="24" y="276" width="160" height="130" rx="6"/>
-<text class="legend" x="38" y="298" font-weight="600">Strongest roads</text>
-<text class="legend" x="38" y="320">Denmark–Sweden</text>
-<text class="token-sm" x="170" y="320" text-anchor="end">643</text>
-<text class="legend" x="38" y="340">Denmark–Norway</text>
-<text class="token-sm" x="170" y="340" text-anchor="end">201</text>
-<text class="legend" x="38" y="360">Finland–Norway</text>
-<text class="token-sm" x="170" y="360" text-anchor="end">109</text>
-<text class="legend" x="38" y="380">Finland–Sweden</text>
-<text class="token-sm" x="170" y="380" text-anchor="end">77</text>
-<text class="island" x="280.0" y="236.4" text-anchor="middle">Nordic</text>
-<text class="island" x="620.0" y="223.0" text-anchor="middle">Middle East</text>
-<text class="island" x="860.0" y="143.0" text-anchor="middle">South Asia</text>
-<text class="island" x="860.0" y="373.0" text-anchor="middle">SEA</text>
-<text class="island" x="620.0" y="43.0" text-anchor="middle">Central Asia</text>
-<text class="island" x="560.0" y="433.0" text-anchor="middle">Oceania</text>
-<text class="island" x="200.0" y="463.0" text-anchor="middle">Africa</text>
-<line class="road-bed" x1="322.24" y1="323.05" x2="303.76" y2="355.06" stroke-width="22.5"/>
-<line class="road" x1="322.24" y1="323.05" x2="303.76" y2="355.06" stroke-width="18.5"/>
-<circle class="road-pip" cx="313.00" cy="339.05" r="8.5"/>
-<text class="road-num" x="313.00" y="342.25" text-anchor="middle">643</text>
-<line class="road-bed" x1="261.52" y1="281.89" x2="298.48" y2="281.89" stroke-width="13.6"/>
-<line class="road" x1="261.52" y1="281.89" x2="298.48" y2="281.89" stroke-width="9.6"/>
-<circle class="road-pip" cx="280.00" cy="281.89" r="8.5"/>
-<text class="road-num" x="280.00" y="285.09" text-anchor="middle">201</text>
-<line class="road-bed" x1="303.76" y1="278.85" x2="322.24" y2="246.84" stroke-width="11.7"/>
-<line class="road" x1="303.76" y1="278.85" x2="322.24" y2="246.84" stroke-width="7.7"/>
-<circle class="road-pip" cx="313.00" cy="262.84" r="8.5"/>
-<text class="road-num" x="313.00" y="266.04" text-anchor="middle">109</text>
-<line class="road-bed" x1="364.48" y1="320.00" x2="327.52" y2="320.00" stroke-width="11.1"/>
-<line class="road" x1="364.48" y1="320.00" x2="327.52" y2="320.00" stroke-width="7.1"/>
-<circle class="road-pip" cx="346.00" cy="320.00" r="8.5"/>
-<text class="road-num" x="346.00" y="323.20" text-anchor="middle">77</text>
-<line class="road-bed" x1="329.00" y1="291.71" x2="297.00" y2="310.19" stroke-width="10.9"/>
-<line class="road" x1="329.00" y1="291.71" x2="297.00" y2="310.19" stroke-width="6.9"/>
-<circle class="road-pip" cx="313.00" cy="300.95" r="8.5"/>
-<text class="road-num" x="313.00" y="304.15" text-anchor="middle">70</text>
-<line class="road-bed" x1="303.76" y1="284.94" x2="322.24" y2="316.95" stroke-width="10.3"/>
-<line class="road" x1="303.76" y1="284.94" x2="322.24" y2="316.95" stroke-width="6.3"/>
-<circle class="road-pip" cx="320.50" cy="313.94" r="8.5"/>
-<text class="road-num" x="320.50" y="317.14" text-anchor="middle">42</text>
-<polygon class="r-sa hex-stroke" points="929.85,159.67 929.85,188.37 905.00,202.72 880.15,188.37 880.15,159.67 905.00,145.32" fill-opacity="0.413"/>
-<circle class="token-bg" cx="905.00" cy="172.22" r="9.5"/>
-<text class="token-sm" x="905.00" y="176.22" text-anchor="middle">1</text>
-<text class="hex-label-sm" x="905.00" y="191.42" text-anchor="middle">Nepal</text>
-<polygon class="r-me hex-stroke" points="689.85,187.71 689.85,216.41 665.00,230.76 640.15,216.41 640.15,187.71 665.00,173.36" fill-opacity="0.413"/>
-<circle class="token-bg" cx="665.00" cy="200.26" r="9.5"/>
-<text class="token-sm" x="665.00" y="204.26" text-anchor="middle">1</text>
-<text class="hex-label-sm" x="665.00" y="219.46" text-anchor="middle">Jordan</text>
-<polygon class="r-af hex-stroke" points="224.85,557.61 224.85,586.31 200.00,600.66 175.15,586.31 175.15,557.61 200.00,543.26" fill-opacity="0.413"/>
-<circle class="token-bg" cx="200.00" cy="570.16" r="9.5"/>
-<text class="token-sm" x="200.00" y="574.16" text-anchor="middle">1</text>
-<text class="hex-label-sm" x="200.00" y="589.36" text-anchor="middle">Uganda</text>
-<polygon class="r-me hex-stroke" points="644.85,161.73 644.85,190.43 620.00,204.78 595.15,190.43 595.15,161.73 620.00,147.38" fill-opacity="0.444"/>
-<circle class="token-bg" cx="620.00" cy="174.28" r="9.5"/>
-<text class="token-sm" x="620.00" y="178.28" text-anchor="middle">2</text>
-<text class="hex-label-sm" x="620.00" y="193.48" text-anchor="middle">Lebanon</text>
-<polygon class="r-ca hex-stroke" points="644.85,85.65 644.85,114.35 620.00,128.70 595.15,114.35 595.15,85.65 620.00,71.30" fill-opacity="0.444"/>
-<circle class="token-bg" cx="620.00" cy="98.20" r="9.5"/>
-<text class="token-sm" x="620.00" y="102.20" text-anchor="middle">2</text>
-<text class="hex-label-sm" x="620.00" y="117.40" text-anchor="middle">Kazakhstan</text>
-<polygon class="r-af hex-stroke" points="269.85,531.63 269.85,560.33 245.00,574.68 220.15,560.33 220.15,531.63 245.00,517.28" fill-opacity="0.444"/>
-<circle class="token-bg" cx="245.00" cy="544.18" r="9.5"/>
-<text class="token-sm" x="245.00" y="548.18" text-anchor="middle">2</text>
-<text class="hex-label-sm" x="245.00" y="563.38" text-anchor="middle">Morocco</text>
-<polygon class="r-sea hex-stroke" points="929.85,441.63 929.85,470.33 905.00,484.68 880.15,470.33 880.15,441.63 905.00,427.28" fill-opacity="0.465"/>
-<circle class="token-bg" cx="905.00" cy="454.18" r="9.5"/>
-<text class="token-sm" x="905.00" y="458.18" text-anchor="middle">3</text>
-<text class="hex-label-sm" x="905.00" y="473.38" text-anchor="middle">PH</text>
-<polygon class="r-af hex-stroke" points="224.85,453.69 224.85,482.39 200.00,496.74 175.15,482.39 175.15,453.69 200.00,439.34" fill-opacity="0.465"/>
-<circle class="token-bg" cx="200.00" cy="466.24" r="9.5"/>
-<text class="token-sm" x="200.00" y="470.24" text-anchor="middle">3</text>
-<text class="hex-label-sm" x="200.00" y="485.44" text-anchor="middle">Nigeria</text>
-<polygon class="r-af hex-stroke" points="269.85,479.67 269.85,508.37 245.00,522.72 220.15,508.37 220.15,479.67 245.00,465.32" fill-opacity="0.465"/>
-<circle class="token-bg" cx="245.00" cy="492.22" r="9.5"/>
-<text class="token-sm" x="245.00" y="496.22" text-anchor="middle">3</text>
-<text class="hex-label-sm" x="245.00" y="511.42" text-anchor="middle">Tunisia</text>
-<polygon class="r-me hex-stroke" points="599.85,187.71 599.85,216.41 575.00,230.76 550.15,216.41 550.15,187.71 575.00,173.36" fill-opacity="0.482"/>
-<circle class="token-bg" cx="575.00" cy="200.26" r="9.5"/>
-<text class="token-sm" x="575.00" y="204.26" text-anchor="middle">4</text>
-<text class="hex-label-sm" x="575.00" y="219.46" text-anchor="middle">Cyprus</text>
-<polygon class="r-sea hex-stroke" points="929.85,389.67 929.85,418.37 905.00,432.72 880.15,418.37 880.15,389.67 905.00,375.32" fill-opacity="0.496"/>
-<circle class="token-bg" cx="905.00" cy="402.22" r="9.5"/>
-<text class="token-sm" x="905.00" y="406.22" text-anchor="middle">5</text>
-<text class="hex-label-sm" x="905.00" y="421.42" text-anchor="middle">Vietnam</text>
-<polygon class="r-af hex-stroke" points="179.85,479.67 179.85,508.37 155.00,522.72 130.15,508.37 130.15,479.67 155.00,465.32" fill-opacity="0.496"/>
-<circle class="token-bg" cx="155.00" cy="492.22" r="9.5"/>
-<text class="token-sm" x="155.00" y="496.22" text-anchor="middle">5</text>
-<text class="hex-label-sm" x="155.00" y="511.42" text-anchor="middle">Kenya</text>
-<polygon class="r-nordic hex-stroke" points="250.98,260.54 250.98,303.24 214.00,324.59 177.02,303.24 177.02,260.54 214.00,239.19" fill-opacity="0.508"/>
-<circle class="token-bg" cx="214.00" cy="279.25" r="13"/>
-<text class="token" x="214.00" y="283.25" text-anchor="middle">6</text>
-<text class="hex-label" x="214.00" y="307.41" text-anchor="middle">Iceland</text>
-<polygon class="r-me hex-stroke" points="554.85,213.69 554.85,242.39 530.00,256.74 505.15,242.39 505.15,213.69 530.00,199.34" fill-opacity="0.508"/>
-<circle class="token-bg" cx="530.00" cy="226.24" r="9.5"/>
-<text class="token-sm" x="530.00" y="230.24" text-anchor="middle">6</text>
-<text class="hex-label-sm" x="530.00" y="245.44" text-anchor="middle">Kuwait</text>
-<polygon class="r-sa hex-stroke" points="884.85,133.69 884.85,162.39 860.00,176.74 835.15,162.39 835.15,133.69 860.00,119.34" fill-opacity="0.518"/>
-<circle class="token-bg" cx="860.00" cy="146.24" r="9.5"/>
-<text class="token-sm" x="860.00" y="150.24" text-anchor="middle">7</text>
-<text class="hex-label-sm" x="860.00" y="165.44" text-anchor="middle">Sri Lanka</text>
-<polygon class="r-sa hex-stroke" points="839.85,159.67 839.85,188.37 815.00,202.72 790.15,188.37 790.15,159.67 815.00,145.32" fill-opacity="0.561"/>
-<circle class="token-bg" cx="815.00" cy="172.22" r="9.5"/>
-<text class="token-sm" x="815.00" y="176.22" text-anchor="middle">13</text>
-<text class="hex-label-sm" x="815.00" y="191.42" text-anchor="middle">Pakistan</text>
-<polygon class="r-me hex-stroke" points="599.85,291.63 599.85,320.33 575.00,334.68 550.15,320.33 550.15,291.63 575.00,277.28" fill-opacity="0.571"/>
-<circle class="token-bg" cx="575.00" cy="304.18" r="9.5"/>
-<text class="token-sm" x="575.00" y="308.18" text-anchor="middle">15</text>
-<text class="hex-label-sm" x="575.00" y="323.38" text-anchor="middle">Iran</text>
-<polygon class="r-me hex-stroke" points="644.85,317.61 644.85,346.31 620.00,360.66 595.15,346.31 595.15,317.61 620.00,303.26" fill-opacity="0.580"/>
-<circle class="token-bg" cx="620.00" cy="330.16" r="9.5"/>
-<text class="token-sm" x="620.00" y="334.16" text-anchor="middle">17</text>
-<text class="hex-label-sm" x="620.00" y="349.36" text-anchor="middle">Qatar</text>
-<polygon class="r-me hex-stroke" points="689.85,291.63 689.85,320.33 665.00,334.68 640.15,320.33 640.15,291.63 665.00,277.28" fill-opacity="0.626"/>
-<circle class="token-bg" cx="665.00" cy="304.18" r="9.5"/>
-<text class="token-sm" x="665.00" y="308.18" text-anchor="middle">32</text>
-<text class="hex-label-sm" x="665.00" y="323.38" text-anchor="middle">UAE</text>
-<polygon class="r-me hex-stroke" points="689.85,239.67 689.85,268.37 665.00,282.72 640.15,268.37 640.15,239.67 665.00,225.32" fill-opacity="0.628"/>
-<circle class="token-bg" cx="665.00" cy="252.22" r="9.5"/>
-<text class="token-sm" x="665.00" y="256.22" text-anchor="middle">33</text>
-<text class="hex-label-sm" x="665.00" y="271.42" text-anchor="middle">Egypt</text>
-<polygon class="r-sea hex-stroke" points="884.85,363.69 884.85,392.39 860.00,406.74 835.15,392.39 835.15,363.69 860.00,349.34" fill-opacity="0.650"/>
-<circle class="token-bg" cx="860.00" cy="376.24" r="9.5"/>
-<text class="token-sm" x="860.00" y="380.24" text-anchor="middle">44</text>
-<text class="hex-label-sm" x="860.00" y="395.44" text-anchor="middle">Malaysia</text>
-<polygon class="r-me hex-stroke" points="644.85,213.69 644.85,242.39 620.00,256.74 595.15,242.39 595.15,213.69 620.00,199.34" fill-opacity="0.663"/>
-<circle class="token-bg" cx="620.00" cy="226.24" r="9.5"/>
-<text class="token-sm" x="620.00" y="230.24" text-anchor="middle">53</text>
-<text class="hex-label-sm" x="620.00" y="245.44" text-anchor="middle">Turkey</text>
-<polygon class="r-me hex-stroke" points="599.85,239.67 599.85,268.37 575.00,282.72 550.15,268.37 550.15,239.67 575.00,225.32" fill-opacity="0.665"/>
-<circle class="token-bg" cx="575.00" cy="252.22" r="9.5"/>
-<text class="token-sm" x="575.00" y="256.22" text-anchor="middle">54</text>
-<text class="hex-label-sm" x="575.00" y="271.42" text-anchor="middle">Saudi</text>
-<polygon class="r-sea hex-stroke" points="839.85,389.67 839.85,418.37 815.00,432.72 790.15,418.37 790.15,389.67 815.00,375.32" fill-opacity="0.706"/>
-<circle class="token-bg" cx="815.00" cy="402.22" r="9.5"/>
-<text class="token-sm" x="815.00" y="406.22" text-anchor="middle">94</text>
-<text class="hex-label-sm" x="815.00" y="421.42" text-anchor="middle">Thailand</text>
-<polygon class="r-af hex-stroke" points="224.85,505.65 224.85,534.35 200.00,548.70 175.15,534.35 175.15,505.65 200.00,491.30" fill-opacity="0.706"/>
-<circle class="token-bg" cx="200.00" cy="518.20" r="9.5"/>
-<text class="token-sm" x="200.00" y="522.20" text-anchor="middle">94</text>
-<text class="hex-label-sm" x="200.00" y="537.40" text-anchor="middle">S. Africa</text>
-<polygon class="r-oc hex-stroke" points="539.85,449.67 539.85,478.37 515.00,492.72 490.15,478.37 490.15,449.67 515.00,435.32" fill-opacity="0.709"/>
-<circle class="token-bg" cx="515.00" cy="462.22" r="9.5"/>
-<text class="token-sm" x="515.00" y="466.22" text-anchor="middle">97</text>
-<text class="hex-label-sm" x="515.00" y="481.42" text-anchor="middle">NZ</text>
-<polygon class="r-nordic hex-stroke" points="382.98,260.54 382.98,303.24 346.00,324.59 309.02,303.24 309.02,260.54 346.00,239.19" fill-opacity="0.761"/>
-<circle class="token-bg" cx="346.00" cy="279.25" r="13"/>
-<text class="token" x="346.00" y="283.25" text-anchor="middle">194</text>
-<circle class="pip" cx="340.90" cy="297.75" r="1.2"/>
-<circle class="pip" cx="344.30" cy="297.75" r="1.2"/>
-<circle class="pip" cx="347.70" cy="297.75" r="1.2"/>
-<circle class="pip" cx="351.10" cy="297.75" r="1.2"/>
-<text class="hex-label" x="346.00" y="307.41" text-anchor="middle">Finland</text>
-<polygon class="r-sea hex-stroke" points="884.85,415.65 884.85,444.35 860.00,458.70 835.15,444.35 835.15,415.65 860.00,401.30" fill-opacity="0.784"/>
-<circle class="token-bg" cx="860.00" cy="428.20" r="9.5"/>
-<text class="token-sm" x="860.00" y="432.20" text-anchor="middle">263</text>
-<text class="hex-label-sm" x="860.00" y="447.40" text-anchor="middle">Singapore</text>
-<polygon class="r-nordic hex-stroke" points="316.98,222.44 316.98,265.14 280.00,286.49 243.02,265.14 243.02,222.44 280.00,201.09" fill-opacity="0.805"/>
-<circle class="token-bg" cx="280.00" cy="241.15" r="13"/>
-<text class="token" x="280.00" y="245.15" text-anchor="middle">348</text>
-<circle class="pip" cx="274.90" cy="259.65" r="1.2"/>
-<circle class="pip" cx="278.30" cy="259.65" r="1.2"/>
-<circle class="pip" cx="281.70" cy="259.65" r="1.2"/>
-<circle class="pip" cx="285.10" cy="259.65" r="1.2"/>
-<text class="hex-label" x="280.00" y="269.31" text-anchor="middle">Norway</text>
-<polygon class="r-sa hex-stroke" points="884.85,185.65 884.85,214.35 860.00,228.70 835.15,214.35 835.15,185.65 860.00,171.30" fill-opacity="0.813"/>
-<circle class="token-bg" cx="860.00" cy="198.20" r="9.5"/>
-<text class="token-sm" x="860.00" y="202.20" text-anchor="middle">384</text>
-<text class="hex-label-sm" x="860.00" y="217.40" text-anchor="middle">India</text>
-<polygon class="r-me hex-stroke" points="644.85,265.65 644.85,294.35 620.00,308.70 595.15,294.35 595.15,265.65 620.00,251.30" fill-opacity="0.824"/>
-<circle class="token-bg" cx="620.00" cy="278.20" r="9.5"/>
-<text class="token-sm" x="620.00" y="282.20" text-anchor="middle">443</text>
-<text class="hex-label-sm" x="620.00" y="297.40" text-anchor="middle">Israel</text>
-<polygon class="r-nordic hex-stroke" points="382.98,336.76 382.98,379.46 346.00,400.81 309.02,379.46 309.02,336.76 346.00,315.41" fill-opacity="0.846"/>
-<circle class="token-bg" cx="346.00" cy="355.47" r="13"/>
-<text class="token" x="346.00" y="359.47" text-anchor="middle">597</text>
-<circle class="pip" cx="339.20" cy="373.97" r="1.2"/>
-<circle class="pip" cx="342.60" cy="373.97" r="1.2"/>
-<circle class="pip" cx="346.00" cy="373.97" r="1.2"/>
-<circle class="pip" cx="349.40" cy="373.97" r="1.2"/>
-<circle class="pip" cx="352.80" cy="373.97" r="1.2"/>
-<text class="hex-label" x="346.00" y="383.63" text-anchor="middle">Sweden</text>
-<polygon class="r-nordic hex-stroke" points="316.98,298.65 316.98,341.35 280.00,362.70 243.02,341.35 243.02,298.65 280.00,277.30" fill-opacity="0.882"/>
-<circle class="token-bg" cx="280.00" cy="317.36" r="13"/>
-<text class="token" x="280.00" y="321.36" text-anchor="middle">959</text>
-<circle class="pip" cx="273.20" cy="335.86" r="1.2"/>
-<circle class="pip" cx="276.60" cy="335.86" r="1.2"/>
-<circle class="pip" cx="280.00" cy="335.86" r="1.2"/>
-<circle class="pip" cx="283.40" cy="335.86" r="1.2"/>
-<circle class="pip" cx="286.80" cy="335.86" r="1.2"/>
-<text class="hex-label" x="280.00" y="345.52" text-anchor="middle">Denmark</text>
-<polygon class="r-oc hex-stroke" points="584.85,475.65 584.85,504.35 560.00,518.70 535.15,504.35 535.15,475.65 560.00,461.30" fill-opacity="0.900"/>
-<circle class="token-bg" cx="560.00" cy="488.20" r="9.5"/>
-<text class="token-sm" x="560.00" y="492.20" text-anchor="middle">1209</text>
-<text class="hex-label-sm" x="560.00" y="507.40" text-anchor="middle">Australia</text>
-<text class="foot" x="24" y="704">Hex = listed PXDs from country tables. Roads = Nordic co-authorship. Interactive: status/canvases/ProteomicsCatanBoard.canvas.tsx</text>
+<rect class="bg" width="1697" height="1167" rx="8"/>
+<text class="title" x="24" y="36">SDRF Catan board</text>
+<text class="sub" x="24" y="54">Hex = listed PXDs · grey pizza = To do share · Mercator islands · Nordic co-authorship roads · 2026-12-02</text>
+<polygon class="r-nordic hex-tile" points="29.0,63.0 34.0,66.0 34.0,70.0 29.0,73.0 24.0,70.0 24.0,66.0"/>
+<text class="legend" x="38.0" y="72.0">Nordic</text>
+<polygon class="r-me hex-tile" points="92.8,63.0 97.8,66.0 97.8,70.0 92.8,73.0 87.8,70.0 87.8,66.0"/>
+<text class="legend" x="101.8" y="72.0">Middle East</text>
+<polygon class="r-sa hex-tile" points="188.1,63.0 193.1,66.0 193.1,70.0 188.1,73.0 183.1,70.0 183.1,66.0"/>
+<text class="legend" x="197.1" y="72.0">South Asia</text>
+<polygon class="r-sea hex-tile" points="277.1,63.0 282.1,66.0 282.1,70.0 277.1,73.0 272.1,70.0 272.1,66.0"/>
+<text class="legend" x="286.1" y="72.0">SEA</text>
+<polygon class="r-ca hex-tile" points="322.0,63.0 327.0,66.0 327.0,70.0 322.0,73.0 317.0,70.0 317.0,66.0"/>
+<text class="legend" x="331.0" y="72.0">Central Asia</text>
+<polygon class="r-oc hex-tile" points="423.6,63.0 428.6,66.0 428.6,70.0 423.6,73.0 418.6,70.0 418.6,66.0"/>
+<text class="legend" x="432.6" y="72.0">Oceania</text>
+<polygon class="r-af hex-tile" points="493.7,63.0 498.7,66.0 498.7,70.0 493.7,73.0 488.7,70.0 488.7,66.0"/>
+<text class="legend" x="502.7" y="72.0">Africa</text>
+<polygon class="r-ea hex-tile" points="557.5,63.0 562.5,66.0 562.5,70.0 557.5,73.0 552.5,70.0 552.5,66.0"/>
+<text class="legend" x="566.5" y="72.0">East Asia</text>
+<polygon class="r-sam hex-tile" points="640.2,63.0 645.2,66.0 645.2,70.0 640.2,73.0 635.2,70.0 635.2,66.0"/>
+<text class="legend" x="649.2" y="72.0">South America</text>
+<polygon class="r-cam hex-tile" points="748.1,63.0 753.1,66.0 753.1,70.0 748.1,73.0 743.1,70.0 743.1,66.0"/>
+<text class="legend" x="757.1" y="72.0">Central America</text>
+<polygon class="r-nam hex-tile" points="868.6,63.0 873.6,66.0 873.6,70.0 868.6,73.0 863.6,70.0 863.6,66.0"/>
+<text class="legend" x="877.6" y="72.0">North America</text>
+<polygon class="r-eu hex-tile" points="976.5,63.0 981.5,66.0 981.5,70.0 976.5,73.0 971.5,70.0 971.5,66.0"/>
+<text class="legend" x="985.5" y="72.0">Europe</text>
+<polygon class="r-ru hex-tile" points="1040.3,63.0 1045.3,66.0 1045.3,70.0 1040.3,73.0 1035.3,70.0 1035.3,66.0"/>
+<text class="legend" x="1049.3" y="72.0">Russia</text>
+<path class="todo-arc" d="M 1104.1,68.0 L 1104.1,61.0 A 7,7 0 0,1 1110.1,68.0 Z"/>
+<text class="legend" x="1115.1" y="72.0">To do</text>
+<line class="road" x1="1156.6" y1="71.0" x2="1174.6" y2="71.0" stroke-width="5"/>
+<text class="legend" x="1180.6" y="72.0">road</text>
+<line class="rule" x1="24" y1="86.0" x2="1673" y2="86.0"/>
+<rect class="panel" x="24" y="102.0" width="160" height="150" rx="6"/>
+<text class="stat-v" x="38" y="137.0">67</text>
+<text class="stat-l" x="38" y="154.0">countries</text>
+<text class="stat-v" x="38" y="188.0">21599</text>
+<text class="stat-l" x="38" y="205.0">listed PXDs</text>
+<text class="stat-v" x="38" y="239.0">1142</text>
+<text class="stat-l" x="38" y="256.0">road weight</text>
+<rect class="panel" x="24" y="268.0" width="160" height="130" rx="6"/>
+<text class="legend" x="38" y="290.0" font-weight="600">Strongest roads</text>
+<text class="legend" x="38" y="312.0">DNK–SWE</text>
+<text class="token-sm" x="170" y="312.0" text-anchor="end">643</text>
+<text class="legend" x="38" y="332.0">DNK–NOR</text>
+<text class="token-sm" x="170" y="332.0" text-anchor="end">201</text>
+<text class="legend" x="38" y="352.0">FIN–NOR</text>
+<text class="token-sm" x="170" y="352.0" text-anchor="end">109</text>
+<text class="legend" x="38" y="372.0">FIN–SWE</text>
+<text class="token-sm" x="170" y="372.0" text-anchor="end">77</text>
+<text class="island" x="654.8" y="138.7" text-anchor="middle">Nordic</text>
+<text class="island" x="868.7" y="675.6" text-anchor="middle">Middle East</text>
+<text class="island" x="1247.5" y="664.5" text-anchor="middle">South Asia</text>
+<text class="island" x="1465.1" y="456.1" text-anchor="middle">SEA</text>
+<text class="island" x="1309.1" y="386.9" text-anchor="middle">Central Asia</text>
+<text class="island" x="1604.9" y="918.8" text-anchor="middle">Oceania</text>
+<text class="island" x="518.8" y="587.9" text-anchor="middle">Africa</text>
+<text class="island" x="1455.0" y="150.5" text-anchor="middle">East Asia</text>
+<text class="island" x="353.8" y="840.3" text-anchor="middle">South America</text>
+<text class="island" x="353.8" y="556.4" text-anchor="middle">Central America</text>
+<text class="island" x="353.8" y="138.7" text-anchor="middle">North America</text>
+<text class="island" x="1007.7" y="222.3" text-anchor="middle">Europe</text>
+<text class="island" x="1260.8" y="132.2" text-anchor="middle">Russia</text>
+<defs>
+<clipPath id="clip-sweden"><polygon points="790.77,253.34 790.77,305.67 745.44,331.84 700.12,305.67 700.12,253.34 745.44,227.17"/></clipPath>
+<clipPath id="clip-denmark"><polygon points="700.12,253.34 700.12,305.67 654.79,331.84 609.47,305.67 609.47,253.34 654.79,227.17"/></clipPath>
+<clipPath id="clip-norway"><polygon points="654.79,174.83 654.79,227.17 609.47,253.34 564.14,227.17 564.14,174.83 609.47,148.66"/></clipPath>
+<clipPath id="clip-finland"><polygon points="745.44,174.83 745.44,227.17 700.12,253.34 654.79,227.17 654.79,174.83 700.12,148.66"/></clipPath>
+<clipPath id="clip-iceland"><polygon points="609.47,253.34 609.47,305.67 564.14,331.84 518.81,305.67 518.81,253.34 564.14,227.17"/></clipPath>
+<clipPath id="clip-singapore"><polygon points="1510.45,570.77 1510.45,623.10 1465.13,649.27 1419.80,623.10 1419.80,570.77 1465.13,544.60"/></clipPath>
+<clipPath id="clip-thailand"><polygon points="1419.80,570.77 1419.80,623.10 1374.47,649.27 1329.15,623.10 1329.15,570.77 1374.47,544.60"/></clipPath>
+<clipPath id="clip-malaysia"><polygon points="1465.13,492.26 1465.13,544.60 1419.80,570.77 1374.47,544.60 1374.47,492.26 1419.80,466.09"/></clipPath>
+<clipPath id="clip-vietnam"><polygon points="1555.78,492.26 1555.78,544.60 1510.45,570.77 1465.13,544.60 1465.13,492.26 1510.45,466.09"/></clipPath>
+<clipPath id="clip-philippines"><polygon points="1601.10,570.77 1601.10,623.10 1555.78,649.27 1510.45,623.10 1510.45,570.77 1555.78,544.60"/></clipPath>
+<clipPath id="clip-india"><polygon points="1292.81,779.22 1292.81,831.55 1247.48,857.72 1202.16,831.55 1202.16,779.22 1247.48,753.05"/></clipPath>
+<clipPath id="clip-pakistan"><polygon points="1202.16,779.22 1202.16,831.55 1156.83,857.72 1111.50,831.55 1111.50,779.22 1156.83,753.05"/></clipPath>
+<clipPath id="clip-nepal"><polygon points="1338.13,700.71 1338.13,753.05 1292.81,779.22 1247.48,753.05 1247.48,700.71 1292.81,674.54"/></clipPath>
+<clipPath id="clip-sri_lanka"><polygon points="1247.48,700.71 1247.48,753.05 1202.16,779.22 1156.83,753.05 1156.83,700.71 1202.16,674.54"/></clipPath>
+<clipPath id="clip-israel"><polygon points="914.03,868.82 914.03,921.15 868.70,947.32 823.38,921.15 823.38,868.82 868.70,842.65"/></clipPath>
+<clipPath id="clip-turkey"><polygon points="868.70,790.31 868.70,842.65 823.38,868.82 778.05,842.65 778.05,790.31 823.38,764.14"/></clipPath>
+<clipPath id="clip-saudi_arabia"><polygon points="823.38,868.82 823.38,921.15 778.05,947.32 732.73,921.15 732.73,868.82 778.05,842.65"/></clipPath>
+<clipPath id="clip-egypt"><polygon points="959.36,790.31 959.36,842.65 914.03,868.82 868.70,842.65 868.70,790.31 914.03,764.14"/></clipPath>
+<clipPath id="clip-iran"><polygon points="868.70,947.32 868.70,999.66 823.38,1025.83 778.05,999.66 778.05,947.32 823.38,921.15"/></clipPath>
+<clipPath id="clip-uae"><polygon points="1004.68,868.82 1004.68,921.15 959.36,947.32 914.03,921.15 914.03,868.82 959.36,842.65"/></clipPath>
+<clipPath id="clip-qatar"><polygon points="959.36,947.32 959.36,999.66 914.03,1025.83 868.70,999.66 868.70,947.32 914.03,921.15"/></clipPath>
+<clipPath id="clip-lebanon"><polygon points="823.38,711.80 823.38,764.14 778.05,790.31 732.73,764.14 732.73,711.80 778.05,685.63"/></clipPath>
+<clipPath id="clip-cyprus"><polygon points="778.05,790.31 778.05,842.65 732.73,868.82 687.40,842.65 687.40,790.31 732.73,764.14"/></clipPath>
+<clipPath id="clip-kuwait"><polygon points="732.73,868.82 732.73,921.15 687.40,947.32 642.08,921.15 642.08,868.82 687.40,842.65"/></clipPath>
+<clipPath id="clip-jordan"><polygon points="914.03,711.80 914.03,764.14 868.70,790.31 823.38,764.14 823.38,711.80 868.70,685.63"/></clipPath>
+<clipPath id="clip-kazakhstan"><polygon points="1354.40,423.09 1354.40,475.43 1309.08,501.60 1263.75,475.43 1263.75,423.09 1309.08,396.92"/></clipPath>
+<clipPath id="clip-australia"><polygon points="1650.22,954.94 1650.22,1007.27 1604.90,1033.44 1559.57,1007.27 1559.57,954.94 1604.90,928.77"/></clipPath>
+<clipPath id="clip-new_zealand"><polygon points="1559.57,954.94 1559.57,1007.27 1514.25,1033.44 1468.92,1007.27 1468.92,954.94 1514.25,928.77"/></clipPath>
+<clipPath id="clip-south_africa"><polygon points="564.12,702.60 564.12,754.94 518.80,781.11 473.47,754.94 473.47,702.60 518.80,676.43"/></clipPath>
+<clipPath id="clip-kenya"><polygon points="473.47,702.60 473.47,754.94 428.15,781.11 382.82,754.94 382.82,702.60 428.15,676.43"/></clipPath>
+<clipPath id="clip-nigeria"><polygon points="518.80,624.10 518.80,676.43 473.47,702.60 428.15,676.43 428.15,624.10 473.47,597.93"/></clipPath>
+<clipPath id="clip-uganda"><polygon points="609.45,781.11 609.45,833.45 564.12,859.62 518.80,833.45 518.80,781.11 564.12,754.94"/></clipPath>
+<clipPath id="clip-tunisia"><polygon points="609.45,624.10 609.45,676.43 564.12,702.60 518.80,676.43 518.80,624.10 564.12,597.93"/></clipPath>
+<clipPath id="clip-morocco"><polygon points="654.77,702.60 654.77,754.94 609.45,781.11 564.12,754.94 564.12,702.60 609.45,676.43"/></clipPath>
+<clipPath id="clip-china"><polygon points="1500.28,265.22 1500.28,317.56 1454.95,343.73 1409.63,317.56 1409.63,265.22 1454.95,239.05"/></clipPath>
+<clipPath id="clip-japan"><polygon points="1590.93,265.22 1590.93,317.56 1545.61,343.73 1500.28,317.56 1500.28,265.22 1545.61,239.05"/></clipPath>
+<clipPath id="clip-south_korea"><polygon points="1409.63,265.22 1409.63,317.56 1364.30,343.73 1318.98,317.56 1318.98,265.22 1364.30,239.05"/></clipPath>
+<clipPath id="clip-taiwan"><polygon points="1454.95,186.72 1454.95,239.05 1409.63,265.22 1364.30,239.05 1364.30,186.72 1409.63,160.55"/></clipPath>
+<clipPath id="clip-hong_kong"><polygon points="1545.61,186.72 1545.61,239.05 1500.28,265.22 1454.95,239.05 1454.95,186.72 1500.28,160.55"/></clipPath>
+<clipPath id="clip-mongolia"><polygon points="1545.61,343.73 1545.61,396.07 1500.28,422.24 1454.95,396.07 1454.95,343.73 1500.28,317.56"/></clipPath>
+<clipPath id="clip-brazil"><polygon points="399.08,954.94 399.08,1007.27 353.75,1033.44 308.43,1007.27 308.43,954.94 353.75,928.77"/></clipPath>
+<clipPath id="clip-argentina"><polygon points="353.75,876.43 353.75,928.77 308.43,954.94 263.10,928.77 263.10,876.43 308.43,850.26"/></clipPath>
+<clipPath id="clip-chile"><polygon points="444.41,876.43 444.41,928.77 399.08,954.94 353.75,928.77 353.75,876.43 399.08,850.26"/></clipPath>
+<clipPath id="clip-colombia"><polygon points="444.41,1033.44 444.41,1085.78 399.08,1111.95 353.75,1085.78 353.75,1033.44 399.08,1007.27"/></clipPath>
+<clipPath id="clip-peru"><polygon points="308.43,954.94 308.43,1007.27 263.10,1033.44 217.78,1007.27 217.78,954.94 263.10,928.77"/></clipPath>
+<clipPath id="clip-uruguay"><polygon points="489.73,954.94 489.73,1007.27 444.41,1033.44 399.08,1007.27 399.08,954.94 444.41,928.77"/></clipPath>
+<clipPath id="clip-costa_rica"><polygon points="399.08,592.53 399.08,644.87 353.75,671.04 308.43,644.87 308.43,592.53 353.75,566.36"/></clipPath>
+<clipPath id="clip-usa"><polygon points="399.08,253.34 399.08,305.67 353.75,331.84 308.43,305.67 308.43,253.34 353.75,227.17"/></clipPath>
+<clipPath id="clip-canada"><polygon points="308.43,253.34 308.43,305.67 263.10,331.84 217.78,305.67 217.78,253.34 263.10,227.17"/></clipPath>
+<clipPath id="clip-mexico"><polygon points="353.75,174.83 353.75,227.17 308.43,253.34 263.10,227.17 263.10,174.83 308.43,148.66"/></clipPath>
+<clipPath id="clip-germany"><polygon points="962.42,415.48 962.42,467.81 917.10,493.98 871.77,467.81 871.77,415.48 917.10,389.31"/></clipPath>
+<clipPath id="clip-united_kingdom"><polygon points="1053.07,415.48 1053.07,467.81 1007.75,493.98 962.42,467.81 962.42,415.48 1007.75,389.31"/></clipPath>
+<clipPath id="clip-switzerland"><polygon points="1007.75,336.97 1007.75,389.31 962.42,415.48 917.10,389.31 917.10,336.97 962.42,310.80"/></clipPath>
+<clipPath id="clip-france"><polygon points="1098.40,493.98 1098.40,546.32 1053.07,572.49 1007.75,546.32 1007.75,493.98 1053.07,467.81"/></clipPath>
+<clipPath id="clip-netherlands"><polygon points="1007.75,493.98 1007.75,546.32 962.42,572.49 917.10,546.32 917.10,493.98 962.42,467.81"/></clipPath>
+<clipPath id="clip-spain"><polygon points="1053.07,258.46 1053.07,310.80 1007.75,336.97 962.42,310.80 962.42,258.46 1007.75,232.29"/></clipPath>
+<clipPath id="clip-italy"><polygon points="962.42,258.46 962.42,310.80 917.10,336.97 871.77,310.80 871.77,258.46 917.10,232.29"/></clipPath>
+<clipPath id="clip-austria"><polygon points="1098.40,336.97 1098.40,389.31 1053.07,415.48 1007.75,389.31 1007.75,336.97 1053.07,310.80"/></clipPath>
+<clipPath id="clip-belgium"><polygon points="917.10,336.97 917.10,389.31 871.77,415.48 826.45,389.31 826.45,336.97 871.77,310.80"/></clipPath>
+<clipPath id="clip-ireland"><polygon points="1143.73,258.46 1143.73,310.80 1098.40,336.97 1053.07,310.80 1053.07,258.46 1098.40,232.29"/></clipPath>
+<clipPath id="clip-czechia"><polygon points="1143.73,415.48 1143.73,467.81 1098.40,493.98 1053.07,467.81 1053.07,415.48 1098.40,389.31"/></clipPath>
+<clipPath id="clip-poland"><polygon points="871.77,415.48 871.77,467.81 826.45,493.98 781.12,467.81 781.12,415.48 826.45,389.31"/></clipPath>
+<clipPath id="clip-portugal"><polygon points="1189.05,336.97 1189.05,389.31 1143.73,415.48 1098.40,389.31 1098.40,336.97 1143.73,310.80"/></clipPath>
+<clipPath id="clip-russia"><polygon points="1306.10,168.32 1306.10,220.66 1260.77,246.83 1215.44,220.66 1215.44,168.32 1260.77,142.16"/></clipPath>
+<clipPath id="clip-greece"><polygon points="1234.38,415.48 1234.38,467.81 1189.05,493.98 1143.73,467.81 1143.73,415.48 1189.05,389.31"/></clipPath>
+<clipPath id="clip-hungary"><polygon points="1143.73,572.49 1143.73,624.83 1098.40,650.99 1053.07,624.83 1053.07,572.49 1098.40,546.32"/></clipPath>
+<clipPath id="clip-romania"><polygon points="1189.05,493.98 1189.05,546.32 1143.73,572.49 1098.40,546.32 1098.40,493.98 1143.73,467.81"/></clipPath>
+</defs>
+<polygon class="r-sa hex-tile" points="1338.13,700.71 1338.13,753.05 1292.81,779.22 1247.48,753.05 1247.48,700.71 1292.81,674.54"/>
+<circle class="token-bg" cx="1292.81" cy="719.55" r="14.65"/>
+<text class="token" x="1292.81" y="724.68" text-anchor="middle">1</text>
+<text class="hex-label-sm" x="1292.81" y="754.09" text-anchor="middle">NPL</text>
+<polygon class="r-me hex-tile" points="914.03,711.80 914.03,764.14 868.70,790.31 823.38,764.14 823.38,711.80 868.70,685.63"/>
+<circle class="token-bg" cx="868.70" cy="730.65" r="14.65"/>
+<text class="token" x="868.70" y="735.77" text-anchor="middle">1</text>
+<text class="hex-label-sm" x="868.70" y="765.19" text-anchor="middle">JOR</text>
+<polygon class="r-af hex-tile" points="609.45,781.11 609.45,833.45 564.12,859.62 518.80,833.45 518.80,781.11 564.12,754.94"/>
+<circle class="token-bg" cx="564.12" cy="799.95" r="14.65"/>
+<text class="token" x="564.12" y="805.08" text-anchor="middle">1</text>
+<text class="hex-label-sm" x="564.12" y="834.49" text-anchor="middle">UGA</text>
+<polygon class="r-cam hex-tile" points="399.08,592.53 399.08,644.87 353.75,671.04 308.43,644.87 308.43,592.53 353.75,566.36"/>
+<circle class="token-bg" cx="353.75" cy="611.37" r="14.65"/>
+<text class="token" x="353.75" y="616.50" text-anchor="middle">1</text>
+<text class="hex-label-sm" x="353.75" y="645.91" text-anchor="middle">CRI</text>
+<polygon class="r-me hex-tile" points="823.38,711.80 823.38,764.14 778.05,790.31 732.73,764.14 732.73,711.80 778.05,685.63"/>
+<circle class="token-bg" cx="778.05" cy="730.65" r="14.65"/>
+<text class="token" x="778.05" y="735.77" text-anchor="middle">2</text>
+<text class="hex-label-sm" x="778.05" y="765.19" text-anchor="middle">LBN</text>
+<polygon class="r-ca hex-tile" points="1354.40,423.09 1354.40,475.43 1309.08,501.60 1263.75,475.43 1263.75,423.09 1309.08,396.92"/>
+<circle class="token-bg" cx="1309.08" cy="441.94" r="14.65"/>
+<text class="token" x="1309.08" y="447.06" text-anchor="middle">2</text>
+<text class="hex-label-sm" x="1309.08" y="476.48" text-anchor="middle">KAZ</text>
+<polygon class="r-af hex-tile" points="654.77,702.60 654.77,754.94 609.45,781.11 564.12,754.94 564.12,702.60 609.45,676.43"/>
+<circle class="token-bg" cx="609.45" cy="721.45" r="14.65"/>
+<text class="token" x="609.45" y="726.57" text-anchor="middle">2</text>
+<text class="hex-label-sm" x="609.45" y="755.99" text-anchor="middle">MAR</text>
+<polygon class="r-sea hex-tile" points="1601.10,570.77 1601.10,623.10 1555.78,649.27 1510.45,623.10 1510.45,570.77 1555.78,544.60"/>
+<circle class="token-bg" cx="1555.78" cy="589.61" r="14.65"/>
+<text class="token" x="1555.78" y="594.74" text-anchor="middle">3</text>
+<text class="hex-label-sm" x="1555.78" y="624.15" text-anchor="middle">PHL</text>
+<polygon class="r-af hex-tile" points="518.80,624.10 518.80,676.43 473.47,702.60 428.15,676.43 428.15,624.10 473.47,597.93"/>
+<circle class="token-bg" cx="473.47" cy="642.94" r="14.65"/>
+<text class="token" x="473.47" y="648.07" text-anchor="middle">3</text>
+<text class="hex-label-sm" x="473.47" y="677.48" text-anchor="middle">NGA</text>
+<polygon class="r-af hex-tile" points="609.45,624.10 609.45,676.43 564.12,702.60 518.80,676.43 518.80,624.10 564.12,597.93"/>
+<circle class="token-bg" cx="564.12" cy="642.94" r="14.65"/>
+<text class="token" x="564.12" y="648.07" text-anchor="middle">3</text>
+<text class="hex-label-sm" x="564.12" y="677.48" text-anchor="middle">TUN</text>
+<polygon class="r-me hex-tile" points="778.05,790.31 778.05,842.65 732.73,868.82 687.40,842.65 687.40,790.31 732.73,764.14"/>
+<circle class="token-bg" cx="732.73" cy="809.15" r="14.65"/>
+<text class="token" x="732.73" y="814.28" text-anchor="middle">4</text>
+<text class="hex-label-sm" x="732.73" y="843.69" text-anchor="middle">CYP</text>
+<polygon class="r-sea hex-tile" points="1555.78,492.26 1555.78,544.60 1510.45,570.77 1465.13,544.60 1465.13,492.26 1510.45,466.09"/>
+<circle class="token-bg" cx="1510.45" cy="511.10" r="14.65"/>
+<text class="token" x="1510.45" y="516.23" text-anchor="middle">5</text>
+<text class="hex-label-sm" x="1510.45" y="545.64" text-anchor="middle">VNM</text>
+<polygon class="r-af hex-tile" points="473.47,702.60 473.47,754.94 428.15,781.11 382.82,754.94 382.82,702.60 428.15,676.43"/>
+<circle class="token-bg" cx="428.15" cy="721.45" r="14.65"/>
+<text class="token" x="428.15" y="726.57" text-anchor="middle">5</text>
+<text class="hex-label-sm" x="428.15" y="755.99" text-anchor="middle">KEN</text>
+<polygon class="r-nordic hex-tile" points="609.47,253.34 609.47,305.67 564.14,331.84 518.81,305.67 518.81,253.34 564.14,227.17"/>
+<circle class="token-bg" cx="564.14" cy="272.18" r="14.65"/>
+<text class="token" x="564.14" y="277.31" text-anchor="middle">6</text>
+<text class="hex-label-sm" x="564.14" y="306.72" text-anchor="middle">ISL</text>
+<polygon class="r-me hex-tile" points="732.73,868.82 732.73,921.15 687.40,947.32 642.08,921.15 642.08,868.82 687.40,842.65"/>
+<circle class="token-bg" cx="687.40" cy="887.66" r="14.65"/>
+<text class="token" x="687.40" y="892.79" text-anchor="middle">6</text>
+<text class="hex-label-sm" x="687.40" y="922.20" text-anchor="middle">KWT</text>
+<polygon class="r-sa hex-tile" points="1247.48,700.71 1247.48,753.05 1202.16,779.22 1156.83,753.05 1156.83,700.71 1202.16,674.54"/>
+<circle class="token-bg" cx="1202.16" cy="719.55" r="14.65"/>
+<text class="token" x="1202.16" y="724.68" text-anchor="middle">7</text>
+<text class="hex-label-sm" x="1202.16" y="754.09" text-anchor="middle">LKA</text>
+<polygon class="r-sam hex-tile" points="444.41,1033.44 444.41,1085.78 399.08,1111.95 353.75,1085.78 353.75,1033.44 399.08,1007.27"/>
+<path class="todo-arc" clip-path="url(#clip-colombia)" d="M 399.08,1059.61 L 399.08,1007.27 A 52.34,52.34 0 0,1 444.41,1085.78 Z"><title>COL: 4 To do / 12 listed (33%)</title></path>
+<circle class="token-bg" cx="399.08" cy="1052.28" r="14.65"/>
+<text class="token" x="399.08" y="1057.41" text-anchor="middle">12</text>
+<text class="hex-label-sm" x="399.08" y="1086.83" text-anchor="middle">COL</text>
+<polygon class="r-sa hex-tile" points="1202.16,779.22 1202.16,831.55 1156.83,857.72 1111.50,831.55 1111.50,779.22 1156.83,753.05"/>
+<circle class="token-bg" cx="1156.83" cy="798.06" r="14.65"/>
+<text class="token" x="1156.83" y="803.19" text-anchor="middle">13</text>
+<text class="hex-label-sm" x="1156.83" y="832.60" text-anchor="middle">PAK</text>
+<polygon class="r-me hex-tile" points="868.70,947.32 868.70,999.66 823.38,1025.83 778.05,999.66 778.05,947.32 823.38,921.15"/>
+<circle class="token-bg" cx="823.38" cy="966.16" r="14.65"/>
+<text class="token" x="823.38" y="971.29" text-anchor="middle">15</text>
+<text class="hex-label-sm" x="823.38" y="1000.71" text-anchor="middle">IRN</text>
+<polygon class="r-me hex-tile" points="959.36,947.32 959.36,999.66 914.03,1025.83 868.70,999.66 868.70,947.32 914.03,921.15"/>
+<path class="todo-arc" clip-path="url(#clip-qatar)" d="M 914.03,973.49 L 914.03,921.15 A 52.34,52.34 0 0,1 932.94,924.69 Z"><title>QAT: 1 To do / 17 listed (6%)</title></path>
+<circle class="token-bg" cx="914.03" cy="966.16" r="14.65"/>
+<text class="token" x="914.03" y="971.29" text-anchor="middle">17</text>
+<text class="hex-label-sm" x="914.03" y="1000.71" text-anchor="middle">QAT</text>
+<polygon class="r-ea hex-tile" points="1545.61,343.73 1545.61,396.07 1500.28,422.24 1454.95,396.07 1454.95,343.73 1500.28,317.56"/>
+<circle class="token-bg" cx="1500.28" cy="362.57" r="14.65"/>
+<text class="token" x="1500.28" y="367.70" text-anchor="middle">18</text>
+<text class="hex-label-sm" x="1500.28" y="397.11" text-anchor="middle">MNG</text>
+<polygon class="r-eu hex-tile" points="1143.73,572.49 1143.73,624.83 1098.40,650.99 1053.07,624.83 1053.07,572.49 1098.40,546.32"/>
+<path class="todo-arc" clip-path="url(#clip-hungary)" d="M 1098.40,598.66 L 1098.40,546.32 A 52.34,52.34 0 0,1 1119.25,646.66 Z"><title>HUN: 10 To do / 23 listed (43%)</title></path>
+<circle class="token-bg" cx="1098.40" cy="591.33" r="14.65"/>
+<text class="token" x="1098.40" y="596.46" text-anchor="middle">23</text>
+<text class="hex-label-sm" x="1098.40" y="625.87" text-anchor="middle">HUN</text>
+<polygon class="r-sam hex-tile" points="489.73,954.94 489.73,1007.27 444.41,1033.44 399.08,1007.27 399.08,954.94 444.41,928.77"/>
+<path class="todo-arc" clip-path="url(#clip-uruguay)" d="M 444.41,981.10 L 444.41,928.77 A 52.34,52.34 0 0,1 469.80,1026.87 Z"><title>URY: 13 To do / 31 listed (42%)</title></path>
+<circle class="token-bg" cx="444.41" cy="973.78" r="14.65"/>
+<text class="token" x="444.41" y="978.91" text-anchor="middle">31</text>
+<text class="hex-label-sm" x="444.41" y="1008.32" text-anchor="middle">URY</text>
+<polygon class="r-me hex-tile" points="1004.68,868.82 1004.68,921.15 959.36,947.32 914.03,921.15 914.03,868.82 959.36,842.65"/>
+<path class="todo-arc" clip-path="url(#clip-uae)" d="M 959.36,894.99 L 959.36,842.65 A 52.34,52.34 0 0,1 979.38,846.63 Z"><title>ARE: 2 To do / 32 listed (6%)</title></path>
+<circle class="token-bg" cx="959.36" cy="887.66" r="14.65"/>
+<text class="token" x="959.36" y="892.79" text-anchor="middle">32</text>
+<text class="hex-label-sm" x="959.36" y="922.20" text-anchor="middle">ARE</text>
+<polygon class="r-me hex-tile" points="959.36,790.31 959.36,842.65 914.03,868.82 868.70,842.65 868.70,790.31 914.03,764.14"/>
+<circle class="token-bg" cx="914.03" cy="809.15" r="14.65"/>
+<text class="token" x="914.03" y="814.28" text-anchor="middle">33</text>
+<text class="hex-label-sm" x="914.03" y="843.69" text-anchor="middle">EGY</text>
+<polygon class="r-eu hex-tile" points="1189.05,493.98 1189.05,546.32 1143.73,572.49 1098.40,546.32 1098.40,493.98 1143.73,467.81"/>
+<path class="todo-arc" clip-path="url(#clip-romania)" d="M 1143.73,520.15 L 1143.73,467.81 A 52.34,52.34 0 0,1 1158.47,570.37 Z"><title>ROU: 15 To do / 33 listed (45%)</title></path>
+<circle class="token-bg" cx="1143.73" cy="512.82" r="14.65"/>
+<text class="token" x="1143.73" y="517.95" text-anchor="middle">33</text>
+<text class="hex-label-sm" x="1143.73" y="547.37" text-anchor="middle">ROU</text>
+<polygon class="r-sea hex-tile" points="1465.13,492.26 1465.13,544.60 1419.80,570.77 1374.47,544.60 1374.47,492.26 1419.80,466.09"/>
+<path class="todo-arc" clip-path="url(#clip-malaysia)" d="M 1419.80,518.43 L 1419.80,466.09 A 52.34,52.34 0 0,1 1434.55,468.21 Z"><title>MYS: 2 To do / 44 listed (5%)</title></path>
+<circle class="token-bg" cx="1419.80" cy="511.10" r="14.65"/>
+<text class="token" x="1419.80" y="516.23" text-anchor="middle">44</text>
+<text class="hex-label-sm" x="1419.80" y="545.64" text-anchor="middle">MYS</text>
+<polygon class="r-me hex-tile" points="868.70,790.31 868.70,842.65 823.38,868.82 778.05,842.65 778.05,790.31 823.38,764.14"/>
+<path class="todo-arc" clip-path="url(#clip-turkey)" d="M 823.38,816.48 L 823.38,764.14 A 52.34,52.34 0 0,1 869.21,791.21 Z"><title>TUR: 9 To do / 53 listed (17%)</title></path>
+<circle class="token-bg" cx="823.38" cy="809.15" r="14.65"/>
+<text class="token" x="823.38" y="814.28" text-anchor="middle">53</text>
+<text class="hex-label-sm" x="823.38" y="843.69" text-anchor="middle">TUR</text>
+<polygon class="r-me hex-tile" points="823.38,868.82 823.38,921.15 778.05,947.32 732.73,921.15 732.73,868.82 778.05,842.65"/>
+<path class="todo-arc" clip-path="url(#clip-saudi_arabia)" d="M 778.05,894.99 L 778.05,842.65 A 52.34,52.34 0 1,1 749.29,938.71 Z"><title>SAU: 32 To do / 54 listed (59%)</title></path>
+<circle class="token-bg" cx="778.05" cy="887.66" r="14.65"/>
+<text class="token" x="778.05" y="892.79" text-anchor="middle">54</text>
+<text class="hex-label-sm" x="778.05" y="922.20" text-anchor="middle">SAU</text>
+<polygon class="r-sam hex-tile" points="444.41,876.43 444.41,928.77 399.08,954.94 353.75,928.77 353.75,876.43 399.08,850.26"/>
+<path class="todo-arc" clip-path="url(#clip-chile)" d="M 399.08,902.60 L 399.08,850.26 A 52.34,52.34 0 1,1 350.14,921.16 Z"><title>CHL: 45 To do / 65 listed (69%)</title></path>
+<circle class="token-bg" cx="399.08" cy="895.27" r="14.65"/>
+<text class="token" x="399.08" y="900.40" text-anchor="middle">65</text>
+<text class="hex-label-sm" x="399.08" y="929.81" text-anchor="middle">CHL</text>
+<polygon class="r-sam hex-tile" points="353.75,876.43 353.75,928.77 308.43,954.94 263.10,928.77 263.10,876.43 308.43,850.26"/>
+<path class="todo-arc" clip-path="url(#clip-argentina)" d="M 308.43,902.60 L 308.43,850.26 A 52.34,52.34 0 0,1 355.28,925.93 Z"><title>ARG: 22 To do / 68 listed (32%)</title></path>
+<circle class="token-bg" cx="308.43" cy="895.27" r="14.65"/>
+<text class="token" x="308.43" y="900.40" text-anchor="middle">68</text>
+<text class="hex-label-sm" x="308.43" y="929.81" text-anchor="middle">ARG</text>
+<polygon class="r-sea hex-tile" points="1419.80,570.77 1419.80,623.10 1374.47,649.27 1329.15,623.10 1329.15,570.77 1374.47,544.60"/>
+<path class="todo-arc" clip-path="url(#clip-thailand)" d="M 1374.47,596.94 L 1374.47,544.60 A 52.34,52.34 0 0,1 1406.91,555.86 Z"><title>THA: 10 To do / 94 listed (11%)</title></path>
+<circle class="token-bg" cx="1374.47" cy="589.61" r="14.65"/>
+<text class="token" x="1374.47" y="594.74" text-anchor="middle">94</text>
+<text class="hex-label-sm" x="1374.47" y="624.15" text-anchor="middle">THA</text>
+<polygon class="r-af hex-tile" points="564.12,702.60 564.12,754.94 518.80,781.11 473.47,754.94 473.47,702.60 518.80,676.43"/>
+<path class="todo-arc" clip-path="url(#clip-south_africa)" d="M 518.80,728.77 L 518.80,676.43 A 52.34,52.34 0 0,1 545.47,773.80 Z"><title>ZAF: 39 To do / 94 listed (41%)</title></path>
+<circle class="token-bg" cx="518.80" cy="721.45" r="14.65"/>
+<text class="token" x="518.80" y="726.57" text-anchor="middle">94</text>
+<text class="hex-label-sm" x="518.80" y="755.99" text-anchor="middle">ZAF</text>
+<polygon class="r-oc hex-tile" points="1559.57,954.94 1559.57,1007.27 1514.25,1033.44 1468.92,1007.27 1468.92,954.94 1514.25,928.77"/>
+<path class="todo-arc" clip-path="url(#clip-new_zealand)" d="M 1514.25,981.10 L 1514.25,928.77 A 52.34,52.34 0 0,1 1550.95,943.80 Z"><title>NZL: 12 To do / 97 listed (12%)</title></path>
+<circle class="token-bg" cx="1514.25" cy="973.78" r="14.65"/>
+<text class="token" x="1514.25" y="978.91" text-anchor="middle">97</text>
+<text class="hex-label-sm" x="1514.25" y="1008.32" text-anchor="middle">NZL</text>
+<polygon class="r-nam hex-tile" points="353.75,174.83 353.75,227.17 308.43,253.34 263.10,227.17 263.10,174.83 308.43,148.66"/>
+<path class="todo-arc" clip-path="url(#clip-mexico)" d="M 308.43,201.00 L 308.43,148.66 A 52.34,52.34 0 1,1 288.79,249.51 Z"><title>MEX: 55 To do / 98 listed (56%)</title></path>
+<circle class="token-bg" cx="308.43" cy="193.67" r="14.65"/>
+<text class="token" x="308.43" y="198.80" text-anchor="middle">98</text>
+<text class="hex-label-sm" x="308.43" y="228.21" text-anchor="middle">MEX</text>
+<polygon class="r-sam hex-tile" points="308.43,954.94 308.43,1007.27 263.10,1033.44 217.78,1007.27 217.78,954.94 263.10,928.77"/>
+<path class="todo-arc" clip-path="url(#clip-peru)" d="M 263.10,981.10 L 263.10,928.77 A 52.34,52.34 0 0,1 304.15,1013.58 Z"><title>PER: 41 To do / 115 listed (36%)</title></path>
+<circle class="token-bg" cx="263.10" cy="973.78" r="14.65"/>
+<text class="token" x="263.10" y="978.91" text-anchor="middle">115</text>
+<text class="hex-label-sm" x="263.10" y="1008.32" text-anchor="middle">PER</text>
+<polygon class="r-eu hex-tile" points="1234.38,415.48 1234.38,467.81 1189.05,493.98 1143.73,467.81 1143.73,415.48 1189.05,389.31"/>
+<path class="todo-arc" clip-path="url(#clip-greece)" d="M 1189.05,441.64 L 1189.05,389.31 A 52.34,52.34 0 0,1 1220.13,483.76 Z"><title>GRC: 67 To do / 168 listed (40%)</title></path>
+<circle class="token-bg" cx="1189.05" cy="434.32" r="14.65"/>
+<text class="token" x="1189.05" y="439.45" text-anchor="middle">168</text>
+<text class="hex-label-sm" x="1189.05" y="468.86" text-anchor="middle">GRC</text>
+<polygon class="r-ea hex-tile" points="1590.93,265.22 1590.93,317.56 1545.61,343.73 1500.28,317.56 1500.28,265.22 1545.61,239.05"/>
+<path class="todo-arc" clip-path="url(#clip-japan)" d="M 1545.61,291.39 L 1545.61,239.05 A 52.34,52.34 0 0,1 1586.75,323.73 Z"><title>JPN: 68 To do / 191 listed (36%)</title></path>
+<circle class="token-bg" cx="1545.61" cy="284.06" r="14.65"/>
+<text class="token" x="1545.61" y="289.19" text-anchor="middle">191</text>
+<text class="hex-label-sm" x="1545.61" y="318.61" text-anchor="middle">JPN</text>
+<polygon class="r-nordic hex-tile" points="745.44,174.83 745.44,227.17 700.12,253.34 654.79,227.17 654.79,174.83 700.12,148.66"/>
+<circle class="token-bg" cx="700.12" cy="193.67" r="14.65"/>
+<text class="token" x="700.12" y="198.80" text-anchor="middle">194</text>
+<text class="hex-label-sm" x="700.12" y="228.21" text-anchor="middle">FIN</text>
+<polygon class="r-ea hex-tile" points="1545.61,186.72 1545.61,239.05 1500.28,265.22 1454.95,239.05 1454.95,186.72 1500.28,160.55"/>
+<path class="todo-arc" clip-path="url(#clip-hong_kong)" d="M 1500.28,212.89 L 1500.28,160.55 A 52.34,52.34 0 1,1 1481.64,261.79 Z"><title>HKG: 130 To do / 233 listed (56%)</title></path>
+<circle class="token-bg" cx="1500.28" cy="205.56" r="14.65"/>
+<text class="token" x="1500.28" y="210.69" text-anchor="middle">233</text>
+<text class="hex-label-sm" x="1500.28" y="240.10" text-anchor="middle">HKG</text>
+<polygon class="r-eu hex-tile" points="1189.05,336.97 1189.05,389.31 1143.73,415.48 1098.40,389.31 1098.40,336.97 1143.73,310.80"/>
+<path class="todo-arc" clip-path="url(#clip-portugal)" d="M 1143.73,363.14 L 1143.73,310.80 A 52.34,52.34 0 0,1 1154.06,414.44 Z"><title>PRT: 111 To do / 237 listed (47%)</title></path>
+<circle class="token-bg" cx="1143.73" cy="355.81" r="14.65"/>
+<text class="token" x="1143.73" y="360.94" text-anchor="middle">237</text>
+<text class="hex-label-sm" x="1143.73" y="390.35" text-anchor="middle">PRT</text>
+<polygon class="r-eu hex-tile" points="1143.73,258.46 1143.73,310.80 1098.40,336.97 1053.07,310.80 1053.07,258.46 1098.40,232.29"/>
+<path class="todo-arc" clip-path="url(#clip-ireland)" d="M 1098.40,284.63 L 1098.40,232.29 A 52.34,52.34 0 1,1 1095.20,336.87 Z"><title>IRL: 131 To do / 257 listed (51%)</title></path>
+<circle class="token-bg" cx="1098.40" cy="277.30" r="14.65"/>
+<text class="token" x="1098.40" y="282.43" text-anchor="middle">257</text>
+<text class="hex-label-sm" x="1098.40" y="311.85" text-anchor="middle">IRL</text>
+<polygon class="r-sea hex-tile" points="1510.45,570.77 1510.45,623.10 1465.13,649.27 1419.80,623.10 1419.80,570.77 1465.13,544.60"/>
+<path class="todo-arc" clip-path="url(#clip-singapore)" d="M 1465.13,596.94 L 1465.13,544.60 A 52.34,52.34 0 0,1 1513.57,616.75 Z"><title>SGP: 82 To do / 263 listed (31%)</title></path>
+<circle class="token-bg" cx="1465.13" cy="589.61" r="14.65"/>
+<text class="token" x="1465.13" y="594.74" text-anchor="middle">263</text>
+<text class="hex-label-sm" x="1465.13" y="624.15" text-anchor="middle">SGP</text>
+<polygon class="r-eu hex-tile" points="1053.07,258.46 1053.07,310.80 1007.75,336.97 962.42,310.80 962.42,258.46 1007.75,232.29"/>
+<path class="todo-arc" clip-path="url(#clip-spain)" d="M 1007.75,284.63 L 1007.75,232.29 A 52.34,52.34 0 0,1 1007.75,336.97 Z"><title>ESP: 135 To do / 270 listed (50%)</title></path>
+<circle class="token-bg" cx="1007.75" cy="277.30" r="14.65"/>
+<text class="token" x="1007.75" y="282.43" text-anchor="middle">270</text>
+<text class="hex-label-sm" x="1007.75" y="311.85" text-anchor="middle">ESP</text>
+<polygon class="r-ru hex-tile" points="1306.10,168.32 1306.10,220.66 1260.77,246.83 1215.44,220.66 1215.44,168.32 1260.77,142.16"/>
+<path class="todo-arc" clip-path="url(#clip-russia)" d="M 1260.77,194.49 L 1260.77,142.16 A 52.34,52.34 0 0,1 1272.58,245.48 Z"><title>RUS: 128 To do / 276 listed (46%)</title></path>
+<circle class="token-bg" cx="1260.77" cy="187.17" r="14.65"/>
+<text class="token" x="1260.77" y="192.30" text-anchor="middle">276</text>
+<text class="hex-label-sm" x="1260.77" y="221.71" text-anchor="middle">RUS</text>
+<polygon class="r-ea hex-tile" points="1454.95,186.72 1454.95,239.05 1409.63,265.22 1364.30,239.05 1364.30,186.72 1409.63,160.55"/>
+<path class="todo-arc" clip-path="url(#clip-taiwan)" d="M 1409.63,212.89 L 1409.63,160.55 A 52.34,52.34 0 0,1 1452.62,242.73 Z"><title>TWN: 96 To do / 277 listed (35%)</title></path>
+<circle class="token-bg" cx="1409.63" cy="205.56" r="14.65"/>
+<text class="token" x="1409.63" y="210.69" text-anchor="middle">277</text>
+<text class="hex-label-sm" x="1409.63" y="240.10" text-anchor="middle">TWN</text>
+<polygon class="r-eu hex-tile" points="962.42,258.46 962.42,310.80 917.10,336.97 871.77,310.80 871.77,258.46 917.10,232.29"/>
+<path class="todo-arc" clip-path="url(#clip-italy)" d="M 917.10,284.63 L 917.10,232.29 A 52.34,52.34 0 0,1 933.98,334.17 Z"><title>ITA: 137 To do / 306 listed (45%)</title></path>
+<circle class="token-bg" cx="917.10" cy="277.30" r="14.65"/>
+<text class="token" x="917.10" y="282.43" text-anchor="middle">306</text>
+<text class="hex-label-sm" x="917.10" y="311.85" text-anchor="middle">ITA</text>
+<polygon class="r-nordic hex-tile" points="654.79,174.83 654.79,227.17 609.47,253.34 564.14,227.17 564.14,174.83 609.47,148.66"/>
+<circle class="token-bg" cx="609.47" cy="193.67" r="14.65"/>
+<text class="token" x="609.47" y="198.80" text-anchor="middle">348</text>
+<text class="hex-label-sm" x="609.47" y="228.21" text-anchor="middle">NOR</text>
+<polygon class="r-sa hex-tile" points="1292.81,779.22 1292.81,831.55 1247.48,857.72 1202.16,831.55 1202.16,779.22 1247.48,753.05"/>
+<path class="todo-arc" clip-path="url(#clip-india)" d="M 1247.48,805.38 L 1247.48,753.05 A 52.34,52.34 0 0,1 1273.65,850.71 Z"><title>IND: 160 To do / 384 listed (42%)</title></path>
+<circle class="token-bg" cx="1247.48" cy="798.06" r="14.65"/>
+<text class="token" x="1247.48" y="803.19" text-anchor="middle">384</text>
+<text class="hex-label-sm" x="1247.48" y="832.60" text-anchor="middle">IND</text>
+<polygon class="r-eu hex-tile" points="917.10,336.97 917.10,389.31 871.77,415.48 826.45,389.31 826.45,336.97 871.77,310.80"/>
+<path class="todo-arc" clip-path="url(#clip-belgium)" d="M 871.77,363.14 L 871.77,310.80 A 52.34,52.34 0 0,1 880.73,414.70 Z"><title>BEL: 190 To do / 402 listed (47%)</title></path>
+<circle class="token-bg" cx="871.77" cy="355.81" r="14.65"/>
+<text class="token" x="871.77" y="360.94" text-anchor="middle">402</text>
+<text class="hex-label-sm" x="871.77" y="390.35" text-anchor="middle">BEL</text>
+<polygon class="r-eu hex-tile" points="871.77,415.48 871.77,467.81 826.45,493.98 781.12,467.81 781.12,415.48 826.45,389.31"/>
+<path class="todo-arc" clip-path="url(#clip-poland)" d="M 826.45,441.64 L 826.45,389.31 A 52.34,52.34 0 1,1 821.18,493.72 Z"><title>POL: 209 To do / 405 listed (52%)</title></path>
+<circle class="token-bg" cx="826.45" cy="434.32" r="14.65"/>
+<text class="token" x="826.45" y="439.45" text-anchor="middle">405</text>
+<text class="hex-label-sm" x="826.45" y="468.86" text-anchor="middle">POL</text>
+<polygon class="r-me hex-tile" points="914.03,868.82 914.03,921.15 868.70,947.32 823.38,921.15 823.38,868.82 868.70,842.65"/>
+<path class="todo-arc" clip-path="url(#clip-israel)" d="M 868.70,894.99 L 868.70,842.65 A 52.34,52.34 0 0,1 904.71,932.96 Z"><title>ISR: 168 To do / 443 listed (38%)</title></path>
+<circle class="token-bg" cx="868.70" cy="887.66" r="14.65"/>
+<text class="token" x="868.70" y="892.79" text-anchor="middle">443</text>
+<text class="hex-label-sm" x="868.70" y="922.20" text-anchor="middle">ISR</text>
+<polygon class="r-ea hex-tile" points="1409.63,265.22 1409.63,317.56 1364.30,343.73 1318.98,317.56 1318.98,265.22 1364.30,239.05"/>
+<path class="todo-arc" clip-path="url(#clip-south_korea)" d="M 1364.30,291.39 L 1364.30,239.05 A 52.34,52.34 0 0,1 1386.63,338.73 Z"><title>KOR: 239 To do / 556 listed (43%)</title></path>
+<circle class="token-bg" cx="1364.30" cy="284.06" r="14.65"/>
+<text class="token" x="1364.30" y="289.19" text-anchor="middle">556</text>
+<text class="hex-label-sm" x="1364.30" y="318.61" text-anchor="middle">KOR</text>
+<polygon class="r-eu hex-tile" points="1007.75,493.98 1007.75,546.32 962.42,572.49 917.10,546.32 917.10,493.98 962.42,467.81"/>
+<path class="todo-arc" clip-path="url(#clip-netherlands)" d="M 962.42,520.15 L 962.42,467.81 A 52.34,52.34 0 0,1 967.36,572.25 Z"><title>NLD: 274 To do / 565 listed (48%)</title></path>
+<circle class="token-bg" cx="962.42" cy="512.82" r="14.65"/>
+<text class="token" x="962.42" y="517.95" text-anchor="middle">565</text>
+<text class="hex-label-sm" x="962.42" y="547.37" text-anchor="middle">NLD</text>
+<polygon class="r-eu hex-tile" points="1098.40,493.98 1098.40,546.32 1053.07,572.49 1007.75,546.32 1007.75,493.98 1053.07,467.81"/>
+<path class="todo-arc" clip-path="url(#clip-france)" d="M 1053.07,520.15 L 1053.07,467.81 A 52.34,52.34 0 1,1 1042.99,571.51 Z"><title>FRA: 301 To do / 567 listed (53%)</title></path>
+<circle class="token-bg" cx="1053.07" cy="512.82" r="14.65"/>
+<text class="token" x="1053.07" y="517.95" text-anchor="middle">567</text>
+<text class="hex-label-sm" x="1053.07" y="547.37" text-anchor="middle">FRA</text>
+<polygon class="r-eu hex-tile" points="1143.73,415.48 1143.73,467.81 1098.40,493.98 1053.07,467.81 1053.07,415.48 1098.40,389.31"/>
+<path class="todo-arc" clip-path="url(#clip-czechia)" d="M 1098.40,441.64 L 1098.40,389.31 A 52.34,52.34 0 1,1 1088.05,492.95 Z"><title>CZE: 302 To do / 568 listed (53%)</title></path>
+<circle class="token-bg" cx="1098.40" cy="434.32" r="14.65"/>
+<text class="token" x="1098.40" y="439.45" text-anchor="middle">568</text>
+<text class="hex-label-sm" x="1098.40" y="468.86" text-anchor="middle">CZE</text>
+<polygon class="r-nordic hex-tile" points="790.77,253.34 790.77,305.67 745.44,331.84 700.12,305.67 700.12,253.34 745.44,227.17"/>
+<circle class="token-bg" cx="745.44" cy="272.18" r="14.65"/>
+<text class="token" x="745.44" y="277.31" text-anchor="middle">597</text>
+<text class="hex-label-sm" x="745.44" y="306.72" text-anchor="middle">SWE</text>
+<polygon class="r-eu hex-tile" points="1098.40,336.97 1098.40,389.31 1053.07,415.48 1007.75,389.31 1007.75,336.97 1053.07,310.80"/>
+<path class="todo-arc" clip-path="url(#clip-austria)" d="M 1053.07,363.14 L 1053.07,310.80 A 52.34,52.34 0 0,1 1068.31,413.21 Z"><title>AUT: 289 To do / 638 listed (45%)</title></path>
+<circle class="token-bg" cx="1053.07" cy="355.81" r="14.65"/>
+<text class="token" x="1053.07" y="360.94" text-anchor="middle">638</text>
+<text class="hex-label-sm" x="1053.07" y="390.35" text-anchor="middle">AUT</text>
+<polygon class="r-nam hex-tile" points="308.43,253.34 308.43,305.67 263.10,331.84 217.78,305.67 217.78,253.34 263.10,227.17"/>
+<path class="todo-arc" clip-path="url(#clip-canada)" d="M 263.10,279.51 L 263.10,227.17 A 52.34,52.34 0 0,1 291.14,323.70 Z"><title>CAN: 262 To do / 639 listed (41%)</title></path>
+<circle class="token-bg" cx="263.10" cy="272.18" r="14.65"/>
+<text class="token" x="263.10" y="277.31" text-anchor="middle">639</text>
+<text class="hex-label-sm" x="263.10" y="306.72" text-anchor="middle">CAN</text>
+<polygon class="r-eu hex-tile" points="1007.75,336.97 1007.75,389.31 962.42,415.48 917.10,389.31 917.10,336.97 962.42,310.80"/>
+<path class="todo-arc" clip-path="url(#clip-switzerland)" d="M 962.42,363.14 L 962.42,310.80 A 52.34,52.34 0 0,1 985.01,410.35 Z"><title>CHE: 308 To do / 718 listed (43%)</title></path>
+<circle class="token-bg" cx="962.42" cy="355.81" r="14.65"/>
+<text class="token" x="962.42" y="360.94" text-anchor="middle">718</text>
+<text class="hex-label-sm" x="962.42" y="390.35" text-anchor="middle">CHE</text>
+<polygon class="r-sam hex-tile" points="399.08,954.94 399.08,1007.27 353.75,1033.44 308.43,1007.27 308.43,954.94 353.75,928.77"/>
+<path class="todo-arc" clip-path="url(#clip-brazil)" d="M 353.75,981.10 L 353.75,928.77 A 52.34,52.34 0 1,1 344.88,1032.68 Z"><title>BRA: 379 To do / 719 listed (53%)</title></path>
+<circle class="token-bg" cx="353.75" cy="973.78" r="14.65"/>
+<text class="token" x="353.75" y="978.91" text-anchor="middle">719</text>
+<text class="hex-label-sm" x="353.75" y="1008.32" text-anchor="middle">BRA</text>
+<polygon class="r-nordic hex-tile" points="700.12,253.34 700.12,305.67 654.79,331.84 609.47,305.67 609.47,253.34 654.79,227.17"/>
+<path class="todo-arc" clip-path="url(#clip-denmark)" d="M 654.79,279.51 L 654.79,227.17 A 52.34,52.34 0 0,1 655.82,227.18 Z"><title>DNK: 3 To do / 959 listed (0%)</title></path>
+<circle class="token-bg" cx="654.79" cy="272.18" r="14.65"/>
+<text class="token" x="654.79" y="277.31" text-anchor="middle">959</text>
+<text class="hex-label-sm" x="654.79" y="306.72" text-anchor="middle">DNK</text>
+<polygon class="r-oc hex-tile" points="1650.22,954.94 1650.22,1007.27 1604.90,1033.44 1559.57,1007.27 1559.57,954.94 1604.90,928.77"/>
+<path class="todo-arc" clip-path="url(#clip-australia)" d="M 1604.90,981.10 L 1604.90,928.77 A 52.34,52.34 0 0,1 1611.81,1032.98 Z"><title>AUS: 579 To do / 1209 listed (48%)</title></path>
+<circle class="token-bg" cx="1604.90" cy="973.78" r="14.65"/>
+<text class="token" x="1604.90" y="978.91" text-anchor="middle">1209</text>
+<text class="hex-label-sm" x="1604.90" y="1008.32" text-anchor="middle">AUS</text>
+<polygon class="r-ea hex-tile" points="1500.28,265.22 1500.28,317.56 1454.95,343.73 1409.63,317.56 1409.63,265.22 1454.95,239.05"/>
+<path class="todo-arc" clip-path="url(#clip-china)" d="M 1454.95,291.39 L 1454.95,239.05 A 52.34,52.34 0 0,1 1480.71,336.96 Z"><title>CHN: 646 To do / 1545 listed (42%)</title></path>
+<circle class="token-bg" cx="1454.95" cy="284.06" r="14.65"/>
+<text class="token" x="1454.95" y="289.19" text-anchor="middle">1545</text>
+<text class="hex-label-sm" x="1454.95" y="318.61" text-anchor="middle">CHN</text>
+<polygon class="r-eu hex-tile" points="962.42,415.48 962.42,467.81 917.10,493.98 871.77,467.81 871.77,415.48 917.10,389.31"/>
+<path class="todo-arc" clip-path="url(#clip-germany)" d="M 917.10,441.64 L 917.10,389.31 A 52.34,52.34 0 0,1 931.60,491.93 Z"><title>DEU: 851 To do / 1869 listed (46%)</title></path>
+<circle class="token-bg" cx="917.10" cy="434.32" r="14.65"/>
+<text class="token" x="917.10" y="439.45" text-anchor="middle">1869</text>
+<text class="hex-label-sm" x="917.10" y="468.86" text-anchor="middle">DEU</text>
+<polygon class="r-eu hex-tile" points="1053.07,415.48 1053.07,467.81 1007.75,493.98 962.42,467.81 962.42,415.48 1007.75,389.31"/>
+<path class="todo-arc" clip-path="url(#clip-united_kingdom)" d="M 1007.75,441.64 L 1007.75,389.31 A 52.34,52.34 0 0,1 1024.16,491.34 Z"><title>GBR: 947 To do / 2108 listed (45%)</title></path>
+<circle class="token-bg" cx="1007.75" cy="434.32" r="14.65"/>
+<text class="token" x="1007.75" y="439.45" text-anchor="middle">2108</text>
+<text class="hex-label-sm" x="1007.75" y="468.86" text-anchor="middle">GBR</text>
+<polygon class="r-nam hex-tile" points="399.08,253.34 399.08,305.67 353.75,331.84 308.43,305.67 308.43,253.34 353.75,227.17"/>
+<path class="todo-arc" clip-path="url(#clip-usa)" d="M 353.75,279.51 L 353.75,227.17 A 52.34,52.34 0 0,1 364.63,330.70 Z"><title>USA: 1226 To do / 2627 listed (47%)</title></path>
+<circle class="token-bg" cx="353.75" cy="272.18" r="14.65"/>
+<text class="token" x="353.75" y="277.31" text-anchor="middle">2627</text>
+<text class="hex-label-sm" x="353.75" y="306.72" text-anchor="middle">USA</text>
+<line class="road-bed" x1="700.12" y1="257.52" x2="700.12" y2="301.49" stroke-width="22.5"/>
+<line class="road" x1="700.12" y1="257.52" x2="700.12" y2="301.49" stroke-width="18.5"/>
+<circle class="road-pip" cx="700.12" cy="279.51" r="8.5"/>
+<text class="road-num" x="700.12" y="282.71" text-anchor="middle">643</text>
+<line class="road-bed" x1="613.09" y1="251.24" x2="651.17" y2="229.26" stroke-width="13.6"/>
+<line class="road" x1="613.09" y1="251.24" x2="651.17" y2="229.26" stroke-width="9.6"/>
+<circle class="road-pip" cx="632.13" cy="240.25" r="8.5"/>
+<text class="road-num" x="632.13" y="243.45" text-anchor="middle">201</text>
+<line class="road-bed" x1="654.79" y1="222.98" x2="654.79" y2="179.02" stroke-width="11.7"/>
+<line class="road" x1="654.79" y1="222.98" x2="654.79" y2="179.02" stroke-width="7.7"/>
+<circle class="road-pip" cx="654.79" cy="201.00" r="8.5"/>
+<text class="road-num" x="654.79" y="204.20" text-anchor="middle">109</text>
+<line class="road-bed" x1="741.82" y1="229.26" x2="703.74" y2="251.24" stroke-width="11.1"/>
+<line class="road" x1="741.82" y1="229.26" x2="703.74" y2="251.24" stroke-width="7.1"/>
+<circle class="road-pip" cx="722.78" cy="240.25" r="8.5"/>
+<text class="road-num" x="722.78" y="243.45" text-anchor="middle">77</text>
+<line class="road-bed" x1="688.45" y1="221.22" x2="666.46" y2="259.29" stroke-width="10.9"/>
+<line class="road" x1="688.45" y1="221.22" x2="666.46" y2="259.29" stroke-width="6.9"/>
+<circle class="road-pip" cx="677.45" cy="240.25" r="8.5"/>
+<text class="road-num" x="677.45" y="243.45" text-anchor="middle">70</text>
+<line class="road-bed" x1="658.42" y1="229.26" x2="696.49" y2="251.24" stroke-width="10.3"/>
+<line class="road" x1="658.42" y1="229.26" x2="696.49" y2="251.24" stroke-width="6.3"/>
+<circle class="road-pip" cx="690.44" cy="247.75" r="8.5"/>
+<text class="road-num" x="690.44" y="250.95" text-anchor="middle">42</text>
+<text class="foot" x="24" y="1151">Hex colour = region · grey pizza = To do / listed. Roads = Nordic co-authorship. Interactive: status/canvases/ProteomicsCatanBoard.canvas.tsx</text>
 </svg>

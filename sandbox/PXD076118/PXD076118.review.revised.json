@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD076118/PXD076118.sdrf.tsv",
+  "artifact_sha256": "684f8f0aac5e846a2a4df9bbe6a82cbf0c1ad283baacee63374ce95f70e51e51",
+  "verdict": "FAIL",
+  "summary": "The revised SDRF passes the official cache-only ms-proteomics validator and maps every deposited raw file, but it still omits Lys-C from the documented digest and asserts that the QC material was pooled without supporting evidence. The live sdrf-tools ontology check could not finish because DNS resolution was unavailable.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; reviewed the artifact, accession-scoped PRIDE records, publication, and specification"
+  },
+  "evidence_manifest": "sandbox/PXD076118/PXD076118.evidence.json",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "scratchpad/PXD076118/project.json",
+      "identity_checked": "accession=PXD076118; reference DOI 10.3389/fmicb.2026.1770401"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "scratchpad/PXD076118/files.json",
+      "identity_checked": "all 50 records have projectAccessions=[PXD076118]"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2026.1770401/full",
+      "identity_checked": "title and DOI agree with PRIDE project reference"
+    }
+  ],
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "The declared ms-proteomics v1.1.0 template is a usable-alone technology template; 21 columns and 25 uniformly shaped data rows have unique assay names and file names. sdrf-tools structure exits 0; official parse_sdrf cache-only validation exits 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exits 0, including Bos taurus, Mycoplasmopsis bovis, cell culture, culture medium, small extracellular vesicle, instrument, acquisition, cleavage agent, and modification term values."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Paper Methods 2.8.2 and PRIDE sampleProcessingProtocol explicitly describe MS-grade trypsin/Lys-C protease mix, while all 25 rows specify only Trypsin."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 25 unique comment[data file] values equal the 25 PRIDE Associated raw file URI .d.zip names; no missing, duplicate, unmatched, or non-raw references. The other 25 deposit entries are 24 peak lists and one result file."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "The 25 rows comprise 6 QC, 2 medium-only, 5 bEEL, 5 co-culture, 3 RPMI-MB, and 4 Friis-MB runs. bEEL and co-culture each have one source and technical replicate labels 1-5, consistent with paper Methods 2.1.3 and 2.2.2; bacterial growth controls each have one source, consistent with one T75 flask per medium."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "All six QC rows put 'pooled' in characteristics[biological replicate], but the paper Methods 2.8.5 identifies only a quality-control sample and the accession-scoped project record and raw names do not establish its composition or pooling scheme."
+    },
+    "deterministic_validation": {
+      "status": "fail",
+      "evidence": "parse_sdrf validate-sdrf -s <artifact> -t ms-proteomics --use_ols_cache_only exits 0; sdrf-tools structure exits 0; sdrf-tools reconcile against the accession-scoped project record exits 0; sdrf-tools score exits 0 (80/100). Required sdrf-tools check exits 1 because www.ebi.ac.uk DNS resolution is unavailable, so its live ontology pass remains unverified."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "rows 2-26, comment[cleavage agent details]",
+      "message": "Trypsin alone omits the Lys-C component of the protease mix used for every sample.",
+      "evidence": "Paper Methods 2.8.2 specifies Pierce trypsin/Lys-C protease mix; PRIDE sampleProcessingProtocol specifies the same mix; paper Methods 2.8.4 specifies trypsin/LysC as the search enzyme. The template gives Lys-C as NT=Lys-C;AC=MS:1001309.",
+      "correction_criterion": "Encode both cleavage agents using valid MS ontology terms and a structure permitted by the active template, or document why one agent is deliberately excluded."
+    },
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "rows 2-7, characteristics[biological replicate]",
+      "message": "The QC mix is labeled pooled without evidence that it combines biological sources.",
+      "evidence": "PRIDE raw names identify QC_mix injections and the paper Methods 2.8.5 mentions a QC sample, but neither establishes pooling or the mix composition.",
+      "correction_criterion": "Provide direct provenance for pooling or use a nonassertive template-valid value."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "rows 2-26, comment[modification parameters]",
+      "message": "The SDRF records fixed carbamidomethylation but omits three documented variable search modifications.",
+      "evidence": "Paper Methods 2.8.4 and PRIDE dataProcessingProtocol specify oxidation (M), carbamylation (C), and deamidation (NQ); the template permits repeated modification-parameter columns.",
+      "correction_criterion": "Add valid structured values for the three variable modifications if complete search-parameter capture is intended."
+    }
+  ]
+}

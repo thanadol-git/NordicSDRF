@@ -251,7 +251,7 @@ export default function ProteomicsCatanBoard() {
   return (
     <Stack gap={20}>
       <Stack gap={6}>
-        <H1>Proteomics Catan board</H1>
+        <H1>SDRF Catan board</H1>
         <Text tone="secondary">
           Abstract hex board (not a geographic map). Countries are resource
           hexes; co-authorship links are Catan-style roads. Tile numbers encode

@@ -19,6 +19,13 @@ Two steps, both defined here so the table format lives in one place:
        status/plots/central_asia.svg horizontal stacked bar per Central Asia country
        status/plots/oceania.svg      horizontal stacked bar per Australia/Oceania country
        status/plots/africa.svg       horizontal stacked bar per African country
+       status/plots/east_asia.svg    horizontal stacked bar per East Asian country
+       status/plots/south_america.svg horizontal stacked bar per South American country
+       status/plots/central_america.svg horizontal stacked bar per Central American country
+       status/plots/caribbean.svg horizontal stacked bar per Caribbean country
+       status/plots/north_america.svg horizontal stacked bar per North American country
+       status/plots/europe.svg       horizontal stacked bar per European country
+       status/plots/russia_region.svg horizontal stacked bar for Russia (own region)
        status/plots/proteomics_catan.svg  Catan board (via plot_catan.py)
      Stdlib only.
 
@@ -88,7 +95,7 @@ def human_status(status: str | None) -> str:
 
 
 def country_region(cdata: dict | None = None, row: dict | None = None) -> str:
-    """Campaign region: nordic | sea | south_asia | middle_east | central_asia | oceania | africa | affinity (default nordic)."""
+    """Campaign region: nordic | sea | south_asia | middle_east | central_asia | oceania | africa | east_asia | south_america | central_america | caribbean | north_america | europe | russia | affinity (default nordic)."""
     if cdata and cdata.get("region"):
         return cdata["region"]
     if row and row.get("region"):
@@ -462,6 +469,76 @@ def africa_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
     )
 
 
+def east_asia_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
+    """East Asia region overview (horizontal bars), matching Nordic/SEA style."""
+    return region_overview_svg(
+        rows,
+        region="east_asia",
+        title="East Asia — listed PXDs",
+        aria_label="East Asia SDRF progress by country",
+    )
+
+
+def south_america_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
+    """South America region overview (horizontal bars), matching Nordic/SEA style."""
+    return region_overview_svg(
+        rows,
+        region="south_america",
+        title="South America — listed PXDs",
+        aria_label="South America SDRF progress by country",
+    )
+
+
+def central_america_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
+    """Central America region overview (horizontal bars), matching Nordic/SEA style."""
+    return region_overview_svg(
+        rows,
+        region="central_america",
+        title="Central America — listed PXDs",
+        aria_label="Central America SDRF progress by country",
+    )
+
+
+def north_america_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
+    """North America region overview (horizontal bars), matching Nordic/SEA style."""
+    return region_overview_svg(
+        rows,
+        region="north_america",
+        title="North America — listed PXDs",
+        aria_label="North America SDRF progress by country",
+    )
+
+
+def caribbean_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
+    """Caribbean region overview (horizontal bars), matching Nordic/SEA style."""
+    return region_overview_svg(
+        rows,
+        region="caribbean",
+        title="Caribbean — listed PXDs",
+        aria_label="Caribbean SDRF progress by country",
+    )
+
+
+def europe_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
+    """Europe region overview (horizontal bars), matching Nordic/SEA style."""
+    return region_overview_svg(
+        rows,
+        region="europe",
+        title="Europe — listed PXDs",
+        aria_label="Europe SDRF progress by country",
+    )
+
+
+def russia_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
+    """Russia region overview (horizontal bars), matching Nordic/SEA style."""
+    return region_overview_svg(
+        rows,
+        region="russia",
+        title="Russia — listed PXDs",
+        aria_label="Russia SDRF progress by country",
+    )
+
+
 REGION_OVERVIEWS = (
     ("nordic", "overview.svg", overview_svg),
     ("sea", "sea.svg", sea_overview_svg),
@@ -470,6 +547,13 @@ REGION_OVERVIEWS = (
     ("central_asia", "central_asia.svg", central_asia_overview_svg),
     ("oceania", "oceania.svg", oceania_overview_svg),
     ("africa", "africa.svg", africa_overview_svg),
+    ("east_asia", "east_asia.svg", east_asia_overview_svg),
+    ("south_america", "south_america.svg", south_america_overview_svg),
+    ("central_america", "central_america.svg", central_america_overview_svg),
+    ("caribbean", "caribbean.svg", caribbean_overview_svg),
+    ("north_america", "north_america.svg", north_america_overview_svg),
+    ("europe", "europe.svg", europe_overview_svg),
+    ("russia", "russia_region.svg", russia_overview_svg),
 )
 
 

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD015625/PXD015625.sdrf.tsv",
+  "artifact_sha256": "7c218cc59f210073f6ed1c1585e4a35064f82c9dae0c70d42def0f0ca36ccbd6",
+  "verdict": "FAIL",
+  "summary": "Independent review found incorrect technical-replicate indices and an over-specific organism assertion for a mixed biofilm. The official template validator passed; sdrf-tools check could not complete because OLS was unreachable.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh delegated reviewer; no producer transcript or reasoning consulted"
+  },
+  "evidence_manifest": "sandbox/PXD015625/PXD015625.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Compared 21 columns with TERMS.tsv and base/sample-metadata/ms-proteomics v1.1.0 template chain; 36 uniform rows, required fields present, unique source+assay+label tuples, no empty cells. Official parse_sdrf ms-proteomics validator exited 0."
+    },
+    "ontology_integrity": {
+      "status": "fail",
+      "evidence": "Offline parse_sdrf ontology validation passed, and PRIDE project uses NEWT:259949 for uncultured Phormidium sp.; however that taxon is unjustifiably applied to all members of mixed microbial biofilm samples. sdrf-tools check OLS lookup failed due network DNS."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE project PXD015625 protocol supports TripleTOF 6600, top-40 DDA, trypsin and iTRAQ; ITRAQ_label.txt supports channel mapping. Description.docx describes biofilms with associated taxa and proteogenomics, not Phormidium-only specimens."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 24 PRIDE file records identify PXD015625. Six distinct .wiff primary files and their six exact .wiff.scan companions are present, each with six occupied iTRAQ channels; no other raw pair is omitted."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "The key lists 15 B samples plus one shared reference channel per pool, yielding 18 channels per injection and 36 rows for six injections. B samples each occur twice, but technical replicate values are 1/4, 2/5, or 3/6 by pool instead of 1/2 per B sample."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "Every row asserts the PRIDE project organism term at sample granularity even though Description.docx states biofilms were collected to study Phormidium and associated taxa. The omitted timepoint factor is reasonable because B IDs cannot be mapped to days from the deposited key."
+    },
+    "deterministic_validation": {
+      "status": "fail",
+      "evidence": "parse_sdrf validate-sdrf -s artifact -t ms-proteomics --use_ols_cache_only: exit 0. sdrf-tools score: exit 0, 76/100. sdrf-tools check: exit 1 during OLS DNS resolution for www.ebi.ac.uk; the full required check did not run."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "comment[technical replicate], rows 7-36; especially B2 rows 7 and 25",
+      "message": "Technical replicate IDs are assigned per pool/run rather than per biological sample. B2 is numbered 2 then 5 despite having only two injections; B28 is 1 then 4.",
+      "evidence": "The SDRF and ITRAQ_label.txt show each B ID appears in one channel of two .wiff files dated 171026 and 171027. Base template defines this field as the identifier for technical replicate starting at 1 for each biological sample.",
+      "correction_criterion": "Number the two acquisitions of each B sample 1 and 2; handle reference-pool injections consistently as one common reference or give pool-specific reference source identities."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "characteristics[organism], rows 1-36",
+      "message": "The sample organism is asserted as uncultured Phormidium sp. for every environmental biofilm, including the pooled reference, although the material is a microbial community.",
+      "evidence": "PRIDE PXD015625 structured record uses NEWT:259949, but its deposited Description.docx says the study investigated Phormidium mats and associated taxa, with whole biofilms sampled for proteogenomics. Its search protocol used protein sequences from dereplicated biofilm MAGs.",
+      "correction_criterion": "Use organism annotation appropriate to the mixed community and the applicable metaproteomics template, or provide sample-level evidence that each analyzed specimen contains only this taxon."
+    },
+    {
+      "severity": "important",
+      "category": "deterministic_validation",
+      "location": "file",
+      "message": "Required sdrf-tools check could not complete.",
+      "evidence": "Command exited 1 on OLS DNS resolution for www.ebi.ac.uk while checking uncultured Phormidium sp.; score and official cached validator completed.",
+      "correction_criterion": "Rerun sdrf-tools check with working OLS access, or establish an approved offline equivalent that completes every check before passing review."
+    }
+  ]
+}

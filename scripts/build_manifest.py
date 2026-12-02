@@ -72,6 +72,29 @@ DEMONYMS = {
     "gabon": ["Gabonese"], "liberia": ["Liberian"], "mali": ["Malian"],
     "benin": ["Beninese"], "zimbabwe": ["Zimbabwean"], "botswana": ["Botswana", "Motswana"],
     "libya": ["Libyan"], "angola": ["Angolan"], "drc": ["Congolese"],
+    "china": ["Chinese"], "japan": ["Japanese"], "south_korea": ["South Korean", "Korean"],
+    "taiwan": ["Taiwanese"], "hong_kong": ["Hong Konger", "Hongkonger"],
+    "macau": ["Macanese"], "mongolia": ["Mongolian"],
+    "brazil": ["Brazilian"], "argentina": ["Argentine", "Argentinian"],
+    "chile": ["Chilean"], "colombia": ["Colombian"], "peru": ["Peruvian"],
+    "uruguay": ["Uruguayan"], "venezuela": ["Venezuelan"], "ecuador": ["Ecuadorian"],
+    "paraguay": ["Paraguayan"], "bolivia": ["Bolivian"],
+    "costa_rica": ["Costa Rican"], "panama": ["Panamanian"],
+    "belize": ["Belizean"], "nicaragua": ["Nicaraguan"],
+    "guatemala": ["Guatemalan"], "el_salvador": ["Salvadoran", "Salvadorean"],
+    "honduras": ["Honduran"],
+    # Skip demonym "American" — affiliation noise (e.g. American University of …).
+    "usa": [], "canada": ["Canadian"],
+    "mexico": ["Mexican"], "cuba": ["Cuban"], "greenland": ["Greenlandic"],
+    "germany": ["German"],
+    # Skip UK demonyms — British/English match British Columbia, English language, etc.
+    "united_kingdom": [],
+    "switzerland": ["Swiss"], "france": ["French"],
+    "netherlands": ["Dutch"], "spain": ["Spanish"],
+    "italy": ["Italian"], "austria": ["Austrian"], "belgium": ["Belgian"],
+    "ireland": ["Irish"], "czechia": ["Czech"], "poland": ["Polish"],
+    "portugal": ["Portuguese"], "russia": ["Russian"], "greece": ["Greek"],
+    "hungary": ["Hungarian"], "romania": ["Romanian"],
 }
 
 # Extra PRIDE `countries` spellings (beyond display name / demonyms).
@@ -86,6 +109,24 @@ COUNTRY_ALIASES = {
     "cote_divoire": ["Ivory Coast", "Cote d'Ivoire", "Cote dIvoire"],
     "eswatini": ["Swaziland"],
     "drc": ["DR Congo", "Congo, The Democratic Republic of the", "Congo (Kinshasa)"],
+    "south_korea": ["Korea, Republic of", "Republic of Korea", "ROK"],
+    "taiwan": ["Taiwan, Province of China", "Republic of China", "ROC"],
+    "hong_kong": ["Hong Kong SAR", "HK", "Hong Kong Special Administrative Region"],
+    "macau": ["Macao", "Macao SAR", "Macau SAR", "Macao Special Administrative Region"],
+    "brazil": ["Brasil"],
+    "costa_rica": ["Costa Rica"],
+    "panama": ["Panamá", "Republic of Panama"],
+    "el_salvador": ["Salvador"],
+    # Avoid 2-letter codes (US/CA) — they are affiliation substrings ("university", …).
+    "usa": ["United States", "USA", "United States of America", "U.S.A."],
+    "mexico": ["México", "Estados Unidos Mexicanos"],
+    "cuba": ["Republic of Cuba", "República de Cuba"],
+    "greenland": ["Kalaallit Nunaat", "Grønland"],
+    # Avoid short "UK" — affiliation substring noise.
+    "united_kingdom": ["United Kingdom", "Great Britain", "England", "Scotland", "Wales"],
+    "netherlands": ["The Netherlands", "Holland"],
+    "czechia": ["Czech Republic", "Czechia"],
+    "germany": ["Deutschland"],
 }
 
 

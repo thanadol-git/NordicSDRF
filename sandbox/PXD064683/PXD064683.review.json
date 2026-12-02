@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD064683/PXD064683.sdrf.tsv",
+  "artifact_sha256": "e9364943fbace6612d0bdfc138160f6e94371296199e922095f170caa417dbce",
+  "verdict": "FAIL",
+  "summary": "The file validates structurally and maps all ten RAW files, but the instrument annotation conflicts with the publication and the per-file replicate assignment exceeds the available evidence.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer; no producer transcript or reasoning consulted"
+  },
+  "evidence_manifest": "sandbox/PXD064683/PXD064683.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv, templates.yaml, and active base, ms-proteomics, human, and cell-lines YAML at revision in /home/thanadol.sutantiwani@Olink.local/Github/sdrf-skills; 10 rows have 24 fields; parse_sdrf returned exit 0. The score tool calls modification parameters required although active YAML labels it recommended."
+    },
+    "ontology_integrity": {
+      "status": "unverified",
+      "evidence": "parse_sdrf offline cache validation passed, but sdrf-tools check could not reach OLS and exited 1, so exhaustive independent live ontology resolution was unavailable."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Accession-matched PRIDE project record names Q Exactive; accession-matched publication Methods names LTQ Orbitrap or LTQ Orbitrap Velos. Paper states two biological and two technical replicates for each DYRK3 condition, plus two control replicates, without mapping individual RAW files to replicate type."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "scratchpad/PXD064683/files.json has projectAccessions PXD064683 for every entry; 10 RAW-category names match 10 unique comment[data file] values exactly, with no extras or missing names. The other 2 files are not RAW."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Recomputed factors: 4 DYRK3 WT, 4 DYRK3 KD, and 2 FLAG-BirA controls. WT and KD are modeled as two biological samples each with two technical runs; controls are modeled as two biological samples. The source evidence does not establish that particular mapping."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The instrument and replicate fields make more specific per-run assertions than the combined PRIDE/publication evidence supports; see findings."
+    },
+    "deterministic_validation": {
+      "status": "unverified",
+      "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD064683/PXD064683.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only exited 0 ('Everything seems to be fine'). sdrf-tools score exited 0, 89/100. sdrf-tools check exited 1 due to DNS failure reaching www.ebi.ac.uk/ols4, not an SDRF diagnostic."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "comment[instrument], rows 1-10",
+      "message": "Q Exactive is recorded for every run, but the paper's mass spectrometry Methods identify LTQ Orbitrap or LTQ Orbitrap Velos for these samples.",
+      "evidence": "scratchpad/PXD064683/project.json instruments is MS:1001911 Q Exactive; scratchpad/PXD064683/paper.xml, 'Mass spectrometry analysis', says LC-MS/MS was performed on LTQ Orbitrap or LTQ Orbitrap Velos. Both sources match PXD064683 by accession/title.",
+      "correction_criterion": "Inspect RAW acquisition headers or obtain an author clarification, then annotate each run with its verified instrument; if unresolved, avoid claiming a specific model."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "characteristics[biological replicate], comment[technical replicate], and source name, rows 1-10",
+      "message": "The SDRF infers date as biological replicate and filename suffix as technical replicate for WT/KD, but treats the same suffix pattern as biological replicates for the control. The publication gives counts, not a file-level assignment.",
+      "evidence": "paper.xml says two biological and two technical replicates for each DYRK3 condition and 'control two replicates of FlagBirA* control data'. The PRIDE file list contains filenames with date and _1/_2 suffixes but no explicit biological/technical mapping. The manifest itself records the inference.",
+      "correction_criterion": "Find a sample-to-file table, raw metadata, or author confirmation that identifies which runs share a biological sample and which controls are biological or technical replicates. Revise per-file replicate fields and source names accordingly; otherwise represent unknown replicate identity without asserting an unsupported mapping."
+    }
+  ]
+}

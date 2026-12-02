@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD045901/PXD045901.sdrf.tsv",
+  "artifact_sha256": "8972bd3f9aa284666b2cf1c33317cf4cffdfe937e10a8214cddb90de0917b7fc",
+  "verdict": "FAIL",
+  "summary": "Official validation passes, but repeated cleavage-agent columns exceed the active template cardinality, and the per-file smoking-status assignment lacks direct sample-level evidence.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated subagent; producer transcript, verdict and earlier review not read."
+  },
+  "evidence_manifest": "sandbox/PXD045901/PXD045901.evidence.json",
+  "spec_revision": "/home/thanadol.sutantiwani@Olink.local/Github/sdrf-skills/spec/sdrf-proteomics at current checkout",
+  "checks": {
+    "spec_compliance": {
+      "status": "fail",
+      "evidence": "ms-proteomics v1.1.0 YAML defines one comment[cleavage agent details] without cardinality: multiple, whereas artifact has two such header positions (20 and 21). The same YAML explicitly marks other repeatable fields as multiple. parse_sdrf accepted the file but does not settle this template-cardinality conflict."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf validator with --use_ols_cache_only exited 0; offline sdrf-tools check found 0 hallucinations, 0 label mismatches, 0 wrong ontologies, 0 UNIMOD swaps among terms it could check. Controlled identifiers for DDA, timsTOF, Lys-C, Trypsin and UNIMOD modifications match the active template and PRIDE project instrument field. Full live OLS cross-check was unavailable because DNS to www.ebi.ac.uk failed."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE project PXD045901 and the publication support saliva, all-male cohort, 33 smokers/30 never-smokers, Lys-C followed by trypsin, DDA, and search modifications/tolerance. The cited PRIDE file list gives raw filenames and category, but no per-file smoking group; the cited paper gives aggregate counts only. The C/T prefix mapping remains an inference."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Locally cached PRIDE files.json has projectAccessions=[PXD045901] for every entry; 63 RAW filenames map bijectively to 63 unique comment[data file] values; combined.zip is SEARCH and absent from SDRF. T_17-8216.d.zip and T64-8215.d.zip are retained exactly."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "63 unique sources, assays, and raw files; 30 C-prefixed and 33 T-prefixed files; one run per source, technical replicate 1 and fraction 1; group totals agree with publication. Prefix-to-group assignment still requires direct evidence as recorded under source_evidence."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "Age is correctly not available because only cohort medians are published. All 63 factor value[smoking status] values assert sample-level group membership from filename-prefix inference without a cited sample-level mapping."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD045901/PXD045901.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata --use_ols_cache_only exited 0: Everything seems to be fine. sdrf-tools score exited 0: 91/100. sdrf-tools check --offline --spec .../TERMS.tsv exited 0: CLEAN. Online check could not complete due DNS failure."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "spec_compliance",
+      "location": "header columns 20-21, comment[cleavage agent details]; rows 1-63",
+      "message": "The enzyme field is repeated for Lys-C and Trypsin even though the active ms-proteomics v1.1.0 template does not declare this column repeatable.",
+      "evidence": "ms-proteomics/1.1.0/ms-proteomics.yaml defines comment[cleavage agent details] with no cardinality: multiple; the artifact contains two copies and the evidence manifest says a local wrapper enabled them.",
+      "correction_criterion": "Represent digestion within the schema-supported cardinality, or cite an authoritative specification rule that explicitly permits repeated cleavage-agent columns and ensure validators cover both values."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "factor value[smoking status], rows 1-63",
+      "message": "Per-file never-smoker versus medwakh-smoker assignments are not directly evidenced by the cited sources.",
+      "evidence": "PRIDE files.json lists names and RAW category; the publication reports 30 controls and 33 medwakh smokers, but no file-to-participant mapping. C/T prefixes and matching counts are suggestive, not independent sample-level confirmation.",
+      "correction_criterion": "Find deposited metadata, a supplementary sample map, MaxQuant experiment design, or author confirmation that explicitly links each filename or its C/T prefix to the smoking group; otherwise mark sample-level status unavailable rather than assert it."
+    },
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "header and rows 1-63, factor value[smoking status]",
+      "message": "The study factor lacks a matching characteristics[smoking status] field, which the clinical-metadata template provides as optional.",
+      "evidence": "sdrf-tools score reports this design issue; clinical-metadata v1.0.0 defines characteristics[smoking status].",
+      "correction_criterion": "Once sample-level group labels are substantiated, add the matching clinical characteristic if appropriate."
+    }
+  ]
+}

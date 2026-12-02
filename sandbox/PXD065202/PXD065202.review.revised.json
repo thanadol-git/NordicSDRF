@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD065202/PXD065202.sdrf.tsv",
+  "artifact_sha256": "cd8bc6a848ef3cd54d99c2881249007cd1448fd0d608463b0aa0ca6cac49f463",
+  "verdict": "FAIL",
+  "summary": "Invertebrates template validation fails on two missing required columns, and the biological-replicate values are not supported by proteomics sample-level evidence.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; producer transcript and prior verdict not consulted."
+  },
+  "evidence_manifest": "sandbox/PXD065202/PXD065202.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "fail",
+      "evidence": "Perna canaliculus is an invertebrate. invertebrates@1.1.0 plus ms-proteomics@1.1.0 requires characteristics[developmental stage] and characteristics[strain or breed], both absent. Official combined validator exit 1."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official validator with --use_ols_cache_only accepted controlled terms under ms-proteomics; offline hallucination check found 0 hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. BTO:0001489 whole body and NEWT:38949 Perna canaliculus match PRIDE structured sample attributes."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE project PXD065202 and primary paper support species, whole body, trypsin/IAM, TripleTOF 6600 IDA, and four seasonal abundance groups. Neither assigns biological replicate 1 to each proteomics run; the paper reports six biological and three technical replicates for Vibrio abundance counts, a different measurement."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 12 PRIDE file records assert projectAccessions=[PXD065202]. Four SDRF data files bijectively match four .wiff RAW records; four .wiff.scan companions and four .group SEARCH outputs are not independent acquisitions."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Four rows form a balanced 2x2 season-by-abundance design, one .wiff run per group. The number of contributing biological specimens or pools per proteomics run is not established, so biological replicate 1 cannot be inferred from one run per group."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "Invertebrate-required developmental stage and strain or breed columns are omitted; replicate 1 asserts a biological-sample relationship not established by the file names or paper."
+    },
+    "deterministic_validation": {
+      "status": "fail",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exit 0; combined -t ms-proteomics -t invertebrates exit 1 with missing required columns. sdrf-tools check --offline exit 0 CLEAN; online check exit 1 due sandbox DNS failure; sdrf-tools score exit 0, 88/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "spec_compliance",
+      "location": "header / all rows",
+      "message": "Add characteristics[developmental stage] and characteristics[strain or breed] required by the invertebrates template, using supported values or allowed not available, then validate with both templates.",
+      "evidence": "invertebrates@1.1.0 lists both as required; combined official validator exits 1 and names both missing columns."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "characteristics[biological replicate], rows 1-4",
+      "message": "Remove the biological-replicate column or use a template-permitted unknown value until the source identifies biological replicate assignments for these proteomics runs. One acquisition per group does not determine biological replication.",
+      "evidence": "PRIDE files give one .wiff per group; paper methods do not link biological sample identities to these files. Its six biological/three technical replicate statement concerns V. parahaemolyticus count statistics (paper Statistical analyses), not the four proteomics runs."
+    }
+  ]
+}

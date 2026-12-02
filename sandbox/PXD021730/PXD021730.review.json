@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD021730/PXD021730.sdrf.tsv",
+  "artifact_sha256": "aef0937f74bc4ac2e0c8fd21614dc5bfee346a7ff5ebd0505b5f3db553566534",
+  "verdict": "FAIL",
+  "summary": "The file and scan-companion mapping is complete and the official template validator passes. Sample-level plant species and biological source identities are more specific than the accession-scoped evidence supports.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; no producer transcript or verdict read"
+  },
+  "evidence_manifest": "sandbox/PXD021730/PXD021730.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "31 rows, 22 columns, no empty cells or duplicate source/assay/file names; ms-proteomics v1.1.0 template declared. parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official validator with OLS cache accepted organism and three NT/AC terms; instrument MS:1002533 matches the PRIDE project instrument. Taxonomic granularity is addressed under source_evidence and omission_safety."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE project PXD021730 describes manuka and non-manuka honeys and nectars but specifies only Leptospermum scoparium in its organism field. The accession-scoped file list gives common-name filename tokens, not taxonomic determinations or biological source identity. The cited 2021 paper abstract does not assign species or source identities to these individual files."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 64 PRIDE file records assert projectAccessions=['PXD021730']. The 31 unique .wiff files and 31 unique .wiff.scan files each match the corresponding SDRF column exactly; the remaining .fasta and .group files are not raw acquisition files."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Counts recomputed: 10 honey and 21 nectar; floral sources 23 manuka, 2 each clover/kanuka/pohutakawa/rewarewa. Recurrent ManukaNectar sample numbers across filename date prefixes cannot establish whether the acquisitions came from distinct biological sources; all 31 source names are set to unique file stems."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The evidence manifest explicitly notes unresolved biological versus technical replication, but the SDRF asserts one distinct source per file and biological replicate 1 for every row. It also maps kanuka to Kunzea ericoides based on common-name filenames alone."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD021730/PXD021730.sdrf.tsv -t ms-proteomics --use_ols_cache_only: exit 0. sdrf-tools check --offline: exit 0, CLEAN with only 3 terms checked and none verified. sdrf-tools score: exit 0, 79/100. Online sdrf-tools check could not run because DNS for www.ebi.ac.uk is unavailable."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "rows 22-23, characteristics[organism]",
+      "message": "Kunzea ericoides is an unsupported species-level identification for the two kanuka nectar files.",
+      "evidence": "The PRIDE project organism field lists only Leptospermum scoparium; filenames say KanukaNectar without a scientific name. Kānuka can refer to multiple Kunzea species. The cited paper's accessible abstract does not identify these individual samples. Correction criterion: cite a sample-level source establishing K. ericoides for these two files, or use not available while retaining kanuka as the floral source."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "rows 1-31, source name and characteristics[biological replicate]; especially rows 1-6, 17-19, 28-31",
+      "message": "Distinct biological source identity and replication are unresolved, but each acquisition is assigned a unique biological source and biological replicate 1.",
+      "evidence": "The file list contains only acquisition filenames. ManukaNectar numbering recurs across dates, and the evidence manifest says biological versus technical repetition is unresolved. Correction criterion: establish sample-to-run relationships from sample-level records or raw metadata; otherwise avoid asserting that every run is a different biological source and document the uncertainty using spec-compliant unknown values where possible."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file, comment[modification parameters]",
+      "message": "The recommended modification-parameters column is absent.",
+      "evidence": "The current ms-proteomics YAML marks the column recommended. The PRIDE processing protocol mentions unexpected post-translational modifications without enumerating them; do not infer specific modifications."
+    }
+  ]
+}
