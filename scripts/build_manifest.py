@@ -85,7 +85,7 @@ DEMONYMS = {
     "honduras": ["Honduran"],
     # Skip demonym "American" — affiliation noise (e.g. American University of …).
     "usa": [], "canada": ["Canadian"],
-    "mexico": ["Mexican"], "greenland": ["Greenlandic"],
+    "mexico": ["Mexican"], "cuba": ["Cuban"], "greenland": ["Greenlandic"],
     "germany": ["German"],
     # Skip UK demonyms — British/English match British Columbia, English language, etc.
     "united_kingdom": [],
@@ -120,6 +120,7 @@ COUNTRY_ALIASES = {
     # Avoid 2-letter codes (US/CA) — they are affiliation substrings ("university", …).
     "usa": ["United States", "USA", "United States of America", "U.S.A."],
     "mexico": ["México", "Estados Unidos Mexicanos"],
+    "cuba": ["Republic of Cuba", "República de Cuba"],
     "greenland": ["Kalaallit Nunaat", "Grønland"],
     # Avoid short "UK" — affiliation substring noise.
     "united_kingdom": ["United Kingdom", "Great Britain", "England", "Scotland", "Wales"],

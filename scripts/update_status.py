@@ -621,6 +621,11 @@ def north_america_plot(plots_dir: str) -> str:
     return region_plot("North America — listed PXDs", "north_america.svg", plots_dir)
 
 
+def caribbean_plot(plots_dir: str) -> str:
+    """Caribbean region overview (horizontal bars), matching SEA/Nordic layout."""
+    return region_plot("Caribbean — listed PXDs", "caribbean.svg", plots_dir)
+
+
 def europe_plot(plots_dir: str) -> str:
     """Europe region overview (horizontal bars), matching SEA/Nordic layout."""
     return region_plot("Europe — listed PXDs", "europe.svg", plots_dir)
@@ -639,7 +644,7 @@ def render_status_block(cfg: dict) -> str:
     queried = cfg.get("pride_hits_queried", "unknown date")
     intro = (f"Region overviews are shown below. Per-country city charts (Nordic, SEA, South Asia,\n"
              f"Middle East, Central Asia, Australia and Oceania, Africa, East Asia, South America,\n"
-             f"Central America, North America, Europe, Russia) live in {MARKDOWNS_LINK} (and `status/plots/<country>.svg`).\n"
+             f"Central America, Caribbean, North America, Europe, Russia) live in {MARKDOWNS_LINK} (and `status/plots/<country>.svg`).\n"
              f"A curated city's bar is its manifest (`lists/<country>/<city>.txt`),\n"
              f"split so every PXD sits in exactly one block: *Local SDRF* (a local file without a\n"
              f"blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` in\n"
@@ -658,7 +663,8 @@ def render_status_block(cfg: dict) -> str:
              f"`criteria/central_asia_cities.md`, `criteria/australia_oceania_cities.md`,\n"
              f"`criteria/africa_cities.md`, `criteria/east_asia_cities.md`,\n"
              f"`criteria/south_america_cities.md`, `criteria/central_america_cities.md`,\n"
-             f"`criteria/north_america_cities.md`, `criteria/europe_cities.md` / `config.yml`.\n"
+             f"`criteria/caribbean_cities.md`, `criteria/north_america_cities.md`,\n"
+             f"`criteria/europe_cities.md` / `config.yml`.\n"
              f"*To do* is ready for annotation; *Blocked* PXDs need missing metadata before a sandbox or datasets PR.\n"
              f"The numbers behind each chart are in `tables/<country>.tsv`. Regenerate with\n"
              f"`python scripts/update_status.py`; redraw the charts alone from `tables/` with\n"
@@ -673,6 +679,7 @@ def render_status_block(cfg: dict) -> str:
     east_asia = countries_in_region(cfg, "east_asia")
     south_america = countries_in_region(cfg, "south_america")
     central_america = countries_in_region(cfg, "central_america")
+    caribbean = countries_in_region(cfg, "caribbean")
     north_america = countries_in_region(cfg, "north_america")
     europe = countries_in_region(cfg, "europe")
     russia_region = countries_in_region(cfg, "russia")
@@ -697,6 +704,8 @@ def render_status_block(cfg: dict) -> str:
         parts.append(south_america_plot("status/plots"))
     if central_america:
         parts.append(central_america_plot("status/plots"))
+    if caribbean:
+        parts.append(caribbean_plot("status/plots"))
     if north_america:
         parts.append(north_america_plot("status/plots"))
     if europe:
@@ -801,6 +810,10 @@ def write_status_pages(cfg: dict, dry_run: bool) -> None:
         heading="Central America", plot_md=central_america_plot("../plots"),
     )
     write_region_index_page(
+        cfg, pages_dir, region="caribbean", filename="caribbean.md",
+        heading="Caribbean", plot_md=caribbean_plot("../plots"),
+    )
+    write_region_index_page(
         cfg, pages_dir, region="north_america", filename="north_america.md",
         heading="North America", plot_md=north_america_plot("../plots"),
     )
@@ -902,7 +915,8 @@ def main() -> None:
           f"status/plots/proteomics_catan.svg + overview.svg + sea.svg + south_asia.svg + "
           f"middle_east.svg + central_asia.svg + oceania.svg + africa.svg + "
           f"east_asia.svg + south_america.svg + central_america.svg + "
-          f"north_america.svg + europe.svg + russia_region.svg + per-country charts"
+          f"caribbean.svg + north_america.svg + europe.svg + russia_region.svg + "
+          f"per-country charts"
           + ("" if args.no_pride else f", raw candidate lists in {args.hits_dir}/"))
 
 if __name__ == "__main__":

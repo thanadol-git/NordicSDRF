@@ -11,8 +11,9 @@ the country).
 
 Scope: the seven isthmus countries — Guatemala, Belize, El Salvador, Honduras,
 Nicaragua, Costa Rica, Panama. **Mexico is North America** and is **not**
-included here. Caribbean islands (Cuba, Dominican Republic, …) are out of
-scope. Suggested order is by likely curated PXD count, not by geography.
+included here. Caribbean islands are out of scope for this region (**Cuba** and
+other islands live under `region: caribbean`). Suggested order is by likely
+curated PXD count, not by geography.
 
 **"PRIDE hits"** is `total_records` from the PRIDE Archive v2 full-text search
 (`/pride/ws/archive/v2/search/projects?keyword=<term>`), queried 2026-12-02.

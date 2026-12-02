@@ -11,8 +11,8 @@ the country).
 
 Scope: continental North America — **United States**, **Canada**, **Mexico** —
 plus **Greenland** as a geographic NA stub. Central America stays under
-`region: central_america`. Caribbean islands are out of scope. Suggested order
-is by likely curated PXD count, not by geography.
+`region: central_america`. Caribbean islands are under `region: caribbean`.
+Suggested order is by likely curated PXD count, not by geography.
 
 **Arctic / Antarctica.** Checked 2026-12-02: keyword hits for `Arctic` (38),
 `Antarctic` (41), `Antarctica` (20), and `Greenland` (6) are almost entirely

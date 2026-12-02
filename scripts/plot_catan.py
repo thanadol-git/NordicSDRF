@@ -140,6 +140,7 @@ SHORT = {
     "usa": "USA",
     "canada": "CAN",
     "mexico": "MEX",
+    "cuba": "CUB",
     "greenland": "GRL",
     "germany": "DEU",
     "united_kingdom": "GBR",
@@ -171,6 +172,7 @@ REGIONS = [
     ("east_asia", "East Asia"),
     ("south_america", "South America"),
     ("central_america", "Central America"),
+    ("caribbean", "Caribbean"),
     ("north_america", "North America"),
     ("europe", "Europe"),
     ("russia", "Russia"),
@@ -186,6 +188,7 @@ REGION_CLASS = {
     "east_asia": "r-ea",
     "south_america": "r-sam",
     "central_america": "r-cam",
+    "caribbean": "r-car",
     "north_america": "r-nam",
     "europe": "r-eu",
     "russia": "r-ru",
@@ -213,6 +216,7 @@ MAP_COMPRESS = 0.48
 REGION_LONLAT: dict[str, tuple[float, float]] = {
     "north_america": (-58.0, 50.0),
     "central_america": (-52.0, 15.0),
+    "caribbean": (-42.0, 20.0),
     "south_america": (-48.0, -14.0),
     "nordic": (10.0, 64.0),
     "europe": (8.0, 48.0),
@@ -231,7 +235,9 @@ MAP_NS_ORDER = (
     ("nordic", "europe"),
     ("europe", "africa"),
     ("north_america", "central_america"),
+    ("north_america", "caribbean"),
     ("central_america", "south_america"),
+    ("caribbean", "south_america"),
     ("russia", "central_asia"),
     ("russia", "east_asia"),
     ("central_asia", "south_asia"),
@@ -243,8 +249,11 @@ MAP_NS_ORDER = (
 # (west, east) pairs that must keep west left of east after packing (SVG x).
 MAP_WE_ORDER = (
     ("north_america", "europe"),
+    ("central_america", "caribbean"),
     ("central_america", "africa"),
     ("central_america", "europe"),
+    ("caribbean", "africa"),
+    ("caribbean", "europe"),
     ("south_america", "africa"),
     ("africa", "middle_east"),
     ("middle_east", "south_asia"),
@@ -570,16 +579,41 @@ def _pack_islands(
         _clamp()
         return moved
 
+    def _enforce_caribbean_east() -> bool:
+        """Keep Caribbean just east of Central America, near the same latitude."""
+        if "caribbean" not in origins or "central_america" not in origins:
+            return False
+        cx, cy = origins["central_america"]
+        kx, ky = origins["caribbean"]
+        need = (radii["central_america"] + radii["caribbean"]) * PACK_RADIUS_SCALE + ISLAND_GAP
+        tx = cx + need * 0.72
+        ty = cy - radii["caribbean"] * 0.15
+        moved = abs(kx - tx) > 1.5 or abs(ky - ty) > 1.5
+        origins["caribbean"] = (tx, ty)
+        _clamp()
+        return moved
+
     for _ in range(14):
-        changed = _enforce_ns() | _enforce_we() | _enforce_americas_stack()
+        changed = (
+            _enforce_ns()
+            | _enforce_we()
+            | _enforce_americas_stack()
+            | _enforce_caribbean_east()
+        )
         _separate(120)
         if not changed:
-            if not (_enforce_ns() | _enforce_we() | _enforce_americas_stack()):
+            if not (
+                _enforce_ns()
+                | _enforce_we()
+                | _enforce_americas_stack()
+                | _enforce_caribbean_east()
+            ):
                 break
             _separate(120)
     # Final clearance pass (order already asserted).
     _separate(200)
     _enforce_americas_stack()
+    _enforce_caribbean_east()
     _separate(80)
     return origins
 
@@ -727,6 +761,12 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         origins["north_america"] = (tx, ny)
         origins["central_america"] = (tx, cy)
         origins["south_america"] = (tx, sy)
+        if "caribbean" in origins:
+            need = (
+                (radii["central_america"] + radii["caribbean"]) * PACK_RADIUS_SCALE
+                + ISLAND_GAP
+            )
+            origins["caribbean"] = (tx + need * 0.72, cy - radii["caribbean"] * 0.15)
 
     _pin_americas_column()
     _resolve_cross_island_hexes(origins, by_region, sizes, BOARD, rounds=40)
@@ -821,7 +861,7 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         "  .r-nordic { fill: #5fad78; } .r-me { fill: #f08c42; } .r-sa { fill: #e8b84a; }\n"
         "  .r-sea { fill: #4db892; } .r-ca { fill: #d9a04a; } .r-oc { fill: #55b8a4; } .r-af { fill: #e07a4a; }\n"
         "  .r-ea { fill: #e09060; } .r-sam { fill: #8fc24a; } .r-cam { fill: #d4a84a; }\n"
-        "  .r-nam { fill: #7aaf55; } .r-eu { fill: #f09448; } .r-ru { fill: #c4a35a; }\n"
+        "  .r-car { fill: #4aa8a0; } .r-nam { fill: #7aaf55; } .r-eu { fill: #f09448; } .r-ru { fill: #c4a35a; }\n"
         "  .rule { stroke: #e8e7e2; stroke-width: 1; }\n"
         '  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }\n'
         "  @media (prefers-color-scheme: dark) {\n"
@@ -839,7 +879,7 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         "    .r-nordic { fill: #6fbd88; } .r-me { fill: #f59c55; } .r-sa { fill: #edc45a; }\n"
         "    .r-sea { fill: #5fc4a0; } .r-ca { fill: #e0ae58; } .r-oc { fill: #62c4b0; } .r-af { fill: #e88a58; }\n"
         "    .r-ea { fill: #e8a070; } .r-sam { fill: #9ece58; } .r-cam { fill: #deb858; }\n"
-        "    .r-nam { fill: #8abe65; } .r-eu { fill: #f5a458; } .r-ru { fill: #d4b56a; }\n"
+        "    .r-car { fill: #58b8b0; } .r-nam { fill: #8abe65; } .r-eu { fill: #f5a458; } .r-ru { fill: #d4b56a; }\n"
         "  }\n"
         "</style>\n"
         f'<rect class="bg" width="{W}" height="{H}" rx="8"/>\n'
