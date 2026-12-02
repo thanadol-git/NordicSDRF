@@ -72,6 +72,13 @@ DEMONYMS = {
     "gabon": ["Gabonese"], "liberia": ["Liberian"], "mali": ["Malian"],
     "benin": ["Beninese"], "zimbabwe": ["Zimbabwean"], "botswana": ["Botswana", "Motswana"],
     "libya": ["Libyan"], "angola": ["Angolan"], "drc": ["Congolese"],
+    "china": ["Chinese"], "japan": ["Japanese"], "south_korea": ["South Korean", "Korean"],
+    "taiwan": ["Taiwanese"], "hong_kong": ["Hong Konger", "Hongkonger"],
+    "macau": ["Macanese"], "mongolia": ["Mongolian"],
+    "brazil": ["Brazilian"], "argentina": ["Argentine", "Argentinian"],
+    "chile": ["Chilean"], "colombia": ["Colombian"], "peru": ["Peruvian"],
+    "uruguay": ["Uruguayan"], "venezuela": ["Venezuelan"], "ecuador": ["Ecuadorian"],
+    "paraguay": ["Paraguayan"], "bolivia": ["Bolivian"],
 }
 
 # Extra PRIDE `countries` spellings (beyond display name / demonyms).
@@ -86,6 +93,11 @@ COUNTRY_ALIASES = {
     "cote_divoire": ["Ivory Coast", "Cote d'Ivoire", "Cote dIvoire"],
     "eswatini": ["Swaziland"],
     "drc": ["DR Congo", "Congo, The Democratic Republic of the", "Congo (Kinshasa)"],
+    "south_korea": ["Korea, Republic of", "Republic of Korea", "ROK"],
+    "taiwan": ["Taiwan, Province of China", "Republic of China", "ROC"],
+    "hong_kong": ["Hong Kong SAR", "HK", "Hong Kong Special Administrative Region"],
+    "macau": ["Macao", "Macao SAR", "Macau SAR", "Macao Special Administrative Region"],
+    "brazil": ["Brasil"],
 }
 
 

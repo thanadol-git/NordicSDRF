@@ -19,6 +19,8 @@ Two steps, both defined here so the table format lives in one place:
        status/plots/central_asia.svg horizontal stacked bar per Central Asia country
        status/plots/oceania.svg      horizontal stacked bar per Australia/Oceania country
        status/plots/africa.svg       horizontal stacked bar per African country
+       status/plots/east_asia.svg    horizontal stacked bar per East Asian country
+       status/plots/south_america.svg horizontal stacked bar per South American country
        status/plots/proteomics_catan.svg  Catan board (via plot_catan.py)
      Stdlib only.
 
@@ -88,7 +90,7 @@ def human_status(status: str | None) -> str:
 
 
 def country_region(cdata: dict | None = None, row: dict | None = None) -> str:
-    """Campaign region: nordic | sea | south_asia | middle_east | central_asia | oceania | africa | affinity (default nordic)."""
+    """Campaign region: nordic | sea | south_asia | middle_east | central_asia | oceania | africa | east_asia | south_america | affinity (default nordic)."""
     if cdata and cdata.get("region"):
         return cdata["region"]
     if row and row.get("region"):
@@ -462,6 +464,26 @@ def africa_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
     )
 
 
+def east_asia_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
+    """East Asia region overview (horizontal bars), matching Nordic/SEA style."""
+    return region_overview_svg(
+        rows,
+        region="east_asia",
+        title="East Asia — listed PXDs",
+        aria_label="East Asia SDRF progress by country",
+    )
+
+
+def south_america_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
+    """South America region overview (horizontal bars), matching Nordic/SEA style."""
+    return region_overview_svg(
+        rows,
+        region="south_america",
+        title="South America — listed PXDs",
+        aria_label="South America SDRF progress by country",
+    )
+
+
 REGION_OVERVIEWS = (
     ("nordic", "overview.svg", overview_svg),
     ("sea", "sea.svg", sea_overview_svg),
@@ -470,6 +492,8 @@ REGION_OVERVIEWS = (
     ("central_asia", "central_asia.svg", central_asia_overview_svg),
     ("oceania", "oceania.svg", oceania_overview_svg),
     ("africa", "africa.svg", africa_overview_svg),
+    ("east_asia", "east_asia.svg", east_asia_overview_svg),
+    ("south_america", "south_america.svg", south_america_overview_svg),
 )
 
 

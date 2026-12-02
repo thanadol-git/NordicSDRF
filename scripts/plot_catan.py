@@ -61,6 +61,23 @@ SHORT = {
     "ghana": "Ghana",
     "tunisia": "Tunisia",
     "uganda": "Uganda",
+    "china": "China",
+    "japan": "Japan",
+    "south_korea": "S. Korea",
+    "taiwan": "Taiwan",
+    "hong_kong": "HK",
+    "macau": "Macau",
+    "mongolia": "Mongolia",
+    "brazil": "Brazil",
+    "argentina": "Argentina",
+    "chile": "Chile",
+    "colombia": "Colombia",
+    "peru": "Peru",
+    "uruguay": "Uruguay",
+    "venezuela": "Venezuela",
+    "ecuador": "Ecuador",
+    "paraguay": "Paraguay",
+    "bolivia": "Bolivia",
 }
 
 REGIONS = [
@@ -71,6 +88,8 @@ REGIONS = [
     ("central_asia", "Central Asia"),
     ("oceania", "Oceania"),
     ("africa", "Africa"),
+    ("east_asia", "East Asia"),
+    ("south_america", "South America"),
 ]
 REGION_CLASS = {
     "nordic": "r-nordic",
@@ -80,6 +99,8 @@ REGION_CLASS = {
     "central_asia": "r-ca",
     "oceania": "r-oc",
     "africa": "r-af",
+    "east_asia": "r-ea",
+    "south_america": "r-sam",
 }
 
 HEX_N = 44
@@ -99,6 +120,8 @@ ISLAND = {
     "oceania": (560, 490),
     "central_asia": (620, 100),
     "africa": (200, 520),
+    "east_asia": (420, 100),
+    "south_america": (400, 560),
 }
 
 
@@ -251,6 +274,7 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         "  .pip { fill: #0b0b0b; }\n"
         "  .r-nordic { fill: #2a78d6; } .r-me { fill: #d95926; } .r-sa { fill: #c98500; }\n"
         "  .r-sea { fill: #199e70; } .r-ca { fill: #6b4ea3; } .r-oc { fill: #0f7f8c; } .r-af { fill: #e11d48; }\n"
+        "  .r-ea { fill: #db2777; } .r-sam { fill: #65a30d; }\n"
         "  .rule { stroke: #e8e7e2; stroke-width: 1; }\n"
         '  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }\n'
         "  @media (prefers-color-scheme: dark) {\n"
@@ -263,6 +287,7 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         "    .hex-stroke { stroke: #ffffff; stroke-opacity: 0.26; } .rule { stroke: #3a3a37; }\n"
         "    .r-nordic { fill: #3987e5; } .r-me { fill: #d95926; } .r-sa { fill: #c98500; }\n"
         "    .r-sea { fill: #199e70; } .r-ca { fill: #7d5fb5; } .r-oc { fill: #2eb8c7; } .r-af { fill: #fb7185; }\n"
+        "    .r-ea { fill: #f472b6; } .r-sam { fill: #a3e635; }\n"
         "  }\n"
         "</style>\n"
         f'<rect class="bg" width="{W}" height="{H}" rx="8"/>\n'
