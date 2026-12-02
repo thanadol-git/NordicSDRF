@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD052185/PXD052185.sdrf.tsv",
+  "dataset": "PXD052185",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD052185"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD052185/files/all"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://www.mdpi.com/1422-0067/25/13/7351"
+    },
+    {
+      "id": "unimod_765",
+      "kind": "modification_ontology",
+      "location": "https://www.unimod.org/modifications_view.php?editid1=765"
+    },
+    {
+      "id": "unimod_766",
+      "kind": "modification_ontology",
+      "location": "https://www.unimod.org/modifications_view.php?editid1=766"
+    }
+  ],
+  "claims": [
+    {
+      "location": "rows 1-47: comment[data file], source name, characteristics[individual]",
+      "value": "47 unique RAW files and deposited patient codes",
+      "source_ids": [
+        "pride_files"
+      ],
+      "evidence": "PRIDE lists 47 RAW files. Each filename contains one Z/K patient code and meranie1, consistent with one measurement per patient sample. Source name and individual preserve that deposited code."
+    },
+    {
+      "location": "rows 1-47: factor value[patient cohort], characteristics[disease]",
+      "value": "20 healthy, 8 benign, 8 luminal A, 8 luminal B, 3 TNBC",
+      "source_ids": [
+        "pride_files",
+        "paper"
+      ],
+      "evidence": "RAW filename group suffixes exactly reproduce paper Methods 4.1 cohort counts. Luminal and TNBC groups are annotated breast carcinoma; individual benign diagnoses are not given, so disease is not available for those 8 rows."
+    },
+    {
+      "location": "rows 1-47: characteristics[organism], characteristics[organism part], characteristics[cell type], characteristics[sex]",
+      "value": "human peripheral blood CD19-enriched B cells from women",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "Paper Methods 4.1 explicitly describes women in the control group and breast cancer group including benign, luminal A, luminal B and TNBC. Methods 4.2 gives blood collection and CD19 bead isolation. Generic B cell term avoids asserting purity beyond the enrichment method."
+    },
+    {
+      "location": "rows 1-47: instrument, acquisition, cleavage, dissociation, modification parameters, mass tolerances",
+      "value": "Orbitrap Exploris 480 DDA HCD, trypsin, fixed carbamidomethyl C, variable oxidation M, protein N-terminal acetylation, Met-loss and Met-loss+Acetyl, 10 ppm precursor, 0.02 Da fragment",
+      "source_ids": [
+        "pride_project",
+        "paper",
+        "unimod_765",
+        "unimod_766"
+      ],
+      "evidence": "Paper Methods 4.3 explicitly states positive DDA HCD and the five search modifications and tolerances. PRIDE confirms instrument. UniMod 765 and 766 specify the methionine-loss modifications at protein N-terminal M."
+    }
+  ],
+  "limitations": [
+    "Patient-specific ages are not reported; paper cohort means/ranges were not copied into individual rows.",
+    "Benign breast conditions are not specified per deposited patient code, so disease is not available for those rows; cohort retains benign classification.",
+    "CD19 bead isolation enriches B cells, but purity is not quantified in the cited method.",
+    "The same patient codes occur in PXD051985 CD8+ T-cell dataset; cross-dataset identity is inferred from exact codes and cohort labels, not asserted as a formal link here."
+  ]
+}
