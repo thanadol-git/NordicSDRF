@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD053920/PXD053920-proteome.sdrf.tsv",
+  "artifact_sha256": "bb2df21e7ab6627714457af6df0395980e364784afc8b033b8c565f71bdaa042",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. Six repeated modification columns match the paper; file and sample design reconcile.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer; no producer transcript or reasoning consulted"
+  },
+  "evidence_manifest": "sandbox/PXD053920/PXD053920-proteome.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics 1.1.0 validator passed; 648 rows, 32 columns including six repeated modification-parameter columns, no row-shape errors or duplicate rows."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check --offline: 9 terms checked, 6 verified, 0 hallucinations, label mismatches, wrong ontology, or UNIMOD swaps."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project identity PXD053920 and the paper Methods support organism, instrument, sample preparation, time points, conditions, and all six search modifications. The Pat1 workbook supports all 18 channel-to-condition assignments."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 46 PRIDE RAW records declare projectAccessions PXD053920; all 36 V005 proteome RAW basenames match the SDRF exactly, each with 18 distinct labels. Workbook fraction numbers match every SDRF row."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "18 sources equal 2 pat1 alleles x 3 stages x 3 biological replicates; every source spans 36 fractions. Workbook label-to-condition mapping matches all 648 rows; paper supports stage times and culture conditions."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Positional csv.reader inspection confirms six repeated comment[modification parameters] columns on all 648 rows: Carbamidomethyl (C) fixed, TMTpro (K) fixed, TMTpro (peptide N-terminus) fixed, Oxidation (M) variable, Acetyl (protein N-terminus) variable, and Phospho (S,T,Y) variable, matching paper Methods."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exited 0, 'Everything seems to be fine'; sdrf-tools check --offline exited 0 CLEAN; sdrf-tools score reported 100/100."
+    }
+  },
+  "findings": []
+}
