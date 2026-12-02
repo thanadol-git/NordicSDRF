@@ -9,3 +9,5 @@ The sandbox annotations are review-gated drafts. `pending` in the ledger means a
 PXD054277 remains pending after two independent review failures. Its deposited workbook maps 12 RAW files to six TMT channels and the RAW headers confirm Orbitrap Eclipse, but the SDRF representation still needs a supported way to distinguish whole-proteome, TiO2 and FeNTA runs without treating different enrichments as technical replicates. The unapproved working draft is retained outside the committed sandbox.
 
 PXD001553 adds 40 reviewed rows across cathepsin K, L and S and E-64 negative-control arms. Each arm has ten RAW files, represented as fractions in terminal-number order. The paper names nine SAX-C18 elution pH values but does not map individual RAW files to pH, so exact pH is not asserted.
+
+PXD070481 remains pending. Its four deposited runs identify a BA5/BG12 by DSBU/DSPU matrix, but the paper identifies the target as pea ascorbate peroxidase while structured PRIDE metadata lists a poplar hybrid; both pea name forms tried in the SDRF failed the NCBITaxon validator. The unapproved draft is retained outside the committed sandbox.
