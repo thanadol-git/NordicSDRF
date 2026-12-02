@@ -141,11 +141,11 @@ blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` i
 [`bigbio/sdrf-annotated-datasets`](https://github.com/bigbio/sdrf-annotated-datasets)),
 *Blocked* (local or batch-tracker blocker **and** not already in `sandbox/` or
 `datasets/` — never published upstream as a draft), *In corpus* (already under
-`datasets/`, checked against GitHub bigbio/sdrf-annotated-datasets (2026-12-02)),
+`datasets/`, checked against local checkout (2026-12-02)),
 *Screened*, *To do*.
 A city without a manifest shows a dashed outline sized by its country-confirmed
 PRIDE hit count (`search_terms` keyword union, then the same country filter as
-`build_manifest.py`, queried 2026-12-01). *Affinity PAD*
+`build_manifest.py`, queried 2026-12-02). *Affinity PAD*
 is every public dataset in PRIDE's affinity archive, one row per technology
 (Olink platforms, SomaScan, NULISA, Other; `affinity_pad/<platform>.txt`, rebuilt by
 `python scripts/build_pad_manifest.py`). Regional search terms live in

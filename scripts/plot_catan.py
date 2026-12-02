@@ -796,7 +796,7 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
 
     parts: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
-        f'viewBox="0 0 {W} {H}" role="img" aria-label="Proteomics Catan board">\n'
+        f'viewBox="0 0 {W} {H}" role="img" aria-label="SDRF Catan board">\n'
         "<style>\n"
         "  .bg { fill: #ffffff; }\n"
         "  .panel { fill: #fafafa; stroke: #eceae4; stroke-width: 1; }\n"
@@ -845,7 +845,7 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         f'<rect class="bg" width="{W}" height="{H}" rx="8"/>\n'
     ]
 
-    parts.append('<text class="title" x="24" y="36">Proteomics Catan board</text>\n')
+    parts.append('<text class="title" x="24" y="36">SDRF Catan board</text>\n')
     parts.append(
         '<text class="sub" x="24" y="54">Hex = listed PXDs · grey pizza = To do share · '
         f"Mercator islands · Nordic co-authorship roads · {date_note}</text>\n"
