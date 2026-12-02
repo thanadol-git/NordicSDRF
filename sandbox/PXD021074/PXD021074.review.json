@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD021074/PXD021074.sdrf.tsv",
+  "artifact_sha256": "158184e54411a595009beae822e30537d6fd3525fa0d69d83a1c7a7af80cc31f",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue in the 36-run pooled-prostate DIA SDRF.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; examined artifact, accession-scoped PRIDE project and file snapshots, evidence manifest, specification, and deterministic checks; did not use producer transcript or prior review."
+  },
+  "evidence_manifest": "sandbox/PXD021074/PXD021074.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv, templates.yaml and active base/sample-metadata/ms-proteomics/human/clinical-metadata/dia-acquisition YAML; 36 nonempty, equal-width rows; required headers and four template declarations present; no duplicate assay or data-file values. Official four-template validator exit 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Offline parse_sdrf ontology validation exit 0. Synapt MS MS:1001782 matches PRIDE project instrument; Trypsin MS:1001251 and UNIMOD:4/35 structured terms match method; human, prostate gland and benign prostatic hyperplasia accepted by validator with appropriate families. sdrf-tools check --offline reports zero hallucinations, label mismatches, wrong ontology, or UNIMOD swaps."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession-scoped project.json has accession PXD021074 and documents three BPH prostate donors pooled within fresh/FFPE groups, FASP/RapiGest protocols, MSE/UDMSE, Synapt MS, trypsin, and fixed carbamidomethyl C plus variable oxidation M. 1:4 dilution occurs only on the nine corresponding RapiGest fresh RAW filenames; unknown demographic and tolerance values remain unasserted."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Asserted projectAccessions=[PXD021074] for all 325 entries in scratchpad/PXD021074/files_all.json. Its 36 .raw.zip entries are exactly the 36 distinct comment[data file] values, with zero missing, extra, or duplicate mappings; all 36 have Associated raw file URI category."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 4 preservation-by-preparation groups, each 3 preparation pools measured once by UDMSE and one combined S pool measured in 3 MSE plus 3 UDMSE injections: 4 x 9 = 36. Factor totals: FFPE/fresh 18 each, FASP/RapiGest 18 each, UDMSE 24 and MSE 12. All rows identify one shared biological pool per group, not independent patients; technical replicate indices are distinct within each source name."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Reviewed every unique asserted biological and technical value against project record and file names. No donor age, sex, individual identity, precise Synapt model, numeric PLGS mass tolerance, or dilution for other groups was invented. The manifest explicitly records pooled biological material and the dilution confounding."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s <artifact> -t ms-proteomics -t human -t clinical-metadata -t dia-acquisition --use_ols_cache_only: exit 0, Everything seems to be fine. sdrf-tools check <artifact> --offline: exit 0 CLEAN. sdrf-tools score <artifact>: exit 0, 90/100 Good; listed missing recommended fields and unmatched factor companion columns are nonblocking."
+    }
+  },
+  "findings": []
+}
