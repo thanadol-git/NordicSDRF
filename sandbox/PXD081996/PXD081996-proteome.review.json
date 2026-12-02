@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD081996/PXD081996-proteome.sdrf.tsv",
+  "artifact_sha256": "fd94425f601a8ee1f79bbdd5f321c02c2acfb1b9b7b7e99f8f215bbdc7b2731e",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue in the 18-run total-proteome SDRF.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; producer transcript, reasoning, and verdict were not read."
+  },
+  "evidence_manifest": "sandbox/PXD081996/PXD081996-proteome.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Inspected bundled SDRF TERMS.tsv and base, ms-proteomics, and plants 1.1.0 template YAMLs. Header has 30 columns, including permitted multiple-cardinality template and modification columns; all 18 data rows have 30 fields. Official parse_sdrf validation for ms-proteomics and plants exited 0 with 'Everything seems to be fine.'"
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Unique controlled terms checked against the accession-scoped PRIDE structured record and offline term checker: Phelipanche ramosa (NEWT:46066), seed (BTO:0001226), Orbitrap Exploris 240 (MS:1003094), Data-dependent acquisition (PRIDE:0000627), Trypsin (MS:1001251), HCD (MS:1000422), and UNIMOD:4/35/1/7 modifications. sdrf-tools check --offline reported CLEAN, zero hallucinated terms, label mismatches, wrong ontology, or UNIMOD swaps."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-scoped PRIDE project.json (accession PXD081996), files.json (every projectAccessions equals PXD081996), and deposited-sdrf.tsv under scratchpad/PXD081996. Project protocols substantiate seed material, 100 mg seed aliquots, instrument, DDA HCD, trypsin, tolerances, and unenriched peptide modification set. Deposited SDRF identifies BroC as conditioned, BroL as GR24-30min, and BroS as GR24-6h."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Compared every data-file value with PRIDE files.json: the 18 20250419_Bro[CLS][1-6].raw total-proteome files occur once each, with no missing, extra, or duplicate artifact mapping. The 18 20250421_BroP*.raw enriched runs belong to the separate phosphoproteome artifact. Deposited SDRF repeats BroL4 at replicate 5, but PRIDE lists distinct BroL5.raw and the artifact correctly maps it."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 18 unique source names and assays: six conditioned, six GR24-30min, and six GR24-6h biological replicates; one technical replicate and fraction per source, label-free DDA throughout. Group codes, replicate suffixes, and RAW filenames agree row by row. Control incubation duration is not asserted."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked all distinct biological and technical values against PRIDE protocols, structured attributes, deposited SDRF, and raw-file names. Unknown developmental stage is stated as not available; control duration is not invented. The material/pooled annotations are supported by seed samples consisting of 100 mg aliquots rather than individual seeds. No unsupported sample-level covariate was added."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t plants --use_ols_cache_only exited 0; sdrf-tools check --offline exited 0/CLEAN; sdrf-tools score exited 0 at 96/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[GR24 exposure] rows 1-18",
+      "message": "The factor has no matching characteristics or comment column; the quality scorer deducts design points.",
+      "evidence": "sdrf-tools score reports 96/100 and this factor-linkage issue. The factor values are supported by the deposited SDRF, so this is optional design metadata refinement rather than a correctness defect.",
+      "correction_criterion": "If desired, add a source-supported matching treatment characteristic without inventing a control duration."
+    }
+  ]
+}
