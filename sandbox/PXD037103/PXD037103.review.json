@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD037103/PXD037103.sdrf.tsv",
+  "artifact_sha256": "6f9412299df1ee113042060e690e04c2b8ea613f80c671d533fa70646ad56b5a",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue in the three-run SDRF.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer; producer transcript and prior report were not read."
+  },
+  "evidence_manifest": "sandbox/PXD037103/PXD037103.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics v1.1.0 is a usable-alone technology template extending sample-metadata 1.0.0 and base 1.1.0; 25-column, 3-row TSV has required fields, proper structured values, and unique source/assay pairs. Official parse_sdrf validator exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check exited 0: eight unique ontology terms verified, zero hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. Species-level Aureobasidium pullulans is supported by paper and accession."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession-scoped project.json identity PXD037103; linked PMC9628041 Methods lines 172-185 confirm three independent EV biological replicates, trypsin, Q Exactive HF, top-20 HCD DDA, 10 ppm/0.02 Da, and three variable search modifications. PRIDE project abridges preparation and omits trypsin, but published Methods states it explicitly."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Accession-scoped files.json contains six entries, every projectAccessions array equals [PXD037103]; three .raw and three .msf. SDRF has each of 080422_AC_1.raw, _2.raw, _3.raw exactly once; no non-raw entry."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Three unique source names, three unique assays and raw files, biological replicate values 1, 2, 3; technical replicate 1 and fraction 1 per run. All are label-free EV-enriched samples; no comparison factor supported."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No sample-specific clinical/disease metadata asserted from cohort descriptions. No fixed carbamidomethylation asserted from iodoacetamide use alone. No unsupported organism part or comparison factor. The paper supports all technical values and the template permits non-applicable organism part/cell type/disease."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exited 0 (Everything seems to be fine); sdrf-tools check exited 0 (8 verified, clean); sdrf-tools score exited 0 (95/100, design 67 reflects no factor)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "rows 1-3, absent comment[alkylation reagent]",
+      "message": "The published preparation used iodoacetamide; the optional alkylation reagent column could record it.",
+      "evidence": "PMC9628041 Methods line 176 reports iodoacetamide treatment; the ms-proteomics template marks the column optional. This does not establish a fixed search modification."
+    }
+  ]
+}
