@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD060635/PXD060635.sdrf.tsv",
+  "artifact_sha256": "c7bb3f084c751c73d7ed3d9b46b90cc9657d05dbcbc55ed136ac04d14b2259c9",
+  "verdict": "FAIL",
+  "summary": "The syntax and deposited RAW-file inventory check out, but unsupported RAW-to-TMT-pool and fraction assignments prevent source-backed approval.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer; producer transcript and prior review report were not read."
+  },
+  "evidence_manifest": "sandbox/PXD060635/PXD060635.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Checked active ms-proteomics and vertebrates v1.1.0 templates in the sdrf-skills specification; 140 rows have 24 fields, no missing mandatory column, and parse_sdrf passed. Modification and mass-tolerance columns are recommended; no source values are available."
+    },
+    "ontology_integrity": {
+      "status": "unverified",
+      "evidence": "Offline sdrf-tools check reported CLEAN but verified 0 of 4 terms; official validator passed using its OLS cache. Full independent live resolution of every unique CV term was not completed."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Frontiers paper DOI 10.3389/fvets.2025.1542682, Methods 2.1-2.6 and Figure 1 establish six goats, two seven-channel layouts, Q Exactive, trypsin, TCEP, and DDA. PXD060635 PRIDE project/files JSON confirm accession and RAW names. Neither source identifies bjhb1 versus bjhb2 as TMT1 versus TMT2 or identifies RAW suffixes as fractions."
+    },
+    "file_mapping": {
+      "status": "fail",
+      "evidence": "All 20 unique SDRF RAW names match the 20 RAW filenames in accession-checked scratchpad/PXD060635/files.json, seven channel rows each. Their sample/pool identities cannot be verified from filenames or the cited paper."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Recomputed 140 rows = 20 RAW files x seven populated TMT channels; 12 individual sample names and two reference pool names. Each sample appears across ten RAW files. The ten-file series is encoded as fraction identifiers 1..10 without an independently documented fractionation scheme."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The file encodes two material inferences as facts: bjhb pool identity and chromatographic fraction index. Evidence manifest says fraction identifier 1 for all files, while the reviewed SDRF contains 1..10."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD060635/PXD060635.sdrf.tsv -t ms-proteomics -t vertebrates --use_ols_cache_only exited 0; sdrf-tools check ... --offline exited 0 (0 terms verified); sdrf-tools score returned 87/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "comment[data file] and all sample/channel columns, rows 1-140",
+      "message": "The bjhb1→TMT1 and bjhb2→TMT2 assignments are inferred from numbering. If swapped, every biological source and factor is attached to the wrong RAW files.",
+      "evidence": "Figure 1 maps TMT1/TMT2 channels but does not name bjhb files; accession-checked PRIDE file list names bjhb1/bjhb2 RAW files but provides no channel design. Obtain a deposited sample key or equivalent source linking each file group to its TMT pool."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "comment[fraction identifier], rows 1-140",
+      "message": "RAW suffixes 1..10 are encoded as fraction identifiers 1..10, asserting a chromatographic/electrophoretic fraction series without evidence.",
+      "evidence": "The template defines this field as the fraction number; the paper and PRIDE project/file metadata do not document a ten-fraction workflow. Resolve the file series from acquisition/sample metadata and annotate the actual fractions or repeats."
+    },
+    {
+      "severity": "important",
+      "category": "provenance",
+      "location": "sandbox/PXD060635/PXD060635.evidence.json, comment[fraction identifier] claim",
+      "message": "The evidence manifest describes fraction identifier 1 for all files, but the reviewed SDRF has identifiers 1..10.",
+      "evidence": "Direct comparison of manifest claim and SDRF values. Update the manifest to describe the actual, source-supported assignment after resolving the underlying fraction issue."
+    },
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "characteristics[biological replicate], Ref1 and Ref2 rows",
+      "message": "Reference mixtures are assigned replicate numbers 1 and 2, which can be mistaken for individual biological replicates.",
+      "evidence": "Methods 2.2 describes each Ref as an equal mixture of experimental samples. Verify how the template intends pooled reference replicate numbering and use an unambiguous representation if available."
+    }
+  ]
+}

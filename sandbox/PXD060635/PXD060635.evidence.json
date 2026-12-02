@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD060635/PXD060635.sdrf.tsv",
+  "dataset": "PXD060635",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD060635"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD060635/files?page=0&pageSize=100"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2025.1542682/full"
+    },
+    {
+      "id": "figure1",
+      "kind": "publication",
+      "location": "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2025.1542682/pdf#page=3"
+    }
+  ],
+  "claims": [
+    {
+      "location": "comment[data file] rows 1-140",
+      "value": "20 Cl10HXY_bjhb1/bjhb2 RAW files",
+      "source_ids": [
+        "pride_files"
+      ],
+      "evidence": "PRIDE lists two groups of 10 RAW files with suffixes 1..10. SDRF has seven used TMT channel rows per file."
+    },
+    {
+      "location": "comment[label] and source name rows 1-140",
+      "value": "Two seven-channel TMT layouts",
+      "source_ids": [
+        "paper",
+        "figure1"
+      ],
+      "evidence": "Figure 1 maps TMT1: 126=pTelF1, 127N=pTelM1, 127C=pAnaF1, 128C=pAnaM1, 129N=pTelF3, 129C=pAnaF3, 130N=Ref1. TMT2 maps corresponding F2/M2 and F3/M3 samples, 130N=Ref2. 128N,130C,131 have no named sample and are omitted from SDRF via empty builder rows."
+    },
+    {
+      "location": "file to TMT pool mapping rows 1-140",
+      "value": "bjhb1\u2192TMT1; bjhb2\u2192TMT2",
+      "source_ids": [
+        "pride_files",
+        "figure1"
+      ],
+      "evidence": "The two deposited bjhb suffix groups match the two labeled TMT pools and their numbering. This is an inference; no deposited sample sheet states the link explicitly."
+    },
+    {
+      "location": "characteristics[organism], [organism part], [sex], [developmental stage], [disease] rows 1-140",
+      "value": "Capra hircus; skin; female/male; adult; normal",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "PRIDE identifies goat and skin; paper Methods say six healthy adult one-year-old goats, three females and three males. Figure 1 distinguishes sexes. Healthy animals and reference pools are encoded as normal for disease."
+    },
+    {
+      "location": "characteristics[hair cycle phase] and factor value[hair cycle phase] rows 1-140",
+      "value": "telogen or anagen",
+      "source_ids": [
+        "paper",
+        "figure1"
+      ],
+      "evidence": "Paper Methods define Tel/Ana sample names and collection months; Ref pools have no single phase."
+    },
+    {
+      "location": "comment[instrument], [cleavage agent details], [reduction reagent], [proteomics data acquisition method] rows 1-140",
+      "value": "Q Exactive; Trypsin; TCEP; DDA",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "PRIDE instrument field and published Methods name these settings."
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-140",
+      "value": "1..10 per bjhb group, generated from RAW list order",
+      "source_ids": [
+        "pride_files"
+      ],
+      "evidence": "The builder assigns fraction identifiers 1..10 to the ten RAW names per TMT channel. No publication or deposited record confirms that these suffixes represent chromatographic fractions."
+    }
+  ],
+  "limitations": [
+    "The association of bjhb1/bjhb2 filename prefixes with published TMT1/TMT2 pools is inferred from shared numbering, not stated in an explicit deposited design file.",
+    "The paper does not identify which sampled skin region produced each proteomics aliquot; SDRF records skin only.",
+    "The paper does not state database search modifications or mass tolerances, so these columns are omitted.",
+    "Reference pool composition is described as equal mix of experimental samples, but its precise aliquot list is not given.",
+    "The ten RAW suffixes per bjhb group are not verified as fractions or technical replicates.",
+    "The current sandbox SDRF retains builder-generated 1..10 fraction identifiers without independent evidence; these values must be resolved before contribution."
+  ]
+}
