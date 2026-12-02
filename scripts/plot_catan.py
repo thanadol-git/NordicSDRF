@@ -201,17 +201,19 @@ NORDIC_AXIAL = {
     "iceland": (-1, 0),
 }
 # Gap between island bounding circles (px).
-ISLAND_GAP = 12
+ISLAND_GAP = 10
+# Soft circle pack (hex-aware pass cleans real tile collisions afterward).
+PACK_RADIUS_SCALE = 0.95
 # Board area for islands (compact side panel; top clears 2-row legend).
 BOARD = (168, 118, 1700, 1120)  # x0, y0, x1, y1
 # Pull projected islands toward their centroid (1 = full Mercator span).
-MAP_COMPRESS = 0.55
+MAP_COMPRESS = 0.48
 
 # Compressed Mercator centroids — map order kept, distances shortened.
 REGION_LONLAT: dict[str, tuple[float, float]] = {
-    "north_america": (-60.0, 50.0),
-    "central_america": (-52.0, 20.0),
-    "south_america": (-40.0, -12.0),
+    "north_america": (-58.0, 50.0),
+    "central_america": (-52.0, 15.0),
+    "south_america": (-48.0, -14.0),
     "nordic": (10.0, 64.0),
     "europe": (8.0, 48.0),
     "russia": (70.0, 60.0),
@@ -241,6 +243,8 @@ MAP_NS_ORDER = (
 # (west, east) pairs that must keep west left of east after packing (SVG x).
 MAP_WE_ORDER = (
     ("north_america", "europe"),
+    ("central_america", "africa"),
+    ("central_america", "europe"),
     ("south_america", "africa"),
     ("africa", "middle_east"),
     ("middle_east", "south_asia"),
@@ -428,7 +432,7 @@ def _pack_islands(
                 br = radii[b]
                 dx, dy = bx - ax, by - ay
                 dist = math.hypot(dx, dy) or 0.01
-                need = ar + br + ISLAND_GAP
+                need = (ar + br) * PACK_RADIUS_SCALE + ISLAND_GAP
                 if dist >= need:
                     continue
                 push = (need - dist) / 2.0 + 1.0
@@ -442,7 +446,7 @@ def _pack_islands(
         # Keep islands inside the board after each pass.
         for rid in ids:
             cx, cy = origins[rid]
-            r = radii[rid]
+            r = radii[rid] * PACK_RADIUS_SCALE
             origins[rid] = (
                 min(max(cx, x0 + r), x1 - r),
                 min(max(cy, y0 + r + 16), y1 - r),
@@ -453,7 +457,7 @@ def _pack_islands(
     def _clamp() -> None:
         for rid in ids:
             cx, cy = origins[rid]
-            r = radii[rid]
+            r = radii[rid] * PACK_RADIUS_SCALE
             origins[rid] = (
                 min(max(cx, x0 + r), x1 - r),
                 min(max(cy, y0 + r + 16), y1 - r),
@@ -470,7 +474,7 @@ def _pack_islands(
                     br = radii[b]
                     dx, dy = bx - ax, by - ay
                     dist = math.hypot(dx, dy) or 0.01
-                    need = ar + br + ISLAND_GAP
+                    need = (ar + br) * PACK_RADIUS_SCALE + ISLAND_GAP
                     if dist >= need:
                         continue
                     push = (need - dist) / 2.0 + 1.0
@@ -492,12 +496,12 @@ def _pack_islands(
                 continue
             nx, ny = origins[north]
             sx, sy = origins[south]
-            need = radii[north] + radii[south] + ISLAND_GAP
+            need = (radii[north] + radii[south]) * PACK_RADIUS_SCALE + ISLAND_GAP
             # SVG y grows downward: north must have smaller y, with clearance.
-            if sy >= ny + need * 0.55:
+            if sy >= ny + need * 0.72:
                 continue
             mid = (ny + sy) / 2.0
-            gap = need * 0.55 / 2.0
+            gap = need * 0.72 / 2.0
             dx = 12.0 if abs(nx - sx) < 1 else 0.0
             origins[north] = (nx - dx, mid - gap)
             origins[south] = (sx + dx, mid + gap)
@@ -512,12 +516,12 @@ def _pack_islands(
                 continue
             wx, wy = origins[west]
             ex, ey = origins[east]
-            need = radii[west] + radii[east] + ISLAND_GAP
+            need = (radii[west] + radii[east]) * PACK_RADIUS_SCALE + ISLAND_GAP
             # SVG x grows rightward: west must have smaller x, with clearance.
-            if ex >= wx + need * 0.55:
+            if ex >= wx + need * 0.72:
                 continue
             mid = (wx + ex) / 2.0
-            gap = need * 0.55 / 2.0
+            gap = need * 0.72 / 2.0
             dy = 12.0 if abs(wy - ey) < 1 else 0.0
             origins[west] = (mid - gap, wy - dy)
             origins[east] = (mid + gap, ey + dy)
@@ -525,16 +529,125 @@ def _pack_islands(
         _clamp()
         return fixed
 
+    def _enforce_americas_stack() -> bool:
+        """Keep Central America between North and South America (same column)."""
+        needed = ("north_america", "central_america", "south_america")
+        if any(r not in origins for r in needed):
+            return False
+        nx, ny = origins["north_america"]
+        cx, cy = origins["central_america"]
+        sx, sy = origins["south_america"]
+        rn = radii["north_america"]
+        rc = radii["central_america"]
+        rs = radii["south_america"]
+        # Shared Americas longitude ≈ mean of NA/SA.
+        tx = (nx + sx) / 2.0
+        # Vertical stack with clearance.
+        gap_nc = ((rn + rc) * PACK_RADIUS_SCALE + ISLAND_GAP) * 0.72
+        gap_cs = ((rc + rs) * PACK_RADIUS_SCALE + ISLAND_GAP) * 0.72
+        # Place CA midway in the free band between NA and SA.
+        top = ny + gap_nc
+        bot = sy - gap_cs
+        if bot < top:
+            # Not enough room: expand NA/SA apart around CA.
+            mid = (ny + sy) / 2.0
+            origins["north_america"] = (tx, mid - gap_nc - rc * 0.1)
+            origins["south_america"] = (tx, mid + gap_cs + rc * 0.1)
+            nx, ny = origins["north_america"]
+            sx, sy = origins["south_america"]
+            top = ny + gap_nc
+            bot = sy - gap_cs
+        ty = (top + bot) / 2.0
+        moved = (
+            abs(cx - tx) > 1.5
+            or abs(cy - ty) > 1.5
+            or abs(nx - tx) > 1.5
+            or abs(sx - tx) > 1.5
+        )
+        origins["north_america"] = (tx, ny)
+        origins["central_america"] = (tx, ty)
+        origins["south_america"] = (tx, sy)
+        _clamp()
+        return moved
+
     for _ in range(14):
-        changed = _enforce_ns() | _enforce_we()
+        changed = _enforce_ns() | _enforce_we() | _enforce_americas_stack()
         _separate(120)
         if not changed:
-            if not (_enforce_ns() | _enforce_we()):
+            if not (_enforce_ns() | _enforce_we() | _enforce_americas_stack()):
                 break
             _separate(120)
     # Final clearance pass (order already asserted).
     _separate(200)
+    _enforce_americas_stack()
+    _separate(80)
     return origins
+
+
+def _resolve_cross_island_hexes(
+    origins: dict[str, tuple[float, float]],
+    by_region: dict[str, list[dict]],
+    sizes: dict[str, float],
+    board: tuple[float, float, float, float],
+    rounds: int = 160,
+) -> None:
+    """Nudge island origins until no hex centers from different islands collide."""
+    x0, y0, x1, y1 = board
+    ids = [rid for rid in origins if rid in by_region]
+    # Clear water ≈ one hex flat-to-flat between islands.
+    min_sep = float(HEX_SIZE) * math.sqrt(3) * 1.08
+
+    def _cells(rid: str) -> list[tuple[float, float]]:
+        ox, oy = origins[rid]
+        size = sizes[rid]
+        members = by_region[rid]
+        out: list[tuple[float, float]] = []
+        if rid == "nordic":
+            for n in members:
+                q, r = NORDIC_AXIAL.get(n["id"], (0, 0))
+                px, py = _axial_to_pixel(q, r, size)
+                out.append((ox + px, oy + py))
+        else:
+            for _, (q, r) in zip(members, _spiral_cells(len(members))):
+                px, py = _axial_to_pixel(q, r, size)
+                out.append((ox + px, oy + py))
+        return out
+
+    for _ in range(rounds):
+        moved = False
+        cells = {rid: _cells(rid) for rid in ids}
+        for i, a in enumerate(ids):
+            for b in ids[i + 1 :]:
+                worst = 0.0
+                wx = wy = 0.0
+                for ax, ay in cells[a]:
+                    for bx, by in cells[b]:
+                        d = math.hypot(bx - ax, by - ay) or 0.01
+                        if d >= min_sep:
+                            continue
+                        push = min_sep - d
+                        if push > worst:
+                            worst = push
+                            wx, wy = (bx - ax) / d, (by - ay) / d
+                if worst <= 0:
+                    continue
+                # Split the push; smaller islands yield more.
+                na, nb = max(1, len(cells[a])), max(1, len(cells[b]))
+                wa, wb = nb / (na + nb), na / (na + nb)
+                ax, ay = origins[a]
+                bx, by = origins[b]
+                origins[a] = (ax - wx * worst * wa, ay - wy * worst * wa)
+                origins[b] = (bx + wx * worst * wb, by + wy * worst * wb)
+                moved = True
+        for rid in ids:
+            cx, cy = origins[rid]
+            r = sizes[rid] + 8
+            origins[rid] = (
+                min(max(cx, x0 + r), x1 - r),
+                min(max(cy, y0 + r + 16), y1 - r),
+            )
+        if not moved:
+            break
 
 
 def _hex_points(cx: float, cy: float, size: float) -> str:
@@ -600,6 +713,23 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         [(rid, radii[rid]) for rid, _ in REGIONS if rid in by_region],
         BOARD,
     )
+    _resolve_cross_island_hexes(origins, by_region, sizes, BOARD)
+
+    def _pin_americas_column() -> None:
+        if not all(r in origins for r in ("north_america", "central_america", "south_america")):
+            return
+        nx, ny = origins["north_america"]
+        _, cy = origins["central_america"]
+        sx, sy = origins["south_america"]
+        tx = (nx + sx) / 2.0
+        if not (ny < cy < sy):
+            cy = (ny + sy) / 2.0
+        origins["north_america"] = (tx, ny)
+        origins["central_america"] = (tx, cy)
+        origins["south_america"] = (tx, sy)
+
+    _pin_americas_column()
+    _resolve_cross_island_hexes(origins, by_region, sizes, BOARD, rounds=40)
 
     layout: dict[str, tuple[float, float, float]] = {}
     for rid, members in by_region.items():
@@ -629,8 +759,8 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         dst_w = max(1.0, x1 - x0)
         dst_h = max(1.0, y1 - y0)
         scale = min(dst_w / src_w, dst_h / src_h)
-        # Keep hexes from becoming unreadably small; allow growth up to ~1.35×.
-        scale = max(0.92, min(1.35, scale))
+        # Dense pack → grow into the board; cap keeps labels readable.
+        scale = max(0.92, min(1.55, scale))
         cx_src = (min_x + max_x) / 2
         cy_src = (min_y + max_y) / 2
         cx_dst = (x0 + x1) / 2
