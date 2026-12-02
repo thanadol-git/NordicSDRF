@@ -21,3 +21,5 @@ Further triage found eight individual mzML files in PXD045481, correcting its in
 PXD002472 adds 64 reviewed rows from two deposited biological-replicate archives. WT/EG filename prefixes, first/second bioprocess phase, and eight gel bands per sample are mapped from the archives and PRIDE protocol. Shared fragment tolerance is not available because MaxQuant lists both ITMS and FTMS settings without a per-file analyzer map.
 
 PXD071266 has a pre-existing 90-row community SDRF covering every RAW file. The current validator rejects its `characteristics[sample type]` value `study sample`. This batch does not replace that community annotation without a re-annotation decision.
+
+PXD004218 has a clear 15-condition by six-fraction RAW pattern, but several experimental proteases (including legumain and cathepsins) lack matching PSI-MS cleavage-agent terms needed by the current template. PXD078491 has an existing community SDRF; it has not yet been audited. Both remain pending.
