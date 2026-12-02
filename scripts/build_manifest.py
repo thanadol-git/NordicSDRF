@@ -86,6 +86,15 @@ DEMONYMS = {
     # Skip demonym "American" — affiliation noise (e.g. American University of …).
     "usa": [], "canada": ["Canadian"],
     "mexico": ["Mexican"], "greenland": ["Greenlandic"],
+    "germany": ["German"],
+    # Skip UK demonyms — British/English match British Columbia, English language, etc.
+    "united_kingdom": [],
+    "switzerland": ["Swiss"], "france": ["French"],
+    "netherlands": ["Dutch"], "spain": ["Spanish"],
+    "italy": ["Italian"], "austria": ["Austrian"], "belgium": ["Belgian"],
+    "ireland": ["Irish"], "czechia": ["Czech"], "poland": ["Polish"],
+    "portugal": ["Portuguese"], "russia": ["Russian"], "greece": ["Greek"],
+    "hungary": ["Hungarian"], "romania": ["Romanian"],
 }
 
 # Extra PRIDE `countries` spellings (beyond display name / demonyms).
@@ -112,6 +121,11 @@ COUNTRY_ALIASES = {
     "usa": ["United States", "USA", "United States of America", "U.S.A."],
     "mexico": ["México", "Estados Unidos Mexicanos"],
     "greenland": ["Kalaallit Nunaat", "Grønland"],
+    # Avoid short "UK" — affiliation substring noise.
+    "united_kingdom": ["United Kingdom", "Great Britain", "England", "Scotland", "Wales"],
+    "netherlands": ["The Netherlands", "Holland"],
+    "czechia": ["Czech Republic", "Czechia"],
+    "germany": ["Deutschland"],
 }
 
 
