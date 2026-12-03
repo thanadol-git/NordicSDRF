@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD013266.sdrf.tsv",
+  "artifact_sha256": "d7f614f8a5ea32a5e59e5a38d5ad46d4f118cab91cf10a88d77b01312be723d4",
+  "verdict": "PASS",
+  "summary": "Independent re-review after MS:1000291 and DTT/IAA fixes found no blocker or important issues; three minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh re-review of revised artifact hash; prior FAIL receipt discarded. Evidence limited to scratchpad/PXD013266/evidence/{pride.json,files.json,manuscript.txt} with accession identity checks."
+  },
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared template NT=ms-proteomics;VV=v1.1.0. 17 data rows × 29 columns (duplicate modification-parameters headers), uniform shape, unique assay names, factor last. sdrf-tools structure OK. parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exits 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 11/11 verified, CLEAN, exit 0. OLS confirms MS:1000291 linear ion trap, PRIDE:0000608 Dithiothreitol (DTT), PRIDE:0000599 Iodoacetamide (IAA). Also consistent: MS:1000556 LTQ Orbitrap XL, MS:1000133 CID, MS:1001251 Trypsin, PRIDE:0000627 DDA, MS:1002038 label free, UNIMOD:4, UNIMOD:35."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "pride.json/files.json accession=PXD013266. Organism, instrument, DDA top-5 CID, linear-trap MS2, trypsin, Carbamidomethyl/Oxidation, 5 ppm/0.5 Da, MS1 400–2000 m/z, DTT then iodoacetamide DIGE equilibration, and per-spot DIGE abundance classes match manuscript and PRIDE protocols. Label-free MS consistent with Coomassie-excised plugs."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "17 comment[data file] values, no duplicates, exact match to 17 deposited .RAW files; .msf excluded. Assay names match file stems."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "17 rows = 17 T. vivax-specific DIGE spots; factor classes recomputed from manuscript Results match every row (TvMT1 higher 6, TvLIEM176 higher 4, equal 7). Technical replicate 1; fraction identifier 1. Biological replicate=1 is an honest placeholder without a deposited spot→(TvMT1/LIEM1/LIEM2) map."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Prior wrong MS:1000262 and not-available reduction/alkylation are corrected to evidenced terms. No fabricated values found; remaining gaps (free-text organism without AC; bio-replicate placeholder; custom factor without characteristics twin) are minor only."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only: exit 0. sdrf-tools structure: OK exit 0. sdrf-tools check: CLEAN exit 0. sdrf-tools score: 96/100 exit 0 (design note only: factor has no matching characteristics column)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[organism] rows 1-17",
+      "message": "Prefer structured NCBITaxon form NT=Trypanosoma vivax;AC=NCBITaxon:5699 instead of bare free text.",
+      "evidence": "OLS resolves NCBITaxon:5699 → Trypanosoma vivax; parse_sdrf accepts the free-text label."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[biological replicate] rows 1-17",
+      "message": "All rows use biological replicate 1 as a placeholder; DIGE used TvMT1 / LIEM 1 / LIEM 2 extracts but no spot→source map is deposited. Keep 1; do not invent per-spot replicate IDs.",
+      "evidence": "PRIDE/manuscript Protein purification: TvMT1, LIEM 1, LIEM 2; RAW names encode SameSpots IDs only."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[DIGE spot abundance class]",
+      "message": "Custom factor has no matching characteristics column (sdrf-tools score design note); acceptable for DIGE abundance class of preparative plugs.",
+      "evidence": "sdrf-tools score Design 75/100: factor has no matching characteristics or comment column. Paper Results assign classes by spot ID."
+    }
+  ]
+}

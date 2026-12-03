@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD032748.sdrf.tsv",
+  "artifact_sha256": "dce38a96ffd2dad0445be827fb6709f5f6cdb781ca58078c3a0fe56486354b6b",
+  "verdict": "PASS",
+  "summary": "Independent re-review of the revised SDRF found no blocker or important issues; prior anatomy/stage, CID/LIT, and fractionation findings are fixed. Two minor design notes remain (opaque filename cohort factor; biological replicate placeholder).",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh independent reviewer subagent without producer transcript; prior FAIL on hash 52acbe02… discarded after producer edits; restarted on current hash dce38a96…"
+  },
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "18 data rows x 29 columns, uniform shape. Active template derived independently: ms-proteomics@1.1.0 only (Trypanosoma cruzi protist; no organism template). parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exit 0; sdrf-tools structure OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check CLEAN (10/10 verified). Bare characteristics cell culture / epimastigote resolve via OLS/BTO (BTO:0000214, BTO:0000409). PRIDE:0000122 verifies as Two Dimensional Polyacrylamide Gel Electrophoresis; instrument/trypsin/label/UNIMOD terms match."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "pride.json/files.json/manuscript identity = PXD032748. Organism, cell culture, epimastigote, LTQ Orbitrap XL, trypsin, Carbamidomethyl/Oxidation, 5 ppm/0.5 Da, and 2DE/DIGE gel-spot workflow match PRIDE protocols + abstract. Dissociation and MS2 analyzer honestly not available. Disease not applicable is defensible for parasite culture (host Chagas tag not forced)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 18 comment[data file] values unique and exact-match the 18 .raw files in scratchpad/PXD032748/evidence/files.json; fraction identifiers equal gel spot numbers from filenames."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "18 gel-spot ID runs; fractionation method 2DE with unique spot fraction IDs; 13 HUMAN + 5 TLG filename cohorts as factor. Per-spot source names with tech replicate 1 are consistent. Strain/growth-cluster biology remains unmapped under abstract-only evidence, which is correctly not invented."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Prior unsupported CID/linear-ion-trap values removed. Organism part/cell type and fractionation no longer misuse not applicable against deposit evidence. No fabricated strain map. Remaining gaps (opaque HUMAN/TLG; bioreg=1) are minor only."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only: exit 0. sdrf-tools check: CLEAN exit 0. structure: exit 0. score: 96/100 exit 0. reconcile --record pride.json: exit 0. Artifact SHA-256 stable at dce38a96ffd2dad0445be827fb6709f5f6cdb781ca58078c3a0fe56486354b6b through checks."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[filename cohort] rows 1-18",
+      "message": "Filename tokens HUMAN/TLG remain opaque without the full paper; acceptable as filename-derived factors until strain/cluster mapping exists.",
+      "evidence": "sdrf-tools score Design 75/100 notes factor has no matching characteristics/comment column. Abstract describes four TcI strains and fast/slow clusters, not HUMAN/TLG labels."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[biological replicate] rows 1-18",
+      "message": "All rows use biological replicate 1 as a placeholder; revisit if spot-to-strain or replicate maps become available from the full paper/supplements.",
+      "evidence": "Abstract-only evidence; no per-file strain or replicate table in the PRIDE deposit."
+    }
+  ]
+}
