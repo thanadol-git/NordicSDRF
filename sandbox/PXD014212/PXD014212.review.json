@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD014212/PXD014212.sdrf.tsv",
+  "artifact_sha256": "9d1dbb08a73e5e4cf0d71155be0f61ce8ea2dae64247b8c4b71da2b7f747f18f",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue across 30 raw-file rows.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer context; only task, artifact, specification, accession-scoped evidence, and deterministic outputs were used."
+  },
+  "evidence_manifest": "sandbox/PXD014212/PXD014212.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and base 1.1.0, sample-metadata 1.0.0, ms-proteomics 1.1.0, plants 1.1.0 templates. 30 rows each have 27 populated, whitespace-clean fields; both template columns and required columns are present; source and assay names are unique. Official parse_sdrf template validation exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Malus domestica is NCBI Taxonomy 3750 in PRIDE project. shoot is BTO:0001243, an exact BTO anatomy term. DDA PRIDE:0000627 and Trypsin MS:1001251 match template examples; maXis MS:1001541 matches project CV; CID MS:1000133 matches PSI-MS; label free sample is template-approved PRIDE label. No obsolete or mismatched encoded term was found."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-matched scratchpad/PXD014212/project.json, metadata.txt, maxquant_parameters.txt, and files_all.json. PRIDE project describes pooled microshoot chloroplast preparations, Malus domestica, DDA, maXis, trypsin, CID, LFQ, 9/12/9 temperatures, and 40 ppm TOF MS/MS tolerance; metadata.txt supplies every per-file group and temperature. No cultivar or developmental stage is asserted."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 34 files_all.json records identify PXD014212; 30 have RAW category. Each of the 30 SDRF data-file names matches one metadata.txt File and one RAW-category PRIDE filename exactly, with no duplicates, missing names, extra names, or non-RAW matches. Assay names equal filenames without .zip."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 9 low/4 \u00b0C, 12 control/22 \u00b0C, 9 high/30 \u00b0C rows. Thirty unique source names and assays represent 30 separate deposited preparations; biological replicate indexes are sequential within group, technical replicate and fraction identifier are 1 for each single archive. Growth-condition factor equals sample characteristic on every row."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "All nontrivial values were compared with accession-scoped source data and template definitions. Unknown cultivar, developmental stage, and precursor tolerance remain not available or omitted; no per-shoot identity is fabricated. Optional reduction and alkylation columns are absent although protocol names DTT and IAA; omission does not assert an unsupported value. Archive internals were not claimed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD014212/PXD014212.sdrf.tsv -t ms-proteomics -t plants --use_ols_cache_only: exit 0, Everything seems to be fine. sdrf-tools check --offline: exit 0, CLEAN. sdrf-tools score: exit 0, 93/100. sdrf-tools reconcile against accession-matched project.json: exit 0, every annotated value agrees."
+    }
+  },
+  "findings": []
+}

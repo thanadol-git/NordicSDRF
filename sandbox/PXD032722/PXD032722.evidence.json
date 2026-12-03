@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD032722/PXD032722.sdrf.tsv",
+  "dataset": "PXD032722",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD032722"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD032722/files?page=0&pageSize=100"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://eprints.ugd.edu.mk/30755/1/2022%20Comparative%20proteomics%20analysis%20of%20human%20FFPE%20testicular%20tissues%20reveals.pdf"
+    }
+  ],
+  "claims": [
+    {
+      "location": "rows 1-27: comment[data file], source name, characteristics[individual]",
+      "value": "27 unique C_1-C_9, Hyp_1-Hyp_9, SC_1-SC_9 patient/run pairs",
+      "source_ids": [
+        "pride_files",
+        "paper"
+      ],
+      "evidence": "PRIDE lists 27 RAW-category .raw.zip entries, nine per prefix; paper Figure 1C labels C_1-C_9, Hyp_1-Hyp_9, SC_1-SC_9 and says 27 patient tissue samples, nine per arm."
+    },
+    {
+      "location": "rows 1-27: characteristics[disease], characteristics[phenotype], factor value[phenotype]",
+      "value": "azoospermia; obstructive, hypospermatogenesis, or Sertoli cell only subtype",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "Project and paper describe 9 obstructive azoospermia, 9 hypospermatogenesis, 9 Sertoli cell only. The Hyp and SC filename prefixes and Figure 1C IDs map directly. C to obstructive is inferred as the only remaining nine-sample arm; the paper uses OA as its comparative label and C for this sample-ID series."
+    },
+    {
+      "location": "rows 1-27: characteristics[organism], characteristics[organism part], characteristics[material type], characteristics[sex]",
+      "value": "Homo sapiens; FFPE testis tissue; male",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "Both records describe biopsies of FFPE testicular tissues from men."
+    },
+    {
+      "location": "rows 1-27: characteristics[age]",
+      "value": "not available",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "Only age range 31-46 and group medians are reported; no patient-level ages are mapped to files."
+    },
+    {
+      "location": "rows 1-27: comment[instrument], comment[proteomics data acquisition method], comment[cleavage agent details]",
+      "value": "Synapt MS; DIA UDMSE; trypsin",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "PRIDE registers Synapt MS and explicitly describes Synapt G2-Si UDMSE acquisition and trypsin preparation; paper independently calls it label-free data-independent acquisition."
+    },
+    {
+      "location": "rows 1-27: comment[modification parameters]",
+      "value": "Carbamidomethyl C fixed; Oxidation M variable",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "The deposited data processing protocol explicitly names fixed carbamidomethyl C and variable oxidation M."
+    }
+  ],
+  "limitations": [
+    "Mapping C_1-C_9 to obstructive azoospermia is an inference from the paper\u2019s three arms and Figure 1C labels rather than an explicit PRIDE file-to-diagnosis table.",
+    "The phenotype terms hypospermatogenesis and Sertoli cell only syndrome are free-text values allowed by the contract, but the offline validator warns because it cannot find them in PATO/EFO.",
+    "Only cohort-level age summaries are available; ages and ancestry are not assigned to individuals.",
+    "Search tolerances are set to auto in the project protocol, so no numerical precursor or fragment tolerance is asserted.",
+    "Each .raw.zip is treated as one deposited Waters RAW archive; internal contents were not downloaded."
+  ]
+}
