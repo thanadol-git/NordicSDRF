@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "artifact": "results/argentina/sandbox/PXD069559/PXD069559.sdrf.tsv",
+  "artifact_sha256": "d97681e07f53504dd2024d099a834b4a9577b32d6c70163f9dce3c5ea2623569",
+  "verdict": "FAIL",
+  "summary": "The two runs are numbered as distinct biological replicates without evidence that they represent independent biological material. This prevents approval of the source-level draft.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer context with the original task, artifact, specification, evidence manifest, and accession-scoped files; no producer transcript or verdict was consulted."
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD069559/PXD069559.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Inspected TERMS.tsv and base/sample-metadata/ms-proteomics/invertebrates v1.1.0 template YAML at sdrf-skills revision f97622a521464cfa385c2a8d5d79cf937c56c3f9. Two rows have 25 columns each; required structural columns and two template declarations are present. parse_sdrf validate-sdrf with ms-proteomics and invertebrates completed successfully. Modification parameters are recommended in the YAML, although sdrf-tools score calls them required."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "The five controlled annotations are Echinococcus granulosus, Data-dependent acquisition (PRIDE:0000627), Q Exactive (MS:1001911), Trypsin (MS:1001251), and beam-type collision-induced dissociation (MS:1000422); labels and accessions were checked against the accession-scoped PRIDE project snapshot and the offline parse_sdrf ontology cache. sdrf-tools check --offline reported zero hallucinations or mismatches, but zero terms verified by its own cache."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE project PXD069559 describes EGPE cell fractions and supernatant but gives no AM18/AM23 biological-source key. The accession-scoped README and evidence manifest explicitly state that the runs cannot be assigned to intracellular or extracellular material or to a specific biological source."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json has projectAccessions PXD069559 on all four records. Its two RAW entries are exactly AM18Filtro.raw and AM23Filtro.raw, each appearing once in comment[data file]; the two MSF files are search outputs and are not listed as raw runs."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "There are two distinct run files and two source names, both labeled technical replicate 1 and fraction identifier 1. No source establishes that these constitute two biological replicates; they could represent different fractions of the same EGPE culture. The fraction factor is conservatively not available in both rows."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The known missing AM18/AM23-to-biological-source key is carried into precise biological replicate ordinals 1 and 2, which assert an unsupported relationship between the runs. Disease and strain are conservatively not available."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s <artifact> -t ms-proteomics -t invertebrates --use_ols_cache_only: exit 0, 'Everything seems to be fine. Well done.' sdrf-tools check --offline: exit 0, CLEAN (0 verified terms). sdrf-tools score: exit 0, 95/100. Online sdrf-tools check could not run because DNS for www.ebi.ac.uk was unavailable."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "rows 1-2, characteristics[biological replicate]",
+      "message": "Values 1 and 2 present AM18_Filtro and AM23_Filtro as separate biological replicates, although the available evidence identifies only two study sample labels and two run files. It does not show that they came from independent biological samples or cultures.",
+      "evidence": "The PRIDE project snapshot describes EGPE cell fractions and supernatant. The accession-scoped README and evidence manifest say no AM18/AM23-to-fraction or specific biological-source key is available. Distinct MSF StudyDefinition sample names alone do not establish biological replication.",
+      "correction_criterion": "Obtain an accession-matched source-to-biological-material key that proves independent biological replicates, or revise the SDRF/design description so that it does not assert unsupported biological replication; then revalidate and request a new independent review."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "file-level, comment[modification parameters]",
+      "message": "The searched carbamidomethylation and oxidation settings are documented in the PRIDE data-processing protocol but absent from the recommended modification parameters columns.",
+      "evidence": "The ms-proteomics v1.1.0 YAML marks comment[modification parameters] as recommended. The PRIDE project snapshot names fixed carbamidomethylation of cysteine and variable oxidation of methionine."
+    }
+  ]
+}
