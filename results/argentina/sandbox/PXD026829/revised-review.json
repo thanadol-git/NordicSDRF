@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD026829.sdrf.tsv",
+  "artifact_sha256": "2141ddc78f8ec882550c73d0aa9d7cd4d8c8b1925449874abf9df2397bb50594",
+  "verdict": "FAIL",
+  "summary": "The five deposited RAW files and most annotated claims are supported, but two material analysis settings explicitly recorded by PRIDE are omitted from recommended template columns.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh independent subagent; no producer transcript or reasoning read"
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD026829/PXD026829.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Inspected TERMS.tsv and active base 1.1.0, sample-metadata 1.0.0, ms-proteomics 1.1.0, and crosslinking 1.0.0 YAML. Five rows have 25 columns and distinct assay/data-file pairs. parse_sdrf validate-sdrf with ms-proteomics and crosslinking, using OLS cache only, exited 0 with 'Everything seems to be fine.'"},
+    "ontology_integrity": {"status": "pass", "evidence": "Accession-exact saved OLS records in ontology_terms.json match NCBITaxon:339, PRIDE:0000627, MS:1002523, MS:1001251, MS:1000422, and XLMOD:02029 labels and ontology families. The records contain no obsolescence flag. Offline sdrf-tools check exited 0 and reported CLEAN; online check could not resolve www.ebi.ac.uk."},
+    "source_evidence": {"status": "pass", "evidence": "Accession-matched PRIDE project.json independently confirms Xanthomonas campestris, excised monomer/dimer bands from DSP-treated XccBphP, trypsin, Q Exactive HF, DDA top-15, stepped HCD, and 5/20 ppm search tolerances. The monomer RAW basenames omit DSP, but the protocol explicitly applies DSP treatment to both bands."},
+    "file_mapping": {"status": "pass", "evidence": "Every files.json entry has projectAccessions containing PXD026829. Its five category RAW fileNames match the five distinct SDRF comment[data file] values exactly; the other deposited files are mzid, MS2, and FASTA."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed three dimer and two monomer RAW acquisitions, two band-level source names, biological replicate 1 for each band, technical replicate indices 1-3 and 1-2, and one factor value per band. The source does not establish independent biological preparations."},
+    "omission_safety": {"status": "fail", "evidence": "PRIDE dataProcessingProtocol explicitly states variable methionine oxidation; sampleProcessingProtocol explicitly states stepped normalized collision energies of 27% and 30%. Both have recommended ms-proteomics/crosslinking columns but are absent."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -s annotations/PXD026829.sdrf.tsv -t ms-proteomics -t crosslinking --use_ols_cache_only exited 0. sdrf-tools check --offline --spec .../TERMS.tsv exited 0 CLEAN. sdrf-tools score exited 0, 99/100; it called missing comment[modification parameters] required despite the active YAML marking it recommended. The online check failed DNS resolution, so offline evidence and cache-only validator were used."}
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "All rows: absent comment[modification parameters] column",
+      "message": "Record the documented variable methionine oxidation search modification.",
+      "evidence": "PXD026829 project.json dataProcessingProtocol states 'methionine oxidation was set as a variable modification'; ms-proteomics 1.1.0 recommends comment[modification parameters]. Correction criterion: add the supported structured oxidation term for all applicable assays, or document why the protocol does not apply to a specific assay."
+    },
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "All rows: absent comment[collision energy] column",
+      "message": "Record the documented stepped collision energies at the granularity supported by the acquisitions.",
+      "evidence": "PXD026829 project.json sampleProcessingProtocol states stepped HCD at normalized collision energies of 27% and 30%; crosslinking 1.0.0 recommends comment[collision energy]. One RAW basename specifically says stepped_NCE, so confirm whether the shared protocol applies to all five runs before assigning a common value. Correction criterion: add justified per-assay values, or retain an explicit evidence limitation if run-level settings cannot be verified."
+    }
+  ]
+}
