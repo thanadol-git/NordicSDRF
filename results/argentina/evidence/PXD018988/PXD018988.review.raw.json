@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "artifact": "results/argentina/sandbox/PXD018988/PXD018988.draft.tsv",
+  "artifact_sha256": "4d297d1312788239f301ccd3d165efcfd70a99520eb34544985d70389caebca5",
+  "verdict": "PASS",
+  "summary": "The six-row source-level SDRF is supported by the available offline record. All six RAW headers name a Top15 acquisition method, supporting DDA. The available record does not map JV01/JV02 to the two phosphate concentrations, so the draft appropriately leaves those conditions and factor values unassigned.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; no producer transcript or prior verdict used",
+    "reviewer": "independent-review-agent"
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD018988/PXD018988.evidence.json",
+  "specification": {
+    "root": "/home/thanadol.sutantiwani@Olink.local/Github/sdrf-skills/spec/sdrf-proteomics",
+    "revision": "f97622a",
+    "active_templates": ["ms-proteomics v1.1.0"]
+  },
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared ms-proteomics v1.1.0 matches the six-row MS file. Column order and row shape pass sdrf-tools structure; parser validation exits 0. Modification parameters are recommended in the template, despite score's 'required' wording."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Offline parser validation exits 0 for ms-proteomics; instrument MS:1001911, trypsin MS:1001251, HCD MS:1000422, and DDA PRIDE:0000627 use the expected controlled term forms. Offline sdrf-tools check reports no hallucinated or mismatched terms."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "project.json supports strain, 48 h harvest, at least three biologically independent replicates, Q Exactive, trypsin, and HCD. Each of six RAW method headers names 120 MIN Top15 4uL.meth, supporting top-15 data-dependent acquisition, though scan events were not independently inspected. LFQ StudyDefinition lists the six samples but has empty factor definitions and per-sample factor values."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All six PRIDE file entries with category RAW have projectAccessions containing PXD018988 and match the six distinct comment[data file] values exactly once; there are no missing, duplicate, or non-RAW mappings."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Six source names and six assays correspond to JV01 and JV02 series with replicate suffixes 1-3. One label-free injection and fraction identifier 1 per source. The study compares 2 and 60 mM Pi, but no available source assigns a concentration to either JV series; no factor values can be stated truthfully. With one recorded instrument, instrument-by-condition confounding cannot be assessed without the condition map."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "The draft omits phosphate concentration and factor values because neither PRIDE metadata, RAW method headers, nor LFQ StudyDefinition links JV01/JV02 to 2 or 60 mM. It also omits search modifications and tolerances pending extraction of search settings. These omissions avoid unsupported per-source claims and are declared in the manifest."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s <artifact> -t ms-proteomics --use_ols_cache_only: exit 0, 'Everything seems to be fine'; sdrf-tools structure: exit 0; sdrf-tools check <artifact> --offline: exit 0, CLEAN; sdrf-tools reconcile <artifact> --record project.json --accession PXD018988: exit 0, all annotated values agree; sdrf-tools score <artifact>: exit 0, 82/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design metadata",
+      "location": "factor value[phosphate concentration] (absent)",
+      "message": "The experimental phosphate comparison cannot be represented per source with the available evidence.",
+      "evidence": "project.json describes 2 and 60 mM Pi; lfq_study_excerpt.json has empty factor definitions and values; no JV01/JV02 mapping is recorded.",
+      "correction_criterion": "Add per-source phosphate values and factor values only if a trustworthy JV01/JV02 to concentration map is obtained."
+    },
+    {
+      "severity": "minor",
+      "category": "technical metadata",
+      "location": "comment[modification parameters], comment[precursor mass tolerance], comment[fragment mass tolerance] (absent)",
+      "message": "Search modifications and tolerances are not yet extracted from deposited search results.",
+      "evidence": "The local project record and supplied excerpts do not provide the search parameter details; the ms-proteomics template marks modification parameters recommended.",
+      "correction_criterion": "Extract and add exact search parameters from the deposited result files if available."
+    }
+  ]
+}

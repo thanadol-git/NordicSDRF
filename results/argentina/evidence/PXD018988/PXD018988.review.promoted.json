@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD018988.sdrf.tsv",
+  "artifact_sha256": "4d297d1312788239f301ccd3d165efcfd70a99520eb34544985d70389caebca5",
+  "verdict": "FAIL",
+  "summary": "Six raw files map cleanly and the official ms-proteomics validator passes, but the experimental phosphate factor cannot be assigned to any sample from the available deposition or publication evidence.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer; no producer transcript or prior review read."
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD018988/PXD018988.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and base 1.1.0, sample-metadata 1.0.0, ms-proteomics 1.1.0 YAML; bacterial single-species shotgun dataset activates ms-proteomics only. Six rows have 18 columns with required fields, unique assay/data-file combinations and valid structured values; official validator exit 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "NCBI taxonomy 60520 resolves to Lactiplantibacillus paraplantarum; MS:1001911 Q Exactive is in PRIDE project record; trypsin and HCD align with publication methods. PRIDE:0000627 DDA, MS:1001251 Trypsin and MS:1000422 HCD use template-backed labels/accessions and passed official cache-only validation. Offline sdrf-tools check found zero ontology conflicts but verified zero remote terms."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Read accession-matched project.json, files.json, raw_method_excerpt.json and lfq_study_excerpt.json; Frontiers paper Methods 2.11 independently supports 48 h, label-free, trypsin, Q Exactive and HCD. Raw-method excerpt identifies Top15 method for each of the six RAW files. Neither article nor deposition supports sample-specific phosphate assignment."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json has projectAccessions [PXD018988] for every entry; exactly six RAW records, JV01-1/2/3 and JV02-1/2/3, match six unique comment[data file] values one-to-one; seven pdResult files are correctly excluded."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Rows represent two JV filename series with three samples each and technical replicate 1; paper describes two 48 h phosphate conditions (2 mM and 60 mM), while LFQ StudyDefinition has empty Factors and FactorValues and no JV-to-condition key. The condition represented by either series cannot be determined."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No per-row phosphate concentration was invented; comparison of all 18 columns with accession-matched project, files and paper found no other material unsupported specificity. Search modifications and tolerances remain omitted because per-search values were not extracted."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD018988.sdrf.tsv -t ms-proteomics --use_ols_cache_only exited 0 (Everything seems to be fine. Well done.); sdrf-tools check --offline --spec .../TERMS.tsv exited 0 (CLEAN, 0 hallucinations); sdrf-tools score exited 0 (82/100). Online sdrf-tools check could not resolve www.ebi.ac.uk in sandbox; score incorrectly calls modification parameters required although active YAML says recommended."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "factor value[phosphate concentration] absent for rows 1-6",
+      "message": "The two biological phosphate conditions cannot be assigned to JV01 and JV02, so the central experimental comparison is not recoverable from this SDRF.",
+      "evidence": "Frontiers Methods 2.11 identifies CDM-P and CDM+P at 48 h; results describe 2 mM and 60 mM. PRIDE project protocol describes both conditions without mapping to filenames. Accession-matched lfq_study_excerpt.json lists all six samples but has empty Factors and FactorValues.",
+      "correction_criterion": "Obtain a source-backed JV01/JV02-to-phosphate mapping (e.g. submitter clarification or verifiable deposited result metadata), then add per-row factor values; do not infer the assignment from filename order."
+    }
+  ]
+}

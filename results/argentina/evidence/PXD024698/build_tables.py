@@ -39,6 +39,7 @@ with (HERE / "samples.tsv").open("w", newline="") as handle:
 technical = [
     ("comment[sdrf version]", "v1.1.0"),
     ("comment[sdrf annotation tool]", "manual curation"),
+    ("comment[proteomics data acquisition method]", "NT=Data-dependent acquisition;AC=PRIDE:0000627"),
     ("comment[instrument]", "NT=Q Exactive;AC=MS:1001911"),
     ("comment[cleavage agent details]", "NT=Trypsin;AC=MS:1001251"),
     ("comment[dissociation method]", "NT=beam-type collision-induced dissociation;AC=MS:1000422"),

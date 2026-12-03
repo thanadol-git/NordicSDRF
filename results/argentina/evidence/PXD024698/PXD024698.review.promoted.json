@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD024698.sdrf.tsv",
+  "artifact_sha256": "722537f0d08e587e7e8bec265d225af7b449f1b824922f4873974ce2495e6b7e",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue in the 12-row promoted SDRF. Per-run treatment assignments remain unavailable because the deposited study definition lacks a sample-to-treatment key.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer context; producer transcript and prior review reports were not used."
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD024698/PXD024698.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and active base 1.1.0, sample-metadata 1.0.0, ms-proteomics 1.1.0, and plants 1.1.0 templates at specification revision f97622a521464cfa385c2a8d5d79cf937c56c3f9. The 25-column TSV has 13 lines of consistent width, required fields and two valid template declarations, no empty cells or duplicated sample/assay pairs. Official parse_sdrf validation passed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "The OLS-cache-only official validator accepted the unique organism, BTO anatomy, PRIDE and MS controlled terms and structured accessions. Zea mays and BTO:0002854 corn silk also match the accession-specific PRIDE project record. Q Exactive, trypsin, HCD, DTT and iodoacetamide labels agree with that record and cited MS/PRIDE accessions. The acquisition term agrees with all 12 RAW method excerpts. No unsupported finer biological term is asserted."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-read PXD024698 project.json, study_definition_excerpt.json, raw_method_excerpt.json, and the accession-checked files.json. Project metadata supports maize silk, Q Exactive, trypsin, HCD, DTT, iodoacetamide and label-free quantification. Twelve RAW headers each report FULL MS / DD-MS² (TOPN), TopN 15. StudyDefinition lists VC05-VC16 but empty Factors and FactorValues; the SDRF accordingly leaves treatment and disease per-run values unavailable."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every one of 38 PRIDE file records declares projectAccessions=[PXD024698]. The twelve .raw filenames are exactly VC05.raw through VC16.raw, each appearing once in comment[data file]; set difference is empty. No search-output file is used as a raw file."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 12 unique source names, assay names, RAW files and local biological replicate identifiers 1-12, each with technical replicate 1 and fraction 1. The source protocol describes three biological repeats per group, but the VC-to-group key is absent; the SDRF does not claim within-group replicate numbering or assign treatment factors."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked all nontrivial values against accession-specific evidence. Developmental stage, disease, treatment factors and search modification parameters remain not available where sample-level or search evidence is absent. Missing recommended mass-tolerance columns are not derivable from supplied protocol. The shared acquisition mode is supported by each individual RAW header rather than a cohort inference."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD024698.sdrf.tsv -t ms-proteomics -t plants --use_ols_cache_only: exit 0, 'Everything seems to be fine. Well done.' sdrf-tools score: exit 0, 82/100. sdrf-tools check --offline --spec .../TERMS.tsv: exit 0, CLEAN with 0 hallucinations, label mismatches, wrong ontology terms or UNIMOD swaps. Online sdrf-tools check could not resolve www.ebi.ac.uk; the offline check did not independently verify live ontology records."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design metadata",
+      "location": "factor value[Fusarium challenge] and factor value[Trichoderma inoculation], rows 2-13",
+      "message": "All factor values are not available, limiting group-level reuse.",
+      "evidence": "The accession-specific StudyDefinition excerpt has empty factor definitions and per-sample factor values; the published group design cannot be mapped to VC sample names. Add group values only if an authoritative sample-to-group key becomes available.",
+      "correction_criterion": "Provide an accession-specific VC-to-treatment key, then assign both factors and within-group replicate identifiers accordingly."
+    }
+  ]
+}
