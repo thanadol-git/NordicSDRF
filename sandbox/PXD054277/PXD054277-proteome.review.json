@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD054277/PXD054277-proteome.sdrf.tsv",
+  "artifact_sha256": "2ba39eead10c5afdcaf709c61f352d7325755f5de7c9bdb2aa90216401cf740f",
+  "verdict": "PASS",
+  "summary": "Independent review of 48 rows, 28 columns and 8 PRIDE RAW files found no blocker or important issue. The deposited sheet supports all six TMT sample assignments; project prose and RAW header audit support the instrument and search settings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent, given only original request, artifacts, manifests, source records, spec and deterministic validation summary; no producer transcript or reasoning"
+  },
+  "evidence_manifest": "sandbox/PXD054277/PXD054277-proteome.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics v1.1.0 verified against template manifest, base and sample-metadata inheritance and TERMS.tsv; 28-column order and repeated modification columns inspected positionally; all rows have uniform width and no duplicate row coordinates."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Offline parse_sdrf and sdrf-tools check passed; 9 terms checked, 5 verified, zero hallucinated, label mismatches, wrong ontology or UNIMOD swaps. Terms and enrichment wording match spec guidance; all five modification columns use expected UNIMOD accessions."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened project.json, deposited Ksg1_sample_description.xlsx and raw_header_audit.json. Channel/sample labels and treatment groups match workbook; fission yeast, DDA, Eclipse, trypsin, tolerances and modifications match project prose and RAW headers. PRIDE structured Exploris field conflicts with narrative and all 12 RAW headers, which support Eclipse."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 8 distinct data files occur in PXD054277 files.json and its projectAccessions; each occurs on exactly six channel rows; no overlap between three SDRFs. Workbook Files description maps these names to the proteome workflow."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Workbook gives Control1-3 and Inhibitor1-3 mapped to TMT126-131. Every RAW file has one row per channel; factor groups and biological replicate ordinals agree. eight offline fractions numbered 1-8. No duplicate source/file/channel coordinates."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked all nontrivial values against workbook and project narrative. Missing organism part uses allowed not available; proteome enrichment uses not applicable; method-specific enrichment is represented by separate files and RAW names. No unsupported sample demographics or tissue claims."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Independent parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only, sdrf-tools structure, check --offline, reconcile --record project.json --accession PXD054277, and score all exited 0; score 96/100 (factor column has no matching characteristic advisory)."
+    }
+  },
+  "findings": []
+}
