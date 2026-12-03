@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD053920/PXD053920-phosphoproteome.sdrf.tsv",
+  "artifact_sha256": "6d176e620a903cc7390fe51bf82f301eaff862546a4d82e108540da019a218a8",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. The 18-channel, ten-fraction phosphoproteome design matches the workbook, PRIDE record, and paper.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh independent reviewer; producer transcript, reasoning, and verdict were not consulted."
+  },
+  "evidence_manifest": "sandbox/PXD053920/PXD053920-phosphoproteome.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "The declared ms-proteomics 1.1.0 template is appropriate for the yeast LC-MS/MS dataset. Positional TSV inspection found 180 rows with 33 cells each, six legal repeated modification-parameter columns, valid column order, and 180 unique source/file/label coordinates. parse_sdrf and sdrf-tools structure both exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check --offline exited 0 CLEAN: nine terms checked, six verified, zero hallucinated terms, label mismatches, wrong ontology, or UNIMOD swaps. The PRIDE record independently confirms organism NEWT:1264690, Orbitrap Exploris 480 MS:1003028, and DDA PRIDE:0000627; the paper and record confirm the other technical terms."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession-scoped project.json declares PXD053920 and the fission-yeast title. Its protocol and the paper Methods support TMTpro labeling, TiO2 plus Fe-NTA phosphopeptide enrichment, trypsin digestion, Exploris 480, 4.5 ppm main-search precursor and 20 ppm fragment tolerances. The paper explicitly specifies fixed Carbamidomethyl C and TMTpro K/peptide N-terminus and variable Oxidation M, Acetyl protein N-terminus, and Phospho S/T/Y. Paper Methods and Fig. 1 support pat1-114 34 °C with 4.5/6 hour meiotic harvests and pat1-as2 25 °C with 25 µM 1-NM-PP1 and 8.5/9.5 hour harvests; mitotic cultures were collected before induction."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 50 accession-scoped files.json entries have projectAccessions=[PXD053920]. The ten V004 phosphoproteome RAW files exactly match the ten workbook phosphoproteome parent basenames after removing the FAIMS voltage suffix from mzXML derivatives; all ten appear in the SDRF exactly 18 times. Workbook offline fraction numbers 1-10 agree with every row. The -40 V and -60 V mzXML derivatives are processing outputs of each parent RAW file."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "The 180 rows encode 18 unique biological sources, equal to 2 pat1 alleles x 3 stages x 3 biological replicates, across ten fractions. Each RAW file has one row for every TMT channel. Positional comparison against the workbook TMT labeling sheet confirmed all 18 label-to-allele/stage/replicate mappings, including 126C represented by the single PRIDE TMT126 term. Every sample group has three sources and 30 fraction-channel rows."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "The workbook gives channel-to-condition and fraction mapping but no distinct culture IDs, and the SDRF makes no additional culture-ID claim. Mitotic sampling times are not asserted. Positional csv.reader inspection confirms all six repeated modification columns on all 180 rows and no dropped search modification. The record's two FAIMS voltage mzXML derivatives per fraction were correctly mapped to their single parent RAW acquisition."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exited 0 ('Everything seems to be fine'); sdrf-tools structure exited 0; sdrf-tools check --offline exited 0 CLEAN; sdrf-tools reconcile --record project.json --accession PXD053920 exited 0 with every value agreeing with the deposit; sdrf-tools score exited 0 at 100/100."
+    }
+  },
+  "findings": []
+}

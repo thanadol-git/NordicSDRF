@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD052185/PXD052185.sdrf.tsv",
+  "artifact_sha256": "9a9aa3eef2ad295c37cc03df26d7a82c8141f5ce2f280e9a437aa1b40aecd751",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue. All 47 deposited RAW files map one-to-one; cohort and method claims agree with the publication. Two sdrf-tools ontology warnings are false positives against official UniMod records.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent; no producer transcript, reasoning, verdict, or summary consulted"
+  },
+  "evidence_manifest": "sandbox/PXD052185/PXD052185.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and templates.yaml; independently derived ms-proteomics 1.1.0 plus human 1.1.0 (with sample-metadata 1.0.0 and base 1.1.0 inheritance). Header, 47 row shapes, repeated template/modification columns, reserved values, and uniqueness agree; official combined validator passed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check verified 11 of 13 controlled terms, with no label mismatch, wrong ontology, or UniMod swap. Its two hallucination flags are false positives: official UniMod accession 765 is Met-loss and 766 is Met-loss+Acetyl, each specific to protein N-terminal M, matching all 47 rows. Other terms were checked by live OLS via sdrf-tools and the official parse_sdrf validator."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE accession PXD052185 project title, instrument and protocols checked against accession-scoped project.json; all 57 files assert projectAccessions=[PXD052185]. Publication Methods 4.1 (20/8/8/8/3 women, categories), 4.2 (peripheral blood and CD19 bead isolation), and 4.3 (DDA HCD, trypsin, five search modifications, 10 ppm/0.02 Da) support annotated values. Individual ages and benign diagnoses correctly remain not available."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Compared every data-file cell with accession-scoped PRIDE files.json: exactly 47 unique PRIDE RAW-category .raw files, 47 unique SDRF files, zero missing/extra/duplicate; each assay name matches the stem, source code matches filename, and suffix matches cohort (TNBC alias checked)."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 47 unique source/individual/assay IDs: healthy 20, benign 8, luminal A 8, luminal B 8, TNBC 3, matching publication Methods 4.1. One RAW measurement per source (meranie1), technical replicate 1, nonpooled, label free, fraction 1. Healthy acquisition dates precede all patient dates; this possible batch confounder is recorded as minor."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No cohort mean/range age copied to individuals, no unreported benign diagnosis asserted, and cell type is generic B cell rather than unproven purity/subtype. Disease is normal for healthy, breast carcinoma for cancer groups, not available for benign. Optional acquisition dates could improve awareness of cohort/date separation but their absence does not assert an unsupported value."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human with live ontology exit 0: “Everything seems to be fine.” Cache-only same exit 0. sdrf-tools score exit 0: 94/100. sdrf-tools check exit 1 solely for Met-loss and Met-loss+Acetyl lookup false positives; official UniMod records 765 and 766 independently adjudicate both as correct. No unresolved deterministic error."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "file: comment[acquisition date] omitted",
+      "message": "The deposited RAW filename dates separate controls (June–September 2023) from all patient groups (November 2023), a potential batch confounder. An optional acquisition-date column would make the pattern easier to analyze.",
+      "evidence": "All 20 healthy filenames begin 202306 or 202309; all 27 benign/cancer filenames begin 202311. The template marks acquisition date optional. Correction criterion: optionally extract filename dates into comment[acquisition date] after confirming filename dates represent acquisition dates."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD002472/PXD002472.sdrf.tsv",
+  "dataset": "PXD002472",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD002472"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD002472/files/all"
+    },
+    {
+      "id": "rep1",
+      "kind": "deposited_archive",
+      "location": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2016/05/PXD002472/BiologicalReplicate1.rar"
+    },
+    {
+      "id": "rep2",
+      "kind": "deposited_archive",
+      "location": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2016/05/PXD002472/BiologicalReplicate2.rar"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1186/s12934-016-0496-5"
+    }
+  ],
+  "claims": [
+    {
+      "location": "rows 1-64: source name, characteristics[biological replicate], comment[data file], comment[fraction identifier]",
+      "value": "eight samples by WT/EG prefix, replicate 1/2 and observed 20/24/26/29 h; each sample has eight gel bands",
+      "source_ids": [
+        "pride_files",
+        "pride_project",
+        "rep1",
+        "rep2"
+      ],
+      "evidence": "PRIDE lists 64 RAW files, eight per group with suffix 1-8. Sample protocol says whole protein lanes were cut into eight bands. Deposited BiologicalReplicate1.rar and BiologicalReplicate2.rar each contain experimentalDesignTemplate.txt listing the corresponding RAW basenames under experiments A-D."
+    },
+    {
+      "location": "rows 1-64: factor value[fermentation group], factor value[bioprocess phase], characteristics[sampling time]",
+      "value": "WT and EG prefixes; t1 and t2 phases; observed hours from each filename",
+      "source_ids": [
+        "pride_files",
+        "rep1",
+        "rep2",
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "Deposited design tables map WT to experiments A/B and EG to C/D, with first and second timepoint per group. Paper and PRIDE describe samples before rapid growth and at onset of rapid growth. Exact hours are encoded in each RAW basename."
+    },
+    {
+      "location": "rows 1-64: characteristics[organism]",
+      "value": "Saccharopolyspora erythraea",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "PRIDE organism and paper title both identify S. erythraea."
+    },
+    {
+      "location": "rows 1-64: comment[instrument], comment[proteomics data acquisition method], comment[cleavage agent details]",
+      "value": "LTQ Orbitrap Velos, DDA and trypsin",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "PRIDE sample processing explicitly identifies instrument, top-nine MS/MS acquisition and overnight trypsin digestion."
+    },
+    {
+      "location": "rows 1-64: comment[modification parameters]",
+      "value": "fixed carbamidomethyl C, variable oxidation M and protein N-terminal acetylation",
+      "source_ids": [
+        "pride_project",
+        "rep1"
+      ],
+      "evidence": "PRIDE data processing and MaxQuant parameters.txt in both BiologicalReplicate archives specify modifications."
+    }
+  ],
+  "limitations": [
+    "EG is retained as the exact deposited filename prefix. The paper compares WT with a high-producing strain, but the deposit does not explicitly state that EG is that named high-producing strain.",
+    "Biological replicate ordinals derive from deposited BiologicalReplicate1.rar and BiologicalReplicate2.rar filenames and corresponding experimental design tables.",
+    "The two bioprocess phases were sampled at different absolute hours by strain and replicate. These hours are retained individually; t1/t2 are phase labels mapped from experiments A-D.",
+    "Both MaxQuant parameter files specify 0.5 Da ITMS and 20 ppm FTMS fragment tolerances; the accession-scoped evidence does not establish a single analyzer mode for all files, so the shared fragment tolerance is not available. Precursor tolerance is also not available."
+  ]
+}

@@ -1,0 +1,5 @@
+# PXD053920 sandbox annotation
+
+Two SDRFs cover all 46 deposited RAW files: 36 offline fractions for the total proteome (648 channel rows) and 10 offline fractions for the phosphoproteome (180 channel rows). Each fraction is an 18-channel TMTpro mixture spanning two pat1 alleles, three cell-cycle states, and three biological replicates per state. The [deposited sample workbook](Pat1_sample_description.xlsx) supplies the file-to-fraction and channel-to-sample key; the [paper](https://www.nature.com/articles/s41598-024-74523-0) supplies the induction temperatures, drug treatment, sampling times, and search modifications.
+
+The SDRFs use PRIDE's generic TMT reporter-channel terms because reporter-specific TMTpro terms are not available in the current label ontology. The workbook establishes that the reagent is TMTpro 18plex and identifies the exact reporter position of each sample. FAIMS -40 V and -60 V mzXML derivatives of each RAW file are represented by their one deposited parent RAW acquisition.

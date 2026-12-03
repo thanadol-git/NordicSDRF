@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD081996/PXD081996-phosphoproteome.sdrf.tsv",
+  "artifact_sha256": "558cad764c7b73d5d21bbda5a6f0013ab621d074e63f704bc981ab325e6c9470",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues in the 18 phosphoproteome rows.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh independent subagent; no producer transcript, reasoning, verdict, or summary consulted."
+  },
+  "evidence_manifest": "sandbox/PXD081996/PXD081996-phosphoproteome.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and templates.yaml at sdrf-skills revision f97622a521464cfa385c2a8d5d79cf937c56c3f9 plus base 1.1.0, sample-metadata 1.0.0, ms-proteomics 1.1.0, and plants 1.1.0 YAML. The artifact declares ms-proteomics and plants, has 31 cells in every header/data row, valid template versions, unique source/assay/file identifiers, and required fields. Official parse_sdrf validator exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Offline sdrf-tools check exited 0: eight unique controlled terms checked, four explicitly verified, zero hallucinated terms, label mismatches, wrong ontologies, or UNIMOD swaps. PRIDE project PXD081996 separately confirms NEWT:46066 Phelipanche ramosa, MS:1003094 Orbitrap Exploris 240, and PRIDE:0000627 DDA; protocol confirms HCD, trypsin, and TiO2 enrichment."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession-scoped project.json has accession PXD081996 and matching title. Its sample and data-processing protocols substantiate seed material, 100 mg seed aliquots, GR24 at 30 min and 6 h, TiO2 phosphopeptide enrichment, Orbitrap Exploris 240 DDA/HCD, trypsin, 2 ppm main-search precursor and 10 ppm fragment tolerances, fixed carbamidomethyl C, and variable oxidation M, protein N-terminal acetylation, phospho S/T/Y for enriched peptides. Accession-scoped deposited-sdrf.tsv maps C/L/S and biological replicates 1-6 to conditioned/GR24-30min/GR24-6h. Unknown developmental stage and per-control incubation time were not asserted."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Accession-scoped files.json: all 41 entries carry projectAccessions=[PXD081996]. The archive lists 36 RAW files, including exactly 18 P-prefixed phosphoproteome RAW files, all categorized as Associated raw file URI. Every one of those 18 appears once in comment[data file], with no missing, extra, or duplicate phosphoproteome files. Names also match deposited SDRF entries after adding .raw."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 18 assays and 18 distinct sources: six biological replicates each for conditioned, GR24-30min, and GR24-6h. Each has technical replicate 1, fraction identifier 1, and label free sample. Every row's treatment and replicate agrees with the accession-scoped deposited SDRF; there is no unsupported control duration."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "All nontrivial populated biology, treatment, enrichment, acquisition, and search values were compared with the accession-scoped PRIDE record and deposited SDRF. The file avoids an unsupported specific developmental stage, exact control incubation time, and source-level detail within each 100 mg seed aliquot. The optional treatment concentration and acquisition settings can be recovered from the project protocol without changing the present mapping."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s artifact -t ms-proteomics -t plants --use_ols_cache_only exited 0: Everything seems to be fine. sdrf-tools check artifact --offline exited 0: CLEAN. sdrf-tools score artifact exited 0: 96/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[GR24 exposure]",
+      "message": "The factor has no matching characteristics or comment column; sdrf-tools score reports this advisory and rates design 75/100.",
+      "evidence": "The factor values directly match the deposited SDRF stress groups, so this does not change the treatment mapping or block approval.",
+      "correction_criterion": "Optionally add a source-backed treatment characteristic if future annotation needs explicit factor/characteristic pairing."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD025411/PXD025411.sdrf.tsv",
+  "artifact_sha256": "4a47f39387a27af2220b36daea0f19fd01f55353da8f06b5bc4157d1453b408d",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue. All 36 deposited RAW files map once to 12 biological samples and four balanced conditions.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent reviewer; did not read producer transcript or edit artifact"
+  },
+  "evidence_manifest": "sandbox/PXD025411/PXD025411.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read bundled SDRF TERMS.tsv and templates.yaml, active ms-proteomics 1.1.0 plus inherited sample-metadata 1.0.0 and base 1.1.0. Single active technology template is appropriate for cultured protist DDA; 27 columns, 36 rows all width 27, required fields present, no empty cells or duplicate assay/data-file keys. Official validator exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "PRIDE project PXD025411 structured organism NEWT:91374 and instrument MS:1001910 match names in SDRF. DDA PRIDE:0000627, Trypsin MS:1001251, HCD MS:1000422, Carbamidomethyl UNIMOD:4, and Oxidation UNIMOD:35 passed official/offline checks; sdrf-tools check --offline CLEAN, zero hallucinations or mismatches. Instrument cache warning is due to unresolved offline cache term; PRIDE record independently confirms accession and label."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-scoped PRIDE project.json (accession PXD025411) and original paper PMC8611851. Project protocol states nutrient-rich and nutrient-poor seawater media, aerobic versus 3-day hypoxia, three biological replicates each acquired in three technical replicates, Orbitrap Elite Top15 DDA HCD, trypsin and search parameters. Later PLOS Biology article doi:10.1371/journal.pbio.3003319 explicitly defines Diplo as nutrient-rich and Hemi as nutrient-poorer. Filename oxygen tokens align with original paper R+/R-/P+/P- contrasts."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Inspected accession-scoped files.json; all 39 file records have projectAccessions=[PXD025411]. Exactly 36 are .raw, and SDRF maps each once, with no missing, extra or duplicate RAW names. Three non-raw records (mzTab.mzTab.gz, spectra.zip, FASTA) correctly excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 4 conditions x 3 biological replicate IDs x 3 deposited acquisitions = 36 rows. Each condition has 9 files and each source name has 3 files with technical replicate ordinals 1-3. Nonconsecutive run suffixes 01/02/04 and 02/03/04 are represented as deposited acquisitions without asserting missing runs."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Reviewed all unique column values against accession-scoped project protocol, deposited filenames, article and template requirements. Cell subtype is not available; organism part/disease are not applicable; no unsupported age, sex, tissue or treatment details asserted. No evidence of peptide fractionation, so identifier 1 is appropriate."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s <artifact> -t ms-proteomics --use_ols_cache_only exit 0 with one instrument cache warning; sdrf-tools check <artifact> --offline CLEAN; sdrf-tools score <artifact> 94/100. Score design notes factor columns lacking matching characteristics/comment fields but no specification error."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[instrument] rows 1-36",
+      "message": "Offline OLS cache cannot resolve MS:1001910, so validator emits a warning.",
+      "evidence": "PRIDE project structured instrument is LTQ Orbitrap Elite MS:1001910; correction criterion: refresh cache if warning-free offline validation is desired."
+    }
+  ]
+}

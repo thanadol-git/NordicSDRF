@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD035008/PXD035008.sdrf.tsv",
+  "artifact_sha256": "aa233e1f9fba18d58876ac40f388b4cd7f67c01cee425a88498c7eccea8da704",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. Six RAW files and all genotype/replicate assignments match the accession-scoped PRIDE file list and deposited CAM key.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated subagent; reviewed original request, artifact, specifications, accession-scoped source records and publication without producer transcript."
+  },
+  "evidence_manifest": "sandbox/PXD035008/PXD035008.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics v1.1.0 is the sole active template, inheriting sample-metadata v1.0.0 and base v1.1.0. Reviewed TERMS.tsv and active YAMLs; 28 fields in each of six rows, four modification columns allowed by multiple cardinality, required fields present and permitted structured values."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "parse_sdrf with the OLS cache accepted controlled values; sdrf-tools check --offline checked eight terms, reporting zero hallucinations, label mismatches, ontology-family errors, or UNIMOD swaps. Unique MS, PRIDE and UNIMOD accessions correspond to acquisition, instrument, trypsin, HCD and the four search modifications; no obsolete label was identified."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession-scoped PRIDE project record declares PXD035008, Q Exactive, DDA top-ten HCD, Lys-C then trypsin, search tolerances and modifications. Deposited File_names_directory.txt maps CAM1/6/11 to Cj 11168 replicates 1-3 and CAM16/21/26 to Cj luxS replicates 1-3. The publication DOI 10.1128/spectrum.02572-22 independently confirms NCTC 11168 versus 11168\u0394luxS, label-free proteomics, three biological replicates and the digestion/acquisition methods."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every entry in scratchpad/PXD035008/files.json has projectAccessions [PXD035008]. Its six .raw fileName values equal the six unique comment[data file] values exactly; the remaining .msf and text files are not raw acquisition rows. No missing, duplicate or unmatched raw file."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Six rows form two genotype groups of three unique biological replicates numbered 1-3. Each row has technical replicate 1, fraction 1 and label free sample; source, assay and data-file names are unique. The genotype factor agrees semantically with characteristics[genotype]."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "All populated biological and technical values were checked against the accession-scoped PRIDE record, deposited CAM key and article. No per-culture medium, growth time, age or other unsupported value was added. The single-valued cleavage field gives final trypsin; Lys-C predigestion is disclosed in the evidence manifest."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD035008/PXD035008.sdrf.tsv -t ms-proteomics --use_ols_cache_only exited 0 (Everything seems to be fine); sdrf-tools check --offline exited 0 CLEAN; sdrf-tools score exited 0 at 96/100. sdrf-tools reconcile --record scratchpad/PXD035008/project.json --accession PXD035008 exited 1 with cleavage_agent_unsupported, a false text-match warning contradicted by the explicit trypsin passage in both PRIDE and publication."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[cleavage agent details] rows 1-6",
+      "message": "The SDRF lists trypsin but cannot separately show the preceding Lys-C digestion step in this single-valued field.",
+      "evidence": "The PRIDE sampleProcessingProtocol and article Methods explicitly state Lys-C followed by trypsin; the evidence manifest records the sequence. Correction criterion: preserve both steps in a richer provenance field if the format supports one."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD054277/PXD054277-tio2.sdrf.tsv",
+  "dataset": "PXD054277",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "sandbox/PXD054277/project.json"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "sandbox/PXD054277/files.json"
+    },
+    {
+      "id": "deposited_sample_sheet",
+      "kind": "repository",
+      "location": "sandbox/PXD054277/Ksg1_sample_description.xlsx"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://doi.org/10.1016/j.bbrc.2024.150895"
+    },
+    {
+      "id": "raw_header_audit",
+      "kind": "instrument-metadata",
+      "location": "sandbox/PXD054277/raw_header_audit.json"
+    },
+    {
+      "id": "enrichment_ontology",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/ontologies/efo/classes?iri=http%3A%2F%2Fwww.ebi.ac.uk%2Fefo%2FEFO_0010806"
+    }
+  ],
+  "claims": [
+    {
+      "location": "all rows: source name, comment[label], factor value[Ksg1 inhibition], characteristics[biological replicate]",
+      "value": "TMT126-128 map to Control1-3 and TMT129-131 map to Inhibitor1-3",
+      "source_ids": [
+        "deposited_sample_sheet",
+        "pride_project"
+      ],
+      "evidence": "Deposited workbook TMT labeling sheet assigns each of six channels to an exact sample; project protocol describes Ksg1 inhibition."
+    },
+    {
+      "location": "all rows: comment[data file], comment[fraction identifier], characteristics[enrichment process]",
+      "value": "2 distinct PRIDE RAW acquisitions: TiO2 phosphopeptide enrichment; two RAW acquisitions",
+      "source_ids": [
+        "deposited_sample_sheet",
+        "pride_files",
+        "pride_project",
+        "enrichment_ontology"
+      ],
+      "evidence": "Workbook Files description sheet maps every deposited RAW to its offline fraction (FR1-8) or enrichment method (TiO2/FeNTA). Proteome rows use not applicable for enrichment; phosphoproteome rows use EFO:0010806 controlled term for phospho enrichment, with exact reagent method preserved by the file-specific SDRF name and file names."
+    },
+    {
+      "location": "all rows: instrument, acquisition, cleavage, tolerances and modifications",
+      "value": "Orbitrap Eclipse DDA HCD, trypsin, TMT6plex, fixed carbamidomethyl C, variable oxidation M and phosphorylation STY",
+      "source_ids": [
+        "pride_project",
+        "raw_header_audit"
+      ],
+      "evidence": "Project narrative protocol specifies workflow and MaxQuant settings. All 12 raw headers identify Orbitrap Eclipse."
+    },
+    {
+      "location": "all rows: comment[technical replicate]",
+      "value": "two same-method RAW acquisitions, ordinal 1 and 2",
+      "source_ids": [
+        "deposited_sample_sheet",
+        "pride_files"
+      ],
+      "evidence": "The workbook lists two RAW files with the same method label and suffixes _01 and _02 for the same six-channel TMT sample set. They are represented as separate technical acquisitions within this method, not as additional biological samples or offline fractions."
+    }
+  ],
+  "limitations": [
+    "The workbook does not say whether _01 and _02 were repeat injections of one enriched aliquot or independent enrichments of the same pooled plex. Technical replicate records only separate acquisitions of the same TMT channel set within this method.",
+    "The controlled EFO enrichment process term is broad; TiO2 versus Fe-NTA is carried by the separate SDRF names and exact deposited RAW names.",
+    "Exact protein source subcellular part is not given; organism part is not available."
+  ]
+}

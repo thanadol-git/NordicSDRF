@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD001553/PXD001553.sdrf.tsv",
+  "artifact_sha256": "3700d01fdee0c17e45b02712152c983b59c960d8ea9aca3909419ee0706b1e9e",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue. Forty deposited RAW files map one-to-one to 40 assays across four treatment arms.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; no producer transcript or reasoning read."
+  },
+  "evidence_manifest": "sandbox/PXD001553/PXD001553.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and active base/sample-metadata/ms-proteomics/human/cell-lines YAML at sdrf-skills f97622a5. Three declared active templates valid; 40 complete rows, required columns, structured values, unique source+assay, and expected order pass official validator."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Human organism and MDA-MB-231 CVCL_0062 verified against Cellosaurus; breast carcinoma diagnosis supported by PRIDE/paper; MS/PRIDE/UNIMOD terms pass offline sdrf-tools check with zero hallucinated, mismatched, wrong-ontology or swapped terms. Official validator has cached CLO/BTO/EFO warning for MDA-MB-231, a Cellosaurus-confirmed name."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PXD001553 PRIDE project record, accession-matched files.json, paper DOI 10.1002/pmic.201400460 Methods 2.1.1-2.1.6 and Results 3.1, and Cellosaurus CVCL_0062 support cell line, donor age/sex, cathepsin K/L/S and E-64 control, StageTip fractionation, LTQ Orbitrap Velos/CID, trypsin digestion, 20 ppm/0.5 Da and four search modifications. Paper states FPPS did not use relative quantitation; COFRADIC SILAC is separate."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 44 cached file-list entries have projectAccessions=[PXD001553]; 40 RAW names exactly equal 40 distinct SDRF comment[data file] values, with no omission, excess or duplicate; four filename prefixes each have terminal numerals 1-10."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Four sources/arms have 10 assays each, one biological-replicate identifier and technical-replicate identifier per arm, and fraction identifiers 1-10 matching terminal filename order. No file-to-pH or biological-replicate inference from the filename digit 2. Paper lists nine elution pH values; identity of a tenth run is not asserted."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No per-file pH, passage, date, disease stage, culture donor identity or unreported biological replication asserted. Age 51Y and female are provenance of original Cellosaurus donor, not measured attributes of each culture. Recombinant protease treatment and chemical label are represented without importing SILAC metadata from the paper\u2019s separate COFRADIC arm."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD001553/PXD001553.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only exited 0 with one cached cell-line warning; sdrf-tools check --offline exited 0 CLEAN; sdrf-tools score exited 0, 94/100; sdrf-tools reconcile --record scratchpad/PXD001553/project.json --accession PXD001553 exited 0 and found agreement."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "metadata completeness",
+      "location": "file: characteristics[culture medium] (absent)",
+      "message": "The paper reports DMEM for MDA-MB-231 culture, while the cell-lines template recommends culture medium. Add only if an appropriate NCIT term is confirmed.",
+      "evidence": "Paper Methods 2.1.1 states routine DMEM maintenance; cell-lines v1.1.0 makes culture medium recommended."
+    },
+    {
+      "severity": "minor",
+      "category": "fraction provenance",
+      "location": "rows 1-40: comment[fraction identifier]",
+      "message": "Fraction numbers reflect deposited filename order; exact pH and the role of the tenth RAW file remain unknown. Preserve this limitation when contributing.",
+      "evidence": "Paper Methods 2.1.4 lists nine elution pH values; PRIDE has ten RAW files per arm."
+    }
+  ]
+}

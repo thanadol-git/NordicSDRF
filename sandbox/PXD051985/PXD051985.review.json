@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD051985/PXD051985.sdrf.tsv",
+  "artifact_sha256": "4c6a16ae04963cd29feafc463c5c1d42ff37c6583bd6e17b95df60bdcaffe228",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important annotation errors. One sdrf-tools ontology alert is an OLS lookup false positive for a term confirmed in the authoritative UniMod record.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; producer transcript, reasoning, and prior verdicts were not read."
+  },
+  "evidence_manifest": "sandbox/PXD051985/PXD051985.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Reconstructed active ms-proteomics v1.1.0 and human v1.1.0 templates from both repeated template columns and manifest. Official parse_sdrf validate-sdrf with both templates passed online and with OLS cache. Header has 32 columns; all 47 rows have 32 fields; required fields, repeatable modification columns, structured values, and unique assay/data-file combinations are valid."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check resolved 11 of 12 controlled terms without label mismatch, wrong ontology, or UniMod swap. Its sole unresolved term is UNIMOD:766; the authoritative UniMod record https://www.unimod.org/modifications_view.php?editid1=766 explicitly gives Met-loss+Acetyl, site M, protein N-terminus. UniMod records 1, 4, and 35 confirm the other three modifications and site choices. Online official template ontology validation passed. CL:0000084 is the generic T cell term, consistent with magnetic CD8 enrichment without assuming alpha-beta lineage."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-matched scratchpad/PXD051985/project.json and files.json; every files.json projectAccessions is PXD051985. The publication https://www.mdpi.com/1422-0067/25/12/6423 Methods 4.1-4.7 supports group counts, female healthy and breast-cancer cohorts, CD8 magnetic selection from peripheral blood, trypsin, Orbitrap Exploris 480, HCD, label-free quantification, modifications, and 10 ppm/0.02 Da tolerances. DDA is a justified inference from Methods 4.6 precursor selection by charge and intensity, rather than an explicitly named acquisition mode. Benign sex and patient-level age are left unavailable."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Compared every data-file cell with the 47 unique RAW entries in accession-scoped PRIDE files.json: exact set equality, no duplicates, and no non-RAW files. For all 47 rows, assay name plus .raw equals data file, and deposited patient code in filename equals both source name and individual. Filename cohort suffix equals factor value on every row; 20 healthy, 8 benign, 8 luminal A, 8 luminal B, 3 TNBC."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "47 distinct patient codes, source names, assay names, and RAW files; one meranie1 technical measurement per donor; no pooled samples or reported fractionation. Disease/cohort combinations are 20 normal/healthy, 8 unavailable/benign, and 19 breast carcinoma across luminal A, luminal B, TNBC. Female applies only to the 39 healthy and breast-cancer donors described as women in Methods 4.1."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No individual ages were assigned from cohort means/ranges. Benign donor sex and specific benign diagnosis remain unavailable because the article does not link them to deposited codes. T cell annotation avoids an unsupported alpha-beta subtype. No unsupported tumor stage, grade, treatment, ancestry, or detailed CD8 purity was imputed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human passed with exit 0 both online and --use_ols_cache_only. sdrf-tools score returned 94/100 with exit 0. sdrf-tools check ran online and returned exit 1 solely because OLS failed to resolve UNIMOD:766; this alert was independently falsified against the authoritative UniMod accession record, which confirms the exact label and specificity. No other check issues were reported."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology tooling",
+      "location": "comment[modification parameters] fourth occurrence, rows 1-47",
+      "message": "sdrf-tools check flags UNIMOD:766 as hallucinated because its OLS lookup does not resolve it; the annotation is correct and needs no SDRF change.",
+      "evidence": "https://www.unimod.org/modifications_view.php?editid1=766 identifies accession 766 as Met-loss+Acetyl with site M at protein N-terminus."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD080129/PXD080129.sdrf.tsv",
+  "dataset": "PXD080129",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "sandbox/PXD080129/project.json"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "sandbox/PXD080129/files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://link.springer.com/article/10.1007/s11240-026-03592-y"
+    },
+    {
+      "id": "supplement_s2",
+      "kind": "publication-supplement",
+      "location": "sandbox/PXD080129/11240_2026_3592_MOESM3_ESM.xlsx"
+    },
+    {
+      "id": "archive_index",
+      "kind": "repository",
+      "location": "sandbox/PXD080129/archive_index.json"
+    },
+    {
+      "id": "instrument_headers",
+      "kind": "instrument-metadata",
+      "location": "sandbox/PXD080129/header_map.json"
+    }
+  ],
+  "claims": [
+    {
+      "location": "all rows: characteristics[organism] and growth condition",
+      "value": "Pinus nigra embryogenic suspension culture",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "PRIDE sample processing and publication Methods describe Pinus nigra embryogenic suspension cultures in DCR medium at 23 °C in the dark."
+    },
+    {
+      "location": "all rows: characteristics[organism part]",
+      "value": "Cell suspension culture (BTO:0000221)",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "PRIDE sample attributes/organism part identify Cell suspension culture (BTO:0000221); publication Methods describe embryogenic suspension cultures."
+    },
+    {
+      "location": "all 30 rows: source, biological replicate, fraction identifier, data file",
+      "value": "three pooled replicates R1-R3, ten gel bands each",
+      "source_ids": [
+        "paper",
+        "supplement_s2",
+        "archive_index",
+        "instrument_headers"
+      ],
+      "evidence": "Paper Methods says three randomised pools and each SDS-PAGE lane split into ten fractions; S2 reports Abundance R1-R3. ZIP central directories show three internal RAW directories per b1-b10 archive. Every internal Waters _HEADER.TXT has an exact PineBand{1..10}R{1..3} sample description, recorded with source URL and byte offset in header_map.json."
+    },
+    {
+      "location": "all rows: instrument, acquisition, digestion and modifications",
+      "value": "SYNAPT G2-Si; HDMSE DIA; trypsin; fixed carbamidomethyl C; variable oxidation M",
+      "source_ids": [
+        "pride_project",
+        "paper",
+        "instrument_headers"
+      ],
+      "evidence": "PRIDE and publication Methods give instrument, HDMSE, trypsin, and search modifications; raw headers name SYNAPTG2-Si and HDMSE method."
+    },
+    {
+      "location": "all rows: characteristics[pooled sample]",
+      "value": "pooled",
+      "source_ids": [
+        "pride_project",
+        "paper",
+        "supplement_s2"
+      ],
+      "evidence": "PRIDE protocol and paper specify three randomised pools of samples, and S2 labels their abundances R1-R3."
+    }
+  ],
+  "limitations": [
+    "The exact membership of each pooled replicate among cell lines E482, E483, E485 and E486 is not supplied; no cell-line factor is asserted.",
+    "The deposited sdrf-pine.tsv treats all 30 acquisitions as sample 1 and one capacity group. The raw instrument headers support three pooled replicates; no embryogenic-capacity factor is asserted because E483 has been classified differently in earlier studies.",
+    "The paper states automatic mass tolerance, so numeric precursor and fragment tolerances are omitted.",
+    "The specific collision dissociation mode is not reported; comment[dissociation method] is not available."
+  ]
+}

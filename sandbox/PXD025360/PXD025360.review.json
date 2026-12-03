@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD025360/PXD025360.sdrf.tsv",
+  "artifact_sha256": "5dbcd2fea1715b7bcbadf4d2ab63c892941dc13488853c7d1d3130f7156043a2",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue. All 12 accession-scoped RAW files are mapped once to six gel bands in each of two treatment arms.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; producer transcript, summaries, and prior verdict files were not read."
+  },
+  "evidence_manifest": "sandbox/PXD025360/PXD025360.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and active ms-proteomics 1.1.0, human 1.1.0, cell-lines 1.1.0 templates with inherited base/sample-metadata. Twelve 35-cell rows, no blanks or duplicated source+assay or data file combinations; structured values, required columns, and template declarations conform. Official parse_sdrf union validation passed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official cached ontology/template validation passed. Checked unique controlled strings and accessions against templates, PRIDE instrument metadata, Cellosaurus CVCL_1416, SDRF-Proteomics DDA specification, PSI-MS terms (MS:1001742/1001251/1000422), and UNIMOD 1/4/35. Liver matches Cellosaurus UBERON_0002107 source site; gastric tubular adenocarcinoma matches its disease lineage. No obsolete or mismatched label detected."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession-scoped PRIDE project PXD025360 and its sample/data-processing protocols support MKN28, six gel bands per lane, Orbitrap Velos, HCD top-nine DDA, trypsin, and search parameters. Bernegger et al. 2021 Methods/Results identify active HpHtrA wt versus inactive S221A (SA), MKN28 supernatants and LC-MS/MS. Cellosaurus CVCL_1416 supports MKN28, contaminated MKN74 derivation, metastatic liver source, gastric tubular adenocarcinoma, male, 37Y."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "scratchpad/PXD025360/files.json: all 13 entries have projectAccessions=[PXD025360]. Exactly 12 .raw entries (SA_1-6, WT_1-6) match 12 SDRF comment[data file] values bijectively; results.zip is a processed archive and correctly excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 12 runs: six SA inactive and six WT active. Within each arm, source name and biological replicate 1 are shared across six fraction identifiers 1-6; technical replicate remains 1. The deposited file list and PRIDE protocol support two lanes each cut into six bands, with no claimed independent biological replicates."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "All asserted demographic, disease, cell-line, acquisition, treatment and search-setting values are supported at cell-line or study level. No unsupported per-run donor distinctions or biological replicate inflation. The paper supplies RPMI-1640 culture medium, a recommended cell-lines field; its omission does not misstate the deposited experiment."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines --use_ols_cache_only: exit 0, Everything seems to be fine. sdrf-tools check --offline: exit 0, CLEAN (7 terms checked, 0 hallucinations/mismatches); online check failed solely from sandbox DNS denial. sdrf-tools score: exit 0, 94/100 Excellent."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[culture medium] (column absent)",
+      "message": "The paper reports RPMI-1640 for MKN28 culture, while the cell-lines template recommends culture medium. Consider adding it for reproducibility.",
+      "evidence": "Bernegger et al. 2021 Methods, Cell culture and H. pylori infection, reports MKN28 cells grown in RPMI-1640. The cell-lines 1.1.0 template marks the column recommended."
+    }
+  ]
+}
