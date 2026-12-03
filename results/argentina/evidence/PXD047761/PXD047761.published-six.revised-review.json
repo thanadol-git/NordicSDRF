@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD047761.sdrf.tsv",
+  "artifact_sha256": "737479b2d043e5c6af5b401b6be0a2ab4c79d8565d6dc4ea50e3fbe91912c6bd",
+  "verdict": "PASS",
+  "summary": "Independent review of the scoped JDG05–JDG10 control and UBP1 overexpression subset found no blocking or important issue. Three deposited knockdown RAW runs remain outside this six-run artifact.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; producer transcript, reasoning, and existing review reports were not used."
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD047761/PXD047761.published-six.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and templates.yaml; active ms-proteomics v1.1.0 inherits sample-metadata v1.0.0 and base v1.1.0. Six rows have 21 tab-separated columns, required columns, valid declared template/version, unique source/assay pairs, and no empty cells. Official validator exits 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf ontology validation with --use_ols_cache_only exits 0 without warnings. Accession and labels for DDA PRIDE:0000627, Q Exactive MS:1001911, Trypsin MS:1001251, Carbamidomethyl UNIMOD:4, and Oxidation UNIMOD:35 agree with active template examples and PRIDE/paper descriptions. PRIDE project identifies BTO:0000214 cell culture and T. cruzi. Offline sdrf-tools check reports zero hallucinations, label mismatches, wrong ontology, or UNIMOD swaps."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Independently read accession-matched project.json and paper.xml (PMC10859248). The paper Specifications Table maps JDG05–07 to CTRL and JDG08–10 to UBP1-OE, three biological replicates each. Paper sections 4.1–4.2 support cultured T. cruzi epimastigotes, Q Exactive, trypsin, top-12 DDA, 10 ppm precursor, 0.05 Da product tolerance, fixed carbamidomethyl C and variable oxidation M; abstract supports label-free quantification."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every entry in files.json has projectAccessions [PXD047761]. PRIDE lists nine RAW files JDG05–JDG13 and nine MSF files. SDRF maps JDG05.raw–JDG10.raw exactly once each, all primary RAW files in the scoped paper-mapped six-run subset. JDG11–13 RAW files are disclosed in the manifest as excluded knockdown runs."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed six unique source names, six unique assays and six unique RAW filenames; three wild type control rows JDG05–07 and three UBP1 overexpression rows JDG08–10. Biological replicate identifiers 1–3 occur once in each condition; technical replicate and fraction identifiers are 1 for each run. No label multiplexing is asserted."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Compared every nontrivial value with the accession-specific PRIDE record and paper. No disease value was added from the misleading project-level Chagas disease tag; the omitted JDG11–13 knockdown files are explicitly scoped out because the cited paper maps only JDG05–10. No unsupported per-run demographic or treatment timing value was introduced."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD047761.sdrf.tsv -t ms-proteomics --use_ols_cache_only: exit 0, Everything seems to be fine. sdrf-tools check --offline: exit 0, CLEAN with zero hallucinations/mismatches; online mode could not resolve www.ebi.ac.uk in this environment. sdrf-tools score: exit 0, 96/100; only advisory design warning is factor value without matching characteristics/comment column."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[UBP1 expression] rows 1–6",
+      "message": "Quality scorer notes that the factor has no matching characteristics or comment column. The factor values themselves are directly mapped to the six runs by the paper.",
+      "evidence": "sdrf-tools score reported 96/100 and a factor counterpart advisory; current active template accepts the column and official validation passes.",
+      "correction_criterion": "If a richer design annotation is desired, add a corresponding source characteristic or comment using evidence-backed values."
+    }
+  ]
+}
