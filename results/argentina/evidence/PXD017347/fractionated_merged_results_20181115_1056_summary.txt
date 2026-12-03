@@ -1,0 +1,43 @@
+sample_id	source_file	acquired_spectra	mascot_matched_spectra	spectra_in_qc_proteins	quantified_spectra	mean_precursor_ion_accuracy	sd_precursor_ion_accuracy	mean_reporter_ion_accuracy	sd_reporter_ion_accuracy
+1	Bert_181109_P0784_MR_CS_IP_TMT_fr3.raw	18477	7045	4054	4047	7.45402	3.83734	0.00111521	0.000320486
+2	Bert_181109_P0784_MR_CS_IP_TMT_fr2.raw	20856	9033	5091	5089	7.49049	3.88785	0.00113358	0.00027046
+3	Bert_181109_P0784_MR_CS_IP_TMT_fr1.raw	26177	15030	10776	10770	7.61348	2.5922	0.00113841	0.000270359
+4	Bert_181030_P0784_MR_CS_IP_1out10_R1.raw	35872	21275	17859	17830	0.82784	2.17577	-0.000149909	0.000258165
+all	combined	101382	52383	37780	37736	4.37196856855	4.36606937129	0.000496713492211	0.000695721603274
+
+
+type	protein_hits
+target	2776
+decoy	33
+
+
+fdr	min_mascot_score
+5%	12
+1%	23
+
+
+analysis	application	section	parameter	value
+preMascot	1 pyMSsafe	general	tolppm	8
+preMascot	1 pyMSsafe	general	tolmda	8
+preMascot	1 pyMSsafe	general	beforepeak	0.5
+preMascot	1 pyMSsafe	general	afterpeak	0.5
+preMascot	1 pyMSsafe	general	thread_count	12
+preMascot	1 pyMSsafe	general	printchargedata	True
+postMascot	2 proteinInference	general	minnumhook	1
+postMascot	2 proteinInference	general	dopickedproteinfdr	True
+postMascot	2 proteinInference	general	fdrthreshold	0.01
+postMascot	2 proteinInference	general	groupbygenename	True
+postMascot	5 quantifyProteins	general	fdrthreshold	0.01
+postMascot	5 quantifyProteins	ms2quantification	quantmethod	bootstrap
+postMascot	5 quantifyProteins	ms2quantification	remove_zeros	False
+postMascot	5 quantifyProteins	ms2quantification	remove_zero_threshold	-1
+postMascot	5 quantifyProteins	ms2quantification	p2tthreshold	4.0
+postMascot	5 quantifyProteins	ms2quantification	s2ithreshold	0.5
+postMascot	5 quantifyProteins	ms2quantification	mascotthreshold	15.0
+postMascot	5 quantifyProteins	ms2quantification	peplengthfilter	6
+postMascot	5 quantifyProteins	ms2quantification	fdrthreshold	0.01
+postMascot	5 quantifyProteins	ms2quantification	deltaseqfilter	5
+postMascot	5 quantifyProteins	ms2quantification	minquantspectra	4
+postMascot	5 quantifyProteins	ms2quantification	prior_ion_filter	1000.0
+postMascot	5 quantifyProteins	ms2quantification	least_squares_filter	1000.0
+postMascot	5 quantifyProteins	ms2quantification	ms1source_filter	None
