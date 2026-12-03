@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "results/argentina/sandbox/PXD069559/PXD069559.sdrf.tsv",
+  "artifact_sha256": "71ddbff8c536bac03e3f4b3181b35b747d3eae3e8921f4dd464de34b93a37a1b",
+  "verdict": "FAIL",
+  "summary": "Two RAW files are mapped and the SDRF parses, but the evidence does not establish the biological source/replicate topology or map either run to the biological fractions described by the study. The draft is not yet a trustworthy study annotation.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh independent subagent; original task, accession-scoped evidence, SDRF, specification, and deterministic outputs only; producer transcript and prior review not read."
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD069559/PXD069559.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Compared 26 columns and two 26-cell rows with base@1.1.0, sample-metadata@1.0.0, ms-proteomics@1.1.0, and invertebrates@1.1.0; official parse_sdrf validator exited 0. No empty cells or duplicate rows."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official validator with OLS cache exited 0. sdrf-tools check --offline checked six terms and reported no hallucinated, mismatched, wrong-ontology, or swapped UNIMOD terms; two were positively verified offline. Remaining terms have matching accessions and labels in the specification or PRIDE project snapshot."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE project PXD069559 describes EGPE cell fractions and supernatant at cohort level; accession-scoped MSF StudyDefinition extraction in README links the two sample labels to RAW names but has empty Factors and FactorValues. It gives no biological source or fraction mapping."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All four file-list entries assert projectAccessions=[PXD069559]. Exactly two RAW files, AM18Filtro.raw and AM23Filtro.raw, each occur once in comment[data file]; two .msf files are search outputs and are correctly excluded."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Two run/sample labels and one RAW per row are established, but whether AM18 and AM23 are independent biological sources or fractions/aliquots of one EGPE culture is unknown. Both biological fraction factor values are not available, so the described IC/EC/supernatant contrast cannot be reconstructed."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The sample identifiers are evidenced as MSF study sample labels, but assigning both rows biological replicate 1 as a local source-level value is not substantiated by a biological source key. The absence of a run-to-fraction mapping is material to the study design."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s <artifact> -t ms-proteomics -t invertebrates --use_ols_cache_only exited 0: Everything seems to be fine. Well done. sdrf-tools check --offline exited 0 CLEAN; sdrf-tools score exited 0 with 96/100, design 75/100 (factor has no matching characteristics/comment column). Online sdrf-tools check could not reach OLS because DNS/network unavailable; offline mode completed."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "rows 2-3, source name and characteristics[biological replicate]",
+      "message": "The two run labels are treated as separate biological sources, each assigned replicate 1, but their biological relationship is unresolved. The MSF StudyDefinition lists one study sample per result file, which is not evidence that these are distinct cultures or biological replicates. They may be fractions or aliquots of the same EGPE culture.",
+      "evidence": "PXD069559 project.json sampleProcessingProtocol describes EGPE cell fractions and supernatant; accession-scoped README records MSF sample labels AM18_Filtro and AM23_Filtro, each with empty Factors and FactorValues; evidence manifest explicitly notes that both may derive from the same culture.",
+      "correction_criterion": "Obtain a sample preparation or biological source key linking AM18 and AM23 to culture/source identifiers and replicate structure; then use source names and biological replicate identifiers consistent with that topology. If unavailable, keep the draft unapproved and document the uncertainty."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "rows 2-3, factor value[biological fraction]",
+      "message": "Both values are not available although the study describes intracellular/extracellular protein fractions and supernatant. The deposited evidence does not map either RAW file to those materials, so the study contrast is not represented.",
+      "evidence": "PXD069559 project.json projectDescription and sampleProcessingProtocol describe IC and EC compartments, fractions, and supernatant; the MSF Factors and FactorValues are empty; sdrf-tools score flags the factor as lacking a matching characteristics or comment column.",
+      "correction_criterion": "Find an accession-specific run-to-fraction/sample key and assign supported biological fraction values with a matching sample metadata column; otherwise leave the factor unresolved and do not claim a complete biological design."
+    }
+  ]
+}
