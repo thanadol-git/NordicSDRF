@@ -11,6 +11,11 @@ raws = [
     if "_TMT_fr" in name
 ]
 assert len(raws) == 3
+additional_raws = [
+    name for name in json.loads((HERE / "raw_names.json").read_text())
+    if "_TMT_fr" not in name
+]
+assert additional_raws == ["Bert_181030_P0784_MR_CS_IP_1out10_R1.raw"]
 
 channels = {
     "126": "TMT126",
@@ -41,7 +46,7 @@ with (HERE / "metadata.csv").open(newline="") as handle:
         assert datum["rep"] in {"rep1", "rep2", "rep3"}
         condition = "mock" if datum["condition"] == "Mock" else "co-immunoprecipitation"
         assert datum["condition"] in {"Mock", "IP", "CE"}
-        rows.append({
+        base_row = {
             "source name": datum["ID"],
             "files": ",".join(raws),
             "label": channels[code],
@@ -56,8 +61,10 @@ with (HERE / "metadata.csv").open(newline="") as handle:
             "characteristics[disease]": "not available",
             "characteristics[immunoprecipitation condition]": condition,
             "factor value[immunoprecipitation condition]": condition,
-        })
-assert len(rows) == 9
+        }
+        rows.append(base_row)
+        rows.append({**base_row, "files": additional_raws[0], "technical replicate": "2"})
+assert len(rows) == 18
 assert len({r["label"] for r in rows}) == 9
 with (HERE / "samples.tsv").open("w", newline="") as handle:
     writer = csv.DictWriter(handle, fieldnames=fields, delimiter="\t", lineterminator="\n")
