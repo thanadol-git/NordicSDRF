@@ -147,7 +147,7 @@ blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` i
 *Screened*, *To do*.
 A city without a manifest shows a dashed outline sized by its country-confirmed
 PRIDE hit count (`search_terms` keyword union, then the same country filter as
-`build_manifest.py`, queried 2026-12-02). *Affinity PAD*
+`build_manifest.py`, queried 2026-12-03). *Affinity PAD*
 is every public dataset in PRIDE's affinity archive, one row per technology
 (Olink platforms, SomaScan, NULISA, Other; `affinity_pad/<platform>.txt`, rebuilt by
 `python scripts/build_pad_manifest.py`). Regional search terms live in
