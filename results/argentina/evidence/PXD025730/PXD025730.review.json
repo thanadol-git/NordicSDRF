@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD025730.sdrf.tsv",
+  "artifact_sha256": "3b869527a6beae66d52f2b9411460324d7bb9d35cf15601a95b3a771556d6cf2",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. The optional search-modification column could improve metadata completeness.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent reviewer; no producer transcript or reasoning consulted"
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD025730/PXD025730.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics v1.1.0 is the active template, inheriting sample-metadata 1.0.0 and base 1.1.0. 15 data rows have 19 cells each; required columns, structured values, row identity, and column order pass parse_sdrf. The scorer labels modification parameters required, but the active YAML marks them recommended."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check exited 0: 5 terms checked and verified, 0 hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. PRIDE project PXD025730 also gives MS:1001911 for Q Exactive; single-species organism names align with the project record; not applicable is allowed for organism and used for mixed species."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-matched project.json (accession PXD025730) and files.json (all 21 entries projectAccessions=[PXD025730]). The sample protocol explicitly describes five culture conditions with three independent samples each, Q Exactive, trypsin and top-20 DDA; data-processing protocol gives 6 ppm and 0.02 Da. Filename prefixes distinguish the five conditions."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Accession-matched PRIDE files.json has 15 RAW entries and 6 non-RAW entries; exact comparison found 15 unique SDRF data files, no missing RAW files, no unmatched or duplicate mappings."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed five factor levels x three rows = 15 assays. Replicate indices 1-3 are local within each condition and do not imply pairing. One raw acquisition per source, technical replicate 1 and fraction 1 throughout; no evidence of multiplexing or fractionation."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "All asserted strains, cultures, sample counts, instrument, digestion, acquisition and tolerances match the accession record. Mixed cultures are explicitly distinguished in the factor while organism is not applicable as allowed by template. No unsupported per-sample age, sex, tissue, or donor attributes are added. Recommended search modifications are omitted but do not undermine represented claims."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD025730.sdrf.tsv -t ms-proteomics --use_ols_cache_only exited 0: Everything seems to be fine. sdrf-tools check exited 0: CLEAN, 5/5 terms verified. sdrf-tools score exited 0: 87/100; its required-column message for comment[modification parameters] conflicts with active template YAML where requirement is recommended."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "metadata completeness",
+      "location": "file: comment[modification parameters] absent",
+      "message": "The PRIDE data-processing protocol documents four search modifications that are not represented in the SDRF.",
+      "evidence": "PXD025730 project.json names variable oxidation (M), phosphorylation (STY), acetylation (N-term) and fixed carbamidomethylation (C); ms-proteomics v1.1.0 marks modification parameters recommended. Add one valid modification column per searched modification if expanding search metadata."
+    }
+  ]
+}

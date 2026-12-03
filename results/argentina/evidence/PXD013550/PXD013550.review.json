@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD013550.sdrf.tsv",
+  "artifact_sha256": "fba5f90e5814b7187e058857ed56016b80e9492465053c3bd3861d3aa6bfed9d",
+  "verdict": "PASS",
+  "summary": "Independent accession-scoped review found no blocking or important issue. Twenty WIFF runs map one-to-one to rows and to paired scan sidecars; five deposited regions are represented four times each.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; producer transcript and rationale not consulted."
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD013550/PXD013550.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and base 1.1.0, sample-metadata 1.0.0, ms-proteomics 1.1.0, invertebrates 1.1.0 template YAMLs. ms-proteomics is usable alone and is the sole declared active template. Required columns present, 20 uniform rows and 18 columns, no empty cells or duplicated source/assay/file values. Invertebrates is an optional additional layer, not declared active."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Cache-backed parse_sdrf ms-proteomics validation exited 0 without warnings. PRIDE project explicitly supplies NEWT:400727 organism, BTO:0000301/0000345/0001203/0000648 anatomy, and MS:1000932 instrument; project protocol supports trypsin and filename IDA supports DDA. NT/AC labels for PRIDE:0000627, MS:1000932 and MS:1001251 match template examples/cache validation. Offline sdrf-tools check reports CLEAN; its 0 verified reflects lack of live OLS access."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-matched project.json (accession PXD013550) and files.json (all 45 entries projectAccessions PXD013550). Sample protocol lists salivary gland, digestive gland, coiled gut, crop contents and style sac contents; deposited organism parts and instrument match rows. PSG/PDG/PCr/PSS codes map directly, PInt to coiled gut by the sole remaining five-code/five-region match, disclosed in manifest."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Deposited files comprise exactly 20 .wiff, 20 one-to-one .wiff.scan sidecars, and 5 search .group files. All 20 .wiff basenames occur exactly once in comment[data file]; no unmatched or omitted WIFF file. Scan files are paired SCIEX sidecars, not separate runs."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 4 unique acquisitions in each of 5 digestive tract regions; all 20 assays and sources unique. Per-source biological replicate=1, technical replicate=1 and fraction=1 consistently avoid asserting unsupported grouping. Distinct animal identities and biological independence remain unknown."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked all nontrivial columns against the PRIDE project and file list. No sex, age, animal identity, pooling, PTM search settings or mass tolerances are asserted without row-level evidence. Organism part for style sac content is conservatively not available. PInt mapping and unknown biological independence are disclosed limitations."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD013550.sdrf.tsv -t ms-proteomics --use_ols_cache_only: exit 0, no warnings. sdrf-tools score: exit 0, 87/100 (standards and design 100). sdrf-tools check --offline --spec TERMS.tsv: exit 0 CLEAN. Live sdrf-tools check could not run because www.ebi.ac.uk DNS resolution failed; offline mode and cache-backed official validator completed."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "characteristics[digestive tract region], rows 9-12",
+      "message": "PInt to coiled gut is an inference from the remaining region code, not an explicit sample key.",
+      "evidence": "PInt is the only unmatched code after PSG, PDG, PCr and PSS align with four protocol regions; the manifest discloses this limitation. Correction criterion: replace if a depositor sample key establishes a different mapping."
+    }
+  ]
+}

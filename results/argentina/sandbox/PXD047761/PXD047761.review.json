@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD047761.sdrf.tsv",
+  "artifact_sha256": "60c4a5cf4b08678c10932ff4208ee6358009a519f7011ea8b98332803bf6f462",
+  "verdict": "FAIL",
+  "summary": "KD rows 7\u20139 carry preparation and database-search metadata drawn from a publication limited to CTRL and OE runs; direct KD evidence is needed.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent without producer transcript"
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD047761/PXD047761.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics 1.1.0 active; official parse_sdrf cache-only validation exited 0; nine rows with 21 fields each."
+    },
+    "ontology_integrity": {
+      "status": "unverified",
+      "evidence": "Official validator cache-only passed and accession-label forms are plausible, but offline sdrf-tools check verified only 2 of 5 terms; live OLS lookup failed due DNS. Complete independent ontology resolution was unavailable."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PMC10859248 explicitly describes JDG05\u201310 and its Methods 4.1\u20134.2 specify trypsin, tolerance and modifications for that comparison. PRIDE project covers three groups but does not state KD methods."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Accession-scoped files.json contains nine RAW files JDG05.raw\u2013JDG13.raw, each projectAccessions PXD047761; all appear exactly once. Nine .msf search files appropriately omitted."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "PRIDE states WT, KD and OE, three biological replicates each. Paper maps JDG05\u201307 to CTRL and JDG08\u201310 to OE; JDG11\u201313 KD assignment follows by exclusion, as disclosed by manifest."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "Methods from the six-run paper were extended to KD rows JDG11\u201313 without accession-scoped supporting evidence."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exit 0; sdrf-tools score exit 0, 96/100; sdrf-tools check --offline exit 0 CLEAN. Online check failed on DNS and is not counted."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source evidence",
+      "location": "Rows 7\u20139 (JDG11\u2013JDG13), comment[cleavage agent details], comment[precursor mass tolerance], comment[fragment mass tolerance], both comment[modification parameters] columns",
+      "message": "These rows reuse proteomic methods and search settings established only for JDG05\u2013JDG10 in PMC10859248.",
+      "evidence": "Paper Data Accessibility identifies JDG05\u201307 CTRL and JDG08\u201310 OE; Methods 4.1\u20134.2 describe these two groups. PRIDE sampleProcessingProtocol lists KD as a third group but gives no KD digestion or search parameters.",
+      "correction_criterion": "Obtain KD-specific acquisition/search evidence (for example deposited JDG11\u201313 .msf metadata or depositor documentation) and verify these parameters, or represent unknown optional values as not available and resolve the required cleavage-agent field using direct evidence before contributing all nine runs."
+    }
+  ]
+}
