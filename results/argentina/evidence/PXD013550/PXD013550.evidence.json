@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD013550.sdrf.tsv",
+  "dataset": "PXD013550",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "results/argentina/evidence/PXD013550/project.json",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013550"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "results/argentina/evidence/PXD013550/files.json",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD013550/files"
+    }
+  ],
+  "claims": [
+    {
+      "location": "comment[data file] rows 1-20",
+      "value": "20 WIFF spectral files",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "PRIDE file list has 20 .wiff files and 20 matching .wiff.scan sidecars; each WIFF spectrum appears once."
+    },
+    {
+      "location": "source name and factor value[digestive tract region] rows 1-20",
+      "value": "five digestive tract regions",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "PRIDE sample protocol lists salivary gland, digestive gland, coiled gut, crop contents and style sac contents. Filename codes PSG, PDG, PInt, PCr and PSS correspond to these five regions; four distinct acquisitions per code."
+    },
+    {
+      "location": "characteristics[organism] rows 1-20",
+      "value": "Pomacea canaliculata",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE project organism is Pomacea canaliculata."
+    },
+    {
+      "location": "instrument, cleavage and acquisition rows 1-20",
+      "value": "TripleTOF 5600, trypsin, IDA/DDA",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "Project instrument is TripleTOF 5600; sample protocol says trypsin digestion; every WIFF basename has _IDA_, identifying information-dependent (data-dependent) acquisition."
+    },
+    {
+      "location": "characteristics[organism part] and characteristics[digestive tract region] rows 1-20",
+      "value": "normalized source anatomy plus exact region/material labels",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "PRIDE organismParts fields provide BTO crop, intestine, salivary gland and digestive gland; file codes and sample protocol identify exact content/tissue regions. Style sac content lacks a confirmed BTO/UBERON label, so organism part uses not available while digestive tract region retains its study label."
+    }
+  ],
+  "limitations": [
+    ".wiff.scan files are paired SCIEX sidecars, not independent injections. They are enumerated in files.json and verified one-to-one but are not given separate SDRF rows.",
+    "The file numbering identifies four acquisitions per region but PRIDE does not document animal identities or biological independence. Each acquisition is a distinct source with local biological replicate 1.",
+    "The PInt-to-coiled-gut mapping is inferred from the five deposited region codes and five regions in PRIDE protocol; no depositor sample key was located."
+  ]
+}
