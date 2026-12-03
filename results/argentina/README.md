@@ -9,3 +9,5 @@ Selection is reproducible with `python scripts/batches/select_argentina_15.py --
 PXD056191 has an accession-checked evidence dossier in `evidence/PXD056191/`. Its article supports instrument and search settings, but the RAW-to-CM/AF key and digestion enzyme are not evidenced, so no SDRF was generated.
 
 PXD017347 has an accession-checked evidence dossier in `evidence/PXD017347/`. The deposited `metadata.csv` is the next source to check for TMT reporter-channel assignments and the role of the extra RAW file.
+
+PXD069559 has an accession-checked evidence dossier in `evidence/PXD069559/`. Two parasite RAW files have matching MSF results, but their biological fraction identities are not established by the available source text.
