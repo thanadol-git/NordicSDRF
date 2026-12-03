@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD053556.sdrf.tsv",
+  "artifact_sha256": "0d74f1e8924929b8a352698c5863bb24d35d923047f4b0d32d27be49fd8faf47",
+  "verdict": "FAIL",
+  "summary": "Deposited CSV and XLSX sample identifiers group four pairs of RAW runs into shared sources; the SDRF assigns each run a distinct source name and loses that relationship.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh independent subagent; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": "results/saudi_arabia/evidence/PXD053556/PXD053556.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "24 columns and nine rows have consistent width. Active ms-proteomics and dia-acquisition v1.1.0 templates were independently derived and each passed parse_sdrf validate-sdrf with OLS cache; their combined validation also passed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "NCBI taxonomy ID 38815 currently resolves to Trichloromonas acetexigens with Desulfuromonas acetexigens as basionym. Parser ontology validation passed; sdrf-tools check --offline reported zero hallucinations or mismatches for controlled NT/AC terms."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE project PXD053556 supports organism, Trypsin, Orbitrap Exploris 480, DIA, and 350-1400 m/z; the deposited report.log.txt supports searched Carbamidomethyl C and protein N-terminal Acetyl. Experimental_annotation.csv and .xlsx both map each R1/R2, R3/R4, R5/R6, and R7/R8 run pair to one sample ID; the SDRF does not preserve that sample-level mapping."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All files.json entries assert projectAccessions=[PXD053556]. Nine SDRF filenames exactly match the nine non-QC deposited RAW files, once each. The two unmatched RAW files are explicitly named HeLa prerun/postrun QC; the design lists Control1 but its RAW file is absent from the deposited file list."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Deposited CSV and XLSX design gives shared sample identifiers R1, R3, R5 and R7 to paired files; SDRF has nine distinct source names and technical replicate 1 for every row, implying no shared sample relation. TSV design differs in its sample column, so the inconsistency needs reconciliation with the more explicit CSV/XLSX records."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No electrode potential was assigned to specific runs because no file-level mapping was found. Control1 was omitted because no matching deposited RAW exists. Condition codes and replicate indices are literal deposited values."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Current hash validated by parse_sdrf for ms-proteomics, dia-acquisition, and their union using OLS cache (exit 0 each). sdrf-tools check --offline --spec TERMS.tsv exited 0 with CLEAN; sdrf-tools score exited 0 with 88/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "source name and comment[technical replicate], rows 1-8",
+      "message": "The SDRF treats each of R1-R8 as a separate source and assigns technical replicate 1 to every row, obscuring the shared sample identifiers in two deposited design formats.",
+      "evidence": "Experimental_annotation.csv and Experimental_annotation.xlsx map R1/R2 to sample R1, R3/R4 to sample R3, R5/R6 to sample R5, and R7/R8 to sample R7; each pair has deposited replicate indices 1 and 2. Experimental_annotation.tsv instead uses run-stem sample IDs, so the formats conflict.",
+      "correction_criterion": "Reconcile the deposited design formats and preserve the supported shared sample relationship in source name (and technical replicate indices if confirmed as technical), or document authoritative evidence that each RAW is a distinct source."
+    }
+  ]
+}

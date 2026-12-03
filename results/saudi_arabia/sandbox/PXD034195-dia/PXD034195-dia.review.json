@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD034195-dia.sdrf.tsv",
+  "artifact_sha256": "56cd849fb0a01fff19bd4ab854a4860d8482cbd9983ddddb25e4b04d2e647017",
+  "verdict": "FAIL",
+  "summary": "DIA cleavage-agent provenance is unsupported by the cited workflow evidence.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent without producer transcript; reviewed only accession-scoped files, spec, and source records"
+  },
+  "evidence_manifest": "scratchpad/PXD034195/PXD034195-dia.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "v1.1.0 template declaration and 23/22 columns reviewed against base, sample-metadata, ms-proteomics and dia-acquisition; official parse_sdrf and sdrf-tools structure passed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "NCBI taxon 38815 current name Trichloromonas acetexigens verified against NCBI; project records MS instrument accessions; offline sdrf-tools check reported CLEAN, zero hallucinated, mismatched, or wrong-ontology terms; official template ontology validation passed."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE PXD034195 project.json supports five acceptor groups, triplicates, Exploris 480, and directDIA processing; its explicit trypsin digestion is within the separate in-gel preparation paragraph, leaving DIA cleavage unsupported."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 15 data filenames unique and match the accession-scoped PRIDE RAW inventory exactly for this workflow; files.json projectAccessions and archive path checked for PXD034195; no non-raw files included."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "15 assays across five electron acceptors with three biological replicate suffixes each and one technical replicate per assay."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "DIA trypsin value is carried across from the gel-specific digestion protocol without a DIA preparation statement."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf --use_ols_cache_only exited 0 with Everything seems to be fine; sdrf-tools structure exited 0; sdrf-tools check --offline CLEAN; sdrf-tools score 88/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "annotations/PXD034195-dia.sdrf.tsv rows 2\u201316, comment[cleavage agent details]",
+      "message": "Trypsin is asserted for all differential DIA runs, but the cited project protocol explicitly describes trypsin only for the in-gel workflow. The DIA paragraph does not identify a cleavage agent.",
+      "evidence": "PXD034195 project.json sampleProcessingProtocol first paragraph describes in-gel tryptic digestion followed by Fusion Lumos; its second paragraph describes differential samples and Exploris 480 without a digestion agent. dataProcessingProtocol directDIA paragraph lists modifications and analysis software without a trypsin setting.",
+      "correction_criterion": "Cite workflow-specific source or raw/search metadata showing trypsin for these 15 DIA runs, or replace with an appropriate unsupported-value placeholder per the template."
+    }
+  ]
+}

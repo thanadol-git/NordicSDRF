@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "artifact": "results/saudi_arabia/sandbox/PXD072123/PXD072123.sdrf.tsv",
+  "artifact_sha256": "b39b091687b8004ed44bd646a8db52db0bf5c0b6037600b35593b43a45e6be5f",
+  "verdict": "FAIL",
+  "summary": "The six deposited RAW files are mapped, but source and design claims remain unresolved and the search-modification list is incomplete.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; no producer transcript, reasoning, verdict, or summary consulted."
+  },
+  "evidence_manifest": "results/saudi_arabia/evidence/PXD072123/PXD072123.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "The ms-proteomics 1.1.0 and human 1.1.0 templates are declared and the combined official validator exits 0; six rows have consistent shape. The omitted comment[sdrf version] is recommended in base 1.1.0, despite the score tool calling it required."
+    },
+    "ontology_integrity": {
+      "status": "unverified",
+      "evidence": "Official validation with --use_ols_cache_only exits 0 and sdrf-tools check --offline reports CLEAN (5 terms checked; 3 verified; 0 hallucinations). Online OLS resolution could not run because www.ebi.ac.uk DNS resolution failed, so every unique controlled value was not independently resolved for label, ontology family, and obsolescence."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Project metadata, project file list, accession-scoped mzTab files, and accession evidence manifest were checked. The instrument annotation conflicts with the project protocol; human donor-like columns and replication assignments lack sample-level evidence."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every entry in the accession-scoped files.json has projectAccessions=[PXD072123]. Its six RAW filenames match the six comment[data file] cells exactly once each; no RAW file is missing or duplicated."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Six runs are present. Run 8 filename names FAK_KFL_MPK4, but F011023.mztab reports Sequence5_8 as dominant (score 20542) and Sequence1_4 as secondary (4313), matching the dominant pattern of the PYK2 runs. The manifest states biological replication is undocumented."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "All six mzTab Mascot IT_MODS fields include Acetyl (Protein N-term) and Deamidated (NQ), but the SDRF lists only Carbamidomethyl, Oxidation, and Phospho. Other annotations assert more than the cited evidence establishes."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human --use_ols_cache_only: exit 0. sdrf-tools check --offline: exit 0, CLEAN. sdrf-tools score: exit 0, 90/100. Online sdrf-tools check: exit 1 due OLS DNS failure; ontology completeness remains unverified separately."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "All six rows, comment[modification parameters]",
+      "message": "The Mascot search modification list is incomplete.",
+      "evidence": "Each accession-scoped F011016, F011018, F011019, F011020, F011022, and F011023 mzTab has IT_MODS=Acetyl (Protein N-term),Deamidated (NQ),Oxidation (M),Phospho (ST),Phospho (Y) and MODS=Carbamidomethyl (C). The SDRF includes only the last three modification types.",
+      "correction_criterion": "Add valid, correctly targeted controlled terms for the missing searched Acetyl and Deamidated modifications in every affected row."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "Data row 6 (run8), characteristics[protein construct] and factor value[protein construct]",
+      "message": "Run 8 construct identity is unresolved and explanatory text is used as a factor level.",
+      "evidence": "RFS1002207362_8_FAK_KFL_MPK4.raw names FAK. F011023.mztab reports Sequence5_8 as dominant (score 20542) versus Sequence1_4 (4313); Sequence5_8 is dominant in the PYK2 runs 5 and 7. The manifest explicitly records this conflict.",
+      "correction_criterion": "Resolve construct identity from stronger run-specific evidence, or represent it with a consistent unknown value while retaining the conflict in provenance; do not make explanatory prose a factor level."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "All six rows, characteristics[biological replicate]",
+      "message": "Biological replicate numbering is not documented at sample level.",
+      "evidence": "Every row is assigned 1, but the accession manifest states that exact biological replication is undocumented and the file list has no sample or replicate identifiers beyond run filenames.",
+      "correction_criterion": "Use run-specific source evidence to establish biological sample and replicate relationships, then assign identifiers consistent with those relationships; otherwise use the template's appropriate unknown representation."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "All six rows, comment[instrument]",
+      "message": "The file-level instrument assignment is unsupported by conflicting project-level metadata.",
+      "evidence": "The PRIDE project structured instrument is LTQ Orbitrap, whereas sampleProcessingProtocol describes a Maxis QTOF for an HPLC workflow. The deposited mzTab files label the search 'QE reanalysis' and state instrument analyzer Default, so they do not resolve the RAW-file instrument.",
+      "correction_criterion": "Confirm the instrument for these six RAW files from RAW headers or explicit file-level acquisition evidence, then annotate the verified instrument."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "All six rows, comment[sdrf template] human and donor-related characteristics[age], characteristics[sex], characteristics[disease]",
+      "message": "The human sample template's donor fields do not match the described recombinant protein material.",
+      "evidence": "The accession manifest states that the analyzed proteins are recombinant human proteins expressed in E. coli, not human tissue specimens. PRIDE's Homo sapiens organism annotation establishes sequence origin, not a human donor with age, sex, or disease metadata.",
+      "correction_criterion": "Represent the actual analyzed material and source organism/sequence origin without implying a human donor; reassess whether the human sample template and its donor fields apply."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "Header, comment[sdrf version]",
+      "message": "The recommended SDRF specification version column is absent.",
+      "evidence": "Base 1.1.0 template marks comment[sdrf version] recommended; the score tool reports it missing, but the official validator accepts the file.",
+      "correction_criterion": "Add comment[sdrf version] if the specification version is known."
+    }
+  ]
+}

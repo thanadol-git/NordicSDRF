@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD012198.sdrf.tsv",
+  "artifact_sha256": "6a022a1e9f01763485538ae50d7ef0e79aa65b7a9cabc7d96857c78c860ab29b",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocker or important issue. The 12 annotated runs match all deposited RAW files; biological conditions and analytical settings agree with the PXD012198 record and publication.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; did not read producer transcript, verdict, summary, or previous review report."
+  },
+  "evidence_manifest": "scratchpad/PXD012198/PXD012198.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read revision f97622a521464cfa385c2a8d5d79cf937c56c3f9 TERMS.tsv, template manifest and active base 1.1.0, sample-metadata 1.0.0, ms-proteomics 1.1.0 and human 1.1.0 YAML. The declared human and ms-proteomics templates fit human LC-MS proteomics. All 12 rows have 30 cells, required columns and unique source/assay/data-file values. Official validator and sdrf-tools structure both exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Homo sapiens is supported by PRIDE organisms NEWT:9606 and the paper; LTQ Orbitrap Elite MS:1001910 matches the PRIDE instrument record; Trypsin MS:1001251, carbamidomethyl UNIMOD:4 and oxidation UNIMOD:35 correspond to the published digestion and modifications. Offline sdrf-tools check found zero hallucinations, label mismatches, wrong ontology terms or UNIMOD swaps. Official parser warned only because MS:1001910 was absent from its offline ontology cache."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-matched scratchpad/PXD012198/project.json and the publication https://pmc.ncbi.nlm.nih.gov/articles/PMC6279764/. Paper Fig. 4 and Methods identify human organoid glomeruli versus proximal tubules, C1 cellular versus C4 ECM-rich fractions, three biological replicates, in-gel trypsin, data-dependent acquisition, label-free quantification, 10 ppm/0.5 Da search tolerances and specified modifications. Project record supplies exact instrument term. Pooling, donor age, sex, disease and C/E source pairing are left unknown where proteomics-level evidence does not establish them."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every entry in scratchpad/PXD012198/files.json has projectAccessions [PXD012198]. Its 12 RAW filenames match the 12 distinct SDRF comment[data file] values exactly; no missing, duplicate, extra or non-raw mapping. Four processed mzid/mgf files are correctly excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 2 organoid compartments x 2 chemical fractions x 3 replicate indices = 12 RAW runs; each condition has three runs, one assay per RAW and technical replicate 1. Factor values agree with corresponding characteristics in every row. Distinct C/E source names avoid asserting unproved aliquot pairing."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked nontrivial values against the accession-matched PRIDE record and publication, including source identity, pooling, organism part, age, sex, disease, fractions, and search settings. No value asserts a donor property or sample relationship absent from evidence. Missing recommended cell type, ancestry and developmental stage fields cannot be safely filled at per-sample granularity."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD012198.sdrf.tsv -t ms-proteomics -t human --use_ols_cache_only: exit 0, only offline MS:1001910 warning. sdrf-tools check --offline: exit 0, CLEAN. sdrf-tools score: exit 0, 96/100. sdrf-tools structure: exit 0. sdrf-tools reconcile --record scratchpad/PXD012198/project.json --accession PXD012198: exit 0. Online sdrf-tools check could not resolve www.ebi.ac.uk in the restricted environment; offline form completed."
+    }
+  },
+  "findings": []
+}

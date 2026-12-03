@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD065110.sdrf.tsv",
+  "dataset": "PXD065110",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "results/saudi_arabia/sandbox/PXD065110/project.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "results/saudi_arabia/sandbox/PXD065110/files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13191595/"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/api/search?q=seedling&ontology=efo&rows=20"
+    }
+  ],
+  "claims": [
+    {
+      "location": "comment[data file] all rows",
+      "value": "12 deposited .d.zip acquisitions",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "Exact deposited filenames scoped to PXD065110."
+    },
+    {
+      "location": "characteristics[protein fraction] and factor value[protein fraction] all rows",
+      "value": "PORC-RFP cpSG insoluble, PORC-RFP soluble, RFP-only control soluble",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Figure 4 legend defines PORC-SG, PORC, and RFP groups; exact raw filenames include SG1-4, S1-4, and RFP_1-4."
+    },
+    {
+      "location": "characteristics[heat treatment] all rows",
+      "value": "42 \u00b0C for 30 min",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Proteomic profiling paragraph says acute 42 \u00b0C 30 min heat stress for PORC-RFP seedlings, and heat-treated RFP plants as control."
+    },
+    {
+      "location": "comment[instrument] and acquisition method all rows",
+      "value": "timsTOF Pro 2, data-dependent PASEF",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE instrument field is timsTOF Pro 2; paper MS methods describe 9 PASEF MS/MS scans per cycle and precursor selection."
+    },
+    {
+      "location": "comment[cleavage agent details] all rows",
+      "value": "Trypsin and Lys-C",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE protocol and source paper explicitly describe Trypsin/Lys-C digestion; two repeated cleavage-agent columns encode both enzymes."
+    },
+    {
+      "location": "characteristics[developmental stage] all rows",
+      "value": "seedling development stage",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "The source article proteomics paragraph explicitly describes Arabidopsis seedlings. EBI OLS4 lists the imported PO:0007131 label as seedling development stage within EFO; this plain label passes both the installed plants template validator and online ontology check."
+    }
+  ],
+  "limitations": [
+    "Deposited summary.txt could not be fetched; search modification settings are omitted.",
+    "Installed sdrf-tools reconcile checks only the first repeated cleavage-agent column and reports a false missing-Lys-C warning; the official parser validates both columns."
+  ]
+}

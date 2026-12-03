@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "artifact": "results/saudi_arabia/sandbox/PXD053556/PXD053556.sdrf.tsv",
+  "dataset": "PXD053556",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "results/saudi_arabia/evidence/PXD053556/project.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "results/saudi_arabia/evidence/PXD053556/files.json"
+    },
+    {
+      "id": "design",
+      "kind": "deposited-experimental-design",
+      "location": "results/saudi_arabia/evidence/PXD053556/Experimental_annotation.tsv",
+      "public_url": "https://g-a8b222.dd271.03c0.data.globus.org/pride/data/archive/2025/11/PXD053556/Experimental_annotation.tsv"
+    },
+    {
+      "id": "design_csv",
+      "kind": "deposited-experimental-design",
+      "location": "results/saudi_arabia/evidence/PXD053556/Experimental_annotation.csv"
+    },
+    {
+      "id": "design_xlsx",
+      "kind": "deposited-experimental-design",
+      "location": "results/saudi_arabia/evidence/PXD053556/Experimental_annotation.xlsx"
+    },
+    {
+      "id": "design_mean",
+      "kind": "deposited-experimental-design",
+      "location": "results/saudi_arabia/evidence/PXD053556/Experimental_annotation_mean.tsv"
+    },
+    {
+      "id": "search_log",
+      "kind": "deposited-search-log",
+      "location": "results/saudi_arabia/evidence/PXD053556/report.log.txt"
+    },
+    {
+      "id": "ncbi_taxonomy",
+      "kind": "taxonomy",
+      "location": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=38815"
+    }
+  ],
+  "claims": [
+    {
+      "location": "comment[data file] rows 1-9",
+      "value": "nine bacterial raw acquisitions; two HeLa QC files excluded",
+      "source_ids": [
+        "files",
+        "design"
+      ],
+      "evidence": "The design table maps R1-R8 and one Control2 file; the other two deposited RAW names are explicitly HeLa prerun/postrun QC."
+    },
+    {
+      "location": "source name, comment[technical replicate], and condition codes rows 1-9",
+      "value": "R1/R2, R3/R4, R5/R6, R7/R8 are four source pairs with technical replicate indices 1/2; Control2 has one deposited run",
+      "source_ids": [
+        "design",
+        "design_csv",
+        "design_xlsx"
+      ],
+      "evidence": "Deposited CSV and XLSX both give the shared sample identifiers R1, R3, R5, R7 for each pair, with replicate indices 1 and 2. TSV uses per-run sample IDs but its condition field also groups each pair. The sole deposited Control2 run has index 2 in the design; SDRF technical replicate 1 is local to the one observed Control2 acquisition, while the original index is retained in a custom characteristic."
+    },
+    {
+      "location": "characteristics[organism] rows 1-9",
+      "value": "Trichloromonas acetexigens",
+      "source_ids": [
+        "pride",
+        "ncbi_taxonomy"
+      ],
+      "evidence": "PRIDE states Desulfuromonas acetexigens with NEWT:38815. NCBI Taxonomy now gives the same taxon 38815 the accepted name Trichloromonas acetexigens, with the deposited name as synonym."
+    },
+    {
+      "location": "comment[instrument], acquisition, cleavage agent rows 1-9",
+      "value": "Orbitrap Exploris 480, DIA, Trypsin",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE instrument field and sample-processing protocol state these settings."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-9",
+      "value": "Carbamidomethyl C fixed and N-terminal acetyl variable",
+      "source_ids": [
+        "search_log"
+      ],
+      "evidence": "Deposited DIA-NN command line includes --unimod4 and --var-mod UniMod:1,42.010565,*n."
+    },
+    {
+      "location": "characteristics[growth mode] and factor value[growth mode] rows 1-9",
+      "value": "electrode biofilm for R1-R8; fumarate-grown planktonic culture for Control2",
+      "source_ids": [
+        "pride",
+        "design_csv"
+      ],
+      "evidence": "PRIDE describes the comparison of four applied-potential biofilms with fumarate-grown planktonic culture. Deposited design groups R1-R8 as four experimental conditions and names the separate bacterial run Control2; the exact potential per R code is not supplied."
+    }
+  ],
+  "limitations": [
+    "No deposited mapping from sampleR1/R3/R5/R7 to the four electrode potential values was found; factor values remain literal sample codes.",
+    "Control2 is the only deposited bacterial control run; Control1 appears in the design table but its RAW file is not deposited and is not represented.",
+    "The PRIDE project calls the organism Desulfuromonas acetexigens; NCBI now uses Trichloromonas acetexigens for the same taxon 38815.",
+    "For the four R pairs, deposited CSV/XLSX replicate indices 1/2 are used as technical replicate numbers because the same sample ID spans the two runs; biological replicate 1 is a local identifier. The missing Control1 raw means Control2 technical replicate is locally 1, with its deposited index 2 retained separately.",
+    "Two independent reviews failed on earlier hashes. The present sandbox draft corrects their identified source grouping, growth mode, and MS1 range issues but has not received a PASS verdict and is not approved."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD051826.sdrf.tsv",
+  "artifact_sha256": "26edc4dde6a4147826974971524322dad67d07f665666c2c1b862c396f958b15",
+  "verdict": "PASS",
+  "summary": "Independent source and structural review found no blocking or important issue in the five deposited RAW mappings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; producer transcript and conclusions were not consulted."
+  },
+  "evidence_manifest": "results/saudi_arabia/evidence/PXD051826/PXD051826.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and templates.yaml plus base, sample-metadata, ms-proteomics, human, cell-lines, and dia-acquisition YAML. All 5 rows have 32 fields; no duplicate headers, file names, or source names. Combined human/cell-lines/dia-acquisition template validation passed (exit 0). Modification parameters is recommended in YAML, despite sdrf-tools score calling it required."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official combined validator with OLS cache passed. Controlled values include Homo sapiens, SH-SY5Y/CVCL_0019, neuroblastoma, Synapt MS/MS:1001782, Trypsin/MS:1001251, label free sample, and Data-independent acquisition. Cellosaurus CVCL_0019 independently confirms name, human origin, and neuroblastoma. PRIDE project instrument field confirms Synapt MS and paper describes Synapt G2 HDMS and trypsin. Online sdrf-tools check could not reach EBI; offline check returned CLEAN with no hallucinations or mismatches."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Opened accession-verified project.json, paper.xml (Proteomics Analysis of Proteotoxic Stress Response in In-Vitro Human Neuronal Models), Supplementary Table S1 workbook within the article supplement, and Cellosaurus CVCL_0019. Paper Methods establish retinoic acid differentiation of SH-SY5Y, 37 C control, 42 C/1 h mild heat, 44 C/2 h extreme heat, immediate and 6 h harvest, in-solution trypsin digestion, and Synapt G2 HDMS HDMSE acquisition. Supplement sheets DSH-MI-80 and DSH-EX-282 have the matching differentiated-cell conditions and 08062023 assay headings; their SC2 and SC1 condition labels corroborate file-code mapping."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 11 files.json records assert projectAccessions=[PXD051826]. Exactly 5 are category RAW and their exact names equal the 5 distinct comment[data file] values: DSH-SC2C, SC20H, SC26H, SC10H, and SC16H, each dated 08062023. The 6 remaining files are PEAK, RESULT, OTHER, or SEARCH and correctly excluded. SC1C has no deposited RAW entry."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 1 mild control, 2 mild heat (0 h, 6 h), and 2 extreme heat (0 h, 6 h) acquisitions. All five are differentiated SH-SY5Y; factors equal their corresponding characteristics. Each source and assay name is unique; each has one deposited acquisition. Paper reports six condition datasets for this cell type, while accession has five corresponding RAW files; omitted extreme control SC1C is not fabricated. Biological and technical replicate values of 1 are local identifiers only; the deposit does not establish a broader replicate series."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No donor age/sex, per-file ADH amount, modification-search parameter, or missing SC1C RAW sample was invented. The paper's method-level instrument and digestion claims are applicable to all samples. The workbook's 03092023 abundance-condition names differ from its 08062023 assay headers and RAW names, so they were used only to corroborate condition codes, not to assert an acquisition date or direct abundance-file identity."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD051826.sdrf.tsv -t human -t cell-lines -t dia-acquisition --use_ols_cache_only: exit 0, 'Everything seems to be fine'; sdrf-tools check --offline: exit 0, CLEAN; sdrf-tools score: exit 0, 94/100. Online sdrf-tools check failed due DNS resolution of www.ebi.ac.uk, so offline mode was used."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[sdrf template] rows 1-5",
+      "message": "Only dia-acquisition is recorded, although the annotation also uses human and cell-lines templates.",
+      "evidence": "The base template and TEMPLATES.adoc support multiple comment[sdrf template] columns to record combined templates. This column is optional. Add human and cell-lines template entries if complete template provenance is desired."
+    },
+    {
+      "severity": "minor",
+      "category": "source limitation",
+      "location": "Supplementary Table S1 DSH-MI-80 and DSH-EX-282, Highest/Lowest mean condition columns",
+      "message": "The workbook's condition-summary names use 03092023 while the quantitative assay headers and all deposited RAW filenames use 08062023.",
+      "evidence": "Exact SC condition-code alignment and 08062023 assay headers support the SDRF mapping, but the date difference remains unexplained. Do not equate workbook abundance values with individual deposited RAW files without further evidence."
+    }
+  ]
+}

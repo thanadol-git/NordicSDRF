@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD053556.sdrf.tsv",
+  "artifact_sha256": "1a87a6dee5f9855b707c4279ade05219eabed7f51ba5d6a2a590037840e885aa",
+  "verdict": "FAIL",
+  "summary": "The nine deposited bacterial runs are mapped correctly and validation passes, but one acquisition claim exceeds its source and the principal biofilm-versus-planktonic design distinction is absent.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer context; inspected only the artifact, accession-scoped evidence, specification, and deterministic outputs."
+  },
+  "evidence_manifest": "results/saudi_arabia/evidence/PXD053556/PXD053556.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and active base 1.1.0, sample-metadata 1.0.0, ms-proteomics 1.1.0, and dia-acquisition 1.1.0 YAML. Nine rows each have 24 fields; active template columns, duplicate headers, and structured values passed parse_sdrf validation."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check verified all five queried controlled terms with zero hallucinations or label mismatches. NCBI Taxonomy 38815 lists Trichloromonas acetexigens as current name and Desulfuromonas acetexigens as basionym. Cached ontology validation passed."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE project sampleProcessingProtocol supports organism, Trypsin, Orbitrap Exploris 480, DIA, and a generic 350-1400 m/z scan range. Deposited report.log.txt supports Carbamidomethyl C and protein N-terminal acetylation search modifications. The protocol does not identify the 350-1400 range as specifically MS1."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 33 files.json records have projectAccessions PXD053556. Nine unique SDRF raw filenames match nine bacterial RAW entries exactly, with no duplicates or missing files. Two unrepresented RAW files are explicitly named HeLa Prerun/Postrun QC and are outside the bacterial design."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Experimental_annotation.csv groups R1/R2, R3/R4, R5/R6, and R7/R8 into four sample IDs with replicate indices 1 and 2; the SDRF represents those as four two-run sources. Control2 is the only deposited bacterial control RAW, represented once; Control1 is not deposited."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The PRIDE description explicitly contrasts biofilms grown at four applied potentials with a fumarate-grown planktonic control. The SDRF contains only opaque sampleR1/R3/R5/R7 and Control2 condition codes, omitting the biologically central growth-mode and control distinction despite a source-supported group mapping."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t dia-acquisition --use_ols_cache_only exited 0; --skip-ontology exited 0; sdrf-tools check exited 0 with CLEAN status after network access to OLS; sdrf-tools score exited 0 with 88/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "comment[ms1 scan range], rows 1-9",
+      "message": "The annotation asserts the 350m/z-1400m/z interval is an MS1 scan range, while the cited PRIDE protocol identifies only an m/z scan range without an MS level.",
+      "evidence": "project.json sampleProcessingProtocol: 'The mass-to-charge ratio (m/z) scan range was set from 350 to 1400.' It does not say MS1; the deposited report.log.txt lists DIA-NN search ranges, which are analysis parameters rather than acquisition scan ranges.",
+      "correction_criterion": "Provide acquisition-level evidence tying 350-1400 m/z to MS1 for these files, or remove the MS1-specific column."
+    },
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "factor value[experimental condition code] and characteristics[experimental condition code], rows 1-9",
+      "message": "Opaque condition codes omit the primary biofilm-versus-planktonic comparison and the control's fumarate-grown status.",
+      "evidence": "project.json projectDescription explicitly says 'biofilms grown under four different applied potentials to fumarate-grown planktonic culture'; Experimental_annotation.csv assigns R1/R3/R5/R7 groups to sampleR codes and the one deposited control RAW to Control2. Specific potential values are not mapped to individual R groups.",
+      "correction_criterion": "Encode the supported biofilm versus fumarate-grown planktonic distinction in a sample characteristic or factor, retain the exact deposited condition codes, and leave the four numeric potential assignments unspecified."
+    }
+  ]
+}
