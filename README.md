@@ -143,7 +143,7 @@ blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` i
 [`bigbio/sdrf-annotated-datasets`](https://github.com/bigbio/sdrf-annotated-datasets)),
 *Blocked* (local or batch-tracker blocker **and** not already in `sandbox/` or
 `datasets/` — never published upstream as a draft), *In corpus* (already under
-`datasets/`, checked against GitHub bigbio/sdrf-annotated-datasets (2026-12-02)),
+`datasets/`, checked against GitHub bigbio/sdrf-annotated-datasets (2026-12-03)),
 *Screened*, *To do*.
 A city without a manifest shows a dashed outline sized by its country-confirmed
 PRIDE hit count (`search_terms` keyword union, then the same country filter as
