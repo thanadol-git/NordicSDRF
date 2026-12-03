@@ -24,8 +24,8 @@ Per-country pages: [Country status pages](status/markdowns/)
 - [Poland](poland.md) — in progress
 - [Portugal](portugal.md) — scoped
 - [Greece](greece.md) — in progress
-- [Hungary](hungary.md) — scoped
-- [Romania](romania.md) — scoped
+- [Hungary](hungary.md) — in progress
+- [Romania](romania.md) — in progress
 - [Slovakia](slovakia.md) — scoped
 - [Croatia](croatia.md) — scoped
 - [Slovenia](slovenia.md) — in progress
