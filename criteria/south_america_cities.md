@@ -46,7 +46,7 @@ next tier; Paraguay and Bolivia currently look empty.
 | 7 | Venezuela | `venezuela` | Caracas | 7 | `lists/venezuela/caracas.txt` |
 | 8 | Ecuador | `ecuador` | Quito | 2 | `lists/ecuador/quito.txt` |
 | 9 | Paraguay | `paraguay` | Asunción | 0 | `lists/paraguay/asuncion.txt` (empty) |
-| 10 | Bolivia | `bolivia` | La Paz | 0 | `lists/bolivia/la_paz.txt` (empty) |
+| 10 | Bolivia | `bolivia` | La Paz | 0 | `lists/bolivia/la_paz.txt` (empty stub) |
 
 `South America` / `Latin America` as keywords are not useful. Search city and
 institution names, then filter on country.
@@ -77,7 +77,7 @@ Suggested Brazil start order: São Paulo → Rio de Janeiro.
 | Venezuela | Venezuela, Caracas | 7 / — | Small. |
 | Ecuador | Ecuador, Quito | 2 / — | Small. |
 | Paraguay | Paraguay, Asuncion, Asunción | 0 / — | Empty stub. |
-| Bolivia | Bolivia, "La Paz" | 0 / — | Empty stub; bare `La Paz` needs country filter if hits appear. |
+| Bolivia | Bolivia, "La Paz" | 0 / 12 | Bare `Bolivia` = 0. Bare `La Paz` hits are almost all **Hospital Universitario La Paz (Madrid, Spain)** — drop unless `countries: [Bolivia]`. Empty stub. |
 
 ## Building manifests
 

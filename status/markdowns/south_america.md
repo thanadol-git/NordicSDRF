@@ -16,7 +16,7 @@ Per-country pages: [Country status pages](status/markdowns/)
 - [Colombia](colombia.md) — in progress
 - [Peru](peru.md) — scoped
 - [Uruguay](uruguay.md) — in progress
-- [Venezuela](venezuela.md) — not started
-- [Ecuador](ecuador.md) — not started
+- [Venezuela](venezuela.md) — in progress
+- [Ecuador](ecuador.md) — in progress
 - [Paraguay](paraguay.md) — not started
 - [Bolivia](bolivia.md) — not started
