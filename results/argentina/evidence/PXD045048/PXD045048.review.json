@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD045048.sdrf.tsv",
+  "artifact_sha256": "685456b8a166c56f418bfe8011dba30076778e9418abdfafa9ef08f5dea3312a",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues in the six-run 4T1 AKR1B1 versus GFP SDRF.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; did not read producer transcript, reasoning, verdict, or summary."
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD045048/PXD045048.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and templates manifest plus active base, sample-metadata, ms-proteomics, vertebrates, cell-lines, clinical-metadata, oncology-metadata YAML. Four declared active templates have matching versions; six rows and 31 columns have valid shape. Official parse_sdrf validation exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official validator with OLS cache exited 0. Offline sdrf-tools check found 0 hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. Unique controlled values also checked against template vocabularies; Cellosaurus CVCL_0125 confirms 4T1 mouse mammary cancer origin; instrument MS:1002523 matches PRIDE project instrument."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-matched local PRIDE project.json and files.json; protocol explicitly names 4T1-AKR1B1 and 4T1-GFP biological triplicates, Q Exactive acquisition, tryptic digestion, 10 ppm/0.02 Da searches and specified modifications. Cellosaurus CVCL_0125 confirms cell identity, species, mammary origin and malignant phenotype. Factor labels agree with protocol and filenames."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every one of 10 deposited file records has projectAccessions PXD045048. Six RAW-category filenames exactly equal the six unique comment[data file] values; four non-RAW files are excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed six unique source names, six assays and six raw files; three AKR1B1 and three GFP rows each use biological replicate numbers 1-3, technical replicate 1 and fraction 1. No duplicated or unmatched acquisition. Scorer returned 96/100 and its sole factor-linkage warning is documented as minor."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Reviewed every nontrivial value against accession-matched PRIDE project and file records and Cellosaurus. No sample-level age, passage, culture medium, tumor stage, or other unsupported specifics were added. Mammary gland is identified as cell-line origin, consistent with Cellosaurus."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD045048.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines -t oncology-metadata --use_ols_cache_only: exit 0, Everything seems to be fine. sdrf-tools check --offline --spec .../TERMS.tsv: exit 0, CLEAN. sdrf-tools score: exit 0, 96/100. Online sdrf-tools check could not run because sandbox DNS for www.ebi.ac.uk is unavailable; offline check and cached official validator completed."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[AKR1B1 expression], rows 1-6",
+      "message": "Factor lacks a matching characteristics or comment column.",
+      "evidence": "sdrf-tools score reported the factor-linkage warning. The factor and groups are explicitly identified in PRIDE protocol and filenames, so this does not impair the experiment mapping. A matching perturbation column could be added if desired."
+    }
+  ]
+}
