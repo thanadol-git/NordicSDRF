@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "results/argentina/sandbox/PXD017347/PXD017347.sdrf.tsv",
+  "artifact_sha256": "6150ade894b752b19350d8c202e42bc2e9a87fd99e9fe42cb05c5b33234af84c",
+  "verdict": "FAIL",
+  "summary": "The 27 SDRF rows correctly describe the nine documented TMT channels across three fraction RAW files, but a fourth deposited RAW file has no resolved role and is omitted. Its exclusion needs source-backed justification before this can pass independent review.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; did not inspect producer transcript, reasoning, or verdict"
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD017347/PXD017347.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and templates.yaml at sdrf-skills spec revision f97622a521464cfa385c2a8d5d79cf937c56c3f9; active templates are ms-proteomics 1.1.0 and vertebrates 1.1.0 with inherited sample-metadata 1.0.0 and base 1.1.0. Official parse_sdrf validation with both active templates and cached OLS exited 0 with only a Sprague-Dawley lookup warning. All 27 rows have the same 34-column shape."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Offline sdrf-tools check with the pinned TERMS.tsv checked 10 controlled terms, found 5 locally verified and no hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. Sprague-Dawley is a free-text strain value supported by the project protocol; the validator warns because it is not in cached NCBITaxon."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-matched project.json, metadata.csv, and the publication PMC7396582. The paper supports three pooled hippocampus biological sources, two co-IP experimental replicates and one Mock per pool, TMT10plex labeling, offline fractionation, Q Exactive Plus DDA, 32 NCE, DTT, trypsin, and the stated search tolerances and modifications. Deposited metadata maps nine signal_sum channels to IP/CE/Mock and replicate 1-3."
+    },
+    "file_mapping": {
+      "status": "fail",
+      "evidence": "All 27 SDRF rows point to the three deposited TMT_fr1/fr2/fr3 RAW files, with nine unique channel assignments repeated across fractions. The accession-matched PRIDE files.json has one additional RAW file, Bert_181030_P0784_MR_CS_IP_1out10_R1.raw, that is absent from the SDRF; neither the paper nor the cited manifest proves whether it is QC, a pilot, or a study assay."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 9 distinct source names and TMT channels, 3 biological replicate pools, 2 co-IP channels plus 1 Mock channel per pool, and 3 fractions for each channel (27 assay rows). Channel mapping agrees with metadata.csv; no duplicate source/channel/fraction combinations."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Sample-level sex and developmental stage were left unavailable because each biological source pools P14/P21/P30 rats and no per-channel sex is documented. The extra RAW omission is addressed under file_mapping; no unsupported biological specificity was identified."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only exited 0 with one strain lookup warning. sdrf-tools check --offline --spec <pinned TERMS.tsv> exited 0, CLEAN; sdrf-tools score exited 0, 100/100. Online sdrf-tools check could not reach www.ebi.ac.uk, so offline mode was used."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "file_mapping",
+      "location": "comment[data file] rows 2-28; omitted Bert_181030_P0784_MR_CS_IP_1out10_R1.raw",
+      "message": "One deposited RAW file is unaccounted for in the SDRF, and its analytical role is unknown.",
+      "evidence": "PRIDE files.json for PXD017347 lists four RAW files. The SDRF lists only the three Bert_181109_P0784_MR_CS_IP_TMT_fr*.raw files. The evidence manifest acknowledges exclusion of the fourth because no source establishes its sample or QC role.",
+      "correction_criterion": "Obtain accession-specific evidence establishing that the omitted file is a QC/pilot file outside the nine-channel experiment, or map it to its documented sample/assay in the SDRF. Do not infer sample identity from the filename alone."
+    }
+  ]
+}
