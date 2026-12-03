@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD070481/PXD070481.sdrf.tsv",
+  "dataset": "PXD070481",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD070481"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "sandbox/PXD070481/pride_files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12664111/"
+    },
+    {
+      "id": "taxon",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/ontologies/ncbitaxon/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FNCBITaxon_3888"
+    },
+    {
+      "id": "xlmod_dsbu",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/ontologies/xlmod/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FXLMOD_02120"
+    },
+    {
+      "id": "xlmod_generic",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4/ontologies/xlmod/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FXLMOD_00004"
+    }
+  ],
+  "claims": [
+    {
+      "location": "all four rows: organism",
+      "value": "Lathyrus oleraceus (NCBITaxon:3888), current accepted name for Pisum sativum",
+      "source_ids": [
+        "paper",
+        "taxon"
+      ],
+      "evidence": "Paper Methods 2.2 says pAPX is derived from Pisum sativum gene AAA33645 and recombinantly expressed in E. coli. Official NCBITaxon:3888 label is Lathyrus oleraceus; Pisum sativum is a listed synonym. The PRIDE structured Populus nigra x populus x canadensis organism is inconsistent with the assayed pAPX complex and is not copied."
+    },
+    {
+      "location": "rows 1-4: data file, nanobody and cross-linker factors",
+      "value": "BA5/BG12 by DSBU/DSPU 2x2 matrix",
+      "source_ids": [
+        "pride_files",
+        "paper",
+        "pride_project"
+      ],
+      "evidence": "Each of four deposited Bruker .d.zip names encodes its nanobody (BA5 or BG12) and reagent (DSBU or DSPU); paper Methods chemical cross-linking describes the same combinations."
+    },
+    {
+      "location": "all rows: instrument and search settings",
+      "value": "timsTOF SCP DDA; trypsin; 5 ppm precursor and 10 ppm fragment; fixed carbamidomethyl C and variable oxidation M",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "PRIDE sample processing and data processing protocols specify acquisition and MeroX search settings."
+    },
+    {
+      "location": "all rows: crosslinking template, cross-linker, reaction time and temperature",
+      "value": "crosslinking v1.0.0; DSBU (XLMOD:02120) or DSPU (generic XLMOD:00004), 30 min at 20 °C",
+      "source_ids": [
+        "paper",
+        "xlmod_dsbu",
+        "xlmod_generic"
+      ],
+      "evidence": "Paper Methods 2.5 identifies the XL-MS workflow, both reagents, reaction time and temperature. XLMOD:02120 has DSBU as exact synonym; no DSPU-specific XLMOD term was found in the official OLS search, so DSPU uses the generic cross-linker class while its exact reagent name is retained in factor value[cross-linker] and the filename."
+    },
+    {
+      "location": "all rows: comment[dissociation method]",
+      "value": "collision-induced dissociation (MS:1000133)",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods 2.5 explicitly calls DSPU and DSBU CID-cleavable reagents and describes tandem-MS acquisition on timsTOF SCP. CID is inferred as the acquisition dissociation setting; the paper does not list the instrument method or collision energy."
+    }
+  ],
+  "limitations": [
+    "PRIDE structured organism lists a poplar hybrid, while the accession-matched publication identifies the measured target as recombinant pea ascorbate peroxidase. The SDRF follows the paper and the current NCBITaxon:3888 label.",
+    "Each treatment combination has one deposited acquisition; biological-replicate identity beyond that single position is not supplied.",
+    "DSPU has no specific XLMOD term in the official ontology search; its comment[cross-linker] value uses the generic XLMOD:00004 class, while factor value[cross-linker] records DSPU exactly.",
+    "The CID dissociation term is inferred from the paper wording CID-cleavable and tandem-MS operation; raw instrument-method metadata could not be retrieved for direct confirmation."
+  ]
+}

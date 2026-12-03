@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD070481/PXD070481.sdrf.tsv",
+  "artifact_sha256": "0adefb719c53ebbe1414492986f2cffbce6df3cfff1540382b99e66df2380fcb",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. Crosslinking template, term mappings, four-file design, and source evidence reconcile; CID remains an explicitly identified inference.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer context for PXD070481; no producer transcript or prior review report consulted."
+  },
+  "evidence_manifest": "sandbox/PXD070481/PXD070481.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared ms-proteomics 1.1.0 and crosslinking 1.0.0 match the active template stack. Four rows, 29 columns, repeated template/modification headers permitted, no shape or duplicate errors; official joint validator and structure checks passed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Accession-matched saved official EBI OLS XLMOD records resolve XLMOD:02120 to current BuUrBu with DSBU synonym and XLMOD:00004 to current cross-linker; both labels and ontology family match the SDRF. NCBITaxon:3888 resolves to current Lathyrus oleraceus with Pisum sativum synonym; MS, PRIDE and UNIMOD terms passed official cached validator and offline check."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PXD070481 project protocols and accession publication DOI 10.1016/j.csbj.2025.11.024 support pea pAPX complexes, BA5/BG12, DSBU/DSPU, 30 min at 20 °C, timsTOF SCP DDA, trypsin, tolerances, fixed carbamidomethyl C and variable oxidation M. Paper Results says CID-MS/MS-cleavable linkers yielded characteristic MS2 fragmentation; Bruker describes timsTOF collision-cell CID. CID is a reasonable inference, not a directly reported method setting."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 18 local PRIDE file records identify PXD070481; the four associated Bruker .d.zip RAW basenames match the four SDRF data files exactly, once each. Other records are output/FASTA/peak-list files."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "The four runs form a complete 2x2 BA5/BG12 x DSBU/DSPU matrix, with one run per cell, one fraction, technical replicate 1 and biological replicate 1. Factor values and source names agree with filenames; no additional biological replicates are claimed."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported cohort-level demographics, fractionation, linker distances or collision energies added. Exact DSPU remains in factor value[cross-linker] and filenames despite the generic XLMOD class. Paper Results describes observed CID-MS/MS linker fragmentation, and official XLMOD:02120 includes CID stub definitions; CID acquisition remains inferred and is documented in the evidence limitations."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t crosslinking --use_ols_cache_only: exit 0, Everything seems to be fine. sdrf-tools structure: exit 0. sdrf-tools check --offline: CLEAN. sdrf-tools reconcile: no contradictions. sdrf-tools score: 97/100; advisory that factor value[nanobody] lacks matching characteristic/comment column."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "All rows, comment[dissociation method]",
+      "message": "CID is supported by paper Results describing CID-MS/MS fragmentation and by the linker ontology, but the instrument method was unavailable for direct confirmation. Preserve the inference limitation.",
+      "evidence": "Publication DOI 10.1016/j.csbj.2025.11.024 and official EBI OLS XLMOD:02120 term record."
+    },
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "All rows, factor value[nanobody]",
+      "message": "The nanobody factor has no matching characteristics or comment column; an explicit sample-property column would improve design clarity.",
+      "evidence": "sdrf-tools score reports this advisory; BA5/BG12 values themselves match file names and paper."
+    }
+  ]
+}
