@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "results/argentina/sandbox/PXD024698/PXD024698.sdrf.tsv",
+  "artifact_sha256": "dfdbaea1d06d31d1ac5314a118d0662899b330a29ab01d7e7426acb889718328",
+  "verdict": "FAIL",
+  "summary": "The revised draft removed unsupported DDA and disease-state assertions, but official template validation fails on the empty mandatory acquisition-method column. The per-run treatment design remains unresolved.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh delegated reviewer; no producer transcript or reasoning consulted"
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD024698/PXD024698.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "fail", "evidence": "Inspected TERMS.tsv and templates.yaml at f97622a521464cfa385c2a8d5d79cf937c56c3f9; ms-proteomics 1.1.0 and plants 1.1.0 apply. The ms-proteomics template requires comment[proteomics data acquisition method] and disallows not available. Official parse_sdrf validation with both templates and OLS cache exited 1 with an empty-value error in that column on each of 12 rows."},
+    "ontology_integrity": {"status": "unverified", "evidence": "The previous online sdrf-tools check failed at OLS DNS resolution; offline checking verified zero terms. Full accession/label/obsolescence re-resolution was unavailable for this revision."},
+    "source_evidence": {"status": "pass", "evidence": "The revised SDRF no longer asserts DDA or a disease state. PXD024698 project.json supports Q Exactive, HCD, trypsin, DTT, IAA and label-free quantification; the accession-scoped StudyDefinition excerpt names VC05-VC16. The project still does not state acquisition scheduling mode or provide a run-to-treatment key."},
+    "file_mapping": {"status": "pass", "evidence": "All 38 file-list records assert projectAccessions [PXD024698]. Its 12 RAW records are exactly VC05.raw through VC16.raw, each appearing once in the 12 SDRF rows. SEARCH and OTHER files were not mistaken for RAWs."},
+    "design_consistency": {"status": "fail", "evidence": "The project processing protocol says three biological repetitions per condition, while all 12 rows have both treatment factors as not available. The accession-scoped StudyDefinition excerpt lists 12 VC samples but empty factor definitions and per-sample factor values; it cannot establish which runs form each group. sdrf-tools score reported design 60/100 and unmatched factor columns."},
+    "omission_safety": {"status": "pass", "evidence": "The revised draft uses unknown disease and factor values, and an empty acquisition-method field, rather than asserting unverified specificity. Biological replicate values 1-12 are explicitly documented as local identifiers, not within-condition replicate numbers. The missing treatment key remains a design limitation."},
+    "deterministic_validation": {"status": "fail", "evidence": "parse_sdrf validate-sdrf -s <artifact> -t ms-proteomics -t plants --use_ols_cache_only exited 1: empty comment[proteomics data acquisition method] in rows 1-12. sdrf-tools score exited 0 (82/100), with design 60/100. Previous offline sdrf-tools check exited 0 but verified zero ontology terms; online check could not reach OLS."}
+  },
+  "findings": [
+    {
+      "severity": "blocker",
+      "category": "spec_compliance",
+      "location": "comment[proteomics data acquisition method], rows 1-12",
+      "message": "Required acquisition method is empty on every row; the official parser rejects the SDRF.",
+      "evidence": "The active ms-proteomics 1.1.0 template requires this column and disallows not available. parse_sdrf exited 1 and reported Empty value found for rows VC05-VC16. Obtain a direct methods statement or inspect RAW acquisition metadata to establish a supported controlled term; until then the artifact cannot pass this template. The evidence manifest describes the column as not available, whereas the actual cells are empty."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "factor value[Trichoderma inoculation] and factor value[Fusarium challenge], rows 1-12",
+      "message": "The experiment's two defining factors are entirely unresolved, preventing interpretation of the deposited runs by condition.",
+      "evidence": "The project describes a challenge/inoculation experiment with three biological repetitions per condition, but the StudyDefinition excerpt has empty Factors and FactorValues and the supplied evidence contains no VC-to-treatment key. Obtain an accession-specific run-to-condition source before contribution; if unavailable, keep this clearly labeled as an incomplete sandbox draft."
+    }
+  ]
+}
