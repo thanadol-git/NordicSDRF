@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD065110.sdrf.tsv",
+  "artifact_sha256": "232b6b7f591645a76e24386c82d1c33f9e8c4d073b9bedce6dd68eba76541fab",
+  "verdict": "FAIL",
+  "summary": "Independent review found an incomplete enzyme annotation and two plant metadata issues. The declared ms-proteomics template validates, but the SDRF is not ready for approval.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent scoped to PXD065110; no producer transcript or verdict inspected."
+  },
+  "evidence_manifest": "scratchpad/PXD065110/PXD065110.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "fail",
+      "evidence": "Declared ms-proteomics v1.1.0; parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exited 0; sdrf-tools structure passed. Plant-specific template was independently tested and fails because characteristics[disease] is absent. The genetic modification column contains construct names rather than modification methods as defined in TERMS.tsv."
+    },
+    "ontology_integrity": {
+      "status": "fail",
+      "evidence": "Plant-template validation reports 'seedling' is not found in EFO for characteristics[developmental stage]. Instrument MS:1003230 and Trypsin MS:1001251 match the PRIDE record and ms-proteomics syntax; label-free and data-dependent acquisition passed the declared template validator."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PXD065110 project.json identity and title checked; publication PMC13191595 describes Arabidopsis PORC-RFP and RFP-only seedlings, 42 °C for 30 min, soluble/cpSG-enriched fractions, timsTOF Pro 2 PASEF, and Trypsin/Lys-C digestion."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 14 files.json entries have projectAccessions=['PXD065110']; its 12 RAW .d.zip names equal the 12 unique comment[data file] values. summary.txt (OTHER) and proteinGroups.txt (SEARCH) are appropriately excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "12 runs: four RFP-only soluble, four PORC-RFP soluble, and four PORC-RFP cpSG-enriched samples; replicate numbers 1-4 in each group and one assay per deposited raw file."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The deposited protocol and paper specify Trypsin/Lys-C, but the SDRF records Trypsin only. Construct identity is also placed in a column defined for method of genetic modification."
+    },
+    "deterministic_validation": {
+      "status": "unverified",
+      "evidence": "parse_sdrf ms-proteomics validation and sdrf-tools structure passed; sdrf-tools score 87/100; sdrf-tools reconcile reports MAJOR cleavage_agent_incomplete. sdrf-tools check could not complete because sandbox DNS could not resolve www.ebi.ac.uk. Optional plants template validation exited 1 (missing characteristics[disease], unresolved 'seedling')."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "comment[cleavage agent details], rows 2-13",
+      "message": "The annotation omits Lys-C from a Trypsin/Lys-C digest.",
+      "evidence": "PXD065110 project.json sampleProcessingProtocol and PMC13191595 Protein preparation and LC-MS/MS analysis both specify Trypsin/Lys-C; sdrf-tools reconcile flags cleavage_agent_incomplete as MAJOR.",
+      "correction_criterion": "Represent both enzymes using valid SDRF cleavage-agent syntax, then rerun the validator and reconcile check."
+    },
+    {
+      "severity": "important",
+      "category": "ontology_integrity",
+      "location": "characteristics[developmental stage], rows 2-13",
+      "message": "The value 'seedling' does not resolve under the plants template's EFO developmental-stage validator.",
+      "evidence": "parse_sdrf validate-sdrf -t plants --use_ols_cache_only warns that 'seedling' is not found in EFO; the paper identifies seedlings but does not establish this as an EFO label.",
+      "correction_criterion": "Use an exact supported developmental-stage term with accession if available, or an allowed missing-value term if precise ontology mapping cannot be established."
+    },
+    {
+      "severity": "important",
+      "category": "spec_compliance",
+      "location": "characteristics[genetic modification], rows 2-13",
+      "message": "RFP-only and PORC-RFP are construct identities, not methods of genetic modification as defined by the term specification.",
+      "evidence": "TERMS.tsv defines genetic modification as how modification was done, with examples knockout, knockdown, overexpression, or transduction. The article describes lines expressing RFP alone or 35S:PORC-RFP.",
+      "correction_criterion": "Move construct identity to an appropriately named characteristic or factor, and use genetic modification only for a supported method."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "comment[sdrf template] and plant metadata, rows 2-13",
+      "message": "The plant-specific template is undeclared, so its required disease characteristic and recommended plant context are absent.",
+      "evidence": "templates.yaml defines plants v1.1.0 for plant samples; plants validator fails for missing characteristics[disease]. The declared ms-proteomics template is usable alone.",
+      "correction_criterion": "Consider adding the plants template with its required columns when curating plant-specific metadata."
+    }
+  ]
+}

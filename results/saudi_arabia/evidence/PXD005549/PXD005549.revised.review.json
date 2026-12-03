@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD005549.sdrf.tsv",
+  "artifact_sha256": "be2b3befac3fd97d31a2e649291ac27ffedec7d1508f352197265feb688d8bbb",
+  "verdict": "FAIL",
+  "summary": "The 90-row partial mapping is well traced to primary and repository sources, but the required biological-replicate field contains a forbidden dash in every row. The official validator fails; do not approve for contribution.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh isolated reviewer agent; no producer transcript or prior verdict read"
+  },
+  "evidence_manifest": "results/saudi_arabia/evidence/PXD005549/PXD005549.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "fail",
+      "evidence": "ms-proteomics and invertebrates v1.1.0 active; sample-metadata v1.0.0 inherited. All 90 characteristics[biological replicate] values are \"-\", but sample-metadata.yaml requires ^\\d+$|^pooled$ and disallows not available/not applicable. Official parser exits 1."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parser with live OLS returned no error for organism, instrument, cleavage agent, acquisition method, or iTRAQ terms; it warned that free-text \"mixed-stage embryo\" is absent from EFO. The warning is recorded as minor."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project accession PXD005549 and all 84 file-list projectAccessions verified. Nature Scientific Reports 7:4296 Methods identify C. briggsae, three stages, 114 embryo/115 L1/116 L4, trypsin, and PXD005549; deposited protein summary header has 115:114 and 116:114. PRIDE states TripleTOF 5600 and C. elegans, paper states LTQ-Orbitrap Velos and C. briggsae; manifest records conflicts. Exact a/b/c-to-biological replicate mapping is unsupported, as declared."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "33 deposited WIFF files; 30 primary a/b/c fraction 01-10 WIFF files each appear exactly three times, once per documented iTRAQ channel. Three omitted WIFF files are a02b of unresolved relation and two filename-marked blanks. All 33 WIFF.scan files are sidecars; no unmatched SDRF data files."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "90 rows = 30 primary acquisitions × 3 channels; nine source names = 3 stages × 3 filename groups; fraction IDs 1-10 within each group. Replicate identity is intentionally unknown, but the mandatory field is populated with noncompliant dash rather than a valid biological replicate identifier."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No per-file strain or 117 reporter identity assigned. The a02b WIFF acquisition is excluded with explicit partial-scope note. Potentially conflicting structured PRIDE species/instrument versus paper are disclosed in manifest rather than silently reconciled."
+    },
+    "deterministic_validation": {
+      "status": "fail",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD005549.sdrf.tsv -t ms-proteomics -t invertebrates exited 1 (\"Value - does not match required pattern\"); offline invocation also exited 1. sdrf-tools check --offline exited 0 CLEAN with 0 live terms verified; sdrf-tools score exited 0, score 96/100, flagging dash consistency issue."
+    }
+  },
+  "findings": [
+    {
+      "severity": "blocker",
+      "category": "specification",
+      "location": "characteristics[biological replicate], rows 1-90",
+      "message": "A dash is not permitted in this required field. The official validator fails on every row.",
+      "evidence": "sample-metadata/1.0.0/sample-metadata.yaml permits only an integer or pooled and explicitly disallows not available and not applicable. Nature paper states three biological replicates but does not map them to a/b/c filenames.",
+      "correction_criterion": "Obtain deposited file-to-biological-replicate mapping and use integer IDs, or retain this truthful partial annotation in sandbox without seeking contribution approval."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[developmental stage], rows 1-10 and matching embryo rows",
+      "message": "\"mixed-stage embryo\" is source-faithful but is not found as an EFO exact term by the official parser.",
+      "evidence": "Parser emitted a warning. Paper describes mixed-staged embryos.",
+      "correction_criterion": "If a suitable EFO stage term exists, use its accepted label while retaining mixed-stage detail in a separate free-text field; otherwise document the warning."
+    }
+  ]
+}

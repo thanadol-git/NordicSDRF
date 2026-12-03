@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD065110.sdrf.tsv",
+  "artifact_sha256": "3b0a48ed5e72b653d8b1fadae69fdf93a74cdf894b1a153c77b2ec34d5754f8c",
+  "verdict": "FAIL",
+  "summary": "The article identifies the proteomics material as seedlings, but all 12 rows mark the required developmental stage not available.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": "results/saudi_arabia/evidence/PXD065110/PXD065110.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Inspected TERMS.tsv, templates.yaml, and active ms-proteomics/plants v1.1.0 YAML; parse_sdrf union validation passed (exit 0). Repeated cleavage-agent columns are valid in the parser."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check exited 0 after network access: 4 terms checked, 4 verified, no hallucinations or mismatches. Parser validated controlled fields with its OLS cache."},
+    "source_evidence": {"status": "fail", "evidence": "PMC13191595 article, proteomics results paragraph, says cpSG-enriched and soluble fractions were isolated from 35S:PORC-RFP A. thaliana seedlings at 42 °C for 30 min; Figure 4 defines the three fraction/control groups; Methods describe Trypsin/Lys-C mix, timsTOF Pro 2, and PASEF."},
+    "file_mapping": {"status": "pass", "evidence": "All 14 files.json entries have projectAccessions [PXD065110]. Exactly 12 deposited .d.zip raw files match the 12 unique SDRF data-file entries, with none unmatched; two other deposits are non-raw."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed 12 rows: four RFP-only soluble, four PORC-RFP soluble, and four PORC-RFP cpSG-enriched insoluble; replicate numbers 1-4 in each group and unique raw files. Figure 4 supports the group definitions."},
+    "omission_safety": {"status": "fail", "evidence": "Known seedling developmental stage is omitted as not available in all rows, despite direct cohort-level evidence in the article. The exact seedling age for the proteomics cohort is not established by that paragraph."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t plants --use_ols_cache_only exit 0; sdrf-tools check exit 0 CLEAN; sdrf-tools score exit 0, 87/100; sdrf-tools reconcile exit 0, one false missing-Lys-C warning because it reads only the first of two cleavage-agent columns."}
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "characteristics[developmental stage], rows 2-13",
+      "message": "All proteomics samples are annotated 'not available' although the article identifies the source material as seedlings.",
+      "evidence": "PMC13191595, proteomics results paragraph: cpSG-enriched and soluble fractions were isolated from 35S:PORC-RFP Arabidopsis thaliana seedlings; the plants template makes developmental stage required and explicitly gives seedling stage as an example.",
+      "correction_criterion": "Record an ontology-valid seedling developmental stage supported by the article in all 12 rows; do not infer a precise age from other assays without proteomics-specific evidence. Revalidate under both active templates."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "comment[modification parameters], absent column",
+      "message": "Search modifications are not recorded; the active YAML marks this column recommended, despite the score tool calling it required.",
+      "evidence": "The deposited project protocol documents alkylation, but not the search-engine modification settings. The evidence manifest says summary.txt could not be fetched.",
+      "correction_criterion": "Add modification parameters only if the deposited search configuration or another primary source establishes the actual search settings."
+    }
+  ]
+}

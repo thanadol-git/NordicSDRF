@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD065110.sdrf.tsv",
+  "artifact_sha256": "8e0532e9f53d80307e09edc736401c3a63e700269f00a48f02df77739a3410b5",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues in the 12-acquisition Arabidopsis PORC cpSG SDRF.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated subagent; no producer transcript or prior review reports read."
+  },
+  "evidence_manifest": "results/saudi_arabia/evidence/PXD065110/PXD065110.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv, templates.yaml, ms-proteomics 1.1.0 and plants 1.1.0 YAML. Twelve rows have 24 fields each. Repeated template and cleavage columns are intentional; source-assay-label combinations are unique. Official combined-template parser passes."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf ontology validation with cache passes all controlled values under ms-proteomics and plants. Both cleavage columns checked independently: NT=Trypsin;AC=MS:1001251 and NT=Lys-C;AC=MS:1001309. Instrument MS:1003230 matches PRIDE project record; developmental stage seedling development stage agrees with published plant stage. OLS online lookup unavailable from shell; parser cache used."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE PXD065110 project record identifies Arabidopsis thaliana, timsTOF Pro 2, DDA, label-free quantification and Trypsin/Lys-C sample processing. Primary article PMC13191595 lines 184-196 defines 42 °C/30 min, PORC-RFP cpSG and soluble fractions, RFP-only soluble control; lines 297-310 confirms seedling tissue, Trypsin/Lys-C mix, timsTOF Pro 2 and PASEF. No unsupported sample-level age or search settings declared."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 14 entries in accession-scoped files.json declare projectAccessions=[PXD065110]. Its 12 RAW .d.zip names equal the 12 unique SDRF comment[data file] values; summary.txt OTHER and proteinGroups.txt SEARCH are excluded. Each assay name matches the raw basename without .zip."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Three groups (PORC-RFP cpSG-enriched insoluble, PORC-RFP soluble, RFP-only soluble control) each have four acquisitions and replicate identifiers 1-4. Factor value[protein fraction] equals characteristics[protein fraction] in all rows; one technical replicate, label-free channel and fraction identifier 1 per acquisition. Filenames SG1-4, S1-4, RFP_1-4 agree with group and replicate assignments."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported per-sample age, ecotype, search modifications or mass tolerances were added. Article confirms heat exposure and group definitions at this granularity. Omitted search settings are reasonable because deposited summary.txt content was unavailable; template marks modification parameters recommended, not required."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t plants --use_ols_cache_only exit 0: Everything seems to be fine. sdrf-tools check --offline exit 0 CLEAN; score exit 0, 87/100. Online sdrf-tools check failed on EBI DNS, not SDRF validity. reconcile --record project.json reports missing Lys-C solely because it reads the first repeated cleavage field; direct inspection confirms the second field holds Lys-C in all 12 rows."
+    }
+  },
+  "findings": []
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "artifact": "results/saudi_arabia/sandbox/PXD005549/PXD005549.sdrf.tsv",
+  "dataset": "PXD005549",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "results/saudi_arabia/evidence/PXD005549/project.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "results/saudi_arabia/evidence/PXD005549/files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "primary-publication",
+      "location": "https://www.nature.com/articles/s41598-017-04533-8"
+    },
+    {
+      "id": "protein_summary",
+      "kind": "deposited-result-header",
+      "location": "results/saudi_arabia/evidence/PXD005549/Run_a_ProteinSummary_header.tsv",
+      "public_url": "https://g-a8b222.dd271.03c0.data.globus.org/pride/data/archive/2018/10/PXD005549/Run_a_ProteinSummary.txt"
+    }
+  ],
+  "claims": [
+    {
+      "location": "characteristics[organism] rows 1-93",
+      "value": "Caenorhabditis briggsae",
+      "source_ids": [
+        "paper",
+        "protein_summary"
+      ],
+      "evidence": "The primary paper and deposited protein summary identify C. briggsae. PRIDE structured organism is C. elegans; see limitation."
+    },
+    {
+      "location": "characteristics[developmental stage] and comment[label] rows 1-93",
+      "value": "iTRAQ114 embryo, iTRAQ115 L1, iTRAQ116 L4",
+      "source_ids": [
+        "paper",
+        "protein_summary"
+      ],
+      "evidence": "Paper Methods: reporter 114 embryo, 115 L1, 116 L4. Deposited protein summary has quantitative 115:114 and 116:114 ratios."
+    },
+    {
+      "location": "characteristics[biological replicate], comment[fraction identifier], comment[data file] rows 1-93",
+      "value": "Three a/b/c acquisition groups, each with ten primary fraction-coded WIFF assays; a02b remains outside this partial SDRF",
+      "source_ids": [
+        "files",
+        "paper"
+      ],
+      "evidence": "Paper states three biological replicates but does not bind them to acquisition groups. Filenames have a/b/c series of fractions 01-10. The SDRF records group codes and leaves biological replicate identity unassigned. a02b is an additional WIFF acquisition with unresolved role; blanks and scan sidecars are not separate biological assays."
+    },
+    {
+      "location": "comment[instrument] and comment[cleavage agent details] rows 1-93",
+      "value": "TripleTOF 5600 and trypsin",
+      "source_ids": [
+        "pride",
+        "files",
+        "paper"
+      ],
+      "evidence": "PRIDE structured instrument and WIFF format support TripleTOF 5600; both PRIDE and paper state trypsin digestion. Paper names LTQ Orbitrap Velos; see limitation."
+    }
+  ],
+  "limitations": [
+    "PRIDE structured organism is C. elegans, whereas the source article and deposited protein summary identify C. briggsae. The annotation follows the article and protein summary.",
+    "PRIDE structured instrument is TripleTOF 5600 and files are WIFF; the paper names LTQ Orbitrap Velos. The annotation follows the repository instrument; exact instrument should be confirmed by depositor.",
+    "PRIDE protocol mentions wild-type AF16 and transgenic RW20045, but no file-to-strain key is deposited. Strain is not assigned.",
+    "The article names sample channels 114-116 but not an identity for reporter 117, even though a 4plex kit was used. No 117 row is assigned.",
+    "The a/b/c group codes are deposited filename groups only; characteristics[biological replicate] is unassigned because no file-to-sample key proves the mapping to the paper\u2019s three biological replicates.",
+    "One extra nonblank WIFF file a02b is excluded because its relation to a02 is unproven. The two blank WIFF files are excluded, and all 33 WIFF.scan sidecars are paired with their WIFF acquisitions.",
+    "Two independent reviews failed. The revised 90-row sandbox draft has no source-backed numeric biological replicate assignment for the a/b/c acquisition groups, and the official invertebrates parser rejects the unassigned marker. It is not approved."
+  ]
+}

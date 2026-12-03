@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD005549.sdrf.tsv",
+  "artifact_sha256": "3707f26920f92d9babed811d7bcc313aec44c00c8291ad3e875cb29005afb010",
+  "verdict": "FAIL",
+  "summary": "The invertebrates template fails because two required columns are absent or misnamed. The a/b/c-to-biological-replicate mapping also lacks a deposited per-file key, so that assertion needs a source or a more conservative representation before approval.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh isolated reviewer subagent with only the artifact, scoped evidence, specification and public primary paper"
+  },
+  "evidence_manifest": "results/saudi_arabia/evidence/PXD005549/PXD005549.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "fail", "evidence": "Active templates independently identified as ms-proteomics and invertebrates. Official combined parser reports missing characteristics[disease] and characteristics[strain or breed]; artifact instead has characteristics[strain]."},
+    "ontology_integrity": {"status": "pass", "evidence": "The ms-proteomics parser accepted the unique organism, DDA, TripleTOF 5600, Trypsin and ITRAQ114/115/116 values using its OLS cache. Offline sdrf-tools check found no label or ontology mismatches. Invertebrates parser warns that mixed-stage embryo is not an EFO label; see minor finding."},
+    "source_evidence": {"status": "fail", "evidence": "Primary paper explicitly says C. briggsae and channels 114 embryo, 115 L1, 116 L4, three biological replicates and trypsin. Its MS instrument is LTQ-Orbitrap Velos, while the PXD005549 record identifies TripleTOF 5600 and deposits WIFF files. No per-file sample key binds a/b/c to the three biological replicate samples."},
+    "file_mapping": {"status": "pass", "evidence": "All 31 annotated WIFF names occur in the PXD005549 file list, each exactly once per three documented channels. Of 33 WIFF files, only a10blk and b10blk are omitted as blanks; 33 .wiff.scan sidecars are paired with WIFF acquisitions."},
+    "design_consistency": {"status": "fail", "evidence": "The 93 rows form 31 acquisitions x 3 channels, including three rows for a02b. The paper says three biological replicates but does not state that filename groups a/b/c correspond to those replicates or that a02b is a technical repeat of a02."},
+    "omission_safety": {"status": "fail", "evidence": "Reporter 117 and sample strain were appropriately left unassigned given conflicting or absent file-level evidence. The biological-replicate and technical-repeat assignments assert more than the cited per-file evidence establishes."},
+    "deterministic_validation": {"status": "fail", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t invertebrates --use_ols_cache_only exit 1: missing characteristics[disease] and characteristics[strain or breed]; ms-proteomics alone exit 0. sdrf-tools check --offline exit 0 CLEAN; sdrf-tools score exit 0, 87/100. Online sdrf-tools check could not run because www.ebi.ac.uk DNS resolution failed in sandbox."}
+  },
+  "findings": [
+    {"severity": "blocker", "category": "specification", "location": "header characteristics[strain] and absent characteristics[strain or breed]", "message": "The active invertebrates template requires characteristics[strain or breed].", "evidence": "Template YAML and official combined parser both require characteristics[strain or breed]. Rename the existing column to the required header, preserving a documented unavailable value if strain remains unresolved."},
+    {"severity": "blocker", "category": "specification", "location": "header characteristics[disease]", "message": "The active invertebrates template requires characteristics[disease], which is absent.", "evidence": "Template YAML and official combined parser require this column. Add it with a supported value or an allowed missing-value token."},
+    {"severity": "important", "category": "design", "location": "all rows, characteristics[biological replicate], source name, and a02b comment[technical replicate]", "message": "The deposited filenames do not explicitly identify a/b/c as biological replicate 1/2/3 or a02b as technical replicate 2 of a02.", "evidence": "The paper states three biological replicates, and the repository has a/b/c filename groups, but the reviewed project record, file list, protein-summary header and paper contain no per-file key. Obtain a deposited key or represent these as file/batch group identifiers while leaving sample-level replicate identities unassigned."},
+    {"severity": "minor", "category": "ontology", "location": "characteristics[developmental stage], embryo rows", "message": "The exact label mixed-stage embryo is not found in the invertebrates template's EFO ontology check.", "evidence": "The combined parser emits an EFO warning. Use a valid ontology term if it preserves the evidence, or keep the source's precise free-text label with the warning documented."},
+    {"severity": "minor", "category": "provenance", "location": "comment[instrument], all rows", "message": "The PRIDE instrument and deposited WIFF format conflict with the paper's LTQ-Orbitrap Velos method.", "evidence": "PRIDE identifies TripleTOF 5600, while the article Methods state LTQ-Orbitrap Velos and say each fraction was analyzed twice. This conflict is already disclosed in the evidence manifest; depositor confirmation would resolve it."}
+  ]
+}
