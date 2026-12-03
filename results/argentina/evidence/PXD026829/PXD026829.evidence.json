@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "artifact": "results/argentina/sandbox/PXD026829/PXD026829.draft.tsv",
+  "dataset": "PXD026829",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "results/argentina/evidence/PXD026829/project.json",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD026829"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "results/argentina/evidence/PXD026829/files.json",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD026829/files"
+    },
+    {
+      "id": "xlmod",
+      "kind": "ontology",
+      "location": "results/argentina/evidence/PXD026829/xlmod_DSP.json",
+      "url": "https://www.ebi.ac.uk/ols4/api/search?q=DSP&ontology=xlmod&rows=100"
+    },
+    {
+      "id": "ols_terms",
+      "kind": "ontology",
+      "location": "results/argentina/evidence/PXD026829/ontology_terms.json",
+      "url": "https://www.ebi.ac.uk/ols4/api/search"
+    }
+  ],
+  "claims": [
+    {
+      "location": "comment[data file] rows 1-5",
+      "value": "five deposited RAW files",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "PRIDE lists five RAW spectra with BphP monomer/dimer file names; each appears once."
+    },
+    {
+      "location": "characteristics[gel band] and factor value[gel band] rows 1-5",
+      "value": "monomer versus dimer bands",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "PRIDE sample protocol states monomer and dimer bands were excised; RAW basenames explicitly identify each band."
+    },
+    {
+      "location": "characteristics[organism] rows 1-5",
+      "value": "Xanthomonas campestris",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE organism field identifies Xanthomonas campestris and sample protocol identifies XccBphP protein."
+    },
+    {
+      "location": "comment[cross-linker] rows 1-5",
+      "value": "DSP XLMOD:02029",
+      "source_ids": [
+        "pride",
+        "xlmod"
+      ],
+      "evidence": "PRIDE protocol identifies DSP-treated XccBphP; OLS XLMOD search matches DSP to XLMOD:02029."
+    },
+    {
+      "location": "instrument, acquisition, cleavage, dissociation and tolerances rows 1-5",
+      "value": "Q Exactive HF, DDA, trypsin, HCD, 5 ppm/20 ppm",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE sample protocol states Q Exactive HF, top-15 data-dependent MS/MS, trypsin and stepped HCD; data-processing protocol states 5 and 20 ppm mass accuracies."
+    },
+    {
+      "location": "source name and comment[technical replicate] rows 1-5",
+      "value": "two band sources with repeated acquisitions",
+      "source_ids": [
+        "pride",
+        "files"
+      ],
+      "evidence": "PRIDE describes monomer and dimer gel bands, and file basenames include two monomer and three dimer RAW acquisitions; source names are band-level, with local acquisition indices as technical replicates. No independent biological samples are asserted."
+    },
+    {
+      "location": "controlled ontology terms rows 1-5",
+      "value": "organism, acquisition, instrument, cleavage, dissociation, cross-linker",
+      "source_ids": [
+        "ols_terms"
+      ],
+      "evidence": "Accession-exact OLS queries returned labels for NCBITaxon:339, PRIDE:0000627, MS:1002523, MS:1001251, MS:1000422, and XLMOD:02029; records saved in ontology_terms.json."
+    }
+  ],
+  "limitations": [
+    "PRIDE structured instrument field says Q Exactive while sample protocol specifically says Q Exactive HF; the protocol is used.",
+    "The protocol identifies all monomer and dimer gel bands as DSP-treated, although only dimer RAW basenames include DSP.",
+    "The five RAWs are assigned to two band-level source names; technical replicate indices indicate separate acquisitions and do not imply five biological preparations.",
+    "Independent review failed after two rounds: variable methionine oxidation and run-specific stepped collision energies need annotation or defensible run mapping. Retained as sandbox draft only."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD026829.sdrf.tsv",
+  "artifact_sha256": "f2695d5c4b1395a7925908c1168bc463d5e8b20feb4e8719b0fd1a21a3af48dc",
+  "verdict": "FAIL",
+  "summary": "Five RAW mappings and the documented technical method are supported, but the SDRF asserts five distinct biological source names without accession-matched evidence for five independent samples. Ontology checking was limited by unavailable OLS network access.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated subagent; reviewed original task, artifact, specification, accession-matched evidence, and deterministic outputs only."
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD026829/PXD026829.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "25-column header and five complete rows; active ms-proteomics v1.1.0 and crosslinking v1.0.0 templates reviewed with inherited base/sample-metadata YAML and TERMS.tsv. parse_sdrf validate-sdrf with both templates and OLS cache exited 0 without warnings. score reports missing modification parameters as required, but template YAML marks it recommended."
+    },
+    "ontology_integrity": {
+      "status": "unverified",
+      "evidence": "Cached parse_sdrf ontology validation passed; local accession-matched OLS record confirms DSP = XLMOD:02029. sdrf-tools check online exited 1 because OLS DNS resolution failed; offline check exited 0 but verified zero of five terms, so independent resolution of all controlled values was unavailable."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PXD026829 project.json accession/title and files.json projectAccessions verified. Sample protocol supports Xanthomonas campestris XccBphP, DSP-treated monomer/dimer bands, trypsin, Q-Exactive HF, DDA top-15, stepped HCD; processing protocol supports 5 ppm/20 ppm. Local XLMOD source supports DSP term."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json has projectAccessions PXD026829 on all 16 entries; exactly five category RAW filenames and each appears once in comment[data file]; no non-RAW file mapped."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Three dimer and two monomer acquisitions, all biological replicate 1 and technical replicate 1, but five distinct source names exactly mirror five assay names. PRIDE gives two gel-band classes and no sample-level identity or biological-independence table."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The five distinct source names encode a biological sample count that the project protocol and deposited file names do not establish. Documented stepped collision energies and methionine oxidation were also omitted from recommended columns."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD026829.sdrf.tsv -t ms-proteomics -t crosslinking --use_ols_cache_only exited 0: Everything seems to be fine. sdrf-tools score exited 0 (99/100). sdrf-tools check online exited 1 due OLS DNS; --offline exited 0 CLEAN with 0/5 terms verified."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "source name and characteristics[biological replicate], rows 1-5",
+      "message": "The five source names are the five RAW basenames, asserting five distinct biological samples; the cited PRIDE protocol identifies monomer/dimer gel bands but does not establish five independent samples or which runs share a source.",
+      "evidence": "base v1.1.0 defines source name as unique identifier for a biological sample and assay name as identifier for a run. PXD026829 project.json describes bands corresponding to dimer and monomer fractions from DSP-treated XccBphP; files.json lists three dimer RAW files and two monomer RAW files, including a duplicate run. Correct by grouping runs under source names supported by sample identity, or cite accession-matched sample-level evidence that establishes distinct samples."
+    },
+    {
+      "severity": "important",
+      "category": "ontology_integrity",
+      "location": "controlled values in rows 1-5",
+      "message": "Full independent ontology verification could not complete because OLS was unreachable and the offline hallucination check verified no terms.",
+      "evidence": "sdrf-tools check exited 1 on OLS DNS resolution; check --offline reported Terms checked 5, Verified 0. Resolve accession/label/ontology/obsolescence for the unique organism, acquisition, instrument, cleavage, dissociation, and linker terms before approval."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "comment[collision energy] and comment[modification parameters], rows 1-5",
+      "message": "The cited protocol documents stepped HCD energies of 27% and 30% and variable methionine oxidation, while recommended template columns for these data are absent.",
+      "evidence": "PXD026829 project.json sampleProcessingProtocol and dataProcessingProtocol; crosslinking v1.0.0 collision energy and ms-proteomics v1.1.0 modification parameters are recommended. Add values only at the granularity supported by the source."
+    }
+  ]
+}
