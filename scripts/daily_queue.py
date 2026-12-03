@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Build today's annotation queue (default 10 PXDs) from scoped manifests.
+"""Build today's annotation or unblock queue from scoped manifests.
 
-Skips PXDs that already have an SDRF here, a BLOCKED file, or an SDRF in the
-community corpus. If a city has `results/<country>/<city>_screen.tsv`, only
-`include` rows are queued (exclude/uncertain stay out). Otherwise every
-remaining manifest PXD is a candidate — Iceland is small enough that this is
-the whole country.
+Forward mode (default) skips PXDs that already have an SDRF here, a BLOCKED
+file, or an SDRF in the community corpus (datasets/ ∪ sandbox/). If a city has
+`results/<country>/<city>_screen.tsv`, only `include` rows are queued.
+
+Unblock mode ranks existing `annotations/*.BLOCKED.md` by recoverability
+(`scripts/blocked_inventory.py` / `tables/blocked.tsv`) and queues the top N.
 
     python scripts/daily_queue.py iceland              # next 10, write results/queue/
     python scripts/daily_queue.py iceland --limit 3
     python scripts/daily_queue.py --dry-run            # all scoped countries, print only
     python scripts/daily_queue.py iceland --corpus github
+    python scripts/daily_queue.py sweden --mode unblock --limit 5
 
-Does not start any job. Print the Claude (tier 3) commands for the queue, and
-one optional overnight local command only if nothing is already running.
+Does not start any job. Prints the Claude (tier 3) commands for the queue.
 """
 from __future__ import annotations
 
@@ -39,6 +40,7 @@ from update_status import (  # noqa: E402
 ANN = ROOT / "annotations"
 LOGS = ROOT / "results" / "logs"
 QUEUE = ROOT / "results" / "queue"
+BLOCKED_TSV = ROOT / "tables" / "blocked.tsv"
 
 
 def live_pxds() -> set[str]:
@@ -95,7 +97,7 @@ def classify(pxd: str, city: str, blocked: set[str], corpus: set[str],
     if pxd in blocked or (ANN / f"{pxd}.BLOCKED.md").exists():
         return "blocked", "blocked here"
     if pxd in corpus:
-        return "in_corpus", "already in bigbio/sdrf-annotated-datasets — skip"
+        return "in_corpus", "already in bigbio datasets/ or sandbox/ — skip"
     if pxd in live:
         return "running", "local/Slurm job already in flight — do not start another"
     if screen:
@@ -110,25 +112,64 @@ def classify(pxd: str, city: str, blocked: set[str], corpus: set[str],
     return "pending", f"{city}: no screen yet; queued as a candidate"
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("country", nargs="?", help="limit to one country (default: all scoped)")
-    ap.add_argument("--limit", type=int, default=10, help="max PXDs to queue (default 10)")
-    ap.add_argument("--dry-run", action="store_true", help="print, do not write results/queue/")
-    ap.add_argument("--corpus", choices=["local", "github"], default="local")
-    args = ap.parse_args()
+def ensure_blocked_tsv() -> None:
+    if BLOCKED_TSV.exists():
+        return
+    print("tables/blocked.tsv missing — running blocked_inventory.py", file=sys.stderr)
+    subprocess.check_call([sys.executable, str(ROOT / "scripts" / "blocked_inventory.py")])
 
-    cfg = yaml.safe_load((ROOT / "config.yml").read_text())
-    wanted = args.country or None
-    if wanted and wanted not in cfg["countries"]:
-        sys.exit(f"unknown country: {wanted}")
 
-    corpus, corpus_src = load_corpus(cfg, args.corpus)
-    blocked = blocked_ids()
-    live = live_pxds()
-    today = dt.date.today().isoformat()
+def unblock_queue(cfg: dict, wanted: str | None, limit: int, corpus: set[str],
+                  live: set[str]) -> list[tuple[str, str, str, str, str]]:
+    """Return (country, city, pxd, status, note) ranked for re-screen."""
+    ensure_blocked_tsv()
+    # Prefer still-blocked files on disk over stale TSV rows that were rescued.
+    still_blocked = {p.name.split(".")[0].split("-")[0]
+                     for p in ANN.glob("*.BLOCKED.md")}
+    # Keep stem-aware set: PXD048346-culture
+    still_stems = {p.name[: -len(".BLOCKED.md")] for p in ANN.glob("*.BLOCKED.md")}
 
-    rows = []  # (country, city, pxd, status, note)
+    rows_in: list[dict[str, str]] = []
+    with BLOCKED_TSV.open() as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            rows_in.append(row)
+
+    out: list[tuple[str, str, str, str, str]] = []
+    for row in rows_in:
+        pxd = row["accession"]
+        country = row.get("country") or ""
+        city = row.get("city") or ""
+        stem = row.get("stem") or pxd
+        if wanted and country != wanted:
+            continue
+        if stem not in still_stems and pxd not in still_blocked:
+            continue
+        if not (ANN / f"{stem}.BLOCKED.md").exists() and not (ANN / f"{pxd}.BLOCKED.md").exists():
+            continue
+        if pxd in corpus:
+            continue
+        if (ANN / f"{pxd}.sdrf.tsv").exists() or any(ANN.glob(f"{pxd}-*.sdrf.tsv")):
+            # Partial rescue already local — skip unless we only have BLOCKED leftover arms
+            continue
+        if pxd in live:
+            continue
+        if row.get("hard", "").lower() == "true":
+            # Author/depositor needed — keep out of public re-screen queues.
+            continue
+        score = row.get("score", "0")
+        tags = row.get("tags") or "-"
+        reasons = row.get("reasons") or "-"
+        note = f"score={score} tags={tags} reasons={reasons}"
+        out.append((country or "?", city or "?", pxd, "unblock", note))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def forward_queue(cfg: dict, wanted: str | None, limit: int, corpus: set[str],
+                  blocked: set[str], live: set[str]
+                  ) -> tuple[list[tuple[str, str, str, str, str]], list, list]:
+    rows = []
     for country, cdata in cfg["countries"].items():
         if wanted and country != wanted:
             continue
@@ -142,57 +183,74 @@ def main() -> None:
                 rows.append((country, slug, pxd, status, note))
 
     queueable = {"include", "pending"}
-    queued = [r for r in rows if r[3] in queueable][: args.limit]
+    queued = [r for r in rows if r[3] in queueable][:limit]
     skipped = [r for r in rows if r[3] not in queueable]
     running = [r for r in rows if r[3] == "running"]
+    return queued, skipped, running
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("country", nargs="?", help="limit to one country (default: all scoped)")
+    ap.add_argument("--limit", type=int, default=10, help="max PXDs to queue (default 10)")
+    ap.add_argument("--dry-run", action="store_true", help="print, do not write results/queue/")
+    ap.add_argument("--corpus", choices=["local", "github"], default="local")
+    ap.add_argument("--mode", choices=["annotate", "unblock"], default="annotate",
+                    help="annotate = forward queue; unblock = re-screen BLOCKED by score")
+    args = ap.parse_args()
+
+    cfg = yaml.safe_load((ROOT / "config.yml").read_text())
+    wanted = args.country or None
+    if wanted and wanted not in cfg["countries"]:
+        sys.exit(f"unknown country: {wanted}")
+
+    corpus, corpus_src = load_corpus(cfg, args.corpus)
+    blocked = blocked_ids()
+    live = live_pxds()
+    today = dt.date.today().isoformat()
+
+    if args.mode == "unblock":
+        queued = unblock_queue(cfg, wanted, args.limit, corpus, live)
+        skipped: list = []
+        running: list = []
+        skill = "sdrf-unblock"
+    else:
+        queued, skipped, running = forward_queue(cfg, wanted, args.limit, corpus, blocked, live)
+        skill = "sdrf-annotate"
 
     label = wanted or "all"
-    print(f"corpus: {len(corpus)} PXDs ({corpus_src})")
-    print(f"{len(rows)} scoped PXDs  |  {len(queued)} in today's queue (limit {args.limit})  |  "
+    mode_label = "unblock" if args.mode == "unblock" else "annotate"
+    print(f"corpus: {len(corpus)} PXDs ({corpus_src})  [datasets ∪ sandbox]")
+    print(f"mode={mode_label}  |  {len(queued)} in today's queue (limit {args.limit})  |  "
           f"{len(running)} already running")
     if queued:
-        print("\nToday — annotate these with Claude (tier 3):")
+        print(f"\nToday — {mode_label} these with Claude (tier 3):")
         for country, slug, pxd, status, note in queued:
             print(f"  {pxd}  {country}/{slug}  {status}  {note}")
-        print("\n    # in Claude Code, from the sdrf-skills plugin:")
+        print("\n    # in Claude Code / Cursor, from the sdrf-skills plugin:")
         for *_, pxd, _, _ in queued:
-            print(f"    /sdrf-skills:sdrf-annotate {pxd}")
+            print(f"    /sdrf-skills:{skill} {pxd}")
     else:
-        print("\nNothing to queue (all scoped PXDs are done, blocked, in the corpus, or running).")
+        print(f"\nNothing to queue for mode={mode_label}.")
 
     if running:
         print("\nAlready running (leave them; do not start a second local job):")
         for country, slug, pxd, _, note in running:
             print(f"  {pxd}  {country}/{slug}  {note}")
 
-    leftover = [r for r in skipped if r[3] in {"in_corpus", "annotated", "blocked", "exclude", "uncertain"}]
-    if leftover:
-        print("\nSkipped:")
-        for country, slug, pxd, status, note in leftover:
-            print(f"  {pxd}  {country}/{slug}  {status}  {note}")
-
-    if not running and queued:
-        first = queued[0][2]
-        print("\nOptional overnight local draft (only if the GPU is free — one PXD):")
-        print(f"  NORDIC_BATCH=1 scripts/annotate_local.sh {first}")
-        print("  # or Slurm, after the current job finishes:")
-        if wanted:
-            # array index is 1-based line number in that country's first queued city's manifest
-            country, slug, pxd, _, _ = queued[0]
-            manifest = ROOT / wanted / f"{slug}.txt"
-            if manifest.exists():
-                lines = [ln.strip() for ln in manifest.read_text().splitlines() if ln.strip()]
-                if pxd in lines:
-                    idx = lines.index(pxd) + 1
-                    print(f"  sbatch --array={idx}-{idx}%1 scripts/annotate_slurm.sbatch {wanted}/{slug}.txt")
-    elif running:
-        print("\nGPU is busy — no overnight local start suggested.")
+    if args.mode == "annotate":
+        leftover = [r for r in skipped if r[3] in {"in_corpus", "annotated", "blocked", "exclude", "uncertain"}]
+        if leftover:
+            print("\nSkipped:")
+            for country, slug, pxd, status, note in leftover:
+                print(f"  {pxd}  {country}/{slug}  {status}  {note}")
 
     if args.dry_run or not queued:
         return
     QUEUE.mkdir(parents=True, exist_ok=True)
-    dest = QUEUE / f"{today}_{label}.txt"
-    lines = [f"# daily queue {today} {label}  ({len(queued)} PXDs, cap {args.limit})"]
+    suffix = f"{label}-unblock" if args.mode == "unblock" else label
+    dest = QUEUE / f"{today}_{suffix}.txt"
+    lines = [f"# {mode_label} queue {today} {label}  ({len(queued)} PXDs, cap {args.limit})"]
     for country, slug, pxd, status, note in queued:
         lines.append(f"{pxd}\t{country}/{slug}\t{status}\t{note}")
     dest.write_text("\n".join(lines) + "\n")

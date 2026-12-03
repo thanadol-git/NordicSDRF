@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD026313.sdrf.tsv",
+  "dataset": "PXD026313",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "scratchpad/PXD026313/pride.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "scratchpad/PXD026313/files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "scratchpad/PXD026313/manuscript.txt (PMC8713813 / doi:10.1073/pnas.2112836118)"
+    },
+    {
+      "id": "channel-map",
+      "kind": "search-output",
+      "location": "scratchpad/PXD026313/channel_map.json; deposited 3316_TMT_*_ProteomeDiscoverer24.pdResult study design strings"
+    },
+    {
+      "id": "raw-list",
+      "kind": "repository",
+      "location": "scratchpad/PXD026313/deposits/RAW_File_List_4strains.pdf"
+    }
+  ],
+  "claims": [
+    {
+      "location": "comment[label] TMT rows",
+      "value": "TMT127C/TMT128N/TMT129C/TMT130N channel assignment",
+      "source_ids": ["channel-map"],
+      "evidence": "PD .pdResult study design for all four TMT sets."
+    },
+    {
+      "location": "characteristics[organism] all rows",
+      "value": "four yeast species",
+      "source_ids": ["pride", "paper"],
+      "evidence": "PRIDE description and Methods culture strains."
+    },
+    {
+      "location": "comment[data file] all rows",
+      "value": "177/177 PRIDE RAW files",
+      "source_ids": ["raw-list", "files"],
+      "evidence": "RAW_File_List_4strains.pdf maps TMT sets and LFQ injection groups; Fusion_200123_10.raw added to TMT set 1 (in PRIDE but omitted from PDF list)."
+    },
+    {
+      "location": "characteristics[spiked compound] LFQ rows",
+      "value": "UPS2 spike 5.3 ug",
+      "source_ids": ["paper", "pride"],
+      "evidence": "Sample processing protocol and Methods."
+    },
+    {
+      "location": "comment[modification parameters]",
+      "value": "MMTS on C, oxidation on M, TMT10plex on K and N-term",
+      "source_ids": ["pride"],
+      "evidence": "PRIDE dataProcessingProtocol TMT vs LFQ workflows."
+    }
+  ],
+  "limitations": [
+    "Independent adversarial review not run in this unattended pass (datasets_pending_review).",
+    "Partial .pdResult downloads are malformed; technical values taken from PRIDE protocol, not search-params.",
+    "fusion_200123_10.raw assigned to TMT set 1 (S. pombe) without explicit PDF listing.",
+    "TMT set 3 has 19 deposited fractions versus 20 for other sets (missing primary fraction in PDF/PRIDE list).",
+    "comment[fractionation method] and comment[dissociation method] not available (mixed bRP TMT / hpH LFQ; CID+HCD MS3 for TMT quant).",
+    "TMT modification rows appear on LFQ arm in shared technical block; reflects dual workflow deposit.",
+    "parse_sdrf convert-openms fails on TMT10plex UNIMOD:1998."
+  ]
+}

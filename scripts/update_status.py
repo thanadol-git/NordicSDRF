@@ -7,10 +7,10 @@ Reads config.yml, then for every city:
                   results/pride_hits/<country>/<city>.txt as a raw candidate list)
   * pxd_count   - lines in the curated manifest (`pxd_list`, or `lists/<country>/<city>.txt`
                   if that file exists), if the city is scoped
-  * in_corpus   - manifest PXDs that already have an SDRF in the community repo
-                  bigbio/sdrf-annotated-datasets (local sibling checkout by default,
-                  or the live GitHub tree with --corpus github); the PXDs are written
-                  to results/<country>/<city>_in_corpus.txt so tier 1 can drop them
+  * in_corpus   - manifest PXDs that already have an SDRF under datasets/ or
+                  sandbox/ in bigbio/sdrf-annotated-datasets (local sibling checkout
+                  by default, or the live GitHub tree with --corpus github); written
+                  to results/<country>/<city>_in_corpus.txt so queues can skip them
   * screened    - data rows in results/<country>/<city>_screen.tsv, if present
   * annotated   - non-blocked manifest PXDs with annotations/<PXD>.sdrf.tsv
                   or split annotations/<PXD>-*.sdrf.tsv artifacts
@@ -109,8 +109,18 @@ def github_api_headers() -> dict[str, str]:
     return headers
 
 
+def _corpus_ids_from_tree_paths(paths: list[str]) -> set[str]:
+    """Accessions with ≥1 .sdrf.tsv under datasets/ or sandbox/ (skip either → re-work risk)."""
+    hits: set[str] = set()
+    for path in paths:
+        parts = path.split("/")
+        if len(parts) >= 3 and parts[0] in {"datasets", "sandbox"} and parts[-1].endswith(".sdrf.tsv"):
+            hits.add(parts[1])
+    return hits
+
+
 def corpus_from_github() -> set[str] | None:
-    """PXDs with at least one .sdrf.tsv under datasets/ in the upstream repo (one request)."""
+    """PXDs with at least one .sdrf.tsv under datasets/ or sandbox/ upstream (one request)."""
     req = urllib.request.Request(GITHUB_TREE, headers=github_api_headers())
     try:
         with urllib.request.urlopen(req, timeout=120) as resp:
@@ -120,20 +130,22 @@ def corpus_from_github() -> set[str] | None:
         return None
     if tree.get("truncated"):
         print("  ! GitHub tree was truncated; corpus check may under-count", file=sys.stderr)
-    hits = set()
-    for entry in tree.get("tree", []):
-        parts = entry.get("path", "").split("/")
-        if len(parts) >= 3 and parts[0] == "datasets" and parts[-1].endswith(".sdrf.tsv"):
-            hits.add(parts[1])
-    return hits
+    return _corpus_ids_from_tree_paths([e.get("path", "") for e in tree.get("tree", [])])
 
 
 def corpus_from_local(cfg: dict) -> set[str]:
-    base = ROOT / cfg.get("tools", {}).get("sdrf_annotated_datasets", "../sdrf-annotated-datasets") / "datasets"
-    if not base.exists():
-        print(f"  ! local corpus not found at {base}", file=sys.stderr)
-        return set()
-    return {d.name for d in base.iterdir() if d.is_dir() and any(d.glob("*.sdrf.tsv"))}
+    root = ROOT / cfg.get("tools", {}).get("sdrf_annotated_datasets", "../sdrf-annotated-datasets")
+    hits: set[str] = set()
+    found_any = False
+    for sub in ("datasets", "sandbox"):
+        base = root / sub
+        if not base.exists():
+            continue
+        found_any = True
+        hits |= {d.name for d in base.iterdir() if d.is_dir() and any(d.glob("*.sdrf.tsv"))}
+    if not found_any:
+        print(f"  ! local corpus not found under {root}/{{datasets,sandbox}}", file=sys.stderr)
+    return hits
 
 
 def load_corpus(cfg: dict, source: str) -> tuple[set[str], str]:

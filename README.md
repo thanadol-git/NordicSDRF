@@ -63,13 +63,15 @@ NordicSDRF/
 │   ├── south_asia_cities.md    # South Asia inventory (PRIDE hit counts); not in config.yml
 │   └── middleeast_cities.md    # Middle East inventory (PRIDE hit counts); not in config.yml
 ├── docs/
-│   └── workflow.md             # local GPU, Codex, Claude, Slurm, how to watch a run
+│   ├── workflow.md             # local GPU, Codex, Claude, Slurm, how to watch a run
+│   └── unblock.md              # blocked → datasets | sandbox | stay blocked; queue tools
 └── scripts/
     ├── annotate_local.sh            # sdrf-annotate via Claude Code + local Ollama (zero tokens); NORDIC_BATCH=1 for headless
     ├── annotate_slurm.sbatch        # Slurm array wrapper: one task per manifest line
     ├── build_manifest.py            # tier 1: PRIDE keyword search → verify country in each record → lists/<country>/<city>.txt
     ├── build_pad_manifest.py        # every public PAD in PRIDE → affinity_pad/<platform>.txt
-    ├── daily_queue.py               # next N PXDs to annotate today (skip corpus / done / blocked / running)
+    ├── blocked_inventory.py         # tables/blocked.tsv + annotations/BLOCKED.md (recoverability scores)
+    ├── daily_queue.py               # next N to annotate, or --mode unblock for blocked re-screens
     ├── update_status.py             # PRIDE hits + corpus overlap + local progress → config.yml, README, status/
     ├── plot_status.py               # tables/ → status/plots/overview.svg + <country>.svg (via update_status.py)
     ├── plot_authorship.py           # PRIDE submitters/PIs/authors of every manifest PXD → status/plots/authorship.svg

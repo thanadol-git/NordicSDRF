@@ -1,0 +1,21 @@
+# PXD026313 validation log (2026-12-03)
+
+## parse_sdrf validate-sdrf
+command: parse_sdrf validate-sdrf -s annotations/PXD026313.sdrf.tsv -t ms-proteomics --use_ols_cache_only
+exit: 0
+output: Everything seems to be fine. Well done.
+
+## sdrf-tools structure
+command: sdrf-tools structure annotations/PXD026313.sdrf.tsv
+exit: 0
+output: Structure OK: acquisition, template declaration and column order are consistent.
+
+## sdrf-tools reconcile
+command: sdrf-tools reconcile annotations/PXD026313.sdrf.tsv --record scratchpad/PXD026313/pride.json --accession PXD026313
+exit: 0
+output: PXD026313: every annotated value agrees with the deposit record.
+
+## parse_sdrf convert-openms
+command: parse_sdrf convert-openms -s annotations/PXD026313.sdrf.tsv -t2 (scratchpad/PXD026313/convert_test)
+exit: 1
+output: ValueError: only UNIMOD modifications supported. NT=TMT10plex;AC=UNIMOD:1998;TA=K;MT=Fixed
