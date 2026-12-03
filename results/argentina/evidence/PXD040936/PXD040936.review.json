@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD040936.sdrf.tsv",
+  "artifact_sha256": "e3efd368abe38df7b051c46533f5a83009e485d5925c6561e1d7a94b7fc20c77",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues across eight PXD040936 RAW-file rows.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; producer transcript, reasoning, and self-assessment were not read."
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD040936/PXD040936.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and active ms-proteomics, human, cell-lines v1.1.0 template YAML; all 9 lines have 31 fields, three template columns match active templates, and parse_sdrf template validation exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "parse_sdrf OLS-cache validation exited 0; sdrf-tools check --offline found 0 hallucinations, label mismatches, wrong ontology, or UNIMOD swaps. Cellosaurus CVCL_0045 live record confirms HEK293, human origin and fetal kidney site; instrument MS:1001911 is in PRIDE project record. Other controlled terms match active template examples and accession formats."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PXD040936 project.json accession/title and protocols support HEK293 human cells, Q Exactive, in-gel tryptic digestion, top-15 DDA, 10 ppm/0.02 Da searches and all three modifications; project description and PMID 37677740 abstract support NS1 expression comparison. No unreported donor age, sex, or biological replicate count is asserted."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every entry in accession-scoped files.json declares projectAccessions=[PXD040936]. Its eight RAW fileName values match comment[data file] exactly once; three non-RAW files are excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Eight rows: Mock_1-4 and NS1_1-4, four files per factor level. Eight distinct assay names and raw files, technical replicate 1 and fraction 1 per row. The file suffixes do not prove biological independence; no biological replicate count beyond local row identifier 1 is claimed."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Compared every nontrivial value to accession-scoped project/files records, active templates and Cellosaurus. Age and sex are not available; no passage, medium, donor condition, infection, or independent biological replicate count was invented. Optional method detail omitted without altering the supported design."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD040936.sdrf.tsv -t ms-proteomics -t human -t cell-lines --use_ols_cache_only exited 0 (Everything seems to be fine). sdrf-tools score exited 0 (93/100). sdrf-tools check --offline exited 0 (CLEAN); online check could not resolve www.ebi.ac.uk, so offline mode was used."
+    }
+  },
+  "findings": []
+}
