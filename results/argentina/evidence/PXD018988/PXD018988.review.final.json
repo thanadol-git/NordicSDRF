@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "results/argentina/sandbox/PXD018988/PXD018988.sdrf.tsv",
+  "artifact_sha256": "4d297d1312788239f301ccd3d165efcfd70a99520eb34544985d70389caebca5",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue in the six-row PXD018988 SDRF.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh independent subagent; reviewed artifact, accession-scoped evidence, specification, official validator, and primary publication without producer transcript."
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD018988/PXD018988.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Inspected TERMS.tsv and base 1.1.0, sample-metadata 1.0.0, ms-proteomics 1.1.0 YAML at spec revision f97622a521464cfa385c2a8d5d79cf937c56c3f9. The declared ms-proteomics v1.1.0 is the applicable usable-alone template. Six rows have 18 columns, no empty cells, unique source/assay pairs, and required template fields. The official template validator exits 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf ontology validation with --use_ols_cache_only exits 0. NCBI Taxonomy 60520 identifies Lactiplantibacillus paraplantarum as the current species name (https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=60520&mode=Info). The remaining controlled values are the exact template examples or matching accession-label pairs: PRIDE:0000627 Data-dependent acquisition, MS:1001911 Q Exactive, MS:1001251 Trypsin, MS:1000422 HCD, and label free sample. The online sdrf-tools check could not reach EBI due local DNS failure; its offline mode exited 0 with no hallucinations, label mismatches, or wrong-ontology findings, but reported zero remotely verified terms."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Accession-scoped project.json documents the species (under its former genus), 48-hour harvest, at least three biologically independent replicates, trypsin, Q Exactive, and HCD. The publication's section 2.11 independently supports species, 48 hours, label-free proteomics, trypsin, Q Exactive, and HCD (https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2024.1343541/full). raw_method_excerpt.json identifies the same Top15 acquisition method embedded in all six RAW headers, supporting DDA."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 13 files.json entries have projectAccessions=[PXD018988]. The six PRIDE RAW-category names exactly equal the six unique comment[data file] values; no SEARCH or OTHER file is used. Each row's source and assay name matches its raw-file stem."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed three numbered samples in each of JV01 and JV02, one RAW per sample, technical replicate 1 and fraction 1 throughout. The PRIDE protocol states at least three independent biological replicates. No JV-series-to-phosphate-condition mapping is evidenced; the SDRF does not invent a factor value. The accession-scoped LFQ excerpt lists all six samples and records empty factor definitions and factor values."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked every populated biological and technical field against accession-scoped project/file/raw-method evidence and the publication. The missing phosphate factor and concentration are correctly withheld because the six file IDs cannot be mapped to the two conditions. Search modifications and tolerances are likewise omitted pending result-file evidence; these are recommended rather than required in the reviewed YAML."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s results/argentina/sandbox/PXD018988/PXD018988.sdrf.tsv -t ms-proteomics --use_ols_cache_only exited 0: Everything seems to be fine. Well done. sdrf-tools score exited 0 (82/100). sdrf-tools check --offline exited 0 (CLEAN, 0 hallucinations). The online sdrf-tools check was attempted but could not resolve www.ebi.ac.uk from the sandbox. Its score labels modification parameters required, whereas the reviewed ms-proteomics YAML marks them recommended."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "comment[reduction reagent] and comment[alkylation reagent] absent",
+      "message": "The publication reports DTT reduction and iodoacetamide alkylation, which could be annotated as optional technical detail.",
+      "evidence": "Publication section 2.11 reports 20 mM DTT and 50 mM iodoacetamide; the reviewed ms-proteomics template marks both columns optional."
+    }
+  ]
+}

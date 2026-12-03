@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "results/argentina/sandbox/PXD024698/PXD024698.sdrf.tsv",
+  "artifact_sha256": "722537f0d08e587e7e8bec265d225af7b449f1b824922f4873974ce2495e6b7e",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue in this source-level sandbox draft. The deposited material does not identify which VC sample belongs to each treatment group, so treatment factors remain explicitly unavailable.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer context; no producer transcript, verdict, or prior review read."
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD024698/PXD024698.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and the v1.1.0 base, v1.0.0 sample-metadata, v1.1.0 ms-proteomics, and v1.1.0 plants templates at spec revision f97622a521464cfa385c2a8d5d79cf937c56c3f9. The 25-column, 12-row SDRF has equal row widths, unique source/assay/label combinations, required columns, two matching template declarations, and no empty cells. Official validator passed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "The cache-only official ms-proteomics and plants ontology validator passed. PRIDE project metadata explicitly gives NCBI Taxonomy NEWT:4577 for Zea mays and BTO:0002854 for corn silk. The template supplies PRIDE:0000627 for data-dependent acquisition, MS:1001251 for Trypsin, and MS:1000422 for beam-type dissociation; the project's protocol names Q Exactive, DTT, and iodoacetamide. No unique controlled value was contradicted by the checked sources. Live OLS lookup was unavailable."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-matched project.json, files.json, study_definition_excerpt.json, raw_method_excerpt.json and the published study record (DOI 10.1007/s00425-021-03633-0). PRIDE identifies maize silks, Q Exactive HCD, trypsin, DTT, iodoacetamide, and label-free quantification. The StudyDefinition excerpt names VC05–VC16 with empty factors; all 12 accession-marked RAW-header excerpts state FULL MS / DD-MS² (TOPN), TopN 15. Unknown run-level challenge and inoculation are recorded as not available."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 38 PRIDE file records carry projectAccessions PXD024698. The 12 associated RAWs are exactly VC05.raw–VC16.raw; all 12 are mapped once, with no missing, extra, duplicate, or non-RAW data-file entry."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Twelve distinct deposited VC sample names map one-to-one to 12 assays and 12 RAWs. Biological replicate 1–12 are unique local sample identifiers, not inferred within-treatment replicate numbers; technical replicate and fraction are 1 for each run. All treatment and disease values are unavailable because no VC-to-treatment key is present in the cited evidence."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked the project processing text, StudyDefinition factor fields, and all 12 RAW method excerpts against nontrivial SDRF values. Unknown treatment assignment, developmental stage, disease state, and search modifications are left unavailable. No unsupported per-run treatment assignment or modification was added."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s results/argentina/sandbox/PXD024698/PXD024698.sdrf.tsv -t ms-proteomics -t plants --use_ols_cache_only exited 0: Everything seems to be fine. Well done. sdrf-tools score exited 0: 82/100. sdrf-tools check --offline exited 0 and CLEAN; the online check could not run because www.ebi.ac.uk DNS resolution failed."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[Trichoderma inoculation] and factor value[Fusarium challenge], all rows",
+      "message": "The source-level draft cannot express the four treatment groups until a run-to-treatment key is supplied.",
+      "evidence": "The deposited StudyDefinition excerpt has empty Factors and FactorValues; the project and paper describe groups without a VC-to-group mapping.",
+      "correction_criterion": "If an accession-matched, sample-level treatment key becomes available, assign both factors and within-group replicate identifiers accordingly."
+    }
+  ]
+}
