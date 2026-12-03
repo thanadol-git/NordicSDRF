@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "artifact": "results/argentina/sandbox/PXD056191/PXD056191.sdrf.tsv",
+  "artifact_sha256": "c844334bc510ad98d8a5038b385bd532e6f11874a6e0810349b08ff1dfc94372",
+  "verdict": "FAIL",
+  "summary": "The two-file sandbox draft is structurally valid, but its biological-replicate assignments and digestion-enzyme annotation exceed the available run-level evidence.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer; producer transcript and self-assessment were not read"
+  },
+  "evidence_manifest": "results/argentina/evidence/PXD056191/PXD056191.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "The 19-column, two-row file has complete rectangular rows, distinct assay/data-file names, and the sole active ms-proteomics v1.1.0 template. The official parser exited 0. Base, sample-metadata, and ms-proteomics template definitions were inspected."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "PRIDE project PXD056191 identifies Trichoderma harzianum as NEWT:5544, Q Exactive HF as MS:1002523, and DDA as PRIDE:0000627; Trypsin MS:1001251 is the exact template example. The cached official validator accepted the values. The ontology identifiers are syntactically and semantically consistent, although the Trypsin biological claim itself is disputed below."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE project describes duplicate CM and AF preparations without a F1/F2 sample key. Deposited F1.csv and F2.csv identify Mascot search enzyme Trypsin/P, but the project sample-processing protocol and article do not document the digestion enzyme."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "The accession-matched files.json lists F1.raw and F2.raw as RAW files exactly once, with corresponding F1.csv and F2.csv search outputs. The two rows match these names exactly. This is a declared two-run sandbox scope; FC01.raw and 2M.raw remain outside it."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Two RAW files and two assay names are established. The number of distinct biological samples and the CM/AF assignment of each run are not established, so biological replicate ordinals 1 and 2 cannot be verified."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The draft marks the CM/AF factor unavailable, appropriately, but asserts two biological replicate identities and a wet-lab Trypsin digestion from indirect evidence. The Mascot exports also contain modification and fragment-tolerance settings absent from recommended columns."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics --use_ols_cache_only exited 0: Everything seems to be fine. Well done. sdrf-tools score exited 0 with 89/100. sdrf-tools check --offline exited 0/CLEAN but verified no ontology terms; online check could not run because DNS for www.ebi.ac.uk was unavailable."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "rows 1-2, characteristics[biological replicate] and source name",
+      "message": "F1 and F2 are labeled as different biological samples/replicates without a run-to-sample key.",
+      "evidence": "The PRIDE project states that CM and AF were processed in duplicate, but neither project.json nor files.json nor F1.csv/F2.csv maps the F1/F2 runs to distinct biological preparations. Separate RAW/search files can also be technical runs.",
+      "correction_criterion": "Provide accession-matched sample-level evidence mapping each run to a distinct biological sample and assign replicate ordinals accordingly; otherwise retain the draft as unresolved and do not claim verified biological replication."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "rows 1-2, comment[cleavage agent details]",
+      "message": "The cleavage-agent annotation treats a search-engine specificity setting as evidence of the physical digestion reagent.",
+      "evidence": "F1.csv and F2.csv have 'Enzyme,Trypsin/P'. Their sample-processing protocol describes excised SDS-PAGE spots but does not name a digestion enzyme. Trypsin/P is a Mascot search cleavage rule and does not by itself verify the reagent used on the samples.",
+      "correction_criterion": "Obtain a run-applicable digestion protocol or submitter confirmation identifying the reagent, and annotate that term; otherwise this required field remains unresolved."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "file, recommended comment[modification parameters] and comment[fragment mass tolerance] columns",
+      "message": "The F1/F2 Mascot exports contain search settings that could be represented more completely.",
+      "evidence": "Both CSVs list fixed Carbamidomethyl (C), variable Met-loss/Met-loss+Acetyl/Oxidation (M), and 20 ppm fragment tolerance. The ms-proteomics template recommends both columns.",
+      "correction_criterion": "Add supported settings using the template's structured modification syntax if this draft proceeds to contribution."
+    }
+  ]
+}
