@@ -12,9 +12,9 @@ PXD017347 has an accession-checked evidence dossier and deposited TMT channel ma
 
 PXD069559 has an accession-checked evidence dossier in `evidence/PXD069559/`. Two parasite RAW files have matching MSF results, but their biological fraction identities are not established by the available source text.
 
-PXD061991 has an accession-checked evidence dossier in `evidence/PXD061991/`. Its two pooled embryo samples cannot yet be mapped to the six RAW files and their `a`/`b` suffixes.
+PXD061991 has an accession-checked evidence dossier in `evidence/PXD061991/`. The retrieved `XC04.msf` confirms its own RAW file and search parameters but supplies no embryo-pool key. Its two pooled embryo samples cannot yet be mapped to the six RAW files and their `a`/`b` suffixes.
 
-PXD024698 has an accession-checked evidence dossier in `evidence/PXD024698/`. Its twelve VC-coded RAW files cannot yet be assigned to the four maize silk treatment groups.
+PXD024698 has an accession-checked evidence dossier in `evidence/PXD024698/`. Two deposited Proteome Discoverer view databases were inspected; their display settings supply no run-to-treatment key. The twelve VC-coded RAW files cannot yet be assigned to the four maize silk treatment groups.
 
 PXD008263 has an accession-checked evidence dossier in `evidence/PXD008263/`. The twelve JPG-coded RAW files cannot yet be mapped to carbon source and cellular fraction.
 
