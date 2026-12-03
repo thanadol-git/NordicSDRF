@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD080129/PXD080129.sdrf.tsv",
+  "artifact_sha256": "7324526dfa4c68bb39d6b6859033739b9905c40307baa566b2283251481c53a9",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. Both documented search modifications appear in repeated comment[modification parameters] columns on all 30 rows.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer context; SDRF not edited"
+  },
+  "evidence_manifest": "sandbox/PXD080129/PXD080129.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "30 rows and 29 columns, including three template declarations and two repeated modification columns; active ms-proteomics, plants and dia-acquisition v1.1.0 template files inspected; parse_sdrf and sdrf-tools structure exit 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Offline parse_sdrf ontology validation exit 0; sdrf-tools check --offline reports 0 hallucinations, label mismatches, wrong ontology terms or UNIMOD swaps."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project protocol supports Pinus nigra suspension cultures, SYNAPT G2-Si, HDMSE, trypsin, DTT, iodoacetamide, 50-2000 m/z and three pools; Supplementary Table 2 labels abundance R1-R3."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 30 distinct data files match 30 unique RAW directories in the ten PRIDE ZIP archive indexes; every fraction and replicate agrees with the corresponding Waters PineBand{1..10}R{1..3} instrument header; all PRIDE file records carry projectAccessions PXD080129."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Three source names, ten fractions per source, one technical replicate per row and 30 distinct assays. No factor is supported by the available per-pool membership evidence."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Raw TSV positional inspection confirms fixed Carbamidomethyl C (UNIMOD:4) in column 26 and variable Oxidation M (UNIMOD:35) in column 27 on all 30 rows, matching project.json dataProcessingProtocol. Per-pool line membership remains unknown and is not asserted."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t plants -t dia-acquisition --use_ols_cache_only, sdrf-tools structure, check --offline, score and reconcile all exit 0; score 83/100."
+    }
+  },
+  "findings": []
+}
