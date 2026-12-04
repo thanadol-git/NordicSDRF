@@ -11,6 +11,6 @@ Per-country pages: [Country status pages](status/markdowns/)
 ### Countries
 
 - [United States](usa.md) — in progress
-- [Canada](canada.md) — scoped
+- [Canada](canada.md) — in progress
 - [Mexico](mexico.md) — scoped
 - [Greenland](greenland.md) — not started
