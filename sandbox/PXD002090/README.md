@@ -1,0 +1,7 @@
+# PXD002090: sandbox only
+
+The refreshed [PRIDE file list](https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD002090/files/all) has 648 deposited files: 162 WIFF raw files and one each of `.group`, `.group.xml`, and `.xlsx` results per HBF number. The initial local cache contained only 100 entries and understated the raw count as 29. `raw_file_inventory.tsv` and `raw_filenames.json` now cover HBF_001 through HBF_162 without gaps.
+
+`samples.tsv` identifies each preparation by its HBF file stem. The [project record](https://www.ebi.ac.uk/pride/archive/projects/PXD002090) describes cell-free production of stable-isotope-labeled synthetic QconCAT proteins, in-gel trypsin digestion, and a QTRAP 5500. The number-to-peptide composition key was not recovered.
+
+The builder generated a 162-row draft and the official `ms-proteomics` template validator passed with the offline ontology cache. **Independent review failed** (SHA-256 `ca7d67ffd2afc67e34a092c5e671b9d190985b28f12e2a09d323575b2ba78f7a`): the draft assigns data-dependent acquisition, but the deposit and accessible [paper abstract](https://doi.org/10.1039/C6MB00209A) do not directly establish acquisition mode for these WIFF runs. The WIFF deposit also has no `.wiff.scan` sidecars. The unsupported acquisition row has been removed from the committed `technical.tsv`. The unapproved generated file is retained locally under `scratchpad/PXD002090/` and is not committed. Keep the source tables and inventory for a future method-level check; do not promote the draft.
