@@ -159,10 +159,10 @@ The numbers behind each chart are in `tables/<country>.tsv`. Regenerate with
 
 ### Proteomics board (Catan-style)
 
-Nordic labs are the large hex island with co-authorship roads (width ∝ shared
-datasets). Other regions are smaller satellite islands. Hex numbers are
+Region islands sit on Mercator seats matching `status/plots/world.svg`. Nordic
+labs keep co-authorship roads (width ∝ shared datasets). Hex numbers are
 **listed** PXDs (country proteomics footprint from the city tables), not only
-local annotations. Not a geographic map.
+local annotations; crowded islands shrink so the world layout holds.
 
 ![Proteomics board: listed PXDs and Nordic co-authorship roads](status/plots/proteomics_catan.svg)
 

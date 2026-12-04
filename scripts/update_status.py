@@ -584,10 +584,10 @@ def catan_plot(plots_dir: str) -> str:
     """Catan-style proteomics board (listed PXD hexes + Nordic co-authorship roads)."""
     return (
         "### Proteomics board (Catan-style)\n\n"
-        "Nordic labs are the large hex island with co-authorship roads (width ∝ shared\n"
-        "datasets). Other regions are smaller satellite islands. Hex numbers are\n"
+        "Region islands sit on Mercator seats matching `status/plots/world.svg`. Nordic\n"
+        "labs keep co-authorship roads (width ∝ shared datasets). Hex numbers are\n"
         "**listed** PXDs (country proteomics footprint from the city tables), not only\n"
-        "local annotations. Not a geographic map.\n\n"
+        "local annotations; crowded islands shrink so the world layout holds.\n\n"
         f"![Proteomics board: listed PXDs and Nordic co-authorship roads]"
         f"({plots_dir}/proteomics_catan.svg)\n\n"
         "Interactive Cursor canvas:\n"
