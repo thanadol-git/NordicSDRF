@@ -1,0 +1,11 @@
+# Macau next batch
+
+Started 2026-12-04 on `codex/macau-next-batch` from current `origin/main`. The candidate screen in `macau_candidates.tsv` was updated on 2026-12-03. Fifteen projects are confirmed Macau-affiliated there; eight are marked in the corpus. The seven others were checked against their complete public PRIDE file pages. Six contain vendor spectrum files and are ranked in `next_batch.tsv` by the summed bytes of PRIDE RAW-category entries, matching the prior small-batch rule. A SCIEX `.wiff` and its `.wiff.scan` sidecar are one acquisition; their bytes are both included in the size ranking.
+
+PXD039514 is excluded from annotation selection. PRIDE categorizes four `.mzid` identification result files as RAW, but deposits no vendor RAW spectra or scan sidecars. Its file page is [here](https://www.ebi.ac.uk/pride/archive/projects/PXD039514/files). The four miscategorized entries total 393,526,197 bytes; they would misleadingly rank first without the file-format check.
+
+The seven file inventories were read from the PRIDE project file pages on 2026-12-04, at `https://www.ebi.ac.uk/pride/archive/projects/<PXD>/files`. A direct command-line PRIDE API refresh failed due local DNS resolution, but the browser pages loaded and displayed exact byte counts. The candidate screen was restored after the failed refresh; no zero-result candidate list was retained.
+
+Initial evidence triage: PXD027549 is a single SCIEX acquisition with iTRAQ8plex and a deposited ProteinPilot `.group` search result; the channel-to-sample key is not in the PRIDE project description and needs review of the result or publication. PXD057791 has six Orbitrap DIA files whose `CTR1–3` and `ABE1–3` suffixes match the project protocol's three control and three abemaciclib samples. The article describes FASP enzymolysis but does not name the cleavage reagent; this required technical field needs direct evidence before an SDRF can be approved. The other four projects remain queued for accession-scoped evidence review.
+
+Sources: [PXD027549 project](https://www.ebi.ac.uk/pride/archive/projects/PXD027549), [PXD057791 project](https://www.ebi.ac.uk/pride/archive/projects/PXD057791), and [PXD057791 publication](https://doi.org/10.1002/advs.202511330).
