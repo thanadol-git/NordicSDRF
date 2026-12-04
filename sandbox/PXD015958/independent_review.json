@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD015958/PXD015958.sdrf.tsv",
+  "artifact_sha256": "35ad247041ea715bb072ac156d3d444142e1f91aa8b7eadab602a3f203ec6e67",
+  "verdict": "FAIL",
+  "summary": "The F2-F5 to tenplex1-4 mapping is inferred solely by order, so per-sample RAW-file assignments are not independently supported. No approval receipt was created.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; only original task, artifact, specification, evidence manifest and accession-scoped source files were read."
+  },
+  "evidence_manifest": "sandbox/PXD015958/evidence_manifest.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "34 data rows, 31 columns, no ragged rows or duplicate assay names; ms-proteomics and vertebrates v1.1.0 are the active templates and official validator exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official validator with OLS cache exited 0; offline hallucination check examined nine controlled terms and reported six verified, zero mismatches, ontology errors or UNIMOD swaps. UNIMOD:737 explicitly also applies to TMT10plex according to Unimod."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Accession-scoped PRIDE project PXD015958 and workbook Sample groups support biological and technical fields; workbook has F2-F5 multiplex identifiers while PRIDE file list has tenplex1-4 RAWs, with no explicit crosswalk."
+    },
+    "file_mapping": {
+      "status": "fail",
+      "evidence": "PRIDE files.json contains exactly four PXD015958 RAWs; all are used in SDRF, but the F2-F5 channel groups are paired with tenplex1-4 only by order. For example workbook sample 1 is F2/TMT127N while SDRF row 1 assigns tenplex1.raw."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 30 study rows from 10 cows at three timepoints, five high and five normal per timepoint, plus four TMT126 pooled reference rows; 34 unique assay/channel combinations and no duplicate channel within a RAW."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The unsupported multiplex-to-RAW pairing adds sample-level specificity beyond workbook and PRIDE evidence."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only exited 0; sdrf-tools score exited 0 with 94/100; sdrf-tools check --offline exited 0 CLEAN. Online check could not reach EBI OLS due DNS/network restriction."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "file_mapping",
+      "location": "comment[data file] and assay name, rows 1-34",
+      "message": "Multiplex IDs F2-F5 are assigned to tenplex1-4 RAW files by ordinal assumption, with no explicit deposited crosswalk. This can systematically misassign every TMT channel to a RAW file.",
+      "evidence": "Workbook Sample groups rows 12-41 gives F2-F5 and TMT channels; PRIDE PXD015958 file list gives tenplex1-4 RAW filenames but no F-number. The evidence manifest itself states the mapping is inferred from order.",
+      "correction_criterion": "Find an independent source that explicitly maps each F2-F5 multiplex to a tenplex1-4 RAW, or preserve the uncertainty without asserting unsupported sample-to-RAW links."
+    }
+  ]
+}
