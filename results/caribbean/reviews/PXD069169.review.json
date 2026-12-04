@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD069169.sdrf.tsv",
+  "artifact_sha256": "443b312fd4df932cb251277935ca1e021299225a7f8c85fc0944d607d48c6b98",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issue. Ten TMT channels across eight fractions represent five resilient/good and five susceptible/poor samples; the later eight-sample differential analysis is distinguished in the evidence limitations.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; no producer transcript or prior verdict read."
+  },
+  "evidence_manifest": "annotations/PXD069169.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active ms-proteomics 1.1.0 and vertebrates 1.1.0 templates were independently derived from manifest; required columns, 80 rows, 22 columns, and row uniqueness checked. Official combined-template validator exited 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official validator with OLS cache exited 0. CV accession pairs for DDA PRIDE:0000627, Q Exactive MS:1001911 and Trypsin MS:1001251 match PRIDE/source records and template examples; Rattus norvegicus taxonomy 10116, adult, female, infralimbic cortex synonym of UBERON:8440033, and TMT channel labels are supported by templates/ontology sources. No fabricated accession found."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PXD069169-scoped project.json, files.json (all projectAccessions PXD069169), mzTab metadata, and cited Frontiers article independently checked. Paper methods support adult female Sprague-Dawley rats, SPS, IL tissue, DDA, trypsin and Q Exactive Plus; PRIDE lists Q Exactive. mzTab assays 1-5/6-10 correspond to Good/Poor Extinction."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Eight unique SDRF RAW names exactly equal the eight deposited RAW names and mzTab ms_run[1-8] locations; each appears in 10 rows and maps to its matching fraction number."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 80 rows = 10 labels x 8 fractions; 10 unique source names, five resilient and five susceptible, one technical replicate, no duplicate rows. PRIDE says 5+5 selected; article states PCA initially 5+5, then one outlier/group excluded, leaving 4+4 in later differential analysis."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No per-animal biological claims beyond the common study conditions and mzTab phenotype/channel grouping. Rat 1-5 identifiers are disclosed as curation IDs, not deposited IDs. Disease=not applicable avoids asserting a PTSD diagnosis for experimentally stressed rats. Missing strain and search settings are optional/recommended annotations."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only exited 0. sdrf-tools check --offline exited 0 CLEAN; online check could not resolve EBI host in shell. sdrf-tools score exited 0 at 83/100. Its required-modification warning conflicts with active ms-proteomics YAML where requirement is recommended."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "file",
+      "message": "Supported optional metadata could improve reuse: Sprague-Dawley strain and documented modification/search tolerances.",
+      "evidence": "Article methods name the strain and search settings; active templates list strain, modifications, and tolerances as recommended."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[extinction phenotype]",
+      "message": "Quality scorer notes no matching characteristics or comment column for the phenotype factor.",
+      "evidence": "The factor values still reproduce mzTab Good/Poor Extinction grouping and the official validator passes."
+    }
+  ]
+}

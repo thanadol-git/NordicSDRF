@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD064784.sdrf.tsv",
+  "artifact_sha256": "dd79128378473ea361cbd87cf8eb4f62ba1c7104aaeebc331b6784e0272d7732",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. The 27 channel assignments and 24 deposited RAW files match the mzTab and PRIDE cache; three active templates validate.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh delegated reviewer context; no producer transcript or prior verdict read."
+  },
+  "evidence_manifest": "annotations/PXD064784.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv, templates.yaml and active ms-proteomics, human, cell-lines v1.1.0 YAMLs; official validator exit 0. 216 rows have 29 columns, three template header instances, no blank values or duplicate rows. comment[modification parameters] is recommended in YAML, not required."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Cached OLS official validation exit 0; three warnings concern free-text EGF treatments and SUM-149 synonym. Cellosaurus CVCL_3422 explicitly names SUM149PT and lists SUM-149 as synonym, human breast origin. Instrument MS:1002634, trypsin MS:1001251 and DDA PRIDE:0000627 are compatible with paper methods."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project and file cache assert accession PXD064784. Paper Methods 4.1-4.4.4 supports human SUM-149 cells, SCAMP3 knockout, EGF pretreatment before MK-8353, n=24 in six groups x four biological replicates, three TMT pools, pooled WT basal internal control, eight fractions per pool, Q Exactive Plus DDA and trypsin. mzTab study variables support each channel condition."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Compared every SDRF file name with scratchpad/PXD064784/files.json (all 27 entries projectAccessions PXD064784) and mzTab ms_run[1..24]. Exactly 24 unique RAW files; each occurs in nine channel rows; no missing, extra or non-RAW files. All 27 pool/channel pairs map to eight correct fraction files and mzTab assay references."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "216 rows = 27 TMT channels x 8 fractions; 24 biological samples in six genotype/treatment groups x four biological replicates, plus one pooled WT basal control channel in each of three pools. Reporter channels, group identities, fractions and pooled-control technical replicate 1/2/3 align with mzTab and paper."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked every unique biological and technical value against accession-scoped caches, mzTab and paper. Replicate indices are assigned by channel order and disclosed as a limitation; no unsubstantiated subject age/sex or sample-specific clinical metadata inserted. Missing optional search modifications and enrichment details do not change experimental identity."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines --use_ols_cache_only exit 0, with only three warnings noted above. sdrf-tools check --offline exit 0 CLEAN; sdrf-tools score exit 0 score 94/100. Online sdrf-tools check could not resolve www.ebi.ac.uk in sandbox; offline check completed."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "metadata completeness",
+      "location": "file-level comment[modification parameters]",
+      "message": "Search modifications are described in the article but not recorded in the SDRF.",
+      "evidence": "Paper Methods 4.4.5 lists phospho, carbamidomethyl and TMT modifications; ms-proteomics v1.1.0 marks this column recommended. Add them if expanding search metadata."
+    }
+  ]
+}
