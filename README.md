@@ -134,29 +134,24 @@ trace, or refresh the numbers from files on this machine (no tokens), see
 [Checking status locally](docs/workflow.md#checking-status-locally).
 
 <!-- status:begin -->
-Region overviews are shown below. Per-country city charts (Nordic, SEA, South Asia,
-Middle East, Central Asia, Australia and Oceania, Africa, East Asia, South America,
-Central America, Caribbean, North America, Europe, Russia) live in [Country status pages](status/markdowns/) (and `status/plots/<country>.svg`).
+World + region overviews are shown below. Per-country city charts live in [Country status pages](status/markdowns/) (and `status/plots/<country>.svg`).
 A curated city's bar is its manifest (`lists/<country>/<city>.txt`),
 split so every PXD sits in exactly one block: *Local SDRF* (a local file without a
 blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` in
 [`bigbio/sdrf-annotated-datasets`](https://github.com/bigbio/sdrf-annotated-datasets)),
 *Blocked* (local or batch-tracker blocker **and** not already in `sandbox/` or
 `datasets/` — never published upstream as a draft), *In corpus* (already under
-`datasets/`, checked against GitHub bigbio/sdrf-annotated-datasets (2026-12-03)),
+`datasets/`, checked against local checkout (2026-12-04)),
 *Screened*, *To do*.
+`lists/<country>/rest_of_country.txt` holds country-confirmed PRIDE catalog
+accessions not already in a city keyword manifest (from `scripts/fetch_pride_catalog.py` + `scripts/sync_pride_catalog.py`). Unmapped leftovers are `lists/unmapped/`.
 A city without a manifest shows a dashed outline sized by its country-confirmed
 PRIDE hit count (`search_terms` keyword union, then the same country filter as
 `build_manifest.py`, queried 2026-12-02). *Affinity PAD*
 is every public dataset in PRIDE's affinity archive, one row per technology
 (Olink platforms, SomaScan, NULISA, Other; `affinity_pad/<platform>.txt`, rebuilt by
 `python scripts/build_pad_manifest.py`). Regional search terms live in
-`criteria/sea_cities.md`, `criteria/south_asia_cities.md`, `criteria/middleeast_cities.md`,
-`criteria/central_asia_cities.md`, `criteria/australia_oceania_cities.md`,
-`criteria/africa_cities.md`, `criteria/east_asia_cities.md`,
-`criteria/south_america_cities.md`, `criteria/central_america_cities.md`,
-`criteria/caribbean_cities.md`, `criteria/north_america_cities.md`,
-`criteria/europe_cities.md` / `config.yml`.
+`criteria/*_cities.md` / `config.yml`.
 *To do* is ready for annotation; *Blocked* PXDs need missing metadata before a sandbox or datasets PR.
 The numbers behind each chart are in `tables/<country>.tsv`. Regenerate with
 `python scripts/update_status.py`; redraw the charts alone from `tables/` with
@@ -173,6 +168,12 @@ local annotations. Not a geographic map.
 
 Interactive Cursor canvas:
 [`status/canvases/ProteomicsCatanBoard.canvas.tsx`](status/canvases/ProteomicsCatanBoard.canvas.tsx).
+
+### World — listed PXDs by region
+
+![World — listed PXDs by region: SDRF progress by region](status/plots/world.svg)
+
+Per-country pages: [Country status pages](status/markdowns/)
 
 ### Nordic countries — listed PXDs
 
@@ -255,6 +256,12 @@ Per-country pages: [Country status pages](status/markdowns/)
 ### Russia — listed PXDs
 
 ![Russia — listed PXDs: SDRF progress by country](status/plots/russia_region.svg)
+
+Per-country pages: [Country status pages](status/markdowns/)
+
+### Unmapped — listed PXDs
+
+![Unmapped — listed PXDs: SDRF progress by country](status/plots/unmapped.svg)
 
 Per-country pages: [Country status pages](status/markdowns/)
 
