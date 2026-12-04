@@ -235,13 +235,6 @@ HEX_SIZE = 52
 HEX_SIZE_MIN = 20.0
 # Target spiral rings at full HEX_SIZE before we start shrinking.
 HEX_TARGET_RINGS = 2.5
-NORDIC_AXIAL = {
-    "denmark": (0, 0),
-    "sweden": (1, 0),
-    "norway": (0, -1),
-    "finland": (1, -1),
-    "iceland": (-1, 0),
-}
 # Gap between island bounding circles (px).
 ISLAND_GAP = 14
 # Soft circle pack (hex-aware pass cleans real tile collisions afterward).
@@ -440,28 +433,30 @@ def _overlap_pair_weights(valid: set[str], region_of: dict[str, str]) -> dict[tu
     return pair
 
 
-def _region_roads(nodes: list[dict], *, max_per_region: int = 12) -> list[dict]:
-    """Within-island roads for every region (same idea as the old Nordic-only roads)."""
+def _within_region_pairs(nodes: list[dict]) -> dict[str, list[tuple[str, str, int]]]:
+    """region -> [(a, b, weight), ...] sorted by weight descending (a < b)."""
     valid = {n["id"] for n in nodes if n.get("listed", 0) > 0}
     region_of = _region_of(nodes)
     pair = _coauthor_pair_weights(valid)
     for key, w in _overlap_pair_weights(valid, region_of).items():
-        # Overlap is a weaker signal; don't drown real co-authorship edges.
         pair[key] = max(pair.get(key, 0), w)
 
-    by_region: dict[str, list[tuple[tuple[str, str], int]]] = defaultdict(list)
+    by_region: dict[str, list[tuple[str, str, int]]] = defaultdict(list)
     for (a, b), w in pair.items():
         ra, rb = region_of.get(a), region_of.get(b)
-        if not ra or ra != rb:
-            continue  # roads stay on one island, like Nordic
-        if a not in valid or b not in valid:
+        if not ra or ra != rb or a not in valid or b not in valid:
             continue
-        by_region[ra].append(((a, b), w))
+        by_region[ra].append((a, b, w))
+    for reg in by_region:
+        by_region[reg].sort(key=lambda t: -t[2])
+    return by_region
 
+
+def _region_roads(nodes: list[dict], *, max_per_region: int = 12) -> list[dict]:
+    """Within-island roads for every region (same idea as the old Nordic-only roads)."""
     out: list[dict] = []
-    for reg, edges in by_region.items():
-        edges.sort(key=lambda x: -x[1])
-        for (a, b), w in edges[:max_per_region]:
+    for reg, edges in _within_region_pairs(nodes).items():
+        for a, b, w in edges[:max_per_region]:
             out.append({"a": a, "b": b, "shared": w, "region": reg})
     out.sort(key=lambda r: -r["shared"])
     return out
@@ -471,6 +466,10 @@ def _nordic_roads(valid: set[str]) -> list[dict]:
     """Back-compat wrapper; prefer `_region_roads(nodes)`."""
     nodes = [{"id": c, "region": "nordic", "listed": 1} for c in valid]
     return [l for l in _region_roads(nodes) if l.get("region") == "nordic"]
+
+
+# Pointy-top axial neighbor offsets.
+_HEX_DIRS = ((1, 0), (1, -1), (0, -1), (-1, 0), (-1, 1), (0, 1))
 
 
 def _axial_to_pixel(q: float, r: float, size: float) -> tuple[float, float]:
@@ -497,6 +496,105 @@ def _spiral_cells(n: int) -> list[tuple[int, int]]:
                     return out
         ring += 1
     return out
+
+
+def _edge_weight(edges: list[tuple[str, str, int]], a: str, b: str) -> int:
+    x, y = (a, b) if a < b else (b, a)
+    for u, v, w in edges:
+        if u == x and v == y:
+            return w
+    return 0
+
+
+def _axial_layout_by_roads(
+    members: list[dict],
+    edges: list[tuple[str, str, int]],
+) -> dict[str, tuple[int, int]]:
+    """Place countries on a hex grid so stronger roads become adjacent.
+
+    Greedy: seed the most-connected country at (0,0), then attach each
+    unplaced endpoint of the strongest remaining edge next to its placed
+    partner (preferring cells that maximize adjacent road weight).
+    """
+    ids = [m["id"] for m in members]
+    if not ids:
+        return {}
+    if len(ids) == 1:
+        return {ids[0]: (0, 0)}
+
+    id_set = set(ids)
+    edges = [(a, b, w) for a, b, w in edges if a in id_set and b in id_set]
+    edges.sort(key=lambda t: -t[2])
+    listed = {m["id"]: m["listed"] for m in members}
+    strength: dict[str, int] = defaultdict(int)
+    for a, b, w in edges:
+        strength[a] += w
+        strength[b] += w
+
+    seed = max(ids, key=lambda i: (strength[i], listed.get(i, 0), i))
+    pos: dict[str, tuple[int, int]] = {seed: (0, 0)}
+    occupied = {(0, 0)}
+
+    def nbrs(q: int, r: int):
+        for dq, dr in _HEX_DIRS:
+            yield q + dq, r + dr
+
+    def place_near(country: str, anchors: list[tuple[int, int]]) -> tuple[int, int]:
+        candidates: list[tuple[int, int]] = []
+        seen: set[tuple[int, int]] = set()
+        for aq, ar in anchors:
+            for cell in nbrs(aq, ar):
+                if cell not in occupied and cell not in seen:
+                    seen.add(cell)
+                    candidates.append(cell)
+        if not candidates:
+            for cell in _spiral_cells(len(occupied) + 40):
+                if cell not in occupied:
+                    return cell
+            return (0, len(occupied))
+
+        best: tuple[int, int] | None = None
+        best_key: tuple[int, int, int] | None = None
+        for cell in candidates:
+            score = 0
+            for nq, nr in nbrs(*cell):
+                for cid, (cq, cr) in pos.items():
+                    if (cq, cr) == (nq, nr):
+                        score += _edge_weight(edges, country, cid)
+            # Prefer higher adjacent road weight, then closer to origin.
+            dist = abs(cell[0]) + abs(cell[1]) + abs(cell[0] + cell[1])
+            key = (score, -dist, -abs(cell[0]) - abs(cell[1]))
+            if best is None or key > best_key:
+                best = cell
+                best_key = key
+        assert best is not None
+        return best
+
+    # Attach along strongest edges first (one endpoint already placed).
+    progress = True
+    while len(pos) < len(ids) and progress:
+        progress = False
+        for a, b, _w in edges:
+            if a in pos and b not in pos:
+                cell = place_near(b, [pos[a]])
+                pos[b] = cell
+                occupied.add(cell)
+                progress = True
+            elif b in pos and a not in pos:
+                cell = place_near(a, [pos[b]])
+                pos[a] = cell
+                occupied.add(cell)
+                progress = True
+
+    # Disconnected leftovers: place by listed size near the cluster.
+    for mid in sorted(ids, key=lambda i: (-listed.get(i, 0), -strength[i], i)):
+        if mid in pos:
+            continue
+        cell = place_near(mid, list(pos.values()) or [(0, 0)])
+        pos[mid] = cell
+        occupied.add(cell)
+
+    return pos
 
 
 def _spiral_rings(n: int) -> int:
@@ -777,6 +875,7 @@ def _resolve_cross_island_hexes(
     by_region: dict[str, list[dict]],
     sizes: dict[str, float],
     board: tuple[float, float, float, float],
+    axial_by_region: dict[str, dict[str, tuple[int, int]]] | None = None,
     rounds: int = 160,
 ) -> None:
     """Nudge island origins until no hex centers from different islands collide."""
@@ -784,21 +883,20 @@ def _resolve_cross_island_hexes(
     ids = [rid for rid in origins if rid in by_region]
     # Clear water ≈ one hex flat-to-flat between islands.
     min_sep = float(HEX_SIZE) * math.sqrt(3) * 1.08
+    axial_by_region = axial_by_region or {}
 
     def _cells(rid: str) -> list[tuple[float, float]]:
         ox, oy = origins[rid]
         size = sizes[rid]
         members = by_region[rid]
+        axial = axial_by_region.get(rid) or {
+            n["id"]: qr for n, qr in zip(members, _spiral_cells(len(members)))
+        }
         out: list[tuple[float, float]] = []
-        if rid == "nordic":
-            for n in members:
-                q, r = NORDIC_AXIAL.get(n["id"], (0, 0))
-                px, py = _axial_to_pixel(q, r, size)
-                out.append((ox + px, oy + py))
-        else:
-            for _, (q, r) in zip(members, _spiral_cells(len(members))):
-                px, py = _axial_to_pixel(q, r, size)
-                out.append((ox + px, oy + py))
+        for n in members:
+            q, r = axial.get(n["id"], (0, 0))
+            px, py = _axial_to_pixel(q, r, size)
+            out.append((ox + px, oy + py))
         return out
 
     for _ in range(rounds):
@@ -891,6 +989,13 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
     for rid in by_region:
         by_region[rid].sort(key=lambda n: (-n["listed"], -n["covered"]))
 
+    # Full within-region edge lists drive hex seating (not only the drawn top-N).
+    region_edges = _within_region_pairs(visible)
+    axial_by_region = {
+        rid: _axial_layout_by_roads(members, region_edges.get(rid, []))
+        for rid, members in by_region.items()
+    }
+
     sizes: dict[str, float] = {}
     radii: dict[str, float] = {}
     for rid, members in by_region.items():
@@ -901,7 +1006,7 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         [(rid, radii[rid]) for rid, _ in REGIONS if rid in by_region],
         BOARD,
     )
-    _resolve_cross_island_hexes(origins, by_region, sizes, BOARD)
+    _resolve_cross_island_hexes(origins, by_region, sizes, BOARD, axial_by_region)
 
     def _pin_americas_column() -> None:
         if not all(r in origins for r in ("north_america", "central_america", "south_america")):
@@ -923,21 +1028,19 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
             origins["caribbean"] = (tx + need * 0.72, cy - radii["caribbean"] * 0.15)
 
     _pin_americas_column()
-    _resolve_cross_island_hexes(origins, by_region, sizes, BOARD, rounds=40)
+    _resolve_cross_island_hexes(
+        origins, by_region, sizes, BOARD, axial_by_region, rounds=40
+    )
 
     layout: dict[str, tuple[float, float, float]] = {}
     for rid, members in by_region.items():
         ox, oy = origins[rid]
         size = sizes[rid]
-        if rid == "nordic":
-            for n in members:
-                q, r = NORDIC_AXIAL.get(n["id"], (0, 0))
-                px, py = _axial_to_pixel(q, r, size)
-                layout[n["id"]] = (ox + px, oy + py, size)
-        else:
-            for n, (q, r) in zip(members, _spiral_cells(len(members))):
-                px, py = _axial_to_pixel(q, r, size)
-                layout[n["id"]] = (ox + px, oy + py, size)
+        axial = axial_by_region[rid]
+        for n in members:
+            q, r = axial.get(n["id"], (0, 0))
+            px, py = _axial_to_pixel(q, r, size)
+            layout[n["id"]] = (ox + px, oy + py, size)
 
     # Scale + recenter the whole map so hexes dominate the canvas.
     x0, y0, x1, y1 = BOARD
@@ -1041,7 +1144,7 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
     parts.append('<text class="title" x="24" y="36">SDRF Catan board</text>\n')
     parts.append(
         '<text class="sub" x="24" y="54">World map of the same regions as status/plots/world.svg · '
-        f"hex = country listed PXDs · grey pizza = To do · within-region roads · {date_note}</text>\n"
+        f"hex = country listed PXDs · seats follow strongest roads · grey pizza = To do · {date_note}</text>\n"
     )
 
     # Wrapping region legend (two rows max).
