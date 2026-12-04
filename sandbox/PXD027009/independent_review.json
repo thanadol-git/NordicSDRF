@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "sandbox/PXD027009/PXD027009.sdrf.tsv",
+  "artifact_sha256": "211c837ce8ec7b31fac256a34e26e1d54a719a1248b2bcbcaf61cac0deb42225",
+  "verdict": "PASS",
+  "summary": "Independent review found six valid acquisition rows for three pooled starfish samples, with complete raw-file mapping and no blocking or important findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer; producer transcript and reasoning were not read."
+  },
+  "evidence_manifest": "sandbox/PXD027009/evidence_manifest.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and base, sample-metadata, ms-proteomics, and invertebrates template YAML at the declared versions. Six rows have 24 populated columns and unique source/assay combinations; official validator passes for ms-proteomics and invertebrates."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf validation with OLS cache passed. PRIDE project identifies NCBITaxon/NEWT:7609 Marthasterias glacialis and MS:1000932 TripleTOF 5600. Coelomic epithelium resolves to UBERON:0005891; other structured values match template-approved labels/accessions for DDA, DIA, trypsin, and carbamidomethyl. Offline sdrf-tools check found zero hallucinations or mismatches, though its cache verified only one of five lookup terms."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened accession-matched scratchpad/PXD027009/project.json. Its sample and processing protocols explicitly state six adult non-regenerating Marthasterias glacialis, coelomic epithelium pooled into three biological replicates, MBP-GFP at 2 ug per 100 ug protein, tryptic digest, IDA and SWATH per replicate on TripleTOF 5600, and fixed iodoacetamide-alkylated cysteine."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 26 entries in scratchpad/PXD027009/files.json declare projectAccessions=[PXD027009]. The 12 RAW entries comprise six unique .wiff acquisitions and six exact .wiff.scan sidecars; all 12 map exactly once to the six SDRF rows. No unmatched or non-raw data file is annotated."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed three distinct pooled sample identifiers A1E1, B1F1, C1D1, each paired with one IDA and one SWATH assay. Biological replicate identifiers 1-3 are stable within each pair. The source protocol supports pooled replicates but does not identify individual animals per pool. No fractionation or treatment contrast is reported in the deposited acquisition set."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Rows do not infer donor identities, sex, strain, disease, or a treatment factor from cohort context. Optional precursor and fragment tolerances are omitted because the PRIDE project record does not give values. The recorded spike quantity is a common protocol amount explicitly applied to each sample."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s sandbox/PXD027009/PXD027009.sdrf.tsv -t ms-proteomics -t invertebrates --use_ols_cache_only exited 0; sdrf-tools check --offline exited 0 (CLEAN); sdrf-tools score exited 0 with 83/100. Online sdrf-tools check was unavailable because the shell could not resolve www.ebi.ac.uk."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "comment[technical replicate], rows 1-6",
+      "message": "Values 1 and 2 distinguish paired IDA and SWATH runs of each pool. They should be interpreted as run identifiers rather than same-method repeat measurements.",
+      "evidence": "The PRIDE protocol says each biological replicate was measured once by IDA and once by SWATH; assay names and acquisition-method terms distinguish the runs.",
+      "correction_criterion": "If downstream use requires technical replicate numbers to denote same-method repeats, document this convention or revise the numbers consistently."
+    }
+  ]
+}
