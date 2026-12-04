@@ -12,6 +12,7 @@ Two steps, both defined here so the table format lives in one place:
      categories add up to `listed`.
   2. plots    — this script reads only those TSVs and writes:
        status/plots/<country>.svg    horizontal stacked bar per city
+       status/plots/world.svg        horizontal stacked bar per campaign region
        status/plots/overview.svg     horizontal stacked bar per Nordic country
        status/plots/sea.svg          horizontal stacked bar per SEA country
        status/plots/south_asia.svg   horizontal stacked bar per South Asia country
@@ -26,6 +27,7 @@ Two steps, both defined here so the table format lives in one place:
        status/plots/north_america.svg horizontal stacked bar per North American country
        status/plots/europe.svg       horizontal stacked bar per European country
        status/plots/russia_region.svg horizontal stacked bar for Russia (own region)
+       status/plots/unmapped.svg     catalog leftovers (no/unknown country)
        status/plots/proteomics_catan.svg  Catan board (via plot_catan.py)
      Stdlib only.
 
@@ -95,12 +97,33 @@ def human_status(status: str | None) -> str:
 
 
 def country_region(cdata: dict | None = None, row: dict | None = None) -> str:
-    """Campaign region: nordic | sea | south_asia | middle_east | central_asia | oceania | africa | east_asia | south_america | central_america | caribbean | north_america | europe | russia | affinity (default nordic)."""
+    """Campaign region: nordic | sea | south_asia | middle_east | central_asia | oceania | africa | east_asia | south_america | central_america | caribbean | north_america | europe | russia | unmapped | affinity (default nordic)."""
     if cdata and cdata.get("region"):
         return cdata["region"]
     if row and row.get("region"):
         return row["region"]
     return "nordic"
+
+
+# Display order for the world overview (region key, bar label).
+WORLD_REGIONS = (
+    ("nordic", "Nordic"),
+    ("europe", "Europe"),
+    ("north_america", "North America"),
+    ("east_asia", "East Asia"),
+    ("middle_east", "Middle East"),
+    ("south_asia", "South Asia"),
+    ("sea", "Southeast Asia"),
+    ("oceania", "Australia & Oceania"),
+    ("south_america", "South America"),
+    ("central_america", "Central America"),
+    ("caribbean", "Caribbean"),
+    ("africa", "Africa"),
+    ("central_asia", "Central Asia"),
+    ("russia", "Russia"),
+    ("unmapped", "Unmapped"),
+    ("affinity", "Affinity PAD"),
+)
 
 
 # --------------------------------------------------------------------------- tables
@@ -271,7 +294,7 @@ def country_svg(country: dict, cities: list[dict]) -> str:
     name = country.get("name") or country["country"].title()
     queried = country.get("pride_hits_queried") or "unknown date"
     legend_svg, legend_bottom = layout_legend()
-    height = legend_bottom + len(cities) * (BAR_H + ROW_GAP) + 8
+    height = int(legend_bottom + len(cities) * (BAR_H + ROW_GAP) + 8)
     sub = remaining_subtitle(
         listed=sum(totals.values()), annotated=totals["annotated"], sandbox=totals["sandbox"],
         blocked=totals["blocked"], listed_todo=totals["todo"], uncurated=uncurated, queried=queried,
@@ -317,28 +340,18 @@ def country_category_totals(cities: list[dict]) -> dict[str, int]:
     return {k: sum(cell(c, k) or 0 for c in cities) for k, *_ in CATEGORIES}
 
 
-def region_overview_svg(
-    rows: list[tuple[dict, list[dict]]],
+def overview_from_series(
+    series: list[dict],
     *,
-    region: str,
     title: str,
     aria_label: str,
+    queried: str = "unknown date",
+    sort: bool = True,
 ) -> str:
-    """One horizontal stacked bar per country in `region` (same layout as city charts)."""
-    # Synthetic city-rows so we can reuse bar_total / row_widths.
-    series: list[dict] = []
-    for country, cities in rows_for_region(rows, region):
-        totals = country_category_totals(cities)
-        series.append({
-            "city": country.get("name") or country["country"].title(),
-            "pride_hits": str(sum(cell(c, "pride_hits") or 0 for c in cities)),
-            "listed": str(sum(totals.values())),
-            **{k: str(totals[k]) for k, *_ in CATEGORIES},
-        })
-    # Region overviews are the "how many should I do" chart: drop empty stubs and
-    # put the largest remaining queues first.
+    """Draw a horizontal stacked-bar overview from synthetic city-like rows."""
     series = [c for c in series if bar_total(c)[0] > 0]
-    series.sort(key=lambda c: (-bar_total(c)[0], c["city"]))
+    if sort:
+        series.sort(key=lambda c: (-bar_total(c)[0], c["city"]))
 
     name_w = max(NAME_W, 12 + 8 * max((len(c["city"]) for c in series), default=0) + 12)
     span = WIDTH - name_w - TOTAL_W - 12
@@ -351,9 +364,8 @@ def region_overview_svg(
 
     grand = {k: sum(cell(c, k) or 0 for c in series) for k, *_ in CATEGORIES}
     uncurated = sum(bar_total(c)[0] for c in series if not bar_total(c)[1])
-    queried = next((c.get("pride_hits_queried") for c, _ in rows if c.get("pride_hits_queried")), "unknown date")
     legend_svg, legend_bottom = layout_legend()
-    height = legend_bottom + max(len(series), 1) * (BAR_H + ROW_GAP) + 8
+    height = int(legend_bottom + max(len(series), 1) * (BAR_H + ROW_GAP) + 8)
     sub = remaining_subtitle(
         listed=sum(grand.values()), annotated=grand["annotated"], sandbox=grand["sandbox"],
         blocked=grand["blocked"], listed_todo=grand["todo"], uncurated=uncurated, queried=queried,
@@ -397,6 +409,72 @@ def region_overview_svg(
 
     out.append("</svg>")
     return "\n".join(out) + "\n"
+
+
+def region_overview_svg(
+    rows: list[tuple[dict, list[dict]]],
+    *,
+    region: str,
+    title: str,
+    aria_label: str,
+) -> str:
+    """One horizontal stacked bar per country in `region` (same layout as city charts)."""
+    series: list[dict] = []
+    for country, cities in rows_for_region(rows, region):
+        totals = country_category_totals(cities)
+        series.append({
+            "city": country.get("name") or country["country"].title(),
+            "pride_hits": str(sum(cell(c, "pride_hits") or 0 for c in cities)),
+            "listed": str(sum(totals.values())),
+            **{k: str(totals[k]) for k, *_ in CATEGORIES},
+        })
+    queried = next((c.get("pride_hits_queried") for c, _ in rows if c.get("pride_hits_queried")), "unknown date")
+    return overview_from_series(series, title=title, aria_label=aria_label, queried=queried)
+
+
+def world_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
+    """One horizontal stacked bar per campaign region (all listed PXDs)."""
+    by_region: dict[str, list[dict]] = {key: [] for key, _ in WORLD_REGIONS}
+    for country, cities in rows:
+        region = country_region(row=country)
+        by_region.setdefault(region, []).extend(cities)
+
+    labels = dict(WORLD_REGIONS)
+    series: list[dict] = []
+    for region, _ in WORLD_REGIONS:
+        cities = by_region.get(region) or []
+        totals = country_category_totals(cities)
+        listed = sum(totals.values())
+        if listed <= 0:
+            continue
+        series.append({
+            "city": labels.get(region, region),
+            "pride_hits": "0",
+            "listed": str(listed),
+            **{k: str(totals[k]) for k, *_ in CATEGORIES},
+        })
+    for region, cities in by_region.items():
+        if region in labels:
+            continue
+        totals = country_category_totals(cities)
+        listed = sum(totals.values())
+        if listed <= 0:
+            continue
+        series.append({
+            "city": region.replace("_", " ").title(),
+            "pride_hits": "0",
+            "listed": str(listed),
+            **{k: str(totals[k]) for k, *_ in CATEGORIES},
+        })
+    queried = next((c.get("pride_hits_queried") for c, _ in rows if c.get("pride_hits_queried")), "unknown date")
+    # Keep WORLD_REGIONS order (already built that way); don't re-sort by size.
+    return overview_from_series(
+        series,
+        title="World — listed PXDs by region",
+        aria_label="World SDRF progress by region",
+        queried=queried,
+        sort=False,
+    )
 
 
 def overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
@@ -539,6 +617,16 @@ def russia_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
     )
 
 
+def unmapped_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
+    """Unmapped catalog leftovers (no country / unmapped PRIDE countries)."""
+    return region_overview_svg(
+        rows,
+        region="unmapped",
+        title="Unmapped — listed PXDs",
+        aria_label="Unmapped PRIDE SDRF progress",
+    )
+
+
 REGION_OVERVIEWS = (
     ("nordic", "overview.svg", overview_svg),
     ("sea", "sea.svg", sea_overview_svg),
@@ -554,16 +642,22 @@ REGION_OVERVIEWS = (
     ("north_america", "north_america.svg", north_america_overview_svg),
     ("europe", "europe.svg", europe_overview_svg),
     ("russia", "russia_region.svg", russia_overview_svg),
+    ("unmapped", "unmapped.svg", unmapped_overview_svg),
 )
 
 
 def write_plots(countries: list[str] | None = None) -> list[Path]:
-    """tables/*.tsv -> region overviews + per-country charts + Catan board."""
+    """tables/*.tsv -> world + region overviews + per-country charts + Catan board."""
     from plot_catan import write_catan_plot  # local import avoids a cycle with update_status
 
     PLOT_DIR.mkdir(parents=True, exist_ok=True)
     written = []
     all_rows = read_tables()
+
+    world_path = PLOT_DIR / "world.svg"
+    world_path.write_text(world_overview_svg(all_rows))
+    written.append(world_path)
+
     for region, filename, drawer in REGION_OVERVIEWS:
         if rows_for_region(all_rows, region):
             path = PLOT_DIR / filename
@@ -577,7 +671,6 @@ def write_plots(countries: list[str] | None = None) -> list[Path]:
 
     written.append(write_catan_plot())
     return written
-
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

@@ -141,7 +141,14 @@ SHORT = {
     "canada": "CAN",
     "mexico": "MEX",
     "cuba": "CUB",
+    "jamaica": "JAM",
+    "puerto_rico": "PRI",
+    "dominican_republic": "DOM",
+    "trinidad_and_tobago": "TTO",
+    "barbados": "BRB",
+    "haiti": "HTI",
     "greenland": "GRL",
+    "unmapped": "UNM",
     "germany": "DEU",
     "united_kingdom": "GBR",
     "switzerland": "CHE",
@@ -292,7 +299,9 @@ MAP_WE_ORDER = (
 
 def _read_countries() -> list[dict]:
     rows = list(csv.DictReader((TABLE_DIR / "countries.tsv").open(), delimiter="\t"))
-    return [r for r in rows if r.get("region") != "affinity"]
+    # Affinity PAD and catalog leftovers are not geographic hex islands.
+    skip = {"affinity", "unmapped"}
+    return [r for r in rows if r.get("region") not in skip]
 
 
 def _city_totals(slug: str) -> dict[str, int]:

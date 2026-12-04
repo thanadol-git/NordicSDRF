@@ -87,6 +87,10 @@ DEMONYMS = {
     # Skip demonym "American" — affiliation noise (e.g. American University of …).
     "usa": [], "canada": ["Canadian"],
     "mexico": ["Mexican"], "cuba": ["Cuban"], "greenland": ["Greenlandic"],
+    "jamaica": ["Jamaican"], "puerto_rico": ["Puerto Rican"],
+    "dominican_republic": ["Dominican"],
+    "trinidad_and_tobago": ["Trinidadian", "Tobagonian"],
+    "barbados": ["Barbadian", "Bajan"], "haiti": ["Haitian"],
     "germany": ["German"],
     # Skip UK demonyms — British/English match British Columbia, English language, etc.
     "united_kingdom": [],

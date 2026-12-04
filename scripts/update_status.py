@@ -304,6 +304,42 @@ def conventional_list_relpath(country: str, slug: str) -> str:
     return f"lists/{country}/{slug}.txt"
 
 
+def humanize_city_slug(slug: str) -> str:
+    special = {
+        "rest_of_country": "Rest of country",
+        "no_country": "No country",
+        "other_countries": "Other countries",
+    }
+    if slug in special:
+        return special[slug]
+    return slug.replace("_", " ").title()
+
+
+def augment_cities_from_lists(country: str, cdata: dict) -> None:
+    """Attach synthetic city stubs for list files not yet declared in config.yml.
+
+    Lets `sync_pride_catalog.py` write `lists/<country>/rest_of_country.txt` (and
+    unmapped buckets) without hand-editing every country block. Synthetic cities
+    skip PRIDE keyword search (`pride_search: false`).
+    """
+    if country == "affinity_pad":
+        return
+    cities = cdata.setdefault("cities", {})
+    lists_dir = ROOT / "lists" / country
+    if not lists_dir.is_dir():
+        return
+    for path in sorted(lists_dir.glob("*.txt")):
+        slug = path.stem
+        if slug in cities:
+            continue
+        cities[slug] = {
+            "name": humanize_city_slug(slug),
+            "pxd_list": str(path.relative_to(ROOT)),
+            "pride_search": False,
+            "notes": "Auto-discovered from lists/ (catalog sync); not a keyword city",
+        }
+
+
 def manifest_relpath(country: str, slug: str, city: dict | None = None) -> str | None:
     """Config `pxd_list` if set, else `lists/<country>/<city>.txt` when that file exists."""
     seen: list[str] = []
@@ -348,10 +384,29 @@ def blocked_ids() -> set[str]:
     return ids
 
 
+_LOCAL_ANNOTATED: set[str] | None = None
+
+
+def local_annotated_ids() -> set[str]:
+    """Accessions with annotations/<PXD>.sdrf.tsv or annotations/<PXD>-*.sdrf.tsv."""
+    global _LOCAL_ANNOTATED
+    if _LOCAL_ANNOTATED is not None:
+        return _LOCAL_ANNOTATED
+    ann = ROOT / "annotations"
+    ids: set[str] = set()
+    if ann.is_dir():
+        for path in ann.glob("*.sdrf.tsv"):
+            stem = path.name[: -len(".sdrf.tsv")]
+            base = stem.split("-", 1)[0]
+            if ACCESSION_RE.match(base):
+                ids.add(base)
+    _LOCAL_ANNOTATED = ids
+    return ids
+
+
 def has_local_annotation(pxd: str) -> bool:
     """Return true for either a single SDRF or intentional split artifacts."""
-    ann = ROOT / "annotations"
-    return (ann / f"{pxd}.sdrf.tsv").exists() or any(ann.glob(f"{pxd}-*.sdrf.tsv"))
+    return pxd in local_annotated_ids()
 
 
 def local_counts(
@@ -365,20 +420,23 @@ def local_counts(
     ids = manifest_ids(country, slug, city)
     in_corpus = sorted(pxd for pxd in ids if pxd in corpus)
     in_sandbox = sorted(pxd for pxd in ids if pxd in sandbox)
-    if ids:
+    # Skip writing huge rest_of_country / unmapped intersection files (catalog scale).
+    write_hits = ids and slug not in {"rest_of_country", "no_country", "other_countries"}
+    if write_hits:
         out = ROOT / "results" / country / f"{slug}_in_corpus.txt"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text("\n".join(in_corpus) + ("\n" if in_corpus else ""))
         sout = ROOT / "results" / country / f"{slug}_in_sandbox.txt"
         sout.write_text("\n".join(in_sandbox) + ("\n" if in_sandbox else ""))
     # Config "blocked" matches the plot category: local blocker and not upstream.
+    annotated = local_annotated_ids()
     unpublished_blocked = sum(pxd in blocked and pxd not in sandbox and pxd not in corpus for pxd in ids)
     return {
         "pxd_count": len(ids),
         "in_corpus": len(in_corpus),
         "sandbox": len(in_sandbox),
         "screened": screened_count(country, slug),
-        "annotated": sum(pxd not in blocked and has_local_annotation(pxd) for pxd in ids),
+        "annotated": sum(pxd not in blocked and pxd in annotated for pxd in ids),
         "blocked": unpublished_blocked,
     }
 
@@ -538,6 +596,16 @@ def catan_plot(plots_dir: str) -> str:
     )
 
 
+def world_plot(plots_dir: str) -> str:
+    """All-region stacked bars (full PRIDE catalog coverage after sync)."""
+    title = "World — listed PXDs by region"
+    return (
+        f"### {title}\n\n"
+        f"![{title}: SDRF progress by region]({plots_dir}/world.svg)\n\n"
+        f"Per-country pages: {MARKDOWNS_LINK}"
+    )
+
+
 def overview_plot(plots_dir: str) -> str:
     """Nordic-country horizontal stacked bars, drawn by plot_status.py."""
     title = "Nordic countries — listed PXDs"
@@ -640,11 +708,15 @@ def countries_in_region(cfg: dict, region: str) -> list[tuple[str, dict]]:
     return [(c, d) for c, d in cfg["countries"].items() if d.get("region", "nordic") == region]
 
 
+def unmapped_plot(plots_dir: str) -> str:
+    """Catalog leftovers with no/unknown PRIDE country."""
+    return region_plot("Unmapped — listed PXDs", "unmapped.svg", plots_dir)
+
+
 def render_status_block(cfg: dict) -> str:
     queried = cfg.get("pride_hits_queried", "unknown date")
-    intro = (f"Region overviews are shown below. Per-country city charts (Nordic, SEA, South Asia,\n"
-             f"Middle East, Central Asia, Australia and Oceania, Africa, East Asia, South America,\n"
-             f"Central America, Caribbean, North America, Europe, Russia) live in {MARKDOWNS_LINK} (and `status/plots/<country>.svg`).\n"
+    intro = (f"World + region overviews are shown below. Per-country city charts live in "
+             f"{MARKDOWNS_LINK} (and `status/plots/<country>.svg`).\n"
              f"A curated city's bar is its manifest (`lists/<country>/<city>.txt`),\n"
              f"split so every PXD sits in exactly one block: *Local SDRF* (a local file without a\n"
              f"blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` in\n"
@@ -653,18 +725,17 @@ def render_status_block(cfg: dict) -> str:
              f"`datasets/` — never published upstream as a draft), *In corpus* (already under\n"
              f"`datasets/`, checked against {cfg.get('corpus_source', 'the local checkout')}),\n"
              f"*Screened*, *To do*.\n"
+             f"`lists/<country>/rest_of_country.txt` holds country-confirmed PRIDE catalog\n"
+             f"accessions not already in a city keyword manifest (from "
+             f"`scripts/fetch_pride_catalog.py` + `scripts/sync_pride_catalog.py`). "
+             f"Unmapped leftovers are `lists/unmapped/`.\n"
              f"A city without a manifest shows a dashed outline sized by its country-confirmed\n"
              f"PRIDE hit count (`search_terms` keyword union, then the same country filter as\n"
              f"`build_manifest.py`, queried {queried}). *Affinity PAD*\n"
              f"is every public dataset in PRIDE's affinity archive, one row per technology\n"
              f"(Olink platforms, SomaScan, NULISA, Other; `affinity_pad/<platform>.txt`, rebuilt by\n"
              f"`python scripts/build_pad_manifest.py`). Regional search terms live in\n"
-             f"`criteria/sea_cities.md`, `criteria/south_asia_cities.md`, `criteria/middleeast_cities.md`,\n"
-             f"`criteria/central_asia_cities.md`, `criteria/australia_oceania_cities.md`,\n"
-             f"`criteria/africa_cities.md`, `criteria/east_asia_cities.md`,\n"
-             f"`criteria/south_america_cities.md`, `criteria/central_america_cities.md`,\n"
-             f"`criteria/caribbean_cities.md`, `criteria/north_america_cities.md`,\n"
-             f"`criteria/europe_cities.md` / `config.yml`.\n"
+             f"`criteria/*_cities.md` / `config.yml`.\n"
              f"*To do* is ready for annotation; *Blocked* PXDs need missing metadata before a sandbox or datasets PR.\n"
              f"The numbers behind each chart are in `tables/<country>.tsv`. Regenerate with\n"
              f"`python scripts/update_status.py`; redraw the charts alone from `tables/` with\n"
@@ -683,9 +754,10 @@ def render_status_block(cfg: dict) -> str:
     north_america = countries_in_region(cfg, "north_america")
     europe = countries_in_region(cfg, "europe")
     russia_region = countries_in_region(cfg, "russia")
+    unmapped = countries_in_region(cfg, "unmapped")
     # Per-country charts stay in status/markdowns/ + status/plots/; README only
-    # shows Catan + region overviews (with a link to those pages).
-    parts = [intro, catan_plot("status/plots"), overview_plot("status/plots")]
+    # shows Catan + world + region overviews (with a link to those pages).
+    parts = [intro, catan_plot("status/plots"), world_plot("status/plots"), overview_plot("status/plots")]
     if sea:
         parts.append(sea_plot("status/plots"))
     if south_asia:
@@ -712,6 +784,8 @@ def render_status_block(cfg: dict) -> str:
         parts.append(europe_plot("status/plots"))
     if russia_region:
         parts.append(russia_region_plot("status/plots"))
+    if unmapped:
+        parts.append(unmapped_plot("status/plots"))
     for c, d in affinity:
         # Affinity is a single multi-row chart; keep it open with a link under the image.
         title = f"{display_name(c, d)} — {human_status(d.get('status'))}"
@@ -825,6 +899,21 @@ def write_status_pages(cfg: dict, dry_run: bool) -> None:
         cfg, pages_dir, region="russia", filename="russia_region.md",
         heading="Russia", plot_md=russia_region_plot("../plots"),
     )
+    write_region_index_page(
+        cfg, pages_dir, region="unmapped", filename="unmapped.md",
+        heading="Unmapped", plot_md=unmapped_plot("../plots"),
+    )
+    (pages_dir / "world.md").write_text(
+        f"# World — listed PXDs by region\n\n"
+        f"Generated by `scripts/update_status.py`; PRIDE hits queried "
+        f"{cfg.get('pride_hits_queried', 'unknown date')}. "
+        f"One bar per campaign region after catalog sync.\n\n"
+        f"{world_plot('../plots')}\n"
+    )
+    write_region_index_page(
+        cfg, pages_dir, region="nordic", filename="nordic.md",
+        heading="Nordic", plot_md=overview_plot("../plots"),
+    )
 
 
 # --------------------------------------------------------------------------- main
@@ -861,6 +950,7 @@ def main() -> None:
     for country, cdata in cfg["countries"].items():
         if country not in wanted:
             continue
+        augment_cities_from_lists(country, cdata)
         print(f"{country}:")
         listed = annotated = blocked_n = 0
         for slug, city in (cdata.get("cities") or {}).items():
@@ -873,7 +963,9 @@ def main() -> None:
             elif not city.get("pxd_list"):
                 discovered_lists[(country, slug)] = path
                 city["pxd_list"] = path
-            if cdata.get("pride_search", True):
+            # Catalog leftovers / unmapped buckets skip keyword PRIDE search.
+            do_pride = cdata.get("pride_search", True) and city.get("pride_search", True)
+            if do_pride:
                 if not args.no_pride:
                     print(f"  {city.get('name', slug)} — PRIDE search + country filter")
                     n["pride_hits"] = collect_pride_hits(
@@ -912,10 +1004,7 @@ def main() -> None:
     write_tables(cfg, breakdowns)
     write_plots()
     print(f"\nupdated {CONFIG.name}, README.md status block, status/markdowns/, tables/, "
-          f"status/plots/proteomics_catan.svg + overview.svg + sea.svg + south_asia.svg + "
-          f"middle_east.svg + central_asia.svg + oceania.svg + africa.svg + "
-          f"east_asia.svg + south_america.svg + central_america.svg + "
-          f"caribbean.svg + north_america.svg + europe.svg + russia_region.svg + "
+          f"status/plots/proteomics_catan.svg + world.svg + region overviews + "
           f"per-country charts"
           + ("" if args.no_pride else f", raw candidate lists in {args.hits_dir}/"))
 
