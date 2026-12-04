@@ -467,13 +467,13 @@ def world_overview_svg(rows: list[tuple[dict, list[dict]]]) -> str:
             **{k: str(totals[k]) for k, *_ in CATEGORIES},
         })
     queried = next((c.get("pride_hits_queried") for c, _ in rows if c.get("pride_hits_queried")), "unknown date")
-    # Keep WORLD_REGIONS order (already built that way); don't re-sort by size.
+    # Largest listed queues first (same sort as other region overviews).
     return overview_from_series(
         series,
         title="World — listed PXDs by region",
         aria_label="World SDRF progress by region",
         queried=queried,
-        sort=False,
+        sort=True,
     )
 
 
