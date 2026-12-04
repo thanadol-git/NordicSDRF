@@ -9,8 +9,8 @@ Reads only the campaign tables (stdlib):
   tables/authorship_edges.tsv   co-authorship weights
 
 Hex number = listed PXDs (country footprint). Region islands sit on fixed
-world seats matching `status/plots/world.svg`. Roads = Nordic co-authorship
-(shared-dataset sum between people whose `group` is a campaign country).
+world seats matching `status/plots/world.svg`. Roads = within-region
+co-authorship (and shared-manifest bridges) between countries on each island.
 
     python scripts/plot_catan.py
 
@@ -376,11 +376,16 @@ def _nodes() -> list[dict]:
     return nodes
 
 
-def _nordic_roads(valid: set[str]) -> list[dict]:
+def _region_of(nodes: list[dict]) -> dict[str, str]:
+    return {n["id"]: n["region"] for n in nodes}
+
+
+def _coauthor_pair_weights(valid: set[str]) -> dict[tuple[str, str], int]:
+    """Country–country co-authorship weights from authorship_*.tsv."""
     people_path = TABLE_DIR / "authorship_people.tsv"
     edges_path = TABLE_DIR / "authorship_edges.tsv"
     if not people_path.exists() or not edges_path.exists():
-        return []
+        return {}
     people = {p["key"]: p for p in csv.DictReader(people_path.open(), delimiter="\t")}
 
     def country_of(key: str) -> str | None:
@@ -396,7 +401,76 @@ def _nordic_roads(valid: set[str]) -> list[dict]:
         if ca and cb and ca != cb:
             a, b = sorted([ca, cb])
             pair[(a, b)] += int(e["shared"])
-    return [{"a": a, "b": b, "shared": w} for (a, b), w in sorted(pair.items(), key=lambda x: -x[1])]
+    return pair
+
+
+def _overlap_pair_weights(valid: set[str], region_of: dict[str, str]) -> dict[tuple[str, str], int]:
+    """Within-region bridges: accessions listed under two countries in the same region.
+
+    Fills gaps where authorship tables are still Nordic-only; co-authorship
+    weights dominate once plot_authorship.py covers a region.
+    """
+    acc_countries: dict[str, set[str]] = defaultdict(set)
+    lists = ROOT / "lists"
+    if not lists.is_dir():
+        return {}
+    for path in lists.glob("*/*.txt"):
+        if path.stem == "rest_of_country" or path.parent.name == "unmapped":
+            continue
+        country = path.parent.name
+        if country not in valid:
+            continue
+        for ln in path.read_text().splitlines():
+            t = ln.strip()
+            if t and not t.startswith("#"):
+                acc_countries[t.split()[0]].add(country)
+
+    pair: dict[tuple[str, str], int] = defaultdict(int)
+    for countries in acc_countries.values():
+        by_reg: dict[str, list[str]] = defaultdict(list)
+        for c in countries:
+            by_reg[region_of.get(c, "")].append(c)
+        for reg, cs in by_reg.items():
+            if not reg or len(cs) < 2:
+                continue
+            uniq = sorted(set(cs))
+            for i, a in enumerate(uniq):
+                for b in uniq[i + 1 :]:
+                    pair[(a, b)] += 1
+    return pair
+
+
+def _region_roads(nodes: list[dict], *, max_per_region: int = 12) -> list[dict]:
+    """Within-island roads for every region (same idea as the old Nordic-only roads)."""
+    valid = {n["id"] for n in nodes if n.get("listed", 0) > 0}
+    region_of = _region_of(nodes)
+    pair = _coauthor_pair_weights(valid)
+    for key, w in _overlap_pair_weights(valid, region_of).items():
+        # Overlap is a weaker signal; don't drown real co-authorship edges.
+        pair[key] = max(pair.get(key, 0), w)
+
+    by_region: dict[str, list[tuple[tuple[str, str], int]]] = defaultdict(list)
+    for (a, b), w in pair.items():
+        ra, rb = region_of.get(a), region_of.get(b)
+        if not ra or ra != rb:
+            continue  # roads stay on one island, like Nordic
+        if a not in valid or b not in valid:
+            continue
+        by_region[ra].append(((a, b), w))
+
+    out: list[dict] = []
+    for reg, edges in by_region.items():
+        edges.sort(key=lambda x: -x[1])
+        for (a, b), w in edges[:max_per_region]:
+            out.append({"a": a, "b": b, "shared": w, "region": reg})
+    out.sort(key=lambda r: -r["shared"])
+    return out
+
+
+def _nordic_roads(valid: set[str]) -> list[dict]:
+    """Back-compat wrapper; prefer `_region_roads(nodes)`."""
+    nodes = [{"id": c, "region": "nordic", "listed": 1} for c in valid]
+    return [l for l in _region_roads(nodes) if l.get("region") == "nordic"]
 
 
 def _axial_to_pixel(q: float, r: float, size: float) -> tuple[float, float]:
@@ -909,7 +983,6 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
     W = int(max(1180, content_right + 16))
     H = int(max(820, content_bottom + 24))
 
-    max_shared = links[0]["shared"] if links else 1
     total_listed = sum(n["listed"] for n in visible)
     total_road = sum(l["shared"] for l in links)
     date_note = queried or "from tables/"
@@ -968,7 +1041,7 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
     parts.append('<text class="title" x="24" y="36">SDRF Catan board</text>\n')
     parts.append(
         '<text class="sub" x="24" y="54">World map of the same regions as status/plots/world.svg · '
-        f"hex = country listed PXDs · grey pizza = To do · Nordic roads · {date_note}</text>\n"
+        f"hex = country listed PXDs · grey pizza = To do · within-region roads · {date_note}</text>\n"
     )
 
     # Wrapping region legend (two rows max).
@@ -1085,39 +1158,45 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         )
 
     used: list[tuple[float, float]] = []
-    road_hex = next((layout[n["id"]][2] for n in visible if n["region"] == "nordic"), float(HEX_SIZE))
+    region_max: dict[str, int] = defaultdict(int)
+    for l in links:
+        region_max[l.get("region") or ""] = max(region_max[l.get("region") or ""], l["shared"])
     for l in links:
         if l["a"] not in layout or l["b"] not in layout:
             continue
-        ax, ay, _ = layout[l["a"]]
-        bx, by, _ = layout[l["b"]]
+        ax, ay, ha = layout[l["a"]]
+        bx, by, hb = layout[l["b"]]
+        road_hex = (ha + hb) / 2.0
         x1, y1, x2, y2, px, py = _road_endpoints(ax, ay, bx, by, road_hex)
-        t = l["shared"] / max_shared
-        sw = 5.5 + 13 * t
+        local_max = max(region_max.get(l.get("region") or "", 1), 1)
+        t = l["shared"] / local_max
+        sw = 4.0 + 12 * t
         mx, my = (x1 + x2) / 2, (y1 + y2) / 2
         for umx, umy in used:
-            if math.hypot(mx - umx, my - umy) < 20:
-                mx += px * 15
-                my += py * 15
+            if math.hypot(mx - umx, my - umy) < 16:
+                mx += px * 14
+                my += py * 14
                 break
         used.append((mx, my))
         parts.append(
             f'<line class="road-bed" x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" '
-            f'stroke-width="{sw + 4:.1f}"/>\n'
+            f'stroke-width="{sw + 3.5:.1f}"/>\n'
         )
         parts.append(
             f'<line class="road" x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" '
             f'stroke-width="{sw:.1f}"/>\n'
         )
-        parts.append(f'<circle class="road-pip" cx="{mx:.2f}" cy="{my:.2f}" r="8.5"/>\n')
+        pip_r = 7.0 if road_hex < 30 else 8.5
+        parts.append(f'<circle class="road-pip" cx="{mx:.2f}" cy="{my:.2f}" r="{pip_r}"/>\n')
         parts.append(
             f'<text class="road-num" x="{mx:.2f}" y="{my + 3.2:.2f}" text-anchor="middle">'
             f'{l["shared"]}</text>\n'
         )
 
     parts.append(
-        f'<text class="foot" x="24" y="{H - 16}">Same regions as world.svg (Mercator seats) · '
-        "hex colour = region · grey pizza = To do / listed · roads = Nordic co-authorship. "
+        f'<text class="foot" x="24" y="{H - 16}">Same regions as world.svg · '
+        "hex colour = region · grey pizza = To do / listed · "
+        "roads = within-region co-authorship (overlap bridges where authorship is thin). "
         "Interactive: status/canvases/ProteomicsCatanBoard.canvas.tsx</text>\n"
     )
     parts.append("</svg>\n")
@@ -1127,8 +1206,7 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
 def write_catan_plot(queried: str | None = None) -> Path:
     """Rebuild status/plots/proteomics_catan.svg from tables/."""
     nodes = _nodes()
-    valid = {n["id"] for n in nodes}
-    links = _nordic_roads(valid)
+    links = _region_roads(nodes)
     # pride_hits_queried lives on countries.tsv header row field if present
     if queried is None:
         countries = _read_countries()
