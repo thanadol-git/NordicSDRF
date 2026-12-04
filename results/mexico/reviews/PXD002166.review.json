@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD002166.sdrf.tsv",
+  "artifact_sha256": "20467d5485ec0128f406a397026f30b77d742418cc2693dbb8b3015d0da622f1",
+  "verdict": "PASS",
+  "summary": "Three distinct vendor RAW acquisitions are mapped correctly. The recombinant row describes purified maize ZmPrx35 expressed in E. coli, for which organism part is not applicable; the reported cultured-material warning is not a defect. No blocking or important issue remains.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh isolated reviewer agent; producer transcript and reasoning were not consulted."
+  },
+  "evidence_manifest": "annotations/PXD002166.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Read TERMS.tsv and active base 1.1.0, sample-metadata 1.0.0, ms-proteomics 1.1.0, and plants 1.1.0 templates. The 21-column, three-row TSV has ordered columns, valid template declarations, no blank cells or duplicate source/assay pairs. Plant template remains applicable to the maize rows; the recombinant comparator carries not applicable for plant anatomy and stage."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf ontology-cache validation passed. Controlled values include Zea mays, Escherichia coli, seed, Data-dependent acquisition PRIDE:0000627, LTQ Velos MS:1000855, Trypsin MS:1001251, and label free sample. The recombinant purified protein has no anatomical organism part; not applicable is explicitly allowed by the active organism-part template."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project.json accession/title and all files.json projectAccessions were checked as PXD002166. Frontiers article doi:10.3389/fpls.2015.00670 describes p84C3 maize kernels, native 1D and 2D gel identification, recombinant ZmPrx35 produced in E. coli, in-gel trypsin digestion, LTQ Velos, and data-dependent acquisition (Methods and Results, especially article lines 373-394, 411-415, 519-523)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Accesssion-checked scratchpad/PXD002166/files.json lists three vendor RAW files POD_1D_maize.raw, POD_1D_reombinant.raw, and POD_2D_spot1.raw, each present once in the SDRF. Three mzML conversions are duplicate acquisitions; the other 10 deposits are search results or FASTA. No raw file is omitted or duplicated."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Three data rows represent two native maize preparations (1D gel and 2D spot 1) and one recombinant E. coli expression preparation; each has one assay, technical replicate 1, fraction identifier 1, and a distinct protein-preparation factor. Biological replicate 1 is an indexing placeholder, not a claim of independent replication, as disclosed by the manifest."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported sample-specific age, developmental stage, search modification, or mass tolerance is asserted. The organism-part-from-cultured-material warning was examined: purified recombinant ZmPrx35 comes from E. coli expression and lacks an anatomical part, so not applicable is accurate. The published Methods do not establish which exact E. coli construct or strain was the deposited RAW sample; the SDRF does not assert one."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD002166.sdrf.tsv -t ms-proteomics -t plants --use_ols_cache_only exited 0: Everything seems to be fine. sdrf-tools check annotations/PXD002166.sdrf.tsv --offline: CLEAN. sdrf-tools score: 83/100; its missing-modification message conflicts with the active ms-proteomics 1.1.0 YAML, which marks the column recommended, and the factor-matching design message is advisory."
+    }
+  },
+  "findings": []
+}
