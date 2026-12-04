@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD005778.sdrf.tsv",
+  "artifact_sha256": "69fa551c7e78efd08f43ab8843e137a4ef949fb7227d2ede75e88637f2ae1890",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. The six second-block 2am technical replicate values are a disclosed, design-supported inference over a duplicated suffix in the deposited key.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent; no producer transcript or reasoning consulted."
+  },
+  "evidence_manifest": "annotations/PXD005778.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics v1.1.0 is a usable-alone active template; 36 rows have 20 cells each, no blank/trailing values, required columns present, and only the permitted repeatable cleavage-agent column is duplicated. Official validator passed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Official parse_sdrf ontology-cache validation passed. Controlled values were cross-checked with PRIDE organism/part/instrument entries and template examples: Pleuromamma xiphias (NEWT:503034), whole body (BTO:0001489), Q Exactive (MS:1001911), DDA (PRIDE:0000627), Trypsin (MS:1001251), Lys-C (MS:1001309), label free sample; female is a permitted sex value."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE PXD005778 project description/protocol supports species, female whole animals, Q Exactive DDA, Lys-C then trypsin, and triplicate acquisition. Deposited Pxiphiassuppfile.csv maps every raw-file stem to time and sample ID; all 36 SDRF assignments of source name, biological replicate, and collection time match."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 73 PRIDE file entries identify PXD005778: 36 RAW, 36 SEARCH, one OTHER (Pxiphiassuppfile.csv). Exactly the 36 RAW filenames occur in comment[data file], each once; no unmatched or non-raw entries."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "12 source names, six at 2am and six at 8pm; each has three distinct assay files and technical replicate values 1, 2, 3. Six 2am second-block CSV suffixes repeat .1, while all three 12-file blocks and explicit triplicate protocol support interpreting files 31-36 as replicate 2. Factor collection time equals characteristic time in every row."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No sample-level age, disease, site, strain, developmental stage, modifications, tolerance, or dissociation values inferred from project-level statements. The only inferred per-run value is the explicitly documented second-block replicate assignment; one fraction and label-free values are consistent with one unfractionated raw file per run and no labeling in the protocol."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD005778.sdrf.tsv -t ms-proteomics --use_ols_cache_only: exit 0, Everything seems to be fine. sdrf-tools check annotations/PXD005778.sdrf.tsv --offline: exit 0 CLEAN. sdrf-tools score: exit 0, 87/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "rows 20-25, comment[technical replicate]",
+      "message": "Technical replicate 2 is inferred for six 2am second-block files despite a .1 suffix in the deposited key.",
+      "evidence": "Deposited Pxiphiassuppfile.csv labels files 31-36 as 2am sample IDs .1, duplicating files 19-24; PRIDE protocol says each sample was analyzed in triplicate and the three 12-file blocks support runs 31-36 as second acquisitions.",
+      "correction_criterion": "Retain the disclosed inference unless a corrected source key or acquisition metadata establishes a different replicate order."
+    }
+  ]
+}

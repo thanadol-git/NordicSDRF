@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD064784.sdrf.tsv",
+  "dataset": "PXD064784",
+  "sources": [
+    {"id": "pride", "kind": "repository", "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD064784"},
+    {"id": "files", "kind": "repository", "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD064784/files?page=0&pageSize=1000"},
+    {"id": "mztab", "kind": "repository", "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/10/PXD064784/BeatrizMorales_TMTAnalysis_15Feb2023_Rep.mzTab"},
+    {"id": "paper", "kind": "publication", "location": "https://www.mdpi.com/1422-0067/26/19/9577"},
+    {"id": "cellosaurus", "kind": "repository", "location": "https://www.cellosaurus.org/CVCL_3422"}
+  ],
+  "claims": [
+    {"location": "all rows raw file, TMT pool, reporter channel, condition", "value": "27 assays over three 9-channel pools, each with eight RAW fractions", "source_ids": ["mztab", "files"], "evidence": "mzTab metadata lines 7–139 link 24 RAW fractions to assays, reporter channels and F5/F6/F7 study-variable descriptions. The unused TMT131 channel is explicitly declared empty in each pool when building."},
+    {"location": "all rows source genotype and treatment", "value": "24 SUM-149 cell culture samples: wild type or SCAMP3 knockout under basal, EGF, or EGF followed by MK-8353; plus a pooled WT basal internal control in each pool", "source_ids": ["paper", "pride", "mztab"], "evidence": "Article methods describe six groups with four biological replicates each, EGF pretreatment before MK-8353, and a shared pooled internal standard; mzTab maps individual channel assignments and pool numbers."},
+    {"location": "all rows organism, disease, cell line, acquisition, instrument, cleavage", "value": "human breast cancer SUM-149/SUM149PT cells (CVCL_3422); DDA on Q Exactive Plus; Trypsin", "source_ids": ["paper", "pride", "cellosaurus"], "evidence": "Article methods describe SUM-149 cancer cells, high-pH fractionation, Q Exactive Plus DDA and trypsin; PRIDE identifies human and trypsin. Cellosaurus confirms SUM-149 is a synonym of SUM149PT with accession CVCL_3422 and breast origin."}
+  ],
+  "limitations": [
+    "The deposited mzTab identifies groups but not individual culture IDs. Biological replicate 1–4 within each group is assigned in assay order.",
+    "The internal standard is the same pooled WT basal material placed in three TMT pools and is represented with one stable source and technical replicate 1–3.",
+    "The PRIDE instrument term is generic Q Exactive; the article methods specify Q Exactive Plus, used here.",
+    "Cached OLS validation emits warnings for free-text treatment and SUM-149 cell line name values; all required fields pass and Cellosaurus provides the exact identifier."
+  ]
+}

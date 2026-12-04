@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD005778.sdrf.tsv",
+  "dataset": "PXD005778",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD005778"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD005778/files?page=0&pageSize=1000"
+    },
+    {
+      "id": "key",
+      "kind": "repository",
+      "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2017/02/PXD005778/Pxiphiassuppfile.csv"
+    }
+  ],
+  "claims": [
+    {
+      "location": "all rows source name, time group, biological replicate, data file",
+      "value": "12 individual female Pleuromamma xiphias, 2am/8pm, three runs each",
+      "source_ids": [
+        "pride",
+        "key",
+        "files"
+      ],
+      "evidence": "PRIDE protocol says individual female copepods were collected at two periods and each was analyzed in triplicate; deposited CSV links 36 file stems to time and sample ID."
+    },
+    {
+      "location": "all rows organism, organism part, sex",
+      "value": "Pleuromamma xiphias, whole body, female",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE organism and sample attributes plus sample processing protocol."
+    },
+    {
+      "location": "all rows acquisition, instrument, cleavage",
+      "value": "DDA, Q Exactive, Trypsin and Lys-C",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE description explicitly names DDA on Q Exactive; sample processing protocol describes Lys-C predigestion followed by overnight trypsin digestion."
+    },
+    {
+      "location": "all rows technical replicate",
+      "value": "1, 2, 3 by three consecutive 12-file acquisition blocks",
+      "source_ids": [
+        "key",
+        "pride"
+      ],
+      "evidence": "CSV suffixes mostly agree with three 12-file blocks; protocol says triplicate acquisition. The second 2am block uses .1 in place of .2 in deposited CSV, so the block order resolves it as replicate 2."
+    }
+  ],
+  "limitations": [
+    "The deposited CSV lists six 2am second-block runs with replicate suffix .1 again; technical replicate 2 is assigned from acquisition block order and explicit triplicate protocol, an inference rather than a corrected source file.",
+    "No external publication accession is listed in PRIDE.",
+    "sdrf-tools reconcile currently reads only the first of repeated cleavage-agent columns and reports Lys-C missing even though it is present in the second column; official validator is run on the full TSV."
+  ]
+}
