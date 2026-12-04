@@ -132,7 +132,12 @@ def main() -> None:
     for country, cdata in cfg["countries"].items():
         if wanted and country != wanted:
             continue
+        if country == "unmapped":
+            continue  # catalog leftovers — not a keyword annotation queue
         for slug, city in (cdata.get("cities") or {}).items():
+            # Skip catalog remainder buckets (sync_pride_catalog / auto-discovered).
+            if slug == "rest_of_country" or city.get("pride_search") is False:
+                continue
             ids = manifest_ids(country, slug, city)
             if not ids:
                 continue

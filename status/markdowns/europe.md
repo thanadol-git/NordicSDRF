@@ -13,7 +13,7 @@ Per-country pages: [Country status pages](status/markdowns/)
 - [Germany](germany.md) — in progress
 - [United Kingdom](united_kingdom.md) — in progress
 - [Switzerland](switzerland.md) — in progress
-- [France](france.md) — scoped
+- [France](france.md) — in progress
 - [Netherlands](netherlands.md) — in progress
 - [Spain](spain.md) — in progress
 - [Italy](italy.md) — in progress

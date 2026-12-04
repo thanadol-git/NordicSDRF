@@ -8,8 +8,9 @@ Reads only the campaign tables (stdlib):
   tables/authorship_people.tsv  person -> campaign country group
   tables/authorship_edges.tsv   co-authorship weights
 
-Hex number = listed PXDs (country footprint). Roads = Nordic co-authorship
-(shared-dataset sum between people whose `group` is a campaign country).
+Hex number = listed PXDs (country footprint). Region islands sit on fixed
+world seats matching `status/plots/world.svg`. Roads = within-region
+co-authorship (and shared-manifest bridges) between countries on each island.
 
     python scripts/plot_catan.py
 
@@ -141,7 +142,14 @@ SHORT = {
     "canada": "CAN",
     "mexico": "MEX",
     "cuba": "CUB",
+    "jamaica": "JAM",
+    "puerto_rico": "PRI",
+    "dominican_republic": "DOM",
+    "trinidad_and_tobago": "TTO",
+    "barbados": "BRB",
+    "haiti": "HTI",
     "greenland": "GRL",
+    "unmapped": "UNM",
     "germany": "DEU",
     "united_kingdom": "GBR",
     "switzerland": "CHE",
@@ -186,20 +194,22 @@ SHORT = {
     "ukraine": "UKR",
 }
 
+# Legend / island order matches plot_status.WORLD_REGIONS (world.svg), minus
+# non-geographic buckets. Packing still uses REGION_LONLAT, not this order.
 REGIONS = [
     ("nordic", "Nordic"),
+    ("europe", "Europe"),
+    ("north_america", "North America"),
+    ("east_asia", "East Asia"),
     ("middle_east", "Middle East"),
     ("south_asia", "South Asia"),
     ("sea", "SEA"),
-    ("central_asia", "Central Asia"),
     ("oceania", "Oceania"),
-    ("africa", "Africa"),
-    ("east_asia", "East Asia"),
     ("south_america", "South America"),
     ("central_america", "Central America"),
     ("caribbean", "Caribbean"),
-    ("north_america", "North America"),
-    ("europe", "Europe"),
+    ("africa", "Africa"),
+    ("central_asia", "Central Asia"),
     ("russia", "Russia"),
 ]
 REGION_CLASS = {
@@ -219,8 +229,12 @@ REGION_CLASS = {
     "russia": "r-ru",
 }
 
-# One hex size for every country (Nordic and satellite islands alike).
+# Base hex size; crowded islands shrink so the Mercator world layout survives
+# (Europe alone has ~30 countries after the full-catalog sync).
 HEX_SIZE = 52
+HEX_SIZE_MIN = 20.0
+# Target spiral rings at full HEX_SIZE before we start shrinking.
+HEX_TARGET_RINGS = 2.5
 NORDIC_AXIAL = {
     "denmark": (0, 0),
     "sweden": (1, 0),
@@ -229,62 +243,95 @@ NORDIC_AXIAL = {
     "iceland": (-1, 0),
 }
 # Gap between island bounding circles (px).
-ISLAND_GAP = 10
+ISLAND_GAP = 14
 # Soft circle pack (hex-aware pass cleans real tile collisions afterward).
-PACK_RADIUS_SCALE = 0.95
-# Board area for islands (compact side panel; top clears 2-row legend).
-BOARD = (168, 118, 1700, 1120)  # x0, y0, x1, y1
-# Pull projected islands toward their centroid (1 = full Mercator span).
-MAP_COMPRESS = 0.48
+PACK_RADIUS_SCALE = 0.92
+# Wide world canvas (panel on the left; legend on top).
+BOARD = (200, 110, 1880, 980)  # x0, y0, x1, y1
+# Soft pull toward fixed world seats after overlap separation (1 = snap hard).
+SEAT_ANCHOR = 0.72
 
-# Compressed Mercator centroids — map order kept, distances shortened.
+# Fixed world seats as fractions of BOARD — same region geography as world.svg.
+# (x: 0=west … 1=east, y: 0=north … 1=south). Mercator lon/lat kept for docs /
+# tooling but packing uses these seats so crowded Europe cannot migrate east of Asia.
+REGION_SEATS: dict[str, tuple[float, float]] = {
+    "north_america": (0.14, 0.18),
+    "central_america": (0.16, 0.40),
+    "caribbean": (0.26, 0.36),
+    "south_america": (0.18, 0.68),
+    "nordic": (0.46, 0.10),
+    "europe": (0.46, 0.30),
+    "africa": (0.46, 0.64),
+    "russia": (0.66, 0.12),
+    "middle_east": (0.58, 0.42),
+    "central_asia": (0.68, 0.28),
+    "south_asia": (0.70, 0.48),
+    "east_asia": (0.84, 0.22),
+    "sea": (0.84, 0.48),
+    "oceania": (0.90, 0.72),
+}
+# Lon/lat mirrors the seats (for anything that still wants geographic labels).
 REGION_LONLAT: dict[str, tuple[float, float]] = {
-    "north_america": (-58.0, 50.0),
-    "central_america": (-52.0, 15.0),
-    "caribbean": (-42.0, 20.0),
-    "south_america": (-48.0, -14.0),
-    "nordic": (10.0, 64.0),
-    "europe": (8.0, 48.0),
-    "russia": (70.0, 60.0),
-    "africa": (15.0, 5.0),
+    "north_america": (-100.0, 40.0),
+    "central_america": (-90.0, 15.0),
+    "caribbean": (-72.0, 20.0),
+    "south_america": (-60.0, -15.0),
+    "nordic": (15.0, 62.0),
+    "europe": (10.0, 50.0),
+    "russia": (90.0, 60.0),
+    "africa": (20.0, 5.0),
     "middle_east": (45.0, 28.0),
-    "central_asia": (62.0, 44.0),
-    "east_asia": (118.0, 38.0),
-    "south_asia": (72.0, 16.0),
-    "sea": (108.0, 6.0),
-    "oceania": (140.0, -22.0),
+    "central_asia": (65.0, 42.0),
+    "east_asia": (115.0, 35.0),
+    "south_asia": (78.0, 22.0),
+    "sea": (115.0, 5.0),
+    "oceania": (145.0, -25.0),
 }
 
 # (north, south) pairs that must keep north above south after packing (SVG y).
 MAP_NS_ORDER = (
     ("nordic", "europe"),
     ("europe", "africa"),
+    ("europe", "middle_east"),
+    ("nordic", "middle_east"),
+    ("russia", "middle_east"),
     ("north_america", "central_america"),
     ("north_america", "caribbean"),
     ("central_america", "south_america"),
     ("caribbean", "south_america"),
     ("russia", "central_asia"),
     ("russia", "east_asia"),
+    ("russia", "south_asia"),
     ("central_asia", "south_asia"),
     ("east_asia", "south_asia"),
     ("east_asia", "sea"),
+    ("east_asia", "oceania"),
     ("south_asia", "oceania"),
     ("sea", "oceania"),
+    ("middle_east", "africa"),
 )
 # (west, east) pairs that must keep west left of east after packing (SVG x).
 MAP_WE_ORDER = (
     ("north_america", "europe"),
+    ("north_america", "africa"),
+    ("north_america", "nordic"),
     ("central_america", "caribbean"),
     ("central_america", "africa"),
     ("central_america", "europe"),
     ("caribbean", "africa"),
     ("caribbean", "europe"),
     ("south_america", "africa"),
+    ("europe", "russia"),
+    ("europe", "middle_east"),
+    ("europe", "east_asia"),
+    ("nordic", "russia"),
     ("africa", "middle_east"),
     ("middle_east", "south_asia"),
+    ("middle_east", "central_asia"),
     ("south_asia", "sea"),
     ("south_asia", "east_asia"),
     ("central_asia", "east_asia"),
+    ("russia", "east_asia"),
     ("sea", "oceania"),
     ("east_asia", "oceania"),
 )
@@ -292,7 +339,9 @@ MAP_WE_ORDER = (
 
 def _read_countries() -> list[dict]:
     rows = list(csv.DictReader((TABLE_DIR / "countries.tsv").open(), delimiter="\t"))
-    return [r for r in rows if r.get("region") != "affinity"]
+    # Affinity PAD and catalog leftovers are not geographic hex islands.
+    skip = {"affinity", "unmapped"}
+    return [r for r in rows if r.get("region") not in skip]
 
 
 def _city_totals(slug: str) -> dict[str, int]:
@@ -327,11 +376,16 @@ def _nodes() -> list[dict]:
     return nodes
 
 
-def _nordic_roads(valid: set[str]) -> list[dict]:
+def _region_of(nodes: list[dict]) -> dict[str, str]:
+    return {n["id"]: n["region"] for n in nodes}
+
+
+def _coauthor_pair_weights(valid: set[str]) -> dict[tuple[str, str], int]:
+    """Country–country co-authorship weights from authorship_*.tsv."""
     people_path = TABLE_DIR / "authorship_people.tsv"
     edges_path = TABLE_DIR / "authorship_edges.tsv"
     if not people_path.exists() or not edges_path.exists():
-        return []
+        return {}
     people = {p["key"]: p for p in csv.DictReader(people_path.open(), delimiter="\t")}
 
     def country_of(key: str) -> str | None:
@@ -347,7 +401,76 @@ def _nordic_roads(valid: set[str]) -> list[dict]:
         if ca and cb and ca != cb:
             a, b = sorted([ca, cb])
             pair[(a, b)] += int(e["shared"])
-    return [{"a": a, "b": b, "shared": w} for (a, b), w in sorted(pair.items(), key=lambda x: -x[1])]
+    return pair
+
+
+def _overlap_pair_weights(valid: set[str], region_of: dict[str, str]) -> dict[tuple[str, str], int]:
+    """Within-region bridges: accessions listed under two countries in the same region.
+
+    Fills gaps where authorship tables are still Nordic-only; co-authorship
+    weights dominate once plot_authorship.py covers a region.
+    """
+    acc_countries: dict[str, set[str]] = defaultdict(set)
+    lists = ROOT / "lists"
+    if not lists.is_dir():
+        return {}
+    for path in lists.glob("*/*.txt"):
+        if path.stem == "rest_of_country" or path.parent.name == "unmapped":
+            continue
+        country = path.parent.name
+        if country not in valid:
+            continue
+        for ln in path.read_text().splitlines():
+            t = ln.strip()
+            if t and not t.startswith("#"):
+                acc_countries[t.split()[0]].add(country)
+
+    pair: dict[tuple[str, str], int] = defaultdict(int)
+    for countries in acc_countries.values():
+        by_reg: dict[str, list[str]] = defaultdict(list)
+        for c in countries:
+            by_reg[region_of.get(c, "")].append(c)
+        for reg, cs in by_reg.items():
+            if not reg or len(cs) < 2:
+                continue
+            uniq = sorted(set(cs))
+            for i, a in enumerate(uniq):
+                for b in uniq[i + 1 :]:
+                    pair[(a, b)] += 1
+    return pair
+
+
+def _region_roads(nodes: list[dict], *, max_per_region: int = 12) -> list[dict]:
+    """Within-island roads for every region (same idea as the old Nordic-only roads)."""
+    valid = {n["id"] for n in nodes if n.get("listed", 0) > 0}
+    region_of = _region_of(nodes)
+    pair = _coauthor_pair_weights(valid)
+    for key, w in _overlap_pair_weights(valid, region_of).items():
+        # Overlap is a weaker signal; don't drown real co-authorship edges.
+        pair[key] = max(pair.get(key, 0), w)
+
+    by_region: dict[str, list[tuple[tuple[str, str], int]]] = defaultdict(list)
+    for (a, b), w in pair.items():
+        ra, rb = region_of.get(a), region_of.get(b)
+        if not ra or ra != rb:
+            continue  # roads stay on one island, like Nordic
+        if a not in valid or b not in valid:
+            continue
+        by_region[ra].append(((a, b), w))
+
+    out: list[dict] = []
+    for reg, edges in by_region.items():
+        edges.sort(key=lambda x: -x[1])
+        for (a, b), w in edges[:max_per_region]:
+            out.append({"a": a, "b": b, "shared": w, "region": reg})
+    out.sort(key=lambda r: -r["shared"])
+    return out
+
+
+def _nordic_roads(valid: set[str]) -> list[dict]:
+    """Back-compat wrapper; prefer `_region_roads(nodes)`."""
+    nodes = [{"id": c, "region": "nordic", "listed": 1} for c in valid]
+    return [l for l in _region_roads(nodes) if l.get("region") == "nordic"]
 
 
 def _axial_to_pixel(q: float, r: float, size: float) -> tuple[float, float]:
@@ -387,9 +510,15 @@ def _spiral_rings(n: int) -> int:
 
 
 def _hex_size_for(rid: str, n: int) -> float:
-    """Uniform hex size across every country / region."""
-    return float(HEX_SIZE)
+    """Shrink hexes on crowded islands so region seats stay on a world map.
 
+    Without this, Europe (~30 countries) balloons and packing pushes it past Asia.
+    """
+    del rid  # same rule for every region; kept for call-site clarity
+    rings = max(_spiral_rings(n), 1)
+    if rings <= HEX_TARGET_RINGS:
+        return float(HEX_SIZE)
+    return max(HEX_SIZE_MIN, HEX_SIZE * HEX_TARGET_RINGS / rings)
 
 def _island_radius(n: int, size: float) -> float:
     """Bounding radius from island origin to outer hex vertex (+ label room)."""
@@ -406,53 +535,38 @@ def _mercator_xy(lon: float, lat: float) -> tuple[float, float]:
     return lon, math.degrees(math.log(math.tan(math.pi / 4.0 + lat_rad / 2.0)))
 
 
+def _seat_xy(
+    rid: str,
+    board: tuple[float, float, float, float],
+    radius: float,
+) -> tuple[float, float]:
+    """Map a region seat fraction onto the board, padded by island radius."""
+    x0, y0, x1, y1 = board
+    fx, fy = REGION_SEATS.get(rid, (0.5, 0.5))
+    pad_x = radius + 8
+    pad_y = radius + 18
+    cx = x0 + pad_x + fx * max(1.0, (x1 - x0) - 2 * pad_x)
+    cy = y0 + pad_y + fy * max(1.0, (y1 - y0) - 2 * pad_y)
+    return cx, cy
+
+
 def _pack_islands(
     specs: list[tuple[str, float]],
     board: tuple[float, float, float, float],
 ) -> dict[str, tuple[float, float]]:
-    """Place islands on a Mercator-style world map, then resolve overlaps."""
+    """Place islands on fixed world.svg seats, then resolve overlaps."""
     x0, y0, x1, y1 = board
     if not specs:
         return {}
 
-    # 1) Project region centroids.
-    proj: dict[str, tuple[float, float, float]] = {}
-    for rid, radius in specs:
-        lon, lat = REGION_LONLAT.get(rid, (0.0, 20.0))
-        mx, my = _mercator_xy(lon, lat)
-        proj[rid] = (mx, my, radius)
-
-    xs = [p[0] for p in proj.values()]
-    ys = [p[1] for p in proj.values()]
-    min_x, max_x = min(xs), max(xs)
-    min_y, max_y = min(ys), max(ys)
-    # Pad projection range so edge islands keep their radius inside the board.
-    max_r = max(r for _, _, r in proj.values())
-    pad_x = max_r + 8
-    pad_y = max_r + 18  # room for island title above
-    bw = max(1.0, (x1 - x0) - 2 * pad_x)
-    bh = max(1.0, (y1 - y0) - 2 * pad_y)
-    span_x = max(1e-6, max_x - min_x)
-    span_y = max(1e-6, max_y - min_y)
-
     origins: dict[str, tuple[float, float]] = {}
     radii: dict[str, float] = {}
-    for rid, (mx, my, radius) in proj.items():
-        # Mercator y increases north; SVG y increases down → flip.
-        cx = x0 + pad_x + (mx - min_x) / span_x * bw
-        cy = y1 - pad_y - (my - min_y) / span_y * bh
+    seats: dict[str, tuple[float, float]] = {}
+    for rid, radius in specs:
+        cx, cy = _seat_xy(rid, board, radius)
         origins[rid] = (cx, cy)
+        seats[rid] = (cx, cy)
         radii[rid] = radius
-
-    # Pull islands toward the pack centroid so the map reads denser / more prominent.
-    if origins:
-        mean_x = sum(p[0] for p in origins.values()) / len(origins)
-        mean_y = sum(p[1] for p in origins.values()) / len(origins)
-        for rid, (cx, cy) in list(origins.items()):
-            origins[rid] = (
-                mean_x + (cx - mean_x) * MAP_COMPRESS,
-                mean_y + (cy - mean_y) * MAP_COMPRESS,
-            )
 
     # 2) Separate overlapping circles with geographic-preserving pushes.
     ids = [rid for rid, _ in specs]
@@ -640,6 +754,21 @@ def _pack_islands(
     _enforce_americas_stack()
     _enforce_caribbean_east()
     _separate(80)
+
+    # Pull back toward world.svg seats so overlap fixes cannot relocate continents.
+    for rid in ids:
+        sx, sy = seats[rid]
+        cx, cy = origins[rid]
+        origins[rid] = (
+            sx + (cx - sx) * (1.0 - SEAT_ANCHOR),
+            sy + (cy - sy) * (1.0 - SEAT_ANCHOR),
+        )
+    _separate(60)
+    _enforce_ns()
+    _enforce_we()
+    _enforce_americas_stack()
+    _enforce_caribbean_east()
+    _clamp()
     return origins
 
 
@@ -824,8 +953,8 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         dst_w = max(1.0, x1 - x0)
         dst_h = max(1.0, y1 - y0)
         scale = min(dst_w / src_w, dst_h / src_h)
-        # Dense pack → grow into the board; cap keeps labels readable.
-        scale = max(0.92, min(1.55, scale))
+        # Grow into the board, but keep geographic seats (don't blow Europe past Asia).
+        scale = max(0.85, min(1.25, scale))
         cx_src = (min_x + max_x) / 2
         cy_src = (min_y + max_y) / 2
         cx_dst = (x0 + x1) / 2
@@ -854,7 +983,6 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
     W = int(max(1180, content_right + 16))
     H = int(max(820, content_bottom + 24))
 
-    max_shared = links[0]["shared"] if links else 1
     total_listed = sum(n["listed"] for n in visible)
     total_road = sum(l["shared"] for l in links)
     date_note = queried or "from tables/"
@@ -912,8 +1040,8 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
 
     parts.append('<text class="title" x="24" y="36">SDRF Catan board</text>\n')
     parts.append(
-        '<text class="sub" x="24" y="54">Hex = listed PXDs · grey pizza = To do share · '
-        f"Mercator islands · Nordic co-authorship roads · {date_note}</text>\n"
+        '<text class="sub" x="24" y="54">World map of the same regions as status/plots/world.svg · '
+        f"hex = country listed PXDs · grey pizza = To do · within-region roads · {date_note}</text>\n"
     )
 
     # Wrapping region legend (two rows max).
@@ -985,9 +1113,10 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         members = by_region[rid]
         top_y = min(layout[n["id"]][1] - layout[n["id"]][2] for n in members)
         ox, _ = origins[rid]
+        region_listed = sum(n["listed"] for n in members)
         parts.append(
             f'<text class="island" x="{ox:.1f}" y="{top_y - 10:.1f}" '
-            f'text-anchor="middle">{label}</text>\n'
+            f'text-anchor="middle">{label} · {region_listed}</text>\n'
         )
 
     # Hex tiles (flat region colour) + grey To-do pizza, then roads on top.
@@ -1029,40 +1158,46 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
         )
 
     used: list[tuple[float, float]] = []
-    road_hex = next((layout[n["id"]][2] for n in visible if n["region"] == "nordic"), float(HEX_SIZE))
+    region_max: dict[str, int] = defaultdict(int)
+    for l in links:
+        region_max[l.get("region") or ""] = max(region_max[l.get("region") or ""], l["shared"])
     for l in links:
         if l["a"] not in layout or l["b"] not in layout:
             continue
-        ax, ay, _ = layout[l["a"]]
-        bx, by, _ = layout[l["b"]]
+        ax, ay, ha = layout[l["a"]]
+        bx, by, hb = layout[l["b"]]
+        road_hex = (ha + hb) / 2.0
         x1, y1, x2, y2, px, py = _road_endpoints(ax, ay, bx, by, road_hex)
-        t = l["shared"] / max_shared
-        sw = 5.5 + 13 * t
+        local_max = max(region_max.get(l.get("region") or "", 1), 1)
+        t = l["shared"] / local_max
+        sw = 4.0 + 12 * t
         mx, my = (x1 + x2) / 2, (y1 + y2) / 2
         for umx, umy in used:
-            if math.hypot(mx - umx, my - umy) < 20:
-                mx += px * 15
-                my += py * 15
+            if math.hypot(mx - umx, my - umy) < 16:
+                mx += px * 14
+                my += py * 14
                 break
         used.append((mx, my))
         parts.append(
             f'<line class="road-bed" x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" '
-            f'stroke-width="{sw + 4:.1f}"/>\n'
+            f'stroke-width="{sw + 3.5:.1f}"/>\n'
         )
         parts.append(
             f'<line class="road" x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" '
             f'stroke-width="{sw:.1f}"/>\n'
         )
-        parts.append(f'<circle class="road-pip" cx="{mx:.2f}" cy="{my:.2f}" r="8.5"/>\n')
+        pip_r = 7.0 if road_hex < 30 else 8.5
+        parts.append(f'<circle class="road-pip" cx="{mx:.2f}" cy="{my:.2f}" r="{pip_r}"/>\n')
         parts.append(
             f'<text class="road-num" x="{mx:.2f}" y="{my + 3.2:.2f}" text-anchor="middle">'
             f'{l["shared"]}</text>\n'
         )
 
     parts.append(
-        f'<text class="foot" x="24" y="{H - 16}">Hex colour = region · grey pizza = To do / listed. '
-        "Roads = Nordic co-authorship. Interactive: "
-        "status/canvases/ProteomicsCatanBoard.canvas.tsx</text>\n"
+        f'<text class="foot" x="24" y="{H - 16}">Same regions as world.svg · '
+        "hex colour = region · grey pizza = To do / listed · "
+        "roads = within-region co-authorship (overlap bridges where authorship is thin). "
+        "Interactive: status/canvases/ProteomicsCatanBoard.canvas.tsx</text>\n"
     )
     parts.append("</svg>\n")
     return "".join(parts)
@@ -1071,8 +1206,7 @@ def catan_svg(nodes: list[dict], links: list[dict], queried: str | None = None) 
 def write_catan_plot(queried: str | None = None) -> Path:
     """Rebuild status/plots/proteomics_catan.svg from tables/."""
     nodes = _nodes()
-    valid = {n["id"] for n in nodes}
-    links = _nordic_roads(valid)
+    links = _region_roads(nodes)
     # pride_hits_queried lives on countries.tsv header row field if present
     if queried is None:
         countries = _read_countries()

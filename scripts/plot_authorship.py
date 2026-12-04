@@ -97,11 +97,20 @@ STYLE = """
 
 
 # --------------------------------------------------------------------------- fetch
+SKIP_MANIFEST_STEMS = frozenset({"rest_of_country", "no_country", "other_countries"})
+
+
 def manifests() -> dict[str, list[tuple[str, str]]]:
-    """{accession: [(country, city), ...]} over every curated manifest."""
+    """{accession: [(country, city), ...]} over curated city / affinity manifests.
+
+    Skips catalog leftovers (`rest_of_country`, unmapped buckets) so authorship
+    fetch stays on keyword-scoped queues used for annotation roads.
+    """
     out: dict[str, list[tuple[str, str]]] = {}
     for path in [*sorted((ROOT / "lists").glob("*/*.txt")), *sorted((ROOT / "affinity_pad").glob("*.txt"))]:
         # lists/<country>/<city>.txt or affinity_pad/<platform>.txt
+        if path.stem in SKIP_MANIFEST_STEMS or path.parent.name == "unmapped":
+            continue
         country = "affinity_pad" if path.parent.name == "affinity_pad" else path.parent.name
         for line in path.read_text().splitlines():
             acc = line.strip()

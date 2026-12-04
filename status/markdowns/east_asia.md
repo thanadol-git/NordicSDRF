@@ -15,5 +15,5 @@ Per-country pages: [Country status pages](status/markdowns/)
 - [South Korea](south_korea.md) — in progress
 - [Taiwan](taiwan.md) — in progress
 - [Hong Kong](hong_kong.md) — scoped
-- [Macau](macau.md) — not started
+- [Macau](macau.md) — scoped
 - [Mongolia](mongolia.md) — not started

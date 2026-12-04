@@ -6,41 +6,44 @@ Narrative reference for Caribbean cities tracked in `config.yml` with
 `status/plots/<country>.svg` with pages under `status/markdowns/`. Manifests
 appear under `lists/<country>/<city>.txt` when scoped; use the same
 `build_manifest.py` path (keyword search, then keep only records that confirm
-the country).
+the country). Full-archive leftovers for each country also land in
+`lists/<country>/rest_of_country.txt` via `scripts/sync_pride_catalog.py`.
 
-Scope: Caribbean islands. **Cuba** is the first scoped country (Havana).
-Central America (isthmus) and continental North America stay under their own
-regions. Suggested order is by likely curated PXD count, not by geography.
+Scope: Caribbean islands. Central America (isthmus) and continental North
+America stay under their own regions. Suggested order is by likely curated
+PXD count, not by geography.
 
 **"PRIDE hits"** is `total_records` from the PRIDE Archive v2 full-text search
-(`/pride/ws/archive/v2/search/projects?keyword=<term>`), queried 2026-12-02.
-After a country filter this region is **very small**.
+(`/pride/ws/archive/v2/search/projects?keyword=<term>`). After a country
+filter this region is **small**.
 
-> **Known traps.** Bare `Cuba` (7) can still include diaspora / sample
-> geography — require `countries: [Cuba]`. Prefer `Havana` / `Habana` with the
-> same country filter. Same rule as Uppsala: fetch
-> `/pride/ws/archive/v2/projects/<PXD>` and require the Caribbean country on
-> the record before screening.
+> **Known traps.** Bare country keywords can include diaspora / sample
+> geography — require the Caribbean country on the PRIDE `countries` field
+> (or a clear affiliation). Puerto Rico is often tagged `United States` in
+> PRIDE; city keyword lists need affiliation confirmation. Same rule as
+> Uppsala: fetch `/pride/ws/archive/v2/projects/<PXD>` before screening.
 
 ## Country list
 
-| Order | Country | Slug | Cities that matter | PRIDE hits (country name) | Manifest |
-|---:|---|---|---|---:|---|
-| 1 | Cuba | `cuba` | Havana | 7 | `lists/cuba/havana.txt` |
-
-## Cuba
-
-| City | Search terms | Key institutions / facilities | PRIDE hits | Notes |
-|---|---|---|---:|---|
-| Havana | Cuba, Havana, Habana | CIGB / Cuban biotech when named | 7 / 1 / 0 | Keyword hits exist; **0** survive `countries: [Cuba]` (2026-12-02). Empty stub until a country-confirmed deposit. |
+| Order | Country | Slug | Cities that matter | Notes |
+|---:|---|---|---|---|
+| 1 | Cuba | `cuba` | Havana | Empty stub until country-confirmed deposit |
+| 2 | Jamaica | `jamaica` | Kingston | UWI / Mona affiliations |
+| 3 | Puerto Rico | `puerto_rico` | San Juan | Often `countries: [United States]` |
+| 4 | Dominican Republic | `dominican_republic` | Santo Domingo | |
+| 5 | Trinidad and Tobago | `trinidad_and_tobago` | Port of Spain | |
+| 6 | Barbados | `barbados` | Bridgetown | |
+| 7 | Haiti | `haiti` | Port-au-Prince | |
 
 ## Building manifests
 
 ```bash
-python scripts/build_manifest.py cuba havana
+python scripts/build_manifest.py jamaica kingston
+python scripts/fetch_pride_catalog.py
+python scripts/sync_pride_catalog.py
 python scripts/update_status.py --no-pride --corpus github
 ```
 
 Keep an accession only when the PRIDE record itself confirms the Caribbean
-country. Refresh `status/plots/caribbean.svg` with
-`python scripts/update_status.py --no-pride`.
+country (except Puerto Rico, where affiliation evidence may be required).
+Refresh `status/plots/caribbean.svg` with `python scripts/update_status.py --no-pride`.
