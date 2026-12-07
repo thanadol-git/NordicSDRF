@@ -224,9 +224,10 @@ anomalies to resolve before screening:
 Who publishes the datasets in the manifests, and which labs share people. Every
 curated accession (`lists/` + `affinity_pad/`) is pulled from PRIDE; people are its
 submitters, lab PIs and the authors of its linked publication, matched on surname +
-initials. Two people are linked when they share at least two datasets; a node is
-coloured by the country whose manifests hold most of its datasets, and dark links
-cross a country border. Hover a node for its datasets, city and affiliation.
+initials. Two people are linked when they share at least two datasets. The chart is
+**Nordic-first**: Nordic authors on ≥ `--min-datasets` datasets, plus a thin muted
+ring of non-Nordic co-authors (higher threshold, capped). Dark links cross a Nordic
+border; faint bridges reach outside. Hover a node for its datasets, city and affiliation.
 
 ![Authorship network of curated PRIDE datasets](status/plots/authorship.svg)
 
@@ -238,7 +239,8 @@ under two sets of initials can stay split.
 ```bash
 python scripts/plot_authorship.py                     # fetch new PRIDE records, rebuild tables + SVG
 python scripts/plot_authorship.py --plot-only         # redraw from tables/
-python scripts/plot_authorship.py --min-datasets 10   # sparser chart
+python scripts/plot_authorship.py --min-datasets 10   # sparser Nordic core
+python scripts/plot_authorship.py --max-other 0       # Nordic-only
 ```
 
 ## Nordic cities

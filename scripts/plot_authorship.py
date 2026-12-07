@@ -13,9 +13,12 @@ Three steps, stdlib only:
               dataset they share.
                 tables/authorship_people.tsv  one row per person on >= 2 datasets
                 tables/authorship_edges.tsv   pairs of those people sharing >= 2 datasets
-  3. plot   — people on >= --min-datasets datasets, force-directed layout, node area ~
-              datasets, colour = country whose manifests hold most of their datasets,
-              ringed = lab PI on at least one; dark links cross a country border.
+  3. plot   — Nordic-focused by default: Nordic people on >= --min-datasets datasets,
+              plus a thin ring of non-Nordic collaborators (higher --min-datasets-other,
+              capped by --max-other, only if they share ≥2 datasets with a plotted Nordic
+              person). Force-directed layout; node area ~ datasets; colour = Nordic
+              country (or muted "Other"); ringed = lab PI; dark links cross a Nordic
+              border.
 
 Name matching is heuristic: "Hansen J" on two papers may be two people, and one
 person who publishes under two sets of initials stays split unless one set is a
@@ -23,7 +26,8 @@ prefix of exactly one other ("Enghild J" -> "Enghild JJ").
 
     python scripts/plot_authorship.py                     # fetch missing records, rebuild tables + SVG
     python scripts/plot_authorship.py --plot-only         # redraw the SVG from tables/
-    python scripts/plot_authorship.py --min-datasets 10   # sparser plot
+    python scripts/plot_authorship.py --min-datasets 10   # sparser Nordic core
+    python scripts/plot_authorship.py --max-other 0       # Nordic-only
 """
 from __future__ import annotations
 
@@ -59,8 +63,10 @@ GROUPS = [
     ("finland", "Finland", "#7b55d6"),
     ("iceland", "Iceland", "#c98500"),
     ("affinity_pad", "Affinity PAD", "#8a8983"),
+    ("other", "Other (linked)", "#c8c6bc"),
 ]
 COLOUR = {g: c for g, _, c in GROUPS}
+NORDIC = frozenset({"sweden", "denmark", "norway", "finland", "iceland", "affinity_pad"})
 
 # PRIDE submitter accounts that are facilities, not people.
 NOT_A_PERSON = re.compile(r"\b(facility|core|unit|platform|laboratory|lab|centre|center|consortium|group|"
@@ -69,16 +75,19 @@ NOT_A_PERSON = re.compile(r"\b(facility|core|unit|platform|laboratory|lab|centre
 WIDTH, HEIGHT = 960, 860
 HEADER_H = 64
 PAD = 28
-LABEL_TOP = 40        # most-published people that get a name label (if it fits)
+LABEL_TOP = 36        # most-published Nordic people that get a name label (if it fits)
 
 STYLE = """
   .bg { fill: #fcfcfb; }
   .title { fill: #0b0b0b; font-size: 17px; font-weight: 600; }
   .sub, .legend { fill: #52514e; font-size: 11.5px; }
-  .edge { stroke: #b9b8b1; stroke-opacity: 0.45; fill: none; }
-  .edge.cross { stroke: #3d3c38; stroke-opacity: 0.55; }
+  .edge { stroke: #b9b8b1; stroke-opacity: 0.50; fill: none; }
+  .edge.cross { stroke: #3d3c38; stroke-opacity: 0.60; }
+  .edge.bridge { stroke: #9a9890; stroke-opacity: 0.22; }
   .node { stroke: #fcfcfb; stroke-width: 1; }
+  .node.other { fill-opacity: 0.40; stroke-opacity: 0.35; }
   .node.pi { stroke: #0b0b0b; stroke-width: 1.6; }
+  .node.other.pi { stroke-opacity: 0.45; }
   .label { fill: #0b0b0b; font-size: 10.5px; font-weight: 600; paint-order: stroke;
            stroke: #fcfcfb; stroke-width: 3px; stroke-linejoin: round; }
   .ring { fill: none; stroke: #0b0b0b; stroke-width: 1.6; }
@@ -89,7 +98,9 @@ STYLE = """
     .sub, .legend { fill: #c3c2b7; }
     .edge { stroke: #5a5953; }
     .edge.cross { stroke: #d8d7cf; }
+    .edge.bridge { stroke: #6a6963; stroke-opacity: 0.30; }
     .node { stroke: #1a1a19; }
+    .node.other { fill-opacity: 0.35; }
     .node.pi, .ring { stroke: #ffffff; }
     .label { fill: #ffffff; stroke: #1a1a19; }
   }
@@ -364,18 +375,84 @@ def separate(xy: list[list[float]], radius: list[float], box: tuple[float, float
 
 
 # --------------------------------------------------------------------------- plot
-def authorship_svg(people: list[dict], edges: list[dict], min_datasets: int) -> str:
-    shown = [p for p in people if int(p["datasets"]) >= min_datasets]
+def _plot_group(raw_group: str) -> str:
+    return raw_group if raw_group in NORDIC else "other"
+
+
+def _select_plot_people(
+    people: list[dict],
+    edges: list[dict],
+    min_datasets: int,
+    min_datasets_other: int,
+    max_other: int,
+) -> tuple[list[dict], list[tuple[str, str, int]]]:
+    """Nordic core + capped non-Nordic collaborators linked to that core."""
+    nordic = [p for p in people if p["group"] in NORDIC and int(p["datasets"]) >= min_datasets]
+    nordic_keys = {p["key"] for p in nordic}
+
+    # shared-dataset weight from each non-Nordic person to the Nordic core
+    bridge: Counter = Counter()
+    for e in edges:
+        a, b, w = e["a"], e["b"], int(e["shared"])
+        a_n, b_n = a in nordic_keys, b in nordic_keys
+        if a_n ^ b_n:
+            bridge[b if a_n else a] += w
+
+    by_key = {p["key"]: p for p in people}
+    other_keys = [
+        k for k, _ in bridge.most_common()
+        if k in by_key
+        and by_key[k]["group"] not in NORDIC
+        and int(by_key[k]["datasets"]) >= min_datasets_other
+    ][: max(0, max_other)]
+    other = [by_key[k] for k in other_keys]
+    shown = nordic + other
+    keep_keys = {p["key"] for p in shown}
+
+    # Keep Nordic–Nordic and Nordic–other edges; drop other–other (they only add clutter).
+    links = []
+    for e in edges:
+        a, b = e["a"], e["b"]
+        if a not in keep_keys or b not in keep_keys:
+            continue
+        a_n, b_n = a in nordic_keys, b in nordic_keys
+        if a_n or b_n:
+            links.append((a, b, int(e["shared"])))
+    return shown, links
+
+
+def authorship_svg(
+    people: list[dict],
+    edges: list[dict],
+    min_datasets: int,
+    min_datasets_other: int = 25,
+    max_other: int = 40,
+) -> str:
+    candidates, raw_links = _select_plot_people(
+        people, edges, min_datasets, min_datasets_other, max_other
+    )
+    # Annotate display group (collapse non-Nordic → other) without mutating table rows.
+    shown = [{**p, "plot_group": _plot_group(p["group"]), "home_group": p["group"]} for p in candidates]
     index = {p["key"]: i for i, p in enumerate(shown)}
-    links = [(index[e["a"]], index[e["b"]], int(e["shared"])) for e in edges if e["a"] in index and e["b"] in index]
+    links = [(index[a], index[b], w) for a, b, w in raw_links if a in index and b in index]
     linked = {i for a, b, _ in links for i in (a, b)}
     # people with no link inside the plot are left out: they would only float at the edge
     keep = sorted(linked)
     remap = {old: new for new, old in enumerate(keep)}
     shown = [shown[i] for i in keep]
     links = [(remap[a], remap[b], w) for a, b, w in links]
+    nordic_idx = {i for i, p in enumerate(shown) if p["plot_group"] != "other"}
 
-    pos = force_layout(len(shown), [(a, b, 1 + math.log2(w)) for a, b, w in links])
+    # Pull Nordic toward the centre a bit harder than the Other ring.
+    layout_links = []
+    for a, b, w in links:
+        strength = 1 + math.log2(w)
+        if a in nordic_idx and b in nordic_idx:
+            strength *= 1.35
+        elif a in nordic_idx or b in nordic_idx:
+            strength *= 0.55
+        layout_links.append((a, b, strength))
+    pos = force_layout(len(shown), layout_links, iterations=500)
     xs, ys = [p[0] for p in pos], [p[1] for p in pos]
     top = HEADER_H + 30
     sx = (WIDTH - 2 * PAD - 60) / ((max(xs) - min(xs)) or 1)
@@ -383,25 +460,38 @@ def authorship_svg(people: list[dict], edges: list[dict], min_datasets: int) -> 
     scale = min(sx, sy)
     ox = (WIDTH - scale * (max(xs) - min(xs))) / 2 - scale * min(xs)
     oy = top + (HEIGHT - top - PAD - scale * (max(ys) - min(ys))) / 2 - scale * min(ys)
-    radius = [2.2 + 1.3 * math.sqrt(int(p["datasets"])) for p in shown]
+    radius = []
+    for p in shown:
+        base = 2.2 + 1.3 * math.sqrt(int(p["datasets"]))
+        radius.append(base * (0.72 if p["plot_group"] == "other" else 1.0))
     xy = separate([[ox + scale * x, oy + scale * y] for x, y in pos], radius,
-                  (PAD, top, WIDTH - PAD, HEIGHT - PAD))
+                  (PAD, top, WIDTH - PAD, HEIGHT - PAD), gap=3.0)
 
-    n_cross = sum(shown[a]["group"] != shown[b]["group"] for a, b, _ in links)
+    n_nordic = sum(p["plot_group"] != "other" for p in shown)
+    n_other = len(shown) - n_nordic
+    n_cross = sum(
+        shown[a]["plot_group"] != "other" and shown[b]["plot_group"] != "other"
+        and shown[a]["plot_group"] != shown[b]["plot_group"]
+        for a, b, _ in links
+    )
+    n_bridge = sum((a in nordic_idx) ^ (b in nordic_idx) for a, b, _ in links)
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
-        f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="Authorship network of curated PRIDE datasets">',
+        f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="Nordic-focused PRIDE authorship network">',
         f"<style>{STYLE}</style>",
         f'<rect class="bg" width="{WIDTH}" height="{HEIGHT}" rx="6"/>',
         '<text class="title" x="12" y="22">Who publishes Nordic proteomics — PRIDE authorship network</text>',
-        f'<text class="sub" x="12" y="40">{len(shown)} people on ≥ {min_datasets} curated datasets · '
-        f'{len(links)} links = sharing ≥ 2 datasets ({n_cross} cross a country, drawn dark) · '
-        f'node area ~ datasets · ring = lab PI</text>',
+        f'<text class="sub" x="12" y="40">{n_nordic} Nordic people on ≥ {min_datasets} curated datasets'
+        + (f' · {n_other} linked others (≥ {min_datasets_other} datasets, top {max_other})' if n_other else '')
+        + f' · {len(links)} links ({n_cross} cross Nordic borders'
+        + (f', {n_bridge} to outside' if n_bridge else '')
+        + ') · node area ~ datasets · ring = lab PI</text>',
         f'<text class="sub" x="12" y="56">People = PRIDE submitters, lab PIs and publication authors, '
-        f'matched on surname + initials. Colour = country holding most of their datasets.</text>',
+        f'matched on surname + initials. Colour = Nordic country holding most of their datasets; '
+        f'muted nodes are non-Nordic co-authors.</text>',
     ]
     x = 12
-    present = {p["group"] for p in shown}
+    present = {p["plot_group"] for p in shown}
     for key, label, colour in (g for g in GROUPS if g[0] in present):
         out.append(f'<circle cx="{x + 6}" cy="{HEADER_H + 10}" r="6" fill="{colour}"/>')
         out.append(f'<text class="legend" x="{x + 17}" y="{HEADER_H + 14}">{label}</text>')
@@ -409,28 +499,51 @@ def authorship_svg(people: list[dict], edges: list[dict], min_datasets: int) -> 
     out.append(f'<circle class="ring" cx="{x + 6}" cy="{HEADER_H + 10}" r="5.5" fill="none"/>')
     out.append(f'<text class="legend" x="{x + 17}" y="{HEADER_H + 14}">lab PI on ≥ 1 dataset</text>')
 
-    for a, b, w in sorted(links, key=lambda l: (shown[l[0]]["group"] != shown[l[1]]["group"], l[2])):
-        cross = " cross" if shown[a]["group"] != shown[b]["group"] else ""
+    # Draw bridges first (faint), then Nordic edges, then cross-Nordic on top.
+    def edge_rank(link: tuple[int, int, int]) -> tuple[int, int]:
+        a, b, w = link
+        bridge = (a in nordic_idx) ^ (b in nordic_idx)
+        cross = (not bridge) and shown[a]["plot_group"] != shown[b]["plot_group"]
+        return (0 if bridge else 2 if cross else 1, w)
+
+    for a, b, w in sorted(links, key=edge_rank):
+        bridge = (a in nordic_idx) ^ (b in nordic_idx)
+        cross = (not bridge) and shown[a]["plot_group"] != shown[b]["plot_group"]
+        kind = " bridge" if bridge else (" cross" if cross else "")
+        width = (0.35 + 0.35 * math.log2(w)) if bridge else (0.55 + 0.65 * math.log2(w))
         (x1, y1), (x2, y2) = xy[a], xy[b]
-        out.append(f'<line class="edge{cross}" x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
-                   f'stroke-width="{0.5 + 0.6 * math.log2(w):.2f}"/>')
+        out.append(f'<line class="edge{kind}" x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
+                   f'stroke-width="{width:.2f}"/>')
 
     for i in sorted(range(len(shown)), key=lambda i: radius[i]):
         p = shown[i]
         x, y = xy[i]
+        other = " other" if p["plot_group"] == "other" else ""
         pi = " pi" if int(p["lab_pi"]) else ""
-        where = f'{p["city"].title()}, {p["group"].replace("_", " ").title()}' if p["city"] else ""
+        home = p["home_group"].replace("_", " ").title()
+        where = f'{p["city"].title()}, {home}' if p["city"] else home
         tip = (f'{p["name"]} — {p["datasets"]} datasets ({p["lab_pi"]} as lab PI) · {where}'
                + (f' · {p["affiliation"][:90]}' if p["affiliation"] else ""))
-        out.append(f'<circle class="node{pi}" cx="{x:.1f}" cy="{y:.1f}" r="{radius[i]:.1f}" '
-                   f'fill="{COLOUR.get(p["group"], "#8a8983")}"><title>{escape(tip)}</title></circle>')
+        out.append(f'<circle class="node{other}{pi}" cx="{x:.1f}" cy="{y:.1f}" r="{radius[i]:.1f}" '
+                   f'fill="{COLOUR.get(p["plot_group"], COLOUR["other"])}"><title>{escape(tip)}</title></circle>')
 
     placed: list[tuple[float, float, float, float]] = []
     discs = [(x, y, r) for (x, y), r in zip(xy, radius)]
-    by_size = sorted(range(len(shown)), key=lambda i: -int(shown[i]["datasets"]))
-    # every separate cluster gets its most-published person named, then the overall top
-    comp_top = [max(c, key=lambda i: int(shown[i]["datasets"])) for c in components(len(shown), links) if len(c) >= 3]
-    for i in dict.fromkeys([*sorted(comp_top, key=by_size.index), *by_size[:LABEL_TOP]]):
+    # Labels only on Nordic nodes — others stay anonymous to keep the board readable.
+    nordic_nodes = [i for i in range(len(shown)) if shown[i]["plot_group"] != "other"]
+    by_size = sorted(nordic_nodes, key=lambda i: -int(shown[i]["datasets"]))
+    size_rank = {i: r for r, i in enumerate(by_size)}
+    nordic_links = [(a, b, w) for a, b, w in links if a in nordic_idx and b in nordic_idx]
+    comp_top = [
+        max((i for i in c if i in nordic_idx), key=lambda i: int(shown[i]["datasets"]), default=None)
+        for c in components(len(shown), nordic_links) if sum(i in nordic_idx for i in c) >= 3
+    ]
+    comp_top = [i for i in comp_top if i is not None]
+    label_candidates = list(dict.fromkeys([
+        *sorted(comp_top, key=lambda i: size_rank.get(i, 10**9)),
+        *by_size,
+    ]))[:LABEL_TOP]
+    for i in label_candidates:
         name = shown[i]["name"]
         x, y = xy[i]
         w, h = 6.2 * len(name), 12
@@ -454,7 +567,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plot-only", action="store_true", help="redraw the SVG from tables/, no records needed")
     ap.add_argument("--refresh", action="store_true", help="re-download every PRIDE record")
-    ap.add_argument("--min-datasets", type=int, default=7, help="plot people on at least this many datasets")
+    ap.add_argument("--min-datasets", type=int, default=7,
+                    help="Nordic people need at least this many curated datasets (default: 7)")
+    ap.add_argument("--min-datasets-other", type=int, default=25,
+                    help="non-Nordic collaborators need at least this many (default: 25)")
+    ap.add_argument("--max-other", type=int, default=40,
+                    help="cap on non-Nordic nodes, ranked by shared Nordic datasets (0 = Nordic-only)")
     args = ap.parse_args()
 
     if not args.plot_only:
@@ -466,7 +584,12 @@ def main() -> None:
         print(f"{len(people)} people, {len(edges)} co-author pairs -> "
               f"{PEOPLE_TSV.relative_to(ROOT)}, {EDGES_TSV.relative_to(ROOT)}")
     PLOT.parent.mkdir(parents=True, exist_ok=True)
-    PLOT.write_text(authorship_svg(*read_tables(), args.min_datasets))
+    PLOT.write_text(authorship_svg(
+        *read_tables(),
+        args.min_datasets,
+        min_datasets_other=args.min_datasets_other,
+        max_other=args.max_other,
+    ))
     print(f"wrote {PLOT.relative_to(ROOT)}")
 
 
