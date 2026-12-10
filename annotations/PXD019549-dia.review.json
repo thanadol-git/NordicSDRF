@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD019549-dia.sdrf.tsv",
+  "artifact_sha256": "693003286a00e354eaedfd94c7139daadc0d270f6e1da30712e65df1ba362fec",
+  "verdict": "PASS",
+  "summary": "Independent adversarial review of the 30-run SWATH SDRF for PXD019549 found no blocker or important issues. Validation is clean for all five declared templates, every controlled term resolves, all 38 PRIDE RAW files are accounted for across the DIA (30) and DDA (8) SDRFs with no overlap, and sample, design and technical values trace to the PLoS One paper and PRIDE record. Five minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh hook agent without producer transcript; used only the request, SDRF, evidence manifest, local evidence files, producer validation log (as untrusted), spec at sdrf-skills dcb2a41, and live PRIDE/OLS queries"
+  },
+  "evidence_manifest": "annotations/PXD019549-dia.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Templates declared: ms-proteomics v1.1.0, human v1.1.0, dia-acquisition v1.1.0, clinical-metadata v1.0.0, oncology-metadata v1.0.0, which match the latest versions in templates.yaml (oncology extends clinical; dia extends ms-proteomics). Required human columns (age, sex, disease) and the dia-acquisition method column are present. The acquisition method is the bare allowed value 'Data-independent acquisition'. ms2 scan range matches the {number}m/z-{number}m/z pattern. sdrf-tools structure OK. 30 rows with unique source name, assay name and data file values."},
+    "ontology_integrity": {"status": "pass", "evidence": "Resolved on OLS4, none obsolete: UBERON:0001069 head of pancreas, UBERON:0001264 pancreas, MONDO:0005184 pancreatic ductal adenocarcinoma, PATO:0000461 normal, HANCESTRO:0010 African ancestry, MS:1002533 TripleTOF 6600, MS:1000422 beam-type collision-induced dissociation, MS:1001251 Trypsin, PRIDE:0000447 SWATH MS, PRIDE:0000608 DTT, PRIDE:0000599 IAA, UNIMOD:4 Carbamidomethyl, UNIMOD:1 Acetyl. 'treatment naive' is an allowed fixed value of clinical-metadata. sdrf-tools check: 14/14 verified, 0 hallucinated, 0 label mismatches."},
+    "source_evidence": {"status": "pass", "evidence": "Checked against the PRIDE v3 record (live and local), the manuscript text (PMC7553299; title matches PXD019549) and S1 Table. Supported claims: 15 treatment-naive patients of African ancestry; one tumour core from the head of the pancreas and one adjacent normal >2 cm away (30 samples), frozen tissue; DTT 10 mM, IAA 40 mM, trypsin; AB Sciex 6600 TripleTOF; one SWATH injection per sample; precursor m/z 400-900 in 100 variable windows; fragments m/z 100-1800; fixed CAM C and variable N-terminal acetylation. PRIDE instrument and experiment type (SWATH MS) agree. sdrf-tools reconcile reports agreement with the deposit record."},
+    "file_mapping": {"status": "pass", "evidence": "Live PRIDE files/all (projectAccessions = PXD019549) lists 38 RAW .wiff files and 1 SEARCH file (PDAC_DDA_Pool.group). DIA SDRF: 30 unique PDAC_BlockA_{1..15}{T,N}.wiff. DDA SDRF: 8 PDAC_DDA_{Tumour,Normal}_Pool_BlockA_{1..4}.wiff. No file is missing, extra or in both SDRFs."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed: 15 individuals x 2 tissue states = 30 runs, 15 per disease factor level (matches the paper's paired tumour/adjacent-normal design and the convert-openms condition count). Technical replicate 1 and fraction 1 throughout (single injection, no fractionation), label free. Individual PDAC<n> pairs T and N files by shared n, as the deposit naming shows."},
+    "omission_safety": {"status": "pass", "evidence": "No value asserts more than its source. Age, sex and stage are left 'not available' rather than imported from S1 Table, whose patient numbering is not explicitly linked to the raw-file numbering. Isolation window width is 'not available' because the windows are variable. Mass tolerances are omitted, not invented. The paper does not report pooling or cell type for the SWATH samples, and the SDRF claims neither. The omissions that remain are listed as minor findings."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata -t oncology-metadata: 'Everything seems to be fine', exit 0. sdrf-tools check exit 0 (CLEAN). sdrf-tools score 96/100, exit 0. sdrf-tools structure exit 0. sdrf-tools reconcile exit 0. sdrf-tools schema-check on the evidence manifest: valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[spiked compound] rows 1-30; manifest claim 3",
+      "message": "The SWATH runs are annotated 'not available' for spiked compound, and the manifest says a spike in the SWATH samples is not documented. Methods say the iRT peptides were used to align retention times across the whole dataset, which implies Biognosys iRT standards were present in the SWATH runs.",
+      "evidence": "manuscript.txt line 68: 'The iRT peptides were used to align retention times across the dataset using the score to run regression' (SWATH data analysis paragraph).",
+      "correction": "Either annotate the Biognosys iRT kit (CT=mixture-style spiked compound) after confirming it is in the SWATH runs, or keep 'not available' and correct the manifest rationale to say that the iRT alignment implies a spike."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[age], characteristics[sex] rows 1-30; no disease staging or tumor stage column",
+      "message": "S1 Table gives per-patient sex, age, stage and TNM for patients 1-15, but the SDRF uses 'not available' because no source links S1 patient n to raw-file n. This is conservative and acceptable. The same file-number identity is already relied on to pair T and N runs.",
+      "evidence": "S1_Table_demographics.txt; manifest limitations[2]. The 7 F / 8 M split matches the paper's 46.7% / 53.3%.",
+      "correction": "Populate these columns only if the submitters confirm that S1 numbering equals file numbering; otherwise leave them as they are."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "comment[sdrf template] NT=oncology-metadata;VV=v1.0.0",
+      "message": "oncology-metadata is declared, but none of its specific columns are populated (tumor stage was removed). The declaration is valid and harmless, but it adds nothing over clinical-metadata.",
+      "evidence": "Header contains no oncology-metadata column; the template's columns are all optional.",
+      "correction": "Optional: drop the declaration, or keep it if staging columns will be added once the patient linkage is confirmed."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] (absent)",
+      "message": "Recommended tolerance columns are absent. The paper gives a 0.5 m/z fragment tolerance for Skyline library matching. The producer documented why these columns were omitted.",
+      "evidence": "sdrf-tools score completeness 87/100; manuscript line 68.",
+      "correction": "Optional: add comment[fragment mass tolerance] 0.5 Da, citing the Skyline matching setting, or keep the documented omission."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[organism part] rows 1-30",
+      "message": "Organism part covaries perfectly with the disease factor: tumour rows are 'head of pancreas' and normal rows 'pancreas'. This follows the paper, which gives the head location only for the tumour core. Downstream users should not treat organism part as an independent covariate.",
+      "evidence": "manuscript line 57: tumour core from the head of the pancreas; adjacent normal >2 cm away, with no sub-region given.",
+      "correction": "No change required. Keep 'pancreas' for normal unless a source gives its sub-region."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD024574.sdrf.tsv",
+  "artifact_sha256": "674344c9cc5788067394b6868bf808b82493c9f3937142f1c0d2eaa1debdc542",
+  "verdict": "PASS",
+  "summary": "Independent review of the 20-run PXD024574 SDRF (T. brucei BF n=11 / PF n=9 middle-down histone ETD, ms-proteomics v1.1.0) found no blocker or important issues. All raw files map 1:1, per-run enzyme assignments were re-verified from the deposited Mascot .dat files, and all controlled terms resolve. Four minor improvements are noted.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh hook-agent context; no producer transcript or reasoning read. Inputs limited to the original request, SDRF, evidence manifest and local evidence, producer validation log (treated as untrusted), spec at sdrf-skills dcb2a41, and independently refetched PRIDE/FTP data under scratchpad/PXD024574/review/."
+  },
+  "evidence_manifest": "annotations/PXD024574.evidence.json",
+  "confidence": 0.9,
+  "coverage": {"deposited_runs": 20, "annotated_runs": 20, "matched_runs": 20, "fraction": 1.0, "missing": [], "invented": []},
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Active templates derived independently: organism is a protist, so invertebrates/vertebrates/plants/human do not apply; ms-proteomics v1.1.0 (usable_alone, latest released) is correct and matches comment[sdrf template] NT=ms-proteomics;VV=v1.1.0. All required/recommended columns of base 1.1.0, sample-metadata 1.0.0 and ms-proteomics 1.1.0 are present; 20 rows x 34 columns, no ragged rows, no duplicate data files; custom columns (developmental stage, strain or breed, cellular component) are allowed under README 'Extending Templates'. Structured values use NT-first key order; ms1 scan range matches the {n}m/z-{n}m/z pattern."},
+    "ontology_integrity": {"status": "pass", "evidence": "OLS4: NCBITaxon:5702 Trypanosoma brucei brucei; MS:1002417 Orbitrap Fusion ETD; MS:1000598 electron transfer dissociation; PRIDE:0000627 Data-dependent acquisition; MS:1001917 glutamyl endopeptidase (syn. Glu-C); MS:1001304 Asp-N; GO:0000785 chromatin - all current, non-obsolete, labels match. UNIMOD 1/34/36/37/35/21 = Acetyl/Methyl/Dimethyl/Trimethyl/Oxidation/Phospho (sdrf-tools check: 17/17 verified, 0 hallucinated, 0 swaps). 'whole organism' is an allowed material type value. Developmental-stage labels match BTO:0000134 'bloodstream form' and BTO:0001122 'procyclic form' exactly."},
+    "source_evidence": {"status": "pass", "evidence": "Paper (Maree et al. NAR 2022, PMID 36095123, matches PRIDE reference): BF n=11 and PF n=9 core-histone samples; 'BF T. brucei brucei 427 SmoxB4' in rats and 'PF T. brucei 427' in SDM-79; acid extraction from chromatin pellet; Glu-C or Asp-N; Orbitrap Fusion ETD, top-6 ETD DDA, m/z 400-750; Mascot 1.05 Da / 0.015 Da and the listed dynamic mods. Independently range-read Mascot .dat headers from http://ftp.pride.ebi.ac.uk/pride/data/archive/2022/08/PXD024574 for FUS04873_PF_2 (CLE=Asp-N_D), FUS04872_PF_1, FUS05786_PF_5, FUS06088_BF_12 (CLE=GluC_onlyE), all TOL=1.05 Da, ITOL=0.015 Da, MODS empty, identical IT_MODS - consistent with the SDRF and with the producer's 20-file extract (only PF_2 and PF_4 are Asp-N). Raw method excerpt confirms ActivationType=ETD and Scan Range 400-750."},
+    "file_mapping": {"status": "pass", "evidence": "Refetched PRIDE v3 files/all (projectAccessions all PXD024574): 41 files = 20 RAW, 20 Mascot .dat, 1 FASTA. The 20 comment[data file] values equal the 20 RAW file names exactly (set equality, no duplicates, no non-raw files); assay names equal raw stems."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed: 11 bloodstream-form + 9 procyclic-form rows, matching paper n=11/n=9; one raw per sample, fraction 1, technical replicate 1, label free. factor value[developmental stage] equals characteristics[developmental stage] on every row; strain 427 SmoxB4 on all BF rows and 427 on all PF rows; biological replicate follows run-name numbers within each stage (BF skips 4, as deposited). convert-openms per producer log yields 2 conditions, 9/11 files."},
+    "omission_safety": {"status": "pass", "evidence": "Every value traced to PRIDE, the paper, per-run .dat parameters, or the raw method; no per-sample value inferred from cohort summaries beyond the stage/strain assignment that the paper states per stage. Organism refined from PRIDE NEWT:5691 to subspecies 5702 is supported by the paper ('T. brucei brucei 427'). No reduction/alkylation, fractionation, or quantification columns asserted without evidence. Omissions noted as minor findings only."},
+    "deterministic_validation": {"status": "pass", "evidence": "Run by reviewer: parse_sdrf validate-sdrf -s annotations/PXD024574.sdrf.tsv -t ms-proteomics -> 'Everything seems to be fine. Well done.' exit 0; sdrf-tools check -> CLEAN exit 0; sdrf-tools score -> 100/100 exit 0; sdrf-tools structure -> OK exit 0; sdrf-tools reconcile against refetched PRIDE record -> all values agree exit 0; sdrf-tools schema-check on the evidence manifest -> valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "specificity",
+      "location": "characteristics[cell type], rows 1-20",
+      "message": "Cell type is 'not applicable' although BTO, an allowed ontology for this column, has exact terms for these trypanosome forms.",
+      "evidence": "OLS4 exact match: BTO:0000134 'bloodstream form', BTO:0001122 'procyclic form'; sample-metadata cell type validator accepts cl/bto/clo.",
+      "correction": "Optionally set cell type to 'bloodstream form' / 'procyclic form' (BTO) per row, matching the developmental stage column."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[developmental stage] and factor value[developmental stage], rows 1-20",
+      "message": "Values are free text whose exact ontology match is BTO, not EFO as the developmental-stage guidance names.",
+      "evidence": "OLS4 exact search returns only BTO:0000134 and BTO:0001122; SAMPLE-GUIDELINES developmental stage lists EFO.",
+      "correction": "Keep the labels, or record the BTO accessions in the evidence manifest so the source ontology is explicit."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[cleavage agent details] rows 2 and 4; characteristics[strain or breed] rows 1-20",
+      "message": "Life-cycle stage is fully confounded with strain/culture system (BF 427 SmoxB4 grown in rats vs PF 427 in SDM-79), and Asp-N digests occur only in PF (2 of 9 PF runs).",
+      "evidence": "Paper Methods; per-run Mascot .dat CLE values.",
+      "correction": "No SDRF change required; optionally note the confounding in the manifest limitations so downstream BF-vs-PF comparisons account for it."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "file (evidence manifest, source 'raw')",
+      "message": "Instrument-method evidence (ETD, 400-750 m/z) was extracted from one raw file (FUS05755_BF_1) only.",
+      "evidence": "annotations/evidence/PXD024574/BF_1.method.txt; the paper's Methods state the same settings for all runs.",
+      "correction": "Optionally spot-check one PF raw method to confirm scan range across both batches (FUS0487x vs FUS057xx/FUS060xx)."
+    }
+  ]
+}

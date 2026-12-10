@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD029877-plasma.sdrf.tsv",
+  "artifact_sha256": "b70f43af165cf2ad5e0508dad573848eef1495e5c0993d8a20291666b1b2169a",
+  "verdict": "PASS",
+  "summary": "Independent review of the PXD029877 plasma SDRF (127 SWATH runs: 54 GBC, 73 BBP) found no blocker or important issues. Official validation with all five declared templates exits 0 (only NCIT warnings on verbatim TNM strings); every per-row value re-derived from the paper and an independently extracted Table S5; all 173 deposited .wiff files are covered exactly once across the plasma and tissue SDRFs. Three minor findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh hook-agent reviewer without the producer transcript; used only the SDRF, evidence manifest, producer validation log, spec, live PRIDE API, Europe PMC supplementaryFiles and OLS; scratch under scratchpad/PXD029877/review-plasma2/"
+  },
+  "evidence_manifest": "annotations/PXD029877-plasma.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Templates re-derived from templates.yaml: ms-proteomics 1.1.0, human 1.1.0, dia-acquisition 1.1.0, clinical-metadata 1.0.0, oncology-metadata 1.0.0 (all latest released, matching the comment[sdrf template] declarations). All required columns present; 44 columns x 128 lines, no ragged rows, no CR, no leading/trailing whitespace; repeated headers are only the allowed comment[sdrf template], comment[cleavage agent details], comment[modification parameters]. Acquisition method is the bare 'Data-independent acquisition' accepted by dia-acquisition; ms1/ms2 scan range follow {number}m/z-{number}m/z; sdrf-tools structure OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4: gallbladder carcinoma MONDO:0003220, biliary tract disorder MONDO:0004868, cholelithiasis MONDO:0012672 (synonym gallstones), blood plasma UBERON:0001969/BTO:0000131, African ancestry HANCESTRO:0010, adult EFO:0001272, Data-independent acquisition PRIDE:0000450, SWATH MS PRIDE:0000447, TripleTOF 6600 MS:1002533, beam-type CID MS:1000422, Trypsin MS:1001251, Lys-C MS:1001309, DTT PRIDE:0000608, IAA PRIDE:0000599 - all labels exact, none obsolete. UNIMOD:4/1/35 verified by sdrf-tools check (18/18 terms verified, 0 hallucinated). Tumor stage TNM strings are free-text TNM per the oncology template guidance (warning-level NCIT check only)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Paper (PMC9976386) Methods: 54 GBC + 73 BBP plasma patients; BBP inclusion >18 y with GD or cholecystitis; GBC inclusion same as tissue cohort (>18 y, African ancestry); HILIC on all plasma, DTT/IAA, trypsin + Lys-C; Evosep One + AB Sciex 6600 TripleTOF; SWATH precursor m/z 400-900, fragments 100-1800, 60 variable windows; Spectronaut fixed Carbamidomethyl, variable N-term acetyl and M oxidation. Table S5 re-extracted independently from Europe PMC 12014_2023_9399_MOESM8_ESM.docx: identical to the producer's gbc_plasma_tnm_gallstone.txt; all 54 GBC rows' tumor stage and pre-existing condition match it (0 mismatches). Unknown counts (21 TNM, 14 gallstone) agree with the paper's 38.89% / 25.9%. Age/sex only as group summaries (Table S4), correctly 'not available'. PRIDE metadata lists TripleTOF 5600 but the PRIDE protocol text and the paper both state 6600; a range-read of GBC_10.wiff shows a 61-experiment SWATH method '20210621_60SPD_60VW.dam' (1 TOF MS + 60 windows) consistent with the paper."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Live PRIDE v3 files/all for PXD029877 (projectAccessions asserted = PXD029877): 348 files = 173 .wiff + 173 .wiff.scan + 2 Spectronaut .sne. Plasma SDRF lists 127 unique .wiff (GBC_1-56 minus 41, 54; BBP 73 numbered with gaps), tissue SDRF 46; union equals the 173 deposited .wiff exactly, no duplicates, no invented names. Each .wiff.scan has its .wiff; .sne are analysis outputs."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "127 rows = 127 patients, one injection each: biological replicate 1, technical replicate 1, fraction 1, label free. factor value[disease] equals characteristics[disease] on every row: 54 gallbladder carcinoma / 73 biliary tract disorder, matching paper and Table S4 (n=54/n=73). source name = individual = plasma_<run>, unique. BBP rows tumor stage 'not applicable'. GBC patient numbering (41 and 54 absent) matches the run numbering, so the Table S5 join is one-to-one. convert-openms (producer log) yields 2 conditions, 73/54 files."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No per-sample value is inferred from cohort summaries: age, sex, histologic subtype left out/not available; BBP ancestry 'not available' because BBP criteria do not state ancestry; 'adult' backed by explicit >18 inclusion for both groups; Lys-C explicitly in the plasma HILIC protocol. No column asserts more than its source. Beam-type CID is the standard dissociation on a TripleTOF (instrument-implied). Unannotated DDA library runs are confirmed not deposited (only SWATH .wiff in PRIDE)."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run by reviewer: parse_sdrf validate-sdrf -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata -t oncology-metadata -> exit 0, 'only warnings' (13 NCIT warnings, all characteristics[tumor stage] TNM strings). sdrf-tools check -> CLEAN, 18/18 verified, exit 0. sdrf-tools score -> 97/100, exit 0 (missing recommended precursor/fragment mass tolerance). sdrf-tools structure -> OK, exit 0."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "semantics",
+      "location": "characteristics[pre-existing condition], 26 GBC rows with Table S5 gallstone history 'No' (e.g. GBC_1, GBC_8, GBC_9, GBC_12)",
+      "message": "A recorded absence of gallstone history is encoded as 'not applicable', which reads as 'the attribute does not apply to this patient' rather than 'gallstones absent'; other comorbidities are simply unknown. Correction criterion: either keep it and state the Yes/No/Unknown mapping in the annotation notes, or use 'not available' (no comorbidity data) and record the gallstone-negative status in a free-text column such as characteristics[clinical history].",
+      "evidence": "Table S5 (MOESM8): 26 'No', 14 'Yes', 14 'Unknown'; TERMS.tsv defines pre-existing condition as 'Pre-existing medical conditions or comorbidities'."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file-level: comment[precursor mass tolerance], comment[fragment mass tolerance]",
+      "message": "Recommended ms-proteomics columns are absent. Acceptable because the paper gives no tolerances (Spectronaut default dynamic); convert-openms then assumes 10/20 ppm. Correction criterion: optional - add them with 'not available' only if downstream tooling tolerates it, otherwise leave as is with the limitation documented.",
+      "evidence": "sdrf-tools score completeness 91/100 lists both columns; paper Methods (Spectronaut v16 Pulsar) give no tolerance values; producer limitation acknowledges this."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[instrument] all rows",
+      "message": "TripleTOF 6600 contradicts the PRIDE project instrument field (TripleTOF 5600). The SDRF value is correct per the paper and the PRIDE protocol text; the raw-file header does not carry an explicit model string, so the manifest's '6600USER' (an Analyst user/account string) is weak corroboration. Correction criterion: none needed in the SDRF; cite the paper and PRIDE sampleProcessingProtocol as the primary evidence.",
+      "evidence": "PRIDE v3 instruments = MS:1000932 TripleTOF 5600; sampleProcessingProtocol and paper Methods: 'AB Sciex 6600 TripleTOF'; GBC_10.wiff header strings: '6600USER', '20210621_60SPD_60VW.dam'."
+    }
+  ]
+}

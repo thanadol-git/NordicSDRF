@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD046266.sdrf.tsv",
+  "artifact_sha256": "dd0eb2fb14f25af28efd0dd95a7071bf537f4bbcda698af098fd16fb1c9c5293",
+  "verdict": "PASS",
+  "summary": "Independent round-3 review of the 40-row PXD046266 SDRF (barley seed metaproteome: 4 storage times x 2 grain nitrogen classes x 5 SDS-PAGE gel bands). Official validation passes for ms-proteomics + metaproteomics, all controlled terms resolve, all 40 RAW .wiff files map 1:1, and the design and search parameters are confirmed against PRIDE, the paper and two re-downloaded ProteinPilot reports. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh hook-agent context with no producer transcript; the earlier review.json was ignored and overwritten; the submitter's barley_SDRF.sdrf.tsv.txt was not consulted; only PXD046266-scoped files were read (scratchpad/PXD046266/review3)."
+  },
+  "evidence_manifest": "annotations/PXD046266.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "40 data rows x 39 columns, uniform row width. Templates derived independently: technology ms-proteomics 1.1.0 plus sample-layer metaproteomics 1.0.0 (plants is mutually exclusive with metaproteomics; no plant-host child template exists). Both are declared in comment[sdrf template] at released versions, and comment[sdrf version] is v1.1.0. The required metaproteomics columns (sample name, environmental medium) and the recommended ones (project name, geographic location) are present. Factor values duplicate characteristics[nitrogen content]/[sampling time]. sdrf-tools structure is OK. Custom characteristics (nitrogen content, host subspecific genetic lineage in MIxS rank:name form, host organism) are well-formed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Resolved in OLS4 (exact label, none obsolete): NCBITaxon:1335591 seed metagenome; BTO:0001226/PO:0009010 seed; ENVO:01001121 plant matter; GAZ:00002817 Western Cape Province; NCBITaxon:4513 Hordeum vulgare; PRIDE:0000568 SDS PAGE (ancestor PRIDE:0000550 Fractionation method); PRIDE:0000627 DDA; MS:1000932 TripleTOF 5600; MS:1000422 beam-type CID; PRIDE:0000608 DTT; PRIDE:0000599 IAA; MS:1001251 Trypsin; MS:1002038 label free sample; UNIMOD:4 Carbamidomethyl. sdrf-tools check: 10/10 verified, CLEAN. The score tool's binomial-nomenclature note on 'seed metagenome' is expected for an NCBITaxon metagenome taxon."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE record (pride.json, matching the live API) and Methods (PMC13458027) support: cultivar Kadie; Western Cape Province; harvest/3/6/9 months; high (>1.5%) vs low (<1.5%) grain N; microbial filter-retentate extraction; 12% SDS-PAGE with five bands per sample; 10 mM DTT, 55 mM IAA, trypsin; TripleTOF 5600 DDA with MS1 m/z 400-1500 and MS2 m/z 100-1800. Kalonji_HHN__FDR.xlsx and Kalonji_T3LN__FDR.xlsx were re-downloaded from PRIDE FTP. Each searches exactly five band files (Kalonji_Sample2_1-5, Kalonji_Sample7_1-5) with MS tolerance 0.05 Da, MS/MS 0.1 Da, Trypsin, Iodoacetamide, TripleTOF 5600, Gel-based ID, matching the SDRF and proteinpilot_parameters.txt."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "The live PRIDE files/all listing (102 files, projectAccessions = PXD046266) has 80 RAW files: 40 .wiff plus 40 .wiff.scan companions. The 40 comment[data file] values equal the 40 .wiff names exactly, with no duplicates, no unmatched entries and no non-raw files. The .wiff.scan files are vendor companions of each .wiff and correctly get no rows."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 8 source names = 4 sampling times x 2 nitrogen classes. Each has 5 assays with fraction identifier 1-5 (one per gel band), giving 40 rows and 5 files per condition (convert-openms). Sample codes H/T1/T2/T3 x HN/LN match the paper's sample-code legend. Biological replicate 1 is consistent with PRIDE ('Two subsets ... from each interval') and with one FDR report per group. The paper's 3 field replicates per group apply to the amplicon sequencing. Technical replicate 1, label-free. Time and nitrogen are fully crossed with no confounder beyond the n=1 design."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every value traces to PRIDE, the paper or the ProteinPilot reports. No unsupported specificity: modifications are limited to the declared fixed Cys alkylation, organism is the metagenome taxon with barley as host, and no per-sample age, date or storage values were invented. One optional but available linkage was omitted (comment[metagenome accession]), and the manifest misstates the reason; this is recorded as a minor finding."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer-run: 'parse_sdrf validate-sdrf -s annotations/PXD046266.sdrf.tsv -t ms-proteomics -t metaproteomics' -> 'Everything seems to be fine. Well done.' exit 0; 'sdrf-tools check' CLEAN exit 0; 'sdrf-tools score' 92/100 exit 0; 'sdrf-tools structure' OK exit 0; 'sdrf-tools schema-check' on the evidence manifest valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "file-level: comment[metagenome accession] (absent); evidence.json limitations[3]",
+      "message": "A 1:1 matched metagenome run exists for every proteome sample, but the SDRF omits the optional comment[metagenome accession]. The manifest wrongly says SRP479463 has 3 replicates per group. Correction: add comment[metagenome accession] per source name (HHN SRR27317622, HLN SRR27317623, T1HN SRR27317620, T1LN SRR27317621, T2HN SRR27317618, T2LN SRR27317619, T3HN SRR27317616, T3LN SRR27317617), or at least correct the limitation text.",
+      "evidence": "ENA filereport for SRP479463 lists exactly 8 WGS runs whose experiment titles are 'Illumina NovaSeq 6000 sequencing: <HHN|HLN|T1HN|T1LN|T2HN|T2LN|T3HN|T3LN>'. The paper also refers to metagenomic profiles 'across the eight samples'. The 3-replicate design applies to the amplicon data."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[dissociation method] rows 1-40; evidence.json claim 5",
+      "message": "Beam-type CID is inferred from the instrument class: no cited source states the fragmentation mode, yet the manifest cites paper/pride/pp for it. Correction: record the claim as instrument-derived (TripleTOF q2 collision cell) in the manifest. The value itself is acceptable.",
+      "evidence": "Neither the paper Methods, the PRIDE protocols nor the ProteinPilot parameter block names a dissociation method."
+    }
+  ]
+}
