@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD036636.sdrf.tsv",
+  "artifact_sha256": "113fbba0a2052d105bcd25fbff2d21993003490e528b652d1a10e1650fff4c9b",
+  "verdict": "PASS",
+  "summary": "Independent review (round 5) of the 12-row SH-SY5Y NRXN2-alpha transfection label-free DDA SDRF found no blocking or important issues. Templates, ontology terms, raw-file mapping, the 4x3 design and the instrument/search parameters were re-derived from PRIDE, the paper, Supplementary Data Sheet 2, the deposited mzid, Cellosaurus and two independently range-read raw headers. Only minor completeness improvements remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh hook-agent context dispatched by the caller; no producer transcript or reasoning read; previous review.json contents ignored and overwritten."
+  },
+  "evidence_manifest": "annotations/PXD036636.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived from templates.yaml: ms-proteomics 1.1.0 (technology), human 1.1.0 (sample), cell-lines 1.1.0 (experiment; requires technology), all at their released latest versions and declared as NT=...;VV=v1.1.0. All required columns of base/sample-metadata/ms-proteomics/human/cell-lines present (source name, assay name, technology type, technical replicate, data file, organism, organism part, biological replicate, disease, age, sex, cell line, cellosaurus accession, acquisition method, instrument, cleavage agent, label, fraction identifier). Value formats checked: age 4Y, sex female, collision energy '30 NCE', tolerances '10 ppm'/'0.02 Da', ms1 scan range '375m/z-1500m/z', modification key-value syntax. 12 rows, unique source/assay/data file, no duplicate rows; sdrf-tools structure reports column order consistent."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Resolved in OLS4 (all non-obsolete, labels match): PRIDE:0000627 Data-dependent acquisition; MS:1002416 Orbitrap Fusion; MS:1001251 Trypsin; MS:1000422 (beam-type CID, HCD synonym; standard NT=HCD usage); PRIDE:0000609 TCEP; PRIDE:0000605 MMTS; UNIMOD:39 Methylthio, UNIMOD:35 Oxidation, UNIMOD:7 Deamidated. Text values resolve exactly: neuroblastoma (MONDO:0005072/NCIT:C3270), bone marrow (UBERON:0002371), Dulbecco's Modified Eagle Medium (NCIT:C185409), transfection (EFO:0000726), Homo sapiens, CVCL_0019 SH-SY5Y. sdrf-tools check flagged 'Methylthio' as hallucinated; this is the known UNIMOD-resolution tool bug, refuted by OLS (UNIMOD:39 label Methylthio) and by the deposited mzid cvParam UNIMOD:39 Methylthio fixed on C."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Paper (PMC9748613) Methods: four groups NT/WT/MUT/EV, 'All treatments were performed in triplicate', Lipofectamine3000 transfection, SH-SY5Y in DMEM; plasmid paragraph: wild-type mouse NRXN2alpha-ECFP-N1, p.G849D mutant [p.G882D in mouse], empty pECFP-N1. Data Sheet 2: TCEP reduction, S-methyl methanethiosulfonate thiomethylation, on-bead trypsin 1:50. PRIDE data protocol: SequestHT, semi-tryptic 2 missed cleavages, 10 ppm / 0.02 Da, deamidation NQ + oxidation M dynamic, thiomethyl C static. Raw headers: reviewer independently range-read 20210730_KC_Mut2.raw and 20210730_KC_EV1.raw (in addition to producer's WT1/NT3): 'Orbitrap Fusion Method Summary', Scan Range 375-1500, ActivationType HCD, Collision Energy (%) 30, Data Dependent Mode; the SDRF correctly prefers raw over the paper's 350-1650 / 32.5%. Cellosaurus CVCL_0019: female, 4Y, neuroblastoma, derived from bone marrow metastasis."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Independent PRIDE v3 files/all fetch (projectAccessions = PXD036636): 36 files = 12 RAW + 12 mzid.gz + 12 MGF peak lists. The 12 RAW files (20210730_KC_{EV,Mut,NT,WT}{1,2,3}.raw) map one-to-one to the 12 comment[data file] values; no missing, duplicate, unmatched or non-raw entries."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 4 genotype conditions x 3 biological replicates = 12 single-shot label-free runs; technical replicate 1 and fraction 1 everywhere (no fractionation described). factor value[genotype] mirrors characteristics[genotype]; genetic modification = transfection for EV/WT/Mut and not applicable for NT, consistent with the design. File-name group/replicate tokens match source names and replicate numbers on every row. convert-openms (producer log) yields 4 conditions x 3 files."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every value traced to a cited source (paper, Data Sheet 2, PRIDE protocol, mzid, raw headers, Cellosaurus); cell type left 'not available' rather than inferred; no per-sample values inferred from cohort summaries. Mouse-plasmid origin and human/mouse residue numbering are both stated as in the paper. X!Tandem refinement mods (pyro-Glu, ammonia loss) and its 5 ppm/0.01 Da are reasonably excluded in favour of the primary SequestHT search and disclosed as limitations. Remaining omissions (ancestry, passage number) are recommended-only and listed as minor."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer ran: parse_sdrf validate-sdrf -s annotations/PXD036636.sdrf.tsv -t ms-proteomics -t human -t cell-lines -> 'Everything seems to be fine. Well done.' exit 0; sdrf-tools structure -> OK exit 0; sdrf-tools score -> 98/100 exit 0; sdrf-tools check -> exit 1 solely for UNIMOD:39 Methylthio (known tool bug; term verified directly in OLS, 12/13 others verified, 0 label mismatches)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file: characteristics[ancestry category] (absent; recommended in human 1.1.0)",
+      "message": "Recommended ancestry column is missing although Cellosaurus provides genome ancestry for SH-SY5Y.",
+      "evidence": "Cellosaurus CVCL_0019: 'Genome ancestry: ... European, North=69.09%; European, South=29.2%' (PubMed 30894373). Correction: add characteristics[ancestry category] with the HANCESTRO European term (or 'not available' if the annotator prefers not to infer from genomic ancestry)."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file: characteristics[passage number] (absent; recommended in cell-lines 1.1.0)",
+      "message": "Recommended passage number column is absent.",
+      "evidence": "Paper and Data Sheet 2 do not report passage number. Correction: add the column with 'not available' for all 12 rows."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "comment[modification parameters] 'NT=Methylthio;AC=UNIMOD:39;TA=C;MT=Fixed', rows 1-12",
+      "message": "sdrf-tools check reports Methylthio as hallucinated; this is a false positive of the known UNIMOD-resolution bug, not an SDRF error.",
+      "evidence": "OLS4 unimod UNIMOD:39 label 'Methylthio', not obsolete; deposited 20210730_KC_EV3.mzid SearchModification fixedMod=true massDelta 45.98772 residues C UNIMOD:39. No SDRF change needed; rerun check once the tool is fixed."
+    }
+  ]
+}

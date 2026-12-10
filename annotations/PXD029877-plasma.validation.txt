@@ -1,0 +1,69 @@
+##### Round 1 (2026-12-10T20:53:25Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD029877-plasma.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata
+Everything seems to be fine. Well done.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD029877-plasma.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD029877-plasma.sdrf.tsv --record scratchpad/PXD029877/evidence/pride.json --accession PXD029877
+PXD029877: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record's digest names Trypsin but not Lys-C; a Lys-C pre-digest is often left out of the record, so cite the paper or the search output
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD029877-plasma.sdrf.tsv -t2 (run in scratchpad/PXD029877-plasma/openms)
+PROCESSING: PXD029877-plasma.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (2): dict_keys(['biliary tract disorder', 'gallbladder carcinoma'])
+Files per condition: dict_values([73, 54])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 127 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 127 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 127 times.
+WARNING: "No sample number identifier" occurred 254 times.
+SUCCESS (WARNINGS=4): PXD029877-plasma.sdrf.tsv
+[exit 0]
+
+##### Round 2 (2026-12-10T21:02:24Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD029877-plasma.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata -t oncology-metadata
+WARNING: Term: T4N2M1 in column 'characteristics[tumor stage]', is not found in the given ontology list ncit
+WARNING: Term: T2aN1M1 in column 'characteristics[tumor stage]', is not found in the given ontology list ncit
+WARNING: Term: T1N0M0 in column 'characteristics[tumor stage]', is not found in the given ontology list ncit
+WARNING: Term: T3N0M0 in column 'characteristics[tumor stage]', is not found in the given ontology list ncit
+WARNING: Term: T3N1M1 in column 'characteristics[tumor stage]', is not found in the given ontology list ncit
+WARNING: Term: T2bN1M0 in column 'characteristics[tumor stage]', is not found in the given ontology list ncit
+WARNING: Term: T2bN1M1 in column 'characteristics[tumor stage]', is not found in the given ontology list ncit
+WARNING: Term: T1 in column 'characteristics[tumor stage]', is not found in the given ontology list ncit
+WARNING: Term: T2b in column 'characteristics[tumor stage]', is not found in the given ontology list ncit
+WARNING: Term: T4 in column 'characteristics[tumor stage]', is not found in the given ontology list ncit
+WARNING: Term: T3N1Mx in column 'characteristics[tumor stage]', is not found in the given ontology list ncit
+WARNING: Term: T4N2Mx in column 'characteristics[tumor stage]', is not found in the given ontology list ncit
+WARNING: Term: T4N2M0 in column 'characteristics[tumor stage]', is not found in the given ontology list ncit
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD029877-plasma.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD029877-plasma.sdrf.tsv --record scratchpad/PXD029877/evidence/pride.json --accession PXD029877
+PXD029877: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record's digest names Trypsin but not Lys-C; a Lys-C pre-digest is often left out of the record, so cite the paper or the search output
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD029877-plasma.sdrf.tsv -t2 (run in scratchpad/PXD029877-plasma/openms)
+PROCESSING: PXD029877-plasma.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[pre-existing condition]', 'characteristics[tumor stage]']
+Conditions (2): dict_keys(['biliary tract disorder', 'gallbladder carcinoma'])
+Files per condition: dict_values([73, 54])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 127 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 127 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 127 times.
+WARNING: "No sample number identifier" occurred 254 times.
+SUCCESS (WARNINGS=4): PXD029877-plasma.sdrf.tsv
+[exit 0]
+

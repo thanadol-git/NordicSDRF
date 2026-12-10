@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD068883.sdrf.tsv",
+  "artifact_sha256": "3989b219e0b43a6de1aaad0ed00f7c0e3efa47f4626fbed67be08ed6c5072c04",
+  "verdict": "PASS",
+  "summary": "Independent review of the 14-run label-free DDA SDRF for Armillaria sp. CMW4456 iron proteome/secretome (PXD068883) found no blocker or important issues. Design (3 bio reps x Mde/Mre/Sde/Sre + 2 single uninoculated medium controls), file mapping, instrument/acquisition settings and search parameters were re-derived from the PRIDE record, the PMC12973365 full text and a raw-file header range-read by the reviewer. Three minor findings are recorded.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh hook-agent context without producer transcript; inputs limited to the SDRF, evidence manifest, producer validation log, spec and freshly fetched PRIDE/OLS/raw data under scratchpad/PXD068883/review3"
+  },
+  "evidence_manifest": "annotations/PXD068883.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active template derived independently: ms-proteomics 1.1.0 (usable_alone, technology layer; extends sample-metadata 1.0.0 -> base 1.1.0); no fungal organism template exists. comment[sdrf template] NT=ms-proteomics;VV=v1.1.0 matches. 37 columns, 14 rows, unique source/assay names, no duplicate rows; sdrf-tools structure OK. Extra characteristics (strain or breed, growth condition) are defined in TERMS.tsv. Spec checkout on disk is submodule 03df7bc (sdrf-skills HEAD 0dac9ea), not exactly dcb2a41; templates.yaml lists ms-proteomics 1.1.0 / sample-metadata 1.0.0 only."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4 resolved every accession with exact label, not obsolete: NCBITaxon:366497 'Armillaria sp. CMW 4456', MS:1002416 Orbitrap Fusion, MS:1000422 (HCD synonym), MS:1001251 Trypsin, PRIDE:0000627 Data-dependent acquisition, PRIDE:0000609 TCEP, PRIDE:0000605 MMTS, UNIMOD:4/35/1/7/28 (Carbamidomethyl, Oxidation, Acetyl, Deamidated, Gln->pyro-Glu), BTO:0002233 culture fluid, BTO:0001436 mycelium, PRIDE:0000905 negative control, PRIDE:0001013 study sample. sdrf-tools check reported 'Gln->pyro-Glu' as hallucinated; this is a tool false positive (OLS exact search returns UNIMOD:28 'Gln->pyro-Glu'). Material type values are within the fixed list."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE v3 project re-fetched: organism NEWT:366497 Armillaria sp. cmw 4456, organism parts Culture fluid/Mycelium, instrument Orbitrap Fusion, label-free; protocols state TCEP reduction, S-methyl methanethiosulfonate thiomethylation, trypsin, MS1 375-1500, HCD 30%, MaxQuant 10 ppm/0.02 Da with Carbamidomethyl(C) fixed and Oxidation(M), Acetyl(Protein N-term), Deamidated(NQ), Gln->pyro-Glu variable. Paper Methods: strain CMW4456, PDP- vs PDP+ (100 uM FeCl3), three biological replicates per treatment, mycelia and supernatants harvested from the cultures; Fig.1 legend: Cde/Cre uninoculated media, n=1 each. Reviewer range-read 20220419_UP_Sre_2.raw (different file from producer's Mde_1): 'Orbitrap Fusion Method Summary', Scan Range 375-1500, ActivationType HCD, Collision Energy (%) 30, Data Dependent Mode = Cycle Time."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE files/all (71 files, all projectAccessions == PXD068883) has exactly 14 RAW files; the 14 comment[data file] values match them 1:1 with no duplicates. mzML (PEAK), FASTA and result files correctly excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: mycelium de/re x reps 1-3 (6), culture fluid secretome de/re x reps 1-3 (6), medium controls de/re (2) = 14 runs, 6 conditions with 3,3,3,3,1,1 files; matches paper n=3 per group and n=1 controls. Factors growth condition, organism part and sample type separate all groups; fraction 1 and technical replicate 1 consistent with single-shot runs; label free sample matches LFQ."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Each value traced to PRIDE, paper or raw header; no per-sample values inferred from cohort summaries (no age/sex/etc. added). 'not applicable' used for cell type, disease and for organism/strain/material type of medium-only controls rather than invented values. The MMTS-vs-Carbamidomethyl discrepancy is disclosed in the manifest limitations rather than silently resolved."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD068883.sdrf.tsv -t ms-proteomics: 'Everything seems to be fine. Well done.' exit 0. sdrf-tools structure exit 0. sdrf-tools reconcile against freshly fetched PRIDE record exit 0. sdrf-tools score 92/100 exit 0 (consistency note: organism 'not applicable' on controls). sdrf-tools check exit 1 solely for UNIMOD:28 'Gln->pyro-Glu', disproved via OLS4 (false positive). sdrf-tools schema-check on manifest: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[modification parameters] (Carbamidomethyl;UNIMOD:4;TA=C;MT=Fixed) vs comment[alkylation reagent] (MMTS), rows 1-14",
+      "message": "Wet-lab alkylation was MMTS (thiomethyl, UNIMOD:39 Methylthio, +45.99 Da) but the recorded fixed modification is Carbamidomethyl, as stated for the BGI MaxQuant search. Faithful to the reported search but misleading for reanalysis.",
+      "evidence": "Paper/PRIDE protocol: 'Cysteine residues were thiomethylated with 20 mM S-methylmethanethiosulfonate'; data processing: 'Fixed modification = Carbamidomethyl (C)'. PRIDE identifiedPTMs also lists MOD:00397 iodoacetamide derivatized residue.",
+      "correction": "Optional: keep as-is (disclosed in manifest limitations) or note the conflict for reusers; no change required for approval."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[material type] rows 9-14 (secretome, 'organism part')",
+      "message": "Culture supernatant (secretome) is extracellular conditioned medium rather than a part of the organism; 'organism part' is a loose fit within the fixed list.",
+      "evidence": "TERMS.tsv fixed values: tissue, cell, cell line, organism part, whole organism, synthetic; none describes conditioned medium exactly. Validator accepts the value.",
+      "correction": "Optional: keep, or use 'not applicable'; organism part 'culture fluid' already conveys the material."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "file (sdrf-tools check output)",
+      "message": "sdrf-tools check flags UNIMOD:28 'Gln->pyro-Glu' as hallucinated; this is a checker false positive, not an SDRF defect.",
+      "evidence": "OLS4 unimod terms?obo_id=UNIMOD:28 returns label 'Gln->pyro-Glu', not obsolete.",
+      "correction": "No SDRF change; report the false positive against sdrf-tools check label matching for '->' labels."
+    }
+  ]
+}

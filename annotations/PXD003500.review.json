@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD003500.sdrf.tsv",
+  "artifact_sha256": "6fc374b954d33f80abd45b828ab5fa591ca94252e3684099308825a7c697637a",
+  "verdict": "PASS",
+  "summary": "Independent review of the 6-row label-free M. smegmatis mc2155 growth-phase SDRF (3 exponential + 3 early stationary, one Q Exactive DDA run each) found no blocker or important issues. Template, ontology, file mapping, design and source checks pass; values were re-verified against live PRIDE, the Front Microbiol 2016 paper, the deposited MaxQuant parameters, and independently range-read raw-file headers (ES_1, ML_3). Three minor findings only.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh hook-agent context dispatched by the caller; no producer transcript, reasoning or prior review report was read. Only the SDRF, evidence manifest/evidence folder, producer validation log, the spec at sdrf-skills dcb2a41, and live PRIDE/EuropePMC/OLS/raw-file data were used."
+  },
+  "evidence_manifest": "annotations/PXD003500.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Active template derived independently from templates.yaml: ms-proteomics 1.1.0 (usable_alone, extends sample-metadata 1.0.0 -> base 1.1.0); no organism sample template covers bacteria and metaproteomics (community) does not apply. All required base/sample-metadata/ms-proteomics columns present; comment[sdrf template] 'NT=ms-proteomics;VV=v1.1.0' matches the base pattern; extra columns characteristics[growth condition] (EFO:0000523) and characteristics[strain or breed] (GENO:0000112) are defined in TERMS.tsv; 6 rows x 32 columns, no duplicate source/assay/file; collision energy '25 NCE' and ms1 scan range '300m/z-1750m/z' match their validators."},
+    "ontology_integrity": {"status": "pass", "evidence": "OLS4 resolved, none obsolete: NCBITaxon:246196 'Mycolicibacterium smegmatis MC2 155' (label exact); PRIDE:0000627 Data-dependent acquisition; MS:1001911 Q Exactive; MS:1001309 Lys-C; MS:1001251 Trypsin; MS:1000422 (HCD is an exact synonym and README.adoc line 457 allows the short label); PRIDE:0000608 'Dithiothreitol (DTT)'; PRIDE:0000599 'Iodoacetamide (IAA)'; 'label free sample' = MS:1002038; UNIMOD:4/1/35 verified by sdrf-tools check (11/11 verified, 0 mismatches)."},
+    "source_evidence": {"status": "pass", "evidence": "Live PRIDE v3 record (accession PXD003500 asserted): organism NEWT:246196, Q Exactive, Label free; sample protocol states WT mc2155, 3 biological replicates each at exponential and early stationary phase (OD600 ~1.2/1.8), DTT/IAA, LysC pre-digestion then trypsin, top 10 DDA. Data protocol: MaxQuant 1.5.0.30, Trypsin+LysC, Carbamidomethyl fixed, Acetyl (Protein N-term)/Oxidation (M) variable. Deposited parameters.txt: MS/MS tol (FTMS) 20 ppm. Raw headers of ES_1 and ML_3, range-read by the reviewer from ftp.pride.ebi.ac.uk: 'Method of Q Exactive', TopN 10, full scan 300-1750 m/z, NCE 25 HCD - identical in both phases. EuropePMC confirms PMC4821088 = PMID 27092112, doi 10.3389/fmicb.2016.00427."},
+    "file_mapping": {"status": "pass", "evidence": "Live PRIDE file list (all entries projectAccessions=['PXD003500']) has exactly 6 RAW files, 140619_KCN_Dionex_WT_{ES,ML}_{1,2,3}_50ngul.raw; each appears once in comment[data file]; no non-raw files referenced (zip/fasta search files correctly excluded)."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed: 2 growth-phase conditions x 3 biological replicates (1-3 within each condition), technical replicate 1, fraction 1, label free; factor value[growth condition] equals characteristics[growth condition] on every row; convert-openms resolved 2 conditions with 3 files each. Instrument/method identical across conditions (verified ES_1 vs ML_3 headers), so no acquisition confounder."},
+    "omission_safety": {"status": "pass", "evidence": "Every value traced to PRIDE, paper, MaxQuant parameters or raw header; no per-sample value inferred from cohort summaries. Precursor mass tolerance (recommended) is omitted rather than guessed, with the reason recorded in manifest limitations (no mqpar.xml deposited). Disease/organism part/cell type set to 'not applicable' for a pure bacterial culture rather than invented. No omitted material evidence found beyond the minor items listed."},
+    "deterministic_validation": {"status": "pass", "evidence": "Reviewer runs at sha256 6fc374b9...: parse_sdrf validate-sdrf -t ms-proteomics -> 'Everything seems to be fine' exit 0; sdrf-tools check -> CLEAN (11/11 verified) exit 0; sdrf-tools score -> 94/100 exit 0 (only missing recommended precursor mass tolerance); sdrf-tools structure -> OK exit 0; sdrf-tools reconcile vs live PRIDE record -> all values agree exit 0; sdrf-tools schema-check evidence manifest -> valid exit 0."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file: comment[precursor mass tolerance] (absent)",
+      "message": "Recommended column is absent. Acceptable because no deposited source states it; add it only if mqpar.xml or the authors document the main-search tolerance (do not assume the MaxQuant 4.5 ppm default).",
+      "evidence": "ms-proteomics 1.1.0 marks it recommended; deposited parameters.txt (MaxQuant 1.5.0.30) lists only MS/MS tolerances; sdrf-tools score flags it as the sole completeness gap."
+    },
+    {
+      "severity": "minor",
+      "category": "specificity",
+      "location": "characteristics[cell type] rows 1-6",
+      "message": "'not applicable' is defensible for a bacterial culture, but PRIDE annotates the project with CL:0000520 'prokaryotic cell'; the producer may optionally use that term for consistency with the deposit.",
+      "evidence": "PRIDE organismParts: CL:0000520 Prokaryotic cell; cell type is recommended with not applicable allowed."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "characteristics[growth condition] rows 1-6",
+      "message": "Growth phase is free text and TERMS.tsv lists this column for plants; optionally make the harvest point explicit (e.g. note OD600 ~1.2 vs ~1.8, or culture medium 7H9/OADC/glycerol/Tween 80, 37 C) so the factor is self-describing.",
+      "evidence": "PRIDE sample protocol: harvested at exponential and early stationary phase (OD600 ~1.2 and 1.8), 7H9 Middlebrook + 0.05% Tween 80, OADC, 0.2% glycerol, 37 C."
+    }
+  ]
+}

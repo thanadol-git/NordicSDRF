@@ -1,0 +1,26 @@
+##### Round 1 (2026-12-09T21:57:37Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD014419.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD014419.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD014419.sdrf.tsv --record scratchpad/PXD014419/evidence/pride.json --accession PXD014419
+PXD014419: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  disease_on_control_runs (characteristics[disease]): 1 of 17 run names mark a control arm, but every row asserts 'colon adenocarcinoma'  [1068_System_blank]
+[exit 1]
+
+$ parse_sdrf convert-openms -s annotations/PXD014419.sdrf.tsv -t2 (run in scratchpad/PXD014419/openms)
+PROCESSING: PXD014419.sdrf.tsv
+Factor columns: ['factor value[protein extraction buffer]', 'factor value[sample fraction]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[sample type]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[preservation method]']
+Conditions (6): dict_keys(['SDS extraction buffer with 0.5% PEG 20000|residual pellet', 'SDS extraction buffer without PEG|residual pellet', 'not available|not available', 'not applicable|not applicable', 'SDS extraction buffer with 0.5% PEG 20000|whole cell protein lysate', 'SDS extraction buffer without PEG|whole cell protein lysate'])
+Files per condition: dict_values([3, 3, 4, 1, 3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 17 times.
+WARNING: "No sample number identifier" occurred 34 times.
+SUCCESS (WARNINGS=2): PXD014419.sdrf.tsv
+[exit 0]
+

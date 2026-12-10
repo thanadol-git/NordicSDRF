@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD014419.sdrf.tsv",
+  "artifact_sha256": "7cdda929449a458ede6b20f042cc73c295e3c52d2170c5d465ebedafe0a4318e",
+  "verdict": "PASS",
+  "summary": "Independent adversarial review of the PXD014419 SDRF (17 runs: 3 FFPE right-colon adenocarcinoma cases x {WCPL, residual pellet} x {PEG, no PEG}, 4 pooled QC injections, 1 system blank). Official validation against ms-proteomics + human v1.1.0 passes; all 17 deposited RAW files map 1:1; every controlled term resolves; technical values match the PRIDE protocol, paper Table 2 and the RAW instrument method. The two non-zero tool exits are false positives. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh hook-agent context; used only the original request, the SDRF, the evidence manifest and local evidence, the producer validation log as untrusted input, the spec at sdrf-skills dcb2a41, and live PRIDE/OLS lookups. No producer transcript or reasoning was read."
+  },
+  "evidence_manifest": "annotations/PXD014419.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived from the file and the request: ms-proteomics 1.1.0 (technology) + human 1.1.0 (organism), both the latest released versions in templates.yaml; oncology/clinical-metadata contain only optional columns. parse_sdrf validate-sdrf -t ms-proteomics -t human: 'Everything seems to be fine' (exit 0). sdrf-tools structure: OK. 17 rows x 44 columns, unique assay names and data files, factor columns last, sentinel use matches TERMS.tsv allow_* flags (age 'not available' on blank row allowed; organism 'not applicable' on blank allowed)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4: PRIDE:0000627 Data-dependent acquisition; MS:1001911 Q Exactive; MS:1001251 Trypsin; MS:1000422 beam-type CID (HCD synonym, the template's own example); PRIDE:0000609 TCEP; PRIDE:0000605 MMTS; UNIMOD:39 Methylthio, 35 Oxidation, 7 Deamidated, 1 Acetyl, 27 Glu->pyro-Glu, 28 Gln->pyro-Glu, 26 Pyro-carbamidomethyl - all non-obsolete with exact labels. Label-only values resolve: colon adenocarcinoma MONDO:0002271, right colon UBERON:0008972, study sample PRIDE:0001013, pooled PRIDE:0000902, empty PRIDE:0000903 (children of PRIDE:0000895). sdrf-tools check flags 4 UNIMOD terms as hallucinated; OLS shows all four exist with exactly these labels, so those are tool false positives."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-read pride.json (accession PXD014419 verified), manuscript.txt and paper_tables.txt (PMC8689371, Rossouw et al. 2021, matches PRIDE reference) and the RAW method excerpt. Table 1: all three patients adenocarcinoma, right colon; FFPE; paper: 12 samples = WCPL + pellets, PEG vs no PEG, all three patients. PRIDE protocol: TCEP/MMTS, trypsin, Q Exactive, DDA. Table 2: 10 ppm / 0.02 Da, fixed Methylthio C, variable Oxidation M, Deamidation N/Q, refinement Acetyl protein N-term, pyro-Glu from E and Q, pyro-carbamidomethyl C. RAW method: TopN 10, 350-2000 m/z, NCE 27. Per-row demographics correctly withheld because no source links run suffix to patient."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Live PRIDE /files/all (projectAccessions = PXD014419 on every entry) lists 85 files, 17 with category RAW; the 17 comment[data file] values match them exactly with no duplicates, no missing and no non-raw entries."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 4 study conditions (protein extraction buffer x sample fraction) x 3 biological replicates = 12 study runs, matching the paper's 12 samples; pooled QC 4 technical replicates of one source; 1 blank with sample type 'empty' and disease/organism 'not applicable'. Single instrument and label-free throughout, so no instrument or label confounding. Factor values vary as intended; QC/blank factor values use sentinels."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every specific value traces to a cited source; age, sex, individual and tumour grade/stage are left as 'not available' or omitted rather than mapped to rows without a documented suffix-to-patient link. The remaining inferences (run-suffix = case index, pool composition = study material) are disclosed in the manifest limitations and recorded below as minor findings."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0; sdrf-tools structure exit 0; sdrf-tools score 95/100 exit 0. sdrf-tools check exit 1 on 4 UNIMOD terms, all verified in OLS (false positives). sdrf-tools reconcile exit 1 'disease_on_control_runs' for 1068_System_blank, but that row's characteristics[disease] is 'not applicable', so the claim that every row asserts colon adenocarcinoma is false (tool false positive)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "source name, characteristics[biological replicate] of the 12 WCPL/Pellet rows",
+      "message": "Source names 'FFPE_caseN_*' and biological replicate N link runs across conditions to the same patient from the raw-name suffix _1/_2/_3 only; no source states that mapping.",
+      "evidence": "Manifest limitation 1; paper Table 1 lists patients 1-3 but never maps them to run suffixes. Correction criterion: keep as is with the disclosed limitation, or confirm the mapping from the authors/supplement before relying on paired analysis; if confirmed, fill characteristics[individual], age and sex from Table 1."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[organism part], [disease], [material type], [preservation method] of the 4 pooled_QC rows",
+      "message": "Pool rows assert right colon / colon adenocarcinoma / FFPE tissue although the pool composition is not described in any source.",
+      "evidence": "Manifest limitation 4 ('composition is unknown'); the claim cites only the file names 1068_Pooled_pool_1ul_*. The shared project prefix and '1ul' pooling name make a pool of study digests the likely reading. Correction criterion: keep if a pool of study samples is accepted, otherwise set these to 'not available'."
+    },
+    {
+      "severity": "minor",
+      "category": "specificity",
+      "location": "characteristics[protein extraction buffer] / factor value[protein extraction buffer] of the 6 Pellet rows",
+      "message": "Pellet rows carry the same buffer label as WCPL rows, but pellets were re-solubilised in 50 mM TEAB with 4% SDS (+/- PEG), versus 50 mM AmBic with 2% SDS +/- 0.5% PEG for WCPL.",
+      "evidence": "PRIDE sample protocol and paper Figure 3 legend ('Pellet with PEG (4% SDS) ... WCPL with PEG (2% SDS)'). The PEG contrast is still correct. Correction criterion: optionally note the 4% SDS re-extraction for pellet rows; not required."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file: characteristics[developmental stage], characteristics[ancestry category]",
+      "message": "Recommended human-template columns are absent; developmental stage 'adult' is supportable for all study rows at cohort level (patients aged 47-60).",
+      "evidence": "sdrf-tools score lists both as missing recommended columns; paper Table 1 ages 60, 47, 60. Correction criterion: optionally add developmental stage 'adult' for study/pool rows and ancestry 'not available'."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "annotations/PXD014419.validation.txt (reconcile) and sdrf-tools check output",
+      "message": "Two deterministic helpers exit non-zero on false positives (reconcile disease_on_control_runs for the blank; check 'hallucinated' for UNIMOD:39/27/28/26).",
+      "evidence": "Blank row disease = 'not applicable'; OLS resolves all four UNIMOD accessions with exact labels. No change to the SDRF needed."
+    }
+  ]
+}

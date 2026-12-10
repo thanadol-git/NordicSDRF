@@ -1,0 +1,166 @@
+##### Round 1 (2026-12-10T06:46:31Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD043925.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata
+Everything seems to be fine. Well done.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD043925.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD043925.sdrf.tsv --record scratchpad/PXD043925/evidence/pride.json --accession PXD043925
+PXD043925: every annotated value agrees with the deposit record.
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD043925.sdrf.tsv -t2 (run in scratchpad/PXD043925/openms)
+PROCESSING: PXD043925.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[sample preparation method]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[pre-existing condition]']
+Conditions (3): dict_keys(['normal|urine-HILIC (uHLC) automated on-bead capture and digestion', 'normal|on-membrane (PVDF, MStern) capture and digestion', 'acute kidney injury|urine-HILIC (uHLC) automated on-bead capture and digestion'])
+Files per condition: dict_values([14, 9, 5])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 28 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 28 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 28 times.
+WARNING: "No sample number identifier" occurred 56 times.
+SUCCESS (WARNINGS=4): PXD043925.sdrf.tsv
+[exit 0]
+
+##### Round 2 (2026-12-10T14:29:15Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD043925.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata
+Everything seems to be fine. Well done.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD043925.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD043925.sdrf.tsv --record scratchpad/PXD043925/evidence/pride.json --accession PXD043925
+PXD043925: every annotated value agrees with the deposit record.
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD043925.sdrf.tsv -t2 (run in scratchpad/PXD043925/openms)
+PROCESSING: PXD043925.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[sample preparation method]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[pre-existing condition]']
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 90, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 135, in openms_convert
+    self._process_tolerances(row, f2c, raw)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 191, in _process_tolerances
+    raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+ValueError: Cannot read precursor mass tolerance: not available
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 790, in main
+    cli()
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 93, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+[exit 1]
+
+##### Round 3 (2026-12-10T14:44:20Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD043925.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata
+Everything seems to be fine. Well done.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD043925.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD043925.sdrf.tsv --record scratchpad/PXD043925/evidence/pride.json --accession PXD043925
+PXD043925: every annotated value agrees with the deposit record.
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD043925.sdrf.tsv -t2 (run in scratchpad/PXD043925/openms)
+PROCESSING: PXD043925.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[sample preparation method]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[pre-existing condition]']
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 90, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 135, in openms_convert
+    self._process_tolerances(row, f2c, raw)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 191, in _process_tolerances
+    raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+ValueError: Cannot read precursor mass tolerance: not available
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 790, in main
+    cli()
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 93, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+[exit 1]
+
+##### Round 4 (2026-12-10T14:46:50Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD043925.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata
+Everything seems to be fine. Well done.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD043925.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD043925.sdrf.tsv --record scratchpad/PXD043925/evidence/pride.json --accession PXD043925
+PXD043925: every annotated value agrees with the deposit record.
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD043925.sdrf.tsv -t2 (run in scratchpad/PXD043925/openms)
+PROCESSING: PXD043925.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[sample preparation method]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[pre-existing condition]']
+Conditions (3): dict_keys(['normal|urine-HILIC (uHLC) automated on-bead capture and digestion', 'normal|on-membrane (PVDF, MStern) capture and digestion', 'acute kidney injury|urine-HILIC (uHLC) automated on-bead capture and digestion'])
+Files per condition: dict_values([14, 9, 5])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 28 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 28 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 28 times.
+WARNING: "No sample number identifier" occurred 56 times.
+SUCCESS (WARNINGS=4): PXD043925.sdrf.tsv
+[exit 0]
+

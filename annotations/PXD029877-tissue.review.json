@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD029877-tissue.sdrf.tsv",
+  "artifact_sha256": "2fb8507f55df340a10c37fe1b0ef0b0c0d52f6438b28fdb170b7b0e987505f54",
+  "verdict": "PASS",
+  "summary": "Independent review of the 46-run tissue SWATH SDRF for PXD029877 found no blocker or important issues. Per-file disease groups, instrument, SWATH design, sample prep and file coverage were checked against the live PRIDE file list, Europe PMC full text (PMC9976386), the supplementary per-sample tables and two range-read raw .wiff headers. Three minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent with no producer transcript; used only the SDRF, evidence manifest, validation log, spec, and freshly fetched PRIDE/Europe PMC/raw-file evidence"
+  },
+  "evidence_manifest": "annotations/PXD029877-tissue.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "41 columns on all 47 lines, no CR characters. Five templates declared (ms-proteomics/human/dia-acquisition v1.1.0, clinical-metadata/oncology-metadata v1.0.0); each matches the latest released version in templates.yaml. Tissue is human and clinical, and disease staging plus biopsy site are oncology columns, so oncology-metadata is justified. ms2 scan range follows {n}m/z-{n}m/z, and the acquisition method is the bare 'Data-independent acquisition' value the template requires. sdrf-tools structure is OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check verified 17/17 NT/AC terms with no label mismatches. Plain-text values were resolved by exact search in OLS4: cholelithiasis MONDO:0012672 (synonym gallstones), gallbladder carcinoma MONDO:0003220, normal PATO:0000461, African ancestry HANCESTRO:0010, Stage IV NCIT:C27971, liver UBERON:0002107, gallbladder UBERON:0002110. None is obsolete. The instrument (MS:1002533 TripleTOF 6600), the SWATH MS dia method and the UNIMOD 4/1/35 modifications all passed the checker."},
+    "source_evidence": {"status": "pass", "evidence": "Europe PMC fullTextXML for PMC9976386 (title matches, cites PXD029877) contains the quotes 'liver metastasis site', 'liver transplant donors', 'Stage IV', '13 GD tissues', 'of African ancestry, with', '6600', 'variable-width' and 'N-terminal acetylation'. Supplementary per-sample tables list Normal 1-5, GBC 7,8,11-19,21,22,24-37 (27 samples, matching the T files exactly) and GD 1-7,9-12,14,15. Raw headers of Gallbladder_Tissue_T7.wiff and _N1.wiff (range-read from the PRIDE FTP) show 'Component ID: TripleTOF 6600', acquisition method 20210621_60SPD_60VW.dam (60 variable windows) and SWATH windows from 399.5 to 899.9 m/z, which supports scan window 400-900 and isolation width 'not available'. PRIDE project metadata wrongly says TripleTOF 5600; the SDRF correctly overrides it."},
+    "file_mapping": {"status": "pass", "evidence": "Live PRIDE files/all lists 348 files (all projectAccessions PXD029877): 173 .wiff, 173 .wiff.scan and 2 .sne. All 46 tissue data files exist in PRIDE and are unique. Tissue (46) plus plasma (127) SDRF data files cover all 173 .wiff exactly, with no overlap and nothing unmatched. The .wiff.scan companions and the Spectronaut .sne files are correctly not listed as data files."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed groups: normal 5 (N1-5), cholelithiasis 14 (S1-7, S9-15), gallbladder carcinoma 27 (T7-37). The factor value matches characteristics[disease] on every row. One run per patient, so biological and technical replicate 1, fraction 1, label free. Disease staging, biopsy site and organism part follow disease consistently (tumour rows: liver, Stage IV; GD and normal rows: gallbladder, not applicable). Source, assay and individual names are unique. Disease and tissue site are confounded by design, and the manifest documents this."},
+    "omission_safety": {"status": "pass", "evidence": "Age and sex are 'not available' because only group summaries exist, so no per-sample values were inferred from cohort tables. Ancestry is asserted only for GBC and GD rows (inclusion criterion) and is 'not available' for normal donors, whose ancestry is not described. Stage IV is stated for all GBC tissues in the paper. The undocumented S13 is disclosed as a limitation. Tolerances that the paper does not give were omitted rather than invented. The DDA library runs are not deposited (no extra files exist)."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata -t oncology-metadata: 'Everything seems to be fine. Well done.' (exit 0). sdrf-tools check: CLEAN 17/17. sdrf-tools score: 96/100. sdrf-tools structure: OK. sdrf-tools schema-check on the evidence manifest: valid. The producer log also shows convert-openms SUCCESS."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "row 17 (gallbladder_tissue_S13): characteristics[disease], factor value[disease]",
+      "message": "'cholelithiasis' for S13 is inferred only from the file-name prefix. S13 is deposited but absent from the published GD per-sample list (GD 1-7, 9-12, 14, 15), and the paper reports 13 GD tissues, not 14.",
+      "evidence": "Supplementary per-sample GD table omits GD 13 and GD 8, while PRIDE has Gallbladder_Tissue_S13.wiff. The manifest limitations disclose this.",
+      "correction_criterion": "Acceptable as is. Optionally add comment[...]/characteristics[clinical history]-style free text noting that S13 was excluded from the published analysis, or confirm with the submitters."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "GBC rows 20-46: optional oncology-metadata columns",
+      "message": "Tumour material is a liver metastasis of GBC. Optional characteristics[metastasis site]=liver (UBERON:0002107) could state this explicitly, beyond biopsy site and organism part.",
+      "evidence": "Paper: tumour core 'obtained by Tru-cut ultrasound biopsy at the liver metastasis site'.",
+      "correction_criterion": "Optional. Add characteristics[metastasis site] liver on GBC rows and 'not applicable' elsewhere."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file: comment[precursor mass tolerance], comment[fragment mass tolerance], characteristics[developmental stage]",
+      "message": "Recommended columns are absent (sdrf-tools score completeness 87/100).",
+      "evidence": "Spectronaut dynamic tolerances are not stated in the paper, so omitting them is safer than inventing values. Developmental stage (adult) is implied by the >18-year inclusion criterion only for GBC and GD patients.",
+      "correction_criterion": "Optional. Add developmental stage 'adult' for GBC and GD rows if desired. Leave tolerances omitted unless a source states them."
+    }
+  ]
+}

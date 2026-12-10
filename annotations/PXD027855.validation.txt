@@ -1,0 +1,53 @@
+##### Round 1 (2026-12-09T21:52:10Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD027855.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD027855.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD027855.sdrf.tsv --record scratchpad/PXD027855/evidence/pride.json --accession PXD027855
+PXD027855: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin/P' but the record's digest names Trypsin
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin digest but only Trypsin/P is declared  [missing: Trypsin]
+[exit 1]
+
+$ parse_sdrf convert-openms -s annotations/PXD027855.sdrf.tsv -t2 (run in scratchpad/PXD027855/openms)
+PROCESSING: PXD027855.sdrf.tsv
+Factor columns: ['factor value[cellular component]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[genotype]', 'characteristics[strain or breed]']
+Conditions (7): dict_keys(['not available|not available', 'cell debris|dimethyl sulfoxide', 'cell debris|rifampicin', 'cell wall|dimethyl sulfoxide', 'cell wall|rifampicin', 'cytosol|dimethyl sulfoxide', 'cytosol|rifampicin'])
+Files per condition: dict_values([1, 4, 5, 4, 4, 4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 26 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 26 times.
+WARNING: "No sample number identifier" occurred 52 times.
+SUCCESS (WARNINGS=3): PXD027855.sdrf.tsv
+[exit 0]
+
+##### Round 2 (2026-12-09T21:52:57Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD027855.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD027855.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD027855.sdrf.tsv --record scratchpad/PXD027855/evidence/pride.json --accession PXD027855
+PXD027855: every annotated value agrees with the deposit record.
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD027855.sdrf.tsv -t2 (run in scratchpad/PXD027855/openms)
+PROCESSING: PXD027855.sdrf.tsv
+Factor columns: ['factor value[cellular component]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[genotype]', 'characteristics[strain or breed]']
+Conditions (7): dict_keys(['not available|not available', 'cell debris|dimethyl sulfoxide', 'cell debris|rifampicin', 'cell wall|dimethyl sulfoxide', 'cell wall|rifampicin', 'cytosol|dimethyl sulfoxide', 'cytosol|rifampicin'])
+Files per condition: dict_values([1, 4, 5, 4, 4, 4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 26 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 26 times.
+WARNING: "No sample number identifier" occurred 52 times.
+SUCCESS (WARNINGS=3): PXD027855.sdrf.tsv
+[exit 0]
+

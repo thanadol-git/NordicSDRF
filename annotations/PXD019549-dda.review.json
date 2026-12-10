@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD019549-dda.sdrf.tsv",
+  "artifact_sha256": "8256733ba503a6a31637788d6a0bd6abdbc890ecf90b2daa49b9495bcd2c6e8a",
+  "verdict": "PASS",
+  "summary": "Independent review of the 8-run DDA spectral-library SDRF for PXD019549 (tumour pool and normal-adjacent pool, 4 injection replicates each) found no blocker or important issues. Templates, ontology terms, source claims, file mapping and design were re-derived and match the deposit and Nweke et al. 2020. Four minor improvements are listed.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh hook agent without producer transcript; used only the SDRF, evidence manifest, local evidence under annotations/evidence/PXD019549/, the producer validation log (as untrusted), the spec at sdrf-skills dcb2a41, and live PRIDE / Europe PMC / OLS lookups saved under scratchpad/PXD019549/review-dda2/"
+  },
+  "evidence_manifest": "annotations/PXD019549-dda.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared templates ms-proteomics v1.1.0, human v1.1.0, clinical-metadata v1.0.0, oncology-metadata v1.0.0 are the only released versions in templates.yaml; layers are consistent (technology + sample) and dia-acquisition is correctly absent for DDA runs. 8 rows x 37 columns, no duplicate assay names or data files; reserved words used correctly; structured values (spiked compound CT=...;CN=...;CV=..., modification parameters, NT=/AC= pairs, m/z ranges) match template patterns. sdrf-tools structure OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4 exact lookups: UBERON:0001069 head of pancreas, UBERON:0001264 pancreas, MONDO:0005184 pancreatic ductal adenocarcinoma, PATO:0000461 normal, HANCESTRO:0010 African ancestry, MS:1002533 TripleTOF 6600, MS:1000422 beam-type collision-induced dissociation, MS:1001251 Trypsin, MS:1002038 label free sample, PRIDE:0000627 Data-dependent acquisition, PRIDE:0000608 Dithiothreitol (DTT), PRIDE:0000599 Iodoacetamide (IAA); none obsolete. UNIMOD:4 Carbamidomethyl and UNIMOD:1 Acetyl verified by sdrf-tools check (14/14 verified, 0 mismatches). 'tissue' and 'treatment naive' are template fixed values."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-checked against Europe PMC full text PMC7553299 (title and PXD019549 confirmed) and PRIDE record: tumour biopsies from head of pancreas, adjacent normal >2 cm away; African ancestry, treatment-naive; DDA groups pooled and spiked with Biognosys iRT; four injection replicates per group (n=8); TripleTOF 6600; DTT/IAA/trypsin; MS1 m/z 400-1500, MS2 m/z 100-1800; fixed carbamidomethyl C and variable N-terminal acetylation. Pool-level fields avoid per-patient values (age/sex not available, individual pooled)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Live PRIDE v3 files/all for PXD019549 (projectAccessions verified): 39 files = 38 RAW .wiff + 1 SEARCH (PDAC_DDA_Pool.group). The 8 PDAC_DDA_*_Pool_BlockA_1-4.wiff map 1:1 to this SDRF; the other 30 .wiff are in PXD019549-dia.sdrf.tsv; no overlap, no unaccounted RAW file, no non-raw file referenced."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "2 source names (tumour pool, normal pool) x 4 technical replicates (1-4) = 8 runs, matching 'Four injection replicates of each group (n = 8)'. biological replicate, pooled sample and individual = pooled; fraction 1; label free; factor value[disease] mirrors characteristics[disease] (PDAC 4, normal 4), as also confirmed by producer's convert-openms log (2 conditions, 4 files each)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every value traces to the paper, PRIDE record or template fixed vocabulary. Acetyl position written as Protein N-term from 'N-terminal acetylation' is disclosed as a limitation and consistent with ProteinPilot/Skyline convention. No tolerances or tumour staging asserted for pools. Omissions noted as minor findings (sampling site of normal pool, age range, developmental stage)."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata: 'Everything seems to be fine. Well done.' exit 0; sdrf-tools check: CLEAN 14/14 exit 0; sdrf-tools score: 96/100 exit 0; sdrf-tools structure: OK exit 0."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "rows 5-8 (PDAC_normal_pool); column characteristics[sampling site] absent",
+      "message": "The normal pool is normal tissue adjacent to tumour from the same 15 PDAC patients, but only organism part 'pancreas' + disease 'normal' is recorded, so the matched-adjacent context is lost. Add characteristics[sampling site] (clinical-metadata, optional) with 'normal tissue adjacent to tumor' on normal rows and 'tumor' (or the organism part) on tumour rows.",
+      "evidence": "Paper Methods: 'one adjacent normal tissue (> 2cm away from the tumour)'; clinical-metadata template guidance lists sampling site values 'tumor, normal tissue adjacent to tumor' as important for matched tissue designs."
+    },
+    {
+      "severity": "minor",
+      "category": "specificity",
+      "location": "rows 1-8, characteristics[age]",
+      "message": "'not available' understates known information: each pool combines all 15 patients aged 53-95. The spec's 'pooled' is rejected by the installed validator, but the template's range syntax (e.g. 53Y-95Y) is valid and evidence-backed; consider it, or keep 'not available' with the current limitation note.",
+      "evidence": "S1 Table ages 53-95; Methods 'aged between 53-95 years old'; human template age pattern allows ranges like 40Y-50Y."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file; characteristics[developmental stage] absent",
+      "message": "Recommended column missing; all donors are 53-95 years old, so 'adult' is supportable.",
+      "evidence": "sdrf-tools score completeness: 'Missing recommended column: characteristics[developmental stage]'; S1 Table ages."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "rows 1-8, characteristics[sex] and characteristics[age]",
+      "message": "Spec (README pooled-samples TIP; TERMS.tsv allow_pooled=true; human template allow_pooled: true) recommends 'pooled' for individual-specific fields of pooled samples, but the installed parse_sdrf rejects it, forcing 'not available'. Not an artifact defect; track as a validator/spec mismatch.",
+      "evidence": "Producer log round 2: \"Value 'pooled' does not match required pattern\" / \"Invalid value 'pooled'\"; human.yaml age column allow_pooled: true."
+    }
+  ]
+}
