@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD038135.sdrf.tsv",
+  "artifact_sha256": "ce89f615455eae2bea34944debd5de975160528fc51d1838d36cd40d08b6f7ee",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocker or important issues for hash ce89f615…: both deposited RAWs map 1:1; ms-proteomics validation/structure/check/score pass; HEK293/Peprotech pOPN plus enzyme-only factor is supported by Methods/Discussion and the two enzyme-named RAWs, with E. coli/dOPN correctly left unassigned.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent without producer transcript; used only artifact, evidence manifest, scratchpad/PXD038135 evidence, and deterministic tools"
+  },
+  "evidence_manifest": "annotations/PXD038135.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf --template ms-proteomics exit 0 ('Everything seems to be fine'); sdrf-tools structure exit 0; declared NT=ms-proteomics;VV=v1.1.0 matches active template; 2 data rows, required columns present, factor matches comment[cleavage agent details]."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check CLEAN: 11/11 controlled terms verified, 0 hallucinated/label/ontology/UNIMOD issues. Instrument MS:1001911, Thermolysin MS:1003979, Trypsin MS:1001251, HCD MS:1000422, DDA PRIDE:0000627, UNIMOD Phospho/Oxidation/Deamidated resolve."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Verified scratchpad/PXD038135/evidence/{pride,files,manuscript} accession PXD038135. Methods digest HEK293/Peprotech and E. coli/Abcam OPN with trypsin or thermolysin; Discussion ties deposited MS to phosphorylation sites on recombinant OPN expressed in eukaryotic cells; RAW basenames encode enzyme only (LT_OPN_Thermolysine.raw / LT_OPN_Trypsin.raw). Encoding both rows as HEK293/Peprotech pOPN and omitting E. coli/dOPN is consistent with that narrative and the two-file deposit; instrument follows Methods QExactive over PRIDE Q Exactive HF (noted as minor)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json lists exactly LT_OPN_Thermolysine.raw and LT_OPN_Trypsin.raw; SDRF comment[data file] claims each once; no missing/duplicate/invented RAWs."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Two assays, label-free, fraction 1, technical replicate 1; factor value[cleavage agent details] is Thermolysin vs Trypsin and matches per-row cleavage comments. With only enzyme-named RAWs and Discussion-supported eukaryotic product, product contrast is not applicable to the deposit; enzyme is the explicit comparison. Mods/tolerances match Methods (15 ppm / 0.05 Da; Phospho STY, Oxidation M, Deamidated NQ)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "HEK293/Peprotech and pOPN are not stronger than Discussion+Methods support; E. coli/Abcam is not invented onto these RAWs; PRIDE disease tags (CF/COPD) correctly omitted for purified recombinant OPN; evidence.json limitations document the missing RAW-to-product map and instrument mismatch."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf --template ms-proteomics exit 0; sdrf-tools structure exit 0; sdrf-tools check CLEAN exit 0; sdrf-tools score 100/100 exit 0."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[instrument] rows 1-2",
+      "message": "PRIDE structured instrument is Q Exactive HF (MS:1002523) while Methods/protocol say QExactive; SDRF follows the narrative term.",
+      "evidence": "pride.json instruments[].accession MS:1002523; manuscript Mass spectrometry section names QExactive; evidence.json limitations already note the conflict."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name rows 1-2",
+      "message": "Enzyme is embedded in distinct source names for the same recombinant pOPN product; a shared source name with assay/factor carrying cleavage agent would better match one-source-name-per-biological-sample.",
+      "evidence": "Both rows share expression system HEK293 (Peprotech) and sample material recombinant osteopontin pOPN with biological replicate 1; only cleavage agent and RAW basename differ."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD009519.sdrf.tsv",
+  "artifact_sha256": "437194c3c922c04cf1a5bd3b8ca4746a47a71c6bb0066db9ff62f3d36afeef50",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocker or important issues. Prior FigS2 SPEC LC-column gap is closed: factor value[LC column] is FlashPack on all five SPEC75-70In2 rows (overall 9 FlashPack / 2 EasySpray), matching PMC6356079 Fig. 3 and filename tokens. Deterministic validators passed.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent without producer transcript; untrusted prior report.md/review.json not used as evidence"
+  },
+  "evidence_manifest": "annotations/PXD009519.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "sdrf-tools structure OK; parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exited 0 ('Everything seems to be fine'); declared templates NT=ms-proteomics/human/cell-lines VV=v1.1.0 match templates.yaml; 11 data rows; no duplicate comment[data file]; column set consistent with active templates."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check CLEAN (13/13 controlled terms verified, 0 hallucinated/mismatches/wrong ontology). Unique AC-bearing values resolve (Homo sapiens; Orbitrap Fusion Lumos MS:1002732; Trypsin MS:1001251; CID MS:1000133; TCEP/ClAA; UNIMOD Carbamidomethyl/Oxidation/Acetyl; DDA PRIDE:0000627; linear ion trap MS:1000291; HeLa CVCL_0030). Disease remains free-text without NT/AC (minor only)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Reopened PRIDE PXD009519 + PMC6356079 + Cellosaurus CVCL_0030. Organism, HeLa, -80°C thaw, Orbitrap Fusion Lumos, CID 35% CE, MaxQuant 4.5/20 ppm, TCEP/CAA, label-free DDA supported. easySpr→EasySpray and col3→FlashPack match Methods (FlashPack Inertsil vs EasySpray PepMap). FigS2_*_SPEC75-70In2_* → FlashPack supported by paper ('five 70 cm long and 75 μm ID FlashPack ESI emitter columns (Fig. 3)') and In2/75/70 filename encoding. Evidence-manifest LC claim text still says FigS2 left not available (stale vs current SDRF) but does not undermine the annotated values."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE files: 17 RAW + 4 SEARCH; all projectAccessions contain PXD009519. SDRF lists 11 RAW filenames, each present exactly once among deposited RAW; no invented names. Six FigS1 X105_M45 / X116_M56 RAW excluded (no HeLa token; paper myoblast differentiation / supplemental Fig. S6) — appropriate under cell-lines template."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: source HeLa_FASP (2 tech reps) and HeLa_Vlad (9 tech reps); biological replicate 1 each; fraction 1; label free. factor value[LC column] distribution FlashPack=9 / EasySpray=2 encodes Fig. 2 column-type comparison plus Fig. 3 five-column FlashPack reproducibility set. Tech-rep numbering is per-source file order across heterogeneous gradients/loads (disclosed); not treated as identical injections. Bidirectional identity: LC technical variants share source name within prep cohort."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported over-claim found for nontrivial fields. SPEC FlashPack assignment is paper-backed (not filename-only invention). Carbamidomethyl fixed is consistent with CAA alkylation + MaxQuant defaults / PEAKS fixed Cys (mqpar not deposited; disclosed). Culture medium/passage/cell type remain not available as paper-unstated. Excluded myoblast runs not fabricated as HeLa. Evidence.json LC claim is stale relative to SDRF but SDRF itself does not omit the FlashPack factor for SPEC rows."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "structure exit 0; check exit 0 CLEAN; score 95/100 exit 0 (Design 75: factor lacks matching characteristics/comment — SHOULD-level minor; Completeness: missing recommended developmental stage — minor); parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exit 0. artifact_sha256 frozen via tools.review_gate.artifact_digest = 437194c3c922c04cf1a5bd3b8ca4746a47a71c6bb0066db9ff62f3d36afeef50 and reconfirmed unchanged after review."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "factor value[LC column]",
+      "message": "Optional: add a matching comment[LC column] (or similar) so the factor mirrors a non-factor column (README SHOULD).",
+      "evidence": "sdrf-tools score Design 75/100: \"Factor value 'factor value[LC column]' has no matching characteristics or comment column\"."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology_integrity",
+      "location": "characteristics[disease] rows 1-11",
+      "message": "Prefer ontology-backed disease label/accession (e.g. NCIt C27677) instead of bare 'cervical adenocarcinoma'.",
+      "evidence": "Cellosaurus CVCL_0030 DI: NCIt C27677 'Human papillomavirus-related endocervical adenocarcinoma'. parse_sdrf accepted free text; not blocking."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "characteristics[developmental stage]",
+      "message": "Recommended characteristics[developmental stage] column is absent.",
+      "evidence": "sdrf-tools score Completeness: Missing recommended column characteristics[developmental stage]."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[collision energy] rows 1-11",
+      "message": "Paper states '35% Collision Energy' for CID; NCE unit is inferred Thermo normalized CE, not an explicit Methods string.",
+      "evidence": "PMC6356079 Methods: 'MS2 fragmentation was carried out in CID mode with 35% Collision Energy.' TERMS pattern allows '{value}% NCE'; disclosed inference only."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD009519.evidence.json claims[factor value[LC column]]",
+      "message": "Refresh the evidence claim text: it still says FigS2 SPEC runs were left not available, but the current SDRF correctly sets them to FlashPack.",
+      "evidence": "evidence.json value/evidence fields vs SDRF rows 7-11 FlashPack; paper Fig. 3 five FlashPack columns."
+    }
+  ]
+}

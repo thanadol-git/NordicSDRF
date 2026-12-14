@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD024346.sdrf.tsv",
+  "artifact_sha256": "1f26105b44927bf7dc8446243bfa951922e859fefc5854fbaf847d53aef28f9b",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocker or important issues. Dual comment[cleavage agent details] columns (Lys-C MS:1001309 then Trypsin MS:1001251) match sequential rLysC→trypsin digestion in PRIDE/paper Methods; all six RAW files map to the deposited sample key; deterministic validators passed.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh isolated subagent without producer transcript; re-verified PRIDE API, sample key, and PMC9674856"
+  },
+  "evidence_manifest": "annotations/PXD024346.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "sdrf-tools structure OK; templates declared NT=ms-proteomics;VV=v1.1.0 and NT=human;VV=v1.1.0; dual cleavage and modification columns consistent with repeating comment-column practice; parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0 ('Everything seems to be fine')."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check CLEAN (19/19 verified, 0 hallucinated/mismatches). OLS re-check: Lys-C MS:1001309, Trypsin MS:1001251, Q Exactive HF MS:1002523, HCD synonym of MS:1000422, Orbitrap MS:1000484, TCEP PRIDE:0000609, Chloroacetamide (ClAA) PRIDE:0000600, UNIMOD 4/35/7/1, UBERON:0001694 petrous part of temporal bone, BTO:0000338 dental plaque — labels/accessions match and are not obsolete."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE PXD024346 protocol states sequential rLysC then trypsin, Q-Exactive HF, HCD, TCEP/chloroacetamide, MaxQuant mods (carbamidomethyl C; ox M; hydroxyproline; deamidation NQ; acetyl protein N-term) and trypsin as search enzyme. Paper (PMC9674856) confirms ST3 male / ST5 female and rLysC→trypsin. Petrous bone for proteomics is stated in PRIDE sampleProcessingProtocol (calculus vs petrous bone deamidation comparison), not only aDNA Methods. Sample key maps all six RAW basenames to the six SDRF source names."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE files/all returns 17 files, projectAccessions={PXD024346}, exactly 6 RAW; SDRF comment[data file] lists the same six basenames with .raw; no duplicates or invented files. Sample key: GeoG_1167/1168/1170 and EvoG_1577/1578/1579 ↔ ST3/ST5 calculus, calculus blank, ST3/ST5 bone, bone blank."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "6 rows / 6 distinct source names for 4 study samples + 2 extraction blanks; one assay/data file each; biological/technical replicate and fraction all 1 (no replicates/fractions described). characteristics[organism part] and factor value[organism part] encode calculus vs petrous bone vs blank; sex and individual (ST3/ST5) align with paper; blanks use sample type=negative control with organism/part/sex/individual not applicable."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Dual Lys-C then Trypsin columns encode documented sequential digest without inventing a fused enzyme term. Tolerances and age correctly left not available where evidence is absent (orbitrap defaults; Late Upper Palaeolithic only). Dental plaque is the BTO/UBERON hit for calculus material (no separate calculus anatomy term). No unsupported demographics or instruments added."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "artifact_digest SHA-256 1f26105b44927bf7dc8446243bfa951922e859fefc5854fbaf847d53aef28f9b (frozen and re-checked unchanged). sdrf-tools structure exit 0; check exit 0 CLEAN; score 96/100; parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[organism part] calculus rows",
+      "message": "Dental calculus is encoded as ontology term dental plaque (BTO:0000338 / UBERON:0016482).",
+      "evidence": "Paper and sample key say dental calculus; PRIDE organismParts also use dental plaque. OLS search for 'dental calculus' resolves to dental plaque — acceptable proxy, but the mineralised-calculus identity is not explicit in the cell value."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file",
+      "message": "Recommended characteristics[cell type] column is absent.",
+      "evidence": "sdrf-tools score flagged Missing recommended column: characteristics[cell type]. Archaeological matrix samples could use not available; not required for contribution."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[precursor mass tolerance], comment[fragment mass tolerance]",
+      "message": "Mass tolerances remain not available because deposited MaxQuant RAR5 outputs were not opened.",
+      "evidence": "PRIDE dataProcessingProtocol says defaults for orbitrap; limitation is disclosed in the evidence manifest and is consistent with unavailable mqpar.xml."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[instrument]",
+      "message": "Instrument taken from PRIDE/paper text; RAW file headers were not inspected.",
+      "evidence": "PRIDE instruments and protocol both state Q Exactive HF (MS:1002523); file names contain QE7. Header verification would strengthen provenance only."
+    }
+  ]
+}

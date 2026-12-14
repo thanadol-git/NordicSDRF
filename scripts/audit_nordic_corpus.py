@@ -9,7 +9,8 @@ Examples::
 
     python3 scripts/audit_nordic_corpus.py
     python3 scripts/audit_nordic_corpus.py --deep --limit 50
-    python3 scripts/audit_nordic_corpus.py -o deep/nordic/nordic_corpus_audit.json
+    python3 scripts/audit_nordic_corpus.py -o deep/nordic/audits/full.json
+    python3 scripts/run_nordic_batch.py promote_pilot5   # batch + logs/
 """
 
 from __future__ import annotations
@@ -65,13 +66,24 @@ def main() -> int:
     )
     ap.add_argument("--deep", action="store_true", help="Run structure/score/check on existing SDRFs")
     ap.add_argument("--limit", type=int, default=None)
-    ap.add_argument("-o", "--output", type=Path, default=ROOT / "deep" / "nordic" / "nordic_corpus_audit.json")
-    ap.add_argument("--tsv", type=Path, default=ROOT / "deep" / "nordic" / "nordic_corpus_audit.tsv")
+    ap.add_argument(
+        "-o", "--output",
+        type=Path,
+        default=ROOT / "deep" / "nordic" / "audits" / "full.json",
+    )
+    ap.add_argument(
+        "--tsv",
+        type=Path,
+        default=ROOT / "deep" / "nordic" / "audits" / "full.tsv",
+    )
     ap.add_argument("--max-rows", type=int, default=60)
     args = ap.parse_args()
 
     out_dir = ROOT / "deep" / "nordic"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    acc_dir = out_dir / "accessions"
+    audits_dir = out_dir / "audits"
+    for d in (out_dir, acc_dir, audits_dir):
+        d.mkdir(parents=True, exist_ok=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.tsv.parent.mkdir(parents=True, exist_ok=True)
 
@@ -81,7 +93,7 @@ def main() -> int:
         print(f"Accessions file: {len(accessions)} → {acc_path}")
     else:
         accessions = nordic_accessions()
-        acc_path = out_dir / "nordic_pilot_accessions.txt"
+        acc_path = acc_dir / "all.txt"
         acc_path.write_text("\n".join(accessions) + "\n")
         print(f"Nordic accessions: {len(accessions)} → {acc_path}")
 

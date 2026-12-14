@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD016918.sdrf.tsv",
+  "artifact_sha256": "a7afbc27d89cf1b0e3fde24d89fad1456908080b8a6f636914762a85b8ccbd53",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. Prior FAIL items are resolved: fraction identifier=1 on all rows, technical replicate 1..9 for nine FAIMS CV injections of one source, disease=normal, and FAIMS volts retained in comment + matching factor. Design is coherent; audit-existing counter_abuse on tech 1..9 is expected for distinct FAIMS injections.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent without producer transcript; prior review.json and report.md treated as untrusted"
+  },
+  "evidence_manifest": "annotations/PXD016918.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates from comment[sdrf template]: ms-proteomics v1.1.0 + vertebrates v1.1.0 (confirmed in templates.yaml). Required columns present; fraction identifier integers=1 (non-fractionated per ms-proteomics docs); FAIMS in comment[faims compensation voltage] with matching factor; parse_sdrf -t ms-proteomics -t vertebrates exit 0; sdrf-tools structure exit 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 13/13 terms verified, 0 hallucinated/mismatches/wrong ontology/UNIMOD swaps (CLEAN). OLS spot-checks: Mus musculus NCBITaxon:10090; embryonic stem cell CL:0002322; Orbitrap Fusion Lumos MS:1002732; glutamyl endopeptidase MS:1001917; ETD MS:1000598; DDA PRIDE:0000627; normal PATO:0000461; UNIMOD Acetyl/Methyl/Dimethyl/Trimethyl."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-opened PRIDE PXD016918: Mus musculus; mouse ESC ~500 M under 2i-LIF; GluC 1:10 8h; All ETD; Orbitrap Fusion Lumos MS:1002732; shotgun. HTTP-range Mascot FAIMS_1.csv via www.ebi.ac.uk: Enzyme Glu_C; Variable Acetyl(K)/Methyl(K)/Dimethyl(K)/Trimethyl(K)/Acetyl(N-term)/Methyl(R)/Dimethyl(R); Fixed empty; 2.05 Da / 0.02 Da; ETD_deconvoluted; Peak list path LUM2_02685_…_CV22or62.raw. Filename CV tokens decode 1:1 to comment/factor FAIMS pairs (-22;-62 … -28;-68). Disease=normal supported for wt mESC (empty PRIDE diseases; filenames contain wt). DDA remains inferred (disclosed)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE files/all lists exactly 9 RAW. SDRF comment[data file] matches all 9 exactly (including both LUM2_02689 CV variants and …CV28or68_0.raw). No missing/duplicate/invented raw names. SEARCH/OTHER CSV companions correctly omitted."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 1 source name, biological replicate=1, technical replicate=1..9 × 9 rows, fraction identifier=1 all rows, fractionation method=not available, 9 unique assays/files, label-free; FAIMS factor matches comment on every row. Shared source + techrep 1..9 correctly models nine FAIMS CV-pair injections of one prep (not LC fractions). audit-existing MAJOR counter_abuse on tech 1..9 noted but not failed: design is coherent for nine distinct FAIMS injections."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported specificity found. Prior disease=not applicable replaced with normal. FAIMS volts present (not omitted). Demography (strain/sex/stage) correctly not available. Soft residual only: enrichment process=not available despite histone/H3 purification (optional; no forced EFO child)—minor. DDA inference disclosed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics exit 0; -t vertebrates exit 0; -t ms-proteomics -t vertebrates exit 0; sdrf-tools structure exit 0; check exit 0 (CLEAN); score exit 0 (100/100). Frozen SHA-256 reconfirmed unchanged: a7afbc27d89cf1b0e3fde24d89fad1456908080b8a6f636914762a85b8ccbd53."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD016918.evidence.json",
+      "message": "Refresh evidence.json artifact_sha256 to the current SDRF digest and drop the stale limitation that FAIMS CV is not captured in a template column.",
+      "evidence": "Manifest artifact_sha256 is c6cad5c7…; current SDRF is a7afbc27…. limitations[] still say FAIMS CV not captured though comment/factor FAIMS columns exist."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[proteomics data acquisition method] rows 1-9",
+      "message": "DDA remains inferred from shotgun experiment type + Mascot MS2 identification; keep disclosed if no explicit DDA statement appears.",
+      "evidence": "PRIDE experimentTypes=Shotgun proteomics; no explicit Data-dependent acquisition phrase in protocol. Evidence manifest already marks INFERRED."
+    },
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "comment[technical replicate] rows 1-9",
+      "message": "audit-existing flags counter_abuse for tech replicate 1..9 with every row distinct; acceptable here because each row is a distinct FAIMS CV injection of one biological source.",
+      "evidence": "sdrf-tools audit-existing MAJOR counter_abuse; design uses techrep as injection index with FAIMS factor distinguishing conditions—coherent, not row-index abuse."
+    },
+    {
+      "severity": "minor",
+      "category": "omission_safety",
+      "location": "characteristics[enrichment process] rows 1-9",
+      "message": "Optional: if an EFO:0009090 child fits histone/H3 enrichment, replace not available; otherwise leaving not available is acceptable when no matching enrichment term exists.",
+      "evidence": "PRIDE sampleProcessingProtocol: crude histones extracted; H3.1/H3.2/H3.3 purified by RP-HPLC and pooled before GluC. Column currently not available."
+    }
+  ]
+}
