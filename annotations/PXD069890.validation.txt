@@ -1,0 +1,27 @@
+##### Round 1 (2026-12-14T12:53:40Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD069890.sdrf.tsv -t ms-proteomics -t human -t sample-metadata
+WARNING: Term: uninfected, vehicle in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: HIV-1 ADA infected, vehicle in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: HIV-1 ADA infected, JWH-133 0.5 uM in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD069890.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD069890.sdrf.tsv --record scratchpad/PXD069890/evidence/pride.json --accession PXD069890
+PXD069890: every annotated value agrees with the deposit record.
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD069890.sdrf.tsv -t2 (run in scratchpad/PXD069890/openms)
+PROCESSING: PXD069890.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (3): dict_keys(['uninfected, vehicle', 'HIV-1 ADA infected, vehicle', 'HIV-1 ADA infected, JWH-133 0.5 uM'])
+Files per condition: dict_values([24, 24, 24])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 72 times.
+WARNING: "No sample number identifier" occurred 144 times.
+SUCCESS (WARNINGS=2): PXD069890.sdrf.tsv
+[exit 0]
+

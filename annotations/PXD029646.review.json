@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD029646.sdrf.tsv",
+  "artifact_sha256": "24fda6e3077012d53c04c2688626df611b30a558688338da5212c504a075fe61",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocker or important issues. Eight MCU Single-AP raws map 1:1 to PRIDE PXD029646; three template declarations, Carbamidomethyl C Fixed + Oxidation M Variable, genotype × protein-amount factors with biolrep 1–2 per bait×input group, and convert-openms 4 conditions × 2 files all hold against local evidence and re-run validators.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh independent-hook-agent without producer transcript, report.md, or prior FAIL reviews"
+  },
+  "evidence_manifest": "annotations/PXD029646.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Three comment[sdrf template] columns declare NT=ms-proteomics, NT=human, NT=cell-lines each VV=v1.1.0 on all 8 rows; comment[sdrf version]=v1.1.0. Two comment[modification parameters] columns present. sdrf-tools structure OK. parse_sdrf validate-sdrf -t ms-proteomics|-t human|-t cell-lines all exit 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check CLEAN (10 terms: 9 verified, 0 hallucinated; Flp-In-T-REx-293 Cellosaurus-only with CVCL_U427). Instrument MS:1001742, cleavage MS:1001251, dissociation MS:1000133, DDA PRIDE:0000627, UNIMOD:4 Fixed C and UNIMOD:35 Variable M resolve. Cellosaurus API CVCL_U427 confirms ID Flp-In-T-REx-293, sex Female, age Fetus, derived-from-site kidney. parse_sdrf warns fetal stage / Flp-In-T-REx-293 absent from its local EFO/CLO lists; human.yaml explicitly lists fetal stage and Cellosaurus accession covers the cell line."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Local pride.json accession PXD029646 (MCU interactome AP-MS). DatasetEV1_legend MCU Single AP: GFP P7621,P7622,P7625,P7626 vs MCU P7623,P7624,P7627,P7628; 0.5 mg P7621–P7624 / 2 mg P7625–P7628. Manuscript + article_methods: HEK293 Flp-In-TREx, doxycycline-inducible SH-tagged MCU/GFP, trypsin, LTQ Orbitrap Velos. mascot_dat_params: MODS=Carbamidomethyl (C), IT_MODS=Oxidation (M), TOL=4 ppm, ITOL=0.3 Da. raw_method_header: CID NCE 30, FTMS 350–1800, tune 20130808-ESI-Velos. Live PRIDE files API: every item projectAccessions==[PXD029646]."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 8 comment[data file] values match PRIDE .raw listing and local files.json exactly (M546-E01…P7621 through M546-E08…P7628); no duplicates, no missing deposited raws, no non-raw assay files. Live fetch asserted projectAccessions PXD029646 only."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Factors genotype × protein amount yield 4 groups; characteristics[biological replicate] is 1 then 2 within each bait×input pair (GFP/0.5, MCU/0.5, GFP/2, MCU/2). Techrep=1, fraction=1, label-free. parse_sdrf convert-openms -t2: Conditions (4) with Files per condition [2,2,2,2]; openms.tsv carries Carbamidomethyl (C) fixed and Oxidation (M) variable on all rows."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "PXD file set is MCU Single-AP only (8 raws); LETM1 TAP/AP P-numbers in Dataset EV1 are absent from this accession and correctly omitted. Genotype free-text states inducible Strep-HA bait without inventing affinity columns. Custom characteristics[protein amount] matches Dataset EV1 input amounts and is disclosed in the evidence-manifest limitations. No unsupported sample-level demographics beyond Cellosaurus lineage (age/cell type/ancestry not available)."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run from caribbean-next-batch-fce071: parse_sdrf validate-sdrf -t ms-proteomics (OK), -t human (warnings only), -t cell-lines (warnings only); sdrf-tools structure OK; check CLEAN; score 100/100; convert-openms SUCCESS with 4×2 conditions. Artifact sha256 frozen and reconfirmed 24fda6e3077012d53c04c2688626df611b30a558688338da5212c504a075fe61."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[developmental stage] all rows; characteristics[cell line] all rows",
+      "message": "parse_sdrf emits ontology-list warnings for 'fetal stage' (EFO list) and 'Flp-In-T-REx-293' (CLO/BTO/EFO), despite template examples and Cellosaurus CVCL_U427.",
+      "evidence": "human.yaml lists fetal stage as an example value; Cellosaurus CVCL_U427 age=Fetus and ID=Flp-In-T-REx-293; sdrf-tools check reports Cellosaurus-only, not hallucinated."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "parse_sdrf convert-openms",
+      "message": "convert-openms reports WARNING 'No sample number identifier' (16×) while still succeeding with 4 conditions × 2 files.",
+      "evidence": "convert-openms -t2 verbose log: SUCCESS (WARNINGS=1); experimental_design.tsv maps 8 samples to four MSstats_Condition values with two files each."
+    }
+  ]
+}

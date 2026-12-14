@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD023964.sdrf.tsv",
+  "artifact_sha256": "0017f6453b31692bb3cff2c0268494b8f4a02ff6846f91d06a0bc7514145e49f",
+  "verdict": "PASS",
+  "summary": "Independent re-review after biological-replicate renumbering. Artifact matches paper Table 1 (5 Zika+ / 4 Zika− × 8 fractions × TMT10 channels 126–130C; 131 unused). Biological replicate IDs are 1–5 within Zika+ (samples 20,1,2,3,4) and 1–4 within controls (22,24,32,0), constant across each sample’s eight fractions. Deterministic validation and ontology check are clean; no blocker or important findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh independent-hook-agent without producer transcript; prior review JSON ignored except as overwritten target"
+  },
+  "evidence_manifest": "annotations/PXD023964.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared templates NT=ms-proteomics;VV=v1.1.0 and NT=human;VV=v1.1.0. parse_sdrf validate-sdrf passed for default, -t human, -t ms-proteomics, and -t human -t ms-proteomics. sdrf-tools structure OK (acquisition, template declaration, column order). 72 data rows; duplicate comment[sdrf template] and comment[modification parameters] columns are intentional."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 13/13 terms verified, 0 hallucinated, CLEAN. Controlled values include MS:1002634 Q Exactive Plus, MS:1001251 Trypsin, MS:1000422 HCD, PRIDE:0000564 hpHRP, PRIDE:0000627 DDA, UNIMOD:737/4/35, disease labels Zika virus infectious disease / normal, organism Homo sapiens, organism part placenta."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Local evidence asserted PXD023964 (pride.json accession; files.json accession; manuscript ProteomeXchange PXD023964; mzid/raw FTP paths under .../PXD023964/). Table 1 channel→sample→Zika status matches SDRF label/individual/disease. Instrument Q Exactive Plus and DDA/HCD/32 NCE/375–1400 m/z from raw method header (overrides PRIDE dropdown HF). Trypsin and TMT/carbamidomethyl/oxidation mods from paper + mzid. Age/sex not available documented in limitations."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 8 PRIDE .raw files appear exactly once per channel (9 channels × 8 fractions = 72 rows). comment[data file] set equals files.json raw list; fraction identifier 1–8 matches Fraction_N in filenames. TMT131 unused (no rows) matches Table 1 N/A."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 5 Zika+ individuals (samples 20,1,2,3,4 → TMT126,128C,129N,129C,130N) and 4 Zika− (22,24,32,0 → TMT127N,127C,128N,130C); each with fractions 1–8 and tech replicate 1. characteristics[disease] equals factor value[disease]. Biological replicates within disease: Zika+ 1–5 and normal 1–4 in placenta order 20,1,2,3,4 and 22,24,32,0; constant across each sample’s eight fraction rows (not all-1s)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported sample-level age/sex invented. Mass tolerances omitted with limitation note (not in paper/PRIDE/mzid protocol). Instrument Plus grounded in raw header against PRIDE HF dropdown. Biological-replicate numbering is within-condition indexing supported by distinct placentas in Table 1, not fabricated cohort sizes. TMT6plex UNIMOD:737 for TMT10plex mass is standard and claimed in evidence."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf: default OK; -t human OK; -t ms-proteomics OK; -t human -t ms-proteomics OK (exit 0). sdrf-tools structure OK; check CLEAN; score 93/100 (recommended mass-tolerance/cell-type/ancestry/developmental-stage columns absent; non-blocking)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD023964.evidence.json claims[characteristics[biological replicate]]",
+      "message": "Evidence manifest still states biological replicate value '1' for all rows; the SDRF now uses within-condition 1–5 / 1–4 numbering. Manifest claim is stale relative to the artifact under review.",
+      "evidence": "Claim text: 'Each channel is a distinct placenta (individual); each measured once.' with value '1'. SDRF has br 1–5 (Zika+) and 1–4 (normal)."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file",
+      "message": "Recommended precursor/fragment mass tolerance columns are absent.",
+      "evidence": "sdrf-tools score completeness note; evidence limitations state tolerances are not reported in paper, PRIDE, or mzid protocol."
+    }
+  ]
+}
