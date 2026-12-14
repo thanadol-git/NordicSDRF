@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD048464.sdrf.tsv",
+  "artifact_sha256": "5e0160c78e540c3493f00e1f43ab589311cc0bbd8817a7354811683d61f5b5f8",
+  "verdict": "PASS",
+  "summary": "Independent review of the 80-row TMT10plex SDRF (10 channels x 8 hpHRP fractions, one pool) found no blocking or important issues; channel-to-sample mapping, instrument, acquisition and search parameters were re-verified against the PRIDE record, the open-access paper, the Europe PMC supplementary Table S3 and a fresh range-read of a raw file header. Only minor improvements remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh hook agent without producer transcript; only the SDRF, evidence manifest, validation log, spec and independently re-fetched sources were used"
+  },
+  "evidence_manifest": "annotations/PXD048464.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Templates ms-proteomics 1.1.0, human 1.1.0, sample-metadata 1.0.0 derived independently (primary blood-derived MDM, human donors, MS proteomics; no cell-line template applies). All required columns present, 37 columns on every row, column order accepted, sdrf version v1.1.0, (data file,label) pairs unique (80/80), assay name equals data file stem on every row."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check: 12 terms checked, 12 verified, 0 hallucinated/mismatched/wrong-ontology. OLS4 re-resolution: PRIDE:0000564 High-pH reversed-phase chromatography (hpHRP), PRIDE:0000627 Data-dependent acquisition, MS:1002634 Q Exactive Plus, MS:1000422 beam-type CID (HCD short label sanctioned in README.adoc l.457); none obsolete. UNIMOD:737 TMT6plex, UNIMOD:4, UNIMOD:35, MS:1001251 Trypsin consistent. Treatment free text only raises validator warnings (optional column)."},
+    "source_evidence": {"status": "pass", "evidence": "Paper (PMC10970132) Methods: healthy women donors over 21 y (sex female), HIV-1ADA MOI 0.1 on day 7, JWH-133 0.5 uM, 13 dpi, TMT10-plex 9 samples + pool, Pierce hpH RP kit 8 elutions, Q-Exactive Plus DDA top10, MS1 375-1400 m/z. PRIDE dataProcessingProtocol: trypsin, 20 ppm / 0.02 Da, Oxidation M dynamic, Carbamidomethyl C and TMT (N-term, K) static. Fresh range-read of TMT_Pool1_Fraction8_Lester_28Jul2020.raw header: 'Method of Q Exactive Plus', scan range 375-1400 m/z, TopN 10, nce 32 (matches producer's Fraction1 evidence). Table S3 PDF re-extracted from Europe PMC supplementary zip (s001.zip) matches the channel map."},
+    "file_mapping": {"status": "pass", "evidence": "Fresh PRIDE v3 files/all (projectAccessions all PXD048464): 8 RAW files, all 8 used, each with exactly 10 channel rows; no non-raw files (msf/mzML/mzid excluded); fraction identifier matches FractionN in each file name."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed: 10 labels x 8 fractions = 80 rows. 126 pool (uninfected/vehicle), 127N/127C/128N D1/D2/D3 uninfected vehicle, 128C/129N/129C D1/D2/D3 HIV vehicle, 130N/130C/131 D1/D2/D3 HIV JWH-133 - identical to Table S3. Biological replicate equals donor number, individual consistent, factor value[treatment] equals characteristics[treatment] per sample (3 levels: 32/24/24 rows). Technical replicate 1 throughout (single injection per fraction)."},
+    "omission_safety": {"status": "pass", "evidence": "Every value traced to the paper, PRIDE record, Table S3 or raw header. No unsupported specificity: disease 'normal' reflects healthy donors (HIV infection is in vitro, captured in treatment); age left 'not available' rather than invented; pool not assigned a donor. PRIDE instrument dropdown 'Q Exactive' correctly overridden by two raw headers and the paper. Minor omissions of available evidence noted as findings."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t sample-metadata (full ontology): exit 0, 3 warnings (free-text treatment values). sdrf-tools check: exit 0, CLEAN. sdrf-tools score: 97/100, exit 0 (missing recommended ancestry category, developmental stage)."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[age], all 80 rows",
+      "message": "Age is 'not available' although the paper states donors were over 21 years of age; the human template accepts comparison values such as '>21Y'.",
+      "evidence": "Paper Methods 4.1: 'healthy women donors over 21 years of age'; human.yaml age description allows '>18Y, >=21Y'.",
+      "correction": "Optionally set characteristics[age] to '>21Y' for donor rows (and the pool), citing the paper."
+    },
+    {
+      "severity": "minor",
+      "category": "specificity",
+      "location": "characteristics[pooled sample], TMT126 rows (8 rows, one per fraction)",
+      "message": "The pool channel uses bare 'pooled'; sample-metadata recommends 'pooled' only when sources are unknown and SN= lists otherwise.",
+      "evidence": "Table S3: '1 pool of uninfected/vehicle controls from all donors'; sample-metadata.yaml pooled sample description.",
+      "correction": "If the pool is confirmed to contain only the D1-D3 uninfected/vehicle lysates, use SN=D1 uninfected, vehicle MDM lysate;SN=D2 ...;SN=D3 ...; otherwise keep 'pooled'."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[treatment] / factor value[treatment], all rows",
+      "message": "Treatment values combine infection and compound exposure as free text, producing three validator warnings.",
+      "evidence": "parse_sdrf warnings: terms not found in ncit;efo.",
+      "correction": "Optional: split infection and compound into separate characteristics (e.g. HIV-1 infection, JWH-133 CHEBI:146243 compound/dose) while keeping a combined factor value."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file (columns)",
+      "message": "Recommended human-template columns characteristics[ancestry category] and characteristics[developmental stage] are absent.",
+      "evidence": "sdrf-tools score completeness 91/100.",
+      "correction": "Optionally add them with 'not available' (ancestry) and 'adult' (developmental stage, supported by donors over 21)."
+    }
+  ]
+}

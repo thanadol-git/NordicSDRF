@@ -1,0 +1,34 @@
+##### Round 1 (2026-12-14T12:51:41Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD024636.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t sample-metadata
+WARNING: Term: HIV-1-infected macrophage-conditioned medium in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: HIV-1-infected macrophage-conditioned medium + anti-cathepsin B antibody in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: HIV-1-infected macrophage-conditioned medium + anti-serum amyloid P component antibody in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: HIV-1-infected macrophage-conditioned medium + CA-074 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: uninfected macrophage-conditioned medium in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: uninfected macrophage-conditioned medium + anti-cathepsin B antibody in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: uninfected macrophage-conditioned medium + anti-serum amyloid P component antibody in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: uninfected macrophage-conditioned medium + CA-074 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD024636.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD024636.sdrf.tsv --record scratchpad/PXD024636/evidence/pride.json --accession PXD024636
+PXD024636: every annotated value agrees with the deposit record.
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD024636.sdrf.tsv -t2 (run in scratchpad/PXD024636/openms)
+PROCESSING: PXD024636.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (9): dict_keys(['HIV-1-infected macrophage-conditioned medium', 'HIV-1-infected macrophage-conditioned medium + anti-cathepsin B antibody', 'HIV-1-infected macrophage-conditioned medium + anti-serum amyloid P component antibody', 'HIV-1-infected macrophage-conditioned medium + CA-074', 'uninfected macrophage-conditioned medium', 'uninfected macrophage-conditioned medium + anti-cathepsin B antibody', 'uninfected macrophage-conditioned medium + anti-serum amyloid P component antibody', 'uninfected macrophage-conditioned medium + CA-074', 'not applicable'])
+Files per condition: dict_values([6, 6, 6, 6, 6, 6, 6, 6, 6])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 54 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 54 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 54 times.
+WARNING: "No sample number identifier" occurred 108 times.
+SUCCESS (WARNINGS=4): PXD024636.sdrf.tsv
+[exit 0]
+

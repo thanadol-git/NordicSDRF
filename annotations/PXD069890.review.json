@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD069890.sdrf.tsv",
+  "artifact_sha256": "1584659bba69ee437fe11e4a7a56dcbb05b649b99df09f7b54e6079fd52fd554",
+  "verdict": "PASS",
+  "summary": "Independent adversarial review of the 72-row TMT10plex (9 channels x 8 hpHRP fractions) secretome SDRF for PXD069890 found no blocker or important issues. Channel-to-donor/condition mapping matches Supplementary Table S8 re-fetched from Europe PMC, all 8 deposited RAW files are mapped, instrument/NCE/scan range were re-confirmed from raw headers of fractions 1, 5 and 8, and all controlled terms resolve. Only minor improvements remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh hook-agent reviewer without the producer transcript; used only the original request, SDRF, evidence manifest, producer validation log (as untrusted), spec at sdrf-skills 0dac9ea, and independently re-fetched PRIDE/Europe PMC/OLS/raw-header data under scratchpad/PXD069890/review/."
+  },
+  "evidence_manifest": "annotations/PXD069890.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived from the header and templates.yaml: ms-proteomics 1.1.0, human 1.1.0 (extends sample-metadata 1.0.0), sample-metadata 1.0.0; all versions exist in the spec tree. parse_sdrf validate-sdrf -t ms-proteomics -t human -t sample-metadata exit 0 with only 3 warnings (free-text characteristics[treatment] not in NCIT/EFO). sdrf-tools structure OK. 37 columns, 72 rows, no duplicate (data file, label) pairs; factor value[treatment] equals characteristics[treatment] on every row; reserved words used correctly (age 'not available')."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 12/12 terms verified, 0 hallucinated, 0 label mismatches. OLS4 re-resolution (none obsolete): PRIDE:0000564 High-pH reversed-phase chromatography (hpHRP), PRIDE:0000627 Data-dependent acquisition, MS:1002634 Q Exactive Plus, MS:1000422 beam-type CID (HCD synonym), MS:1001251 Trypsin, UBERON:0000178 blood, CL:0000235 macrophage, PATO:0000461 normal, PATO:0000383 female. UNIMOD:737 TMT6plex (shared TMT10plex mass 229.163), UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation match the paper's search settings."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Supplementary Table S8 re-downloaded (Europe PMC PMC12608856 supplementaryFiles -> ijms-26-10596-s001.zip) and matches the SDRF exactly: 126/127N/127C = D1 uninfected-vehicle/HIV-vehicle/HIV-JWH-133 0.5 uM; 128N/128C/129N = D8; 129C/130N/130C = D10. Methods (manuscript.txt, PMC12608856): healthy female donors over 21 y, PBMC-derived MDM, HIV-1ADA MOI 0.1, JWH-133 0.5 uM, serum-free supernatant at 13 dpi, in-gel trypsin digestion, TMT10-plex single pool, Pierce high-pH RP kit 8 fractions all run, Q-Exactive Plus DDA top10 HCD, MS1 375-1400 m/z, PD 2.5 20 ppm / 0.02 Da, Ox(M) variable, CAM(C) and TMT(K, N-term) fixed. Raw headers range-read independently from fractions 1, 5 and 8 (both acquisition dates) all report 'Method of Q Exactive Plus', nce 32, HCD, full-MS scan range 375. PRIDE deposit instrument 'Q Exactive', organism part 'macrophage' and disease 'HIV infectious disease' are submitter-level and correctly superseded by raw header and Methods (donors healthy; infection is an in vitro treatment)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Live PRIDE v3 files/all (projectAccessions = PXD069890) lists 11 files: 8 RAW (TMT_Pool_Fraction1-8) and msf/mzML/mzid results. Every RAW file appears in exactly 9 rows (one per TMT channel) with fraction identifier equal to the Fraction<N> in the file name; assay name equals file stem; no non-raw or unmatched files referenced."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 9 samples = 3 donors x 3 conditions, 1 TMT10plex pool (channel 131 unused, no rows), 8 fractions, 72 rows; 24 rows per condition (convert-openms confirms 3 conditions x 24). Biological replicate = donor (D1/D8/D10) consistent with individual; technical replicate 1 throughout (single injection per fraction). Donor is balanced across conditions, so no confounding."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every value traces to Methods, Table S8, raw header or the PRIDE file list. No invented age, ancestry or developmental stage (age 'not available' because only '>21 years' is reported). Disease 'normal' is justified by 'healthy female donors'; organism part 'blood' by PBMC origin. Protein-ID (label-free screening) runs described in the paper are not in the deposit and are correctly not annotated."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer-run: parse_sdrf validate-sdrf -s annotations/PXD069890.sdrf.tsv -t ms-proteomics -t human -t sample-metadata -> exit 0 (warnings only); sdrf-tools check -> exit 0, CLEAN; sdrf-tools score -> 97/100, exit 0; sdrf-tools structure -> exit 0; sdrf-tools schema-check annotations/PXD069890.evidence.json -> valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "characteristics[developmental stage] (absent column, all rows)",
+      "message": "Recommended human-template column missing although the paper states donors were over 21 years of age.",
+      "evidence": "Methods: 'healthy female donors over 21 years of age'; sdrf-tools score flags missing recommended developmental stage. Correction: add characteristics[developmental stage] = adult (or leave absent if the campaign policy is not to infer it)."
+    },
+    {
+      "severity": "minor",
+      "category": "specificity",
+      "location": "characteristics[material type] rows 1-72",
+      "message": "Material type 'cell' does not convey that the analysed material is serum-free culture supernatant (secretome); this is stated only in source name.",
+      "evidence": "Template allowed values (tissue, cell, cell line, organism part, whole organism, synthetic) have no secretome/supernatant option, so 'cell' is the closest valid choice. Correction: optionally record the supernatant/secretome nature in an explicit optional column (e.g. a comment or characteristics[sample type]-style field) if the campaign convention allows."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[treatment] / factor value[treatment] rows 1-72",
+      "message": "Treatment values are free-text combinations of infection status and compound, producing validator warnings.",
+      "evidence": "Validator: 3 warnings 'not found in the given ontology list ncit;efo'. Correction: acceptable as is; optionally split into infection (HIV-1 ADA, MOI 0.1) and compound (JWH-133, CHEBI:146243, 0.5 uM) columns."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD069890.evidence.json claim for comment[label]",
+      "message": "Manifest states the value as 'TMT126..TMT131' although only 9 channels (126-130C) are used and 131 has no rows.",
+      "evidence": "SDRF has 9 distinct labels TMT126-TMT130C; Table S8 lists no 131 sample. Correction: state the label set as TMT126-TMT130C in the manifest."
+    }
+  ]
+}
