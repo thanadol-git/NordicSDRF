@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Nordic showcase wrapper around ``sdrf-tools audit-corpus``.
+
+Builds the Nordic accession list from ``lists/{sweden,denmark,norway,finland,iceland}/``
+and runs the sdrf-skills corpus triage against the attached BigBio checkout plus
+local ``annotations/``.
+
+Examples::
+
+    python3 scripts/audit_nordic_corpus.py
+    python3 scripts/audit_nordic_corpus.py --deep --limit 50
+    python3 scripts/audit_nordic_corpus.py -o deep/nordic/nordic_corpus_audit.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+NORDIC = ("sweden", "denmark", "norway", "finland", "iceland")
+PXD_RE = re.compile(r"PXD\d{6}")
+
+
+def nordic_accessions() -> list[str]:
+    found: set[str] = set()
+    for country in NORDIC:
+        d = ROOT / "lists" / country
+        if not d.is_dir():
+            continue
+        for path in d.glob("*.txt"):
+            found.update(PXD_RE.findall(path.read_text(errors="replace").upper()))
+    return sorted(found)
+
+
+def default_bigbio() -> Path:
+    sibling = ROOT.parent / "sdrf-annotated-datasets"
+    if sibling.is_dir():
+        return sibling
+    return Path("sdrf-annotated-datasets")
+
+
+def resolve_sdrf_tools() -> list[str]:
+    candidates = [
+        ROOT.parent / "sdrf-skills" / ".venv" / "bin" / "sdrf-tools",
+        Path("sdrf-tools"),
+    ]
+    for c in candidates:
+        if isinstance(c, Path) and c.is_file():
+            return [str(c)]
+    return [sys.executable, "-m", "tools"]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--root", type=Path, default=None, help="BigBio checkout (datasets/ + sandbox/)")
+    ap.add_argument(
+        "--accessions",
+        type=Path,
+        default=None,
+        help="Optional accession list (default: all Nordic lists)",
+    )
+    ap.add_argument("--deep", action="store_true", help="Run structure/score/check on existing SDRFs")
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("-o", "--output", type=Path, default=ROOT / "deep" / "nordic" / "nordic_corpus_audit.json")
+    ap.add_argument("--tsv", type=Path, default=ROOT / "deep" / "nordic" / "nordic_corpus_audit.tsv")
+    ap.add_argument("--max-rows", type=int, default=60)
+    args = ap.parse_args()
+
+    out_dir = ROOT / "deep" / "nordic"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.tsv.parent.mkdir(parents=True, exist_ok=True)
+
+    if args.accessions is not None:
+        acc_path = args.accessions.resolve()
+        accessions = PXD_RE.findall(acc_path.read_text(errors="replace").upper())
+        print(f"Accessions file: {len(accessions)} → {acc_path}")
+    else:
+        accessions = nordic_accessions()
+        acc_path = out_dir / "nordic_pilot_accessions.txt"
+        acc_path.write_text("\n".join(accessions) + "\n")
+        print(f"Nordic accessions: {len(accessions)} → {acc_path}")
+
+    bigbio = (args.root or default_bigbio()).resolve()
+    if not bigbio.is_dir():
+        print(f"error: BigBio root not found: {bigbio}", file=sys.stderr)
+        return 2
+
+    tools = resolve_sdrf_tools()
+    cmd = tools + [
+        "audit-corpus",
+        "--root", str(bigbio),
+        "--accessions", str(acc_path),
+        "--local-annotations", str(ROOT / "annotations"),
+        "--max-rows", str(args.max_rows),
+        "-o", str(args.output),
+    ]
+    if args.deep:
+        cmd.append("--deep")
+    if args.limit is not None:
+        cmd.extend(["--limit", str(args.limit)])
+
+    print("Running:", " ".join(cmd))
+    env = None
+    # When invoking via python -m tools, run from sdrf-skills root.
+    cwd = None
+    if tools[:2] == [sys.executable, "-m"]:
+        cwd = str((ROOT.parent / "sdrf-skills").resolve())
+
+    proc = subprocess.run(cmd, cwd=cwd)
+    if proc.returncode not in (0, 1):
+        return proc.returncode
+
+    # Derive TSV from the JSON report (single audit pass).
+    if args.output.is_file() and args.output.suffix.lower() == ".json":
+        import json
+
+        raw = json.loads(args.output.read_text())
+        lines = [
+            "accession\tin_datasets\tin_sandbox\tsandbox_kind\tlocal_sdrf\t"
+            "local_blocked\taction\tseverity\tclasses\tfindings"
+        ]
+        for r in raw.get("records", []):
+            findings = " | ".join(
+                f"{f.get('severity')}:{f.get('code')}:{f.get('summary')}"
+                for f in r.get("findings", [])
+            ).replace("\t", " ")
+            lines.append(
+                "\t".join([
+                    r.get("accession", ""),
+                    str(r.get("in_datasets", False)).lower(),
+                    str(r.get("in_sandbox", False)).lower(),
+                    r.get("sandbox_kind") or "",
+                    str(r.get("local_sdrf", False)).lower(),
+                    str(r.get("local_blocked", False)).lower(),
+                    r.get("action", ""),
+                    r.get("severity", ""),
+                    ",".join(r.get("classes") or []),
+                    findings,
+                ])
+            )
+        args.tsv.parent.mkdir(parents=True, exist_ok=True)
+        args.tsv.write_text("\n".join(lines) + "\n")
+        print(f"TSV: {args.tsv}")
+    return proc.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
