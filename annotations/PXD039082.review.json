@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD039082.sdrf.tsv",
+  "artifact_sha256": "a5016262fce0154567a8426a2d9d2cb81133b2a2f4374ce10dd9d77d08c7c674",
+  "verdict": "PASS",
+  "summary": "Independent review of the 10-row PXD039082 SDRF (5 NSCLC patients x tumor-bearing/nontumor BALF, timsTOF Pro DDA-PASEF, label-free) found no blocker or important issues; three minor provenance/completeness notes.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh-context reviewer subagent; no producer transcript or prior review report read; only the SDRF, evidence manifest, cited evidence files, spec at 03df7bc7 and public PRIDE/OLS/Europe PMC re-queries used"
+  },
+  "evidence_manifest": "annotations/PXD039082.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Active templates derived independently from templates.yaml: ms-proteomics 1.1.0 (technology) + human 1.1.0 (sample); oncology/clinical-metadata are optional and no staging/treatment/demographic data exist. parse_sdrf validate-sdrf -t ms-proteomics -t human: 'Everything seems to be fine', exit 0. sdrf-tools structure OK. 10 rows x 31 columns, no ragged rows, 10 unique source names, 10 unique data files; biological replicate matches ^\\d+$ and restarts per factor group per README replicate section; individual ids patient_N match identifier validator."},
+    "ontology_integrity": {"status": "pass", "evidence": "Re-resolved via OLS4: BTO:0000155 bronchoalveolar lavage fluid, MS:1000133 collision-induced dissociation, MS:1003005 timsTOF Pro, PRIDE:0000627 Data-dependent acquisition, PRIDE:0000608 Dithiothreitol (DTT), PRIDE:0000599 Iodoacetamide (IAA), MS:1001251 Trypsin - all labels exact, none obsolete. 'non-small cell lung carcinoma' exact label of MONDO:0005233 (and DOID:3908 used by PRIDE). 'normal' = PATO:0000461. UNIMOD:4 Carbamidomethyl C fixed and UNIMOD:35 Oxidation M variable correct. sdrf-tools check: 12/12 verified, CLEAN."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE record (re-fetched file list, projectAccessions=PXD039082) confirms Homo sapiens, NSCLC, timsTOF Pro, trypsin, 20 ppm precursor/fragment tolerance, Carbamidomethyl fixed/Oxidation variable. Paper Methods excerpt (Vu et al. 2024, PMID 38295123) supports BALF from tumor-bearing and nontumor lungs of 5 NSCLC patients, label-free, Top14 depletion, DTT/IAA, DDA PASEF. Table S1 transcription maps 3/2, c/d, I/f, k/L, o/n to patients 1-5 Tumor/Normal; SDRF follows it exactly and every Tumor id is a BALF_C_ run and every Normal id a BALF_N_ run, independently corroborating disease assignment from filenames. Age/sex correctly 'not available'."},
+    "file_mapping": {"status": "pass", "evidence": "PRIDE v3 files/all re-queried: 10 RAW-category files (*.d.egg) and 10 SEARCH protein_*.tsv. All 10 RAW files appear exactly once in comment[data file]; no missing, duplicate or non-raw entries; search outputs correctly excluded."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed: 5 individuals x 2 conditions (non-small cell lung carcinoma n=5, normal n=5), paired by characteristics[individual]; biological replicate 1-5 per group consistent with individual; technical replicate 1, fraction 1, one injection per sample (abstract: single injection of 100 ng). Factor value[disease] equals characteristics[disease] per row. convert-openms reports 2 conditions x 5 files."},
+    "omission_safety": {"status": "pass", "evidence": "Every non-trivial value traced to PRIDE, the Methods excerpt or Table S1. No fabricated demographics, histology subtype, stage or treatment; 'normal' for nontumor-lung BALF follows SAMPLE-GUIDELINES adjacent-normal example. No unsupported specificity (disease kept at NSCLC level, no subtype). Missing recommended columns (cell type, ancestry category, developmental stage) are omissions without false assertions."},
+    "deterministic_validation": {"status": "pass", "evidence": "Run by reviewer at hash a5016262...: parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0; sdrf-tools check exit 0 CLEAN; sdrf-tools score exit 0 96/100; sdrf-tools structure exit 0; sdrf-tools schema-check on evidence manifest valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "characteristics[individual], characteristics[biological replicate], source name (pairing of tumor/normal runs)",
+      "message": "Patient pairing rests on a transcription of paywalled Table S1 that the reviewer could not re-fetch (Wiley supplement URL returned HTTP 403; Europe PMC has no open full text).",
+      "evidence": "Tumor/normal assignment is independently corroborated by BALF_C_/BALF_N_ filename prefixes, and sample letters match Table S1 ids case-insensitively; only the cross-sample patient pairing is unverifiable without access. Acceptable as cited evidence; re-confirm if library access is available."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "characteristics[depletion], comment[reduction reagent], comment[alkylation reagent]",
+      "message": "Depletion (Top14), DTT and IAA are supported only by the paywalled Methods excerpt; the PRIDE sample protocol does not mention them.",
+      "evidence": "PRIDE sampleProcessingProtocol covers digestion/desalting/LC only. Carbamidomethyl fixed modification is consistent with IAA alkylation. No correction needed unless the excerpt is found inaccurate."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file (columns)",
+      "message": "Recommended human-template columns characteristics[ancestry category], characteristics[developmental stage] and characteristics[cell type] are absent.",
+      "evidence": "sdrf-tools score lists them as missing recommended columns. Could be added as 'not available' (ancestry) / 'adult' only if evidenced / 'not applicable' (cell type for BALF) - add only values the sources support."
+    }
+  ]
+}

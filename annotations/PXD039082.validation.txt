@@ -1,0 +1,149 @@
+$ parse_sdrf validate-sdrf -s annotations/PXD039082.sdrf.tsv -t ms-proteomics -t human
+ERROR: Value 'patient 1' does not match required pattern
+ERROR: Value 'patient 2' does not match required pattern
+ERROR: Value 'patient 3' does not match required pattern
+ERROR: Value 'patient 4' does not match required pattern
+ERROR: Value 'patient 5' does not match required pattern
+There were validation errors.
+exit code: 1
+
+$ sdrf-tools structure annotations/PXD039082.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD039082.sdrf.tsv --record scratchpad/PXD039082/evidence/pride.json --accession PXD039082
+PXD039082: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD039082.sdrf.tsv -t2 (run in scratchpad/PXD039082/openms)
+PROCESSING: ../../../annotations/PXD039082.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[depletion]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (2): dict_keys(['non-small cell lung carcinoma', 'normal'])
+Files per condition: dict_values([5, 5])
+WARNING: "No sample number identifier" occurred 20 times.
+SUCCESS (WARNINGS=1): ../../../annotations/PXD039082.sdrf.tsv
+exit code: 0
+# Round 2 (after fixing individual identifiers, removing undocumented tolerance columns, NCIT treatment names)
+$ parse_sdrf validate-sdrf -s annotations/PXD039082.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD039082.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD039082.sdrf.tsv --record scratchpad/PXD039082/evidence/pride.json --accession PXD039082
+PXD039082: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD039082.sdrf.tsv -t2 (run in scratchpad/PXD039082/openms)
+PROCESSING: ../../../annotations/PXD039082.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[depletion]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (2): dict_keys(['non-small cell lung carcinoma', 'normal'])
+Files per condition: dict_values([5, 5])
+WARNING: "No sample number identifier" occurred 20 times.
+SUCCESS (WARNINGS=1): ../../../annotations/PXD039082.sdrf.tsv
+exit code: 0
+
+# Round after first review: comment[dissociation method] switched to MS accessions (HCD MS:1000422 per spec README; CID MS:1000133) so terms are children of MS:1000044; PXD024636 pool treatment -> not applicable
+$ parse_sdrf validate-sdrf -s annotations/PXD039082.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD039082.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD039082.sdrf.tsv --offline
+Hallucination Report: annotations/PXD039082.sdrf.tsv
+  Terms checked:     8
+  Verified:          2
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD039082.sdrf.tsv
+Quality Score: 96/100 (Excellent)
+
+  Completeness:  87/100 ████████░░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[cell type]
+    - Missing recommended column: characteristics[ancestry category]
+    - Missing recommended column: characteristics[developmental stage]
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD039082.sdrf.tsv --record scratchpad/PXD039082/evidence/pride.json --accession PXD039082
+PXD039082: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD039082.sdrf.tsv -t2 (run in scratchpad/PXD039082/openms)
+PROCESSING: ../../../annotations/PXD039082.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[depletion]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (2): dict_keys(['non-small cell lung carcinoma', 'normal'])
+Files per condition: dict_values([5, 5])
+WARNING: "No sample number identifier" occurred 20 times.
+SUCCESS (WARNINGS=1): ../../../annotations/PXD039082.sdrf.tsv
+exit code: 0
+
+# NOTE: earlier 'Round 2' and 'Round after first review' headers in this file were written for the whole six-PXD batch; for PXD039082 they changed only characteristics[individual] (patient_N, no spaces) and the dissociation accession (MS:1000133). Tolerance columns (20 ppm, documented) were never removed here.
+# Round after second review: characteristics[biological replicate] = patient number (1-5 per group)
+$ parse_sdrf validate-sdrf -s annotations/PXD039082.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD039082.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD039082.sdrf.tsv --offline
+Hallucination Report: annotations/PXD039082.sdrf.tsv
+  Terms checked:     8
+  Verified:          2
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD039082.sdrf.tsv
+Quality Score: 96/100 (Excellent)
+
+  Completeness:  87/100 ████████░░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[cell type]
+    - Missing recommended column: characteristics[ancestry category]
+    - Missing recommended column: characteristics[developmental stage]
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD039082.sdrf.tsv --record scratchpad/PXD039082/evidence/pride.json --accession PXD039082
+PXD039082: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD039082.sdrf.tsv -t2 (run in scratchpad/PXD039082/openms)
+PROCESSING: ../../../annotations/PXD039082.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[depletion]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (2): dict_keys(['non-small cell lung carcinoma', 'normal'])
+Files per condition: dict_values([5, 5])
+WARNING: "No sample number identifier" occurred 20 times.
+SUCCESS (WARNINGS=1): ../../../annotations/PXD039082.sdrf.tsv
+exit code: 0

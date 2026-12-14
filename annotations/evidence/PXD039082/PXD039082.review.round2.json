@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD039082.sdrf.tsv",
+  "artifact_sha256": "33a9399e50cf369c63681dbd0c8b5768637c25787b4563ae177acbab044635ff",
+  "verdict": "FAIL",
+  "summary": "Structurally valid and well sourced (10/10 PRIDE RAW files mapped, all controlled terms resolve, technical values match PRIDE protocol and paper excerpt), but characteristics[biological replicate] is 1 for all five independent patients in each disease group, contradicting the spec rule that independent biological samples are numbered within each factor-value group. One important finding blocks approval.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh-context reviewer subagent; no producer transcript or self-assessment used. Inputs: original request, SDRF, evidence manifest and cited local evidence, validation.txt, spec 03df7bc7, live PRIDE v3 API."
+  },
+  "evidence_manifest": "annotations/PXD039082.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0; sdrf-tools structure OK; 10 rows x 31 columns, no duplicate rows; material type 'organism part' and depletion 'depletion' are within TERMS.tsv fixed value sets; templates ms-proteomics v1.1.0 + human v1.1.0 match templates.yaml latest versions."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check (online): 12 terms checked, 12 verified, 0 hallucinated/label mismatch/wrong ontology/UNIMOD swap. timsTOF Pro MS:1003005 matches PRIDE instrument; UNIMOD:4 Carbamidomethyl C fixed and UNIMOD:35 Oxidation M variable match the data processing protocol."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE record re-fetched (title, timsTOF Pro, publication 2026-10-15) and agrees with pride.json. Trypsin, DTT, IAA, Top-14 depletion, DDA PASEF, 20 ppm precursor/fragment, fixed/variable mods all traced to paper Methods excerpt and/or PRIDE protocols. Tumor/normal patient pairing rests on the producer's transcription of paywalled Table S1 (supplement download returns HTTP 403 to the reviewer); it is internally consistent with run names (BALF_C_* = Tumor IDs, BALF_N_* = Normal IDs) and the paper's 10 samples / 5 patients statement."},
+    "file_mapping": {"status": "pass", "evidence": "PRIDE v3 files/all (projectAccessions=PXD039082) lists 10 RAW files (*.d.egg) and 10 SEARCH protein_*.tsv; all 10 RAW names appear exactly once in comment[data file], no unmatched or non-raw entries; assay name equals data file."},
+    "design_consistency": {"status": "fail", "evidence": "Recomputed: 5 patients x 2 conditions (non-small cell lung carcinoma / normal) = 10 samples, 1 run each, label free, fraction 1, technical replicate 1; characteristics[individual] patient_1..5 correctly encodes pairing. However biological replicate is 1 for all 5 independent patients within each factor group (see finding 1)."},
+    "omission_safety": {"status": "pass", "evidence": "Age and sex set to 'not available' (Table S1 lacks demographics); no histology subtype, stage or smoking added; no unsupported tolerances or modifications; disease 'normal' for nontumor-lung BALF follows SAMPLE-GUIDELINES 'adjacent normal' convention (PATO:0000461) and is disclosed as a limitation."},
+    "deterministic_validation": {"status": "pass", "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf -t ms-proteomics -t human (exit 0, 'Everything seems to be fine'); sdrf-tools check (exit 0, CLEAN 12/12); sdrf-tools score (96/100, exit 0); sdrf-tools structure (exit 0); sdrf-tools schema-check on evidence manifest (valid)."}
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design",
+      "location": "characteristics[biological replicate], rows 1-10",
+      "message": "All ten rows carry biological replicate 1, so each condition appears to have a single biological replicate although it contains five independent patients. Correction: number replicates within each factor value[disease] group, e.g. patient_N -> N (rows for patient_1..5 = 1..5 in both the carcinoma and normal groups), keeping characteristics[individual] for pairing.",
+      "evidence": "Spec README 'Encoding sample technical and biological replicates': biological replicate = 'Independent biological samples. Numbering restarts per experimental condition (factor value group)', with the example patient_001 -> 1, patient_002 -> 2. '1 for all' is reserved for 'When no replicates are performed'. Table S1/paper: 5 distinct patients per condition."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD039082.validation.txt",
+      "message": "Validation log contains round notes that do not describe this dataset (errors for 'patient 1' values, 'removing undocumented tolerance columns', 'NCIT treatment names', 'PXD024636 pool treatment'), while the final SDRF retains documented 20 ppm tolerance columns and has no treatment column. Keep per-dataset logs scoped to the accession.",
+      "evidence": "validation.txt Round 2 and post-review headers; SDRF columns 24-25 present with 20 ppm."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[individual] / characteristics[disease], all rows",
+      "message": "Tumor/nontumor patient pairing depends solely on the producer's transcription of paywalled Table S1, which the reviewer could not re-open (Wiley supplement HTTP 403). Not contradicted by any available source.",
+      "evidence": "annotations/evidence/PXD039082/evidence_tableS1.tsv; run names and paper excerpt consistent."
+    },
+    {
+      "severity": "minor",
+      "category": "specificity",
+      "location": "file-level",
+      "message": "The tumor-bearing vs nontumor lung sampling context is encoded only via disease and source name. Optionally add the clinical-metadata template with characteristics[sampling site] to state it explicitly.",
+      "evidence": "TERMS.tsv sampling site (EFO:0000688) is available in clinical-metadata; paper: BALF from tumor-bearing and nontumor lungs."
+    }
+  ]
+}
