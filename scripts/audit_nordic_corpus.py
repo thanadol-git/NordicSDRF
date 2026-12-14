@@ -127,29 +127,36 @@ def main() -> int:
     if proc.returncode not in (0, 1):
         return proc.returncode
 
-    # Derive TSV from the JSON report (single audit pass).
+    # Derive TSV + action status from the JSON report (single audit pass).
     if args.output.is_file() and args.output.suffix.lower() == ".json":
         import json
+        from collections import defaultdict
+        from datetime import datetime, timezone
 
         raw = json.loads(args.output.read_text())
         lines = [
             "accession\tin_datasets\tin_sandbox\tsandbox_kind\tlocal_sdrf\t"
             "local_blocked\taction\tseverity\tclasses\tfindings"
         ]
+        by_action: dict[str, list[str]] = defaultdict(list)
         for r in raw.get("records", []):
+            acc = r.get("accession", "")
+            action = r.get("action", "") or "unknown"
+            if acc:
+                by_action[action].append(acc)
             findings = " | ".join(
                 f"{f.get('severity')}:{f.get('code')}:{f.get('summary')}"
                 for f in r.get("findings", [])
             ).replace("\t", " ")
             lines.append(
                 "\t".join([
-                    r.get("accession", ""),
+                    acc,
                     str(r.get("in_datasets", False)).lower(),
                     str(r.get("in_sandbox", False)).lower(),
                     r.get("sandbox_kind") or "",
                     str(r.get("local_sdrf", False)).lower(),
                     str(r.get("local_blocked", False)).lower(),
-                    r.get("action", ""),
+                    action,
                     r.get("severity", ""),
                     ",".join(r.get("classes") or []),
                     findings,
@@ -158,7 +165,81 @@ def main() -> int:
         args.tsv.parent.mkdir(parents=True, exist_ok=True)
         args.tsv.write_text("\n".join(lines) + "\n")
         print(f"TSV: {args.tsv}")
+
+        # Campaign status + per-action queues (full Nordic runs only).
+        writing_campaign = args.output.resolve() == (audits_dir / "full.json").resolve()
+        if writing_campaign or args.accessions is None:
+            write_action_status(
+                out_dir,
+                by_action,
+                source=args.output,
+            )
     return proc.returncode
+
+
+PRIMARY_ACTIONS = ("promote", "fix", "annotate", "inspect", "keep")
+
+
+def write_action_status(
+    out_dir: Path,
+    by_action: dict[str, list[str]],
+    *,
+    source: Path,
+) -> None:
+    """Write audits/STATUS.md and accessions/by_action/<action>.txt."""
+    from datetime import datetime, timezone
+
+    audits = out_dir / "audits"
+    queues = out_dir / "accessions" / "by_action"
+    audits.mkdir(parents=True, exist_ok=True)
+    queues.mkdir(parents=True, exist_ok=True)
+
+    for path in queues.glob("*.txt"):
+        path.unlink()
+
+    total = sum(len(v) for v in by_action.values())
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+    actions_to_write = list(PRIMARY_ACTIONS) + sorted(
+        a for a in by_action if a not in PRIMARY_ACTIONS
+    )
+    for action in actions_to_write:
+        ordered = sorted(set(by_action.get(action, [])))
+        (queues / f"{action}.txt").write_text("\n".join(ordered) + ("\n" if ordered else ""))
+
+    # Keep a convenience alias for the next FIX batch init path in README.
+    fix_alias = out_dir / "accessions" / "fix_queue.txt"
+    fix_alias.write_text((queues / "fix.txt").read_text())
+
+    def count(action: str) -> int:
+        return len(set(by_action.get(action, [])))
+
+    rows = []
+    for action in PRIMARY_ACTIONS:
+        n = count(action)
+        rows.append(f"| `{action}` | {n} | [`by_action/{action}.txt`](../accessions/by_action/{action}.txt) |")
+    others = sorted(a for a in by_action if a not in PRIMARY_ACTIONS)
+    for action in others:
+        n = count(action)
+        rows.append(f"| `{action}` | {n} | [`by_action/{action}.txt`](../accessions/by_action/{action}.txt) |")
+
+    status = (
+        f"# Nordic corpus action status\n\n"
+        f"_Refreshed {stamp} from `{source.name}` — {total} accessions._\n\n"
+        f"| Action | Count | Queue |\n"
+        f"|--------|------:|-------|\n"
+        + "\n".join(rows)
+        + "\n\n"
+        f"Primary work queues: **promote** / **fix** / **annotate** / **inspect**. "
+        f"**keep** is already in BigBio datasets with no major findings.\n"
+    )
+    status_path = audits / "STATUS.md"
+    status_path.write_text(status)
+    print(f"Status: {status_path}")
+    for action in PRIMARY_ACTIONS:
+        print(f"  {action:16} {count(action):5}")
+    for action in others:
+        print(f"  {action:16} {count(action):5}")
 
 
 if __name__ == "__main__":
