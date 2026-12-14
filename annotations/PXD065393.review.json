@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD065393.sdrf.tsv",
+  "artifact_sha256": "7c4e75011e3a7fe6f546c11b59c135377fed0a204c2cd15b23a98ef14e1bb6cd",
+  "verdict": "PASS",
+  "summary": "Independent review of the 18-run label-free dia-PASEF hippocampus SDRF (3 AAV-sR3 vs 3 AAV control mice, technical triplicates) found no blocker or important issues. Sample-to-group mapping, file mapping, protocol parameters and ontology terms were re-verified against the PRIDE record, the deposited Alitalo_HCL_norm.xlsx, and the Neuron 2026 STAR Methods. Only minor improvements remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh-context hook agent launched with only the original request, SDRF, evidence manifest, validation output and spec; producer transcript and producer review/report files not read."
+  },
+  "evidence_manifest": "annotations/PXD065393.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates ms-proteomics, vertebrates, dia-acquisition (all v1.1.0, matching request and templates.yaml; vertebrates extends sample-metadata, dia-acquisition extends ms-proteomics). All required columns present (source name, assay name, technology type, technical replicate, data file, organism, organism part, biological replicate, disease, developmental stage, instrument, cleavage agent, label, fraction identifier, proteomics data acquisition method). 18 rows x 36 columns, uniform shape, no duplicate assay names or data files. Acquisition method 'Data-independent acquisition' is in the dia-acquisition allowed value list. Structured NT/AC/TA/PP/MT syntax valid."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4 resolved, none obsolete: UBERON:0002421 hippocampal formation; EFO:0001272 adult; MS:1003005 timsTOF Pro; MS:1001251 Trypsin; PRIDE:0000609 TCEP; PRIDE:0000599 IAA; PATO:0000461 normal; UNIMOD:4 Carbamidomethyl, UNIMOD:1 Acetyl, UNIMOD:35 Oxidation. C57BL/6J resolves to EFO:0000606 (not NCBITaxon, hence validator warning). sdrf-tools check: 10/10 terms verified, 0 hallucinated, 0 label mismatches. Treatment values are free-text construct names (no ontology term exists); warning only."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE sampleProcessingProtocol/dataProcessingProtocol and paper STAR Methods (manuscript.txt lines 279-300): adult 2-month-old C57BL/6J male mice injected i.p. with AAV9-mVEGFR3(1-4)-Ig (sR3) or control AAV-mVEGFR3(4-7)-Ig littermates; hippocampus 9-15 mg; 5 mM TCEP, 10 mM IAA, Promega trypsin; Evosep One + timsTOF Pro dia-PASEF, HCL m/z 383.0-1333.0, 19 variable steps; DIA-NN 1.8.0 fixed carbamidomethyl C, variable acetyl protein N-term and oxidation M, mass accuracy 1.5e-05 MS1/MS2 (=15 ppm); technical triplicates for DIA; n=3 in chronic model. All SDRF values consistent with these statements."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files_all.json (19 entries, every projectAccessions == ['PXD065393']): 18 RAW .d.zip + 1 SEARCH xlsx. All 18 RAW files appear exactly once in comment[data file]; no unmatched or non-raw files annotated; assay name = file name minus .zip."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Alitalo_HCL_norm.xlsx merged headers E1:G1, H1:J1, K1:M1 = 'A (WT+sR3)' over SAe900/901/902 runs 8218-8230; N1:P1, Q1:S1, T1:V1 = 'B (WT+Ctrl)' over SAe926/821/845 runs 8233-8235, 8203-8210. SDRF assigns the same groups. 6 individuals, 3 biological replicates per condition (numbered 1-3 within group), technical replicate 1-3 matching file suffix A/B/C and xlsx R1-R3. One factor (treatment) with 2 levels x 9 runs; no fractions (fraction identifier 1); label free."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every annotated value traced to PRIDE, paper or deposited matrix; no unsupported specificity (organism part refined from PRIDE 'brain' to hippocampal formation is supported by protocol 'hippocampus (HCL)'). DDA-PASEF runs mentioned in protocol are absent from the deposit, correctly not annotated. Isolation window width 'not available' is honest (variable windows). Omitted material evidence (age at collection 16 months) and recommended dissociation method noted as minor findings."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates -t dia-acquisition -> 'Most seems to be fine. There were only warnings.' (3 ontology warnings: two treatment free-text values, C57BL/6J not in NCBITaxon), no errors; sdrf-tools check -> CLEAN 10/10; sdrf-tools score -> 100/100; sdrf-tools schema-check evidence manifest -> valid. Producer's convert-openms also succeeded (2 conditions x 9 files)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[developmental stage] rows 1-18; evidence manifest limitations[0]",
+      "message": "Age at tissue collection is stated in the paper but not captured, and the manifest limitation wrongly says the collection interval is unknown.",
+      "evidence": "manuscript.txt line 280: 'The skull and brain samples for IHC and proteomic analysis were collected at 16 months of age.' Correction criterion: add characteristics[age] = 16M (optional for vertebrates) or at least correct the manifest limitation; 'adult' remains valid."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "comment[dissociation method] (absent, all rows)",
+      "message": "Recommended ms-proteomics column comment[dissociation method] is omitted rather than filled.",
+      "evidence": "ms-proteomics 1.1.0 marks it recommended with not available allowed; protocol does not state the fragmentation type. Correction criterion: add the column with 'not available' (or NT=collision-induced dissociation;AC=MS:1000133 if sourced)."
+    },
+    {
+      "severity": "minor",
+      "category": "specificity",
+      "location": "characteristics[strain or breed] rows 1-18; comment[proteomics data acquisition method] rows 1-18",
+      "message": "Values could carry accessions/specific terms that are available.",
+      "evidence": "C57BL/6J resolves to EFO:0000606 (would clear the NCBITaxon warning if written NT=C57BL/6J;AC=EFO:0000606 where supported). PRIDE experimentTypes lists diaPASEF (PRIDE:0000650), an allowed dia-acquisition value. Correction criterion: optional refinement; current values are valid."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "file (review context)",
+      "message": "Local sdrf-skills checkout is at revision 0dac9ea, not the dcb2a41 named in the request.",
+      "evidence": "git rev-parse --short HEAD in /home/thanadol/Documents/GitHub/sdrf-skills -> 0dac9ea; template versions used (1.1.0) are as pinned, so no effect on the verdict."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+##### Round 1 — 2026-12-08T23:38:15+01:00 — sha256 e30ef0670724492fea5636952f62c7e447677340bb55e4a3d7d6ee7f266608a4
+$ parse_sdrf validate-sdrf -s annotations/PXD013062.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines
+WARNING: Term: KMF in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD013062.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD013062.sdrf.tsv --record scratchpad/PXD013062/evidence/pride.json --accession PXD013062
+PXD013062: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD013062.sdrf.tsv -t2  (cwd scratchpad/PXD013062/openms)
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/finland-next-batch-abbd49/annotations/PXD013062.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (3): dict_keys(['Ptk2 knockout', 'Ptk2 knockout + GFP-FAK wild type', 'Ptk2 knockout + GFP-FAK K454R'])
+Files per condition: dict_values([7, 8, 6])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 21 times.
+WARNING: "No sample number identifier" occurred 42 times.
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/finland-next-batch-abbd49/annotations/PXD013062.sdrf.tsv
+exit code: 0
+

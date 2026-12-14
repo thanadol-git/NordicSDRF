@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD030838.sdrf.tsv",
+  "artifact_sha256": "4cd5ae6b1519e0eb3f0b97674119068f0444a9a59515af6dd459df6097d30fa7",
+  "verdict": "PASS",
+  "summary": "Independent review of the 22-run diaPASEF mouse-brain SDRF (4 treatment groups A-D) found no blocker or important issues. Official validation for ms-proteomics, vertebrates and dia-acquisition passes with warnings only, all 8 controlled terms resolve, the 22 data files match the PRIDE RAW .d.7z list one-to-one, and the biological and technical values trace to the PRIDE protocol, the deposited Experimental_details.docx and Montaser et al. Life Sci 2022. The minor findings are about provenance and wording.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh-context hook agent spawned with only the original request, SDRF, evidence manifest, validation output and spec; producer transcript, earlier review reports and PXD030838.review.json were not read."
+  },
+  "evidence_manifest": "annotations/PXD030838.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "23 lines x 35 columns, uniform row shape; templates ms-proteomics/vertebrates/dia-acquisition v1.1.0 declared and consistent with templates.yaml (dia-acquisition extends ms-proteomics; vertebrates is a sample layer); required vertebrate columns present (disease, developmental stage, strain or breed, sex, individual); ms1 scan range uses {n}m/z-{n}m/z syntax; structured NT=/AC= values well-formed; no duplicate assay names or data files."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check: 8 terms checked, 8 verified, CLEAN. OLS4 re-resolution: UBERON:0000955 brain, MS:1003005 timsTOF Pro, MS:1001251 Trypsin, PRIDE:0000608 Dithiothreitol (DTT), PRIDE:0000599 Iodoacetamide (IAA), PRIDE:0000450 Data-independent acquisition, NCIT:C101788 Lipopolysaccharide, EFO:0001272 adult; none obsolete; UNIMOD:4 Carbamidomethyl on C. Combination treatment labels and vehicle are free text (validator warnings only; no single NCIT/EFO term exists for these combinations); strain is free text per TERMS.tsv."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE record (accession/title verified as PXD030838): Mus musculus, brain, nanoElute-timsTOF Pro diaPASEF, m/z 100-1700, 1/K0 0.6-1.6, precursor 400-1000, 26 Th windows, SDT buffer with 100 mM DTT. Montaser 2022 excerpts: 8-week-old male healthy C57BL/6JOlaHsd mice; iodoacetamide alkylation; trypsin (Promega 1:100, 18 h) digestion; and the paper cites PXD030838. Experimental_details.docx defines A=Control/vehicle, B=LPS, C=LPS+SA, D=LPS+SA-AA. DIA-NN Main_output head shows only UniMod:4, which supports fixed carbamidomethylation with no variable modifications annotated."},
+    "file_mapping": {"status": "pass", "evidence": "Live PRIDE v3 files/all (30 files, all projectAccessions=PXD030838): the 22 RAW *.d.7z names exactly match the 22 comment[data file] values (diff empty, no duplicates). GPFdata.7z (pooled GPF library runs) is excluded because it is not a sample run, which the manifest states as a limitation; FASTA, SEARCH and speclib files are non-raw."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed: A=5 (A2-A6), B=5 (B1,B3-B6), C=6, D=6 runs; group letter in each run name matches the treatment and factor value on every row; factor value[treatment] equals characteristics[treatment]; one run per individual; biological replicate numbered 1..n within each group; technical replicate 1, fraction 1, label free. This gives 4 conditions with 5/5/6/6 files, which matches convert-openms."},
+    "omission_safety": {"status": "pass", "evidence": "Every populated value traces to PRIDE, the deposited design table, DIA-NN output or the paper. The paper confirms reduction, alkylation and enzyme directly, so the cross-dataset facility protocol (PXD082804) is not needed for them. Mass tolerances, doses and timing are not stated per run and are correctly omitted rather than invented. Developmental stage 'adult' for 8-week-old mice and sex/strain are cohort-level but uniform for all 30 animals by the Methods. Disease is 'not available' for LPS-challenged groups and not fabricated."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates -t dia-acquisition: exit 0, 4 ontology warnings only (3 combination/vehicle treatment labels, strain C57BL/6JOlaHsd). sdrf-tools check: exit 0, CLEAN. sdrf-tools score: 88/100, with only the recommended precursor/fragment mass tolerance columns missing. Producer validation log for the same sha256 also shows structure OK and reconcile exit 0 (MINOR trypsin note, resolved by the paper)."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD030838.evidence.json claims[characteristics[disease] rows 1-22]",
+      "message": "The manifest claims disease 'normal' for rows 1-22, but the SDRF has 'normal' only for the 5 vehicle rows (mouse_brain_A2-A6) and 'not available' for the 17 LPS-treated rows (B1-D6). Correction criterion: the manifest disease claim states the per-group values actually in the SDRF, with the rationale for 'not available' in LPS groups.",
+      "evidence": "cut -f6 of the SDRF: 'normal' in rows 1-5, 'not available' in rows 6-22; the manifest claim value is 'C57BL/6JOlaHsd; male; adult; normal' over rows 1-22."
+    },
+    {
+      "severity": "minor",
+      "category": "annotation",
+      "location": "characteristics[disease] rows 6-22 (groups B, C, D)",
+      "message": "Disease 'not available' for LPS-challenged mice is defensible, because no diagnosed disease is stated and the treatment column carries the LPS challenge. It does, however, make disease co-vary with the factor. Correction criterion (optional): keep 'not available' or use 'normal' consistently for these healthy-at-baseline animals, and document the choice; do not introduce an inferred disease term unless the paper names the induced condition.",
+      "evidence": "Montaser 2022 section 2.4: 'male healthy mice'; vertebrates.yaml: 'Use normal for healthy animals'; the PRIDE title describes 'LPS-induced' groups."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file (comment[precursor mass tolerance], comment[fragment mass tolerance])",
+      "message": "Recommended mass-tolerance columns are absent. The sources do not state them, so omission is correct. Correction criterion: add them only if a DIA-NN log or config becomes available.",
+      "evidence": "sdrf-tools score completeness 60/100 lists only these two columns; the PRIDE data processing protocol and the paper's section 2.6.3.5 give FDR settings but no tolerances."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "file (spec revision)",
+      "message": "The caller stated sdrf-skills revision dcb2a41, but the checkout used for this review is at 0dac9ea. Templates are pinned to v1.1.0 in both, and validation passed against the checked-out spec. Correction criterion: record the spec revision actually used.",
+      "evidence": "git -C sdrf-skills rev-parse --short HEAD -> 0dac9ea."
+    }
+  ]
+}

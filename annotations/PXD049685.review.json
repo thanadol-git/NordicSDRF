@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD049685.sdrf.tsv",
+  "artifact_sha256": "1ce5ff6ae57be4220dfda597a208bc11e4ef5bc383bd630c622366aadd940f95",
+  "verdict": "PASS",
+  "summary": "Independent review of the 18-run SKOV3 spheroid DIA SDRF (DMSO / paclitaxel / pelophen B, 6 replicates each) found no blocker or important issues. Validation passes with two expected ontology warnings; all controlled terms resolve; every value traces to PRIDE, the Sci Rep 2024 paper or Cellosaurus. Minor findings: the manifest's limitations misstate what the paper reports (spheroid doses and culture medium are given), and recommended culture medium is omitted.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh-context reviewer agent started from a caller instruction file. No producer transcript, reasoning or earlier review report was read. Evidence was re-fetched live (PRIDE file list API, OLS4, Cellosaurus API, an HTTP range read of the peptide report) or read from annotations/evidence/PXD049685/."
+  },
+  "evidence_manifest": "annotations/PXD049685.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived from the request and the comment[sdrf template] columns: ms-proteomics, human, cell-lines, dia-acquisition @1.1.0 (plus inherited base 1.1.0 and sample-metadata 1.0.0). Every required column of these templates is present: source name, assay name, technology type, technical replicate, data file, organism, organism part, biological replicate, disease, age, sex, cell line, cellosaurus accession, acquisition method, instrument, cleavage agent, label, fraction identifier. 41 columns in all 19 lines; factor value[treatment] matches characteristics[treatment] on every row; source and assay names are unique; template, version and annotation-tool values match the patterns; 'not available' is used only for isolation window width (variable windows). sdrf-tools structure: OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Checked in OLS4, none obsolete: UBERON:0000992 ovary; UBERON:0007795 ascitic fluid; MONDO:0006046 ovarian serous cystadenocarcinoma (matches Cellosaurus NCIt C7978); NCIT:C1411 Paclitaxel; NCIT:C437 Dimethyl Sulfoxide; EFO:0001272 adult; HANCESTRO:0005 European ancestry; MS:1002732 Orbitrap Fusion Lumos; MS:1001251 Trypsin; MS:1001309 Lys-C; PRIDE:0000608 DTT; PRIDE:0000599 IAA; PRIDE:0000450 Data-independent acquisition; MS:1002038 label free sample; UNIMOD:4 Carbamidomethyl, UNIMOD:1 Acetyl, UNIMOD:35 Oxidation. sdrf-tools check: 14 of 14 verified, 0 hallucinated, 0 label mismatches. Pelophen B has no NCIT/EFO/ChEBI-indexed term in OLS4, so free text is justified. Cellosaurus CVCL_0532 resolves to SK-OV-3."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE record (title, sample and data processing protocols) re-read: S-Trap digestion with Trypsin/Lys-C, 20 mM DTT, 40 mM IAA, Orbitrap Fusion Lumos with FAIMS, DIA full scan 345-1005 m/z, 30 variable windows covering 350-1000 m/z, Spectronaut directDIA with fixed Carbamidomethyl C and variable protein N-term Acetyl and Oxidation M. An independent 8 MB range read of SKOV3_Peptide_Report.tsv shows only those three modification tags. Paper (doi:10.1038/s41598-024-80672-z) states SKOV3 (ATCC HTB-77), DMSO vehicle, 5-day PTX/PPH treatment of spheroids, and N = 6 biological replicates (Fig. 3 legend). Cellosaurus CVCL_0532 (live API) gives female, 64Y, Caucasian, ovarian serous cystadenocarcinoma, derived from metastatic ascites (UBERON_0007795), which supports sex, age, ancestry, disease and sampling site. All values are cell-line-level constants, not per-sample inferences from cohort summaries."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Live PRIDE files API (projectAccessions = PXD049685 on every entry) lists 19 files: 18 RAW and 1 SEARCH (SKOV3_Peptide_Report.tsv). All 18 RAW files appear exactly once in comment[data file]; there are no duplicates, no unmatched names and no non-raw files. Each assay name equals its RAW stem."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed 3 conditions (DMSO, PTX, PelB) x 6 biological replicates = 18 runs, matching the RAW suffixes _1 to _6 and the paper's N = 6. Technical replicate 1, fraction 1, label free on all rows; there is no fractionation or multiplexing. The single factor (treatment) is not confounded: every run has the same acquisition date prefix (230113), instrument and method. parse_sdrf convert-openms (from the validation log) yields 3 conditions with 6 files each."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value asserts more than its source: dissociation method, collision energy, tolerances, cell type and passage number are correctly omitted because they are not stated; isolation window width is 'not available' instead of a fabricated single width; organism part 'ovary' is the tumour of origin and the ascites site is recorded separately as sampling site. Material evidence the producer omitted is limited to optional or recommended detail (spheroid doses and duration, culture medium, FAIMS CVs), which is recorded as minor findings."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t dia-acquisition gave exit 0 with only warnings (pelophen B not in NCIT/EFO; SK-OV-3 not an exact CLO/BTO/EFO label). sdrf-tools check gave exit 0 (CLEAN). sdrf-tools score gave exit 0 (97/100; missing recommended precursor/fragment tolerance and cell type). sdrf-tools structure gave exit 0."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD049685.evidence.json limitations[0] and limitations[5]",
+      "message": "The manifest says the spheroid drug concentrations are given only as 'EC50 concentrations'. The Fig. 3c,d legend states the doses explicitly: PPH 1 uM and PTX 4 nM, with 5-day treatment of SKOV3 spheroids. No dose or duration column is captured.",
+      "evidence": "manuscript.txt Fig. 3 legend: 'SKOV3 spheroids after 5-day treatment with PPH (1 uM) (c) or PTX (4 nM) (d) compared to vehicle control'. The characteristics[dose] term belongs to clinical-metadata, which is not active here, so no column is required.",
+      "correction": "Correct the limitation text so it cites the stated doses (PPH 1 uM, PTX 4 nM, 5 days). Optionally record them, for example as a characteristics[compound]/[dose] pair or a sampling-time column for the 5-day exposure."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "characteristics[culture medium] (absent), rows 1-18; evidence.json limitations[6]",
+      "message": "The cell-lines template marks culture medium as recommended. Methods state that during experiments cells were cultured in DMEM low glucose (5.6 mM) with 10% FBS and pen/strep, yet the manifest says the medium is not stated.",
+      "evidence": "manuscript.txt line 76: 'During experiments cell lines were cultured in DMEM low glucose (DMEM-LG, 5.6 mM glucose...)'. The spheroid section (line 92) refers to 'cell culture media' without overriding this.",
+      "correction": "Either add characteristics[culture medium] (DMEM low glucose with an NCIT term if one exists, or free text) or reword the limitation to say the general experimental medium statement was judged not specific to the spheroids."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[cell line] rows 1-18",
+      "message": "The value 'SK-OV-3' is not the exact label of an ontology term, which triggers a validator warning. CLO:0009063 'SK-OV-3 cell' and BTO:0000948 'SKOV-3 cell' exist.",
+      "evidence": "OLS4 search for SK-OV-3 in clo/bto/efo; parse_sdrf warning.",
+      "correction": "Keep the Cellosaurus name (it is consistent with cellosaurus name/accession), or switch to 'SK-OV-3 cell' to clear the warning. Either way, follow the project convention."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "acquisition columns, rows 1-18",
+      "message": "FAIMS use (CV -50 and -70 V, both acquired within each run) is not represented in any column.",
+      "evidence": "PRIDE sampleProcessingProtocol. The active templates have no dedicated FAIMS column, and ms min/max im is intended for method-defined ion mobility ranges.",
+      "correction": "Optional: record the FAIMS CVs if a project convention exists, for example via ms min im/ms max im or a free-text comment. Otherwise keep it as a documented limitation."
+    }
+  ]
+}

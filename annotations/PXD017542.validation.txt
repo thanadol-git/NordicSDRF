@@ -1,0 +1,27 @@
+##### Round 1 — 2026-12-09T22:47:05+01:00 — sha256 691f76c88e312861bf0a5f9140bdee2115d8107a3f7cb722f7ae177740148247
+$ parse_sdrf validate-sdrf -s annotations/PXD017542.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD017542.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD017542.sdrf.tsv --record scratchpad/PXD017542/evidence/pride.json --accession PXD017542
+PXD017542: 1 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [recombinant]
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD017542.sdrf.tsv -t2  (cwd scratchpad/PXD017542/openms)
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/finland-next-batch-abbd49/annotations/PXD017542.sdrf.tsv
+Factor columns: ['factor value[organism part]', 'factor value[spiked compound]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[age]', 'characteristics[sex]']
+Conditions (8): dict_keys(['urine|CT=extracellular vesicles;QY=2E10 particles in 10 mL urine;CN=recombinant extracellular vesicles (rEV, HEK293T gag-EGFP)', 'urine|CT=extracellular vesicles;QY=2E9 particles in 10 mL urine;CN=recombinant extracellular vesicles (rEV, HEK293T gag-EGFP)', 'urine|CT=extracellular vesicles;QY=2E8 particles in 10 mL urine;CN=recombinant extracellular vesicles (rEV, HEK293T gag-EGFP)', 'urine|not applicable', 'blood plasma|not applicable', 'blood plasma|CT=extracellular vesicles;QY=4E10 particles in 4 mL plasma;CN=recombinant extracellular vesicles (rEV, HEK293T gag-EGFP)', 'blood plasma|CT=extracellular vesicles;QY=4E9 particles in 4 mL plasma;CN=recombinant extracellular vesicles (rEV, HEK293T gag-EGFP)', 'blood plasma|CT=extracellular vesicles;QY=4E8 particles in 4 mL plasma;CN=recombinant extracellular vesicles (rEV, HEK293T gag-EGFP)'])
+Files per condition: dict_values([9, 9, 9, 9, 9, 9, 9, 9])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 72 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 72 times.
+WARNING: "No sample number identifier" occurred 144 times.
+SUCCESS (WARNINGS=3): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/finland-next-batch-abbd49/annotations/PXD017542.sdrf.tsv
+exit code: 0
+
