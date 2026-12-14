@@ -1,6 +1,7 @@
 # Promote pilot 5 — status
 
 Accessions: `batches/promote_pilot5/accessions.txt`  
+Branch: `deep/nordic/promote_pilot5`  
 Re-audit: `python3 scripts/run_nordic_batch.py promote_pilot5`
 
 ## Status

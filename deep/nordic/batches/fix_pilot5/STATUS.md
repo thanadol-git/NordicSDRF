@@ -2,6 +2,7 @@
 
 Accessions: `PXD024346`, `PXD037565`, `PXD009519`, `PXD063326`, `PXD051559`  
 List: `batches/fix_pilot5/accessions.txt`  
+Branch: `deep/nordic/fix_pilot5`  
 Re-audit: `python3 scripts/run_nordic_batch.py fix_pilot5`
 
 ## Corpus check (`sdrf-tools curated` + local BigBio)

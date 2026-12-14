@@ -18,24 +18,35 @@ deep/nordic/
     logs/              # required: every re-run tees here
 ```
 
-## Re-run a batch (logs required)
+## Re-run / start a batch (branch + logs required)
+
+Each batch runs on git branch `deep/nordic/<batch>` so annotation and STATUS
+changes can be reviewed and merged to `main` later.
 
 ```bash
-# Cheap re-audit (default)
+# List batches + their branches
+python3 scripts/run_nordic_batch.py --list
+
+# Start the next batch from the FIX queue (creates folder + branch + re-audit)
+python3 scripts/run_nordic_batch.py --init fix_pilot6 \
+  --from deep/nordic/accessions/fix_queue.txt --limit 5
+
+# Re-audit an existing batch (switches/creates deep/nordic/<name>)
 python3 scripts/run_nordic_batch.py promote_pilot5
-
-# Deep probe
-python3 scripts/run_nordic_batch.py promote_pilot5 --deep
-
-# Fix pilot
 python3 scripts/run_nordic_batch.py fix_pilot5 --deep
+
+# Escape hatch only
+python3 scripts/run_nordic_batch.py fix_pilot5 --no-branch
 ```
 
 Writes:
 
-- `batches/<name>/logs/reaudit_<timestamp>.log`
+- checks out / creates `deep/nordic/<batch>` (refuses if the tree is dirty)
+- `batches/<name>/logs/reaudit_<timestamp>.log` (includes branch name)
 - `batches/<name>/audit.json` + `audit.tsv`
 - refreshes the **Audit** section in `STATUS.md` when present
+
+When the batch is done: commit on that branch → push → PR into `main`.
 
 ## Full Nordic audit
 
