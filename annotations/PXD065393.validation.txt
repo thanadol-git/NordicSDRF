@@ -1,0 +1,28 @@
+##### Round 1 — 2026-12-11T19:53:26+01:00 — sha256 7c4e75011e3a7fe6f546c11b59c135377fed0a204c2cd15b23a98ef14e1bb6cd
+$ parse_sdrf validate-sdrf -s annotations/PXD065393.sdrf.tsv -t ms-proteomics -t vertebrates -t dia-acquisition
+WARNING: Term: AAV-mVEGFR3(4-7)-Ig control in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: AAV-mVEGFR3(1-4)-Ig (AAV-sR3) in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD065393.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD065393.sdrf.tsv --record scratchpad/PXD065393/evidence/pride.json --accession PXD065393
+PXD065393: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD065393.sdrf.tsv -t2  (cwd scratchpad/PXD065393/openms)
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/finland-next-batch-abbd49/annotations/PXD065393.sdrf.tsv
+Factor columns: ['factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (2): dict_keys(['AAV-mVEGFR3(4-7)-Ig control', 'AAV-mVEGFR3(1-4)-Ig (AAV-sR3)'])
+Files per condition: dict_values([9, 9])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 18 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 18 times.
+WARNING: "No sample number identifier" occurred 36 times.
+SUCCESS (WARNINGS=3): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/finland-next-batch-abbd49/annotations/PXD065393.sdrf.tsv
+exit code: 0
+
