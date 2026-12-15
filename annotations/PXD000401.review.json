@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000401.sdrf.tsv",
+  "artifact_sha256": "c07151b83e51e8f2ee34da3819b498b236c9b41547aae08e70555de04b043613",
+  "verdict": "PASS",
+  "summary": "Independent review of the mixed label-free (blood contamination A/B, 33 runs) and iTRAQ4plex (RCG exp 1-3, 48 runs x 4 channels) SDRF found no blocker or important issues. All 81 deposited raw files map 1:1; iTRAQ channel assignments match both the paper and the deposited Spectrum Mill output header; the two tool failures (sdrf-tools check on Methylthio, reconcile on label free) were verified as false positives. Minor findings only.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh subagent dispatched by the caller with only the original request, SDRF, evidence manifest, validation log, spec and tools; no producer transcript or report.md was read."
+  },
+  "evidence_manifest": "annotations/PXD000401.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates ms-proteomics 1.1.0 + human 1.1.0 (with base/sample-metadata) declared on every row; all required columns of base, sample-metadata, ms-proteomics and human present; parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0 with one warning on the SN= form of characteristics[pooled sample], which TERMS.tsv explicitly allows ('fixed: not pooled, pooled; or pattern: SN=sample1;SN=sample2'). No duplicate (source, assay, label, fraction, file) rows; assay name = data file stem on all 225 rows."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Resolved via OLS4: UBERON:0001359 cerebrospinal fluid, MONDO:0019037 progressive supranuclear palsy, MS:1003096 Orbitrap Velos Pro, MS:1001251 Trypsin, MS:1000133 CID, MS:1000422 beam-type CID, PRIDE:0000568 SDS PAGE, PRIDE:0000627 DDA (none obsolete); UNIMOD:4/35/214 verified offline; UNIMOD:39 confirmed as 'Methylthio' by OLS4 search (MMTS on Cys). iTRAQ114-117 and 'label free sample' follow spec label usage."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-read pride.json, manuscript.txt and RCG_SpectrumMill_header.csv. Confirmed: four-aliquot CSF pool (neat/5S/5U/20S), 0.5% and 2% blood, 400 x g 10 min 4 C for 20S and one 0.5% sample; Exp A MARS Hu-14 depletion + SDS-PAGE 10 fractions, Exp B crude in-solution; RCG 7 points from one PSP patient, 2000 x g 10 min; Exp1/2/3 channel layout (paper text and SM header P1-1/P4-1/P7-1, P7-2/P2-2/P5-2, P6-3/P1-3/P3-3 with p1=44th..p7=1st mL); fractions F4-F19; Orbitrap Velos Pro; CID 40% NCE (blood) and HCD 40% NCE (RCG); 10 ppm / 0.7 Da in both searches; Carbamidomethyl C + Ox M (blood), MMTS C + iTRAQ N-term/K fixed + Ox M (RCG)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json (accession PXD000401) lists 81 .raw files; SDRF references exactly these 81 (0 missing, 0 invented); fraction identifier equals the _F<n> suffix on every row (1 for BK_Insol_FD_*); each EA_RCG file carries exactly iTRAQ114-117 and each blood file one label-free row. Non-raw deposits (Progenesis CSVs, Spectrum Mill output) correctly excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 6 blood sources (A: neat/5S/20S x10 fractions; B: neat/5S/5U x1), 3 per-experiment reference sources and 7 RCG volume sources; 1st and 44th mL each share one source across their two plexes (distinguished by label/file), matching 'included twice'. Comparisons encoded as factor value[spiked compound], [centrifugation], [csf sampling volume] with matching characteristics. Technical replicate 1 everywhere; sdrf-tools structure OK. Reference split into three sources is a documented, tooling-forced choice (see minor finding)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported specificity: age/sex/ancestry/developmental stage 'not available' (not reported); disease 'not available' for the anonymous 4-patient pool; neat centrifugation 'not available' because Methods only state centrifugation of the spiked aliquots. Material omissions checked: CID co-acquisition on RCG runs, MM(RP-AX) fractionation, non-distributed 20S/20U raw files and the plasma/dimethyl and SID-MRM experiments (not in this deposit) are all disclosed in manifest limitations."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer reruns: parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0 (1 spec-permitted warning); sdrf-tools structure exit 0; sdrf-tools score 100/100 exit 0; sdrf-tools schema-check on evidence manifest valid. sdrf-tools check exit 1 flags 'Methylthio' (UNIMOD:39) as hallucinated: false positive, OLSClient.resolve_accession returns None for every UNIMOD accession (also UNIMOD:4/35/214, which pass only via the offline map) while OLS4 search returns UNIMOD:39 = Methylthio. sdrf-tools reconcile exit 1 BLOCKER labelled_annotated_as_label_free: false positive for the 33 genuinely label-free blood runs (paper: 'experiment A (SDS-PAGE label-free) and B (in-solution label-free)'); the 192 iTRAQ rows are labelled."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name rows 34-225 (RCG_reference_pool_exp1/2/3)",
+      "message": "The identical common reference is split into three source names (one per plex) while the duplicated 1st and 44th mL samples keep one source each, so the reference is not recognisable as one sample across plexes.",
+      "evidence": "Paper: 'The three reference samples were identical'. Producer documents that no technical-replicate numbering satisfies both structure rules; factor values ('pool of 7 RCG points') still group the three references. Acceptable as documented; revisit if tooling allows a shared reference source."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "comment[fractionation method] rows 34-225",
+      "message": "Fractionation recorded as 'not available' although the method (mixed-mode reversed phase-anion exchange, MM(RP-AX)) is known.",
+      "evidence": "Paper Methods; PRIDE CV has no mixed-mode term (closest PRIDE:0000563 RP, PRIDE:0000558 SAX). Consider noting the method in a free-text comment rather than implying it is unknown."
+    },
+    {
+      "severity": "minor",
+      "category": "technical",
+      "location": "comment[dissociation method], comment[collision energy] rows 34-225",
+      "message": "RCG runs acquired back-to-back CID (35% NCE) and HCD (40% NCE) spectra of the same precursors; only HCD is recorded.",
+      "evidence": "Paper: 'back-to-back analysis of the same precursors using two different fragmentation techniques, CID and HCD'. Disclosed in manifest limitations; HCD is the quantitative reporter-ion scan."
+    },
+    {
+      "severity": "minor",
+      "category": "semantics",
+      "location": "characteristics[centrifugation] / factor value[centrifugation] all rows",
+      "message": "One column mixes post-spike centrifugation (400 x g, blood study) with collection-time centrifugation (2000 x g, RCG), and the blood-study CSF's own collection processing (consensus protocol) is not recorded.",
+      "evidence": "Paper: blood-study CSF 'collected and treated after the guidelines presented in the consensus protocol'; RCG 'centrifuged at 2000xg for 10 min'. Does not affect within-study comparisons."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "file",
+      "message": "sdrf-tools check and reconcile report false positives (UNIMOD:39 'hallucinated'; label-free vs iTRAQ mixed design) that will recur on re-validation.",
+      "evidence": "OLSClient.resolve_accession returns None for all UNIMOD accessions; reconcile does not handle mixed label-free + iTRAQ deposits. Tool issue, not an artifact defect."
+    }
+  ]
+}

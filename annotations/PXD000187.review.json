@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000187.sdrf.tsv",
+  "artifact_sha256": "d2c93a752973d5e8dac1c59459b02d7324ff74eb09a04fba40558a55c54b12b9",
+  "verdict": "PASS",
+  "summary": "Independent review of the 70-row PXD000187 SDRF (honey-crop LAB culture supernatants, SDS-PAGE gel bands, ion-trap LC-MS/MS) found no blocker or important issue. Validators pass, all 17 controlled values resolve, all 70 deposited .raw files map one-to-one, strain-to-species assignments match NCBI Taxonomy strain synonyms, and every unresolvable value (per-band stressor, Hma5 strain, modifications) is honestly 'not available'. Remaining issues are minor and documented in the manifest.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Separate reviewer agent run directly by the caller; no access to the producer transcript or reasoning. Used only the SDRF, the evidence manifest, the cited local evidence under annotations/evidence/PXD000187/ (accession identity confirmed: files.json accession PXD000187, pride.json PXD000187, manuscript PMC4015849 = PRIDE reference PMID 24148670), the spec at sdrf-skills 557a0af and deterministic tool output."
+  },
+  "evidence_manifest": "annotations/PXD000187.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active template derived independently: ms-proteomics 1.1.0 (extends sample-metadata/base). No organism layer applies to pure bacterial isolates (templates.yaml has human/vertebrates/invertebrates/plants only). parse_sdrf validate-sdrf -t ms-proteomics and the default run: 'Everything seems to be fine', exit 0. All required columns present (organism, organism part, cell type, biological replicate, disease, label, fraction identifier, instrument, cleavage agent, dissociation method, tolerances, modification parameters, technical replicate, data file, sdrf version). 27 columns on every row, factor column last, no duplicate run keys. Custom free-text columns characteristics[sample material] and characteristics[strain or breed] are permitted (sdrf-annotate format-rules)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 17/17 terms verified, 0 hallucinated/mismatched/wrong-ontology (MS:1000169 LCQ Deca XP Plus, MS:1001251 Trypsin, MS:1000133 CID, PRIDE:0000627 DDA, PRIDE:0000568 SDS PAGE, 12 organism names). Organism labels cross-checked against ncbi_taxonomy_strains.xml: 1218508 Bombilactobacillus mellis includes Hon2N; 1218492 B. mellifer includes Bin4N; 1218495 Apilactobacillus apinorum includes Fhon13N; 1218494 L. helsingborgensis includes Bma5N; 1218507 L. melliventris includes Hma8N; 1218506 L. kimbladii includes Hma2N; 1218493 L. kullabergensis includes Biut2N; 1293826 Bifidobacterium kimbladii includes Bin2N; 2750967 B. polysaccharolyticum includes Hma3N; 1218496 'Lactobacillus sp. Fhon2N' and 1218505 'Lactobacillus sp. Hma11N' are the exact strain taxa. 'label free sample' is the template's own example for the PRIDE-ontology label validator."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-opened manuscript Methods: 13 strains listed (Fhon13N, Hma8N, Bin4N, Hon2N, Hma11N, Hma2N, Bma5N, Biut2N, Fhon2N, Bin2N, Bin7N, Hma3N, Bma6N); MRS culture, stressors added, supernatant concentrated on 30K Amicon (supports 'culture supernatant'); Tris-Tricine SDS-PAGE, bands cut, Shevchenko in-gel tryptic digestion (supports SDS PAGE + Trypsin + band = fraction); 'LCQ Deca XP Plus Ion trap mass spectrometer (ThermoScientific)' (supports instrument). PRIDE XML headers (23 assays) give 1.4 Da peptide / 0.8 Da fragment tolerance and identical generic sampleName, confirming no per-band sample mapping is deposited. Instrument conflict (PRIDE XML 'IonTrap XCT Ultra', project '1200 series LC/MSD SL') is documented; paper + Thermo .raw format support the chosen value."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json (accession PXD000187) lists 70 raw files; SDRF comment[data file] has 70 unique values; set difference empty in both directions. The 204 other_files are PRIDE-generated mgf/mztab/xml, correctly not rows."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 12 source names (11 strains + Hma5_unlisted), counts Fhon2N 16, Hon2N 15, Bin4N 10, Bin2N 5, Fhon13N 4, Hma8N 4, Hma2N 4, Biut2N 4, Bma5N 3, Hma3N 3, Hma11N 1, Hma5 1 = 70. Fraction identifier equals the band index parsed from each file name; (source, fraction, technical replicate) unique; only collision Hma8_2 (120528 vs 120604) encoded as technical replicate 1/2. Strain comparison is explicit in characteristics[strain or breed] + factor value[strain or breed]; organism is consistent with strain on every row. biological replicate 1 throughout matches one culture series per strain. Strain-level source grouping of bands from several stressed cultures is a documented, unavoidable limitation (no lane map deposited)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every value traced to a cited source or marked not available/not applicable. No unsupported specificity: per-band stressor/duration not invented (treatment 'not available'), unresolved 'Hma5' strain not guessed (organism set to lowest common rank Bacteria), modifications not guessed despite PRIDE identifiedPTMStrings, inferred DDA/CID flagged as inferences. Specimen identity retained via characteristics[sample material] 'culture supernatant' and strain columns. Minor omissions noted in findings (stressed-culture context, reduction/alkylation)."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf -s annotations/PXD000187.sdrf.tsv -t ms-proteomics -> exit 0; parse_sdrf validate-sdrf (no template) -> exit 0; sdrf-tools structure -> 'Structure OK', exit 0; sdrf-tools check -> CLEAN 17/17, exit 0; sdrf-tools score -> 100/100, exit 0; sdrf-tools schema-check on the evidence manifest -> valid, exit 0."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[instrument] rows 1-70",
+      "message": "Instrument rests on the paper against two deposit fields (PRIDE XML instrumentName 'IonTrap XCT Ultra' with Agilent-specific scan rate 26000 and resolution 0.6; project instruments '1200 series LC/MSD SL'). The chosen value is defensible but unconfirmed by raw-file headers.",
+      "evidence": "PRIDE_Exp_Complete_Ac_28788_header.xml and pride_assay_headers_checked.txt vs manuscript Methods; manifest limitation says no raw header check was done.",
+      "correction": "Optionally read the first bytes of one .raw (Thermo 'Finnigan' signature) to confirm; no change needed if confirmed."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[treatment] rows 1-70",
+      "message": "'not available' hides that bands were excised from microbial-stressor-treated cultures (Methods: bands seen only in stressed samples were cut); a generic descriptive value would carry that documented context, though the specific stressor per band is genuinely unknown.",
+      "evidence": "manuscript Methods; Supplementary S1-S9 give stressor per protein not per band. Note the paper also says Hma8N showed no changed band pattern, yet 4 Hma8 runs are deposited, so 'stressed only' is not certain for every strain.",
+      "correction": "Optional: consider a free-text value such as 'microbial stressor (LPS or lipoteichoic acid)' only where evidence supports it; otherwise keep 'not available'."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name, all rows",
+      "message": "Each strain source groups bands from several cultures/lanes (different stressors and durations), so one source name is not strictly one biological sample.",
+      "evidence": "Methods/S1-S9 (e.g. Hon2N 'LA (1,3) LPS (1,3)'); PRIDE assays carry only generic sampleName, so the lane map cannot be recovered. Documented in the manifest.",
+      "correction": "None possible from deposited data; keep the manifest limitation."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "row 68 comment[technical replicate]=2 (AV_120604_Hma8_2.raw)",
+      "message": "Re-injection reading is inferred from the repeated file stem; the 120604 batch otherwise fills band-number gaps for other strains (Bin2_3, Bin4_5, Bin4_7, Bma5_3, FHon13_3, FHon2_5), so this could be a distinct band.",
+      "evidence": "files.json run dates; manifest flags the same uncertainty.",
+      "correction": "Keep as is unless author clarification shows it is a separate band."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "row 51 (AV_120528_Hma5_2.raw)",
+      "message": "Unresolved strain 'Hma5' is handled safely (Bacteria / not available); the band-number gaps Hma3 {1,3,4} and Bma5 {1,3,4} suggest a typo for Hma3_2 or Bma5_2, but neither can be proven.",
+      "evidence": "files.json; Methods strain list lacks Hma5.",
+      "correction": "No change unless the submitter confirms the strain."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "comment[modification parameters], optional reduction/alkylation columns",
+      "message": "Modification parameters are 'not available' and no reduction/alkylation columns are given, although PRIDE identifiedPTMStrings lists iodoacetamide-derivatized residue and the Shevchenko in-gel protocol implies IAA alkylation.",
+      "evidence": "pride.json identifiedPTMStrings; mzTab MTD says no fixed/variable mods searched (conflicting); search settings not reported.",
+      "correction": "Optional; conservative 'not available' is acceptable given the conflict."
+    }
+  ]
+}

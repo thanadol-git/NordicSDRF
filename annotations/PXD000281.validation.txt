@@ -1,0 +1,66 @@
+===== Round 1 (2026-12-15T08:54:02Z) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s PXD000281.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: MCF7/LCC2 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure PXD000281.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile PXD000281.sdrf.tsv --record evidence/pride.json --accession PXD000281
+PXD000281: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf convert-openms -s PXD000281.sdrf.tsv -t2
+PROCESSING: PXD000281.sdrf.tsv
+Factor columns: ['factor value[cell line]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cellosaurus accession]', 'characteristics[compound concentration]', 'characteristics[treatment duration]']
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 90, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 150, in openms_convert
+    self._process_label(row, f2c, raw, sdrf)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 293, in _process_label
+    raise ValueError("Label " + str(row["comment[label]"]) + " is not recognized")
+ValueError: Label iTRAQ113 is not recognized
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 790, in main
+    cli()
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 93, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Label iTRAQ113 is not recognized
+exit code: 1
+
+# Diagnostic (not the artifact): same SDRF with comment[label] upper-cased iTRAQ->ITRAQ, because sdrf_pipelines openms.py _process_label only matches the substring 'ITRAQ' (case-sensitive) while the spec/community form is iTRAQ113..iTRAQ121
+$ sed s/\tiTRAQ1/\tITRAQ1/g PXD000281.sdrf.tsv > diag/PXD000281.sdrf.tsv; parse_sdrf convert-openms -s diag/PXD000281.sdrf.tsv -t2
+Files per condition: dict_values([144, 144, 144, 144, 144, 144, 144, 144])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 1152 times.
+WARNING: "No sample number identifier" occurred 2304 times.
+SUCCESS (WARNINGS=2): PXD000281.sdrf.tsv
+exit code: 0
+

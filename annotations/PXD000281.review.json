@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000281.sdrf.tsv",
+  "artifact_sha256": "430507fc4257ad1915369d2093cce3428fef8008e735b5c257d3f6bfdf60f057",
+  "verdict": "PASS",
+  "summary": "Independent review of the PXD000281 iTRAQ8plex LTQ Orbitrap Velos SDRF (2 cell lines x 4 treatments x 2 biological replicates, 72 IPG-IEF fractions per plex, 144 raw files, 1152 rows). Spec, ontology, file mapping and design checks pass; remaining issues are minor, documented inferences or scope limits.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent dispatched by caller; no producer transcript or reasoning read; only the SDRF, evidence manifest, cited local evidence under annotations/evidence/PXD000281/, validation log, spec and deterministic tools were used."
+  },
+  "evidence_manifest": "annotations/PXD000281.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Templates ms-proteomics + human + cell-lines (all v1.1.0) re-derived from templates.yaml (cell-lines requires technology + sample layers; human is the sample layer for human cell lines). parse_sdrf validate-sdrf exit 0 (only warning: MCF7/LCC2 not in CLO/BTO/EFO). sdrf-tools structure OK. 1152 rows x 41 columns, no empty or whitespace-padded cells, no duplicate rows, one row per (data file, label)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check CLEAN (16 verified, 0 hallucinated; 2 Cellosaurus-only for MCF7/LCC2). Independently resolved via OLS: MONDO:0006256 invasive breast carcinoma, UBERON:0000175 pleural effusion, HANCESTRO:0005 European ancestry, PRIDE:0000553 Isoelectric focusing, MS:1001742 LTQ Orbitrap Velos, MS:1000422 beam-type CID (HCD), PRIDE:0000627 DDA, MS:1001251 Trypsin; NCIT labels Dimethyl Sulfoxide (C437), Estradiol (C2295), Afimoxifene (C975), Fulvestrant (C1379) exact. Cellosaurus CVCL_0031 MCF-7 and CVCL_DP51 MCF7/LCC2 match local Cellosaurus records. UNIMOD 4/730/35/21 standard."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-read manuscript.txt (Methods: MCF7 and LCC2 treated with 10 nM 4-OHT or fulvestrant for 3 days, iTRAQ, IPG-IEF pH 3.7-4.9, LTQ Orbitrap Velos DDA CID+HCD), supplementary methods (HCD 37.5% NCE; 10 ppm / 0.02 Da orbitrap; fixed carbamidomethyl, iTRAQ8plex N-term and K; variable Ox M, Phospho STY; trypsin), S5 header (one 8plex per cell line, biological duplicates, V/4-OHT/Fulvestrant R1/R2 on 113,114,117,118,119,121), Cellosaurus (female, 69Y, Caucasian, pleural effusion, NCIt C4194). sdrf-tools reconcile against pride.json: no disagreement. E2 channels/concentration are inferred (see minor finding)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json (accession PXD000281) lists 144 .raw files; SDRF comment[data file] set equals it exactly (0 missing, 0 extra). Each file carries 8 labels once; assay name = file stem; fraction identifier matches the frNN in every file name including the 6 *_crv7_fr40-42 files. Non-raw deposits (2 .msf search results, 4 ABI_4800/QTOF_6530 zip archives) are not listed, as expected for raw-file mapping."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "16 source names = 2 cell lines x 4 treatments x 2 biological replicates; each source confined to its cell line's 72 files and one label. Biological replicates carry distinct source names; fractions share source name. Both compared variables (cell line, treatment) are encoded as characteristics + factor value columns. Technical replicate 1 throughout (one injection per fraction). Vehicle compound concentration 'not applicable', ligands 10 nM, all 3 days."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every non-reserved column is covered by a manifest claim (manifest-coverage OK) and claims were traced to the cited local evidence. Donor demographics come from Cellosaurus and are cell-line facts, disclosed. Inferences (E2 on 115/116 and its R1/R2 order, E2 at 10 nM) and scope limits (iTRAQ4plex MALDI/Q-TOF experiment in zip archives not covered; HCD values chosen over CID) are disclosed as limitations; no undisclosed fabrication found."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run by reviewer: parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exit 0 (warning only); sdrf-tools structure exit 0; sdrf-tools check exit 0 CLEAN; sdrf-tools score 99/100; sdrf-tools reconcile exit 0; sdrf-tools manifest-coverage OK; schema-check of evidence manifest valid. parse_sdrf convert-openms fails on case-sensitive 'ITRAQ' label match (tool limitation, not a spec violation)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[label] iTRAQ115/iTRAQ116 rows (source names MCF7_E2_R1/R2, LCC2_E2_R1/R2); characteristics[compound concentration] for Estradiol rows",
+      "message": "E2 assignment to channels 115/116, their R1/R2 order, and the 10 nM E2 dose are inferred rather than stated for the proteomics experiment.",
+      "evidence": "S5 reports only 113,114,117,118,119,121 (V, 4-OHT, fulvestrant); E2 presence rests on run names 'D-E2-4OHT-ICI' whose order matches the known channel blocks; 10 nM E2 comes from the Supplementary Fig. S5 western/qPCR legend. Disclosed in manifest limitations. Correct if the authors or the .msf/PD study files give an explicit channel map."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "file (dataset coverage)",
+      "message": "The first experiment (iTRAQ4plex cytosol/DNA-binding fractions, 4800 MALDI-TOF/TOF and Agilent 6530 Q-TOF, 3 biological replicates) is not represented.",
+      "evidence": "Deposited only as multi-run zip archives (ABI_4800_*_R1-2-3.zip, QTOF_6530_*_R1-2-3.zip) without per-run raw files; disclosed in limitations. A future SDRF could cover it once archive contents are inspected."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "comment[dissociation method], comment[fragment mass tolerance], comment[collision energy] all rows",
+      "message": "Only HCD (37.5% NCE, 0.02 Da) is recorded although every run also acquired ion-trap CID spectra (35%, 0.8 Da).",
+      "evidence": "Supplementary methods describe sequential CID and HCD per precursor; choice of reporter-ion HCD values is disclosed in limitations."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "characteristics[cell line] / factor value[cell line] rows 577-1152; comment[label] all rows",
+      "message": "MCF7/LCC2 has no CLO/BTO/EFO term (validator warning; Cellosaurus name and accession supplied), and parse_sdrf convert-openms rejects 'iTRAQ113' due to a case-sensitive match in sdrf-pipelines.",
+      "evidence": "Validation log and reviewer rerun; diagnostic upper-cased conversion succeeds with 8 conditions x 144 files."
+    }
+  ]
+}

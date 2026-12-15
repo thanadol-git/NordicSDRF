@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000307.sdrf.tsv",
+  "artifact_sha256": "a8b8367c6b7ddb3567232d6835a29c85ca074c33255d17b5c7c079039518f267",
+  "verdict": "PASS",
+  "summary": "Independent review of the 12-run PXD000307 SDRF (2 LCD type I sibling amyloid samples + 1 pooled healthy stroma control, 4 technical replicates each) found no blocking or important issues; validators pass and every nontrivial value traces to the PRIDE record or the Poulsen et al. 2014 full text. Four minor improvements are noted.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent dispatched by the caller; producer transcript and reasoning not read; only the SDRF, evidence manifest, local evidence files, validation log, spec and deterministic tools were used."
+  },
+  "evidence_manifest": "annotations/PXD000307.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived independently: ms-proteomics (technology) + human (sample) v1.1.0, the correct pairing for human tissue LC-MS/MS; no DIA/cell-line/single-cell features. parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0 ('Everything seems to be fine'). Biological replicate 'pooled' is allowed by sample-metadata pattern ^\\d+$|^pooled$; individual 'pooled' allowed by human template; characteristics[sample material] is the sdrf-annotate-sanctioned free-text column. 12 rows, 32 columns, no duplicate assay names or data files."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 11/11 terms verified, 0 hallucinated/label mismatches/UNIMOD swaps. OLS4 re-resolved MONDO:0007380 'lattice corneal dystrophy type I' and UBERON:0001777 'substantia propria of cornea' (both non-obsolete) and EFO:0001272 'adult'. MS:1000932 TripleTOF 5600, MS:1001251 Trypsin, MS:1000133 CID, PRIDE:0000627 DDA, UNIMOD:35 Oxidation (M and P = hydroxyproline) verified by the checker."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-read annotations/evidence/PXD000307/manuscript.txt (PMC4163973) and pride.json (accession PXD000307 confirmed). Paper 2.1: two female siblings (III-1, III-3), both A546D/P551Q, LCD type 1; 3.1: 'two adult female siblings', 'pooled tissue sample consisting of corneal stroma from three non-related healthy individuals', four technical LC-MS/MS replicates per tissue sample; 2.2: FFPE sections, Congo red, LCM of amyloid deposits, control stroma from three healthy corneas; 2.3: TripleTOF 5600, IDA, CID; 2.4/PRIDE: semi-trypsin, Oxidation M and P variable, 10 ppm / 0.4 Da. All per-row values are sample-level statements, not cohort summaries."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json (accession PXD000307) lists exactly 12 RAW .wiff files; all 12 appear once in comment[data file] and no SDRF file is absent from the deposit. .wiff.scan/.mgf/PRIDE_Exp_Complete files are companion/processed files and correctly excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "3 source names = 3 biological samples (Sibling1_amyloid, Sibling2_amyloid, StromaControl_pool), each with 4 runs as technical replicates 1-4 (control files _1,_2,_5,_6 renumbered 3,4; original names kept in assay name). Biological replicates 1/2 for the two distinct patients, 'pooled' for the 3-donor control. Single comparison (LCD type I vs normal) encoded in characteristics[disease] + factor value[disease]; sibling identity is in characteristics[individual], not hidden in source name. Fraction 1, label free throughout. sdrf-tools structure OK; convert-openms yields 2 conditions (8/4 files)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported specificity: age, ancestry, control donor sex/stage left 'not available' (not reported); organism part narrowed from PRIDE BTO Cornea to corneal stroma is supported by 'Control stroma tissue' and deposits isolated within the stroma; cell type 'not applicable' justified for extracellular amyloid/matrix LCM material. Specimen identity (Congo red-positive amyloid deposit vs normal stroma, LCM) retained. Reconcile flags ('recombinant', 'wild type') confirmed as false positives: they refer to the in vitro recombinant FAS1-4 stability assays, which have no MS files in this deposit, and the control rows are 'normal'."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer re-ran on the frozen artifact: parse_sdrf validate-sdrf -t ms-proteomics -t human (exit 0); sdrf-tools structure (exit 0, Structure OK); sdrf-tools check (exit 0, CLEAN 11/11); sdrf-tools score (99/100); sdrf-tools schema-check on the evidence manifest (valid)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file: characteristics[ancestry category] column absent",
+      "message": "The human template's recommended characteristics[ancestry category] column is missing; add it with 'not available' for all rows.",
+      "evidence": "human.yaml marks ancestry category 'recommended'; sdrf-tools score lists it as the only completeness issue; the paper reports no ancestry."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "rows 1-12: specimen preservation",
+      "message": "Formalin-fixed paraffin-embedded (FFPE) preservation is documented but not recorded; consider stating it (e.g. in the free-text sample material value or a preservation characteristic).",
+      "evidence": "Paper 2.2: formaldehyde-fixed, paraffin-embedded corneas; PRIDE keyword 'Paraffin embedded tissue'."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "rows 1-12: comment[collision energy] absent",
+      "message": "Rolling collision energy (35 +/- 15 eV) is not encoded; optionally record it in comment[collision energy] using the stepped form (e.g. '20 eV;50 eV') or leave as documented limitation.",
+      "evidence": "Paper 2.3 'sweeping collision energy setting of 35 +/- 15 eV'; manifest limitations already acknowledge the omission."
+    },
+    {
+      "severity": "minor",
+      "category": "templates",
+      "location": "column characteristics[genotype]",
+      "message": "characteristics[genotype] is a clinical-metadata/single-cell/invertebrates term used without declaring clinical-metadata; acceptable as an extra column, but declaring NT=clinical-metadata (or noting why not) would make the column's provenance explicit.",
+      "evidence": "TERMS.tsv usage for genotype: single-cell, invertebrates, clinical-metadata; validator accepts the extra column."
+    }
+  ]
+}
