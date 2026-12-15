@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000470.sdrf.tsv",
+  "dataset": "PXD000470",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "annotations/evidence/PXD000470/pride.json"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "annotations/evidence/PXD000470/files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "annotations/evidence/PXD000470/manuscript.txt (Lv et al. Mol Cell Proteomics 2014;13:632, PMC3916659)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name, assay name, comment[data file], comment[technical replicate] rows 1-880",
+      "value": "spot1..spot80; 11 .t2d files per spot (1 MS + 10 MS/MS); comment[technical replicate] is a per-spot renumbering 1-11 of these spectra (file-name indices run up to 22 and are not reused)",
+      "source_ids": [
+        "pride_files",
+        "paper"
+      ],
+      "evidence": "files.json lists 880 .t2d files, 11 per spot for 80 spots (spotN_MS_1, spotN_MSMS_<precursor>_<n>); paper: 'A total of 80 differentially expressed protein spots... were identified' by MALDI-TOF/TOF in result-dependent acquisition mode."
+    },
+    {
+      "location": "characteristics[organism], characteristics[strain or breed], characteristics[organism part], characteristics[material type] rows 1-880",
+      "value": "Brachypodium distachyon; Bd21; leaf; organism part",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "'The Bd21 leaves were initially treated with salt'; leaf total protein extracted for 2-DE."
+    },
+    {
+      "location": "characteristics[developmental stage], characteristics[growth condition] rows 1-880",
+      "value": "LP.03 three leaves visible stage (stage at treatment start; leaves harvested 48 h or 96 h later); growth condition: Hoagland solution hydroponics",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Plant Material: 'At the three-leaf stage, the seedlings were treated with NaCl at five different concentrations, 0, 80, 160, 240 and 320 mM... After 48 h of treatment... transferred to Hoagland solution without NaCl to recover for 48 h'. Which NaCl level / recovery sample was loaded on the preparative gels is not stated, so only the common growth medium is asserted."
+    },
+    {
+      "location": "characteristics[pooled sample], characteristics[biological replicate], characteristics[disease] rows 1-880",
+      "value": "not available; 1; not applicable",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Spots were 'excised from preparative gels'; which treatment sample(s) the preparative gels were loaded with is not stated. No disease is studied."
+    },
+    {
+      "location": "comment[instrument], comment[dissociation method], comment[proteomics data acquisition method] rows 1-880",
+      "value": "4800 Proteomics Analyzer; collision-induced dissociation; DDA (result-dependent)",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "'ABI 4800 Proteomics Analyzer MALDI-TOF/TOF operating in a result-dependent acquisition mode... Up to five of the most intense ions... selected as precursors for MS/MS... collision energy was 2 kV'."
+    },
+    {
+      "location": "comment[cleavage agent details], comment[fractionation method] rows 1-880",
+      "value": "Trypsin; Two Dimensional Polyacrylamide Gel Electrophoresis",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Gel pieces 'rehydrated in 30 ul of 50 mM NH4HCO3 containing 50 ng of trypsin'; spots from 2-DE gels."
+    },
+    {
+      "location": "comment[precursor mass tolerance], comment[fragment mass tolerance], comment[modification parameters] rows 1-880",
+      "value": "100 ppm; 0.3 Da; Carbamidomethyl C fixed, Oxidation M and Phospho STY variable",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "MASCOT: 'carbamidomethylation set as fixed modification, oxidation of methionines and phosphorylation of serine, threonine, and tyrosine allowed as variable modification, peptide mass tolerance set to 100 ppm and fragment tolerance set to +/- 0.3 Da'."
+    },
+    {
+      "location": "comment[label], comment[fraction identifier], comment[sdrf version], comment[sdrf annotation tool] rows 1-880",
+      "value": "label free sample; 1; v1.1.0; manual curation",
+      "source_ids": [
+        "pride_files"
+      ],
+      "evidence": "Unlabelled gel-spot digests; each spot is a single digest; annotation metadata."
+    }
+  ],
+  "limitations": [
+    "Each .t2d file is one MALDI spectrum (the MS map or one precursor's MS/MS) of the same spot digest; they are encoded as technical replicate 1-11 within a spot because SDRF has no per-spectrum file concept. These are not repeat measurements.",
+    "Spots come from preparative 2-DE gels whose loaded sample (control, which salt level, or a pool) is not stated, so no treatment/factor value is assigned; the deposit is identification-only for the differential spots.",
+    "The phosphoproteome LC-MS/MS of the same study is a separate deposit (PXD000340) and is not covered here.",
+    "The 80 Mascot .dat result files are deposited alongside but are search outputs, not data files.",
+    "PRIDE's project description says '2D DIGE', but the paper describes Coomassie-stained 2-DE gels; label free sample follows the paper.",
+    "Treatment (NaCl level, stress vs recovery) per spot is not available because spots were excised from preparative gels whose loaded sample is not stated.",
+    "2-DE is declared as the fractionation method, but each spot is treated as its own sample (fraction 1)."
+  ]
+}

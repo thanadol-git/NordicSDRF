@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD042710.sdrf.tsv",
+  "artifact_sha256": "e49db8086c36452a0e794cf7c478b3eec606ca02c19caeb82858df507f637886",
+  "verdict": "PASS",
+  "summary": "Independent review of the 12-row AP-MS DIA SDRF (anti-BAG6, anti-GET4 and control IPs, 4 replicates each, HeLa-Cas9 ER-Mito reporter cells, Q Exactive Plus) found no blocking or important issues. All values trace to the PRIDE record, the publication (PMC10928201), the deposited DIA-NN matrix or Cellosaurus CVCL_0030. Only minor findings remain: inferred digest disclosed as such, free-text genetic modification, a manifest limitation contradicted by the paper's clone composition, and absent recommended columns.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh hook-agent reviewer context dispatched by the caller; no producer transcript, reasoning or summary was read. Only the SDRF, evidence manifest, PXD042710-scoped evidence files, validation log and sdrf-skills spec (rev 03df7bc7) were used; the deposited community SDRF was not opened."
+  },
+  "evidence_manifest": "annotations/PXD042710.evidence.json",
+  "confidence": 0.85,
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived independently: technology ms-proteomics@1.1.0 (+ experiment dia-acquisition@1.1.0 for DIA per sampleProcessingProtocol), sample human@1.1.0, experiment cell-lines@1.1.0 (HeLa). All required columns of base/sample-metadata/ms-proteomics/human/cell-lines/dia-acquisition present; 36 columns, 12 rows, uniform row width, no duplicate source/assay/data-file values; factor value[bait] after all characteristics/comment columns and mirrors characteristics[bait]. sdrf-tools structure: OK. Custom characteristics[bait] uses a valid ontology term name (PSI-MI MI:0496 'bait'). comment[proteomics data acquisition method] uses the bare template-allowed value 'Data-independent acquisition' (template values list allows it)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 10/10 accessions verified, 0 hallucinated/label mismatch/UNIMOD swaps (MS:1002634 Q Exactive Plus, MS:1001251 Trypsin, MS:1000422 HCD, UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation, CVCL_0030 HeLa). OLS lookups: 'uterine cervix' = UBERON:0000002, 'epithelial cell' = CL:0000066, 'cervical adenocarcinoma' = MONDO:0005153; Homo sapiens NCBITaxon:9606. None obsolete. Specificity of disease is coarser than Cellosaurus (minor finding); genetic modification value is free text (minor finding, column not governed by an active template)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-opened annotations/evidence/PXD042710/{pride.json, files.json, manuscript.txt, EM_EW_IP_DIA_rename_191222.txt, cellosaurus_CVCL_0030.txt}; accession PXD042710 asserted in pride.json and files.json. Instrument, DIA, 10 m/z isolation window, 350-900 m/z scan range verbatim in PRIDE sampleProcessingProtocol and paper Methods. Organism from PRIDE. HeLa, Cas9-Blast PiggyBac and AAVS1 ER-Mito split-mVenus knock-in from paper Methods/Fig.1; IP of ER-Mito reporter lysates with anti-GET4/anti-BAG6 from Fig.4e and Coimmunoprecipitation Methods. Age 30Y6M, female, cancer cell line from Cellosaurus. Carbamidomethyl/Oxidation supported by PRIDE identified PTMs MOD:00397/MOD:00425. Trypsin is an inference (digest not described) and is disclosed as such in the manifest limitations (minor finding). Label free from PRIDE quantificationMethods."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json lists 12 .raw files (BAG6_1-4, GET4_1-4, control_1-4 _151222.raw); the SDRF comment[data file] set is exactly these 12, one per row, no duplicates, no non-raw files. Other deposited files (DIA-NN matrix, community SDRF) are correctly excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 3 IP conditions (BAG6, GET4, control) x 4 biological replicates = 12 runs, technical replicate 1, fraction 1, label free. Matches DIA-NN matrix sample columns 'BAG6,1-4', 'control,1-4', 'GET4,1-4' and paper Fig.6 legend N = 4 per IP. convert-openms in the validation log yields 3 conditions with 4 files each. The two reporter clones (2x Clone 1, 2x Clone 2) are not encoded because no per-replicate clone mapping is published; this is not a confounder between conditions since every condition has the same composition."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every non-reserved value traced to a cited source (sdrf-tools manifest-coverage: all 26 valued columns covered). No per-sample values inferred from cohort summaries; cell-line-level attributes are constant and from Cellosaurus. The only inferred technical values (Trypsin; HCD from instrument; fixed/variable modification status) are standard for this instrument/software and explicitly disclosed. Unreported tolerances, reduction/alkylation reagents and control-IP nature were correctly omitted rather than invented. Omitted material evidence (clone composition, culture medium, endocervical disease specificity) is recorded as minor findings."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer re-ran: `parse_sdrf validate-sdrf -s annotations/PXD042710.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition` -> 'Everything seems to be fine. Well done.' exit 0; `sdrf-tools structure` exit 0; `sdrf-tools check` CLEAN exit 0; `sdrf-tools score` 96/100 exit 0; `sdrf-tools schema-check annotations/PXD042710.evidence.json` valid exit 0; `sdrf-tools manifest-coverage` full coverage exit 0."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[cleavage agent details] rows 1-12",
+      "message": "Trypsin is inferred, not reported: neither the PRIDE record nor the paper describes a digest (IP eluates were boiled in loading buffer). Value is plausible and disclosed in the manifest limitations.",
+      "evidence": "PRIDE sampleProcessingProtocol and paper Mass spectrometry Methods start at LC-MS; dataProcessingProtocol only states DIA-NN library generation from UP000005640. sdrf-tools reconcile also flags cleavage_agent_unsupported (MINOR). Correction criterion: keep Trypsin only if a source (e.g. raw-file/DIA-NN log or author statement) confirms it; otherwise leave the disclosure in place."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[genetic modification] rows 1-12",
+      "message": "Value 'Cas9; ER-Mito split-mVenus reporter knock-in at AAVS1' is free text with an embedded semicolon, whereas TERMS.tsv/README define this column with EFO values (knockout, knockdown, overexpression, transduction, ...).",
+      "evidence": "TERMS.tsv: genetic modification, EFO:0000510, values EFO. OLS: EFO:0004963 'gene knock in' exists. Correction criterion: use an EFO term (e.g. 'gene knock in') and carry construct detail in a separate free-text column or the manifest, avoiding ';' inside a value."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD042710.evidence.json limitations[2]",
+      "message": "Manifest states which ER-Mito reporter clone was used for IP-MS is not stated, but the paper's Fig.6 legend gives N = 4 (2x Clone 1 and 2x Clone 2) for both GET4 and BAG6 IP-MS comparisons. Only the per-replicate clone mapping is unknown.",
+      "evidence": "manuscript.txt Fig.6 legend: 'N = 4 (2x Clone 1 and 2x Clone 2)'; Results: both clones were treated as independent biological replicates. Correction criterion: amend the limitation to record the clone composition and that the replicate-to-clone mapping is unpublished; do not assign clones per row without a source."
+    },
+    {
+      "severity": "minor",
+      "category": "specificity",
+      "location": "characteristics[disease] rows 1-12",
+      "message": "'cervical adenocarcinoma' (MONDO:0005153) is correct but less specific than the Cellosaurus disease for HeLa (HPV-related endocervical adenocarcinoma, NCIt C27677).",
+      "evidence": "cellosaurus_CVCL_0030.txt DI line; OLS: MONDO:0000554 'endocervical adenocarcinoma'. Correction criterion: optionally use 'endocervical adenocarcinoma' to match the Cellosaurus record."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file (missing recommended columns)",
+      "message": "Recommended columns absent: characteristics[culture medium] (cell-lines; paper states MEM + Glutamax with 10% FBS and NEAA), characteristics[ancestry category] and characteristics[individual] (human), characteristics[passage number], comment[precursor/fragment mass tolerance]. Optional characteristics[sample type] = 'negative control' could annotate the control-IP rows.",
+      "evidence": "Template YAMLs cell-lines@1.1.0, human@1.1.0, ms-proteomics@1.1.0 mark these recommended; sdrf-tools score lists the missing ones (96/100). Tolerances are genuinely unreported and correctly omitted. Correction criterion: add culture medium (NCIT term for MEM) and Cellosaurus-backed ancestry if desired; otherwise no action required."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+##### Round 1 (2026-12-10T12:53:57Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD000439.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: SK-LU-1 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD000439.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD000439.sdrf.tsv --record scratchpad/PXD000439/evidence/pride.json --accession PXD000439
+PXD000439: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD000439.sdrf.tsv -t2 (run in scratchpad/PXD000439/openms)
+PROCESSING: PXD000439.sdrf.tsv
+Factor columns: ['factor value[cell line]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cellosaurus accession]']
+Conditions (13): dict_keys(['NCI-H460', 'A549', 'NCI-H1155', 'NCI-H1734', 'NCI-H1792', 'NCI-H1838', 'NCI-H2009', 'NCI-H2122', 'NCI-H23', 'NCI-H358', 'NCI-H441', 'NCI-H727', 'SK-LU-1'])
+Files per condition: dict_values([21, 21, 27, 15, 22, 3, 6, 12, 20, 21, 26, 9, 19])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 222 times.
+WARNING: "No sample number identifier" occurred 444 times.
+SUCCESS (WARNINGS=2): PXD000439.sdrf.tsv
+[exit 0]
+
+##### Round 2 (2026-12-11T18:46:27Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD000439.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: SK-LU-1 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD000439.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD000439.sdrf.tsv --record scratchpad/PXD000439/evidence/pride.json --accession PXD000439
+PXD000439: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD000439.sdrf.tsv -t2 (run in scratchpad/PXD000439/openms)
+PROCESSING: PXD000439.sdrf.tsv
+Factor columns: ['factor value[cell line]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (13): dict_keys(['NCI-H460', 'A549', 'NCI-H1155', 'NCI-H1734', 'NCI-H1792', 'NCI-H1838', 'NCI-H2009', 'NCI-H2122', 'NCI-H23', 'NCI-H358', 'NCI-H441', 'NCI-H727', 'SK-LU-1'])
+Files per condition: dict_values([21, 21, 27, 15, 22, 3, 6, 12, 20, 21, 26, 9, 19])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 222 times.
+WARNING: "No sample number identifier" occurred 444 times.
+SUCCESS (WARNINGS=2): PXD000439.sdrf.tsv
+[exit 0]
+

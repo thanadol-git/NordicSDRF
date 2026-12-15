@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000439.sdrf.tsv",
+  "artifact_sha256": "fab2fedea236c63a6c03cf3925a435b40367c38cd43e3c825b5beadc3d730cee",
+  "verdict": "PASS",
+  "summary": "Independent review of PXD000439 (222 mzXML runs, 13 NSCLC cell lines, phospho-enriched and flow-through) found no blocker or important issues. All 222 data files match the PRIDE RAW list and the deposited pep.xml searches one-to-one, cell-line metadata matches live Cellosaurus records, and acquisition and search parameters match the PRIDE description and the paper. Minor findings: positional fraction numbers, organism part for metastasis-derived lines, missing recommended culture medium, the inferred A460 to NCI-H460 mapping, and the SK-LU-1 ontology warning.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh-context reviewer agent dispatched by the caller; no access to producer transcript or reasoning; used only the SDRF, evidence manifest and local evidence under annotations/evidence/PXD000439/, the spec at sdrf-skills spec rev 03df7bc7 (sdrf-skills HEAD 0dac9ea6), live Cellosaurus and OLS lookups."
+  },
+  "evidence_manifest": "annotations/PXD000439.evidence.json",
+  "confidence": 0.85,
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "34 columns, all 222 rows width 34; templates ms-proteomics, human, cell-lines all v1.1.0 declared and consistent with templates.yaml (cell-lines requires technology + sample layers, satisfied). Required cell-lines columns (cell line, disease, cellosaurus accession) present without reserved words; (source name, fraction identifier, technical replicate) unique across rows (0 duplicates); data files unique. sdrf-tools structure OK per validation log."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check: 41 terms checked, 41 verified, 0 hallucinated/label mismatch/wrong ontology/UNIMOD swaps. OLS: EFO:0010806 'enrichment of phosphorylated protein' and PRIDE:0000568 'SDS PAGE' resolve, not obsolete. MS:1000855 LTQ Velos, MS:1000133 CID, MS:1001251 Trypsin, PRIDE:0000627 DDA, UNIMOD:21/35/4 correct. Only warning: SK-LU-1 not found in CLO/BTO/EFO (warning-level validator; Cellosaurus CVCL_0629 supplied)."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE project text confirms LTQ Velos, X!Tandem search with 2 missed tryptic cleavages, 0.8 Da fragment tolerance, variable Phospho STY, Oxidation M, Carbamidomethyl C. Paper (PMC4107456) Methods confirm 1D SDS-PAGE, in-gel tryptic digestion, IMAC phospho enrichment splitting peptides into phospho-enriched and flow-through, LTQ-Velos DDA top-12, a 13-cell-line cohort. Live Cellosaurus API: disease, sex and age for all 13 accessions match the SDRF exactly (age 'not available' where Cellosaurus says 'Age unspecified': NCI-H460, NCI-H358, NCI-H1838)."},
+    "file_mapping": {"status": "pass", "evidence": "PRIDE v3 file list (projectAccessions = PXD000439): 222 RAW-category mzXML + 26 SEARCH files. SDRF comment[data file] has 222 unique names: 0 missing from PRIDE, 0 RAW files unannotated. Each of the 222 base names appears in exactly one deposited pep.xml msms_run_summary; the enrichment (P vs FT), cell line, source name and factor value of every row agree with its pep.xml (0 mismatches); assay name equals file base name."},
+    "design_consistency": {"status": "pass", "evidence": "25 sources = 12 lines x (phospho-enriched + flow-through) + NCI-H1838 phospho only, matching the 25 pep.xml searches. Per-line run counts (H460 21, A549 21, H1155 27, H1734 15, H1792 22, H1838 3, H2009 6, H2122 12, H23 20, H358 21, H441 26, H727 9, SK-LU-1 19) recomputed from files. Factor value[cell line] equals characteristics[cell line] on all rows; biological replicate 1 per line and runs as fractions match the paper's per-cell-line spectral-count summation; convert-openms produced 13 conditions."},
+    "omission_safety": {"status": "pass", "evidence": "No KRAS dependency class, culture medium, passage, or precursor tolerance asserted without support (KRAS class shown only graphically; precursor window -1/+4 Da asymmetric). Inferences are disclosed in manifest limitations: A460 file prefix mapped to NCI-H460 (no A460 line in Cellosaurus; H460 is in the paper's list) and positional fraction numbering. Recommended culture medium is available in the paper but omitted (minor, see findings)."},
+    "deterministic_validation": {"status": "pass", "evidence": "Reviewer reran: parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -> exit 0, one warning (SK-LU-1 not in clo;bto;efo); sdrf-tools check -> exit 0, CLEAN; sdrf-tools score -> exit 0, 97/100 (missing recommended precursor mass tolerance, ancestry category, developmental stage)."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[fraction identifier], all 222 rows",
+      "message": "Fraction numbers are assigned 1..n in sorted file-name order within each source and do not correspond to known gel bands; runs from different naming series (e.g. FT_A460_A01 vs NSCLC_A460_FT_A01 vs phosphoFTa_A460_01) may be separate batches or re-injections rather than distinct fractions.",
+      "evidence": "Paper describes 24 gel bands per line but only 2-16 runs per source are deposited; the band-to-run mapping is unpublished (disclosed in manifest limitations).",
+      "correction": "Acceptable as-is given the disclosure; if authors or file metadata later reveal band identity or replicate structure, replace positional numbers with actual band numbers and encode re-injections as technical replicates."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[organism part] rows for NCI-H460, NCI-H1155, NCI-H1792, NCI-H2009, NCI-H2122, NCI-H441",
+      "message": "Organism part 'lung' records the primary tumour site, but these lines were derived from metastatic sites (pleural effusion, lymph node, pericardial effusion) per Cellosaurus.",
+      "evidence": "Cellosaurus 'Derived from site': H460/H1792/H2122 pleural effusion, H1155/H2009 lymph node, H441 pericardial effusion.",
+      "correction": "Optionally add characteristics[sampling site] with the Cellosaurus derived-from site for these lines, keeping organism part 'lung' as tissue of origin."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[culture medium] (absent; recommended in cell-lines template)",
+      "message": "Culture medium is stated per line in the paper but not annotated.",
+      "evidence": "Paper Methods: H441, H358, H2009, H1734, H727, H460, H2122, H1792, H23, H1155 in RPMI 1640; A549 in DMEM; SKLU1 in DMEM/F12 (NCI-H1838 not stated).",
+      "correction": "Add characteristics[culture medium] with NCIT terms (RPMI 1640, DMEM, DMEM/F12) per line and 'not available' for NCI-H1838."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "rows with source NCI-H460_flow-through / NCI-H460_phospho-enriched (files *A460*)",
+      "message": "Cell line identity NCI-H460 is inferred from the 'A460' file prefix rather than stated in the deposit.",
+      "evidence": "No A460 line exists in Cellosaurus; H460 is in the paper's culture list and the 13-line count only reconciles if A460 = H460. Disclosed in manifest limitations.",
+      "correction": "Keep the mapping and disclosure; confirm with submitters if possible."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[cell line] = SK-LU-1 (19 rows)",
+      "message": "Validator warning: SK-LU-1 not found in CLO/BTO/EFO.",
+      "evidence": "parse_sdrf validate-sdrf warning; Cellosaurus CVCL_0629 primary ID is SK-LU-1, so identity is unambiguous via the cellosaurus accession column.",
+      "correction": "No change required; optionally use an ontology-resolvable label if one exists in CLO/BTO."
+    }
+  ]
+}

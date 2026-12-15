@@ -1,0 +1,56 @@
+##### Round 1 (2026-12-09T10:28:50Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD042710.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Term: cervix in column 'characteristics[organism part]', is not found in the given ontology list uberon;bto
+ERROR: Invalid value 'NT=Data-independent acquisition;AC=PRIDE:0000450' - must be one of the allowed values
+There were validation errors.
+[exit 1]
+
+$ sdrf-tools structure annotations/PXD042710.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD042710.sdrf.tsv --record scratchpad/PXD042710/evidence/pride.json --accession PXD042710
+PXD042710: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD042710.sdrf.tsv -t2 (run in scratchpad/PXD042710/openms)
+PROCESSING: PXD042710.sdrf.tsv
+Factor columns: ['factor value[bait]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[genetic modification]']
+Conditions (3): dict_keys(['BAG6', 'GET4', 'control'])
+Files per condition: dict_values([4, 4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 12 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 12 times.
+WARNING: "No sample number identifier" occurred 24 times.
+SUCCESS (WARNINGS=3): PXD042710.sdrf.tsv
+[exit 0]
+
+##### Round 2 (2026-12-09T10:31:27Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD042710.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+Everything seems to be fine. Well done.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD042710.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD042710.sdrf.tsv --record scratchpad/PXD042710/evidence/pride.json --accession PXD042710
+PXD042710: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD042710.sdrf.tsv -t2 (run in scratchpad/PXD042710/openms)
+PROCESSING: PXD042710.sdrf.tsv
+Factor columns: ['factor value[bait]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[genetic modification]']
+Conditions (3): dict_keys(['BAG6', 'GET4', 'control'])
+Files per condition: dict_values([4, 4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 12 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 12 times.
+WARNING: "No sample number identifier" occurred 24 times.
+SUCCESS (WARNINGS=3): PXD042710.sdrf.tsv
+[exit 0]
+
