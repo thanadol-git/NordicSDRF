@@ -26,14 +26,15 @@ From [`audits/full.tsv`](audits/full.tsv) (2623 Nordic accessions). Live copy: [
 
 | Action | Count | Meaning | Queue |
 |--------|------:|---------|-------|
-| `promote` | 95 | Local/sandbox SDRF looks ready to contribute | [`by_action/promote.txt`](accessions/by_action/promote.txt) |
-| `fix` | 0 | Major findings; repair before promote | [`by_action/fix.txt`](accessions/by_action/fix.txt) |
-| `annotate` | 176 | Missing locally and in BigBio | [`by_action/annotate.txt`](accessions/by_action/annotate.txt) |
-| `inspect` | 230 | Needs human judgment (blocked notes, return criteria, …) | [`by_action/inspect.txt`](accessions/by_action/inspect.txt) |
-| `keep` | 2064 | Already in `datasets/` without major findings | [`by_action/keep.txt`](accessions/by_action/keep.txt) |
+| `promote` | 17 | Local/sandbox SDRF looks ready; local ones have a current PASS review receipt | [`by_action/promote.txt`](accessions/by_action/promote.txt) |
+| `review` | 22 | Local SDRF without a current PASS review receipt (missing / stale / failed) | [`by_action/review.txt`](accessions/by_action/review.txt) |
+| `fix` | 27 | Major findings; repair before promote | [`by_action/fix.txt`](accessions/by_action/fix.txt) |
+| `annotate` | 171 | Missing locally and in BigBio | [`by_action/annotate.txt`](accessions/by_action/annotate.txt) |
+| `inspect` | 344 | Needs human judgment (blocked notes, return criteria, BigBio datasets with row-coordinate defects, …) | [`by_action/inspect.txt`](accessions/by_action/inspect.txt) |
+| `keep` | 1984 | Already in `datasets/` without major findings | [`by_action/keep.txt`](accessions/by_action/keep.txt) |
 | `delete_sandbox` | 58 | Leftover / empty sandbox (cleanup) | [`by_action/delete_sandbox.txt`](accessions/by_action/delete_sandbox.txt) |
 
-`fix` is currently empty after demoting `biolrep_all_ones` to advisory; those PXDs moved into **promote**. Refresh counts with a full audit:
+Since sdrf-skills `22da6c6`, audit-corpus reads the review gate (read-only) and flags `techrep_varies_within_file`, `duplicate_row_coordinate` and miscased standard column names; the 80 BigBio `keep` → `inspect` moves come from those row-coordinate / technical-replicate defects. Refresh counts with a full audit:
 
 ```bash
 python3 scripts/audit_nordic_corpus.py
@@ -86,3 +87,4 @@ Outputs land in `audits/` and refresh `audits/STATUS.md` plus `accessions/by_act
 
 - Promote: [`batches/promote_pilot5/STATUS.md`](batches/promote_pilot5/STATUS.md)
 - Fix (historical pilot): [`batches/fix_pilot5/STATUS.md`](batches/fix_pilot5/STATUS.md)
+- Annotate: [`batches/annotate_pilot1/STATUS.md`](batches/annotate_pilot1/STATUS.md)

@@ -177,7 +177,7 @@ def main() -> int:
     return proc.returncode
 
 
-PRIMARY_ACTIONS = ("promote", "fix", "annotate", "inspect", "keep")
+PRIMARY_ACTIONS = ("promote", "review", "fix", "annotate", "inspect", "keep")
 
 
 def write_action_status(
@@ -230,7 +230,8 @@ def write_action_status(
         f"|--------|------:|-------|\n"
         + "\n".join(rows)
         + "\n\n"
-        f"Primary work queues: **promote** / **fix** / **annotate** / **inspect**. "
+        f"Primary work queues: **promote** / **review** / **fix** / **annotate** / **inspect**. "
+        f"**review** = local SDRF without a current PASS review receipt. "
         f"**keep** is already in BigBio datasets with no major findings.\n"
     )
     status_path = audits / "STATUS.md"
