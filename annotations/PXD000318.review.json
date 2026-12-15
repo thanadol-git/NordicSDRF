@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000318.sdrf.tsv",
+  "artifact_sha256": "878b021373b43480a98d764c4ebf65ce2236da66000d786c1d2be091f4868914",
+  "verdict": "PASS",
+  "summary": "Independent review of the 194-run PXD000318 SDRF (Sanggaard et al. 2014, velvet spider and tarantula venom/silk/tissue proteomics) found no blocker or important issues. All 194 PRIDE raw files map one-to-one, fraction identifiers match gel band numbers, sample/replicate structure matches Supplementary Table 11 and Supplementary Methods, ontology terms resolve, and the official validator passes for ms-proteomics + invertebrates. Four minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent dispatched by caller; no producer transcript, reasoning or report.md consulted; only SDRF, evidence manifest, local evidence under annotations/evidence/PXD000318/, spec and deterministic tools"
+  },
+  "evidence_manifest": "annotations/PXD000318.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived independently: ms-proteomics v1.1.0 (technology) + invertebrates v1.1.0 (sample layer; spiders are non-model arthropods; mutually exclusive with human/vertebrates/plants). Required invertebrates columns disease, developmental stage, strain or breed present. parse_sdrf validate-sdrf -t ms-proteomics -t invertebrates exit 0; sdrf-tools structure OK. 'pooled' in characteristics[biological replicate]/[individual] is permitted (TERMS.tsv allow_pooled; README 'For pooled samples, use pooled for biological replicate'). 194 unique assay names, 194 unique data files, no duplicate rows. Custom column characteristics[sample material] is a minor deviation (see findings)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 25/25 terms verified, 0 hallucinated/mismatched/UNIMOD swaps. OLS4 lookups: NCBITaxon:575412 Acanthoscurria geniculata, NCBITaxon:407821 Stegodyphus mimosarum, BTO:0001368 thorax, UBERON:0000916 abdomen, UBERON:0001011 hemolymph, BTO:0001489 whole body, BTO:0001439 venom, UBERON:0012245 silk, MS:1000422 beam-type CID, PRIDE:0000568 SDS PAGE, MS:1001307 CNBr - all current, non-obsolete, labels match. MS:1000932 TripleTOF 5600, MS:1001251 Trypsin, UNIMOD:24 Propionamide, UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation verified by sdrf-tools check."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-read Supplementary Table 11 (18 thorax/abdomen/hemolymph/whole-body gel bands each; 3x15 venom lanes per species; 4 and 8 in-solution venom replicas; 3x3 tarantula silk; 3x3 velvet whole web; 1 dragline; 1 egg case = 194), Supplementary Methods (tarantula venom of 3 individuals not pooled; velvet whole body = 3 individuals homogenized; whole web = three sets of 10 spiders; tarantula surface lining silk from 3 spiders not pooled; 'Only females were used in all analyses' for velvet spider; propionamide fixed for in-gel, carbamidomethyl fixed for in-solution, CNBr+trypsin for silk, trypsin only for venom, Met oxidation variable, 0.2 Da fragment tolerance; TripleTOF 5600, information-dependent acquisition) and paper Methods (velvet venom 'total amount of venom from one individual was loaded per gel lane'; in-solution venom pooled from three individuals for both species; 0.66 M CNBr silk treatment). PRIDE record lists TripleTOF 5600. Every SDRF value is supported at the stated granularity."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json (projectAccession PXD000318) lists 194 .wiff RAW files; set equality with the 194 SDRF comment[data file] values, no duplicates, no missing, no non-raw files (.wiff.scan/.mgf/PRIDE XML excluded). Band numbers parsed from every SDS-PAGE file name equal comment[fraction identifier]; whole-body band 9 has two files (2012-11-23-IBTTANSgodypGel9 tech rep 1, 2012-12-05-KWS-Stegodyphus-Gel9 tech rep 2); velvet venom lane B band 1 is genuinely absent from the deposit."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 20 source names; fractions and technical replicates share source names (gel lanes 15/18 bands, silk 3 tech reps, venom pools 4/8 tech reps); independent biological samples have distinct source names (tarantula silk 13/14/17 = bio rep 1/2/3; velvet whole web sets 1-3 = bio rep 1/2/3 each pooled from 10 spiders; venom lanes A/B/C = bio rep 1/2/3 per species; pools = 'pooled'). Species, organism part and sample material comparisons are encoded as characteristics + matching factor value columns, not hidden in source names. convert-openms yields 10 conditions (18,9,9,49,19,52,18,18,1,1 files). Dragline and egg-case runs are separate sources and not presented as replicates of one group. Digestion method differences (in-gel vs in-solution) are carried by modification/cleavage/fractionation columns."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Checked for over-specific values: sex 'female' only on S. mimosarum rows (explicit supplementary statement), 'not available' for tarantula; developmental stage and strain 'not available' (not reported for proteomics animals); tarantula venom lanes not falsely linked to tarantulas 13/14/17; dragline vs egg-case identity left explicitly unresolved rather than guessed; precursor tolerance omitted rather than assigning a single value from a 15-30 ppm range. Material identity (venom, silk types, hemolymph, tissue, whole body) retained. No material evidence omitted beyond the minor items below."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run by reviewer on the frozen artifact: parse_sdrf validate-sdrf -s PXD000318.sdrf.tsv -t ms-proteomics -t invertebrates -> 'Everything seems to be fine', exit 0; sdrf-tools structure -> OK, exit 0; sdrf-tools check -> CLEAN 25/25, exit 0; sdrf-tools score -> 94/100 (only missing recommended comment[precursor mass tolerance]), exit 0; sdrf-tools schema-check PXD000318.evidence.json -> valid, exit 0. Producer log also shows reconcile MINOR cleavage_agent_unsupported (enzymes named in paper/Supp, not PRIDE record) - acceptable."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file (comment[precursor mass tolerance] absent)",
+      "message": "Recommended comment[precursor mass tolerance] is missing.",
+      "evidence": "Supp. 'Settings and criteria': precursor tolerance 'between 15 and 30 ppm'; PRIDE XML assay 29999 header gives 'Peptide mass tolerance setting 15.0 ppm'. Correction: add the column if per-search values can be recovered from the PRIDE XML assay headers, otherwise leave as documented limitation."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "columns characteristics[sample material] and factor value[sample material], all rows",
+      "message": "Custom column name 'sample material' is not an ontology term (README 'Extending Templates': column names MUST be valid ontology terms); values are free text and partly duplicate organism part.",
+      "evidence": "OLS4 exact search for 'sample material' returns no term; TERMS.tsv material type has a fixed vocabulary that cannot express silk types. Column is used as a convention elsewhere in this repository and the validator accepts it. Correction: if a better-defined column becomes available, migrate silk-type distinction to it; otherwise acceptable."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "rows 193-194 (20130208KWSSpind11-10.wiff, DataSET11.wiff), characteristics/factor value[sample material]",
+      "message": "Dragline vs egg-case identity of the two single velvet silk runs is unresolved, and the factor values embed run identifiers.",
+      "evidence": "Supp. Table 11 lists one dragline and one egg-case run; PRIDE assays 29998 'Dragline silk' and 29999 'Egg cage silk' exist. Possible resolution: compare the deposited per-run MGFs (20130208KWSSpind11-10.mgf, DataSET11.mgf) against the PRIDE-generated MGFs of assays 29998/29999 (spectrum counts, precursor m/z lists). If resolved, set sample material to 'dragline silk' / 'egg case silk' and pooled sample accordingly."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "rows 60-104 characteristics[individual] (tarantula venom lanes A/B/C) vs rows 19-27, 31-34",
+      "message": "Tarantula venom gel-lane individuals are not linked to tarantulas 13/14/17 even though the in-solution pool (named 13_14_17) is described as pooled from the same three venom donors.",
+      "evidence": "Paper Methods: 'the venom from the three tarantulas was similarly pooled'; Supp. Methods: venom from three tarantulas, not pooled for gel lanes. Lane-to-animal mapping is not stated, so the conservative encoding is acceptable; correction only if lane-to-animal mapping can be sourced."
+    }
+  ]
+}
