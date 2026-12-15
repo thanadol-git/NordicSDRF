@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000736.sdrf.tsv",
+  "artifact_sha256": "e9c47beb4b0f2fa3441977b921d6cc38608a79e048a0e3e4f080e622563fbc4e",
+  "verdict": "PASS",
+  "summary": "Independent review of the PXD000736 iTRAQ 8-plex SDRF (8 pool-aliquot sources x 12 OFFGEL fractions x 2 runs = 24 raw files, 192 rows) found no blocker or important issues. Every row's organism, tissue, sex, strain, disease, sampling time, phenotype, channel map, instrument, enzyme, fractionation and label modification traces to the PRIDE record, the PLOS One paper or Table S3. Seven minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh-context reviewer agent dispatched with only the original request, SDRF, evidence manifest, validation output and spec; no producer transcript or reasoning was read. Read only PXD000736-scoped files; PRIDE v3 file list re-fetched into a PXD000736-specific scratch folder and its projectAccessions asserted."
+  },
+  "evidence_manifest": "annotations/PXD000736.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived independently: ms-proteomics@1.1.0 (technology) + vertebrates@1.1.0 (sample, Mus musculus), both latest in templates.yaml, declared via two comment[sdrf template] columns; sdrf version v1.1.0. 192 rows x 33 columns, uniform width, no whitespace padding, (source name, assay name, comment[label]) unique for all 192 rows. Required columns present (organism, organism part, biological replicate, disease, developmental stage, label, fraction identifier, technical replicate, data file, acquisition method, instrument, cleavage agent). Reserved words used correctly (pooled, not available, not applicable). Age 11D/12D matches {Number}{Unit}; sampling time '2 day'/'3 day' matches number + unit. sdrf-tools structure OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "All 11 unique controlled terms resolved online by sdrf-tools check: NCBITaxon:10090 Mus musculus, UBERON:0000955 brain, MONDO:0017941 chikungunya, PRIDE:0000627 Data-dependent acquisition, MS:1001742 LTQ Orbitrap Velos, MS:1001251 Trypsin, PRIDE:0000591 CID, PRIDE:0000553 Isoelectric focusing, UNIMOD:730 iTRAQ8plex (x2). OLS hierarchy shows PRIDE:0000591 is a descendant of MS:1000044 (dissociation method) and PRIDE:0000553 of PRIDE:0000550 (fractionation method), so both satisfy the template parent constraints; the checker's 'wrong ontology' flag on CID is a preference heuristic (see minor finding). iTRAQ8plex UNIMOD:730 matches the iTRAQ Reagent-8Plex kit (no 4plex/8plex swap). C57BL/6 NCBITaxon warning is expected: the vertebrates template lists C57BL/6 as its own example and the column is free text."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-read pride.json, manuscript.txt (PMC3949995, Fraisier et al. 2014 PLoS One 9:e91397) and Table S3. Confirmed: 'Nine-day-old female C57/Bl6 mice' infected i.p. with CHIKV S27; mock (n=6) sacrificed day 2 p.i.; infected sacrificed day 2 p.i. (first day virus in brain, before symptoms) and day 3 p.i. with paralysis-like (n=6) or tetanus-like (n=6) symptoms; left brain hemisphere; six mice per group pooled, each pool split into two 100 ug replicates; Table S3 channel map C1 113, C2 114, CH-E1 115, CH-E2 116, CH-LP1 117, CH-LP2 118, CH-LT1 119, CH-LT2 121 matches the SDRF exactly; trypsin; iTRAQ 8-plex kit; Agilent 3100 OFFGEL; LTQ Orbitrap Velos, DDA, ion-trap CID top-10. Age 11D/12D is arithmetic from 9-day infection age + 2/3 days p.i. No per-sample value was inferred from a cohort summary beyond this pool-level design."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE v3 file list re-fetched (all entries projectAccessions=['PXD000736']): 24 .raw files chik1-1..chik12-2 plus chik_uniprot.xml (search database, correctly excluded). SDRF lists exactly those 24 raw files, each with 8 rows carrying 8 distinct labels; assay name equals file stem; fraction identifier equals N in chikN and technical replicate equals the -1/-2 suffix for every row. No missing, duplicate, unmatched or non-raw data files."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 8 sources (2 aliquots x 4 groups) x 12 fractions x 2 runs = 192 rows; 4 conditions (normal/not applicable/2 day; chikungunya/presymptomatic/2 day; chikungunya/paralysis-like/3 day; chikungunya/tetanus-like/3 day), 48 rows each; biological replicate 'pooled' and pooled sample 'pooled' correctly reflect 6-mouse pools; no biological replication is overstated. Factor values equal their characteristics columns row by row. Sampling time and age are confounded with group by design (mock and early at day 2, late at day 3), consistent with the paper. OpenMS conversion in the supplied validation output succeeds with 4 conditions."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value asserts more than its source: developmental stage left 'not available' rather than guessing an EFO stage; organism part kept at 'brain' (PRIDE BTO:0000142) rather than an unsupported subregion; alkylation reagent and search tolerances omitted (not stated) and declared as limitations; the -1/-2 = technical replicate inference is declared as a limitation and matches all file pairs. The 2D-DIGE arm has no deposited raw files and is correctly not annotated. manifest-coverage: every valued column is covered by a manifest claim."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Run by reviewer: `parse_sdrf validate-sdrf -s annotations/PXD000736.sdrf.tsv -t ms-proteomics -t vertebrates` exit 0 (one warning: C57BL/6 not in ncbitaxon, expected). `sdrf-tools structure` exit 0. `sdrf-tools score` 88/100 (completeness: missing recommended precursor/fragment mass tolerance). `sdrf-tools check` exit 1: 11/11 terms verified, 0 hallucinated, 0 label mismatches, 0 UNIMOD swaps, 1 'wrong ontology' (CID with PRIDE rather than MS accession) adjudicated as minor because PRIDE:0000591 is a descendant of MS:1000044 and the template permits the pride ontology. `sdrf-tools schema-check` on the evidence manifest: valid. `sdrf-tools manifest-coverage`: all 24 valued columns covered."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "comment[dissociation method], rows 1-192",
+      "message": "CID is encoded with the PRIDE accession (NT=CID;AC=PRIDE:0000591) rather than the PSI-MS term; sdrf-tools check flags it as wrong ontology and the spec's HCD note steers away from PRIDE dissociation accessions toward MS ones.",
+      "evidence": "OLS: PRIDE:0000591 'CID' is under MS:1000044, so it is valid per the template; MS:1000133 'collision-induced dissociation' is the canonical PSI-MS term. Correction criterion: use NT=collision-induced dissociation;AC=MS:1000133 (or keep and accept the checker warning)."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_style",
+      "location": "comment[label], rows 1-192",
+      "message": "Channel labels are upper-case 'ITRAQ113'...'ITRAQ121', while the ms-proteomics template documents the spelling 'iTRAQ114'. The supplied validation log shows the casing was changed because the OpenMS converter only matches 'ITRAQ'.",
+      "evidence": "ms-proteomics.yaml lines 14 and 143 ('iTRAQ114'); sdrf_pipelines openms.py _process_label tests '\"ITRAQ\" in label'. Correction criterion: pick one spelling on purpose: the spec form iTRAQ113... or the converter-compatible form ITRAQ113..., and record the reason (for example in the manifest limitations)."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[dissociation method] and comment[technical replicate], rows 1-192",
+      "message": "Ion-trap CID as stated in the paper cannot normally record iTRAQ reporter ions (m/z 113-121) because of the ion-trap low-mass cut-off, yet the study quantified by iTRAQ. The -2 runs are also consistently about 20% smaller than the -1 runs. The -1/-2 pairs might therefore be different acquisition methods (for example CID for identification and HCD/PQD for quantification) rather than repeat injections.",
+      "evidence": "Paper/PRIDE: 'data-dependent CID scans ... measured in the linear ion trap'; PRIDE file sizes, for example chik1-1 1.21 GB vs chik1-2 0.99 GB and chik8-1 1.38 GB vs chik8-2 0.98 GB. Values as annotated match the written source; the manifest already lists this as a limitation. Correction criterion: if raw scan filters become available, confirm the MS2 activation type(s) per file and whether -1/-2 are repeat injections; update dissociation method and technical replicate accordingly."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name, rows 1-192",
+      "message": "Source names C1, C2, CH-E1, ... reuse identifiers that the PRIDE protocol assigns to individual mice ('mock, n=6, C1 to C6'; 'CH-E1 to E6'), while in the SDRF they denote pool aliquots from Table S3. A reader could link SDRF source C1 to mouse C1.",
+      "evidence": "pride.json sampleProcessingProtocol 'Protein sample preparation' vs Table S3 and paper text ('pool-C1-C2'). The pooled markers on each row keep the meaning recoverable. Correction criterion: optionally use the paper's pool notation (for example pool-C1, pool-CH-E1) so source names cannot be read as individual animals."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "comment[modification parameters] / missing reduction and alkylation columns",
+      "message": "Cysteine alkylation is not annotated. The paper states proteins were 'reduced, alkylated' following the iTRAQ Reagent Multiplex Buffer kit protocol, which supplies TCEP and MMTS (Methylthio, UNIMOD:39 on C).",
+      "evidence": "Manuscript iTRAQ labeling section; the reagent identity is not written in the paper, so omission is conservative and declared in the manifest limitations. Correction criterion: if the kit composition is accepted as evidence, add comment[alkylation reagent]/comment[reduction reagent] and a fixed NT=Methylthio;AC=UNIMOD:39;TA=C;MT=Fixed modification column citing the kit manual."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "missing comment[precursor mass tolerance], comment[fragment mass tolerance]",
+      "message": "Recommended tolerance columns are absent (score completeness 60/100).",
+      "evidence": "sdrf-tools score; ProteinPilot 4.0 settings are not reported in the paper or PRIDE. Correction criterion: add the columns with 'not available' (or with values if found) so the omission is explicit."
+    },
+    {
+      "severity": "minor",
+      "category": "specificity",
+      "location": "characteristics[developmental stage] and characteristics[organism part], rows 1-192",
+      "message": "Developmental stage is 'not available' although the animals' postnatal age (P11-P12, pre-weaning) is known. Organism part 'brain' is broader than the analysed material (left hemisphere with cerebellum removed).",
+      "evidence": "Manuscript Mouse infection section. Both values are conservative and not wrong. Correction criterion: optionally give an EFO/UBERON stage that the age supports (for example a pre-weaning/juvenile stage term) and record the hemisphere and cerebellum removal in a free-text sampling site or comment."
+    }
+  ]
+}

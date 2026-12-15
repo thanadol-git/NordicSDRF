@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000439.sdrf.tsv",
+  "dataset": "PXD000439",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "annotations/evidence/PXD000439/pride.json (PRIDE v3 project record)"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "annotations/evidence/PXD000439/pride_files_api_v3.json (PRIDE v3 file list, 222 RAW-category mzXML + 25 pep.xml + 1 prot.xml)"
+    },
+    {
+      "id": "pepxml",
+      "kind": "search-output",
+      "location": "annotations/evidence/PXD000439/pepxml_base_names/ (msms_run_summary base_name of each deposited interact-<july|sept>_<FT|P>_<cellline>.pep.xml)"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "annotations/evidence/PXD000439/PMC4107456.xml (Balbin et al. Nat Commun 2013;4:2617, NIHMS author manuscript)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "database",
+      "location": "annotations/evidence/PXD000439/cellosaurus_records.txt"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name, comment[data file], characteristics[enrichment process], characteristics[cell line], factor value[cell line] rows 1-222",
+      "value": "each mzXML assigned to <cell line>_phospho-enriched or <cell line>_flow-through by the deposited search it was input to",
+      "source_ids": [
+        "pepxml",
+        "pride_files"
+      ],
+      "evidence": "Each of the 222 mzXML base names appears in exactly one deposited pep.xml search: interact-*_P_<line> (phospho-enriched) or interact-*_FT_<line> (flow-through). E.g. interact-july_P_H1155 lists H1155_A01, NSCLC_H1155_A01/B01/C01/C02, pH1155_*, phospho_H1155_*; interact-july_FT_H1155 lists FT_H1155_A01, H1155_FT_*, NSCLC_FT_H1155_*, phosphoFTa_H1155_*."
+    },
+    {
+      "location": "characteristics[enrichment process] rows 1-222",
+      "value": "enrichment of phosphorylated protein (P runs); not applicable (flow-through runs)",
+      "source_ids": [
+        "paper",
+        "pepxml"
+      ],
+      "evidence": "'phospho-peptide enrichment was performed using immobilized metal affinity chromatography (IMAC). Tryptic peptides were then divided into two fractions: phospho-enriched and flow-through or unmodified peptides.'"
+    },
+    {
+      "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name], characteristics[disease], characteristics[sex], characteristics[age] rows 1-222",
+      "value": "13 NSCLC lines: NCI-H460, A549, NCI-H1155, NCI-H1734, NCI-H1792, NCI-H1838, NCI-H2009, NCI-H2122, NCI-H23, NCI-H358, NCI-H441, NCI-H727, SK-LU-1 with Cellosaurus disease/sex/age",
+      "source_ids": [
+        "paper",
+        "cellosaurus",
+        "pepxml"
+      ],
+      "evidence": "Paper: 'our cohort of 13 cell lines'; Methods list H441, H358, H2009, H1734, H727, H460, H2122, H1792, H23, H1155, A549, SKLU1 (plus SW900 for non-MS assays). Cellosaurus gives sex, age at sampling (not available where 'Age unspecified') and NCIt disease, mapped to MONDO labels."
+    },
+    {
+      "location": "characteristics[organism], characteristics[organism part], characteristics[material type] rows 1-222",
+      "value": "Homo sapiens; lung; cell line",
+      "source_ids": [
+        "pride_project",
+        "cellosaurus"
+      ],
+      "evidence": "Human non-small cell lung cancer cell lines."
+    },
+    {
+      "location": "comment[instrument], comment[dissociation method], comment[proteomics data acquisition method] rows 1-222",
+      "value": "LTQ Velos; collision-induced dissociation; DDA",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "'on-line reverse phase nanoLC-MS/MS (LTQ-Velos with Proxeon nanoHPLC)... fragmented in the mass spectrometer in a data-dependent manner, sending the top 12 precursor ions'."
+    },
+    {
+      "location": "comment[cleavage agent details], comment[fractionation method] rows 1-222",
+      "value": "Trypsin; SDS PAGE",
+      "source_ids": [
+        "paper",
+        "pride_project"
+      ],
+      "evidence": "'separated by 1D SDS-PAGE... Twenty four equal-sized gel bands were excised and subjected to in-gel tryptic digestion'; X!Tandem allowed '2 missed tryptic cleavages'."
+    },
+    {
+      "location": "comment[fragment mass tolerance], comment[modification parameters] rows 1-222",
+      "value": "0.8 Da; Phospho STY, Oxidation M, Carbamidomethyl C (all variable)",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "'a fragment ion tolerance of 0.8 Da. The following variable modifications were allowed: phosphorylation of Serine, Threonine, and Tyrosine (+79.966331@[STY]), oxidation of Methionine (+15.994920@M), and carbamidomethylation of Cysteine'."
+    },
+    {
+      "location": "comment[fraction identifier], comment[technical replicate], characteristics[biological replicate], comment[label] rows 1-222",
+      "value": "runs numbered as fractions 1..n within each source (sorted file-name order); technical replicate 1; biological replicate 1; label free sample",
+      "source_ids": [
+        "pride_files",
+        "pepxml"
+      ],
+      "evidence": "Paper: 'Twenty four equal-sized gel bands were excised and subjected to in-gel tryptic digestion' with spectral counts combined per cell line, so each source's runs are SDS-PAGE fractions of one sample (fractionation method SDS PAGE). The exact band-to-run mapping and the meaning of codes A01..C02 / 01..09 are not published, so fraction numbers are positional."
+    },
+    {
+      "location": "comment[sdrf version], comment[sdrf annotation tool], characteristics[cell type] rows 1-222",
+      "value": "v1.1.0; manual curation; not available",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Annotation metadata; cell type not specified for the lines."
+    }
+  ],
+  "limitations": [
+    "Only mzXML (converted with ReAdW) is deposited; no vendor .raw files are available, so comment[data file] carries mzXML names.",
+    "Files named 'A460' are annotated as NCI-H460: H460 is in the paper's cell-line list and no 'A460' line exists, while the A460 searches sit alongside the other 12 paper lines. NCI-H1838 is deposited and searched (interact-sept_P_H1838) but is not named in the paper's culture list.",
+    "KRAS dependency class per line (the study's comparison) is shown only graphically for most lines (Fig. 1a), so it is not annotated; cell line is the factor.",
+    "The parent tolerance (-1 to +4 Da asymmetric window) is not expressible as a single value and is omitted.",
+    "files.json in the evidence folder is derived from the pep.xml base names (all 222 match the PRIDE RAW-category list).",
+    "The paper describes 24 SDS-PAGE gel bands per line, but 2-16 mzXML per line/enrichment are deposited; runs are encoded as fractions 1..n of each source in sorted file-name order, and which bands each run covers is not published."
+  ]
+}

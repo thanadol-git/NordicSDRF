@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000227.sdrf.tsv",
+  "artifact_sha256": "b627d42aed1616932058c8953afb6d8b3f3d0355dcd2136777125bc28e5207e0",
+  "verdict": "PASS",
+  "summary": "Independent review of the 58-run PXD000227 moss peptidome SDRF (ms-proteomics + plants v1.1.0) found no blocker or important issues. Every data file matches a member of the ten deposited archives, sample identity follows the PRIDE experiments (G1-G4, Pr1-Pr2, four protoplast experiments), and biological/technical values trace to the paper Methods, the PRIDE record and mzTab metadata. Four minor findings concern documented inferences (Phmix sample treatment, TOF mix replicate semantics, fraction numbering from run names) and stale row ranges in the evidence manifest.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh-context reviewer subagent dispatched by the caller; did not read the producer transcript, reasoning or report.md. Used only the SDRF, evidence manifest, local evidence under annotations/evidence/PXD000227/, validation log, spec rev 03df7bc7 and OLS lookups."
+  },
+  "evidence_manifest": "annotations/PXD000227.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived independently: ms-proteomics@1.1.0 (technology) + plants@1.1.0 (sample; usable_alone false, requires a technology template); both declared via comment[sdrf template]. 59 lines (header + 58 rows), every row 30 fields, no duplicate (source name, technical replicate, fraction) tuples, 58 unique assay names and data files. Required columns present (disease, developmental stage, organism part, cleavage agent, fraction identifier integer, technical replicate). cleavage agent 'not applicable' matches spec README (undigested/endogenous peptides; paper: ProteinPilot 'no digestion'). sdrf-tools structure OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 15/15 terms verified, 0 hallucinated/label mismatch. OLS confirmed: MS:1002584 TripleTOF 5600+, MS:1001742 LTQ Orbitrap Velos, MS:1000422 beam-type CID (HCD), MS:1000133 CID, PRIDE:0000557 SEC, PRIDE:0000627 DDA, CL:0000371 protoplast, NCBITaxon:3218 Physcomitrium patens (current label), PO:0028003 gametophyte development stage and PO:0030006 protonema whole plant development stage (both non-obsolete; plants template text explicitly allows PO, validator EFO check is warning-level only), PO:0030018 gametophore, PO:0030003 protonema."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-read manuscript.txt (PMC4365561): Gransden 2004; Knop + 500 mg/L ammonium tartrate, 16 h, 24 C, 5-day protonema; gametophores Knop, 8-week; protoplasts 0.5% Driselase in 0.48 M mannitol 60+15 min = 75 min; Sephadex G-25 gel filtration fractionation; TripleTOF 5600+ (collision activated dissociation, IDA 50 MS2) and LTQ Orbitrap Velos (HCD, top5); Mascot 20 ppm / 50 ppm, no fixed mods; PRIDE identifiedPTMStrings 'No PTMs'. mzTab MTD headers 29485-29494 confirm per-archive instruments (Orbitrap vs TripleTOF 5600) and distinct sample descriptions G1-G4, Pr1, Pr2, Protplast."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE files API lists 10 RAW .tar.gz archives (plus mgf/mztab/result files). Tar listings of all 10 archives yield exactly 58 vendor runs (.raw; .wiff with .wiff.scan companions); SDRF comment[data file] set equals this set (symmetric difference empty), no duplicates, no non-raw files. MGF TITLE runs match except protonema_TOF1 Phmix1/2 (present in tar, absent from MGF), which are annotated. protoplast_Orbi3 listing was truncated but its 8 runs equal the MGF's 8 source runs."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "11 source names = 10 PRIDE experiments + Phmix split; biological replicates 1-4 gametophore, 1-3 protonema, 1-4 protoplast; Orbitrap gel-filtration fraction runs share their source with distinct fraction identifiers; TOF mix_1/mix_2 pairs share source as technical replicates 1/2. Study comparison (gametophore vs protonema vs protoplast) encoded in characteristics + factor value[organism part] and [cell type]; convert-openms yields 3 conditions (14/11/33 files). Instrument/replicate confounding is documented in limitations."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Each non-reserved value traced to paper/PRIDE/mzTab/tar evidence (manifest-coverage: all 21 valued columns covered). Unknowns are left 'not available' (Phmix growth condition) rather than invented; collision energy and subspecies omitted rather than over-specified. Protoplast identity, developmental stage, fractionation and strain present - no documented specimen identity discarded."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer reran: parse_sdrf validate-sdrf -t ms-proteomics -t plants -> exit 0 (2 warnings: PO developmental-stage terms not in EFO, warning-level, allowed by template text); sdrf-tools structure exit 0; sdrf-tools check CLEAN exit 0; sdrf-tools score 100/100 exit 0; sdrf-tools schema-check on evidence manifest valid. Producer log's reconcile instrument_contradicted is a single-instrument comparator artefact; two instruments are confirmed per archive by mzTab."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "rows with source name protonema_TOF1_Phmix (assay Phmix1, Phmix2); factor value[cell type], factor value[organism part], characteristics[growth condition]",
+      "message": "Phmix1/Phmix2 have unknown treatment (growth condition 'not available') yet their factor values place them in the untreated-protonema group, so downstream grouping pools them with protonema controls. The paper also analysed protonema treated with 0.025%/0.0025% Driselase and mannitol controls.",
+      "evidence": "Tar listing: Phmix1/2 acquired 2012-10-27/28 inside protonema_TOF1.tar.gz but absent from the protonema_TOF1 MGF and PRIDE experiment 29490 (Pr2). Correction criterion: either confirm from the authors/raw metadata that Phmix is untreated protonema, or add a characteristics[treatment]/factor value[treatment] column marking it 'not available' so it is not silently grouped with controls."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[technical replicate] rows G1_mix_1/2, G2_mix_1/2, G3mix1/2, Phmix1/2",
+      "message": "TripleTOF 'mix' run pairs are encoded as technical replicates 1/2 although it is unstated whether they are repeat injections or pools of different gel-filtration fractions (which would be fractions, not technical replicates).",
+      "evidence": "Run names and MGF spectrum counts differ substantially between pairs (e.g. G3mix1 75984 vs G3mix2 30531); paper does not describe the mixes. Documented in manifest limitations. Correction criterion: keep as is unless evidence shows distinct fraction pools, in which case encode them as fraction identifiers 1/2 with technical replicate 1."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[fraction identifier] Orbitrap rows (values 12-21)",
+      "message": "Fraction numbers are parsed from run names (G_12_2 -> 12) on the assumption that the number is the Sephadex G-25 fraction number; the '_2' suffix is unexplained.",
+      "evidence": "Paper states fractions containing peptides were collected but does not map file names to fractions. Values are valid integers and unique within each source. Correction criterion: none required; if author documentation becomes available, confirm the number denotes the gel-filtration fraction."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD000227.evidence.json claims for organism part, cell type (\"rows 1-4\", \"rows 5-10\", \"rows 7-10\", \"rows 1-6\")",
+      "message": "Row ranges in several manifest claims refer to an earlier 10-row version of the SDRF, not the current 58-row artifact.",
+      "evidence": "Current SDRF has 58 data rows (gametophore rows 1-14, protonema 15-25, protoplast 26-58). Correction criterion: update claim locations to current row ranges or to source-name selectors."
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD042710.sdrf.tsv",
+  "dataset": "PXD042710",
+  "sources": [
+    {
+      "id": "pride_project",
+      "kind": "repository",
+      "location": "annotations/evidence/PXD042710/pride.json"
+    },
+    {
+      "id": "pride_files",
+      "kind": "repository",
+      "location": "annotations/evidence/PXD042710/files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "annotations/evidence/PXD042710/manuscript.txt (Europe PMC PMC10928201; Wilson et al. Cell Death Dis 2024, doi 10.1038/s41419-024-06568-y)"
+    },
+    {
+      "id": "diann_matrix",
+      "kind": "search-output",
+      "location": "annotations/evidence/PXD042710/EM_EW_IP_DIA_rename_191222.txt (deposited DIA-NN protein matrix)"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "database",
+      "location": "annotations/evidence/PXD042710/cellosaurus_CVCL_0030.txt (https://www.cellosaurus.org/CVCL_0030)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name, assay name, comment[data file], characteristics[bait], factor value[bait], characteristics[biological replicate] rows 1-12",
+      "value": "BAG6_1-4, GET4_1-4, control_1-4 _151222.raw: anti-BAG6 IP, anti-GET4 IP, control IP, replicates 1-4",
+      "source_ids": [
+        "pride_files",
+        "diann_matrix",
+        "paper"
+      ],
+      "evidence": "Twelve raw files named by IP target and replicate; the deposited DIA-NN matrix has sample columns 'BAG6,1-4', 'control,1-4', 'GET4,1-4'. Paper: 'ER-Mito reporter cell lysates were incubated with Dynabeads and either anti-GET4 or anti-BAG6 antibodies... sent for mass spectrometry analysis'."
+    },
+    {
+      "location": "characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name], characteristics[genetic modification] rows 1-12",
+      "value": "HeLa; CVCL_0030; HeLa; Cas9; ER-Mito split-mVenus reporter knock-in at AAVS1",
+      "source_ids": [
+        "paper",
+        "cellosaurus"
+      ],
+      "evidence": "Fig. 4e: 'ER-Mito reporter cell lysates'. Methods Cell culture: Cas9-Blast PiggyBac electroporated 'into the HeLa cell line'; ER-Mito reporter construct knocked in at the AAVS1 safe harbour."
+    },
+    {
+      "location": "characteristics[organism], characteristics[organism part], characteristics[cell type], characteristics[disease], characteristics[age], characteristics[sex], characteristics[material type] rows 1-12",
+      "value": "Homo sapiens; uterine cervix; epithelial cell; cervical adenocarcinoma; 30Y6M; female; cell line",
+      "source_ids": [
+        "cellosaurus",
+        "pride_project"
+      ],
+      "evidence": "Cellosaurus CVCL_0030: Homo sapiens, female, age at sampling 30Y6M, human papillomavirus-related cervical adenocarcinoma; PRIDE organism Homo sapiens."
+    },
+    {
+      "location": "comment[instrument], comment[proteomics data acquisition method], comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width] rows 1-12",
+      "value": "Q Exactive Plus; Data-independent acquisition; 350; 900; 10",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "'Data were acquired on a Q Exactive Plus... MS/MS spectra were acquired using a DIA strategy with an isolation window of 10 m/z scanning from 350 to 900 m/z'."
+    },
+    {
+      "location": "comment[dissociation method] rows 1-12",
+      "value": "HCD (MS:1000422)",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "Q Exactive Plus fragments only by HCD (beam-type CID); the record names the instrument but not the fragmentation explicitly."
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-12",
+      "value": "Trypsin",
+      "source_ids": [
+        "pride_project",
+        "paper"
+      ],
+      "evidence": "Search used DIA-NN 1.8.1 'library generation with database UP000005640' (in-silico tryptic library). The digest itself is not described in the record."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-12",
+      "value": "Carbamidomethyl C fixed; Oxidation M variable",
+      "source_ids": [
+        "pride_project"
+      ],
+      "evidence": "PRIDE identified PTMs: 'iodoacetamide derivatized residue' (MOD:00397) and 'monohydroxylated residue' (MOD:00425)."
+    },
+    {
+      "location": "comment[label], comment[technical replicate], comment[fraction identifier] rows 1-12",
+      "value": "label free sample; 1; 1",
+      "source_ids": [
+        "pride_files",
+        "paper"
+      ],
+      "evidence": "Label-free DIA; one raw file per IP, no fractionation."
+    },
+    {
+      "location": "comment[sdrf version], comment[sdrf annotation tool] rows 1-12",
+      "value": "v1.1.0; manual curation",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Annotation metadata."
+    }
+  ],
+  "limitations": [
+    "The digest (enzyme, reduction/alkylation) is not described; Trypsin is inferred from the DIA-NN library search, and Carbamidomethyl/Oxidation from PRIDE PTM terms; fixed vs variable status is assumed (DIA-NN defaults). Reduction/alkylation reagents are omitted.",
+    "The nature of the 'control' IP (IgG, beads-only, or no-antibody) is not stated; encoded as bait 'control'.",
+    "Which ER-Mito reporter clone was used for the IP-MS samples is not stated.",
+    "comment[proteomics data acquisition method] is the bare label 'Data-independent acquisition' because the installed dia-acquisition@1.1.0 validator accepts only that value form.",
+    "Precursor/fragment tolerances are not reported (DIA-NN automatic) and are omitted.",
+    "A community SDRF deposited with the project (PXD042710_community_annotated.sdrf.tsv) was not consulted, per workflow."
+  ]
+}

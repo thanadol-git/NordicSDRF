@@ -1,0 +1,53 @@
+##### Round 1 (2026-12-08T22:22:43Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD007577.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines
+Everything seems to be fine. Well done.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD007577.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD007577.sdrf.tsv --record scratchpad/PXD007577/evidence/pride.json --accession PXD007577
+PXD007577: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin/P' but the record's digest names Trypsin
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin digest but only Trypsin/P is declared  [missing: Trypsin]
+[exit 1]
+
+$ parse_sdrf convert-openms -s annotations/PXD007577.sdrf.tsv -t2 (run in scratchpad/PXD007577/openms)
+PROCESSING: PXD007577.sdrf.tsv
+Factor columns: ['factor value[genetic modification]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (2): dict_keys(['CBX6-3xFLAG stable expression', 'empty control'])
+Files per condition: dict_values([3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 6 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+WARNING: "No sample number identifier" occurred 12 times.
+SUCCESS (WARNINGS=3): PXD007577.sdrf.tsv
+[exit 0]
+
+##### Round 2 (2026-12-08T22:24:40Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD007577.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines
+Everything seems to be fine. Well done.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD007577.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD007577.sdrf.tsv --record scratchpad/PXD007577/evidence/pride.json --accession PXD007577
+PXD007577: every annotated value agrees with the deposit record.
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD007577.sdrf.tsv -t2 (run in scratchpad/PXD007577/openms)
+PROCESSING: PXD007577.sdrf.tsv
+Factor columns: ['factor value[genetic modification]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]']
+Conditions (2): dict_keys(['CBX6-3xFLAG stable expression', 'empty control'])
+Files per condition: dict_values([3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 6 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+WARNING: "No sample number identifier" occurred 12 times.
+SUCCESS (WARNINGS=3): PXD007577.sdrf.tsv
+[exit 0]
+

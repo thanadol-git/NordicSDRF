@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD007577.sdrf.tsv",
+  "artifact_sha256": "f4a533cdda3151f7c0bb562607cadae353d8a11f008ded584b7dea9ac9e86525",
+  "verdict": "PASS",
+  "summary": "Independent review of the 6-run CBX6-3xFLAG vs empty-control anti-FLAG affinity-capture LFQ dataset (mouse ES-E14TG2a, Orbitrap Fusion, CID/ITMS) found no blocker or important issues. Official validation, ontology checks, file mapping and design recomputation pass; four minor completeness/representation findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh hook-agent context; producer transcript, reasoning and summary not read. Only the original request, SDRF, evidence manifest and PXD007577-scoped evidence files, the spec at rev 03df7bc7, deterministic tool output re-run by the reviewer, and a reviewer-fetched PRIDE v3 file list (projectAccessions asserted = PXD007577) were used."
+  },
+  "evidence_manifest": "annotations/PXD007577.evidence.json",
+  "confidence": 0.9,
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates independently derived as ms-proteomics + vertebrates (mouse) + cell-lines (ES cell line) from templates.yaml layer rules; all v1.1.0 and declared in three comment[sdrf template] columns. All required columns of base, sample-metadata, ms-proteomics, vertebrates and cell-lines present with non-empty values; reserved words used only where allowed (organism part 'not applicable', developmental stage 'not available'). 6 rows x 34 columns, no duplicate rows, unique source/assay names, factor value[genetic modification] has a matching characteristics column. Structured values (NT=/AC=/TA=/PP=/MT=) well formed. sdrf-tools structure: OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 12/12 terms verified, 0 hallucinated, 0 label mismatches, 0 wrong ontology, 0 UNIMOD swaps. sdrf-tools verify re-resolved PRIDE:0000627 (DDA), PRIDE:0000599 (iodoacetamide), MS:1000083 (radial ejection linear ion trap), MS:1000133 (CID), MS:1001251 (Trypsin), MS:1002416 (Orbitrap Fusion). UNIMOD:4/1/35 match Carbamidomethyl/Acetyl/Oxidation. Cellosaurus CVCL_9108 = ES-E14TG2a, Mus musculus, cell type CL:0002322 embryonic stem cell, consistent with SDRF. material type 'cell line' is in the TERMS fixed list; disease 'normal' is the PATO convention."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-opened cited sources: manuscript (PMC5663739) Methods state E14Tg2A ESCs, CBX6-3xFLAG vs empty control cells, triplicate pull-downs ('three biological replicates'), iodoacetamide alkylation, trypsin in-gel digestion, Orbitrap Fusion, MaxQuant LFQ. MaxQuant parameters.txt/summary.txt confirm fixed Carbamidomethyl (C), variable Acetyl (Protein N-term) and Oxidation (M), ITMS tolerance 0.5 Da, one experiment per raw file, LC-MS run type Standard. msmsScans summary shows all MS/MS are CID/ITMS in all six files. PRIDE record confirms instrument, organism, ES cell, AP-MS, label free. Trypsin (paper/protocol) vs Trypsin/P (search setting) is correctly resolved to the experimental enzyme."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Reviewer-fetched PRIDE v3 file list (projectAccessions = PXD007577) contains exactly 6 RAW files (Cbx6_1-3.raw, Cntrl_1-3.raw) plus MaxQuant_output.zip (SEARCH). All 6 raw files appear exactly once in comment[data file]; no missing, duplicate, invented or non-raw entries."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 2 conditions (CBX6-3xFLAG stable expression, empty control) x 3 biological replicates x 1 technical replicate x 1 fraction (single short-run gel plug, no fractionation) = 6 runs, matching 6 raw files and the MaxQuant experiment layout (bx6_1-3, ntrl_1-3). Factor is the only varying biological attribute; label-free single-channel design; no confounders detected in the annotated columns. convert-openms resolves 2 conditions with 3 files each."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every non-reserved value traced to a cited source (manifest-coverage: 22/22 columns covered) and re-checked; no value asserts more than its evidence. Precursor mass tolerance and reduction reagent were correctly omitted rather than guessed (absent from parameters.txt and protocol). Recommended/optional fields with available evidence (sex, strain, developmental stage, culture medium, enrichment process) are omitted or reserved, reported as minor completeness findings; none is a fabricated or over-specific claim."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf -s annotations/PXD007577.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines -> 'Everything seems to be fine. Well done.' exit 0; sdrf-tools structure exit 0; sdrf-tools check CLEAN exit 0; sdrf-tools score 98/100 exit 0 (only missing recommended precursor mass tolerance); sdrf-tools manifest-coverage exit 0; sdrf-tools schema-check on the evidence manifest valid. Producer validation.txt Round 2 (reconcile exit 0) is consistent."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "evidence/omission",
+      "location": "characteristics[developmental stage] rows 1-6; evidence manifest claim for developmental stage",
+      "message": "Value is 'not available' and the manifest claims the stage is 'Not stated for the cell line', but the producer's own cited Cellosaurus record gives the derivation stage. Correction criterion: either annotate the donor stage with a resolvable EFO term for blastocyst/embryonic stage citing cellosaurus, or keep 'not available' and correct the manifest evidence text so it does not claim the stage is unstated.",
+      "evidence": "annotations/evidence/PXD007577/cellosaurus_CVCL_9108.txt: 'AG   Blastocyst stage' and 'Derived from site: In situ; Blastocyst'."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "missing columns characteristics[sex], characteristics[strain or breed] (vertebrates template, recommended)",
+      "message": "Recommended vertebrates columns are absent although the cited Cellosaurus record supplies both values for the parental line. Correction criterion: add characteristics[sex] = male and characteristics[strain or breed] = 129P2/Ola for rows 1-6 with a manifest claim citing cellosaurus, or document why they are omitted.",
+      "evidence": "cellosaurus_CVCL_9108.txt: 'SX   Male', 'CC   Breed/subspecies: 129P2/Ola.'"
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "missing columns characteristics[culture medium] (cell-lines, recommended) and characteristics[enrichment process] (sample-metadata, optional)",
+      "message": "The culture medium and the anti-FLAG affinity enrichment that defines this AP-MS experiment are documented but not annotated. Correction criterion: add culture medium (Glasgow minimum essential medium with 20% FBS and LIF, as an NCIT-resolvable term or reserved word if no term fits) and an enrichment process value for affinity purification only if a resolvable PRIDE/EFO child of EFO:0009090 exists; otherwise leave out and list in limitations.",
+      "evidence": "manuscript.txt line 82: ESCs cultured with Glasgow minimum essential medium ... 20% fetal bovine serum ... LIF; line 113: supernatants combined with anti-FLAG beads; PRIDE experimentType PRIDE:0000433 'Affinity purification coupled with mass spectrometry proteomics'."
+    },
+    {
+      "severity": "minor",
+      "category": "representation",
+      "location": "characteristics[genetic modification] and factor value[genetic modification] rows 1-6",
+      "message": "Values 'CBX6-3xFLAG stable expression' and 'empty control' are free text, whereas TERMS.tsv defines genetic modification (EFO:0000510) as the modification method with EFO values (overexpression, transduction, knockout...). Not validated by the active templates, so not blocking. Correction criterion: either use characteristics[genotype] (free text per TERMS) for the construct description and keep it as the factor, or use EFO method terms in genetic modification; also consider 'empty vector control' if the control is confirmed to be an empty-construct line (the paper only says 'empty control cells').",
+      "evidence": "spec TERMS.tsv: 'genetic modification ... EFO ... Method of genetic modification (knockout, knockdown, overexpression, transduction)'; 'genotype ... free text'. Manuscript line 113: 'empty control cells or CBX6-3xFLAG cells'."
+    }
+  ]
+}

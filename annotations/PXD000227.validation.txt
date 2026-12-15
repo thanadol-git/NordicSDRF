@@ -1,0 +1,162 @@
+##### Round 1 (2026-12-08T22:05:11Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD000227.sdrf.tsv -t ms-proteomics -t plants
+ERROR: Required column 'characteristics[disease]' is missing from the SDRF file
+There were validation errors.
+[exit 1]
+
+$ sdrf-tools structure annotations/PXD000227.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD000227.sdrf.tsv --record scratchpad/PXD000227/evidence/pride.json --accession PXD000227
+PXD000227: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_unsupported (comment[cleavage agent details]): the record never names unspecific cleavage as a digest reagent; the annotation may have matched the enzyme in another role
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'TripleTOF 5600+', the annotation says 'LTQ Orbitrap Velos'  [TripleTOF 5600+]
+[exit 1]
+
+$ parse_sdrf convert-openms -s annotations/PXD000227.sdrf.tsv -t2 (run in scratchpad/PXD000227/openms)
+PROCESSING: PXD000227.sdrf.tsv
+Factor columns: ['factor value[cell type]', 'factor value[organism part]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[growth condition]']
+Conditions (3): dict_keys(['not available|gametophore', 'not available|protonema', 'protoplast|protonema'])
+Files per condition: dict_values([4, 2, 4])
+WARNING: "No sample number identifier" occurred 20 times.
+SUCCESS (WARNINGS=1): PXD000227.sdrf.tsv
+[exit 0]
+
+##### Round 2 (2026-12-08T22:06:03Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD000227.sdrf.tsv -t ms-proteomics -t plants
+Everything seems to be fine. Well done.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD000227.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD000227.sdrf.tsv --record scratchpad/PXD000227/evidence/pride.json --accession PXD000227
+PXD000227: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_unsupported (comment[cleavage agent details]): the record never names unspecific cleavage as a digest reagent; the annotation may have matched the enzyme in another role
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'TripleTOF 5600+', the annotation says 'LTQ Orbitrap Velos'  [TripleTOF 5600+]
+[exit 1]
+
+$ parse_sdrf convert-openms -s annotations/PXD000227.sdrf.tsv -t2 (run in scratchpad/PXD000227/openms)
+PROCESSING: PXD000227.sdrf.tsv
+Factor columns: ['factor value[cell type]', 'factor value[organism part]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[growth condition]']
+Conditions (3): dict_keys(['not available|gametophore', 'not available|protonema', 'protoplast|protonema'])
+Files per condition: dict_values([4, 2, 4])
+WARNING: "No sample number identifier" occurred 20 times.
+SUCCESS (WARNINGS=1): PXD000227.sdrf.tsv
+[exit 0]
+
+##### Post-review repair rebuild
+##### Round 3 (2026-12-08T22:17:41Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD000227.sdrf.tsv -t ms-proteomics -t plants
+WARNING: Term: gametophyte development stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: protonema whole plant development stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD000227.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD000227.sdrf.tsv --record scratchpad/PXD000227/evidence/pride.json --accession PXD000227
+PXD000227: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'TripleTOF 5600+', the annotation says 'LTQ Orbitrap Velos'  [TripleTOF 5600+]
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD000227.sdrf.tsv -t2 (run in scratchpad/PXD000227/openms)
+PROCESSING: PXD000227.sdrf.tsv
+Factor columns: ['factor value[cell type]', 'factor value[organism part]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[growth condition]']
+Conditions (3): dict_keys(['not applicable|gametophore', 'not applicable|protonema', 'protoplast|protonema'])
+Files per condition: dict_values([4, 2, 4])
+WARNING: "No sample number identifier" occurred 20 times.
+SUCCESS (WARNINGS=1): PXD000227.sdrf.tsv
+[exit 0]
+
+##### Round 4 (2026-12-11T18:43:55Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD000227.sdrf.tsv -t ms-proteomics -t plants
+WARNING: Term: gametophyte development stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: protonema whole plant development stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD000227.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD000227.sdrf.tsv --record scratchpad/PXD000227/evidence/pride.json --accession PXD000227
+PXD000227: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'TripleTOF 5600+', the annotation says 'LTQ Orbitrap Velos'  [TripleTOF 5600+]
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD000227.sdrf.tsv -t2 (run in scratchpad/PXD000227/openms)
+PROCESSING: PXD000227.sdrf.tsv
+Factor columns: ['factor value[cell type]', 'factor value[organism part]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[growth condition]']
+Conditions (3): dict_keys(['not applicable|gametophore', 'not applicable|protonema', 'protoplast|protonema'])
+Files per condition: dict_values([14, 9, 33])
+WARNING: "No sample number identifier" occurred 112 times.
+SUCCESS (WARNINGS=1): PXD000227.sdrf.tsv
+[exit 0]
+
+##### Round 5 (2026-12-14T12:04:33Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD000227.sdrf.tsv -t ms-proteomics -t plants
+WARNING: Term: gametophyte development stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: protonema whole plant development stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD000227.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD000227.sdrf.tsv --record scratchpad/PXD000227/evidence/pride.json --accession PXD000227
+PXD000227: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'TripleTOF 5600+', the annotation says 'LTQ Orbitrap Velos'  [TripleTOF 5600+]
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD000227.sdrf.tsv -t2 (run in scratchpad/PXD000227/openms)
+PROCESSING: PXD000227.sdrf.tsv
+Factor columns: ['factor value[cell type]', 'factor value[organism part]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[growth condition]']
+Conditions (3): dict_keys(['not applicable|gametophore', 'not applicable|protonema', 'protoplast|protonema'])
+Files per condition: dict_values([14, 11, 33])
+WARNING: "No sample number identifier" occurred 116 times.
+SUCCESS (WARNINGS=1): PXD000227.sdrf.tsv
+[exit 0]
+
+##### Round 6 (2026-12-14T12:11:03Z)
+$ parse_sdrf validate-sdrf -s annotations/PXD000227.sdrf.tsv -t ms-proteomics -t plants
+WARNING: Term: gametophyte development stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+WARNING: Term: protonema whole plant development stage in column 'characteristics[developmental stage]', is not found in the given ontology list efo
+Most seems to be fine. There were only warnings.
+[exit 0]
+
+$ sdrf-tools structure annotations/PXD000227.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+[exit 0]
+
+$ sdrf-tools reconcile annotations/PXD000227.sdrf.tsv --record scratchpad/PXD000227/evidence/pride.json --accession PXD000227
+PXD000227: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'TripleTOF 5600+', the annotation says 'LTQ Orbitrap Velos'  [TripleTOF 5600+]
+[exit 0]
+
+$ parse_sdrf convert-openms -s annotations/PXD000227.sdrf.tsv -t2 (run in scratchpad/PXD000227/openms)
+PROCESSING: PXD000227.sdrf.tsv
+Factor columns: ['factor value[cell type]', 'factor value[organism part]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[growth condition]']
+Conditions (3): dict_keys(['not applicable|gametophore', 'not applicable|protonema', 'protoplast|protonema'])
+Files per condition: dict_values([14, 11, 33])
+WARNING: "No sample number identifier" occurred 116 times.
+SUCCESS (WARNINGS=1): PXD000227.sdrf.tsv
+[exit 0]
+
