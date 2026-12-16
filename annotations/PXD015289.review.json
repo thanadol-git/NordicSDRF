@@ -1,86 +1,76 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD015289.sdrf.tsv",
-  "artifact_sha256": "fe8c85e96b6fd58548f7c65c9184c5236a6f8047a9ad4b35d1e3812f54906923",
-  "verdict": "FAIL",
-  "summary": "Structure, ontology terms, file mapping (306/306 RAW) and technical parameters are correct and all validators pass, but two important source-evidence/omission problems remain: treatment status for BPH, bladder and renal cancer samples contradicts the Methods ('collected prior to treatment'), and the documented per-patient renal cell carcinoma histological subtype and UCC/RCC TNM data were dropped although the oncology template was declared.",
+  "artifact_sha256": "0a639125aa7b9c3eefe55a4d663fcd0fe8899bf4fc41f37ec3253a67b55afd90",
+  "verdict": "PASS",
+  "summary": "Independent adversarial review of the 306-row label-free DDA SDRF (urine BU-ODG EV/THP/protein-enriched fractions from prostate cancer pre/post treatment, BPH, UCC, RCC, a pooled reproducibility study and matched prostate cancer TCM EV) found no blocker or important issues. All 306 deposited RAW files map one-to-one, every per-patient clinical value matches Supplementary Table 1, and technical parameters match the Methods and MaxQuant mqpar/parameters. Four minor findings remain.",
   "reviewer_context": {
     "independent": true,
-    "context": "Fresh subagent dispatched by the caller; read only the original request, the SDRF, the evidence manifest, local evidence under annotations/evidence/PXD015289/, the validation log, the spec and deterministic tool output. No producer transcript or prior review was read."
+    "context": "Fresh reviewer subagent dispatched by the caller; used only the original request, the SDRF, the spec (sdrf-skills feature/audit-corpus 2a931d8, spec submodule 03df7bc7), the evidence manifest, local evidence under annotations/evidence/PXD015289/ (pride.json, files.json, Filemapping.xlsx, manuscript.txt, Supplementary_table_1.txt, mqpar_EV.xml, parameters_EV.txt, summary_EV/SP.txt), deterministic tool output and live OLS lookups. No producer transcript, summary or prior review report was read."
   },
   "evidence_manifest": "annotations/PXD015289.evidence.json",
   "checks": {
     "spec_compliance": {
       "status": "pass",
-      "evidence": "Active templates ms-proteomics v1.1.0, human v1.1.0, clinical-metadata v1.0.0, oncology-metadata v1.0.0 declared and justified (human clinical cancer cohort). parse_sdrf validate-sdrf with all four templates: 'Everything seems to be fine' (exit 0). 306 rows, 45 columns, no duplicate data files; gleason score values match ^\\d+(\\+\\d+)?$; treatment status values within the template value list or reserved words."
+      "evidence": "Active templates derived independently from templates.yaml: ms-proteomics 1.1.0 (technology) + human 1.1.0 (sample, Homo sapiens) + clinical-metadata 1.0.0 (treatment status, clinical data) + oncology-metadata 1.0.0 (gleason score, histologic subtype); matches the four comment[sdrf template] declarations. All required columns of the union contract present and ordered (source name, characteristics, assay name, technology type, comments, factor values last). Reserved words used only where allowed. Age '53Y-71Y' matches the human template age pattern (ranges explicitly allowed; sdrf-tools score's consistency warning is a false positive). (source name, assay name, label) unique for all 306 rows; 306 unique assay names and data files. characteristics[sample fraction] is a custom characteristic mirrored by factor value[sample fraction]."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "sdrf-tools check: 22/22 terms verified, 0 hallucinated/mismatched. OLS4 confirms MONDO:0008315 prostate cancer, MONDO:0010811 benign prostatic hyperplasia, MONDO:0005611 bladder transitional cell carcinoma, MONDO:0005086 renal cell carcinoma, UBERON:0001088 urine, UBERON:0002367 prostate gland, PRIDE:0000608 DTT, PRIDE:0000599 IAA, PRIDE:0000627 DDA; MS:1002523 Q Exactive HF, MS:1001251 Trypsin, MS:1001309 Lys-C, MS:1000422 HCD, UNIMOD:4/35/1 correct. None obsolete."
+      "evidence": "sdrf-tools check: 22/22 terms verified, 0 hallucinated/mismatched. OLS re-resolved independently: MONDO:0008315 prostate cancer, MONDO:0010811 benign prostatic hyperplasia, MONDO:0005611 bladder transitional cell carcinoma, MONDO:0005086 renal cell carcinoma; NCIT:C4146 Chromophobe Renal Cell Carcinoma, NCIT:C6975 Papillary Renal Cell Carcinoma, NCIT:C4033 Clear Cell Renal Cell Carcinoma (exact labels). Instrument MS:1002523 Q Exactive HF, MS:1001251 Trypsin, MS:1001309 Lys-C, MS:1000422 HCD, PRIDE:0000627 DDA, PRIDE:0000608 DTT, PRIDE:0000599 IAA, UNIMOD:4/35/1 all verified by the checker."
     },
     "source_evidence": {
-      "status": "fail",
-      "evidence": "Instrument, DDA top-12, HCD NCE 27, m/z 300-1750, FASP DTT/IAA, Trypsin/Lys-C, mods, 4.5/20 ppm verified in manuscript Methods, parameters_EV.txt and mqpar_EV.xml. Ages/sex/Gleason/PSA/T/N/WHO/treatment for PC A-L, matched A-C, BPH 1-12, UCC 1,2,3,5 and RCC 1-6 match Supplementary_table_1.txt. Fraction densities match manuscript Results. Matched urine 'pre-treatment' supported ('urine samples prior to radical prostatectomy'). FAIL: treatment status for HC/UC/RC rows contradicts manuscript Methods line 71 (see findings)."
+      "status": "pass",
+      "evidence": "Instrument Q Exactive HF, top-12 DDA, HCD 27% NCE, MS1 300-1750 m/z, MS2 200-2000 m/z, 'Three repeated runs per sample', Trypsin/Lys-C FASP, DTT/IAA all confirmed in manuscript.txt line 103 and PRIDE sampleProcessingProtocol (PRIDE dropdown 'Q Exactive' correctly overridden by Methods). Precursor 4.5 ppm (mqpar mainSearchTol) and fragment 20 ppm (parameters_EV.txt FTMS) and modifications (Carbamidomethyl C fixed; Oxidation M, Acetyl protein N-term variable) confirmed. Fraction densities (9-10: 1.087-1.109; 13-14: 1.156-1.201; 15-16: 1.207-1.231 g/mL) confirmed in manuscript lines 74/78/111. Every per-patient age, sex, Gleason score, PSA, T/N stage, WHO/ISUP grade, treatment, adjuvant and post-treatment PSA checked row-by-row against Supplementary_table_1.txt sheets (PC 1-12, matched 1-3, BPH 1-12, UCC 1/2/3/5, RCC 1-6, pool ages 53-71): all match. Treatment status: PC pre/post from Filemapping sample types; BPH/UCC/RCC pre-treatment from manuscript line 71; pool disease prostate cancer from Results line 120 and Suppl. Table 1 pool sheet (Methods 'healthy donor' contradiction disclosed in manifest limitations). Letter-to-patient mapping A-L = 1-12 is inferred, but independently supported: the only letters without a Filemapping post-treatment sample are I and K, exactly table patients 9 and 11 who have no post-treatment sample."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "files.json (accession PXD015289) lists 306 RAW; SDRF comment[data file] has 306 unique entries, set-equal to the deposit (0 missing, 0 unannotated). 300 match Filemapping.xlsx sample types; the 6 I2 RAW (not in Filemapping) are annotated with treatment status not available and documented as a limitation."
+      "evidence": "files.json (accession PXD015289) lists 306 RAW, no non-RAW in the file list; SDRF has 306 unique comment[data file] values; set difference empty in both directions. 300 files map to Filemapping.xlsx (18 technical-replicate + 282 clinical) and every SDRF source maps to exactly one Filemapping Sample/Sample type consistent with its disease, treatment status and fraction. The 6 extra I2EV/I2SP files are absent from Filemapping but present in files.json and the MaxQuant EV/SP summary.txt; annotated as a separate PC_I source with treatment status 'not available'."
     },
     "design_consistency": {
-      "status": "fail",
-      "evidence": "99 sources recomputed: 3 pooled tech-rep fractions x 6 separations, PC A-L pre (EV+SP), 10 PC post (A-H,J,L; n=10 per paper), BPH 12 x2, UCC 4 x2, RCC 6 x2, matched TCM/urine A-C, PC_I second sample; 3 injections each numbered 1-3. Individuals link pre/post and EV/SP sources correctly; disease, treatment status and sample fraction are encoded as characteristics + factor values. Fails only because factor value[treatment status] for BPH/UCC/RCC encodes an unsupported 'not applicable'/'not available' split instead of the documented pre-treatment collection."
+      "status": "pass",
+      "evidence": "99 sources / 306 runs recomputed: pool 3 sources x 6 separations (technical replicate 1-6); 96 clinical sources x 3 injections (technical replicate 1-3, irregular L1EV/HCEV4/UCEV1 names renumbered 1-3 in file order). PC pre 12 EV + 12 SP, PC post 10 EV + 10 SP (A-H, J, L), BPH 12+12, UCC 4+4 (patient 4 has no deposited files), RCC 6+6, matched TCM 3 + matched urine 3, I2 2 sources = 99. Pre/post and EV/SP of one patient are distinct sources sharing characteristics[individual]; repeated injections share a source. Biological replicate numbered per factor-value group, one value per source; pool marked 'pooled' in biological replicate, pooled sample and individual. All study comparisons (disease, treatment status, fraction, TCM vs urine) are encoded in characteristics + factor values, not only in source names. convert-openms in the validation log yields 14 conditions with no warnings beyond the generic TA/sample-number notices."
     },
     "omission_safety": {
-      "status": "fail",
-      "evidence": "No unsupported additions found (I2 left not available, pool age not available, fraction numbers withheld due to conflicting sources). But documented per-patient RCC histological subtype (ccRCC/pRCC/chRCC), ISUP grade and UCC/RCC T/N stages in Supplementary_table_1.txt are omitted (clinical data 'not available'), while equivalent PC data were captured."
+      "status": "pass",
+      "evidence": "Searched for unsupported specificity: no fraction numbers written (raw-name 8-9/12-13/14-16 conflicts with paper 9-10/13-14/15-16, correctly avoided); I2 treatment status left 'not available' rather than asserted post-treatment; pool Gleason and histologic subtype 'not available'; ancestry 'not available'; UCC/PC histologic subtype 'not available'; RC_1 ISUP 'not available' per table NA. DRE collection stated only for pre-treatment PC and BPH as the Methods say. Material evidence retained: TCM EV specimen identity (organism part prostate gland, fraction 'EV from prostate cancer tissue conditioned medium'), per-patient clinical data, RCC histology, female UCC/RCC donors. manifest-coverage: every valued column is covered by a claim."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "Reviewer re-ran on sha256 fe8c85e9...: parse_sdrf validate-sdrf -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata exit 0; sdrf-tools structure 'Structure OK' exit 0; sdrf-tools check CLEAN exit 0; sdrf-tools score 100/100 exit 0; sdrf-tools reconcile against local pride.json 'every annotated value agrees' exit 0."
+      "evidence": "Run by reviewer on sha256 0a639125...: parse_sdrf validate-sdrf -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata -> 'Everything seems to be fine' exit 0; parse_sdrf validate-sdrf (auto templates) exit 0; sdrf-tools structure -> Structure OK exit 0; sdrf-tools check -> CLEAN 22/22 exit 0; sdrf-tools score -> 98/100 exit 0 (only age-range format note, spec-permitted); sdrf-tools reconcile vs pride.json -> all values agree exit 0; sdrf-tools manifest-coverage -> all 33 valued columns covered; sdrf-tools schema-check on the evidence manifest -> valid."
     }
   },
   "findings": [
     {
-      "severity": "important",
-      "category": "source_evidence",
-      "location": "characteristics[treatment status] and factor value[treatment status], rows of HC_*_pre_EV/SP (72 rows: 'not applicable') and UC_*_pre_EV/SP, RC_*_pre_EV/SP (60 rows: 'not available')",
-      "message": "Treatment status contradicts the cited publication: the Methods state BPH, UCC and RCC urine samples 'were collected prior to treatment'. The manifest claim that no treatment timing is given for these groups is false.",
-      "evidence": "manuscript.txt line 71: 'In addition, urine samples from healthy controls with BPH (n = 12) and patients diagnosed with urothelial cancer of the bladder (UCC; n = 5) or renal cell carcinoma (RCC; n = 6) were collected prior to treatment.' Correction: set UC_* and RC_* to pre-treatment (characteristics and factor value); set BPH to pre-treatment as stated, or justify 'not applicable' explicitly against this sentence in the manifest."
-    },
-    {
-      "severity": "important",
-      "category": "omission",
-      "location": "characteristics[disease] / characteristics[clinical data] (and absent characteristics[histologic subtype], characteristics[tumor stage]) for RC_1..RC_6 and UC_1,2,3,5 rows",
-      "message": "Documented per-patient disease identity and staging for the renal and bladder cancer cohorts were discarded: RCC histological subtype (RC_1 chRCC, RC_2/3 pRCC, RC_4/5/6 ccRCC), ISUP grade, and UCC/RCC T/N stages are in the cited Supplementary Table 1 but the rows carry generic 'renal cell carcinoma' and clinical data 'not available', although the oncology-metadata template (which provides histologic subtype and tumor stage columns) was declared and the same data were captured for the prostate cancer patients.",
-      "evidence": "Supplementary_table_1.txt 'RCC control samples' (Histological subtype, T-stage, N-stage, ISUP) and 'UCC control samples' (T-stage, N-stage); manuscript Table 1 lists ccRCC 3, pRCC 2, chRCC 1. Correction: add characteristics[histologic subtype] (or subtype-specific MONDO disease terms, e.g. MONDO:0005005 clear cell renal carcinoma) and record T/N (and ISUP) per patient in tumor stage / clinical data."
-    },
-    {
       "severity": "minor",
-      "category": "specificity",
-      "location": "characteristics[clinical data] PC_* and matchedPC_* rows",
-      "message": "TNM stage and WHO grade group are packed into free-text clinical data although oncology-metadata offers characteristics[tumor stage] and characteristics[tumor grading]; the manifest's reason ('no NCIT label form') does not apply to these validator-warning-level columns.",
-      "evidence": "oncology-metadata 1.0.0 template: tumor stage examples 'T2N1M0'; tumor grading examples 'grade 1'."
-    },
-    {
-      "severity": "minor",
-      "category": "omission",
-      "location": "characteristics[clinical data] HC_* rows; PC_*_post_* rows",
-      "message": "BPH serum PSA and the post-treatment PSA / 3-month timing from Supplementary Table 1 are not recorded; post-treatment rows repeat only pre-treatment PSA. DRE-preceded collection of PC pre-treatment and BPH urine (Methods) is also not recorded.",
-      "evidence": "Supplementary_table_1.txt 'BPH control samples' Serum PSA; 'Pre and Post treatment samples' Post-treatment PSA and Time Post-Treatment (M) = 3."
-    },
-    {
-      "severity": "minor",
-      "category": "naming",
-      "location": "source name HC_*_pre_*, UC_*_pre_*, RC_*_pre_*",
-      "message": "Source names carry '_pre_' while treatment status is 'not applicable'/'not available'; names and characteristics should agree once the treatment status finding is resolved.",
-      "evidence": "SDRF source name vs characteristics[treatment status] columns."
+      "category": "provenance",
+      "location": "annotations/PXD015289.evidence.json limitations[3] and claims[13] (comment[sdrf template])",
+      "message": "Manifest is partly stale: a limitation says the pool rows keep age 'not available', but the SDRF carries '53Y-71Y' (covered by a later claim); one claim still lists only ms-proteomics/human v1.1.0 as templates while the SDRF declares four.",
+      "evidence": "SDRF characteristics[age] techrep_urine_pool_* = 53Y-71Y; comment[sdrf template] columns include clinical-metadata and oncology-metadata v1.0.0.",
+      "correction": "Drop or update the stale limitation and template claim so the manifest describes the current SDRF."
     },
     {
       "severity": "minor",
       "category": "provenance",
-      "location": "evidence manifest limitations",
-      "message": "UCC patient 4 (65 y, M, pT2b) is in Supplementary Table 1 and the paper's n = 5, but no UC4 RAW files are deposited; this gap is not noted in the manifest limitations.",
-      "evidence": "files.json has UCEV1,2,3,5 and UCSP1,2,3,5 only."
+      "location": "annotations/PXD015289.evidence.json claims for characteristics[gleason score]/[clinical data]/[age] PC_A-L and matchedPC_A-C",
+      "message": "The manifest justifies the letter-to-patient mapping partly by 'ages in the SDRF match the table for every patient', which is circular because the ages were filled using that same mapping.",
+      "evidence": "Ages, Gleason scores and clinical data all come from Supplementary Table 1 via the assumed A-L = 1-12 and matched A-C = 1-3 order; the only independent check is that letters I and K (no Filemapping post-treatment sample) equal table patients 9 and 11 (no post-treatment sample). Matched A-C ordering has no independent check.",
+      "correction": "State the I/K consistency as the supporting evidence and note that the matched A-C ordering is assumed."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[treatment status] / factor value[treatment status] rows of matchedPC_A_TCM_EV, matchedPC_B_TCM_EV, matchedPC_C_TCM_EV",
+      "message": "TCM EV rows carry treatment status 'not applicable', although the tissue was resected at radical prostatectomy from untreated patients whose matched urine is annotated pre-treatment.",
+      "evidence": "manuscript.txt line 71: 'urine samples prior to radical prostatectomy and resected prostate cancer tissue samples were collected'.",
+      "correction": "Optionally use 'pre-treatment' (tissue taken at, not after, treatment) or document why 'not applicable' was chosen; either value is defensible and not blocking."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "characteristics[sample fraction] (column 17) and factor value[sample fraction] (column 46)",
+      "message": "Fraction identity uses a custom free-text characteristic; the density-gradient EV enrichment could additionally be expressed with the standard optional characteristics[enrichment process] column.",
+      "evidence": "TERMS.tsv/contract list characteristics[enrichment process] (PRIDE/EFO) but no 'sample fraction' term; validators accept the custom column.",
+      "correction": "Optional: add characteristics[enrichment process] if a suitable PRIDE/EFO term exists; keep the custom column as the factor."
     }
   ]
 }

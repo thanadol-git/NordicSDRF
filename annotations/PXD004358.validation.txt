@@ -15,3 +15,39 @@ exit code: 0
 $ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD004358.sdrf.tsv
 Structure OK: acquisition, template declaration and column order are consistent.
 exit code: 0
+
+===== review_pilot1 round 3 (2026-12-16T08:11:32Z) =====
+# Repair: dimethyl label modifications per channel — DIMETHYL0 rows: Dimethyl (UNIMOD:36) K and Any N-term MT=Fixed, Dimethyl:2H(4) columns 'not applicable'; DIMETHYL4 rows: Dimethyl:2H(4) (UNIMOD:199) K and Any N-term MT=Fixed, Dimethyl columns 'not applicable' (deposited .msf: all four Static). Scripted edit of these columns only (no build tables on disk).
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD004358.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: GM23363 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD004358.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ parse_sdrf convert-openms -s PXD004358.sdrf.tsv -t2
+    raise ValueError(msg) from ex
+ValueError: Error: Failed to find any supported labels. Supported labels are 'silac', 'label free sample', 'ITRAQ', and tmt labels, found ['DIMETHYL4']
+exit code: 1
+
+===== review_pilot1 round 4 (2026-12-16T08:26:37Z) =====
+# Repair: added characteristics[enrichment process] (before assay name): 'glycopeptide enrichment' on ConA/VVA eluate rows, 'not applicable' on the 2 VVA flow-through rows. Scripted column insert (no build tables on disk).
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD004358.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: glycopeptide enrichment in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: GM23363 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD004358.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+===== review_pilot1 round 5 (2026-12-16T08:35:06Z) =====
+# Repair: characteristics[enrichment process] set to 'not applicable' on the 2 VVA flow-through rows (round-4 column insert had read the wrong column and labelled all 38 rows 'glycopeptide enrichment').
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD004358.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: glycopeptide enrichment in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: GM23363 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD004358.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
