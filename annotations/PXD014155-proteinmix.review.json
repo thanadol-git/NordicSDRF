@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD014155-proteinmix.sdrf.tsv",
+  "artifact_sha256": "13b729b12ac58e2796a9522bc8925df8ba44e16bad159a5a0f751532b81ac65a",
+  "verdict": "FAIL",
+  "summary": "Structure, ontology terms, file mapping and the technical comment columns check out, and the validators pass. The sample layer does not hold up. The documented identity of the sample (four named bovine and horse proteins) is dropped: organism is 'not applicable' while the vertebrates template is declared. The replicate/design encoding (16 distinct sources, all biological replicate 1, described as 'one condition each') contradicts the paper's duplicate-digestion design. Two important findings remain, so the verdict is FAIL.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent dispatched by the caller with only the original request, SDRF, evidence manifest, validation log and spec; no producer transcript or reasoning was read. Evidence re-fetched independently: PRIDE v3 project and files/all for PXD014155, Europe PMC fullTextXML PMC6597055, and txt/summary.txt + txt/parameters.txt from VaryingConditions_Specific.zip via HTTP range reads."
+  },
+  "evidence_manifest": "annotations/PXD014155-proteinmix.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates: 'Everything seems to be fine' (exit 0); sdrf-tools structure: OK (exit 0). 34 columns, 16 rows, no duplicate assay names or data files, key=value syntax valid. Template-coherence concerns (vertebrates declared with organism 'not applicable') are recorded as a finding under omission/design."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 10/10 terms verified, 0 hallucinated/mismatched (MS:1002523 Q Exactive HF, MS:1001251 Trypsin, PRIDE:0000627 DDA, PRIDE:0000608 DTT, PRIDE:0000599 IAA, UNIMOD:4/35/1/5). MaxQuant 'Carbamyl (N-term)' mapped to PP=Any N-term and 'carbamylation (K)' to UNIMOD:5 TA=K; both match the deposited summary.txt variable modifications."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Re-checked: deposited parameters.txt (MaxQuant 1.5.3.30, fixed Carbamidomethyl (C), MS/MS tol FTMS 20 ppm); summary.txt (Trypsin/P specific; variable Oxidation (M), Acetyl (Protein N-term), Carbamyl (N-term), carbamylation (K); Experiment 1-16, one per QEHF raw file); paper Methods (DTT/IAA, Q-Exactive HF, Top10 DDA, four standard proteins). These support the comment columns. They do not support the manifest claim that each QEHF run is 'one condition of the mix, one sample each': the paper states the protein-mix digests were done in duplicate under several trypsin preparation, enzyme-dose (2%/4% w/w) and duration (1 h/overnight) conditions. The manifest also claims material type 'synthetic', but the SDRF holds 'not applicable'."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE files/all (49 files, all projectAccessions = PXD014155) lists 16 QEHF*.raw files; all 16 match comment[data file] one-to-one, none missing, duplicated or non-raw; assay name equals the raw stem."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "16 distinct source names, all characteristics[biological replicate]=1, no factor value columns. Paper: protein-mix digestions compare trypsin preparations (crude, benzamidine-purified, enhanced Sigma IX-S, PSG) at 2% and 4% w/w overnight and enhanced trypsin at 1 h vs overnight, 'All digestions were performed in duplicates'. Raw numbering (106774/75, 77/78, ..., 95/96) forms 8 adjacent pairs, consistent with duplicates. The current encoding asserts 16 singleton conditions, which contradicts the paper."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The documented sample identity is omitted: BSA and bovine carbonic anhydrase (Bos taurus), and horse myoglobin and horse ADH (Equus caballus), from the paper and confirmed by the deposited search. The SDRF holds organism 'not applicable' and no column names the composition, yet it declares the vertebrates (sample-layer) template. No fabricated values found: Q Exactive HF is supported by the paper and raw header, and dissociation method and precursor tolerance are left 'not available'."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Run by reviewer on sha256 13b729b1...: parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates exit 0; sdrf-tools structure exit 0; sdrf-tools check CLEAN exit 0; sdrf-tools score 91/100 (flags: organism 'not applicable', no factor value columns); sdrf-tools schema-check on evidence manifest valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "omission_safety",
+      "location": "characteristics[organism] rows 1-16; comment[sdrf template] NT=vertebrates; file-level sample description",
+      "message": "Sample identity is discarded. Organism is 'not applicable' and nothing in the SDRF records that the sample is a mix of BSA, bovine carbonic anhydrase, horse myoglobin and horse ADH, yet the vertebrates sample template is declared, which makes the template and organism incoherent. Correction: encode the documented composition and source species, for example organism Bos taurus / Equus caballus following the spec's multi-species convention, or per-protein characteristics[spiked compound] CT=protein;AC=<UniProt>;SP=<species>. Otherwise, if organism stays 'not applicable', justify keeping the vertebrates template or drop it (ms-proteomics is usable alone).",
+      "evidence": "Paper Methods (PMC6597055): 'Bovine serum albumin ... horse myoglobin ... horse alcohol dehydrogenase ... bovine carbonic anhydrase'. The manifest itself cites ALBU_BOVIN, MYG_HORSE, ADH1E_HORSE, CAH2_BOVIN in the deposited evidence.txt. sdrf-tools score flags organism 'not applicable'."
+    },
+    {
+      "severity": "important",
+      "category": "design_consistency",
+      "location": "source name and characteristics[biological replicate] rows 1-16; manifest claim 'characteristics[biological replicate], characteristics[sample type] rows 1-16'",
+      "message": "The replicate structure is misrepresented. Sixteen distinct source names, each with biological replicate 1 and no grouping, assert 16 singleton conditions, and the manifest says 'each QEHF run is one condition of the mix, one sample each'. The paper says all protein-mix digestions were done in duplicate across several conditions. Correction: do not assert unsupported structure. Set biological replicate to 'not available', or encode the duplicate pairing if it can be established from deposited data. Correct the manifest claim, and record in the limitations that the study's conditions (trypsin preparation, enzyme dose, digestion duration) are known but cannot be mapped per run.",
+      "evidence": "Paper: 'All digestions were performed in duplicates'; overnight digestion with crude, benzamidine-purified and enhanced Sigma IX-S and PSG at 2% or 4% w/w; enhanced trypsin also digested 1 h vs overnight. summary.txt maps raw files only to Experiment 1-16. Raw numbers form 8 adjacent pairs (106774/75 ... 106795/96)."
+    },
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "file: no factor value columns",
+      "message": "None of the study's comparisons (trypsin preparation, enzyme:substrate ratio, digestion duration) is encoded. The deposited record cannot map them per run, so this is evidence-limited, but the limitation should name the known study variables rather than imply no comparison exists.",
+      "evidence": "sdrf-tools score design flag 'No factor value columns defined'. Validation log shows the factor columns were removed because they held only reserved words."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "evidence manifest claim 'rows 31-46: sample' (material type synthetic) and claims using 'rows 31-46'",
+      "message": "Manifest claims are stale for the split file. They cite rows 31-46 (the SDRF has rows 1-16) and claim material type 'synthetic', while the SDRF holds 'not applicable'. Correction: update the row coordinates and make the material-type claim match the SDRF (native purified proteins are not 'synthetic' per SAMPLE-GUIDELINES).",
+      "evidence": "annotations/PXD014155-proteinmix.evidence.json claims vs SDRF column characteristics[material type] = 'not applicable' on all rows."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "evidence manifest source 'paper'",
+      "message": "The PXD014155-to-paper link is not documented. The PRIDE record has no references, and the paper's Data Availability names PXD008193 and PXD013458, not PXD014155. Correction: record the linking evidence in the manifest.",
+      "evidence": "PRIDE v3 project PXD014155 references = []. The deposit is consistent with the paper: MaxQuant 1.5.3.30, user 'sheissel', the four standard proteins, Q Exactive HF and carbamylation. The link is therefore likely, but it is inferred."
+    }
+  ]
+}
