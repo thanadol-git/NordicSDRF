@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD036796.sdrf.tsv",
+  "artifact_sha256": "f0252c452e385e8573991980f6ee32939e80109b11b6131948db6ea0b9047a17",
+  "verdict": "PASS",
+  "summary": "Independent review of the S. aureus graphene-oxide time-course SDRF (54 label-free DDA runs = 6 conditions x 3 biological replicates x 3 injections) found no blocking or important issues; all 54 deposited RAW files map once, the design and every technical/biological value trace to the PRIDE record or the paper Methods. Five minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh sdrf-adversarial-review subagent dispatched by the caller; no producer transcript, reasoning or verdict was read. Inputs: SDRF, evidence manifest, local evidence copies, validation log, spec checkout."
+  },
+  "evidence_manifest": "annotations/PXD036796.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "33 columns x 54 rows; templates.yaml read: ms-proteomics (technology layer, extends sample-metadata) is the applicable template, no organism template covers bacteria. parse_sdrf validate-sdrf with -t ms-proteomics -t sample-metadata, with -t ms-proteomics only, and with auto-detection all exit 0 (one warning: treatment term). sdrf-tools structure OK. No duplicate rows; one value per run; v1.1.0 version/template comments present."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 10/10 terms verified, 0 hallucinated/label mismatch/wrong ontology/UNIMOD swaps. Reviewed: MS:1002877 Q Exactive HF-X, MS:1001313 Trypsin/P, MS:1000422 beam-type CID (HCD), PRIDE:0000627 DDA (spec example value), PRIDE:0000608 DTT, PRIDE:0000599 IAA, UNIMOD:4 Carbamidomethyl C fixed, UNIMOD:35 Oxidation M, UNIMOD:1 Acetyl Protein N-term. material type 'whole organism' is in the fixed TERMS.tsv list; sampling time matches number+unit pattern. 'graphene oxide' is free text not found in NCIT/EFO (warning only, see minor finding)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE pride.json: organism NEWT:1280 S. aureus, MS1 LFQ, sampleProcessingProtocol names 4/8/24 h with/without GO and Q Exactive HF-X. manuscript.txt (PMC9805717, matches PRIDE pubmedID 36597432) Methods: strain S. aureus subsp. aureus NCTC 10788; control = sterile deionized water vs 100 ug/mL GO in TSB; biological triplicates; each sample injected thrice; 1 mM DTT, 5.5 mM IAA, trypsin 16 h; MaxQuant endoprotease trypsin/P, fixed carbamidomethyl (Cys), 'all search parameters ... default'; data-dependent top-12 HCD. Variable mods and 20 ppm fragment tolerance are the MaxQuant 1.6.7 defaults the paper states were used; the cited txt.zip could not be re-opened (network refused in reviewer sandbox)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json (accession PXD036796 asserted) lists 54 .raw + txt.zip; the 54 comment[data file] values equal the RAW set exactly (symmetric difference empty, no duplicates); assay name = file stem for every row; txt.zip correctly excluded as search output."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed from file names: 18 source names = {4,8,24 h} x {control, GO} x BR1-3, each with exactly 3 rows carrying comment[technical replicate] 1-3 matching inj1-3 and characteristics[biological replicate] matching BRn; 'R01-R03 ..._2_4hC' quirk maps to 4 h control consistently. Both comparisons (sampling time, treatment) are encoded as characteristics + matching factor value columns and agree on every row; fraction identifier 1 and label free sample consistent with unfractionated LFQ. Balanced design, no confounding between factors and replicate numbering."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every populated value traced to PRIDE or the paper; no unsupported specificity (precursor tolerance left 'not available' rather than assuming the MaxQuant default; strain NCTC 10788 is the cultured strain, not the NCTC 8325 search database). organism part / cell type / disease 'not applicable' are justified for a whole bacterial culture. Omissions noted as minor only: GO dose and vehicle identity are not encoded."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run by reviewer: parse_sdrf validate-sdrf -t ms-proteomics -t sample-metadata exit 0 (1 warning); sdrf-tools structure exit 0; sdrf-tools check exit 0 (CLEAN); sdrf-tools score exit 0 (100/100); sdrf-tools schema-check on evidence manifest exit 0. Producer's validation.txt reconcile MINOR (Trypsin/P not in PRIDE record) is resolved by the paper Methods naming trypsin/P."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[treatment] / factor value[treatment], rows with 'graphene oxide'",
+      "message": "Treatment value is free text not resolvable in NCIT/EFO (validator warning) and does not carry the 100 ug/mL dose.",
+      "evidence": "parse_sdrf warning; Methods: '100 ug/mL GO'. Correction: keep the label, optionally record the dose in a free-text comment or compound column if the template set allows it."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[treatment] / factor value[treatment], control rows",
+      "message": "Control is encoded as 'not applicable'; the paper specifies a vehicle control (sterile deionized water).",
+      "evidence": "Methods time-kill assay paragraph. Acceptable as is; a more explicit control label would aid reuse."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[instrument], all rows",
+      "message": "Q Exactive HF-X follows the paper and PRIDE sample protocol, but the PRIDE instruments field says Q Exactive HF (MS:1002523); RAW headers were not checked.",
+      "evidence": "pride.json instruments vs sampleProcessingProtocol and manuscript Methods. Correction: confirm from a RAW header if one becomes accessible."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[modification parameters] (Oxidation, Acetyl), comment[fragment mass tolerance]",
+      "message": "The cited MaxQuant txt.zip (parameters.txt/summary.txt) could not be re-opened by the reviewer; values are corroborated only by the paper's statement that MaxQuant defaults were used.",
+      "evidence": "PRIDE FTP connection refused from reviewer sandbox; MaxQuant 1.6.x defaults are Oxidation (M) + Acetyl (Protein N-term) variable and 20 ppm FTMS MS/MS tolerance. Correction: store a local copy of parameters.txt/summary.txt under annotations/evidence/PXD036796/."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "comment[sdrf template] NT=sample-metadata;VV=v1.0.0 column",
+      "message": "sample-metadata is declared explicitly although templates.yaml marks it usable_alone: false and ms-proteomics already extends it.",
+      "evidence": "templates.yaml sample-metadata entry; validation passes with or without it; only 13 of 1527 corpus SDRFs declare it. Harmless redundancy."
+    }
+  ]
+}

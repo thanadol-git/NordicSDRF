@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD048461.sdrf.tsv",
+  "artifact_sha256": "6fab3d29bbd150cae51a9101ff7d444e62d6eb5d417909dff917e04c41e2b0a4",
+  "verdict": "PASS",
+  "summary": "Independent review of the 22-row PXD048461 SDRF (21 Kostenki woolly-mammoth dental extracts + 1 extraction blank) found no blocker or important issues. Specimen-to-raw mapping, per-specimen sex, the five non-enamel extracts, and all search/acquisition parameters were re-derived from independently re-fetched deposit files (Sample_to_data_Kostenki.txt, mqpar.xml) and the bioRxiv preprint with its supplementary Tables S3 and S7. Three minor provenance/optional-enrichment notes remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh caller-dispatched reviewer subagent; no producer transcript or reasoning read; producer validation log and manifest treated as untrusted claims and re-derived; deposit files and preprint re-fetched into scratchpad/PXD048461/fresh and identity-checked (s2d/mqpar byte-identical to FTP, PRIDE record accession PXD048461, preprint title 'Ancient biomolecular analysis of 39 mammoth individuals from Kostenki 11-Ia')"
+  },
+  "evidence_manifest": "annotations/PXD048461.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived independently from templates.yaml: ms-proteomics (technology) + vertebrates (sample, non-human vertebrate); DDA so no dia-acquisition; no other experiment layer applies. Both declared as NT=...;VV=v1.1.0. 37 columns on every row, no CR, no stray whitespace, unique source names, unique assay names, unique data files, single factor value[sex] mirroring characteristics[sex]; reserved words used as allowed values (not available / not applicable)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 11/11 accessioned terms verified, 0 mismatches (MS:1003028 Orbitrap Exploris 480, MS:1000422 beam-type CID, PRIDE:0000627 DDA, MS:1001956 unspecific cleavage, MS:1000484 orbitrap, UNIMOD:7/21/35). OLS4 exact-label lookups: 'enamel' = UBERON:0001752 (not obsolete), 'tooth' = BTO:0000397 (also UBERON:0001091 synonym), 'Mammuthus primigenius' = NCBITaxon:37349 matching PRIDE NEWT:37349. sex/material type/sample type values are from the TERMS.tsv fixed lists."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Sex for all 21 specimens matches Table S3 'Biomolecular sex' row-by-row (F: 018221/222/226/235/243; M: 018223/224/229/232/238/244/248/259; N/A: 018225/230/233/234/236/246/249/255 = 5/8/8) and agrees with mqpar experiment suffixes (P0491_F, P0492_F, P0517_F, P0514_M, P0525_M, P0529_M). The five 'tooth' rows (018223, 018230, 018234, 018246, 018249) are exactly the 'No amelogenin identified' rows of Supplementary Table S7 (media-1.pdf), and preprint Results state these extracts were likely dentine and/or cementum. Instrument, DDA, HCD 30%, MS1 350-1400 m/z, MS2 Orbitrap 15000, first m/z 120 match PRIDE sampleProcessingProtocol and preprint Methods. mqpar: enzymeMode 4 / empty enzymes, variable Deamidation (NQ), Phospho (STY), Oxidation (MP), no fixed mods, mainSearchTol 4.5 ppm, FTMS MatchTolerance 20 ppm. Methods: 5% HCl demineralisation, supernatant acidified and loaded on Evotip, no reduction/alkylation/digestion. Preprint: 'no data are available on the relative size of the individuals' supports developmental stage 'not available'."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE files list (annotations/evidence/PXD048461/files.json, accession PXD048461) has 22 .raw files P0491, P0492, P0514-P0533; all 22 appear exactly once in comment[data file], none extra or missing; non-raw MQtxt.zip, mqpar.xml, Sample_to_data_Kostenki.txt correctly excluded. mqpar filePaths list the same 22 raws, all fraction 1. Source name per file matches Sample_to_data_Kostenki.txt (re-fetched from PRIDE FTP) for all 22 rows including P0533 = Extraction blank."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "21 study samples = 21 distinct mammoth specimens (distinct CGG numbers / excavation IDs in Table S3) + 1 negative-control extraction blank; one injection per extract, technical replicate 1, fraction 1, label free. Each specimen is its own source name (one source = one individual), no shared sources. Biological replicate numbered 1..n within each factor value[sex] group (female 1-5, male 1-8, not available 1-8, blank 1), consistent with the integer-identifier definition. The study's only comparison is biomolecular sex, encoded in characteristics[sex] + factor value[sex]; tissue identity difference (enamel vs tooth) is encoded in organism part rather than hidden in names."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Values that could overstate were checked: tentative proteomic calls '(Female?)'/'(Male?)' (018225, 018233, 018236, 018255) are recorded as 'not available', matching Table S3 N/A rather than upgrading them; the five no-amelogenin extracts are downgraded from 'enamel' to the broader 'tooth' rather than asserting dentine; disease and developmental stage are 'not available' rather than inferred; reduction/alkylation 'not applicable' reflects the absence of those steps. Material identity (dental tissue, enamel vs non-enamel extract) and the blank's negative-control role are retained. No unsupported added specificity found."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Rerun by reviewer: parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates -> 'Everything seems to be fine' exit 0; sdrf-tools structure -> OK exit 0; sdrf-tools check -> CLEAN 11/11 exit 0; sdrf-tools score -> 98/100 (only consistency note: organism 'not applicable' on the extraction blank, expected for a negative control) exit 0; sdrf-tools reconcile vs pride.json -> 1 MINOR (cleavage agent not named in deposit record) exit 0; sdrf-tools schema-check evidence manifest -> valid exit 0."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD048461.evidence.json claim for characteristics[organism part] 'tooth' rows (CGG_1_018223, 018230, 018234, 018246, 018249)",
+      "message": "The claim cites 'reported by the independent reviewer' instead of the primary source, and names UBERON:0001091 whose primary label is 'calcareous tooth' (the exact label 'tooth' is BTO:0000397).",
+      "evidence": "Supplementary Materials media-1.pdf Table S7 lists these five specimens as 'No amelogenin identified'; preprint Results describe them as likely dentine and/or cementum. Correction: cite the supplementary PDF (DC1 media-1.pdf, Table S7) as a source and state the resolved term (BTO:0000397 or UBERON:0001091 via synonym). SDRF value itself is correct."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[cleavage agent details] rows 1-22",
+      "message": "sdrf-tools reconcile flags that the PRIDE record does not name unspecific cleavage as a digest reagent; the value is correct (no protease used, endogenous hydrolysis, unspecific search) but the manifest should state that no enzyme was added during sample preparation.",
+      "evidence": "mqpar.xml enzymeMode 4 with empty enzymes; PRIDE dataProcessingProtocol 'unspecific digestion'; preprint Methods show acid demineralisation and direct Evotip loading with no digestion step."
+    },
+    {
+      "severity": "minor",
+      "category": "optional-enrichment",
+      "location": "rows CGG_1_018225, 018233, 018236, 018255 (characteristics[sex] 'not available')",
+      "message": "Tentative proteomic sex calls are not captured anywhere; optionally record them (and genetic vs proteomic sexing method) in a comment column without changing characteristics[sex].",
+      "evidence": "Table S7 proteomic assignment: 018225 (Female?), 018233 (Male?), 018236 (Female?), 018255 (Male?); Table S3 Biomolecular sex N/A for all four, so 'not available' in characteristics[sex] is correct."
+    }
+  ]
+}
