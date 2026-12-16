@@ -1,73 +1,72 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD013062.sdrf.tsv",
-  "artifact_sha256": "e30ef0670724492fea5636952f62c7e447677340bb55e4a3d7d6ee7f266608a4",
+  "artifact_sha256": "b515a0d35db53924259496168785a637c52da8c42d3cba6f236b13b9bf9b1b48",
   "verdict": "PASS",
-  "summary": "Independent review of the PXD013062 SDRF (21 rows: KMF FAK KO KT13, GFP-FAK WT and GFP-FAK K454R tumorsphere ECM extracts, label-free DDA on Q Exactive). Validation passed with only the expected warnings, ontology terms resolve, the file mapping matches PRIDE and the MaxQuant summary.txt, and the design matches the paper. No blocker or important findings; four minor improvements are listed.",
+  "summary": "Independent adversarial review of the 21-row label-free DDA SDRF (KMF FAK KO clone KT13 vs GFP-FAK WT vs GFP-FAK K454R tumorsphere ECM extracts) found no blocker or important issues; values trace to the PRIDE record, MaxQuant summary/parameters and the eLife paper. Four minor findings remain.",
   "reviewer_context": {
     "independent": true,
-    "context": "Fresh-context reviewer subagent run by the caller. It did not see the producer transcript or reasoning and used only the SDRF, the evidence manifest and local copies, the validation output, the spec at sdrf-skills dcb2a41, and live PRIDE, OLS4 and Cellosaurus lookups."
+    "context": "Fresh reviewer subagent dispatched by the caller; used only the original request, the SDRF, the spec (sdrf-skills feature/audit-corpus 22da6c6, spec submodule 03df7bc7), the evidence manifest, local evidence under annotations/evidence/PXD013062/, deterministic tool output and live OLS/Cellosaurus lookups. No producer transcript or prior review report was read."
   },
   "evidence_manifest": "annotations/PXD013062.evidence.json",
-  "confidence": 0.85,
   "checks": {
     "spec_compliance": {
       "status": "pass",
-      "evidence": "Active templates ms-proteomics, vertebrates and cell-lines @1.1.0 are declared in 3 comment[sdrf template] columns. cell-lines requires a technology layer and a sample layer, and both are present. Every required column of base, sample-metadata, ms-proteomics, vertebrates and cell-lines is present. Formats match TERMS.tsv: collision energy '27 NCE', ms1 scan range '300m/z-2000m/z', sdrf version v1.1.0, modification NT/AC/TA/MT. The 21 assay names are unique, there are no duplicate rows, and 'not available' appears only in columns that allow it (developmental stage, cellosaurus accession, cellosaurus name)."
+      "evidence": "Active templates derived independently from templates.yaml: ms-proteomics (technology) + vertebrates (sample, Mus musculus) + cell-lines (experiment, requires technology+sample) all at 1.1.0, matching the three comment[sdrf template] declarations. All required columns present; cell line non-NA; cellosaurus accession 'not available' permitted (allow_not_available true). Only recommended columns absent: passage number, culture medium, sample storage temperature. Custom columns characteristics[growth condition] (EFO:0000523) and characteristics[sample material] (free-text convention from sdrf-annotate format-rules) placed among characteristics; factor value last. 21 rows, 42 columns, no duplicate assay names or data files."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "OLS4 resolved all of these, none obsolete: MONDO:0008170 ovarian cancer, CL:2000064 ovarian surface epithelial cell, UBERON:0000992 ovary, PRIDE:0000608 DTT, PRIDE:0000599 IAA, PRIDE:0000627 DDA, MS:1000422 (HCD synonym), MS:1001251 Trypsin, MS:1001309 Lys-C, MS:1001911 Q Exactive, UNIMOD:4 and UNIMOD:35. sdrf-tools check verified 15 of 16 terms with 0 label mismatches. The one flagged term is 'KMF' in characteristics[cell line]: it is a lab-derived ID8 derivative with no CLO/BTO/EFO/Cellosaurus entry (confirmed by a Cellosaurus search), so free text is the only honest value, and parse_sdrf raises only a warning. C57BL/6 is not in NCBITaxon, which is expected (warning only), and it matches Cellosaurus ID8 'Breed/subspecies: C57BL/6'."
+      "evidence": "OLS4 resolved, non-obsolete, label-matched: MONDO:0008170 ovarian cancer, CL:2000064 ovarian surface epithelial cell, UBERON:0000992 ovary, MS:1001911 Q Exactive, MS:1001251 Trypsin, MS:1001309 Lys-C, MS:1000422 (HCD short label sanctioned by README l.457), PRIDE:0000627 Data-dependent acquisition, PRIDE:0000608 Dithiothreitol (DTT), PRIDE:0000599 Iodoacetamide (IAA); UNIMOD:4 Carbamidomethyl C and UNIMOD:35 Oxidation on M/P/K (MaxQuant Hydroxylation K/P = UNIMOD:35). sdrf-tools check verified 15/16 terms; the one flag is free-text cell line 'KMF', which Cellosaurus does not contain (search returns only unrelated human KMF-1 CVCL_AR98) and which the paper names explicitly, so it is a justified non-ontology value, not a fabrication."
     },
     "source_evidence": {
       "status": "pass",
-      "evidence": "Re-checked against pride.json, the paper's Methods (Proteomics section, line 119 of manuscript.txt), parameters.txt, summary.txt and the live Cellosaurus CVCL_IU14 record. Organism Mus musculus comes from PRIDE. KMF cells were isolated from ascites of ID8-injected C57Bl6 mice (paper Methods). The KT13 FAK KO, GFP-FAK WT and K454R genotypes come from the Figure 8 text and the source-data caption. Instrument, HCD at NCE 27, MS1 m/z 300-2000 and DDA top-10 come from Methods and the PRIDE protocol. Trypsin/LysC, 10 mM DTT and 40 mM IAA come from the PRIDE protocol. The modifications match parameters.txt and the protocol: Carbamidomethyl C fixed; Oxidation M/P/K variable, MaxQuant 'Hydroxylation (K/P)' being UNIMOD:35. Fragment tolerance 20 ppm is MS/MS tol. (FTMS) in parameters.txt. Sex female is the Cellosaurus ID8 SX field. The disease 'ovarian cancer' is supported: KMF was established from tumour ascites and the paper calls it a murine ovarian cancer model."
+      "evidence": "Checked against local pride.json (accession PXD013062 verified), files.json (accession PXD013062), summary.txt, parameters.txt and manuscript.txt (eLife 2019;8:e47327, PMC6721800, cites PXD013062). Genotypes: paper 'lysates of KT13 FAK KO, FAK-WT, and FAK-R454 cells were analyzed by mass spectrometry'; Ptk2 exon-4 CRISPR KO and lentiviral GFP-FAK WT/R454 re-expression in Methods. KMF isolated from ascites of ID8-injected C57Bl6 mice (strain, sex female via Cellosaurus ID8 CVCL_IU14). Tumorsphere culture in poly-HEMA plates with 3D Tumorsphere Medium XF (PromoCell) and ECM-enriched extracts in paper Methods/PRIDE protocol. Instrument, DDA top10, HCD NCE 27, MS1 300-2000 m/z, DTT/IAA, Trypsin/LysC, mods (C fixed; M,P,K oxidation) in PRIDE protocols; 20 ppm FTMS MS/MS tolerance in parameters.txt; precursor tolerance absent from deposit, so 'not available' is honest."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "Every file in the live PRIDE API files/all list carries projectAccessions PXD013062. It lists 23 files: 22 RAW plus txt.zip. All 21 sample RAW files are annotated once each, with no duplicates and no names that are not in PRIDE. The one RAW file not annotated is 190926_PekkaR_blank.raw, which summary.txt assigns to the experiment 'Blank_after_all'. That is a blank, not a sample, and the manifest says so. For the 18 RAW files in summary.txt, the SDRF source and experiment mapping matches exactly. The 3 RAW files outside the deposited search (FAK1_1, FAK1_10, KT13_1_1) are assigned by their unambiguous file-name prefix, and the manifest discloses this."
+      "evidence": "files.json lists 22 RAW + txt.zip. 21 SDRF data files are exact, unique matches; the omitted 190926_PekkaR_blank.raw is MaxQuant experiment 'Blank_after_all' (not a sample). 18 annotated runs map to MaxQuant experiments in summary.txt exactly as annotated (KT13_1/2, FAK_1/2, 454R_1/2); 3 runs (KT13_1_1, FAK1_1, FAK1_10) are deposited but outside the search and are assigned by file-name prefix, disclosed in the manifest."
     },
     "design_consistency": {
       "status": "pass",
-      "evidence": "The factor value[genotype] has 3 levels with 2 sources each (KT13_1/2, FAK_1/2, 454R_1/2), matching the 6 MaxQuant experiments. Technical replicates are numbered 1..n within each source: KT13_1 has 4, FAK_1 has 5, and the others have 3. This matches the paper's 'three repeated runs per sample' plus the 3 extra deposited injections. There is no fractionation (fraction 1), samples are label-free, and characteristics[genotype] is the same as the factor value on every row. convert-openms yields 3 conditions with 7, 8 and 6 files. Treating the two experiments per genotype as biological replicates is an interpretation, and the manifest discloses it as a limitation."
+      "evidence": "Recomputed: 3 genotype conditions x 2 source names each = 6 biological samples, matching the 6 MaxQuant experiments; files per condition 7/8/6. Biological replicate restarts 1-2 per genotype; technical replicates 1..n per source name (KT13_1 1-4, FAK_1 1-5, others 1-3) consistent with 'three repeated runs per sample' plus the three extra deposited runs; fraction 1 throughout (no fractionation). The single comparison is encoded in characteristics[genotype] mirrored by factor value[genotype]; no grouping hidden in source names. Treating _1/_2 as independent cultures is an inference disclosed in manifest limitations."
     },
     "omission_safety": {
       "status": "pass",
-      "evidence": "No value asserts more than its evidence supports. Precursor mass tolerance is omitted rather than guessed: it is absent from parameters.txt and the paper. KMF has no Cellosaurus accession, so it is 'not available' rather than borrowing ID8's CVCL_IU14. The extra K/P oxidation is backed by summary.txt and the protocol. The material omissions found are all recommended or optional fields, recorded as minor findings: donor developmental stage (Cellosaurus ID8 'AG Adult'), ECM enrichment of the sample, KMF's ascites origin, and culture medium."
+      "evidence": "Every value traced to a cited source or is honest 'not available' (developmental stage, cellosaurus accession/name, precursor tolerance). No unsupported specificity found: disease is the generic MONDO ovarian cancer term rather than an unproven HGSOC subtype; strain given as C57BL/6 not C57BL/6N. Material experimental identity retained (3D tumorsphere growth, ECM-enriched insoluble extract, clone KT13 genotype context). Remaining omissions (culture medium column, passage number) are recommended-only and covered as minor findings."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "Re-run by the reviewer. 'parse_sdrf validate-sdrf -s annotations/PXD013062.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines' exited 0 with 2 warnings only (KMF not in CLO/BTO/EFO; C57BL/6 not in NCBITaxon). 'sdrf-tools check' exited 1 solely because KMF is flagged as hallucinated: that is a free-text cell line with no ontology entry, judged acceptable above. 'sdrf-tools score' gave 98/100, losing points only for the missing recommended precursor mass tolerance. 'sdrf-tools schema-check' on the evidence manifest reported it valid. The producer's validation.txt is bound to the same sha256 and agrees."
+      "evidence": "Run by reviewer on hash b515a0d3...: parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates -t cell-lines exit 0 (2 warnings: KMF not in clo/bto/efo; C57BL/6 not in ncbitaxon); sdrf-tools structure exit 0; sdrf-tools check exit 1 solely for free-text 'KMF' (justified above); sdrf-tools score 100/100; sdrf-tools schema-check on evidence manifest valid."
     }
   },
   "findings": [
     {
       "severity": "minor",
-      "category": "omission",
-      "location": "characteristics[developmental stage] rows 1-21",
-      "message": "The value 'not available' could be 'adult'. Correction criterion: set it to 'adult' (EFO) if the producer accepts the parental ID8 Cellosaurus donor age as the derivative's donor stage; otherwise keep 'not available'.",
-      "evidence": "The Cellosaurus CVCL_IU14 (ID8) record has 'AG Adult'. KMF derives from ID8."
+      "category": "spec_compliance",
+      "location": "file: characteristics[culture medium] (absent); characteristics[growth condition] rows 1-21",
+      "message": "The recommended cell-lines column characteristics[culture medium] is omitted although the medium (3D Tumorsphere Medium XF, PromoCell) is documented; it is folded into free-text growth condition instead.",
+      "evidence": "cell-lines.yaml marks culture medium recommended with a warning-level NCIT validator; paper Methods name the medium. Correction: add characteristics[culture medium] with the medium name (free text acceptable at warning level) or an NCIT term if one fits."
     },
     {
       "severity": "minor",
-      "category": "omission",
-      "location": "file-level (no enrichment column)",
-      "message": "The samples are ECM-enriched insoluble extracts from tumorsphere (3D) cultures, and the SDRF does not record this. Correction criterion: add characteristics[enrichment process] (sample-metadata, EFO:0009090) or an equivalent column describing the ECM enrichment, with characteristics[culture medium] if desired (PromoCell tumorsphere medium, per the paper).",
-      "evidence": "The PRIDE sampleProcessingProtocol says 'ECM-enriched protein extracts from 3D cultures', and the paper Methods says 'ECM-enriched protein extracts from tumorsphere cultures in PromoCell'."
+      "category": "spec_compliance",
+      "location": "file: characteristics[sample material] header",
+      "message": "Custom column name 'sample material' is not an ontology term, while README 'Extending Templates' says custom column names MUST be valid ontology terms.",
+      "evidence": "OLS4 has no exact 'sample material' term; the column follows the sdrf-annotate free-text convention (format-rules.md) and the content is valid. Correction (optional): keep as is per repository convention or move the ECM-enrichment description to an ontology-named column."
     },
     {
       "severity": "minor",
       "category": "provenance",
-      "location": "characteristics[cell line] / characteristics[cellosaurus name] rows 1-21",
-      "message": "Cellosaurus cross-references PXD013062 to the parental ID8 line (CVCL_IU14), and the PRIDE title also says ID8. The SDRF uses 'KMF' (correct per the paper) but does not record the parental line or the KT13 clone. Correction criterion: optionally record the lineage, for example in characteristics[sampling site] (peritoneal ascites, the KMF isolation site) or a comment noting 'KMF (ID8 derivative, CVCL_IU14); FAK KO clone KT13', without putting CVCL_IU14 in characteristics[cellosaurus accession].",
-      "evidence": "The Cellosaurus ID8 record has 'DR PRIDE; PXD013062'. The paper Methods say KMF cells were isolated from peritoneal ascites of ID8-injected C57Bl6 tumour-bearing mice, and the FAK KO clone is KT13."
+      "location": "annotations/PXD013062.evidence.json limitations[0]",
+      "message": "Manifest limitation says the precursor mass tolerance column is 'omitted', but the SDRF carries comment[precursor mass tolerance] = 'not available'.",
+      "evidence": "SDRF column 33 present with 'not available'; claims entry for this column also says 'not available'. Correction: update the limitation wording."
     },
     {
       "severity": "minor",
-      "category": "design",
-      "location": "rows 1, 8, 12 (180926_PekkaR_KT13_1_1.raw, 180926_PekkaR_FAK1_1.raw, 180926_PekkaR_FAK1_10.raw)",
-      "message": "These 3 injections were not part of the authors' MaxQuant search, yet they are annotated as ordinary technical replicates. Correction criterion: optional; a downstream reanalysis may want to know they were excluded from the published quantification (for example via a comment column or a note in the manifest, which the manifest already contains).",
-      "evidence": "summary.txt lists only _2, _3 and _4 for KT13_1 and FAK_1. The paper reports three runs per sample."
+      "category": "file_mapping",
+      "location": "rows for 180926_PekkaR_KT13_1_1.raw, 180926_PekkaR_FAK1_1.raw, 180926_PekkaR_FAK1_10.raw",
+      "message": "Three runs absent from the authors' MaxQuant search are annotated as technical replicates on file-name prefix alone; they may be excluded or failed injections.",
+      "evidence": "summary.txt lists only FAK1_2-4 and KT13_1_2-4 for these experiments; paper says three runs per sample. Disclosed in manifest limitations; no contrary evidence found. Correction (optional): add a comment noting these runs were not used in the deposited search."
     }
   ]
 }

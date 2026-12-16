@@ -1,47 +1,84 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD017542.sdrf.tsv",
-  "artifact_sha256": "691f76c88e312861bf0a5f9140bdee2115d8107a3f7cb722f7ae177740148247",
+  "artifact_sha256": "4e768db6877e88204aef047ca9f38b15e32174e15fdee11180e3610b35b4e7e9",
   "verdict": "PASS",
-  "summary": "Independent review of PXD017542 (rEV spike-in dilution series in human urine and plasma, 24 samples x 3 replicate runs, Q Exactive HF DDA, label-free). Validators pass, all 72 RAW files map 1:1, sample/spike/replicate structure matches the deposited Filemapping.xlsx, technical parameters match the PRIDE protocol and MaxQuant parameters.txt/summary.txt. Only minor findings remain.",
+  "summary": "Independent review of PXD017542 (72 Q Exactive HF DDA runs; 24 EV preparations from human urine/plasma spiked with 0 or 3 levels of recombinant EV, 3 repeat injections each). Every row matches the deposited Filemapping.xlsx (sample letter, fluid, spike level, replicate run) and the PRIDE file list; protocol values match the PRIDE protocol and MaxQuant parameters.txt/summary.txt; validators pass. No blocker or important findings; only minor provenance/encoding notes remain.",
   "reviewer_context": {
     "independent": true,
-    "context": "Fresh-context independent reviewer agent dispatched with only the original request, SDRF, evidence manifest, PXD017542-scoped evidence files and validation output; no producer transcript or reasoning read."
+    "context": "Fresh reviewer subagent dispatched by caller for review_pilot1; no producer transcript or reasoning read; used only the SDRF, evidence manifest, local evidence under annotations/evidence/PXD017542/, the spec checkout and validator outputs I ran myself."
   },
   "evidence_manifest": "annotations/PXD017542.evidence.json",
   "checks": {
-    "spec_compliance": {"status": "pass", "evidence": "73 lines (header + 72 rows), 34 columns; template declarations NT=ms-proteomics;VV=v1.1.0 and NT=human;VV=v1.1.0 match templates.yaml latest 1.1.0. characteristics[spiked compound] matches sample-metadata pattern ^CT=.+(;(QY|PS|AC|CN|CV|SP)=.+)*$; ms1 scan range matches {number}m/z-{number}m/z; reserved words used correctly ('not applicable' for unspiked controls and cell type, 'not available' for age/sex/disease). No duplicate assay names or data files."},
-    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check: 15 terms checked, 15 verified, 0 hallucinated/mismatched. OLS4 re-check: UBERON:0001088 urine and UBERON:0001969 blood plasma, both non-obsolete. MS:1002523 Q Exactive HF, MS:1001251 Trypsin, MS:1001309 Lys-C, MS:1000422 HCD, PRIDE:0000627 DDA, PRIDE:0000608 DTT, PRIDE:0000599 IAA, UNIMOD:4/35/1 with correct targets."},
-    "source_evidence": {"status": "pass", "evidence": "Filemapping.xlsx (deposited): samples A-L urine (2E10/2E9/2E8 rEV, non-spiked; 3 samples each), O-Y + N plasma (non-spiked, 4E10/4E9/4E8 rEV), Replicate run 1-3 -> exactly reproduced in source name, spiked compound QY, factors and technical replicate. PRIDE protocol: FASP, SDT with DTT, IAA, Trypsin/Lys-C, Q Exactive HF, m/z 300-1750, top-12 DDA, HCD NCE 27%, three repeated runs per sample, MaxLFQ. MaxQuant parameters.txt: MS/MS tol FTMS 20 ppm, FASTA includes GAG-EGFP sequence (supports rEV gag-EGFP identity); summary.txt: Trypsin-LysC, Carbamidomethyl (C) fixed, Oxidation (M) + Acetyl (Protein N-term) variable. Organism Homo sapiens from PRIDE."},
-    "file_mapping": {"status": "pass", "evidence": "Live PRIDE files/all (projectAccessions={PXD017542}): 75 files = 72 RAW + 2 SEARCH zips + Filemapping.xlsx. SDRF lists 72 unique comment[data file] values, set-equal to the 72 RAW names; no non-raw files, no duplicates."},
-    "design_consistency": {"status": "pass", "evidence": "Recomputed: 8 conditions (organism part x spike level) x 3 samples x 3 runs = 72 rows; convert-openms reports 8 conditions with 9 files each. Biological replicate 1-3 within each condition, technical replicate 1-3 per sample, fraction 1 throughout (no fractionation in protocol). Factor values (organism part, spiked compound) mirror characteristics."},
-    "omission_safety": {"status": "pass", "evidence": "No donor-level claims made: disease/age/sex 'not available' (not in deposit; paper paywalled, disclosed). Precursor tolerance omitted rather than guessed (not in parameters.txt). rEV identity (HEK293T gag-EGFP) supported by the cited rEV reference paper and the GAG-EGFP FASTA in parameters.txt. reconcile 'organism_part_from_cultured_material' flag confirmed false positive: the biological material is human urine/plasma, rEV is the spike-in."},
-    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human: 'Everything seems to be fine', exit 0. sdrf-tools check: CLEAN, exit 0. sdrf-tools score: 96/100, exit 0 (completeness notes only: precursor mass tolerance, ancestry category, developmental stage recommended)."}
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Templates declared ms-proteomics v1.1.0 + human v1.1.0 (both v1.1.0 per templates.yaml; human and ms-proteomics extend sample-metadata, which defines spiked compound and enrichment process). All required columns present (organism, organism part, biological replicate, disease, age, sex, acquisition method, instrument, cleavage agent, label, fraction identifier, technical replicate, data file). spiked compound values match pattern ^CT=.+(;(QY|PS|AC|CN|CV|SP)=.+)*$; collision energy '27 NCE' and scan ranges match TERMS.tsv patterns; 72 unique assay names/data files; row coordinate (source, biorep, techrep, fraction, label) unique. Only non-spec column is characteristics[cellular component] (allowed extra characteristic; see minor finding)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 15 terms checked, 15 verified, 0 hallucinated/label mismatches/wrong ontology/UNIMOD swaps. Q Exactive HF MS:1002523 (matches PRIDE instruments), HCD MS:1000422, Trypsin MS:1001251, Lys-C MS:1001309, DDA PRIDE:0000627, DTT PRIDE:0000608, IAA PRIDE:0000599, UNIMOD:4/35/1; urine (UBERON:0001088) and blood plasma (UBERON:0001969) bare labels; extracellular vesicle = GO:1903561 as listed in PRIDE sampleAttributes."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-opened Filemapping.xlsx: all 72 rows agree on sample letter, fluid (10 mL urine / 4 mL plasma), spike level (urine 2E10/2E9/2E8/none; plasma 4E10/4E9/4E8/none, incl. N/X/Y for 4E8) and 'Replicate run' -> comment[technical replicate]. PRIDE protocol supports FASP, DTT, IAA, Trypsin/Lys-C, Q Exactive HF, top-12 DDA, HCD NCE 27, MS1 300-1750, MS2 200-2000, 'three repeated runs per sample', no fractionation, MaxLFQ. MaxQuant parameters.txt: MS/MS tol FTMS 20 ppm, no precursor tolerance (so 'not available' is correct). summary.txt (A-L): Carbamidomethyl (C) fixed; Oxidation (M), Acetyl (Protein N-term) variable; FASTA includes GAG-EGFP, corroborating rEV = gag-EGFP construct. PRIDE organism Homo sapiens, organism parts urine/blood plasma/extracellular vesicle."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json (accession PXD017542) lists 72 .raw files; SDRF comment[data file] set equals it exactly (0 missing, 0 extra, 0 duplicates). Non-raw deposits (A-L_txt.zip, N-Y_txt.zip, Filemapping.xlsx) correctly excluded. assay name = data file stem on every row."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "24 source names (one per lettered sample) x 3 technical replicates = 72 rows; 8 conditions (2 fluids x [non-spiked + 3 spike levels]) x 3 samples, 9 runs each (parse_sdrf convert-openms shows 8 conditions x 9 files). Technical replicates share a source name; distinct lettered samples have distinct source names. Both comparison axes (fluid, rEV spike level) are encoded as characteristics + matching factor value columns, not hidden in source names; factor values equal their characteristics on every row. No confound beyond the expected run-date split (200123 urine / 200124 plasma) which coincides with fluid."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported specificity: disease/age/sex 'not available' (paper paywalled, deposit silent), precursor tolerance 'not available', enrichment process 'not available', biological replicate kept at 1 rather than asserting donor independence. Spike quantities copied exactly from Filemapping; rEV identity backed by PRIDE description, Nat Commun 2019 rEV paper and the GAG-EGFP FASTA. EV specimen identity (cellular component = extracellular vesicle) retained rather than discarded. reconcile MAJOR 'organism_part_from_cultured_material' is a false positive: annotated material is human urine/plasma; the recombinant EV is recorded as the spike-in."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Run by reviewer on sha256 4e768db6...: parse_sdrf validate-sdrf -t ms-proteomics -t human -> 'Everything seems to be fine' exit 0; parse_sdrf validate-sdrf (auto templates) exit 0; sdrf-tools structure -> Structure OK exit 0; sdrf-tools check -> CLEAN exit 0; sdrf-tools score -> 97/100 exit 0 (missing recommended ancestry category, developmental stage); sdrf-tools reconcile -> 1 MAJOR (false positive, see omission_safety) exit 0; sdrf-tools schema-check evidence manifest -> valid. Spec checkout: sdrf-skills feature/audit-corpus HEAD 2a931d8 (caller cited 22da6c6, its parent), spec submodule 03df7bc7."
+    }
   },
   "findings": [
     {
       "severity": "minor",
-      "category": "omission",
-      "location": "file (all rows; sample preparation)",
-      "message": "The EV separation step applied to the spiked urine/plasma before FASP is not represented; readers cannot tell whether whole biofluid or an EV-enriched fraction was analyzed.",
-      "evidence": "PRIDE organismParts include GO:1903561 Extracellular vesicle and the project concerns spiking rEV prior to EV analysis; the manifest limitation states the separation method is not annotated because the Nat Protoc full text was inaccessible.",
-      "correction": "If the paper/protocol becomes accessible, record the EV separation (e.g., in a comment or sample description column); otherwise keep the disclosed limitation."
+      "category": "provenance",
+      "location": "annotations/PXD017542.evidence.json claims[0] and claims[1]",
+      "message": "Manifest contains stale claims contradicting the current SDRF: claims[1] value 'CT=extracellular vesicles;QY=<n> particles in <volume>' (SDRF now uses CT=mixture;QY=<n> particles) and claims[0] evidence still says samples were 'numbered as biological replicates 1-3' before a 'REVISED' note.",
+      "evidence": "claims[13] carries the current CT=mixture form; SDRF characteristics[biological replicate] is 1 on all 72 rows.",
+      "correction": "Remove or rewrite the superseded claim text so each manifest claim matches the artifact value."
     },
     {
       "severity": "minor",
       "category": "design",
-      "location": "characteristics[biological replicate], rows 1-72",
-      "message": "Samples within a condition (e.g., A/B/C) are numbered as biological replicates 1-3, but the deposit does not state whether they derive from independent donors/biofluid aliquots or are process replicates of one pool.",
-      "evidence": "Filemapping.xlsx only gives sample letters with identical descriptions; no donor information.",
-      "correction": "Keep as distinct-sample numbering unless the paper shows a single pooled biofluid, in which case document it in the manifest limitations."
+      "location": "characteristics[biological replicate] rows 1-72",
+      "message": "All 24 distinct samples carry biological replicate 1; README says numbering restarts per condition for independent samples. This is the conservative choice because the deposit does not say whether samples A-C etc. are different donors or repeat spikes of one fluid, but downstream tools will treat the 3 samples per condition as one biological replicate.",
+      "evidence": "Filemapping.xlsx gives only sample letters and Replicate run 1-3; Nat Protoc full text not read.",
+      "correction": "If the paper's Methods show independent donors/specimens per sample, renumber 1-3 within each condition; otherwise keep and document."
     },
     {
       "severity": "minor",
-      "category": "completeness",
-      "location": "comment[precursor mass tolerance] (absent)",
-      "message": "Recommended precursor mass tolerance column is absent.",
-      "evidence": "parameters.txt (A-L search) has no precursor tolerance entry; mqpar.xml not deposited. Omission is disclosed and preferable to guessing MaxQuant defaults.",
-      "correction": "Add only if a deposited mqpar.xml or the paper states the value."
+      "category": "spec",
+      "location": "characteristics[cellular component] column",
+      "message": "characteristics[cellular component] is not a term in TERMS.tsv or any active template; it is an allowed extra characteristic but tools will not interpret it.",
+      "evidence": "grep of spec TERMS.tsv/templates finds no 'cellular component' column.",
+      "correction": "Keep as an informative extra column, or move the EV identity to a spec-defined column if one is added."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "file-level (urine vs plasma rows)",
+      "message": "Input fluid volume (10 mL urine vs 4 mL plasma) from Filemapping.xlsx is not recorded anywhere in the SDRF, so the spike concentration per mL is not recoverable.",
+      "evidence": "Filemapping 'Sample description'; SDRF QY records particles only.",
+      "correction": "Optionally record the starting volume (e.g. in a comment or characteristics column)."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[modification parameters], comment[cleavage agent details] rows 37-72 (samples N-Y)",
+      "message": "Only A-L_txt.zip summary.txt was read; search settings for the plasma runs (N-Y_txt.zip) are inferred from the shared PRIDE protocol.",
+      "evidence": "summary.txt lists only 200123_EG_A..L runs.",
+      "correction": "Optionally range-read N-Y_txt.zip summary.txt to confirm identical settings."
     }
   ]
 }
