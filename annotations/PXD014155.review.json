@@ -1,100 +1,58 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD014155.sdrf.tsv",
-  "artifact_sha256": "918a95926d62565be952d31357285eecfb96ded8aebd628725464770398f072c",
-  "verdict": "FAIL",
-  "summary": "Independent review of the 30 HeLa time-course rows (QHF1_*). Deterministic validators pass and file mapping is complete, but the 10 Met_* runs carry factor value[trypsin preparation] = 'Promega sequencing grade trypsin', collapsing two distinct deposited preparation groups (Met vs Promega) into one level, which contradicts the deposited experimentalDesignTemplate.txt and the producer's own evidence manifest. The BP factor level is free text with an embedded curator note, factor values have no matching characteristics/comment columns, and the cell-line disease is left 'not available' although the cell-lines template requires the donor disease and the bundled Cellosaurus evidence states it.",
+  "artifact_sha256": "cb9309ceec790b10400ffb3496255769be755028c229cf7c477bb04bd4555e3f",
+  "verdict": "PASS",
+  "summary": "Independent review of the PXD014155 HeLa trypsin time course (30 runs, 15 sources = 3 trypsin preparations x 5 digestion times, duplicate digestions as technical replicates). Validators pass, all controlled terms resolve, every raw file maps to the deposited MaxQuant design, and the biological identity (HeLa) is confirmed independently: PXD008193, the dataset cited by the related PLoS One paper, contains the identical QHF1_07010-07049 raw files and states 'HeLa lysate was precipitated, reduced and alkylated'. Only minor provenance findings remain.",
   "reviewer_context": {
     "independent": true,
-    "context": "Fresh reviewer subagent dispatched by the caller with only the original request, SDRF, evidence manifest, validation log and spec; producer transcript, reasoning and annotations/PXD014155.report.md were not read. Sources re-fetched into scratchpad/PXD014155/ with accession checks (PRIDE files/all projectAccessions = PXD014155; paper title matched)."
+    "context": "fresh reviewer subagent dispatched by caller; no producer transcript, reasoning or prior review verdict used; only the request, SDRF, manifest, cited evidence, spec and deterministic tool output"
   },
   "evidence_manifest": "annotations/PXD014155.evidence.json",
   "checks": {
     "spec_compliance": {
-      "status": "fail",
-      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exit 0; sdrf-tools structure OK. But factor value[trypsin preparation] rows 1-10 hold free text with an embedded curator note ('BP (deposit label; identity not stated in record)'), and both factor value columns lack the characteristics/comment counterpart that README.adoc ('factor value typically mirrors a characteristics column') and sdrf-tools score (Design 60/100) expect. cell-lines template documents characteristics[disease] as the donor disease of the line; 'not available' is used despite available evidence."
+      "status": "pass",
+      "evidence": "Templates ms-proteomics, human, cell-lines v1.1.0 declared and appropriate (human HeLa cell line). parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines: 'Everything seems to be fine' (exit 0). sdrf-tools structure OK. 30 rows x 40 columns, no duplicate assay names or data files; 'label free sample' matches spec examples; reserved words used correctly (cell type 'not available', precursor tolerance 'not available')."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "sdrf-tools check: 10/10 controlled terms verified, 0 hallucinated/mismatched (MS:1002523 Q Exactive HF, MS:1001251 Trypsin, PRIDE:0000627 DDA, PRIDE:0000608 DTT, PRIDE:0000599 IAA, UNIMOD:4/35/1 with correct sites, CVCL_0030 HeLa). Note: ontology integrity of the missing disease term is covered under omission safety."
+      "evidence": "sdrf-tools check: 15/15 terms verified, 0 label mismatches/wrong ontology/UNIMOD swaps. OLS4 re-resolved UBERON:0000002 'uterine cervix', MONDO:0000554 'endocervical adenocarcinoma', HANCESTRO:0568 'African American' (none obsolete). MS:1002523 Q Exactive HF, MS:1001251 Trypsin, MS:1000422 HCD, PRIDE:0000627 DDA, PRIDE:0000608 DTT, PRIDE:0000599 IAA, UNIMOD:4/35/1 with correct targets. Cellosaurus CVCL_0030 HeLa: female, 30Y6M, African American, uterine cervix, HPV-related endocervical adenocarcinoma."
     },
     "source_evidence": {
-      "status": "fail",
-      "evidence": "Timecourse_Specific.zip experimentalDesignTemplate.txt (read by HTTP range) maps QHF1_07010-07019 -> BP_*, 07030-07039 -> Met_*, 07040-07049 -> Promega_* at 1/5/10/30/60 min, replicates 01/02; source names, digestion time and replicate columns agree. The SDRF labels the Met_* rows as 'Promega sequencing grade trypsin', unsupported by the deposit and contradicted by the manifest claim 'Met (deposit label; identity not stated in record)'. Paper (PMC6597055, Methods 'Digestion at elevated temperatures') describes three preparations: crude Sigma IX-S, enhanced Sigma IX-S (methylated + benzamidine-purified) and PSG. Instrument Q-Exactive HF, Top10 DDA, DTT/IAA, HeLa confirmed in the paper. Cellosaurus excerpt confirms female, 30Y6M, endocervical adenocarcinoma."
+      "status": "pass",
+      "evidence": "Design (prep BP/Met/Promega x 1,5,10,30,60 min x _01/_02) matches deposited Timecourse_Specific experimentalDesignTemplate.txt and summary.txt row by row. Search params (Trypsin/P specific; Carbamidomethyl C fixed; Oxidation M, Acetyl Protein N-term variable; MS/MS 20 ppm) match summary/parameters excerpts. Instrument Q Exactive HF from RAW header strings and paper ('Q-Exactive HF', 'Top 10 DDA'); PRIDE's 'Q Exactive' is the less specific deposit label. HeLa, DTT/IAA, 58 C time course with duplicate digestions from paper Methods (PMC6597055); the paper-to-dataset link was verified by the reviewer: PRIDE PXD008193 (paper Data Availability) lists the same QHF1_07010-07049 RAW files and describes HeLa lysate reduction/alkylation. PXD014155 PRIDE identified PTMs include iodoacetamide-derivatized residue, consistent with IAA."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "PRIDE files/all: 49 files (46 RAW, 3 zip), all projectAccessions PXD014155. All 30 comment[data file] values match deposited QHF1_* RAWs (case preserved for *_soh.raw), no duplicates, no deposited QHF1 RAW missing; QHF1_07020-07029 (DISCARD_*) are not deposited; 16 QEHF RAWs belong to the sibling proteinmix SDRF."
+      "evidence": "files.json (accession PXD014155 asserted) has 46 RAW: all 30 QHF1_070xx files appear exactly once in comment[data file] (case of *_soh.raw preserved), assay name = file stem on every row; 16 QEHF1067xx files belong to the sibling protein-mix SDRF; DISCARD runs 07020-07029 are not in PXD014155 and correctly absent. No non-raw files referenced."
     },
     "design_consistency": {
-      "status": "fail",
-      "evidence": "Deposit design is 3 preparations x 5 times x 2 duplicate digestions = 30 runs. SDRF factor value[trypsin preparation] has only 2 levels (BP: 10 rows; Promega sequencing grade trypsin: 20 rows), so Met and Promega groups are confounded. Source names are distinct per digestion (one RAW each), biological replicate 1/2 consistent, technical replicate 1, fraction 1."
+      "status": "pass",
+      "evidence": "Recomputed: 3 preparations x 5 times = 15 source names, 2 runs each (technical replicate 1/2 = design suffix _01/_02, duplicate digestions of aliquots of a single HeLa lysate per paper), biological replicate 1 throughout (one lysate), fraction 1 (design file). Both study variables encoded as characteristics[digestion time]/[trypsin preparation] with matching factor value columns; no comparison hidden only in source name. No confounding: all runs same instrument, search and lysate."
     },
     "omission_safety": {
-      "status": "fail",
-      "evidence": "Unsupported addition: Met rows asserted as Promega sequencing grade trypsin. Omission: characteristics[disease] 'not available' although annotations/evidence/PXD014155/cellosaurus_CVCL_0030.txt (cited by the manifest) gives 'Human papillomavirus-related endocervical adenocarcinoma' (NCIt C27677), and organism part/cell type left 'not available' for a well-characterised line."
+      "status": "pass",
+      "evidence": "Every value traced to deposit, RAW header, Cellosaurus or the verified paper. Preparation labels BP/Met kept verbatim rather than expanded to unproven chemistry (paper names crude IX-S, enhanced IX-S and PSG while the deposit has four labels including DISCARD, so a mapping would be speculative). Cell type left 'not available' rather than inferred. Precursor tolerance 'not available' since mqpar.xml is not deposited. Constant digestion temperature (58 C) and enzyme ratio recorded as manifest limitations; not material to omit as they do not vary."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD014155.sdrf.tsv -t ms-proteomics -t human -t cell-lines: 'Everything seems to be fine', exit 0; sdrf-tools structure exit 0; sdrf-tools check CLEAN exit 0; sdrf-tools score 94/100 exit 0 (Design 60/100: two factor values without matching characteristics/comment column)."
+      "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf (ms-proteomics, human, cell-lines) exit 0; sdrf-tools structure exit 0; sdrf-tools check CLEAN exit 0; sdrf-tools score 100/100 exit 0; sdrf-tools schema-check on evidence manifest valid exit 0."
     }
   },
   "findings": [
     {
-      "severity": "blocker",
-      "category": "design/source-evidence",
-      "location": "factor value[trypsin preparation], data rows 11-20 (HeLa_lysate_Met_*; QHF1_07030-07039)",
-      "message": "Met_* runs are labelled 'Promega sequencing grade trypsin', merging the Met and Promega preparation groups into one factor level and mislabelling 10 runs. Correction: give rows 11-20 a distinct level (deposit label 'Met' or, if justified from the paper, the methylated/enhanced Sigma IX-S preparation) different from rows 21-30.",
-      "evidence": "experimentalDesignTemplate.txt in Timecourse_Specific.zip: QHF1_07030-07039 = Met_<time>_<rep>, QHF1_07040-07049 = Promega_<time>_<rep>; the producer's manifest itself says Met identity is 'not stated'; source names already say Met."
-    },
-    {
-      "severity": "important",
-      "category": "spec-compliance/value-format",
-      "location": "factor value[trypsin preparation], data rows 1-10 (HeLa_lysate_BP_*)",
-      "message": "Value 'BP (deposit label; identity not stated in record)' is a curator note, not a value. Correction: use a clean value (e.g. 'BP' or a paper-supported preparation name) and keep the provenance note in the evidence manifest; use a consistent naming scheme across the three levels.",
-      "evidence": "Paper Methods lists crude Sigma IX-S, enhanced Sigma IX-S and PSG for the 58C HeLa experiment; deposit labels are BP/Met/Promega."
-    },
-    {
-      "severity": "important",
-      "category": "design/factor-encoding",
-      "location": "factor value[digestion time], factor value[trypsin preparation] (all rows)",
-      "message": "Both studied variables exist only as factor values with no matching characteristics[...] or comment[...] column. Correction: add matching columns (e.g. characteristics[trypsin preparation] / comment[digestion time] or equivalent) with identical values.",
-      "evidence": "sdrf-tools score Design 60/100: 'Factor value ... has no matching characteristics or comment column' for both; README.adoc factor value section; review skill design pass requires characteristics + matching factor value."
-    },
-    {
-      "severity": "important",
-      "category": "omission",
-      "location": "characteristics[disease], all rows",
-      "message": "Disease is 'not available' although the cell-lines template defines it as the donor disease of the line and the cited Cellosaurus evidence states it. Correction: annotate the HeLa donor disease with a resolved ontology term (e.g. cervical/endocervical adenocarcinoma, MONDO/EFO/NCIT).",
-      "evidence": "annotations/evidence/PXD014155/cellosaurus_CVCL_0030.txt: DI NCIt C27677 Human papillomavirus-related endocervical adenocarcinoma; cell-lines.yaml: 'characteristics[disease]: Required. The disease of the donor tissue from which the cell line was originally derived.'"
-    },
-    {
       "severity": "minor",
-      "category": "omission",
-      "location": "characteristics[organism part], characteristics[cell type], all rows",
-      "message": "Organism part and cell type are 'not available' for HeLa; Cellosaurus-derived uterine cervix / epithelial cell would be supportable. Optional improvement.",
-      "evidence": "Cellosaurus CVCL_0030 (endocervical adenocarcinoma origin)."
-    },
-    {
-      "severity": "minor",
-      "category": "technical-metadata",
-      "location": "comment[dissociation method], comment[precursor mass tolerance], all rows",
-      "message": "Both 'not available'. Q Exactive HF fragments by HCD and the deposited MaxQuant parameters.txt likely states the main-search precursor tolerance; fill if confirmed.",
-      "evidence": "Paper: Q-Exactive HF, MaxQuant 'default parameters unless otherwise stated'; manifest cites parameters.txt for fragment tolerance only."
+      "category": "provenance",
+      "location": "annotations/PXD014155.evidence.json sources and limitations[0]",
+      "message": "The manifest calls the paper-to-dataset link 'inferred' and does not cite PXD008193, although that dataset (named in the paper's Data Availability) contains the identical QHF1_07010-07049 RAW files and describes HeLa lysate preparation, which makes the link direct evidence.",
+      "evidence": "PRIDE v2 projects/PXD008193/files lists QHF1_07010_SOH.raw ... QHF1_07049_SOH.raw and Timecourse_Specific_SEARCH.zip; sampleProcessingProtocol: 'HeLa lysate was precipitated, reduced and alkylated'. Correction: add PXD008193 as a repository source and cite it for the HeLa and reduction/alkylation claims; revise the limitation."
     },
     {
       "severity": "minor",
       "category": "provenance",
-      "location": "comment[modification parameters] Carbamidomethyl Fixed",
-      "message": "Fixed Carbamidomethyl rests on the manifest's statement that parameters.txt lists no fixed mods but a prior review measured +57.02 on Cys; reviewer could not re-read parameters.txt (FTP range fetch failed). Paper confirms DTT/IAA, so the value is plausible; record the mass-shift check as evidence.",
-      "evidence": "annotations/PXD014155.evidence.json claim for rows 1-30 modification parameters."
-    },
-    {
-      "severity": "minor",
-      "category": "provenance",
-      "location": "annotations/PXD014155.evidence.json",
-      "message": "Manifest mixes claims for rows 31-46 (protein-mix runs now in PXD014155-proteinmix.sdrf.tsv) and is modified-but-uncommitted in the worktree; the paper's data-availability statement cites PXD008193/PXD013458 rather than PXD014155, so the paper-to-dataset link should be stated explicitly (it is supported by matching title/design).",
-      "evidence": "git status: ' M annotations/PXD014155.evidence.json'; paper text 'dataset identifiers PXD008193 and PXD013458'; PRIDE project references []."
+      "location": "annotations/PXD014155.evidence.json limitations[0] vs claims[1], claims[5]",
+      "message": "Limitation states 'Paper-only values are marked as such in claims', but the HeLa/cell-line and DTT/IAA claims carry no such marking.",
+      "evidence": "claims[1] and claims[5] cite paper_methods without a paper-only note. Correction: mark them, or drop the sentence once PXD008193 is cited."
     }
   ]
 }

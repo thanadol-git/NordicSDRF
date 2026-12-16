@@ -83,14 +83,14 @@
     },
     {
       "location": "characteristics[cell line]/cellosaurus accession/name rows 35-38",
-      "value": "skin fibroblast cell line / CVCL_JF24 / GM23363",
+      "value": "GM23363 / CVCL_JF24 / GM23363",
       "source_ids": [
         "paper",
         "cellosaurus_gm23363",
         "pride_files",
         "ols"
       ],
-      "evidence": "Run names 'Fibroblast_GM3363_POMT1KO'; paper: primary skin fibroblast from compound heterozygote (S29R and R622X) POMT1-deficient patient; Cellosaurus GM23363 carries POMT1 p.Ser29Arg and p.Arg622Ter heterozygous. GM23363 has no CLO/BTO/EFO term in live OLS, so cell line uses BTO:0001619"
+      "evidence": "Run names 'Fibroblast_GM3363_POMT1KO'; paper: primary skin fibroblast from compound heterozygote (S29R and R622X) POMT1-deficient patient; Cellosaurus GM23363 carries POMT1 p.Ser29Arg and p.Arg622Ter heterozygous.GM23363 (Cellosaurus name, no CLO/BTO/EFO term)"
     },
     {
       "location": "characteristics[organism part] rows 1-38; characteristics[sampling site]",
@@ -266,6 +266,24 @@
         "paper"
       ],
       "evidence": "Paper: HEK293 knockout clones and patient-derived fibroblasts; Cellosaurus CVCL_0045 = HEK293, CVCL_JF24 = GM23363. All samples are cultured cell lines. For GM23363 (no CLO/BTO/EFO term) characteristics[cell line] carries the Cellosaurus name 'GM23363'."
+    },
+    {
+      "location": "comment[modification parameters] (Dimethyl / Dimethyl:2H(4) columns) dimethyl-labelled rows",
+      "value": "DIMETHYL0 rows: NT=Dimethyl;AC=UNIMOD:36 on K and Any N-term, MT=Fixed (Dimethyl:2H(4) columns not applicable); DIMETHYL4 rows: NT=Dimethyl:2H(4);AC=UNIMOD:199 on K and Any N-term, MT=Fixed (Dimethyl columns not applicable)",
+      "source_ids": [
+        "msf",
+        "paper"
+      ],
+      "evidence": "Deposited Proteome Discoverer .msf searches for the 151125, 151218 and 160104 dimethyl runs set Dimethyl and Dimethyl:2H(4) on K and peptide N-term as Static modifications; each channel carries its own label as a fixed modification (light = DIMETHYL0, medium = DIMETHYL4), following the paper's light/medium dimethyl labelling."
+    },
+    {
+      "location": "characteristics[enrichment process] rows 1-38",
+      "value": "glycopeptide enrichment (ConA and VVA lectin weak affinity chromatography eluates); not applicable on rows 22 and 32 (VVA flow-through, unbound total digest)",
+      "source_ids": [
+        "paper",
+        "msf"
+      ],
+      "evidence": "Paper (Larsen et al. JBC 2017): glycopeptides enriched by lectin weak affinity chromatography (LWAC), ConA first, then VVA on the ConA flow-through; the VVA flow-through was analysed as the unenriched total digest. Deposited .msf searches: Hex in ConA runs, HexNAc in VVA runs, no glycan modification in the flow-through run. Value 'glycopeptide enrichment' follows the BigBio corpus convention for this column."
     }
   ],
   "limitations": [
@@ -274,6 +292,8 @@
     "'GM3363' in file names interpreted as Coriell GM23363 by exact POMT1 variant match.",
     "Only the first 6 MB of 9 .msf files were read; deamidation listed in PRIDE protocol not found in searches and omitted.",
     "Age, ancestry, passage number and fibroblast culture medium not reported.",
-    "Supplementary tables of the paper were not accessed."
+    "Supplementary tables of the paper were not accessed.",
+    "parse_sdrf convert-openms (installed sdrf-pipelines) rejects DIMETHYL0/DIMETHYL4 labels ('supported labels are silac, label free sample, ITRAQ and tmt'); this predates the review_pilot1 edits and is a converter limitation.",
+    "comment[fraction identifier] continues the ConA fraction numbering (1-6) with 7 for the VVA eluate and 8 for the VVA flow-through; these are separate enrichment steps, distinguished by characteristics[enrichment process] and comment[sample preparation batch]."
   ]
 }

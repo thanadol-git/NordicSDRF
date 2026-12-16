@@ -66,7 +66,7 @@
         "paper",
         "filemap"
       ],
-      "evidence": "Results: 'Technical replicates (n = 6) derived from a pool of cell-free urine collected from prostate cancer patients post-DRE' were each separated by BU ODG; each separation is a source, one injection"
+      "evidence": "Results: 'Technical replicates (n = 6) derived from a pool of cell-free urine collected from prostate cancer patients post-DRE' were each separated by BU ODG; all separations of one fraction share one source (technical replicates 1-6, see the techrep_urine_pool claim)"
     },
     {
       "location": "characteristics[organism], characteristics[organism part], characteristics[cell type] rows 1-306",
@@ -86,12 +86,12 @@
       "evidence": "Prostate cancer and BPH patients are men; Figure 8 title: 'urinary EV proteome from men with prostate cancer, renal cancer and bladder cancer'"
     },
     {
-      "location": "characteristics[age], characteristics[ancestry category] rows 1-306",
+      "location": "characteristics[ancestry category] rows 1-306",
       "value": "not available",
       "source_ids": [
         "paper"
       ],
-      "evidence": "Per-patient ages are only in Suppl. table 1, which is not mapped to the patient codes used in the file names"
+      "evidence": "Ancestry is not reported. (Ages are mapped per patient from Supplementary Table 1; see the age/sex claim.)"
     },
     {
       "location": "comment[instrument] rows 1-306",
@@ -155,7 +155,7 @@
     },
     {
       "location": "comment[sdrf version], comment[sdrf annotation tool], comment[sdrf template]",
-      "value": "v1.1.0; manual curation; ms-proteomics/human v1.1.0",
+      "value": "v1.1.0; manual curation; ms-proteomics/human v1.1.0; clinical-metadata v1.0.0; oncology-metadata v1.0.0",
       "source_ids": [
         "ols"
       ],
@@ -185,16 +185,7 @@
         "suppT1",
         "filemap"
       ],
-      "evidence": "Supplementary Table 1 'Pre and Post treatment samples' patients 1-12 (= file letters A-L; ages in the SDRF match the table for every patient) and 'Matched TCM and Urine samples' patients 1-3 (= matched A-C): Age, Treatment, Pre-treatment Serum PSA, T-stage, N-stage, Gleason Score, WHO, Adjuvant treatment. T/N stages have no NCIT label form, so they are in free-text clinical data rather than characteristics[tumor stage]."
-    },
-    {
-      "location": "characteristics[treatment status], factor value[treatment status] HC_*, UC_*, RC_* rows",
-      "value": "not applicable (BPH controls); not available (bladder and renal cancer)",
-      "source_ids": [
-        "suppT1",
-        "filemap"
-      ],
-      "evidence": "Filemapping.xlsx and Supplementary Table 1 give no treatment timing for the BPH, urothelial and renal cancer groups (BPH are the control group), so no pre-treatment status is asserted."
+      "evidence": "Supplementary Table 1 'Pre and Post treatment samples' patients 1-12 (= file letters A-L; ages in the SDRF match the table for every patient) and 'Matched TCM and Urine samples' patients 1-3 (= matched A-C): Age, Treatment, Pre-treatment Serum PSA, T-stage, N-stage, Gleason Score, WHO, Adjuvant treatment. T/N stages have no NCIT label form, so they are in free-text clinical data rather than characteristics[tumor stage]. Post-treatment rows add 'post-treatment PSA <x> ng/mL at <m> months' (table columns Post-treatment PSA, Time Post-Treatment (M)); pre-treatment rows add 'urine collected immediately after digital rectal examination' (paper Methods)."
     },
     {
       "location": "source name, comment[technical replicate] techrep_urine_pool_* rows",
@@ -220,13 +211,58 @@
         "suppT1"
       ],
       "evidence": "Patient cancer cohort with treatment status and Gleason score columns, which belong to the clinical- and oncology-metadata templates."
+    },
+    {
+      "location": "characteristics[treatment status], factor value[treatment status] HC_*, UC_*, RC_* rows",
+      "value": "pre-treatment",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Paper Methods (manuscript.txt line 71): 'urine samples from healthy controls with BPH (n = 12) and patients diagnosed with urothelial cancer of the bladder (UCC; n = 5) or renal cell carcinoma (RCC; n = 6) were collected prior to treatment.'"
+    },
+    {
+      "location": "characteristics[histologic subtype], characteristics[clinical data] HC_*, UC_*, RC_* rows",
+      "value": "BPH: not applicable / 'serum PSA <x> ng/mL; urine collected immediately after digital rectal examination'; UCC: '<T>; <N>'; RCC: Chromophobe / Papillary / Clear Cell Renal Cell Carcinoma (NCIT C4146 / C6975 / C4033) and '<T> <N>; ISUP grade <g>'",
+      "source_ids": [
+        "suppT1",
+        "paper",
+        "ols"
+      ],
+      "evidence": "Supplementary Table 1 'BPH control samples' (Age, Serum PSA), 'UCC control samples' (Age, Sex, T-stage, N-stage) and 'RCC control samples' (Age, Sex, Histological subtype chRCC/pRCC/ccRCC, T-stage, N-stage, ISUP); file numbers HC_n/UC_n/RC_n = table patient n (age and sex match for every patient). Paper: 'Pre-treatment prostate cancer samples and BPH control samples were collected immediately following digital rectal examination (DRE)'."
+    },
+    {
+      "location": "characteristics[histologic subtype] PC, matchedPC, UC and pool rows",
+      "value": "not available",
+      "source_ids": [
+        "suppT1"
+      ],
+      "evidence": "Supplementary Table 1 gives no histological subtype for prostate or urothelial cancer patients."
+    },
+    {
+      "location": "characteristics[biological replicate] all non-pooled rows",
+      "value": "1..n per factor-value group (disease x treatment status x sample fraction), one value per source",
+      "source_ids": [
+        "filemap",
+        "suppT1"
+      ],
+      "evidence": "Each condition contains distinct patients (Supplementary Table 1 / Filemapping.xlsx: PC pre 15 incl. matched, PC post 10, BPH 12, UCC 4 with files, RCC 6, TCM 3); individuals are numbered 1..n within each group in individual-ID order. Pooled samples keep 'pooled'."
+    },
+    {
+      "location": "characteristics[age] techrep_urine_pool_* rows; comment[ms2 scan range] all rows",
+      "value": "53Y-71Y; 200m/z-2000m/z",
+      "source_ids": [
+        "suppT1",
+        "paper"
+      ],
+      "evidence": "Supplementary Table 1 'Technical replicate pool' patient ages 54, 64, 71, 62, 53, 69. Paper Methods: HCD fragments 'scanned over the m/z range of 200-2000'."
     }
   ],
   "limitations": [
     "The 'Matched TIF EV' sheet label corresponds to the paper's tumour conditioned medium (TCM) EV; matched urinary EV (UrA-C) are from the same three prostate cancer patients, whose link to the A-L patient codes is unknown (separate individual IDs used).",
     "Methods state technical experiments used healthy donor urine, while Results state the six technical replicates came from pooled urine of prostate cancer patients post-DRE; the specific Results statement is used (disease prostate cancer, pooled).",
     "Three samples have irregular RAW names (180815_Bert_L1EV_1/_3/_3_180817132239, 190225_PekkaR_HCEV4_1_20190225162742/_2/_3, 190301_UCEV1_2/_3/_4); their three injections are numbered technical replicate 1-3 in file order.",
-    "The technical-replicate pool rows keep age 'not available' because the installed parse_sdrf rejects 'pooled' for age; the pool's six prostate cancer donors are listed in Suppl. table 1.",
-    "Six I2 files exist for patient I although Suppl. table 1 records no post-treatment sample for patient 9; their treatment status is left 'not available'."
+    "Six I2 files exist for patient I although Suppl. table 1 records no post-treatment sample for patient 9; their treatment status is left 'not available'.",
+    "UCC patient 4 (Supplementary Table 1) has no deposited raw files (UC_1-3 and UC_5 only); the paper's UCC n = 5 includes this patient.",
+    "TNM stage and WHO/ISUP grade are kept in free-text characteristics[clinical data] rather than NCIT-backed characteristics[tumor stage]/[tumor grading]."
   ]
 }
