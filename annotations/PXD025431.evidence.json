@@ -6,12 +6,12 @@
     {
       "id": "pride",
       "kind": "repository",
-      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025431"
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025431 (local copy annotations/evidence/PXD025431/pride.json)"
     },
     {
       "id": "pride-files",
       "kind": "repository",
-      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025431/files?pageSize=500"
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD025431/files?pageSize=500 (local copy annotations/evidence/PXD025431/files.json)"
     }
   ],
   "claims": [
@@ -24,7 +24,7 @@
       "evidence": "All 33 deposited .raw files claimed once; the 7.5 GB Spectronaut .sne search archive was not downloaded and is not an SDRF data file."
     },
     {
-      "location": "source name / characteristics[individual]",
+      "location": "source name, characteristics[individual]",
       "value": "e.g. AD-22 lesional, control-09 healthy control, pool lesional",
       "source_ids": [
         "pride",
@@ -49,7 +49,7 @@
       "evidence": "Title and description: healthy volunteers and lesional and non-lesional skin of AD patients. Non-lesional skin of patients carries the patient disease."
     },
     {
-      "location": "characteristics[lesional status] / factor value[lesional status]",
+      "location": "characteristics[lesional status], factor value[lesional status]",
       "value": "healthy control, non-lesional, lesional",
       "source_ids": [
         "pride",
@@ -58,7 +58,7 @@
       "evidence": "Compared groups per description; lesional status is a custom characteristic derived from file-name tags L/NL/Ko."
     },
     {
-      "location": "characteristics[pooled sample] / biological replicate / individual",
+      "location": "characteristics[pooled sample], characteristics[biological replicate], characteristics[individual]",
       "value": "pooled",
       "source_ids": [
         "pride",
@@ -67,7 +67,7 @@
       "evidence": "Files 40_NL_pool, 41_L_pool, 42_Ko_pool; protocol says library built from pooled lesional, NL and control samples. Pool composition inferred from names."
     },
     {
-      "location": "characteristics[age], [sex], [cell type]",
+      "location": "characteristics[age], characteristics[sex], characteristics[cell type]",
       "value": "not available",
       "source_ids": [
         "pride"
@@ -76,11 +76,11 @@
     },
     {
       "location": "comment[proteomics data acquisition method]",
-      "value": "Data-independent acquisition (PRIDE:0000450)",
+      "value": "Data-independent acquisition",
       "source_ids": [
         "pride"
       ],
-      "evidence": "Protocol: DIA mode, multiplexed MS2 25 Da windows over 350-1500 m/z."
+      "evidence": "Protocol: DIA mode, multiplexed MS2 25 Da windows over 350-1500 m/z. Written as the bare label 'Data-independent acquisition' because the dia-acquisition@1.1.0 validator accepts only that form (it rejects NT=Data-independent acquisition;AC=PRIDE:0000450)."
     },
     {
       "location": "comment[instrument]",
@@ -99,7 +99,7 @@
       "evidence": "Protocol: Lys-C 1:50 and trypsin 1:40 tandem digestion (two repeated columns)."
     },
     {
-      "location": "comment[dissociation method] / collision energy",
+      "location": "comment[dissociation method], comment[collision energy]",
       "value": "HCD (MS:1000422); 28 NCE",
       "source_ids": [
         "pride"
@@ -107,7 +107,7 @@
       "evidence": "Protocol: HCD at NCE 28."
     },
     {
-      "location": "comment[scan window lower/upper limit], [isolation window width]",
+      "location": "comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width]",
       "value": "350 / 1500 / 25",
       "source_ids": [
         "pride"
@@ -123,7 +123,7 @@
       "evidence": "Protocol states Spectronaut with default BGS Factory Settings; these are the BGS defaults (assumed, not read from a deposited settings file). PRIDE PTM field lists iodoacetamide-derivatized residue."
     },
     {
-      "location": "comment[precursor/fragment mass tolerance]",
+      "location": "comment[precursor mass tolerance], comment[fragment mass tolerance]",
       "value": "not available",
       "source_ids": [
         "pride"
@@ -132,17 +132,42 @@
     },
     {
       "location": "comment[acquisition date]",
-      "value": "2016-08-17",
+      "value": "not available",
       "source_ids": [
         "pride-files"
       ],
-      "evidence": "Taken from the file-name prefix, not from RAW headers."
+      "evidence": "The 20160817_ file-name prefix names the run queue, not each run's acquisition day (90-min gradients across ~36 queue positions span several days); per-run dates are not deposited, so 'not available'."
+    },
+    {
+      "location": "characteristics[organism], comment[label], comment[technical replicate], comment[fraction identifier] rows 1-33",
+      "value": "Homo sapiens; label free sample; 1; 1",
+      "source_ids": [
+        "pride",
+        "pride-files"
+      ],
+      "evidence": "PRIDE organism Homo sapiens; human skin punch biopsies (sampleProcessingProtocol). Label-free DIA, one injection per sample, no fractionation: each of the 33 RAW files is one sample run ('For each sample, 2 ul of purified peptide mixture')."
+    },
+    {
+      "location": "characteristics[biological replicate] non-pooled rows",
+      "value": "1..10 within each lesional-status group (healthy control, non-lesional, lesional); pool rows 'pooled'",
+      "source_ids": [
+        "pride",
+        "pride-files"
+      ],
+      "evidence": "Each group holds 10 different individuals (the 10 AD patients (IDs 01-05, 21-23, 26, 27) lesional and non-lesional; 10 healthy controls), so individuals are numbered 1..n within each factor group in individual-ID order; an AD patient keeps the same number in the lesional and non-lesional groups (paired biopsies)."
+    },
+    {
+      "location": "characteristics[spiked compound] rows 1-33",
+      "value": "CT=peptide;QY=1/20 (v/v);CN=iRT peptides (Biognosys Ki-3002);CV=Biognosys",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "PRIDE sampleProcessingProtocol: peptides 'mixed with iRT peptides (P/N: Ki-3002; Biognosys, Schlieren, Switzerland) at a ratio of 1/20 (v/v)'."
     }
   ],
   "limitations": [
     "Paper full text not read.",
     "Spectronaut .sne archive not inspected.",
-    "Control = Ko inferred from file names.",
-    "Validator rejects the documented DIA acquisition term with dia-acquisition template."
+    "Control = Ko inferred from file names."
   ]
 }

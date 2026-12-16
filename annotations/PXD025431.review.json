@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD025431.sdrf.tsv",
+  "artifact_sha256": "402c312cdd74dc36886141eb5d609b4f48d2456982c081301065a659e38b4135",
+  "verdict": "PASS",
+  "summary": "Independent review of the 33-run label-free DIA SDRF (AD epidermis, healthy control / non-lesional / lesional) found no blocking or important issues; four minor provenance/completeness notes remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent run directly by the caller; used only the SDRF, evidence manifest, local PRIDE evidence copies, validation log, spec and deterministic tools; no producer transcript"
+  },
+  "evidence_manifest": "annotations/PXD025431.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "33 rows x 39 columns, uniform row shape; templates ms-proteomics, human, dia-acquisition v1.1.0 declared and independently confirmed against templates.yaml (no cell-line, clinical or other layer required); required human columns disease/age/sex present; dia-acquisition acquisition method, scan window and isolation width present; biological replicate 'pooled' and pooled sample values match TERMS.tsv allowed forms; spiked compound follows CT/QY/CN/CV pattern."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check: 10/10 terms verified, 0 mismatches; Q Exactive HF MS:1002523, Trypsin MS:1001251, Lys-C MS:1001309, HCD MS:1000422, UNIMOD:4/35/1 with correct targets; epidermis and atopic dermatitis resolve; 'normal' for controls."},
+    "source_evidence": {"status": "pass", "evidence": "Checked against local pride.json (accession PXD025431 verified) and manuscript.txt abstract: Homo sapiens, epidermis (dermis peeled off), Q Exactive HF, Lys-C 1:50 + trypsin 1:40, HCD NCE 28, 350-1500 m/z, 25 Da windows, iRT Ki-3002 at 1/20 v/v, healthy vs lesional vs non-lesional AD design all supported. Ko=control is a filename inference consistent with the description."},
+    "file_mapping": {"status": "pass", "evidence": "files.json (accession PXD025431) lists 33 .raw files; all 33 appear exactly once in comment[data file], no extras; only other deposited file is a Spectronaut .sne archive, correctly excluded."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed from file names: 10 Ko (09,13,14,17,20,24,25,28,29,30), 10 AD patients each with L and NL (01-05,21,22,23,26,27), 3 pools; distinct source names per biopsy, shared characteristics[individual] for paired AD L/NL; characteristics[lesional status] matches factor value on every row; disease consistent with group; technical replicate 1, fraction 1, label free throughout."},
+    "omission_safety": {"status": "pass", "evidence": "Age, sex, cell type, tolerances and acquisition date set to 'not available' rather than invented; modification parameters stated in manifest as Spectronaut BGS defaults (consistent with PRIDE iodoacetamide PTM); no unsupported specificity found; epidermis specimen identity retained."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t dia-acquisition exit 0; sdrf-tools structure exit 0; check CLEAN exit 0; score 97/100 exit 0; reconcile vs pride.json exit 0; schema-check of evidence manifest valid."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "completeness", "location": "file (characteristics[ancestry category])", "message": "Recommended human-template column characteristics[ancestry category] is absent.", "evidence": "human@1.1.0 marks it recommended; sdrf-tools score lists it missing. Add as 'not available' if no evidence exists."},
+    {"severity": "minor", "category": "provenance", "location": "comment[modification parameters] columns 32-34", "message": "Modifications are assumed Spectronaut BGS Factory defaults, not read from a deposited settings file or the paper.", "evidence": "dataProcessingProtocol says only 'default BGS Factory Settings'; consistent with PRIDE iodoacetamide PTM, but unconfirmed; the .sne archive could confirm."},
+    {"severity": "minor", "category": "source_evidence", "location": "rows with *_Ko.raw files; characteristics[lesional status]/[disease]", "message": "Ko = healthy control and the 10/10/10 cohort sizes are inferred from file names; the paper full text was not read.", "evidence": "Abstract and PRIDE description name healthy volunteers vs lesional and non-lesional AD skin but give no counts; manifest records this limitation."},
+    {"severity": "minor", "category": "design", "location": "rows 27-29 (20160817_40/41/42_*_pool.raw)", "message": "Pool runs carry the lesional-status factor value, but their composition and role (library/QC vs study sample) are undocumented.", "evidence": "Protocol mentions pooled lesional, NL and control samples for the spectral library; if member samples are known, characteristics[pooled sample] could use the SN= pattern."}
+  ]
+}
