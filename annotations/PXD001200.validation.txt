@@ -1,0 +1,30 @@
+===== nordic5_20261216_1517 round 1 (2026-12-17T09:08:54Z) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD001200.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: desthiobiotin-ATP probe labelled peptide enrichment in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: HeLa S3 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD001200.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD001200.sdrf.tsv
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100
+exit code: 1
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD001200.sdrf.tsv --record annotations/evidence/PXD001200/pride.json --accession PXD001200
+PXD001200: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the protocol describes isotope or isobaric labelling  [SILAC]
+exit code: 1
+
+===== round 2 (2026-12-17T09:28:44Z) — ATP 0 uM treatment consistent; repeat runs as technical replicates in all blocks (staurosporine E4-E7 merged into E2/E3); crizotinib doses in nM; heavy reference per light sample; rebuilt =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD001200.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: desthiobiotin-ATP probe labelled peptide enrichment in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: HeLa S3 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD001200.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD001200.sdrf.tsv",
+  "artifact_sha256": "5cc518b5184ad10bdfc545ac7f339115358cc8673985f6818f9e212fd41493ca",
+  "verdict": "PASS",
+  "summary": "Independent review of the 138-row SDRF (79 raw files: 20 label-free ATP-competition runs + 59 spike-in SILAC light/heavy inhibitor runs) found no blocker or important issue. Design, file mapping, ontology terms and search parameters trace to the deposited MaxQuant design/parameter files, PRIDE record, abstract and Cellosaurus. Remaining items are minor and concern inferred replicate grouping, non-TERMS column names, and unrecorded SILAC label/precursor tolerance details.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent run directly by caller; no producer transcript or reasoning read; only the SDRF, evidence manifest, local evidence under annotations/evidence/PXD001200/, validation log, spec and deterministic tool outputs used"
+  },
+  "evidence_manifest": "annotations/PXD001200.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived independently from templates.yaml: HeLa S3 cell line sample -> ms-proteomics (technology) + human (sample) + cell-lines (experiment, requires technology+sample), all v1.1.0, matching the declared comment[sdrf template] columns. parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exits 0 with two ontology warnings only (free-text enrichment process; HeLa S3 not in CLO/BTO/EFO). All required template columns present; age 30Y6M matches the human pattern; sex value allowed; no trailing whitespace; row identity (source, assay, label) and de-duplication coordinate unique; technical replicate constant within every file; no source carries more than one biological replicate."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Resolved via OLS: MONDO:0000554 endocervical adenocarcinoma; HANCESTRO:0568 African American; UBERON:0000002 uterine cervix; NCIT:C209 Adenosine Triphosphate, NCIT:C1237 Staurosporine, NCIT:C74061 Crizotinib; MS:1001911 Q Exactive, MS:1001251 Trypsin, MS:1000422 beam-type CID, PRIDE:0000627 DDA; UNIMOD:4, UNIMOD:35. UNIMOD:1031 confirmed on unimod.org as Biotin:Thermo-88310, 'desthiobiotin modification of lysine', H(16) C(10) N(2) O(2), 196.121178, matching PRIDE's +196.1212 Da desthiobiotin; sdrf-tools check's 'hallucinated' flag on it is an OLS-lookup false positive. Cellosaurus CVCL_0058 HeLa S3 confirms organism, site, sex, age, population and disease (NCIt C27677 HPV-related endocervical adenocarcinoma; MONDO parent term used)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "ATP block (3 sets x 0/0.1/1/10/100/1000 uM, 0 uM injected twice in sets 1-2) matches 130809_AAS_ATP_experimentalDesignTemplate (E1/E2_0000_1/_2; '0,1uM' = 0.1 uM) and parameters.txt (LFQ True, labeled AA filtering False) and PRIDE 'Label-free quantitation was used for ATPome analysis'. Staurosporine (3 series x 0/5/50/500/5000 nM) matches 131115 design template; crizotinib sets 1/2 match 140611_AAS_1crizotinib design template, sets 5/6 match deposited file names and a separate 5crizotinib search; staurosporine/crizotinib parameters show labeled AA filtering True with special AAs KR, and PRIDE states spike-in SILAC for selectivity profiling. Carbamidomethyl C fixed, 20 ppm FTMS MS/MS tolerance, Oxidation(M) and DesBiotin(K) in quantification and site tables all from parameters.txt. Instrument from PRIDE and RAW header."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "79 unique comment[data file] values equal the 79 .raw files in files.json (no missing, extra or non-raw entries); the 4 maxquant_out.tar.gz archives are correctly excluded. 20 files carry one label-free row; 59 carry exactly one SILAC light + one SILAC heavy row."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: ATP 18 sources / 20 runs; staurosporine 15 light sources / 19 runs; crizotinib 20 light sources / 40 runs; 35 heavy spike-in sources (one per light sample, per the shared-reference convention in sdrf-annotate validation.md). factor value[treatment] and factor value[compound concentration] mirror characteristics columns and encode the dose series; heavy reference rows carry not applicable. Biological replicate = set/series index within each dose; technical replicates share source names. Replicate grouping of repeat runs is inferred (see minor findings) and disclosed in the manifest limitations."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every non-reserved value traces to a cited source (manifest-coverage: all 26 valued columns covered; schema-check valid). Unknowns are left as not available (cell type, precursor mass tolerance) rather than guessed; SILAC label chemistry not invented. No material evidence omitted: both study arms (ATPome LFQ and selectivity SILAC) are represented, cell line identity and Cellosaurus demographics retained."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer reran on sha256 5cc518b5...: parse_sdrf validate-sdrf (3 templates) exit 0, warnings only; sdrf-tools structure exit 0 'Structure OK'; sdrf-tools check 11/12 verified, 1 flagged (UNIMOD:1031, independently confirmed on unimod.org - false positive); sdrf-tools score 99/100 (missing recommended developmental stage); sdrf-tools reconcile flags labelled_annotated_as_label_free - false positive for this mixed design, 59 SILAC files are labelled; sdrf-tools schema-check on manifest valid; manifest-coverage complete. parse_sdrf convert-openms stops on precursor mass tolerance 'not available' (legal SDRF; value not in deposited parameters.txt)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "rows for 131113_AAS_staurosporine0nM02/03 and 131114_AAS_staurosporine0nM02/03 (source stauro_E2_0nM / stauro_E3_0nM, technical replicate 2-3)",
+      "message": "Extra 0 nM staurosporine runs are encoded as technical replicates of the series-2/3 control, but the deposited design template assigns them distinct experiments E4-E7 (unlike the ATP duplicates, named E1_0000_1/_2 within one experiment), so they may be separately prepared control samples.",
+      "evidence": "131115_staurosporine_experimentalDesignTemplate.txt; manifest labels the grouping INFERRED. Correction criterion: if the paper/authors confirm independent preparations, give E4-E7 their own source names and biological replicates."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "crizotinib rows, comment[technical replicate] 1/2 for *01/*02 files",
+      "message": "Crizotinib 01/02 runs are treated as re-injections of one sample; the deposited design lists every run as its own experiment, so duplicate sample preparations cannot be excluded.",
+      "evidence": "140611_AAS_1crizotinib_experimentalDesignTemplate.txt; disclosed in manifest limitations."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "columns characteristics[compound concentration], factor value[compound concentration], characteristics[sample role]",
+      "message": "Custom column names are not in TERMS.tsv although spec-defined equivalents exist: characteristics[dose] (SAMPLE-GUIDELINES, dose-response studies) and characteristics[sample type] (PRIDE:0000895, values 'study sample'/'reference').",
+      "evidence": "TERMS.tsv; README 'Extending Templates'. Validator accepts them and corpus precedent exists, so not blocking; consider renaming."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[label] SILAC heavy rows; comment[modification parameters]",
+      "message": "Assignment of heavy = spike-in reference / light = inhibitor-treated sample, and the absence of SILAC label modifications (heavy K/R isotopes), rest on the spike-in SILAC description only; the label chemistry is not recorded.",
+      "evidence": "PRIDE dataProcessingProtocol; parameters.txt shows only 'Special AAs KR' and labeled AA filtering True. Full text not available."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "comment[precursor mass tolerance] all rows",
+      "message": "'not available' is legal but makes parse_sdrf convert-openms fail; the value is not in deposited parameters.txt (mqpar.xml not deposited).",
+      "evidence": "convert-openms: 'Cannot read precursor mass tolerance: not available'. Note in the report that the file cannot be converted as is."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[enrichment process], characteristics[cell line] all rows",
+      "message": "Free-text enrichment process and HeLa S3 have no term in the template ontologies (validator warnings); Cellosaurus accession/name supply cell line identity.",
+      "evidence": "validate-sdrf warnings."
+    }
+  ]
+}

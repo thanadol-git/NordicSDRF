@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000653.sdrf.tsv",
+  "artifact_sha256": "4ffd8d196fbca9e04b058279980e1cb8173f0f1d732b928c789d15b765cf9651",
+  "verdict": "PASS",
+  "summary": "Independent review of the PXD000653 (CSF-PR Part 3, SPEG glyco mapping) SDRF found no blocking or important issues. 20 rows = one 21-donor CSF pool, glycopeptide-enriched, MM(RP-AX) fractionated into 20 fractions, each run once on an Orbitrap Velos Pro. Three minor findings only.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent run directly by caller; no producer transcript or reasoning read; only request, SDRF, manifest, local evidence, spec and deterministic tools used"
+  },
+  "evidence_manifest": "annotations/PXD000653.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Active templates re-derived from templates.yaml: ms-proteomics 1.1.0 (technology) + human 1.1.0 (sample) are correct for a human tissue-fluid DDA dataset; no experiment-layer template applies. parse_sdrf validate-sdrf -t ms-proteomics -t human and -t ms-proteomics alone: exit 0, one warning (enrichment term not in ontology). Required columns present, comment columns after assay name/technology type, 20 rows of 38 columns, no duplicate assay names, structured NT=/AC= syntax valid, collision energy '35% NCE' matches template pattern, ms1 scan range '300m/z-2000m/z' matches interval format, reserved words used in allowed columns (biological replicate/individual/pooled sample 'pooled' allowed)."},
+    "ontology_integrity": {"status": "pass", "evidence": "Resolved in OLS4 (not obsolete, labels exact): MS:1003096 Orbitrap Velos Pro, MS:1000133 collision-induced dissociation, PRIDE:0000565 High-performance liquid chromatography, PRIDE:0000609 Tris(2-carboxyethyl)phosphine (TCEP), PRIDE:0000599 Iodoacetamide (IAA), PRIDE:0000627 Data-dependent acquisition, UBERON:0001359 cerebrospinal fluid, PATO:0000461 normal. MS:1001251 Trypsin and UNIMOD:4/35/7 verified by sdrf-tools check (12/12 verified, 0 hallucinated, CLEAN). 'enrichment of glycopeptides' has no EFO/PRIDE term under EFO:0009090 (children: methylated DNA, sample enrichment, phosphorylated protein) but is the template's own listed example value."},
+    "source_evidence": {"status": "pass", "evidence": "Checked against local pride.json (accession PXD000653 asserted) and manuscript.txt (PMC4223498, Guldbrandsen 2014 MCP, PMID 25038066 matches PRIDE reference). Pool of 21 neurologically healthy donors (Methods para 'Aliquots of 500 ul CSF from each of the 21 individuals'); SPEG with TCEP 10 mM, IAA 12 mM, porcine trypsin; no MARS depletion in the SPEG workflow (depletion only for SDS-PAGE/MM global arms); 20 MM(RP-AX) fractions, each injected once; LTQ Orbitrap Velos Pro, DDA, CID 35% NCE, MS1 m/z 300-2000; search: Carbamidomethyl C fixed, Oxidation M variable, Deamidation N variable for glyco dataset, 10 ppm / 0.7 Da. PRIDE instrument (LTQ Orbitrap, MS:1000449) is less specific than the paper; the more specific paper value is supported."},
+    "file_mapping": {"status": "pass", "evidence": "20 comment[data file] values, unique, set-equal to the 20 RAW files in files.json (AG_MAP_SPEG2..SPEG21.raw); the 3 non-RAW PRIDE_Exp_Complete_Ac_33320 files (xml/mgf/mztab) correctly excluded. Fraction identifier = file number - 1 for every row (1..20, complete)."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed: 1 biological sample (single source name CSF_pool_21_healthy_donors) x 20 fractions x 1 technical replicate = 20 rows; fractions share the source name as required. No multi-group comparison exists in this PXD (single-pool reference mapping), so absence of factor value columns hides no design. Label-free, no confounders."},
+    "omission_safety": {"status": "pass", "evidence": "No value asserts more than the evidence: age/sex/developmental stage/ancestry are 'not available' (supplemental Table S1 not retrieved; 'pooled' tested on a scratch copy and rejected by the installed validator despite allow_pooled in human.yaml); cell type 'not applicable' supported by 'cells removed prior to proteomics analysis'; Deamidated restricted to N per paper. Specimen identity (CSF, pool of 21, healthy, glycopeptide enrichment, no depletion) is retained, not discarded."},
+    "deterministic_validation": {"status": "pass", "evidence": "Rerun by reviewer: parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0 (1 warning); parse_sdrf -t ms-proteomics exit 0; sdrf-tools structure exit 0 (Structure OK); sdrf-tools check (online) exit 0, CLEAN 12/12; sdrf-tools score exit 0, 95/100 (design: no factor value columns)."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[enrichment process] rows 1-20",
+      "message": "'enrichment of glycopeptides' is not an EFO/PRIDE term, so the validator warns; it is the template's own example value and no child of EFO:0009090 covers glycopeptides.",
+      "evidence": "parse_sdrf warning; OLS4 children of EFO:0009090 lack a glycopeptide term; sample-metadata.yaml examples list 'enrichment of glycopeptides'."
+    },
+    {
+      "severity": "minor",
+      "category": "file_mapping",
+      "location": "comment[fraction identifier] rows 1-20",
+      "message": "Fraction numbers 1-20 are inferred from RAW file numbering SPEG2-SPEG21; the deposit does not state this order.",
+      "evidence": "Documented as a manifest limitation; no contradicting evidence found. Correct if raw-file metadata or the authors show another order."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[age], characteristics[sex] rows 1-20",
+      "message": "Donor demographics exist in the paper's supplemental Table S1 but were not retrieved; a pooled age range or sex composition could be recorded if the validator later accepts 'pooled' or a range.",
+      "evidence": "Manuscript Methods: 'Information about the subjects can be found in supplemental Table S1'. 'not available' is valid and not false."
+    }
+  ]
+}

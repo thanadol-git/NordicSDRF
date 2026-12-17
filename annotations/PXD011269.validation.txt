@@ -1,0 +1,36 @@
+===== nordic5_20261216_1517 round 1 (2026-12-17T09:16:08Z) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD011269.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: Strep-Tactin affinity purification in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: anti-HA immunoprecipitation in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: HEK293T in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD011269.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD011269.sdrf.tsv
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD011269.sdrf.tsv --record annotations/evidence/PXD011269/pride.json --accession PXD011269
+PXD011269: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code: 0
+
+===== round 2 (2026-12-17T09:33:37Z) — genetic modification 'transfection'; constructs in characteristics[genotype] (HA N-terminal per Methods; TwinStrep C-terminal); bait labels with tag; cell type epithelial cell (PRIDE); rebuilt =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD011269.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: anti-HA immunoprecipitation in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: HEK293T in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD011269.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD011269.sdrf.tsv
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
