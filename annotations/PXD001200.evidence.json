@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD001200.sdrf.tsv",
+  "dataset": "PXD001200",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "annotations/evidence/PXD001200/pride.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "annotations/evidence/PXD001200/files.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "annotations/evidence/PXD001200/manuscript.txt (Adachi J et al. J Proteome Res 2014;13:5461-70, PMID 25230287; abstract only)"
+    },
+    {
+      "id": "mq_atp",
+      "kind": "search-output",
+      "location": "annotations/evidence/PXD001200/130809_AAS_ATP_experimentalDesignTemplate.txt, 130809_AAS_ATP_parameters.txt (from deposited 130809_AAS_ATP_maxquant_out.tar.gz)"
+    },
+    {
+      "id": "mq_stauro",
+      "kind": "search-output",
+      "location": "annotations/evidence/PXD001200/131115_staurosporine_experimentalDesignTemplate.txt, 131115_staurosporine_parameters.txt (from deposited 131115_staurosporine_maxquant_out.tar.gz; its evidence.txt has 'Ratio H/L' and 'Labeling State' columns)"
+    },
+    {
+      "id": "mq_crizo",
+      "kind": "search-output",
+      "location": "annotations/evidence/PXD001200/140611_AAS_1crizotinib_experimentalDesignTemplate.txt and *_parameters.txt for sets 1 and 5 (deposited 140611_AAS_1crizotinib/_5crizotinib_maxquant_out.tar.gz; evidence.txt has 'Ratio H/L', 'Intensity L/H')"
+    },
+    {
+      "id": "rawhdr",
+      "kind": "raw-file",
+      "location": "HTTP range read of 131012_AAS_staurosporine_0nM01.raw: 'Q Exactive - Orbitrap MS'"
+    },
+    {
+      "id": "cellosaurus",
+      "kind": "database",
+      "location": "annotations/evidence/PXD001200/cellosaurus_CVCL_0058.txt (https://www.cellosaurus.org/CVCL_0058)"
+    },
+    {
+      "id": "ols",
+      "kind": "database",
+      "location": "https://www.ebi.ac.uk/ols4 (NCIT:C209 Adenosine Triphosphate, C1237 Staurosporine, C74061 Crizotinib; UNIMOD:1031 Biotin:Thermo-88310; MS:1001911 Q Exactive; MONDO endocervical adenocarcinoma; UBERON:0000002)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name, comment[data file], comment[technical replicate], characteristics[treatment], characteristics[compound concentration], factor value[treatment], factor value[compound concentration], characteristics[biological replicate] ATP competition rows",
+      "value": "ATPcomp_set<k>_ATP_<conc>: 3 sets x free ATP 0, 0.1, 1, 10, 100, 1000 uM; 0 uM injected twice in sets 1 and 2 (technical replicate 1/2); treatment 'Adenosine Triphosphate' at 0 uM for controls (same convention as the 0 nM inhibitor controls); biological replicate = set number within each concentration",
+      "source_ids": [
+        "mq_atp",
+        "files",
+        "paper"
+      ],
+      "evidence": "Deposited MaxQuant experimentalDesignTemplate (ATP): E1/E2/E3 x 0000_1, 0000_2, 0001, 1, 10, 100, 1000 for files 1300809_AAS<k>set_<conc>; abstract: 'we describe an ATP competition assay'. File-name concentrations are in uM; '0,1uM'/'01uM' = 0.1 uM."
+    },
+    {
+      "location": "source name, comment[data file], comment[label], characteristics[treatment], characteristics[compound concentration], factor value[treatment], factor value[compound concentration], characteristics[biological replicate] staurosporine rows",
+      "value": "stauro_E<1-3>_<dose>nM: 3 series x 0, 5, 50, 500, 5000 nM; the extra 0 nM runs of the same dates (131113 0nM01-03 = E2/E4/E5; 131114 0nM01-03 = E3/E6/E7) are technical replicates 1-3 of the series-2 / series-3 0 nM sample; SILAC light; biological replicate = series",
+      "source_ids": [
+        "mq_stauro",
+        "files",
+        "paper"
+      ],
+      "evidence": "Deposited experimentalDesignTemplate (staurosporine) maps each raw file to E1..E7_<dose> (E4-E7 are additional 0 nM runs). The staurosporine evidence.txt carries 'Ratio H/L'; PRIDE: 'spike-in SILAC quantitaion was used for selectivity profiling'; abstract: selectivity profiling of staurosporine and crizotinib. Repeat runs of one condition within a series are treated uniformly as technical replicates across all three blocks (ATP 0 uM 01/02, staurosporine 0 nM 01-03, crizotinib 01/02); the design files list every run as its own MaxQuant experiment, so this grouping is INFERRED from file names and dates."
+    },
+    {
+      "location": "source name, comment[data file], comment[label], comment[technical replicate], characteristics[treatment], characteristics[compound concentration], factor value[treatment], factor value[compound concentration], characteristics[biological replicate] crizotinib rows",
+      "value": "crizo_set<k>_<dose>nM: sets 1, 2, 5, 6 x 0, 10, 100, 1000, 10000 nM (file 1uM/10uM = 1000/10000 nM; doses normalised to nM); runs 01/02 technical replicate 1/2; SILAC light; biological replicate = set rank within each dose",
+      "source_ids": [
+        "mq_crizo",
+        "files",
+        "paper"
+      ],
+      "evidence": "Deposited experimentalDesignTemplate (crizotinib) lists each file as its own experiment '<k>crizotinib<dose><01|02>'; evidence.txt has 'Ratio H/L', 'Intensity L', 'Intensity H'. Treating 01/02 as re-injections of one sample is INFERRED from naming (see limitations). 'crizotinib' is (S)-crizotinib per PRIDE."
+    },
+    {
+      "location": "source name, comment[label], characteristics[treatment], characteristics[compound concentration], characteristics[sample role] SILAC heavy rows",
+      "value": "spikein_heavy_HeLaS3_for_<light sample> (35 sources, one per light sample, sharing its technical replicate numbers); SILAC heavy; not applicable; spike-in SILAC reference",
+      "source_ids": [
+        "pride",
+        "mq_stauro",
+        "mq_crizo"
+      ],
+      "evidence": "PRIDE: 'spike-in SILAC quantitaion was used for selectivity profiling'. In spike-in SILAC a heavy-labelled reference lysate is added to each light sample; the heavy channel of every staurosporine/crizotinib run is therefore the reference. One heavy source per light sample keeps the de-duplication coordinate unique across its injections; assigning heavy = reference (not sample) is INFERRED from the spike-in SILAC design (abstract only). Why not one shared heavy source: sdrf-tools build refuses it ('two rows for source spikein_heavy_HeLaS3_reference share biological replicate 1, technical replicate 1 and fraction 1 (files 131012_AAS_staurosporine_0nM01.raw and ..._5000nM01.raw)'), because the de-duplication coordinate (source, biological replicate, technical replicate, fraction, label) excludes assay name (format-rules). One heavy aliquot per light sample keeps that coordinate unique; each is an aliquot of the same reference material, not an independent biological sample, and all carry biological replicate 1."
+    },
+    {
+      "location": "characteristics[sample role] sample rows",
+      "value": "ATP competition sample / inhibitor-treated sample",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "Free-text role column distinguishing the ATP-competition label-free samples, the inhibitor-treated SILAC light samples and the heavy spike-in reference."
+    },
+    {
+      "location": "characteristics[organism], characteristics[organism part], characteristics[disease], characteristics[age], characteristics[sex], characteristics[ancestry category], characteristics[cell line], characteristics[cellosaurus accession], characteristics[cellosaurus name], characteristics[cell type] all rows",
+      "value": "Homo sapiens; uterine cervix; endocervical adenocarcinoma; 30Y6M; female; African American; HeLa S3; CVCL_0058; HeLa S3; not available",
+      "source_ids": [
+        "pride",
+        "cellosaurus",
+        "ols"
+      ],
+      "evidence": "PRIDE: 'Hela-S3 lysate'. Cellosaurus CVCL_0058 HeLa S3 (child of HeLa): OX Homo sapiens; derived from uterine cervix (UBERON_0000002); DI NCIt C27677 HPV-related endocervical adenocarcinoma; SX Female; AG 30Y6M; Population African American; no cell type given."
+    },
+    {
+      "location": "characteristics[enrichment process] all rows",
+      "value": "desthiobiotin-ATP probe labelled peptide enrichment",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE: 'Hela-S3 lysate was labeled by ATP probe with competitor. After tryptic digestion, labeled peptides were enriched'; abstract: acyl-ATP probe enrichment; desthiobiotin tag (+196.1212 Da). Free text: no PRIDE/EFO term for acyl-ATP probe enrichment."
+    },
+    {
+      "location": "comment[modification parameters], comment[cleavage agent details], comment[fragment mass tolerance], comment[precursor mass tolerance] all rows",
+      "value": "Carbamidomethyl C fixed; Biotin:Thermo-88310 (UNIMOD:1031, desthiobiotin +196.1212) on K variable; Oxidation M variable; Trypsin; 20 ppm; not available",
+      "source_ids": [
+        "mq_atp",
+        "mq_stauro",
+        "mq_crizo",
+        "pride",
+        "ols"
+      ],
+      "evidence": "parameters.txt (MaxQuant 1.3.0.5): 'Fixed modifications Carbamidomethyl (C)', 'MS/MS tol. (FTMS) 20 ppm', 'Modifications included in protein quantification Oxidation (M);DesBiotin(K)'; a 'DesBiotin(K)Sites.txt' table is deposited, which MaxQuant writes only for variable modifications (PRIDE calls desthiobiotin 'static'; the search output wins). PRIDE: 'Desthiobiotin modification of lysine (+196.1212 Da, C(10) H(16) N(2) O(2))'; UNIMOD:1031 Biotin:Thermo-88310 is the desthiobiotin acyl-ATP probe tag with this composition. Precursor tolerance is not in parameters.txt."
+    },
+    {
+      "location": "comment[instrument], comment[proteomics data acquisition method], comment[dissociation method], comment[fraction identifier] all rows",
+      "value": "Q Exactive; DDA; HCD (beam-type CID); 1",
+      "source_ids": [
+        "pride",
+        "rawhdr"
+      ],
+      "evidence": "PRIDE instrument Q Exactive; RAW header 'Q Exactive - Orbitrap MS'; Q Exactive DDA fragments by HCD; one unfractionated injection per run ('analysed by LC-MS/MS')."
+    },
+    {
+      "location": "comment[label] ATP competition rows",
+      "value": "label free sample",
+      "source_ids": [
+        "pride",
+        "mq_atp"
+      ],
+      "evidence": "PRIDE: 'Label-free quantitation was used for ATPome analysis'; ATP parameters.txt 'Label-free protein quantification True'."
+    },
+    {
+      "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool] all rows",
+      "value": "v2.0.0; ms-proteomics, human, cell-lines v1.1.0; manual curation",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Annotator metadata (sdrf-annotate Step 8)."
+    }
+  ],
+  "limitations": [
+    "Paper full text is not open access (abstract only); design comes from the deposited MaxQuant experimentalDesignTemplate files and file names.",
+    "Crizotinib runs 01/02 are treated as technical replicate injections of one sample; they could be duplicate samples. Staurosporine E4-E7 (extra 0 nM runs) are grouped as technical replicates of the series-2/3 0 nM samples.",
+    "Which SILAC channel is the spike-in reference (heavy) and the heavy amino-acid labels (e.g. Lys8/Arg10) are not deposited; heavy = reference is inferred from the spike-in SILAC design; SILAC label modifications are not listed in comment[modification parameters].",
+    "sdrf-tools check flags UNIMOD:1031 as hallucinated (its online lookup misses Unimod accessions \u2014 same false positive as UNIMOD:39/41/43 in earlier batches).",
+    "sdrf-tools reconcile raises 'labelled_annotated_as_label_free': a false positive for this mixed design (label-free ATP competition + spike-in SILAC selectivity profiling).",
+    "HeLa S3 has no CLO/BTO/EFO term (validator warning); Cellosaurus name/accession are given.",
+    "The spike-in reference is one material but appears under 35 source names (one per light sample) because a single shared source would violate the de-duplication coordinate; sources are aliquots, not independent samples."
+  ]
+}

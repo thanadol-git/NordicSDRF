@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000657.sdrf.tsv",
+  "artifact_sha256": "01181765aeb21f7590113d10264a5908808366b0eb109ca1bdbbdcec89671e8c",
+  "verdict": "PASS",
+  "summary": "Independent review of PXD000657 (CSF-PR Part 7, MARS-depleted plasma pool of 20 neurologically healthy donors, 67 MM(RP-AX) fractions) found no blocker or important issues; every value traces to the PRIDE record or the MCP 2014 Methods, all 67 RAW files map 1:1 to fractions, and official validation passes for ms-proteomics + human. Three minor improvements noted.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh caller-dispatched reviewer subagent; no producer transcript or self-assessment used; inputs limited to the SDRF, evidence manifest, local evidence under annotations/evidence/PXD000657/, validation log, spec and OLS"
+  },
+  "evidence_manifest": "annotations/PXD000657.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived from templates.yaml and the declared comment[sdrf template] columns: ms-proteomics 1.1.0 + human 1.1.0 (inheriting sample-metadata 1.0.0 and base 1.1.0). All required columns present (source name, assay name, technology type, technical replicate, data file, organism, organism part, biological replicate, disease, age, sex, acquisition method, instrument, cleavage agent, label, fraction identifier). 68 lines, 34 columns on every row, 67 unique assay names, no duplicate rows. 'pooled' for age/sex tested on a scratch copy and rejected by the validator, so 'not available' is the valid choice there."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4 resolved and non-obsolete: MS:1003096 Orbitrap Velos Pro, PRIDE:0000565 High-performance liquid chromatography (child of PRIDE:0000550, accepted by validator without warning), PRIDE:0000627 Data-dependent acquisition, MS:1000133 collision-induced dissociation, MS:1001251 Trypsin; UNIMOD:4 Carbamidomethyl (C, fixed) and UNIMOD:35 Oxidation (M, variable). sdrf-tools check: 9 terms checked, 9 verified, 0 label mismatches, CLEAN. Fractionation column is restricted to PRIDE children of PRIDE:0000550, so MS:1003586 mixed mode chromatography is not an allowed alternative."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "pride.json and files.json both carry accession PXD000657; manuscript.txt is PMC4223498 (Guldbrandsen 2014, PMID 25038066 cited by PRIDE). PRIDE description: 40 uL plasma from a pool of 20 neurologically healthy donors, MARS Hu-14, depleted fraction, in-solution trypsin, 67 MM(RP-AX) fractions, Orbitrap Velos Pro. Paper: plasma pool from 20 of 21 SAS patients (K2 EDTA); LTQ Orbitrap Velos Pro; DDA, CID NCE 35%; survey scan m/z 300-2000; Carbamidomethyl C fixed, Oxidation M variable for all non-glyco datasets; precursor 10 ppm, fragment 0.7 Da. PRIDE instrument field (LTQ Orbitrap, MS:1000449) is coarser than the description and paper; the SDRF correctly uses the specific model. sdrf-tools reconcile: every annotated value agrees with the deposit record."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json lists 67 RAW files HG_1.raw..HG_67.raw plus 3 PRIDE-converted non-raw files (mgf/mztab/xml), correctly excluded. SDRF comment[data file] is exactly the 67 RAW files, each once; for every row data file = assay name + '.raw' and comment[fraction identifier] = the HG_ index (1..67), matching the 67 fractions in the PRIDE description."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Single biological sample (one pooled, depleted plasma digest) -> one source name shared by all 67 fractions; biological replicate/individual/pooled sample = pooled; technical replicate 1 (one injection per fraction). Discovery mapping dataset with no comparison groups, so absence of factor value columns is correct (score's design penalty is not a defect). Bound fraction is not in this deposit, and depletion = 'depletion' matches the depleted fraction."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value asserts more than its source: developmental stage withdrawn to 'not available' (adult not stated), age/sex/ancestry 'not available' (Table S1 not in evidence), cell type 'not applicable' for acellular plasma, disease 'normal' for donors the paper describes as neurologically healthy, generic HPLC parent term rather than an unsupported specific term. Reduction/alkylation columns are optional and omitted because the plasma in-solution protocol (Supplementary File 1B) is not in evidence; the only DTT/IAA text in the paper is for the SDS-PAGE CSF arm. Specimen identity (blood plasma, pooled, depleted) is retained."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run by reviewer on the frozen artifact: parse_sdrf validate-sdrf -t ms-proteomics -t human -> 'Everything seems to be fine. Well done.' exit 0; sdrf-tools structure -> OK exit 0; sdrf-tools check -> CLEAN exit 0; sdrf-tools score -> 95/100 exit 0 (only design note: no factor value columns); sdrf-tools reconcile --record pride.json -> all values agree exit 0; sdrf-tools schema-check evidence manifest -> valid exit 0."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "file (comment[reduction reagent], comment[alkylation reagent] absent)",
+      "message": "Reduction/alkylation reagents are not annotated for the in-solution digest.",
+      "evidence": "Paper defers the in-solution protocol to Supplementary File 1B (not retrieved); PRIDE identified PTMs include MOD:01090 iodoacetamide derivatized residue and carbamidomethyl C is a fixed search mod, consistent with IAA but not direct protocol evidence. Correction criterion: add both columns only if Supplementary File 1B is retrieved and names the reagents."
+    },
+    {
+      "severity": "minor",
+      "category": "specificity",
+      "location": "comment[fractionation method] rows 1-67",
+      "message": "Mixed-mode reversed-phase/anion-exchange fractionation is recorded with the generic PRIDE HPLC parent term.",
+      "evidence": "Template restricts values to PRIDE children of PRIDE:0000550 and no PRIDE term covers mixed-mode RP-AX (MS:1003586 mixed mode chromatography exists but is outside the allowed ontology). Acceptable; revisit if PRIDE adds a mixed-mode term."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "characteristics[age], characteristics[sex], characteristics[ancestry category] rows 1-67",
+      "message": "Donor-pool demographics are 'not available' although the paper's supplemental Table S1 describes the subjects.",
+      "evidence": "Paper Methods: 'Information about the subjects can be found in supplemental Table S1'; Table S1 is not in the evidence set. Correction criterion: if Table S1 is retrieved, an age range (e.g. NNY-NNY) for the 20 plasma donors could replace 'not available'; the validator rejects 'pooled' for age/sex."
+    }
+  ]
+}

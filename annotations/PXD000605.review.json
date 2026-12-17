@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000605.sdrf.tsv",
+  "artifact_sha256": "603af1551e970c32bf04d85dd996aed84d9930a16514422771c23722e41cf277",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. The producer rewrote the SDRF mid-review, from sha256 751e97c4... to 603af155... (round 3). That first review was discarded and every check was re-run on the frozen new hash. The only content change is the fix of the comment[fractionation method] NT label to the exact PRIDE:0000565 label. The channel map matches paper Table 1, all 146 deposited RAW files map with correct fraction indices, and all technical values match the paper's Methods.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent dispatched by the caller with only the original request, SDRF, evidence manifest, evidence directory and validation log. No producer transcript or reasoning was read. Paper and PRIDE file list were re-fetched independently into a fresh accession-scoped scratch directory. The review was restarted on the frozen hash 603af155... after the producer modified the artifact during the first pass."
+  },
+  "evidence_manifest": "annotations/PXD000605.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates ms-proteomics v1.1.0 + human v1.1.0 (from templates.yaml; a human plasma DDA iTRAQ study, so no cell-lines/dia/clinical layer is required). parse_sdrf validate-sdrf -t ms-proteomics -t human exited 0 with one free-text treatment warning only. sdrf-tools structure: OK. 584 rows = 146 runs x 4 channels; no duplicate rows. Labels iTRAQ114-117 follow the ms-proteomics template form. Collision energy, ms1 scan range and modification syntax follow the TERMS.tsv patterns. Reserved words are used correctly. 39 columns, 584 rows, none ragged."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Verified in OLS4: MS:1003096 Orbitrap Velos Pro, MS:1000422 beam-type CID, PRIDE:0000627 DDA, MS:1001251 Trypsin, UBERON:0001969 blood plasma, EFO:0001272 adult, and PRIDE:0000565 'High-performance liquid chromatography' (exact label match now, a child of PRIDE:0000550 and not obsolete; no mixed-mode RP-AX child exists, so the parent HPLC term is justified). UNIMOD:39 'Methylthio' (+45.987721) was verified directly on unimod.org; sdrf-tools check's 'hallucinated' flag is a false positive from its OLS UNIMOD lookup. UNIMOD:214 iTRAQ4plex and UNIMOD:35 Oxidation were verified by the checker. 'remote ischemic preconditioning' has no NCIT/EFO term; free text is allowed (minor)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-fetched PMC4198105 via NCBI efetch (title matches Helgeland et al. 2014). Table 1 channel map matches the SDRF exactly for all 3 experiments. The paper confirms six healthy adult male donors (ages as cohort mean only, so age 'not available' is correct), MARS Hu-14 depletion, LTQ-Orbitrap Velos Pro, DDA, HCD at 40% NCE, m/z 300-2000, trypsin, 10 ppm / 0.6 Da, methylthio-Cys and iTRAQ K/N-term fixed, and Met oxidation and iTRAQ-Y variable. The PRIDE record agrees; reconcile exited 0."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Live PRIDE v3 files/all (projectAccessions = PXD000605): 146 RAW files. The SDRF references exactly these 146 files, each in 4 label rows, with none missing and none invented. The fraction identifier equals the file-name index for every row (EH_Exp1_41_3.raw is fraction 41). Exp1/2/3 have 49/49/48 files against the 50 fractions the paper states (recorded as a limitation)."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "12 source names = 6 donors x {baseline, RIPC}. Each run carries exactly the 4 Table 1 samples for its experiment. Biological replicate = donor number (1-6), shared between that donor's paired conditions; characteristics[individual] encodes the pairing. factor value[treatment] (control vs remote ischemic preconditioning) mirrors characteristics[treatment] and is balanced 6/6 across channels. Technical replicate 1 throughout. No comparison is hidden in source names."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value asserts more than the sources support. Age and ancestry are 'not available' rather than inferred from the cohort mean. Reduction and alkylation reagent columns are omitted because the paper names only 'chemicals provided (AB Sciex)'. 'not pooled' is defensible because each RIPC sample pools time points from a single donor only, which the spec's 'multiple biological sources' definition excludes. Cell type 'not applicable' fits cell-free plasma. Manifest coverage: all 25 valued columns are covered."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "On sha256 603af155...: parse_sdrf validate-sdrf -t ms-proteomics -t human, exit 0 with only the treatment free-text warning. sdrf-tools structure: exit 0. sdrf-tools score: 100/100. sdrf-tools reconcile against pride.json: exit 0. Manifest schema-check: valid. manifest-coverage: 25/25 columns. sdrf-tools check (online): exit 1, whose sole remaining item is the UNIMOD:39 Methylthio false positive, refuted against unimod.org (0 label mismatches)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "process",
+      "location": "file",
+      "message": "The producer modified the SDRF and manifest while the independent review was in progress.",
+      "evidence": "The SDRF changed from sha256 751e97c4... to 603af155... at 10:04:49 (validation log round 3). This review was restarted on the new hash. Round 3 also ran 'sdrf-tools check --offline', which skips the online label checks that caught the PRIDE:0000565 mismatch; future rounds should run the online check."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[treatment] and factor value[treatment], RIPC rows",
+      "message": "'remote ischemic preconditioning' is free text with no NCIT/EFO term.",
+      "evidence": "OLS search finds only MeSH D019194, SNOMED 816078002 and OMIT:0019270 'Ischemic Preconditioning'. Acceptable as free text; the validator warning is expected."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "file (fractions)",
+      "message": "Deposited fraction counts (49/49/48) are lower than the 50 per experiment stated in the paper.",
+      "evidence": "Paper: 'Fifty fractions ... from each sample were analyzed'. The SDRF correctly annotates only the deposited files, and the manifest already lists this as a limitation. No change needed."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "comment[modification parameters] NT=Methylthio;AC=UNIMOD:39",
+      "message": "The sdrf-tools check 'hallucinated' flag for UNIMOD:39 is a false positive.",
+      "evidence": "unimod.org modifications_view editid1=39 shows Methylthio with monoisotopic mass 45.987721, matching the paper. No SDRF change needed; the checker's UNIMOD lookup may need a fix."
+    }
+  ]
+}
