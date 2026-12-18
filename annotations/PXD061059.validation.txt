@@ -52,3 +52,106 @@ WARNING: "No sample number identifier" occurred 30 times.
 SUCCESS (WARNINGS=3): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/finland-next-batch-abbd49/annotations/PXD061059.sdrf.tsv
 exit code: 0
 
+
+===== nordic5_20261217_2258 round 1 pre-review (sdrf version v2.0.0; triplicate pulldowns from one donor lysate recoded as technical replicates 1-3, biological replicate 1; manifest pooled/lysate-3 claims restated) (2026-12-17T22:11:10Z) sha256=fe2c840f21111963 =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD061059.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD061059.sdrf.tsv
+1 structural problem(s):
+  technical-replicate-not-contiguous [comment[technical replicate]]: 10 sample(s) number technical replicates with a gap or not from 1 ('testis_lysate1_NXT2_pulldown_2' has [2]; 'testis_lysate1_NXT2_pulldown_3' has [3]; 'testis_lysate1_NXF3_pulldown_2' has [2]; ...); within one sample they run 1..n
+exit code: 1
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD061059.sdrf.tsv
+Hallucination Report: annotations/PXD061059.sdrf.tsv
+  Terms checked:     8
+  Verified:          8
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD061059.sdrf.tsv --record annotations/evidence/PXD061059/pride.json --accession PXD061059
+PXD061059: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5-review-589473/annotations/PXD061059.sdrf.tsv -t2   (cwd /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF--claude-worktrees-nordic5-review-589473/f1ef9a9b-c6b6-43ef-92e9-021fe487ad58/scratchpad/openms/PXD061059)
+Files per condition: dict_values([3, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 15 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 15 times.
+WARNING: "No sample number identifier" occurred 30 times.
+SUCCESS (WARNINGS=3): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5-review-589473/annotations/PXD061059.sdrf.tsv
+exit code: 0
+experimental_design.tsv
+openms.tsv
+
+===== nordic5_20261217_2258 round 1b: one source name per bait on lysate 1 so technical replicates 1-3 run within a sample (2026-12-17T22:12:29Z) sha256=e6b65d596fe53ce2 =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD061059.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD061059.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD061059.sdrf.tsv
+Hallucination Report: annotations/PXD061059.sdrf.tsv
+  Terms checked:     8
+  Verified:          8
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD061059.sdrf.tsv --record annotations/evidence/PXD061059/pride.json --accession PXD061059
+PXD061059: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5-review-589473/annotations/PXD061059.sdrf.tsv -t2   (cwd /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF--claude-worktrees-nordic5-review-589473/f1ef9a9b-c6b6-43ef-92e9-021fe487ad58/scratchpad/openms/PXD061059)
+Files per condition: dict_values([3, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 15 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 15 times.
+WARNING: "No sample number identifier" occurred 30 times.
+SUCCESS (WARNINGS=3): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5-review-589473/annotations/PXD061059.sdrf.tsv
+exit code: 0
+experimental_design.tsv
+openms.tsv
+
+===== nordic5_20261217_2258 round 2: review r1 fixes (characteristics[treatment] hormone therapy; comment[collision energy] 28% NCE from RAW header; stale build tables samples/technical.tsv removed) (2026-12-17T22:24:08Z) sha256=3ca64262173cc611 =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD061059.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD061059.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD061059.sdrf.tsv
+Hallucination Report: annotations/PXD061059.sdrf.tsv
+  Terms checked:     8
+  Verified:          8
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD061059.sdrf.tsv --record annotations/evidence/PXD061059/pride.json --accession PXD061059
+PXD061059: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5-review-589473/annotations/PXD061059.sdrf.tsv -t2   (cwd /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF--claude-worktrees-nordic5-review-589473/f1ef9a9b-c6b6-43ef-92e9-021fe487ad58/scratchpad/openms/PXD061059)
+Files per condition: dict_values([3, 3, 3, 3, 3])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 15 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 15 times.
+WARNING: "No sample number identifier" occurred 30 times.
+SUCCESS (WARNINGS=3): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5-review-589473/annotations/PXD061059.sdrf.tsv
+exit code: 0
+experimental_design.tsv
+openms.tsv

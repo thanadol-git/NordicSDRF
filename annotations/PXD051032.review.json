@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD051032.sdrf.tsv",
+  "artifact_sha256": "2d74577d94446c4079b23efc6624cba3ccac29e8f1599c437324799ad28b3593",
+  "verdict": "PASS",
+  "summary": "Independent review of 54-run label-free diaPASEF SDRF (18 mice x cortex/hippocampal formation/cerebellum, Aldh5a1 KO vs WT). All three templates validate, all 54 deposited .d.7z runs are mapped once, and the per-mouse genotype map is an evidence-based inference: re-extracting Q8BWF0 PG.Quantity from the re-downloaded ALDH5A1_Report.xls reproduces a clean split (KO mice 02,03,06,09,10,12,15,17 Filtered or <=405 in every region; WT mice 01,04,05,07,08,11,13,14,16,18 >=1003 in every region; >=6x gap within each region), consistent across three independently processed tissues per mouse and matching the protocol's '8 KO and 10 wild-type'. The inference is disclosed per row in comment[genotype source]. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh independent hook agent in a separate worktree; no producer transcript; producer report.md not relied on; all key evidence re-fetched from PRIDE/Europe PMC into a PXD051032-scoped scratch dir"
+  },
+  "evidence_manifest": "annotations/PXD051032.evidence.json",
+  "confidence": 0.9,
+  "coverage": {
+    "deposited_runs": 54,
+    "annotated_runs": 54,
+    "matched_runs": 54,
+    "fraction": 1.0,
+    "missing": [],
+    "invented": []
+  },
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf run separately with -t ms-proteomics, -t vertebrates, -t dia-acquisition: each 'Everything seems to be fine', exit 0. sdrf-tools structure: OK. Templates independently derived: mouse tissue -> vertebrates; DIA -> dia-acquisition extends ms-proteomics; no cell-line/clinical layer applies. Required vertebrates columns (disease, developmental stage) present; 54 unique source names/assay names/data files, no duplicate rows."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 17/17 terms verified, CLEAN. OLS re-checked: UBERON:0002421 hippocampal formation (protocol 'hippocampi'; 'hippocampus' exact-matches several UBERON terms, gross dissection fits hippocampal formation), MONDO:0010083 succinic semialdehyde dehydrogenase deficiency, PRIDE:0000609 TCEP and PRIDE:0000600 chloroacetamide (not obsolete). MS:1003005 timsTOF Pro matches PRIDE instrument record."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE v3 record (re-read): 8 KO + 10 WT mice; cortex, hippocampi, cerebellum dissected; lysis with 40 mM CAA/10 mM TCEP; Trypsin + LysC; 200 ng single injection; diaPASEF on timsTOF Pro; Spectronaut 15.7 default settings. Paper (Glia 2024, PMID 38899762) is subscription-only in Europe PMC, no preprint found; abstract confirms ALDH5A1 KO model of SSADH deficiency. Genotype per mouse re-derived from re-downloaded ALDH5A1_Report.xls (23,880,322 bytes, matches PRIDE fileSizeBytes; single Q8BWF0 protein group); all 54 values match the producer extract."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE files/all (projectAccessions = PXD051032): 57 files = 54 RAW .d.7z + ALDH5A1_Report.xls (SEARCH) + 2 FASTA. Sorted comment[file container] set equals the 54 RAW names exactly; comment[data file] = container minus .7z; no missing, duplicate or invented runs."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "18 individuals x 3 organism parts = 54 runs; each mouse number carries the same genotype in all 3 regions (also borne out by consistent ALDH5A1 signal); KO biological replicate 1-8, WT 1-10, identical for one mouse across regions; technical replicate 1, fraction 1, label free throughout. Both study factors (genotype, organism part) encoded as characteristics + factor value columns; disease co-varies with genotype by design."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every value traced to PRIDE protocol, deposited report or abstract. Genotype is inferred, not invented: the map is reproducible from a deposited file, the split is unambiguous, the group sizes match the authors' stated n, and the inference is disclosed in comment[genotype source]. Sex, age, strain, developmental stage are 'not available' (not reported in any reachable source) rather than guessed. Modifications rely on 'Spectronaut default settings' (Carbamidomethyl C fixed; Oxidation M, Acetyl protein N-term variable) consistent with CAA alkylation. No material specimen information omitted."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run by reviewer on sha 2d74577d...: validate-sdrf ms-proteomics/vertebrates/dia-acquisition exit 0 each; structure OK; check CLEAN 17/17; score 88/100 (completeness: recommended precursor/fragment mass tolerance absent). Validation log last round (nordic5_20261217_2258 round 2) is bound to sha256 prefix 2d74577d94446c40, matching the artifact."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "comment[precursor mass tolerance], comment[fragment mass tolerance], comment[scan window lower limit], comment[scan window upper limit], comment[isolation window width] (absent, all rows)",
+      "message": "Recommended columns omitted; no corrected value is supported by evidence (Spectronaut 15.7 default dynamic tolerances; diaPASEF windows variable and m/z range not reported). Leave absent unless the .d method file is read.",
+      "evidence": "PRIDE protocol states 'default settings' and only the mobility range 1.6-0.6 Vs/cm2; score flags missing tolerance columns."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/evidence/PXD051032/aldh5a1_Q8BWF0_PG.Quantity.tsv, line for mouse 11 Ceb",
+      "message": "Evidence extract carries a stray '[50]  ' prefix in the data-file field for mouse 11 Ceb. It is copied verbatim from the deposited header, so it is not an error, but it no longer matches the SDRF file name exactly; optionally strip it or add a note. The value 3006,40405273438 is correct.",
+      "evidence": "Deposited ALDH5A1_Report.xls header reads '[47] [50]  20220218_..._Ceb11_D11_1_5613.d.PG.Quantity'; re-extracted value 3006,40405273438."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "comment[reduction reagent], rows 1-54",
+      "message": "Label case differs from OLS: 'tris(2-carboxyethyl)phosphine (TCEP)' vs OLS 'Tris(2-carboxyethyl)phosphine (TCEP)'. Optional correction: NT=Tris(2-carboxyethyl)phosphine (TCEP);AC=PRIDE:0000609.",
+      "evidence": "OLS4 pride ontology PRIDE:0000609 label; sdrf-tools check accepts the current value."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[developmental stage], characteristics[age], characteristics[sex], characteristics[strain or breed], rows 1-54",
+      "message": "'not available' is correct for the reachable sources; if the Glia full text becomes accessible, its Methods likely state age/sex/background (Aldh5a1-/- mice are juvenile at sacrifice) and should replace these values.",
+      "evidence": "Europe PMC: PMID 38899762, no PMCID, subscription-only; PRIDE protocol gives no age/sex/strain."
+    }
+  ]
+}

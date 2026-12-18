@@ -1,86 +1,74 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD061059.sdrf.tsv",
-  "artifact_sha256": "d0629c0862f92310aba6e619b38283ac31fa03e14b48b97ba6ee575a3cc3437d",
+  "artifact_sha256": "3ca64262173cc6113a1283e0c36993d3bb5a1f1982fa94c8261cc5996ce3a691",
   "verdict": "PASS",
-  "summary": "Independent review of the 15-row IP-MS SDRF (NXT2/NXF3/NXT1 pulldowns plus rabbit/mouse IgG isotype controls from human adult testis lysate 1, Orbitrap Fusion Lumos DDA) found no blocking or important issues. Only minor findings remain: trypsin is inferred from a sibling deposit, FAIMS settings and cell type are not captured, and the evidence manifest carries stale pooled-sample wording.",
+  "summary": "Independent review of the 15-run NXT2/NXF3/NXT1 IP-MS SDRF (testis lysate 1, one donor, Orbitrap Fusion Lumos) found no blocker or important issues. All 15 deposited RAW files are mapped; instrument, HCD 28% NCE, MS1 350-1750 m/z and DDA confirmed from a RAW header and the PRIDE protocol; design (5 bait/control sources x 3 technical pulldowns, biological replicate 1) is consistent with the paper and Supplementary Data 1/6/9. Three minor provenance/completeness points remain.",
   "reviewer_context": {
     "independent": true,
-    "context": "Fresh-context reviewer subagent launched from the instruction file scratchpad/tools/rp_PXD061059.txt; no producer transcript, reasoning or verdict was read; only PXD061059-scoped files, PRIDE API, OLS4 and the spec were used."
+    "context": "fresh reviewer subagent dispatched by the caller with only the task, SDRF, manifest, validation log and evidence paths; no producer transcript read; all key claims re-derived from PRIDE API, a fresh RAW header range-read and a fresh .msf download"
   },
   "evidence_manifest": "annotations/PXD061059.evidence.json",
+  "confidence": 0.85,
+  "coverage": {
+    "deposited_runs": 15,
+    "annotated_runs": 15,
+    "matched_runs": 15,
+    "fraction": 1.0,
+    "missing": [],
+    "invented": []
+  },
   "checks": {
     "spec_compliance": {
       "status": "pass",
-      "evidence": "Active templates derived independently: ms-proteomics 1.1.0 (technology layer) + human 1.1.0 (sample layer), both declared in comment[sdrf template] with VV=v1.1.0, matching the request. All required columns present; 31 columns, 15 rows, unique source/assay names, no duplicate rows; ms1 scan range uses {n}m/z-{n}m/z syntax; reserved words ('not available', 'not pooled') are permitted for their columns per TERMS.tsv. characteristics[bait]/factor value[bait] is a user-defined column (not in TERMS.tsv), accepted by the validator."
+      "evidence": "Active templates derived independently: ms-proteomics v1.1.0 (technology) + human v1.1.0 (sample); no AP-MS/affinity template applies (affinity-proteomics is Olink/SomaScan). parse_sdrf validate-sdrf with -t ms-proteomics, -t human and declared templates: 'Everything seems to be fine'. 15 rows x 33 columns, no duplicate assay names or data files, required columns present; cleavage agent uses a real term (TERMS.tsv disallows 'not available')."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "Resolved in OLS4 (exact obo_id): PRIDE:0000599 Iodoacetamide (IAA), PRIDE:0000627 Data-dependent acquisition, MS:1002732 Orbitrap Fusion Lumos, MS:1001251 Trypsin, MS:1000422 beam-type CID (HCD synonym, conventional SDRF NT), EFO:0001272 adult, PATO:0000461 normal, PATO:0000384 male; none obsolete. testis is UBERON/BTO (PRIDE BTO:0001363). 'immunoprecipitation' exists in OBI/CHMO but not under EFO:0009090 (warning-level only; descendants of EFO:0009090 contain no IP term). sdrf-tools check: 8/8 verified, 0 hallucinated, 0 label mismatches."
+      "evidence": "OLS4: PRIDE:0000599 Iodoacetamide (IAA), PRIDE:0000627 Data-dependent acquisition, MS:1001251 Trypsin, MS:1002732 Orbitrap Fusion Lumos, MS:1000422 (HCD synonym), none obsolete; 'hormone therapy' = NCIT:C15445, 'immunoprecipitation' = CHMO:0001691/OBI:0000690 (outside EFO:0009090 parent, warning-level only), 'adult' = EFO:0001272, testis, male, normal resolve. sdrf-tools check: 8/8 verified, CLEAN."
     },
     "source_evidence": {
       "status": "pass",
-      "evidence": "PRIDE record (organism Homo sapiens, organism part testis, instrument Orbitrap Fusion Lumos with FAIMS, DDA, MS1 m/z 350-1750, HCD, identifiedPTMs MOD:00397 iodoacetamide derivatized residue) supports technical columns. Paper (PMC12234887) Methods/Results: NXF3 (lysate 1, N=3), NXT1 (lysate 1, N=3), NXT2 (lysate 1, N=3), three IgG controls from lysate 1; lysate 1 from an adult donor with full spermatogenesis. Supplementary Data 1 (NXT2_1-3 + Rb_IgG_1-3, 'testis lysate 1'), Data 6 (NXF3_1-3 + identical Rb_IgG_1-3 abundances, 'lysate 1') and Data 9 (mc_IgG_1-3 + NXT1_1-3, 'testis lysate 1') match the RAW names exactly. Sibling PXD052904 (same paper, linked in otherOmicsLinks) holds 231208_* QE HF runs, so lysate-1 Lumos runs are correctly placed here. Trypsin is inferred (see minor finding)."
+      "evidence": "PRIDE v3 record: Orbitrap Fusion Lumos with FAIMS, DDA, MS1 m/z 350-1750, HCD, Mascot/PD3.1, identifiedPTMs MOD:00397 (iodoacetamide derivatized residue), organism part testis. Fresh range-read of 250206_mc_IgG_1.raw: 'Orbitrap Fusion Lumos', method Basic_60min_HCDOT_FAIMS_CV50andCV70.meth, Scan Range 350-1750, Activation HCD, HCD CE 28 Normalized. Paper (PMC12234887) Methods: NXT2, NXF3, NXT1 three replicates each from testis lysate 1 plus three isotype IgG controls; tissue from pooled OA men and two transgender persons with full spermatogenesis under hormonal treatment; Results: lysate 1 from 'an adult donor with full spermatogenesis' (so lysate 1 = one transgender donor; lysate 3 = OA pool). Supplementary Data 1 (NXT2_1-3, Rb_IgG_1-3), 6 (NXF3_1-3 vs the same Rb_IgG_1-3 values) and 9 (mc_IgG_1-3, NXT1_1-3) match RAW names. Trypsin is inferred (minor finding 1)."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "Live PRIDE file list (projectAccessions all PXD061059) has 45 files: 15 RAW, 15 MGF (PEAK), 15 MSF (SEARCH). All 15 RAW names appear exactly once in comment[data file]; no missing, duplicated, invented or non-RAW entries."
+      "evidence": "PRIDE files/all (projectAccessions = {PXD061059}): 45 files = 15 RAW + 15 .msf (SEARCH) + 15 .mgf (PEAK). All 15 RAW names match comment[data file] 1:1, no extras, no non-raw files. Paper's lysate 2 (N=2+2 IgG) and lysate 3 (OA pool) NXT2 runs on Q Exactive HF are not in this deposit, so their absence is a justified scope, not an omission."
     },
     "design_consistency": {
       "status": "pass",
-      "evidence": "5 bait conditions x 3 pulldowns = 15 rows (convert-openms: 5 conditions, 3 files each). Biological replicate 1-3 within each bait = independent pulldowns from the same lysate (paper: 'independent replicates'); individual donor1 constant, consistent with single lysate 1; technical replicate 1 and fraction 1 everywhere (one RAW per pulldown, no fractionation); label free sample consistent with PD label-free abundance. Rabbit IgG controls shared by NXT2 and NXF3 experiments (identical abundances in Supp Data 1 and 6), mouse IgG for NXT1 (monoclonal), matching bait antibody species."
+      "evidence": "5 source names (NXT2, NXF3, NXT1, rabbit IgG, mouse IgG pulldowns of lysate 1) x 3 pulldowns = 15 runs; convert-openms 'Files per condition: 3,3,3,3,3'. All runs share individual donor1 and biological replicate 1; the three pulldowns per bait come from one lysate of one donor, so technical replicate 1-3 is correct even though the paper calls them 'independent replicates' (limitation recorded). factor value[bait] mirrors characteristics[bait]; the bait/control comparison is explicit, not hidden in source names. Shared Rb_IgG controls for NXT2 and NXF3 verified via identical abundance columns in Supp Data 1 and 6. Label free, fraction 1 (one RAW per pulldown)."
     },
     "omission_safety": {
       "status": "pass",
-      "evidence": "Every value traced: age/ancestry correctly 'not available' (not reported); modification parameters 'not available' (no search settings deposited); no tolerances invented; reduction reagent omitted rather than guessed. Only inference is comment[cleavage agent details]=Trypsin (required column, 'not available' disallowed), disclosed in the manifest limitations with a same-facility protocol citation; flagged as minor. Lysate 2 / pooled OA lysate 3 correctly excluded (they belong to PXD052904)."
+      "evidence": "Every value traced: organism/part/stage/sex/treatment/disease to paper Methods+Results; acquisition values to PRIDE protocol and RAW header; alkylation to PRIDE identifiedPTMs; modification parameters correctly 'not available' (fresh .msf 250206_NXT2_1.msf contains only SpectrumFiles/SpectrumSelector/SpectrumExport nodes, no search node). Unsupported-specificity probes: 'mouse IgG isotype control' is backed by the RAW header's original acquisition path E:\\Data\\PH\\250206_mIgG_1.raw plus the paper's NXT1 monoclonal antibody (not cited in the manifest, minor 2); trypsin is inferred and declared as such (minor 1). No documented sample identity (tissue, enrichment, donor treatment) was dropped; FAIMS has no column and is recorded as a limitation."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "Reviewer reran: parse_sdrf validate-sdrf -s annotations/PXD061059.sdrf.tsv -t ms-proteomics -t human -> 'Everything seems to be fine. Well done.' exit 0; sdrf-tools structure -> OK exit 0; sdrf-tools check -> CLEAN exit 0; sdrf-tools score -> 96/100 (missing recommended precursor/fragment tolerance and cell type); sdrf-tools schema-check evidence manifest -> valid."
+      "evidence": "Re-run by reviewer on hash 3ca64262...: parse_sdrf validate-sdrf (ms-proteomics, human, declared) all 'Everything seems to be fine'; sdrf-tools structure 'Structure OK' exit 0; sdrf-tools check CLEAN exit 0; sdrf-tools score 96/100 exit 0. Validation log round nordic5_20261217_2258 (sha 3ca64262173cc611) matches: reconcile reports only MINOR cleavage_agent_unsupported; convert-openms SUCCESS."
     }
   },
   "findings": [
     {
       "severity": "minor",
-      "category": "source_evidence",
-      "location": "comment[cleavage agent details], rows 1-15",
-      "message": "NT=Trypsin;AC=MS:1001251 is inferred from the 2020 sibling deposit PXD017772 (same lab/facility), not stated for this dataset in PRIDE, the paper, or PXD052904. Correction criterion: keep only if accepted as facility-standard inference; replace with the stated enzyme if the authors/search output document a different one.",
-      "evidence": "PXD061059 and PXD052904 protocols and paper Methods omit the digestion step; sdrf-tools reconcile reports cleavage_agent_unsupported (MINOR). Column is required with allow_not_available=false."
-    },
-    {
-      "severity": "minor",
-      "category": "omission",
-      "location": "file (all rows)",
-      "message": "FAIMS interface with compensation voltages -50 V and -70 V is not captured. Correction criterion: optionally add a comment column recording the FAIMS CVs per run.",
-      "evidence": "PRIDE sampleProcessingProtocol: 'equipped with a nano-electrospray ionization source and FAIMS interface. Compensation voltages of -50 V and -70 V were used.'"
-    },
-    {
-      "severity": "minor",
-      "category": "completeness",
-      "location": "file (missing columns)",
-      "message": "Recommended characteristics[cell type] (and precursor/fragment mass tolerance) absent. Correction criterion: optionally add characteristics[cell type] = 'not applicable' (whole-tissue lysate); tolerances only if a source states them.",
-      "evidence": "sdrf-tools score completeness 87/100 lists these as missing recommended columns."
-    },
-    {
-      "severity": "minor",
-      "category": "ontology",
-      "location": "characteristics[enrichment process], rows 1-15",
-      "message": "'immunoprecipitation' is not a descendant of EFO:0009090 (warning-level template expectation). Correction criterion: acceptable as is; switch if a PRIDE/EFO child term for immunoprecipitation/affinity purification becomes available.",
-      "evidence": "OLS4 EFO:0009090 descendants list no IP term; immunoprecipitation exists as OBI:0000690 / CHMO:0001691."
+      "category": "provenance",
+      "location": "comment[cleavage agent details] rows 1-15",
+      "message": "NT=Trypsin;AC=MS:1001251 is inferred from the same facility's PXD017772 protocol, not stated for PXD061059 (PRIDE, paper, .msf spectrum-export workflow and reconcile all silent). Keep the value (column disallows 'not available') but it remains an inference.",
+      "evidence": "reconcile: cleavage_agent_unsupported; PXD017772 protocol: beads 'digested with Trypsin at the Turku Proteomics Facility according to the standard protocol'; manifest limitation already declares it. Correction criterion: replace with a direct citation if the Supplementary Information or authors state the enzyme."
     },
     {
       "severity": "minor",
       "category": "provenance",
-      "location": "annotations/PXD061059.evidence.json claims[characteristics[pooled sample]] and sources[ols]",
-      "message": "Manifest claim value 'not pooled / pooled' and the lysate 3 pooled OA statement (and HP:0011962 in the ols source) describe samples not in this SDRF; every SDRF row is 'not pooled', 'normal'. Correction criterion: restate the claim as 'not pooled' (lysate 1, single donor) and drop references to lysate 3/HP:0011962.",
-      "evidence": "SDRF characteristics[pooled sample] unique value: 'not pooled'; lysate 3 runs are not in the PXD061059 file list."
+      "location": "characteristics[bait] and factor value[bait] rows 13-15 (value 'mouse IgG isotype control'); evidence manifest",
+      "message": "The manifest has no claim supporting the 'mouse' species of the mc_IgG control; the deposited name 'mc_IgG' alone is ambiguous (paper calls the NXT1 antibody 'monoclonal').",
+      "evidence": "Reviewer range-read of 250206_mc_IgG_1.raw shows original acquisition path E:\\Data\\PH\\250206_mIgG_1.raw ('mIgG' = mouse IgG). Value is kept; add a manifest claim citing this RAW header (and Supplementary Table 1 if obtainable)."
     },
     {
       "severity": "minor",
-      "category": "source_evidence",
-      "location": "characteristics[sex] / characteristics[disease], rows 1-15",
-      "message": "Lysate 1 donor is a transgender person under hormonal treatment with full spermatogenesis; 'male' (biological sex per TERMS.tsv) and 'normal' are defensible but the hormonal-treatment context is only in the manifest. Correction criterion: none required; optionally record treatment context in a free-text comment.",
-      "evidence": "Paper Methods: testicular tissue from 'two transgender person, who still had full spermatogenesis ... despite of the hormonal treatment'."
+      "category": "completeness",
+      "location": "file (optional/recommended columns)",
+      "message": "Optional comment[ms2 mass analyzer] could be added as NT=orbitrap;AC=MS:1000484 (RAW header: MS2 Detector Type = Orbitrap, 15K); recommended precursor/fragment mass tolerance columns are absent (search settings not deposited; 'not available' would be acceptable).",
+      "evidence": "RAW header of 250206_mc_IgG_1.raw; sdrf-tools score completeness 87/100 lists the missing recommended columns. Non-blocking."
     }
   ]
 }

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD074110.sdrf.tsv",
+  "artifact_sha256": "fcac0a8742b81916baa9ec585ad7a61726219c21c35301dc655063514840a740",
+  "verdict": "PASS",
+  "summary": "Independent review of the current file (66 rows x 36 columns) found no blocker or important issues. All 66 deposited RAW files are covered. The design (5 arms x 2 times x 3 cultures, 2 injections each, plus 6 QC pool injections) matches the run names and the PEAKS export. The instrument (timsTOF Pro) is confirmed from raw metadata in all three acquisition blocks. Only minor provenance and optional-completeness findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent with no producer transcript. It used only the PXD074110 artifact, the manifest, local evidence, a live PRIDE v3 re-fetch (projectAccessions checked = PXD074110), OLS and a raw-file range read."
+  },
+  "evidence_manifest": "annotations/PXD074110.evidence.json",
+  "confidence": 0.85,
+  "coverage": {
+    "deposited_runs": 66,
+    "annotated_runs": 66,
+    "matched_runs": 66,
+    "fraction": 1.0,
+    "missing": [],
+    "invented": []
+  },
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates were derived independently. Primary Cell Applications 540-05a HLMVECs are not a cell line, so the templates are ms-proteomics plus human, which matches the two comment[sdrf template] columns. Rows are a uniform 36 columns. Reserved words appear only where TERMS.tsv allows them: biological replicate and individual 'pooled', sampling time and treatment 'not applicable' on the pools, age and sex 'not available'. Sampling time follows the number-plus-unit pattern. comment[sdrf version] v2.0.0 passes the base semver validator and is the value the current sdrf-annotate guidance and the pinned spec submodule commit 9246d81b (:spec-version: 2.0.0) prescribe. The checked-out spec working tree (03df7bc7, README 'Version v1.1.0') is behind its submodule pin, so this is an environment discrepancy, not a file error. sdrf-tools structure: OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 14/14 verified, CLEAN. OLS4 confirmed non-obsolete labels for CL:2000016 lung microvascular endothelial cell, UBERON:0002048 lung, NCIT:C2292 Epinephrine, NCIT:C2321 l-Norepinephrine, NCIT:C20535 Tumor Necrosis Factor and MS:1003005 timsTOF Pro. MS:1001251 Trypsin, MS:1001309 Lys-C, MS:1000133 CID, PRIDE:0000627 DDA, PRIDE:0000608 DTT, PRIDE:0000599 IAA and UNIMOD 4/35/7/1 are correct. Two warning-level free-text treatment values remain: 'untreated' is the recommended control word, and 'epinephrine and l-norepinephrine' is a composite."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Paper Methods (PMC13749930, local manuscript.txt) were re-read. They support Cell Applications HLMVECs for proteomics, 5 uM catecholamines for 4 h and 24 h, RIPA lysis, 10 mM DTT, 10 mM IAA, Trypsin/Lys-C Mix V5073, timsTOF Pro, PASEF and PEAKS. The instrument conflict (PRIDE dropdown says timsTOF Pro 2, MS:1003230) was resolved from raw data. The reviewer range-read analysis.tdf GlobalMetadata of run 2931 (221212_ADRNOR_24H_1_1, January block): InstrumentName 'timsTOF Pro', AcquisitionDateTime 2023-01-15. Earlier reviews read runs 2750 (Dec 7 block) and 2840 (Dec 22 block) with the same name, so all three acquisition blocks are covered. Arm codes CTRL/ADR/NOR/ADRNOR/TNF agree with the PEAKS export columns and the authors' notebook labels Control/Epi/Nor/Epi:Nor/TNFa. The PTM list (Carbamidomethylation, Oxidation (M), Deamidation (NQ), Acetylation (K)) agrees with the PEAKS export and PRIDE identifiedPTMStrings."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "The live PRIDE v3 files/all list (all projectAccessions = PXD074110) has 67 files: 66 RAW plus 230117.xlsx (SEARCH). The 66 SDRF comment[data file] values are unique, and their set difference with the RAW list is empty. Each assay name equals its data file name minus '.zip'."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed by script from the run-name tokens CODE_TIME_REP_INJ. Source name, biological replicate, technical replicate, treatment and sampling time (characteristics and factor value) agree on all 60 sample rows. That gives 30 sources (5 arms x {4 h, 24 h} x 3), each injected twice from the same autosampler slot. Characteristics are constant within each source name. There are 6 pool injections in two pool sources (221207: technical replicates 1-4; 221212: 1-2). Both comparisons (treatment, sampling time) are encoded as characteristics plus a factor value. The OpenMS conversion gives 11 conditions of 6 files. The confounding of time with acquisition block is disclosed in the manifest limitations."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value asserts more than its evidence supports. No dose is written, because the single-agent and TNF doses are unreported. Tolerances are omitted (PEAKS automatic). Age, sex and individual are 'not available'. The acquisition-date column, which the earlier review found wrong, has been removed. Documented specimen identity (cell type, organism part, primary cells, treatment arms, time points) is kept. Remaining soft spots are minor: disease 'normal' is inferred from a commercial primary lot, and the split of the QC pools by batch is a curator choice. Both are disclosed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run by the reviewer on sha256 fcac0a87. parse_sdrf validate-sdrf -t ms-proteomics -t human: exit 0, with 2 ontology warnings ('epinephrine and l-norepinephrine', 'untreated'). sdrf-tools structure: OK, exit 0. sdrf-tools check: CLEAN, exit 0. sdrf-tools score: 95/100; the missing items are recommended tolerances, ancestry category and developmental stage. sdrf-tools schema-check of the evidence manifest: valid. The logged reconcile run for this hash gave one MINOR (Lys-C absent from the PRIDE protocol; the paper names the Trypsin/Lys-C mix). The logged convert-openms run succeeded."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD074110.evidence.json claim 'comment[sdrf version] ...'; annotations/evidence/PXD074110/technical.tsv and samples.tsv",
+      "message": "The manifest claim and the producer build tables are stale. The manifest says sdrf version 'v1.1.0', and technical.tsv has v1.1.0, while the SDRF has v2.0.0 in comment[sdrf version] on rows 1-66. samples.tsv still has 'epinephrine and norepinephrine' while the SDRF has 'epinephrine and l-norepinephrine'.",
+      "evidence": "Direct comparison of the files. The SDRF value v2.0.0 is itself correct per the sdrf-annotate Step 8 guidance and spec submodule pin 9246d81b (spec-version 2.0.0).",
+      "correction": "Update the manifest claim value to v2.0.0 and regenerate or refresh technical.tsv and samples.tsv so a rebuild reproduces this SDRF. No SDRF change is needed."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[treatment] and factor value[treatment], ADRNOR rows (12 rows: HLMVEC_ADRNOR_4H_1..3, HLMVEC_ADRNOR_24H_1..3)",
+      "message": "The composite free-text value 'epinephrine and l-norepinephrine' is not a single ontology term. The validator warns on it.",
+      "evidence": "parse_sdrf warning. The paper describes an equimolar mix of (-)-epinephrine (E4250) and (-)-norepinephrine (A7257) at 5 uM.",
+      "correction": "Acceptable as is. Optionally add a comment column recording 'equimolar mix, 5 uM' for the ADRNOR rows."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file (human template recommended columns)",
+      "message": "The recommended human-template columns characteristics[developmental stage] and characteristics[ancestry category] are absent, and so are the precursor and fragment mass tolerance columns.",
+      "evidence": "sdrf-tools score completeness 82/100. No donor information for the Cell Applications lot, and PEAKS automatic tolerances.",
+      "correction": "Optional: add the two characteristics columns with 'not available' on rows 1-66. Leave the tolerances out."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[disease], rows 1-66",
+      "message": "'normal' is inferred: neither the paper nor PRIDE states the donor health status of the Cell Applications 540-05a lot.",
+      "evidence": "Manifest claim says 'no disease stated'. PRIDE diseases list is empty.",
+      "correction": "Acceptable as the conventional value for commercial normal-tissue primary cells. Use 'not available' if strict source-only annotation is preferred."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name HLMVEC_QC_pool_221207 / HLMVEC_QC_pool_221212 (6 pool rows)",
+      "message": "Splitting the QC pool injections into two sources by run list is a curator choice. Pool composition and identity across batches are undocumented, and all 6 pool runs used autosampler Slot1-18. The 221212 runs are numbered POOL_3 and POOL_4.",
+      "evidence": "Run names. The manifest limitation already discloses that pool content is undocumented.",
+      "correction": "No change required. Keep the limitation."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "row with data file 221212_TNF_24H_2_2_2uL_90min_Std_DDA_Slot1-7_1_2853.d.zip",
+      "message": "This run is deposited and annotated, but it is absent from the authors' PEAKS export (the export has no TNF_24H_2_2 area column).",
+      "evidence": "peaks_export_excerpt.txt. The manifest limitations note it.",
+      "correction": "No SDRF change required."
+    }
+  ]
+}
