@@ -27,6 +27,11 @@
       "id": "ols",
       "kind": "ontology",
       "location": "https://www.ebi.ac.uk/ols4/api/ (UBERON:0001694, BTO:0000338, PRIDE:0000609, PRIDE:0000600, PRIDE:0000905)"
+    },
+    {
+      "id": "raw-headers",
+      "kind": "deposited file",
+      "location": "Byte-range reads (first 1.5 MB) of the 6 deposited RAW files on https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/10/PXD024346/ (instrument model string in the Thermo file header)"
     }
   ],
   "claims": [
@@ -67,11 +72,12 @@
     },
     {
       "location": "comment[instrument], dissociation, ms2 analyzer",
-      "value": "Q Exactive HF, HCD, Orbitrap",
+      "value": "Q Exactive HF (rows 1-3, calculus) / Q Exactive HF-X (rows 4-6, bone); HCD; Orbitrap",
       "source_ids": [
+        "raw-headers",
         "pride"
       ],
-      "evidence": "Sample processing protocol: Q-Exactive HF, HCD-generated product ions; RAW header not checked"
+      "evidence": "RAW headers: GeoG_1167/1168/1170 'Q Exactive HF - Orbitrap MS'; EvoG_1577/1578/1579 'Q Exactive HF-X - Orbitrap MS'. Protocol: HCD-generated product ions recorded in the Orbitrap."
     },
     {
       "location": "comment[modification parameters]",
@@ -91,7 +97,7 @@
     },
     {
       "location": "blank rows 3,6",
-      "value": "negative control; organism/part/sex/disease not applicable",
+      "value": "negative control; organism/part/sex/disease not applicable; factor value[organism part] not applicable; biological replicate 1 (calculus blank) and 2 (bone blank) within the not-applicable factor group",
       "source_ids": [
         "sample-key",
         "pride"
@@ -106,12 +112,138 @@
         "paper"
       ],
       "evidence": "Methods: sequential rLysC then trypsin; search enzyme trypsin. Dual columns follow BigBio corpus pattern (e.g. PXD028987)."
+    },
+    {
+      "location": "characteristics[organism]",
+      "value": "Homo sapiens (study rows); not applicable (blank rows 3,6)",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE organisms NEWT:9606; dental calculus and petrous bone from San Teodoro 3 and 5 humans; blanks are extraction controls"
+    },
+    {
+      "location": "characteristics[biological replicate]",
+      "value": "ST3 = 1, ST5 = 2 within each organism-part group; blanks 1 (calculus) and 2 (bone) within the not-applicable group",
+      "source_ids": [
+        "sample-key",
+        "paper"
+      ],
+      "evidence": "Two distinct individuals (ST3, ST5) per factor group (calculus, bone) numbered 1..2; one blank per matrix"
+    },
+    {
+      "location": "characteristics[sample type]",
+      "value": "study sample / negative control",
+      "source_ids": [
+        "sample-key",
+        "pride"
+      ],
+      "evidence": "Protocol: 'with a blank extraction control included'; sample key marks one blank per matrix"
+    },
+    {
+      "location": "characteristics[individual]",
+      "value": "ST3, ST5",
+      "source_ids": [
+        "sample-key",
+        "paper"
+      ],
+      "evidence": "San Teodoro 3 and San Teodoro 5 individuals; same individuals sampled for calculus and petrous bone"
+    },
+    {
+      "location": "comment[technical replicate]",
+      "value": "1",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "One RAW file per extract; no repeat injections deposited"
+    },
+    {
+      "location": "comment[data file]",
+      "value": "6 deposited .raw files",
+      "source_ids": [
+        "pride-files"
+      ],
+      "evidence": "files.json lists exactly 6 RAW files; each used once"
+    },
+    {
+      "location": "comment[proteomics data acquisition method]",
+      "value": "Data-dependent acquisition",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "'operated in data-dependent top 12 mode (dental calculus) and top 10 mode (bones)'"
+    },
+    {
+      "location": "comment[label]",
+      "value": "label free sample",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "No labelling reagent in the protocol; MaxQuant label-free search"
+    },
+    {
+      "location": "comment[fraction identifier]",
+      "value": "1",
+      "source_ids": [
+        "pride",
+        "pride-files"
+      ],
+      "evidence": "Single unfractionated StageTip eluate per sample, one RAW file each"
+    },
+    {
+      "location": "comment[dissociation method]",
+      "value": "HCD",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "'HCD-generated product ions were recorded'"
+    },
+    {
+      "location": "comment[alkylation reagent]",
+      "value": "Chloroacetamide",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Lysis buffer contains 10mM chloroacetamide"
+    },
+    {
+      "location": "comment[ms2 mass analyzer]",
+      "value": "Orbitrap",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Q Exactive HF product ions recorded at resolution 30,000/60,000 (Orbitrap)"
+    },
+    {
+      "location": "comment[precursor mass tolerance]",
+      "value": "4.5 ppm",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "dataProcessingProtocol: MaxQuant 1.5.3.30, 'All other parameters were left for the default for orbitrap mass spectrometers'; the MaxQuant Orbitrap default main-search precursor tolerance is 4.5 ppm"
+    },
+    {
+      "location": "comment[fragment mass tolerance]",
+      "value": "20 ppm",
+      "source_ids": [
+        "pride"
+      ],
+      "evidence": "Same sentence; MaxQuant default FTMS MS/MS match tolerance is 20 ppm (Orbitrap HCD spectra)"
+    },
+    {
+      "location": "characteristics[disease]",
+      "value": "not available (rows 1,2,4,5); not applicable (blanks)",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "PRIDE lists no disease and the paper reports no disease status for San Teodoro 3/5; blanks have no organism"
     }
   ],
   "limitations": [
-    "Deposited MaxQuant outputs (RAR5) not opened; mods and tolerances not read from mqpar. Tolerances not available.",
-    "Raw file headers not inspected; instrument from PRIDE and paper.",
-    "No age: paper gives only Late Upper Palaeolithic period.",
+    "Deposited MaxQuant outputs (RAR5) not opened; tolerances are the MaxQuant Orbitrap defaults the protocol says were kept (4.5 ppm main search, 20 ppm MS/MS).",
+    "Instrument per run from RAW headers: calculus runs (2017, GeoG_1167/1168/1170) Q Exactive HF; bone runs (2019, EvoG_1577/1578/1579) Q Exactive HF-X. The paper and PRIDE say Q Exactive HF for all runs; the RAW header is taken as primary.",
+    "No age: paper gives only Late Upper Palaeolithic period. Disease status of the two individuals is unknown (not available).",
     "Dental calculus contains microbial/dietary proteins; organism recorded as host Homo sapiens."
   ]
 }

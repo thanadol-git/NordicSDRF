@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD016289.sdrf.tsv",
+  "artifact_sha256": "2387b4b53f4d300f751141fe4fe135698e968af7d25eaeb8e7ae7210b7fd6fdf",
+  "verdict": "PASS",
+  "summary": "Independent review of the 20-row triceps total-proteome SDRF (5 sedentary + 5 exercise-trained mice, MED-FASP Lys-C/trypsin fractions 1/2). Every run, fraction, group and technical value matches the deposited MaxQuant design/parameters, the PRIDE protocol and the RAW headers; the WTR=sedentary / WTT=trained mapping is independently corroborated by higher mitochondrial protein LFQ in WTT. Partial scope (22 of 99 RAW across the two siblings) is justified: the 77 BN-PAGE gel-slice runs have no deposited slice-to-mouse/group/band map. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent without the producer transcript; producer claims re-derived from PRIDE API/FTP, deposited MaxQuant zips (byte-range), RAW headers, Europe PMC and OLS; all fetched files asserted to be PXD016289."
+  },
+  "evidence_manifest": "annotations/PXD016289.evidence.json",
+  "coverage": {
+    "deposited_runs": 99,
+    "annotated_runs": 20,
+    "matched_runs": 20,
+    "fraction": 0.202,
+    "missing": ["77 x *_BNgel_S17..S96.raw (BN-PAGE gel slices; no deposited sample map)", "20170324_QE6_nLC4_ASD_SA_C2C12_L1.raw and _T1.raw (covered by sibling annotations/PXD016289-c2c12.sdrf.tsv)"],
+    "invented": []
+  },
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates exit 0 (only warning: NT-only comment[fractionation method] not in PRIDE list); sdrf-tools structure OK; 35 columns, 20 rows, uniform row width, no duplicate data files; templates declared match the content (tissue, vertebrate, no cell line)."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check: 12/12 terms verified, CLEAN. OLS4 re-checked UBERON:0001509 triceps brachii (not obsolete); MS:1002523 Q Exactive HF, MS:1001309 Lys-C, MS:1001251 Trypsin, MS:1000422 HCD, PRIDE:0000627 DDA, PRIDE:0000608 DTT, PRIDE:0000599 IAA, UNIMOD:4/35/1 with correct TA/PP/MT."},
+    "source_evidence": {"status": "pass", "evidence": "experimentalDesignTemplate_TricepProteome.txt (MaxQuant_output_Tricep_proteome.zip) maps each _L file to fraction 1 and _T to fraction 2 of experiments WTR1-5/WTT1-5, exactly as in the SDRF. PRIDE protocol: triceps, MED-FASP with sequential LysC then trypsin, n=5 per group (Sedentary, Training), top-12 DDA HCD, 6/20 ppm, Carbamidomethyl C fixed, Oxidation M and N-term acetyl variable (parameters__TricepProteome.txt agrees). RAW headers of WTR_L1 and C2C12_T1: 'Q Exactive HF - Orbitrap MS'. Europe PMC abstract (PMID 34038727): sedentary and exercise-trained mice. Group direction check: proteinGroups LFQ means for 15 mitochondrial proteins (Cs, Sdha, Cox4i1, Ndufs1, Uqcrc1, Ckmt2 ...) are 0.15-0.94 log2 higher in WTT than WTR, consistent with exercise-induced mitochondrial biogenesis, so WTT = exercise trained."},
+    "file_mapping": {"status": "pass", "evidence": "Live PRIDE /files/all: 101 files, all projectAccessions=PXD016289, 99 RAW. This SDRF has 20 RAW, all present in PRIDE; sibling PXD016289-c2c12 has the 2 C2C12 RAW; remaining 77 are all *_BNgel_S*.raw. Partial scope justified: experimentalDesignTemplate_mito_complex_proteome.txt names experiments only S17..S96 (no fraction, lane, mouse, group or band), proteinGroups_mito_complex_proteome.txt columns carry only slice ids, BNgel RAW headers (S17, S96) carry only file/method names, and slice run dates (20/19/23/15 slices per day) do not resolve the 8 lanes x 10 bands; the paper full text is not open access."},
+    "design_consistency": {"status": "pass", "evidence": "10 source names = 10 mice (5 per training-status group), each with 2 runs (Lys-C fraction 1, trypsin fraction 2) sharing the source name; biological replicate 1-5 within each group; technical replicate 1 throughout; cleavage agent per row matches the fraction (L=Lys-C, T=Trypsin); characteristics[training status] and factor value[training status] agree on every row; convert-openms gives 2 conditions x 10 files."},
+    "omission_safety": {"status": "pass", "evidence": "sdrf-tools manifest-coverage exit 0 (22 columns). Strain, sex, age and developmental stage are not in PRIDE, the deposited files or the Europe PMC abstract/text-mined annotations and are honestly 'not available'. No value asserts more than its source; the one inferred value (iodoacetamide) is disclosed in the manifest limitations. The C2C12 library runs are not hidden but annotated in the sibling."},
+    "deterministic_validation": {"status": "pass", "evidence": "Re-run by reviewer: parse_sdrf validate-sdrf exit 0 (warnings only); sdrf-tools structure exit 0; sdrf-tools check CLEAN exit 0; sdrf-tools score 100/100; manifest-coverage exit 0; schema-check of the evidence manifest valid. sdrf-tools reconcile 'instrument_contradicted (Q Exactive HF-X)' is a false positive: HF-X applies only to the excluded BN-PAGE runs (BNgel RAW headers say 'Q Exactive HF-X'), while the triceps RAW headers say 'Q Exactive HF'."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "file_mapping", "location": "file (77 x 2017-2018 *_BNgel_S17..S96.raw not annotated)", "message": "The BN-PAGE supercomplex runs (the paper's main dataset) are outside both siblings. Exclusion is justified now; annotate them as a further sibling if a slice-to-mouse/group/band map becomes available (e.g. Cell Rep 2021 supplementary tables).", "evidence": "experimentalDesignTemplate_mito_complex_proteome.txt and proteinGroups_mito_complex_proteome.txt label only S17..S96; RAW headers carry no sample label."},
+    {"severity": "minor", "category": "source_evidence", "location": "comment[alkylation reagent], rows 2-21", "message": "'NT=iodoacetamide (IAA);AC=PRIDE:0000599' is inferred from the cited MED-FASP protocol (Wisniewski and Mann 2012) and the carbamidomethyl search, not stated in the deposit. Keep, but replace with the stated reagent if the paper methods become readable.", "evidence": "PRIDE sampleProcessingProtocol names DTT but no alkylating agent; manifest limitation discloses the inference."},
+    {"severity": "minor", "category": "spec_compliance", "location": "comment[fractionation method], rows 2-21", "message": "'NT=MED-FASP sequential digestion (Lys-C then trypsin)' has no PRIDE:0000550 accession and triggers a validator warning. Acceptable as NT-only because no child term fits sequential-digestion fractions.", "evidence": "parse_sdrf warning: term not found in ontology list pride."},
+    {"severity": "minor", "category": "source_evidence", "location": "characteristics[strain or breed], characteristics[sex], characteristics[age], characteristics[developmental stage], rows 2-21", "message": "'not available' is correct for the reachable evidence; fill from the Cell Rep STAR Methods (doi:10.1016/j.celrep.2021.109180) if it becomes readable.", "evidence": "Europe PMC: subscription-only, not in PMC; preprint PPR104078 has no full text in Europe PMC."}
+  ]
+}
