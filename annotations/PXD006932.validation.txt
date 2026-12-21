@@ -210,3 +210,55 @@ $ parse_sdrf convert-openms -s annotations/PXD006932.sdrf.tsv -t2 (in a temp dir
       1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[material type]', 'characteristics[biological replicate]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]', 'characteristics[individual]']
 exit code: 0
 
+
+===== fix round (2026-12-21T09:21:59Z) — audit fix: factor value[experiment] (deposited sub-study) so Exp3 and Exp6 digests are not pooled =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD006932.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD006932.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD006932.sdrf.tsv
+Hallucination Report: annotations/PXD006932.sdrf.tsv
+  Terms checked:     18
+  Verified:          17
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196]: 'Gln->pyro-Glu' in comment[modification parameters]__4
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD006932.sdrf.tsv --record annotations/evidence/PXD006932/pride.json --accession PXD006932
+PXD006932: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000314', 'name': 'TMT'}]
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Q Exactive HF-X', the annotation says 'Q Exactive HF'  [Q Exactive HF-X]
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD006932.evidence.json
+annotations/PXD006932.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD006932.sdrf.tsv annotations/PXD006932.evidence.json
+Manifest covers every column with a value (33 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD006932.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 196 times.
+      1 WARNING: "No sample number identifier" occurred 392 times.
+      1 SUCCESS (WARNINGS=2): PXD006932.sdrf.tsv
+      1 PROCESSING: PXD006932.sdrf.tsv
+      1 Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 12, 3, 3, 3, 3, 3, 3, 12, 46, 47, 2, 2, 2, 2, 3, 2])
+      1 Factor columns: ['factor value[experiment]', 'factor value[enrichment process]', 'factor value[mass]', 'factor value[instrument]', 'factor value[method variant]']
+      1 Conditions (32): dict_keys(['Exp6B|not applicable|100 ng|Q Exactive HF|30 min gradient, MS2 resolution 15000', 'Exp6B|not applicable|100 ng|Q Exactive HF|30 min gradient, MS2 resolution 30000', 'Exp6B|not applicable|1 ug|Q Exactive HF|30 min gradient, MS2 resolution 15000', 'Exp6B|not applicable|1 ug|Q Exactive HF|30 min gradient, MS2 resolution 30000', 'Exp3A|not applicable|1 ug|Q Exactive HF-X|15 min gradient, MS2 resolution 15000', 'Exp3A|not applicable|1 ug|Q Exactive HF-X|15 min gradient, MS2 resolution 7500', 'Exp3A|not applicable|1 ug|Q Exactive HF-X|30 min gradient, MS2 resolution 15000', 'Exp3A|not applicable|1 ug|Q Exactive HF-X|30 min gradient, MS2 resolution 7500', 'Exp3A|not applicable|1 ug|Q Exactive HF-X|60 min gradient, MS2 resolution 15000', 'Exp3A|not applicable|1 ug|Q Exactive HF-X|60 min gradient, MS2 resolution 7500', 'Exp3A|not applicable|1 ug|Q Exactive HF-X|7 min gradient, MS2 resolution 15000', 'Exp3A|not applicable|1 ug|Q Exactive HF-X|7 min gradient, MS2 resolution 7500', 'Exp3B|not applicable|1 ug|Q Exactive HF|15 min gradient, MS2 resolution 15000', 'Exp3B|not applicable|1 ug|Q Exactive HF|30 min gradient, MS2 resolution 15000', 'Exp3B|not applicable|1 ug|Q Exactive HF|60 min gradient, MS2 resolution 15000', 'Exp3B|not applicable|1 ug|Q Exactive HF|7 min gradient, MS2 resolution 15000', 'Exp7b|not applicable|not available|Q Exactive HF|30 min gradient', 'Exp6A|not applicable|100 ng|Q Exactive HF-X|30 min gradient, MS2 resolution 15000', 'Exp6A|not applicable|100 ng|Q Exactive HF-X|30 min gradient, MS2 resolution 30000, 54ms max IT', 'Exp6A|not applicable|100 ng|Q Exactive HF-X|30 min gradient, MS2 resolution 7500', 'Exp6A|not applicable|1 ug|Q Exactive HF-X|30 min gradient, MS2 resolution 15000', 'Exp6A|not applicable|1 ug|Q Exactive HF-X|30 min gradient, MS2 resolution 30000, 54ms max IT', 'Exp6A|not applicable|1 ug|Q Exactive HF-X|30 min gradient, MS2 resolution 7500', 'Exp7A|not applicable|not available|Q Exactive HF-X|30 min gradient', 'x_LFQprot|not applicable|not available|Q Exactive HF-X|15 min gradient, MS2 resolution 15000', 'x_LFQprot|not applicable|not available|Q Exactive HF-X|15 min gradient, MS2 resolution 7500', 'LFQphos|enrichment of phosphorylated protein|not available|Q Exactive HF-X|128ms max IT', 'LFQphos|enrichment of phosphorylated protein|not available|Q Exactive HF-X|96ms max IT', 'LFQphos|enrichment of phosphorylated protein|not available|Q Exactive HF-X|15 min gradient, MS2 resolution 15000', 'LFQphos|enrichment of phosphorylated protein|not available|Q Exactive HF-X|15 min gradient, MS2 resolution 30000', 'LFQphos|enrichment of phosphorylated protein|not available|Q Exactive HF-X|15 min gradient, MS2 resolution 45000', 'LFQphos|enrichment of phosphorylated protein|not available|Q Exactive HF-X|15 min gradient, MS2 resolution 7500'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[material type]', 'characteristics[biological replicate]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]', 'characteristics[individual]']
+exit code: 0
+

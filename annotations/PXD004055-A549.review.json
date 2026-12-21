@@ -1,44 +1,51 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD004055-A549.sdrf.tsv",
-  "artifact_sha256": "12abf9ee9df6ac10d6b93efcadcb1717b5cff7d0b5630d89311d93007783c56c",
+  "artifact_sha256": "dd20fee51831bc148c88126fee5670f2d34e004d243e7138aa1cecf61815ea24",
   "verdict": "PASS",
-  "summary": "Independent adversarial review of the 6-row A549 SILAC pTyr SDRF (3 RAW x light/heavy) found no blocker or important issues. The label-to-treatment map (heavy = EGF) is independently confirmed from the deposited MaxQuant Phospho (STY)Sites ratios; all controlled terms resolve; the 3 RAW files match the PRIDE listing exactly. Three minor findings remain.",
+  "summary": "Independent review of the 6-row A549 SILAC pTyr SDRF (3 RAW x light/heavy) found no blocker or important issue. Label-to-treatment direction, raw-to-experiment mapping, instrument and search parameters were re-derived from deposited evidence; only minor optional-metadata improvements remain.",
   "reviewer_context": {
     "independent": true,
-    "context": "fresh reviewer subagent dispatched by caller; no producer transcript or reasoning read; only SDRF, manifest, validation log, local evidence under annotations/evidence/PXD004055/, spec and tools used"
+    "context": "fresh reviewer agent run directly by the caller; no producer transcript, reasoning or prior review report read; producer manifest treated as untrusted and every cited source re-opened"
   },
   "evidence_manifest": "annotations/PXD004055-A549.evidence.json",
   "checks": {
-    "spec_compliance": {"status": "pass", "evidence": "Templates ms-proteomics v1.1.0 + human v1.1.0 + cell-lines v1.1.0 are the correct union for a human cell line DDA study (checked templates.yaml layers: technology + sample + experiment). parse_sdrf validate-sdrf with all three templates: exit 0, only warning is 'untreated' not in NCIT/EFO, which sample-metadata.yaml explicitly prescribes for controls. sdrf-tools structure OK. All required contract columns present; column order correct; (source name, assay name, label) unique per row; reserved words only where permitted."},
-    "ontology_integrity": {"status": "pass", "evidence": "Resolved via OLS/Cellosaurus: Homo sapiens; lung (UBERON:0002048); lung adenocarcinoma (MONDO:0005061/NCIT:C3512); A549 = CVCL_0023 'A-549' (Cellosaurus: lung adenocarcinoma, 58Y male); enrichment of phosphorylated protein EFO:0010806; epidermal growth factor EFO:0003298; DDA PRIDE:0000627; Q Exactive MS:1001911; Trypsin MS:1001251; HCD MS:1000422 (spec-endorsed short label); UNIMOD:4/35/1/21 correct, UNIMOD:28 label 'Gln->pyro-Glu' confirmed in OLS (sdrf-tools check 'hallucinated' flag is a tool false positive); UNIMOD:267 Label:13C(6)15N(4) on R and UNIMOD:259 Label:13C(6)15N(2) on K match MaxQuant Arg10/Lys8."},
-    "source_evidence": {"status": "pass", "evidence": "A549txtfiles_summary.txt: the three 20131216_QE7 RAW files, Instrument Q Exactive, Trypsin/P, Multiplicity 2, Labels1 Arg10;Lys8, variable mods Acetyl (Protein N-term);Oxidation (M);Gln->pyro-Glu;Phospho (STY). parameters.txt: Carbamidomethyl (C) fixed, MS/MS tol (FTMS) 20 ppm, no precursor tolerance listed. Phospho (STY)Sites pY extract: QE7-E1/E2/E3 normalized H/L for EGFR Y1172 57.5/52.6/21.0, EGFR Y1110 37.4/70.5/33.5, SHC1 Y427 23.7/6.0/3.2, CBL Y674 51.8/15.3/4.3 -> heavy = EGF-stimulated in all three experiments. Paper (PMC7618132) confirms A549 from ATCC, STR-authenticated, and A549 EGF data compared in Table S2. Cellosaurus supplies age/sex/disease."},
-    "file_mapping": {"status": "pass", "evidence": "files.json (accession PXD004055, 342 RAW) contains exactly three A549 RAW files, 20131216_QE7_UPLC8_ALL_SA_A549_w_wo_EGF_SILAC_pTYR_1/2/3.raw; each appears exactly twice (light+heavy) in the SDRF; none appears in the rat SDRF annotations/PXD004055.sdrf.tsv; no non-raw files. The 20131219_QE3 re-runs in the MaxQuant summary are not deposited, correctly omitted."},
-    "design_consistency": {"status": "pass", "evidence": "6 rows = 3 SILAC experiments x 2 channels x 1 fraction x 1 technical replicate. Mixed-sample SILAC (control vs EGF cultures), so distinct source names per channel are correct per format-rules; treatment differs between channels and is encoded in characteristics[treatment] + factor value[treatment]. Biological replicate 1-3 = experiments E1-E3, both conditions present in each (3 per condition). Label is fully confounded with treatment (no label swap) but this is the study design, not an annotation error."},
-    "omission_safety": {"status": "pass", "evidence": "No value asserts beyond evidence: precursor tolerance, reduction/alkylation reagents, cell type, ancestry, individual set to 'not available' where no A549-scoped source exists; EGF dose/time not asserted. Paper's peptide-preparation/LC-MS methods are lung-scoped, so not carrying Lys-C/DTT/CAA/Q Exactive Plus over is conservative (see minor findings). Cell line identity, disease, organism part, enrichment and treatment are all retained, nothing discarded."},
-    "deterministic_validation": {"status": "pass", "evidence": "Re-run by reviewer: parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exit 0 (warning only for spec-sanctioned 'untreated'); sdrf-tools structure exit 0; sdrf-tools score 100/100; sdrf-tools check exit 1 solely for UNIMOD:28 'Gln->pyro-Glu' which OLS confirms is the exact Unimod name (false positive); sdrf-tools reconcile: 1 MAJOR cleavage_agent_incomplete (Lys-C) adjudicated as minor below; schema-check of manifest valid; manifest-coverage covers all 24 valued columns."}
+    "spec_compliance": {"status": "pass", "evidence": "Templates derived from templates.yaml: ms-proteomics 1.1.0 (technology), human 1.1.0 (sample), cell-lines 1.1.0 (experiment; requires technology+sample, satisfied), clinical-metadata 1.0.0 (sample; hosts characteristics[exposure duration], NCIT:C83280, number_with_unit, '5 minute' conforms). parse_sdrf validate-sdrf passed for the combined set and for each template alone; sdrf-tools structure OK; 47 columns, 6 rows, no duplicate rows, reserved words well formed."},
+    "ontology_integrity": {"status": "pass", "evidence": "Verified via OLS: MS:1002634 Q Exactive Plus, PRIDE:0000627 Data-dependent acquisition, MS:1001251 Trypsin, MS:1000422 HCD, EFO:0010806 enrichment of phosphorylated protein (child of EFO:0009090 per TERMS.tsv). UNIMOD 4/35/1/28/21/267/259 names and accessions correct (Carbamidomethyl, Oxidation, Acetyl, Gln->pyro-Glu, Phospho, Label:13C(6)15N(4), Label:13C(6)15N(2)); the sdrf-tools check 'hallucinated' flag on Gln->pyro-Glu is a tool false positive (that is the UNIMOD:28 title). Free-text values resolve: epidermal growth factor (NCIT:C20425/EFO:0003298), saline (NCIT:C821/EFO:0002677), lung adenocarcinoma (NCIT:C3512/MONDO:0005061). Cellosaurus API: CVCL_0023 = A-549, Homo sapiens, NCIt C3512 lung adenocarcinoma, male, 58Y, site lung."},
+    "source_evidence": {"status": "pass", "evidence": "manuscript.txt Fig S1D legend: SILAC experiment, A549 stimulated with EGF or saline for 5 min, pTyr-enriched; A549 from ATCC, STR-authenticated. A549txtfiles_summary.txt: Multiplicity 2, Labels0 empty, Labels1 Arg10;Lys8, Trypsin/P, variable mods Acetyl/Oxidation/Gln->pyro-Glu/Phospho(STY); parameters.txt: Carbamidomethyl (C) fixed, MS/MS tol FTMS 20 ppm, no precursor tolerance. pY extract: EGFR Y1172 H/L 57.5/52.6/21.0 and Y1110 37.4/70.5/33.5 in QE7-E1..E3, ERRFI1 Y394, GAB1 Y659 also strongly up => heavy=EGF, light=saline in all three. sdrf-tools raw-header re-read files _1 and _3 from PRIDE FTP: 'Q Exactive Plus', method 3ul_264min_Singleshot_sens_20131220.meth, matching A549_raw_headers.tsv."},
+    "file_mapping": {"status": "pass", "evidence": "files.json contains exactly 3 A549 RAW files (20131216_QE7_UPLC8_ALL_SA_A549_w_wo_EGF_SILAC_pTYR_1/2/3.raw); each appears in 2 rows (light, heavy), no missing, duplicate-channel or non-raw entries. Raw _n = MaxQuant QE7-En confirmed by identical MS/MS-identified counts in summary.txt (10005, 10004, 11869). QE3 re-runs listed in summary are not deposited and correctly excluded."},
+    "design_consistency": {"status": "pass", "evidence": "6 source names = 3 SILAC experiments x {saline, EGF}; each source maps to one channel of one run. Biological replicate 1-3 = E1-E3, shared by the two arms of a pair; sample preparation batch = experiment; technical replicate 1, fraction 1 (single-shot). The EGF-vs-saline comparison is encoded in characteristics[treatment] and factor value[treatment]; assay names unique per run+label."},
+    "omission_safety": {"status": "pass", "evidence": "Each value traced to paper, MaxQuant outputs, RAW headers or Cellosaurus. Unknowns (precursor tolerance, reduction/alkylation reagent for the A549 prep, cell type, individual) are 'not available' rather than borrowed from the lung protocol; enrichment uses the generic phospho term because the A549 pTyr method is not described; cleavage agent restricted to Trypsin as searched (Lys-C in PRIDE protocol refers to lung tissue). Omitted optional evidence noted as minor findings (Cellosaurus population, RAW-header collision energy)."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t clinical-metadata: exit 0 (also each template separately, exit 0); sdrf-tools structure: exit 0; sdrf-tools score: 100/100; sdrf-tools check: exit 1 only for the Gln->pyro-Glu false positive (15/16 terms verified, the 16th verified manually as the UNIMOD:28 name)."}
   },
   "findings": [
     {
       "severity": "minor",
-      "category": "source_evidence",
-      "location": "comment[cleavage agent details], comment[reduction reagent], comment[alkylation reagent] rows 1-6",
-      "message": "PRIDE project-level protocol (Lys-C then trypsin, 1 mM DTT, 5.5 mM chloroacetamide) is not applied to the A549 rows; reconcile reports MAJOR cleavage_agent_incomplete.",
-      "evidence": "The same text in the paper sits under lung-tissue methods ('From each lung digest'); no A549 SILAC prep is described and MaxQuant lists only Trypsin/P. Leaving Trypsin only and reagents 'not available' is defensible. If Table S2 or an A549 protocol becomes available, add Lys-C (MS:1001309) and the reagents."
+      "category": "omission",
+      "location": "characteristics[ancestry category] rows 1-6",
+      "message": "Value is 'not available' although Cellosaurus CVCL_0023 records 'Population: Caucasian'; consider a HANCESTRO term (e.g. European ancestry) with Cellosaurus cited.",
+      "evidence": "api.cellosaurus.org CVCL_0023: 'CC   Population: Caucasian.' Optional column; 'not available' is not wrong."
     },
     {
       "severity": "minor",
-      "category": "completeness",
-      "location": "file (missing recommended cell-lines columns); characteristics[cell type] rows 1-6",
-      "message": "Recommended cell-lines columns characteristics[culture medium], characteristics[passage number] and characteristics[sample storage temperature] are absent, and cell type is 'not available'.",
-      "evidence": "cell-lines v1.1.0 contract marks these [rec]; no A549 SILAC culture details are accessible (paper's DMEM-Glutamax medium describes the later EGFR-KO experiments, not SILAC media), so adding them as 'not available' or an evidence-backed cell type (e.g. epithelial cell) would be an optional improvement."
+      "category": "omission",
+      "location": "file (optional comment[collision energy] / MS1 scan range columns)",
+      "message": "RAW headers give HCD collision energy 25 (NCE) and MS1 scan range 300-1750 m/z for these runs; these optional technical values could be added.",
+      "evidence": "sdrf-tools raw-header on _1.raw and _3.raw: collision energy 25, scan range 300 to 1750 m/z."
     },
     {
       "severity": "minor",
-      "category": "source_evidence",
-      "location": "comment[instrument] rows 1-6",
-      "message": "Instrument model 'Q Exactive' rests on MaxQuant summary and PRIDE; MaxQuant reports instrument family, and the paper's LC-MS section (lung samples) names a Q-Exactive Plus.",
-      "evidence": "A549txtfiles_summary.txt Instrument='Q Exactive' for QE7 files; pride.json instruments MS:1001911. Exact model of 'QE7' could be confirmed from RAW headers (techrefine) if precision is needed; current value is supported by the deposit."
+      "category": "consistency",
+      "location": "characteristics[enrichment process] rows 1-6",
+      "message": "The companion rat SDRF (annotations/PXD004055.sdrf.tsv) uses 'immunoprecipitation' for its pTyr IP runs while this file uses the broader 'enrichment of phosphorylated protein'; acceptable because the A549 enrichment method is not stated, but the split files are not harmonised.",
+      "evidence": "manuscript Fig S1D: 'We enriched for tyrosine phosphorylated peptides' with no method; rat methods describe anti-pTyr antibody enrichment."
+    },
+    {
+      "severity": "minor",
+      "category": "template",
+      "location": "comment[sdrf template] NT=clinical-metadata",
+      "message": "clinical-metadata is declared solely to host characteristics[exposure duration] for an in-vitro cell-line stimulation; valid per the validator and templates.yaml, but the template is aimed at clinical study samples.",
+      "evidence": "TERMS.tsv: exposure duration defined only in clinical-metadata; all its other columns are optional."
     }
   ]
 }

@@ -42,6 +42,11 @@
    "id": "ols",
    "kind": "database",
    "location": "https://www.ebi.ac.uk/ols4 (EFO:0010806 enrichment of phosphorylated protein; MS:1001911 Q Exactive; UNIMOD:267, UNIMOD:259, UNIMOD:21, UNIMOD:28)"
+  },
+  {
+   "id": "rawhdr",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD004055/A549_raw_headers.tsv (instrument string and method read from the first 400 KB of each of the 3 A549 RAW files on the PRIDE FTP)"
   }
  ],
  "claims": [
@@ -56,13 +61,13 @@
   },
   {
    "location": "comment[label] / characteristics[treatment] / factor value[treatment] / source name rows 1-6",
-   "value": "SILAC light = untreated; SILAC heavy = epidermal growth factor; sources 'A549 SILAC experiment E<n> <untreated|EGF>'",
+   "value": "SILAC light = saline; SILAC heavy = epidermal growth factor; sources 'A549 SILAC experiment E<n> <saline|EGF>'",
    "source_ids": [
     "a549_sites",
     "files",
     "paper"
    ],
-   "evidence": "File names say 'A549_w_wo_EGF' (with/without EGF). The paper says only that A549 EGF data are in Table S2 ('corresponding measurements from A549 human non-small cell lung cancer cells (Table S2)'), which could not be retrieved. The deposited Phospho (STY)Sites table settles the direction: EGFR pY sites have normalized H/L of 21-74 in every experiment with a value (e.g. EGFR Y1172: QE7-E1 57.5, QE7-E2 52.6, QE7-E3 21.0; EGFR Y1110: 37.4, 70.5, 33.5), as do SHC1 Y427 and CBL Y674. EGF-induced EGFR autophosphorylation is the expected dominant response, so heavy = EGF and light = no EGF in all three QE7 experiments. Raw file _1/_2/_3 = MaxQuant experiments QE7-E1/E2/E3 by numbering; the direction is the same in all three, so the label map does not depend on this."
+   "evidence": "File names say 'A549_w_wo_EGF' (with/without EGF). Paper Fig S1D legend: 'We performed a SILAC based experiment where A549 cells were either stimulated with EGF or with saline for 5 min, similar to the rats', so the control arm is saline. The deposited Phospho (STY)Sites table settles the direction: EGFR pY sites have normalized H/L of 21-74 in every experiment with a value (e.g. EGFR Y1172: QE7-E1 57.5, QE7-E2 52.6, QE7-E3 21.0; EGFR Y1110: 37.4, 70.5, 33.5), as do SHC1 Y427 and CBL Y674. EGF-induced EGFR autophosphorylation is the expected dominant response, so heavy = EGF and light = no EGF in all three QE7 experiments. Raw file _1/_2/_3 = MaxQuant experiments QE7-E1/E2/E3 by numbering; the direction is the same in all three, so the label map does not depend on this."
   },
   {
    "location": "characteristics[biological replicate] rows 1-6",
@@ -102,13 +107,14 @@
   },
   {
    "location": "comment[instrument] / comment[proteomics data acquisition method] / comment[dissociation method] rows 1-6",
-   "value": "Q Exactive (MS:1001911) / Data-dependent acquisition / HCD",
+   "value": "Q Exactive Plus (MS:1002634) / Data-dependent acquisition / HCD",
    "source_ids": [
-    "a549_summary",
     "a549_params",
-    "paper"
+    "a549_summary",
+    "paper",
+    "rawhdr"
    ],
-   "evidence": "MaxQuant summary: Instrument 'Q Exactive' for the 20131216_QE7 files; parameters.txt uses FTMS MS/MS settings (HCD spectra on a Q Exactive); the paper's lung methods describe HCD-MS/MS, data-dependent single-shot runs."
+   "evidence": "RAW headers of all three files read 'Q Exactive Plus - Orbitrap MS' (method '3ul_264min_Singleshot_sens_20131220.meth'); MaxQuant summary reports only the family name 'Q Exactive' and the paper's lung LC-MS section names a Q-Exactive Plus. HCD MS/MS in data-dependent mode (FTMS MS/MS in parameters.txt)."
   },
   {
    "location": "comment[cleavage agent details] / comment[modification parameters] rows 1-6",
@@ -130,20 +136,37 @@
   },
   {
    "location": "comment[sdrf version] / comment[sdrf template] / comment[sdrf annotation tool] / technology type rows 1-6",
-   "value": "v2.0.0; ms-proteomics v1.1.0 + human v1.1.0 + cell-lines v1.1.0; manual curation; proteomic profiling by mass spectrometry",
+   "value": "v2.0.0; ms-proteomics + human + cell-lines v1.1.0 + clinical-metadata v1.0.0; manual curation; proteomic profiling by mass spectrometry",
    "source_ids": [
     "cellosaurus"
    ],
-   "evidence": "Human cell line A549, DDA LC-MS/MS. Split from the rat lung SDRF (annotations/PXD004055.sdrf.tsv) because organism and templates differ."
+   "evidence": "Human cell line A549, DDA LC-MS/MS. Split from the rat lung SDRF (annotations/PXD004055.sdrf.tsv) because organism and templates differ. clinical-metadata is declared for characteristics[exposure duration]."
+  },
+  {
+   "location": "comment[sample preparation batch] rows 1-6",
+   "value": "SILAC experiment E1 / E2 / E3",
+   "source_ids": [
+    "a549_summary",
+    "a549_sites"
+   ],
+   "evidence": "Each RAW file is one mixed SILAC light/heavy pair belonging to one MaxQuant experiment (QE7-E1, E2, E3 with separate ratio columns in Phospho (STY)Sites); the pair is the preparation batch."
+  },
+  {
+   "location": "characteristics[exposure duration] rows 1-6",
+   "value": "5 minute",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Paper Fig S1D legend: 'A549 cells were either stimulated with EGF or with saline for 5 min, similar to the rats'."
   }
  ],
  "limitations": [
   "The SILAC label to treatment map is inferred from the deposited quantification (EGFR/SHC1/CBL pY sites strongly up in heavy), not read from the paper's Table S2, which could not be retrieved.",
-  "EGF dose and stimulation time for these SILAC runs are not stated in accessible text (the paper's A549 stimulation methods describe 100 ng/ml EGF for the later GFP-EGFR experiments).",
   "The 20131219_QE3 re-runs of E1-E3 are listed in the MaxQuant summary but not deposited.",
   "Whether E1-E3 are separately grown cultures is not stated; they are numbered as biological replicates 1-3 because each is a separate SILAC experiment.",
   "sdrf-tools check may flag 'Gln->pyro-Glu' (UNIMOD:28) as hallucinated; that is the UNIMOD name (tool false positive).",
   "parse_sdrf convert-openms stops with 'Cannot read precursor mass tolerance: not available' because the converter cannot parse the reserved word; the value is genuinely not deposited for these rows (see precursor tolerance claim). Other corpus SDRFs approved with 'not available' precursor tolerance behave the same.",
-  "sdrf-tools reconcile MAJOR cleavage_agent_incomplete (Lys-C): the PRIDE protocol's Lys-C + trypsin digest describes the lung tissue samples; the A549 SILAC search lists only Trypsin/P and no A549 digest protocol is accessible, so only Trypsin is declared."
+  "sdrf-tools reconcile MAJOR cleavage_agent_incomplete (Lys-C): the PRIDE protocol's Lys-C + trypsin digest describes the lung tissue samples; the A549 SILAC search lists only Trypsin/P and no A549 digest protocol is accessible, so only Trypsin is declared.",
+  "EGF dose for the A549 SILAC experiment is not stated in accessible text (the 100 ng/ml in the A549 methods refers to the later GFP-EGFR experiments)."
  ]
 }

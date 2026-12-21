@@ -72,7 +72,7 @@
   },
   {
    "location": "characteristics[strain or breed] rows 1-339",
-   "value": "Sprague Dawley",
+   "value": "Sprague-Dawley",
    "source_ids": [
     "paper"
    ],
@@ -201,13 +201,13 @@
   },
   {
    "location": "assay name / comment[data file] / comment[fraction identifier] rows 1-339",
-   "value": "one raw file per row; fraction 1 for single-shot runs; pTyr rows fraction 1 = IP 'a' (QE5 file), fraction 2 = IP 'b' (QE3 file)",
+   "value": "one raw file per row; fraction 1 (all runs are single-shot)",
    "source_ids": [
     "files",
     "paper",
     "mq_summary"
    ],
-   "evidence": "339 of 342 deposited RAW files are rat lung runs (the other 3, human A549, are in annotations/PXD004055-A549.sdrf.tsv). Fig S1 legend: 'Antibody based enrichment for tyrosine phosphorylated peptides were made in two consecutive incubation steps, and each of the two samples were measured in single-shot experiments'. The two eluates of one rat's peptide mix are recorded as fractions 1 and 2 of one source; MaxQuant experiments *_Na / *_Nb are numbered a=1, b=2, but which incubation came first is not stated."
+   "evidence": "339 of 342 deposited RAW files are rat lung runs (the other 3, human A549, are in annotations/PXD004055-A549.sdrf.tsv). Fig S1 legend: 'Proteome samples were measured in single-shot experiments ... TiO2 enriched samples were also measured in single-shot experiments ... Antibody based enrichment for tyrosine phosphorylated peptides were made in two consecutive incubation steps, and each of the two samples were measured in single-shot experiments'."
   },
   {
    "location": "comment[label] rows 1-339",
@@ -220,21 +220,21 @@
   },
   {
    "location": "comment[technical replicate] rows 1-339",
-   "value": "1",
+   "value": "1 for all single-run samples; pTyr IP rows: 1 = eluate a (QE5 file), 2 = eluate b (QE3 file) of the same rat's pTyr sample",
    "source_ids": [
     "paper"
    ],
-   "evidence": "No repeated injection of the same sample is described; the two pTyr eluates are distinct fractions (see fraction claim)."
+   "evidence": "Fig S1 legend: 'Antibody based enrichment for tyrosine phosphorylated peptides were made in two consecutive incubation steps, and each of the two samples were measured in single-shot experiments'. Both incubations capture pTyr peptides from the same rat's peptide digest and MaxQuant/the pTyr workbook analyse them per rat, so they are two measurements of one sample (one source per rat, biological replicates 1-8 per group) told apart by technical replicate 1/2. They are not fractions of a separation, so no fractionation method is declared."
   },
   {
    "location": "source name rows 1-339",
-   "value": "'rat NN <EGF|saline> lung <total proteome|TiO2 phosphopeptides|pTyr IP>' for lysate rows (one pTyr IP source per rat, two fractions); 'lung lysate pulldown <well> <bait> rep<n>' for pulldown rows",
+   "value": "'rat NN <EGF|saline> lung <total proteome|TiO2 phosphopeptides|pTyr IP>' for lysate rows (one pTyr source per rat, two runs as technical replicates 1/2); 'lung lysate pulldown <well> <bait> rep<n>' for pulldown rows",
    "source_ids": [
     "mq_summary",
     "paper",
     "expdesign"
    ],
-   "evidence": "pTyr a = *_QE5_*_pTyr_N.raw, b = *_QE3_*_pTyr_N.raw: MaxQuant summary experiments Ctrl_Na/EGF_Na match QE5 files and Ctrl_Nb/EGF_Nb match QE3 files by Peptide Sequences Identified (Ctrl_7b/EGF_1b tie between QE3_pTyr_1 and _15 resolved by numbering pattern). Both eluates come from the same peptide mix (Fig S1 legend), so they share one source."
+   "evidence": "Fig S1 legend: anti-pTyr enrichment 'made in two consecutive incubation steps, and each of the two samples were measured'. Both eluates come from the same rat's peptide mix, so they share one source (technical replicates 1/2), avoiding pseudo-replication of rats. Eluate a = *_QE5_*_pTyr_N.raw and b = *_QE3_*_pTyr_N.raw: MaxQuant summary experiments Ctrl_Na/EGF_Na match QE5 files and Ctrl_Nb/EGF_Nb match QE3 files by Peptide Sequences Identified (Ctrl_7b/EGF_1b tie between QE3_pTyr_1 and _15 resolved by numbering pattern). Which eluate came from the first incubation is not stated."
   },
   {
    "location": "comment[instrument] rows 1-339",
@@ -363,6 +363,26 @@
     "expdesign"
    ],
    "evidence": "The same rat lungs were measured as total proteome, TiO2 phosphopeptides and anti-pTyr immunoprecipitates (Fig S1 legend; Methods 'Enrichment of tyrosine phosphorylated peptides' and 'Phosphopeptide enrichment by TiO2', where the TiO2 input is the supernatant of the pTyr enrichment), plus peptide pulldowns. These sub-experiments are analysed separately in the paper, so they are a factor; characteristics[enrichment process] alone cannot separate TiO2 from pTyr (both EFO:0010806)."
+  },
+  {
+   "location": "characteristics[individual] rows 1-339",
+   "value": "'rat 01'..'rat 16' on lysate rows (each rat's proteome, TiO2 and two pTyr eluate sources); 'not available' on pulldown rows",
+   "source_ids": [
+    "pTyr_xlsx",
+    "perseus",
+    "mq_summary"
+   ],
+   "evidence": "Rats 1-16 are numbered in the deposited Normalized_pTyr_ModSpecPeptides.xlsx; PROTEOME_N / TiO2_N / pTyr_N file numbers equal the rat number (Perseus EXP1 LFQ columns E_01,03,05,06,09,11,13,15 = experiment-1 rats). Pulldown lysates come from 'different rats treated with saline' that are not identified."
+  },
+  {
+   "location": "comment[sample preparation batch] rows 1-339",
+   "value": "animal experiment 1 (rats 1, 3, 5, 6, 9, 11, 13, 15) / animal experiment 2 (rats 2, 4, 7, 8, 10, 12, 14, 16) on lysate rows; not applicable on pulldown rows",
+   "source_ids": [
+    "paper",
+    "pTyr_xlsx",
+    "perseus"
+   ],
+   "evidence": "Paper Methods: 'The duplicate animal experiments were analyzed individually.' The deposited pTyr workbook groups Rat 1-16 into experiment 1 (rats 1,3,5,6 EGF + 9,11,13,15 saline) and experiment 2 (the rest); Perseus-Export-EXP1.txt holds exactly the experiment-1 rats."
   }
  ],
  "limitations": [
@@ -373,13 +393,14 @@
   "Pulldown replicate 4 of the plate experiments (82 files in ExpDesign-365) is not deposited.",
   "PROTEOME_09-16 are reused in ExpDesign-365 as 'Proteome_1-4' pulldown controls; annotated here by their proteome-experiment identity (E_09-E_16 = rats 9-16, saline).",
   "Instrument: PRIDE and MaxQuant say Q Exactive; Methods text says Q-Exactive Plus for the phospho/proteome runs. Q Exactive used.",
-  "Rat age/developmental stage not available. Strain term 'Sprague Dawley' is not an NCBITaxon term (validator warning).",
+  "Rat age/developmental stage not available. Strain term 'Sprague-Dawley' is not an NCBITaxon term (validator warning).",
   "File names for the EGFR pY998 bait say 'EGFpY988'; ExpDesign and the SNFYRAL flank say Y998; Y998 used.",
   "Normalized_TiO2_ModSpecPeptides.xlsx was read remotely in the first annotation round and is not kept in annotations/evidence; the TiO2 MaxQuant summary/parameters are kept.",
   "sdrf-tools check reports 'Gln->pyro-Glu' (comment[modification parameters], AC=UNIMOD:28) as hallucinated; UNIMOD:28 is named 'Gln->pyro-Glu' in UNIMOD, so this is a tool false positive on the '->' label.",
   "sdrf-tools reconcile BLOCKER organism_contradicted is a false positive: the PRIDE prose mentions only 'human health and disease'; PRIDE organisms, file names (Rat_Lung) and the paper ('rat lung tissue') all say Rattus norvegicus.",
-  "Pulldown lysate rats are only described as 'different rats treated with saline'; strain and sex are taken from the study's single described cohort (male Sprague Dawley). Replicates 1-4 of the DBJ files (LUNG9/11/13/15) are not asserted to be the saline rats 9-15 of the EGF experiment.",
-  "Which of the two consecutive anti-pTyr incubations is 'a' (fraction 1) is not stated; a/b follow the MaxQuant experiment suffixes.",
-  "parse_sdrf convert-openms stops with 'Cannot read precursor mass tolerance: not available' because the converter cannot parse the reserved word; the value is genuinely not deposited for these rows (see precursor tolerance claim). Other corpus SDRFs approved with 'not available' precursor tolerance behave the same."
+  "Pulldown lysate rats are only described as 'different rats treated with saline'; strain and sex are taken from the study's single described cohort (male Sprague-Dawley). Replicates 1-4 of the DBJ files (LUNG9/11/13/15) are not asserted to be the saline rats 9-15 of the EGF experiment.",
+  "parse_sdrf convert-openms stops with 'Cannot read precursor mass tolerance: not available' because the converter cannot parse the reserved word; the value is genuinely not deposited for these rows (see precursor tolerance claim). Other corpus SDRFs approved with 'not available' precursor tolerance behave the same.",
+  "Which pTyr eluate (technical replicate 1 = a, 2 = b) is the first antibody incubation is not stated; a/b follow the MaxQuant experiment suffixes. The two eluates are different capture rounds of one digest, recorded as technical replicates because they are measurements of the same rat's sample.",
+  "The TiO2 MaxQuant design includes a rerun TiO2_7_2 that is not deposited; only TiO2_7 is annotated."
  ]
 }
