@@ -1,79 +1,30 @@
 {
- "schema_version": 1,
- "artifact": "annotations/PXD006932-TMT.sdrf.tsv",
- "artifact_sha256": "e1d5fe980f43a8b31e3e5efa5359f9bbd15745a8f8e837c7fcfbfe275832a0ce",
- "verdict": "PASS",
- "summary": "Independent review of the 240-row TMT10 phospho SDRF (24 RAW x 10 channels, Exp8A/Exp8B) found no blocker or important issue. The corpus-audit flag (same sources recurring across factor groups with biological replicate 1) no longer applies: there is no factor value column, so no factor groups exist. The instrument is kept as a technical comment, and HF vs HF-X are technical replicates 1/2 of one plex. Remaining minor points come from evidence gaps that are documented as limitations.",
- "reviewer_context": {
-  "independent": true,
-  "context": "fresh reviewer subagent dispatched by the caller; producer transcript and reasoning not read; used only the SDRF, evidence manifest, local evidence under annotations/evidence/PXD006932/, validation log, spec checkout and sdrf-tools/parse_sdrf"
- },
- "evidence_manifest": "annotations/PXD006932-TMT.evidence.json",
- "checks": {
-  "spec_compliance": {
-   "status": "pass",
-   "evidence": "Active templates ms-proteomics, human and cell-lines v1.1.0 (latest in templates.yaml) were derived independently from the HeLa cell-line DDA TMT content. parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exited 0 ('Everything seems to be fine'). sdrf-tools structure: OK. All 240 rows have 46 columns. (source name, label, fraction, technical replicate) is unique per row, and (data file, label) has 240 unique pairs. Labels TMT126..TMT131 follow the spec's TMT label form."
+  "schema_version": 1,
+  "artifact": "annotations/PXD006932-TMT.sdrf.tsv",
+  "artifact_sha256": "43aafecaa5ab95e66d7b440b3a4e4148bebe19590f7dcf12a9a2f5d04b6b6017",
+  "verdict": "PASS",
+  "summary": "Independent review of the 240-row TMT10 phospho SDRF (24 RAW x 10 channels, Exp8A HF-X / Exp8B HF). Official validation passes for ms-proteomics + human; the new factor value[cell line group] is supported by the cited Thermo/LCGC summary (quote re-read from the PDF) and by reporter-intensity channel pairing that the reviewer recomputed from the deposited Phospho (STY)Sites.txt with identical results. Every row's file, fraction, label, assay name, instrument, experiment, replicate and group is internally consistent. No blocker or important findings; five minor findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent dispatched by the caller; producer transcript, reasoning and earlier review reports not read. Only the SDRF, evidence manifest, local evidence, validation log, spec and primary sources (PRIDE FTP txt.zip, Thermo/LCGC PDF, OLS, bundled UNIMOD) were used."
   },
-  "ontology_integrity": {
-   "status": "pass",
-   "evidence": "sdrf-tools check verified 18 of 19 terms. The one flag, Gln->pyro-Glu UNIMOD:28 (TA=Q, PP=Any N-term), is a correct Unimod entry and a known tool false positive. OLS lookups confirmed PRIDE:0000565 High-performance liquid chromatography, UBERON:0000002 uterine cervix and MONDO/DOID 'cervical adenocarcinoma' (not obsolete). Also correct: MS:1002523 Q Exactive HF, MS:1002877 Q Exactive HF-X, MS:1001251 Trypsin, MS:1000422 HCD and PRIDE:0000627 DDA. 'enrichment of phosphorylated protein' is a listed example under the EFO:0009090 parent in sample-metadata.yaml. Mods UNIMOD:4/35/1/21/737 have correct names and targets."
+  "evidence_manifest": "annotations/PXD006932-TMT.evidence.json",
+  "confidence": 0.8,
+  "coverage": {"deposited_runs": 24, "annotated_runs": 24, "matched_runs": 24, "fraction": 1.0, "missing": [], "invented": []},
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Active templates derived from TERMS.tsv/templates.yaml: ms-proteomics v1.1.0 + human v1.1.0 (with base/sample-metadata through extends). parse_sdrf validate-sdrf -t ms-proteomics, -t human, and the union all exit 0 ('Everything seems to be fine'). sdrf-tools structure OK. 44 columns, 240 rows, 240 unique (data file, label) pairs, factor value column after all characteristics/comment columns and mirrors characteristics[cell line group]. Not declaring cell-lines is noted as a minor finding."},
+    "ontology_integrity": {"status": "pass", "evidence": "Resolved in OLS4: MS:1002877 Q Exactive HF-X, MS:1002523 Q Exactive HF, PRIDE:0000565 High-performance liquid chromatography, PRIDE:0000627 Data-dependent acquisition, MS:1001251 Trypsin, MS:1000422 (HCD synonym of beam-type CID), EFO:0010806 enrichment of phosphorylated protein (child of EFO:0009090 per TERMS.tsv). UNIMOD (bundled unimod.xml): 4 Carbamidomethyl, 35 Oxidation, 1 Acetyl, 21 Phospho, 737 TMT6plex, 28 Gln->pyro-Glu with site Q / Any N-term, so the sdrf-tools check 'hallucinated' flag on Gln->pyro-Glu is a tool false positive. No obsolete terms."},
+    "source_evidence": {"status": "pass", "evidence": "Thermo/LCGC executive summary PDF downloaded from the cited URL: 'five cell lines were analyzed in duplicate using TMT10-plex labeling agent', ~16,000 vs ~12,000 phosphosites, just over six hours (matches abstract: ten conditions, six gradient hours). Phospho (STY)Sites.txt pulled by byte range from PRIDE FTP txt.zip; reviewer's own Pearson correlation of row-centred log2 'Reporter intensity corrected 0-9 ...___1' (non-reverse, non-contaminant, all 10 channels > 0; n=10913 Exp8A, 8052 Exp8B) reproduces TMT10_channel_correlation.tsv to two decimals: pairs 126/129N, 127N/129C, 127C/130N, 128N/130C, 128C/131 at r 0.87-0.97, all other pairs <= 0.18. Cross-experiment A-vs-B correlation keeps the same pair structure (r 0.80-0.90). mqpar.xml group 0: Reporter ion MS2, TMT10plex Nter/Lys labels 126C..131N, variable Acetyl (Protein N-term), Phospho (STY), Oxidation (M), Gln->pyro-Glu, global fixed Carbamidomethyl (C), mainSearchTol 4.5 ppm; experimentalDesignWithGroups.txt places all 24 files in Group 0 under Exp8A/Exp8B. NGHF = HF-X supported by the benchmark design and by Exp8A yielding more quantified sites than Exp8B, as the summary reports for HF-X."},
+    "file_mapping": {"status": "pass", "evidence": "The 24 distinct comment[data file] values equal exactly the 24 TMT RAW files in files.json (no missing, extra, duplicate or non-raw); each appears in 10 rows, one per TMT channel; sdrf-tools audit-existing --runs (24 TMT runs) reports 24/24 matched, none invented. Fraction identifier equals the file-name fraction number for every row; assay name = file stem + '-' + label for every row."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed: 10 source names = 5 cell line groups x 2 duplicates; group/replicate assignment per label matches the correlation pairs on all 240 rows; characteristics[cell line group] = factor value[cell line group]; biological replicate 1/2 = first/second channel of each pair; Exp8A rows all HF-X with technical replicate 2, Exp8B rows all HF with technical replicate 1; 12 fractions per experiment. Cell-line identity is encoded in characteristics + factor columns rather than only in source name."},
+    "omission_safety": {"status": "pass", "evidence": "No HeLa, tissue, disease, sex or age asserted for the five unnamed cell lines (all 'not available'), consistent with evidence that does not name them; material type 'cell line' and enrichment are sourced. Reduction/alkylation reagents left 'not available' (not stated). Assumptions not stated in sources (same physical plex on two instruments; duplicates as separate samples) are disclosed in the manifest limitations. No evidence found that the cell line names are available in open text (abstract only; web search found no source naming them)."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf --use_ols_cache_only: ms-proteomics exit 0, human exit 0, union exit 0. sdrf-tools structure exit 0; sdrf-tools check exit 1 only for the Gln->pyro-Glu (UNIMOD:28) false positive verified against unimod.xml; sdrf-tools score 100/100; sdrf-tools schema-check evidence manifest valid; sdrf-tools audit-existing (accession, 24 runs, Homo sapiens) reports one MINOR source_name_convention issue only."}
   },
-  "source_evidence": {
-   "status": "pass",
-   "evidence": "Checked mqpar.xml parameter group 0, which covers all 24 Exp8 files in experimentalDesignWithGroups.txt. It has lcmsRunType 'Reporter ion MS2', TMT10plex isobaric labels on Nter and Lys for channels 126C..131N, and Trypsin/P. Variable mods are Acetyl (Protein N-term), Phospho (STY), Oxidation (M) and Gln->pyro-Glu; Carbamidomethyl (C) is the global fixed mod. mainSearchTol is 4.5 ppm and txt_parameters reports MS/MS tol (FTMS) 20 ppm. All of these match the SDRF. PRIDE protocol: HeLa cells, phospho enrichment, fractionation and TMT. The abstract reports the TMT10 phospho experiment with offline fractionation. Cellosaurus facts for CVCL_0030 (female, 30Y6M, cervical adenocarcinoma, uterine cervix) are applied consistently. The publication full text is not accessible: ACS returns 403 and Europe PMC has the abstract only. A web search turned up no open copy."
-  },
-  "file_mapping": {
-   "status": "pass",
-   "evidence": "The 24 unique comment[data file] values exactly equal the 24 Exp8/TMT RAW files in files.json (accession PXD006932 asserted), with no extras or non-raw files. Each file has 10 rows, one per channel. NGHF files map to Q Exactive HF-X / Exp8A / technical replicate 2, and HF files map to Q Exactive HF / Exp8B / technical replicate 1. The fraction identifier equals the file-name suffix 01..12 for every row, and assay name = file stem + '-' + label."
-  },
-  "design_consistency": {
-   "status": "pass",
-   "evidence": "10 sources (one per TMT channel) x 12 fractions x 2 instrument runs = 240 rows. The design file lists Exp8A and Exp8B as separate MaxQuant experiments in group 0. Their file stems, date (20161214) and folder are the same, which supports reading them as one plex measured on two instruments, so technical replicates 1/2 sharing source names is coherent. There is no factor value column, so the earlier corpus-audit pattern (sources recurring across factor groups with biological replicate 1) is absent. Biological replicate 1 per distinct source agrees with the abstract's 'ten conditions' (one sample per condition). parse_sdrf convert-openms is reported to succeed with a single fallback condition."
-  },
-  "omission_safety": {
-   "status": "pass",
-   "evidence": "No condition, treatment, pooled/reference channel, injected mass or fractionation chemistry is invented. Reduction and alkylation reagents are 'not available' rather than guessed. Ancestry and individual are 'not available'. Documented specimen identity (HeLa, phospho enrichment, cell type, disease, tissue) is kept. The unknown identity of the ten conditions, the same-plex inference and the generic HPLC term are all listed as limitations in the manifest."
-  },
-  "deterministic_validation": {
-   "status": "pass",
-   "evidence": "Reviewer runs on the frozen hash e1d5fe98...: parse_sdrf validate-sdrf (3 templates) exit 0; sdrf-tools structure exit 0; sdrf-tools check exit 1 only from the UNIMOD:28 false positive, judged a correct term; sdrf-tools score 95/100 (design 67: no factor value columns). The validation log's latest fix-round block reports the same results, plus schema-check and manifest-coverage both passing."
-  }
- },
- "findings": [
-  {
-   "severity": "minor",
-   "category": "design",
-   "location": "source name / characteristics[biological replicate], rows 1-240",
-   "message": "The abstract's ten TMT conditions are not encoded as characteristics/factor value. The ten sources differ only by the channel suffix in source name and all carry biological replicate 1. Add the conditions as characteristics[...] + factor value[...] if the paper full text or supplement becomes available.",
-   "evidence": "Abstract: phosphopeptides quantified across ten conditions with TMT10-plex. No deposited file or accessible text names the conditions, which the manifest records as a limitation."
-  },
-  {
-   "severity": "minor",
-   "category": "provenance",
-   "location": "comment[technical replicate] / comment[experiment], rows 1-240",
-   "message": "Treating Exp8A (HF-X) and Exp8B (HF) as the same labelled plex measured twice (technical replicates 1/2 with shared sources) is an inference. If they were separately prepared plexes, they would need distinct sources.",
-   "evidence": "Supported by identical file stems, date and folder, and by the HF-X vs HF benchmark design. Not stated in accessible text, and MaxQuant quantified them as separate experiments (Exp8A/Exp8B)."
-  },
-  {
-   "severity": "minor",
-   "category": "provenance",
-   "location": "comment[instrument], Exp8A rows (NGHF files)",
-   "message": "The Q Exactive HF-X assignment rests on the '_NGHF_' file-name code and the study design. sdrf-tools reconcile flags instrument_contradicted because PRIDE lists only 'Q Exactive' and the manifest says the NGHF RAW headers report 'Q Exactive HF'.",
-   "evidence": "The manifest instrument claim explains the prototype firmware. This is plausible from the title and abstract, but no RAW-header or methods text independently confirms HF-X."
-  },
-  {
-   "severity": "minor",
-   "category": "specificity",
-   "location": "comment[fractionation method] / comment[reduction reagent] / comment[alkylation reagent], rows 1-240",
-   "message": "Fractionation uses the generic HPLC parent term, and reduction/alkylation reagents are 'not available'. Refine these if the methods become accessible.",
-   "evidence": "The manifest limitation states that fractionation chemistry and reagents are not described in accessible sources."
-  },
-  {
-   "severity": "minor",
-   "category": "tooling",
-   "location": "comment[modification parameters] (Gln->pyro-Glu), rows 1-240",
-   "message": "sdrf-tools check reports UNIMOD:28 Gln->pyro-Glu as hallucinated, but the term is valid. This is a tool false positive, not an SDRF defect.",
-   "evidence": "UNIMOD:28 is Gln->pyro-Glu on Q at Any N-term, and it matches the mqpar variable mod 'Gln->pyro-Glu'."
-  }
- ]
+  "findings": [
+    {"severity": "minor", "category": "design", "location": "characteristics[biological replicate] / source name, all rows", "message": "The two channels of each cell line are given distinct source names and biological replicate 1/2, but the source says only 'in duplicate'; whether they are separate cultures or split lysates is not known.", "evidence": "Thermo/LCGC summary: 'analyzed in duplicate'; manifest claim acknowledges 'Whether the duplicates are separate cultures is not stated'. Correction criterion: if the full paper states technical duplicates, share the source name per cell line."},
+    {"severity": "minor", "category": "spec", "location": "comment[sdrf template] (file level)", "message": "Samples are cultured cell lines (material type 'cell line') but the cell-lines template is not declared, because its required characteristics[cell line] cannot be filled.", "evidence": "TEMPLATES.adoc combination rule 5 ('cell-lines template: when samples are cultured cell lines'); TERMS.tsv cell line allow_not_available=false. Correction criterion: declare cell-lines and name the lines if the full text or authors identify them."},
+    {"severity": "minor", "category": "design", "location": "comment[instrument] / comment[technical replicate], all rows", "message": "The HF-X vs HF instrument comparison, the benchmark's main variable, is recorded only as a comment and as technical replicate 1/2, not as a factor value.", "evidence": "Abstract and Thermo summary compare phosphosite counts between instruments for this plex. Optional improvement: add factor value[instrument] alongside factor value[cell line group]."},
+    {"severity": "minor", "category": "convention", "location": "source name, all rows", "message": "Source names do not follow the <ACCESSION>-Sample-<n> convention.", "evidence": "sdrf-tools audit-existing --accession PXD006932: MINOR source_name_convention."},
+    {"severity": "minor", "category": "provenance", "location": "annotations/evidence/PXD006932/TMT10_channel_correlation.tsv, thermo_lcgc_hfx_summary_citation.txt", "message": "The two evidence files that support the new factor are untracked in git.", "evidence": "git status shows both as '??'. Commit them with the SDRF so the provenance travels with the artifact."}
+  ]
 }
