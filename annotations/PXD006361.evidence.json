@@ -1,0 +1,189 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD006361.sdrf.tsv",
+ "dataset": "PXD006361",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD006361/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD006361/files.json (PRIDE lists 4 RAW archives + 4 MaxQuant txt zips)"
+  },
+  {
+   "id": "containers",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD006361/ls_*.txt, walk_OriginalMMC.txt, rarwalk.txt, containers.json, files_raw.json: RAW names inside the 4 PRIDE archives, read by HTTP range requests (zip central directories / local headers; RAR4 file headers); OriginalMMC.zip is truncated (no central directory; 51st entry runs past the end)"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "annotations/evidence/PXD006361/manuscript.txt (full text: Munk S et al., Cell Reports 2017;21(2):546-558, doi:10.1016/j.celrep.2017.09.059, PMID 29020638)"
+  },
+  {
+   "id": "mq",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD006361/{MMCFig1txt,MMCATRiATMiFig4txt,HUCHK1iATMiFig5SUMOtxt,HUCHK1iATMiFig5Phosphotxt}_{summary,parameters}.txt (MaxQuant summary.txt/parameters.txt from the deposited txt zips)"
+  },
+  {
+   "id": "mq_quant",
+   "kind": "repository",
+   "location": "PXD006361 FTP MMCFig1txt.zip :: proteinGroups.txt and Phospho (STY)Sites.txt (read in the first annotation round; not kept locally, 65-69 MB)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "database",
+   "location": "Cellosaurus CVCL_0042 (U2OS / U-2 OS): Homo sapiens, female, 15Y, osteosarcoma of the tibia"
+  },
+  {
+   "id": "ols",
+   "kind": "database",
+   "location": "https://www.ebi.ac.uk/ols4 (MS:1002523 Q Exactive HF; PRIDE:0000568 SDS PAGE; EFO:0010806 enrichment of phosphorylated protein; EFO:0009106 sample enrichment; UNIMOD:2082 QQTGG, UNIMOD:2083 Pyro-QQTGG)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "comment[data file] / assay name / comment[file container] rows 1-327",
+   "value": "227 RAW files inside 4 PRIDE archives (OriginalMMC.zip 50, MMCATRiATMi.zip 105, HUCHK1iATMiSUMO.zip 24, HUCHK1iATMiPhospho.rar 48); assay name = file stem",
+   "source_ids": [
+    "files",
+    "containers"
+   ],
+   "evidence": "PRIDE lists only the 4 archives; RAW names were read from inside them. OriginalMMC.zip is an incomplete upload: of its 51 local entries the 51st (20141215_QE3_UPLC9_JOS_MMC_Phospho_Exp1_10.raw) is truncated and excluded. About 138 further RAW files listed in the deposited MaxQuant summary.txt were never deposited and have no rows."
+  },
+  {
+   "location": "characteristics[organism] / characteristics[organism part] / characteristics[disease] / characteristics[cell line] / characteristics[cellosaurus accession] / characteristics[cellosaurus name] / characteristics[age] / characteristics[sex] / characteristics[material type] rows 1-327",
+   "value": "Homo sapiens / bone / osteosarcoma / U2OS / CVCL_0042 / U2OS / 15Y / female / cell line",
+   "source_ids": [
+    "paper",
+    "cellosaurus"
+   ],
+   "evidence": "Paper: 'proteins from U-2-OS cells stably expressing FLAG-SUMO2-Q87R', 'His10-tagged SUMO2-K0-Q87R-expressing U-2-OS cells', 'parental U-2-OS cell line'. Cellosaurus CVCL_0042: osteosarcoma of a 15-year-old female (tibia), so organism part bone; PRIDE's 'bone marrow' was not used."
+  },
+  {
+   "location": "characteristics[cell type] / characteristics[ancestry category] / characteristics[individual] rows 1-327",
+   "value": "not available / not available / not applicable",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Not stated; a single cell line, no individual donors."
+  },
+  {
+   "location": "characteristics[genotype] / factor value[genotype] rows 1-327",
+   "value": "stable expression of FLAG-SUMO2-Q87R (195) / parental (no SUMO2 construct) (40) / stable expression of His10-SUMO2-K0-Q87R (24) / not available (68)",
+   "source_ids": [
+    "paper",
+    "mq_quant"
+   ],
+   "evidence": "Paper: cells 'stably expressing FLAG-SUMO2-Q87R' generated 'with a lentivirus'; 'control IPs were also performed from the parental U-2-OS cell line'; His10-SUMO2-K0-Q87R cells for peptide-level enrichment. SILAC IP channels: Fig 1B design (Light parental + MMC, Medium FLAG-SUMO2 untreated, Heavy FLAG-SUMO2 + MMC; label swap of the parental/untreated channels in experiment 2), confirmed by the deposited proteinGroups (SUMO1/2/3 and PML 10-23 fold lower in Light of E1 and Medium of E2 = parental). MMC phospho SILAC rows: the untreated (medium) channel is FLAG-SUMO2-Q87R cells under every reading. For the two MMC channels (light, heavy) the evidence conflicts: the paper says phosphopeptides were enriched 'from FLAG-SUMO2-Q87R U-2OS cells synchronized and treated with MMC in the same manner as for SUMOylation mapping', while the deposited MaxQuant groups the runs as 'Phospho E1 Flag' alongside 'SUMO E1 Flag', whose light channel is parental + MMC, and the L=MMC/M=untreated/H=MMC pattern matches that triplet. One of the two MMC channels may therefore be parental cells, so both are 'not available'. HU TiO2/SUMO-PHOSPHO rows: construct not stated, 'not available'. Renamed from 'genetic modification' (a clinical-metadata term) to genotype. Genotype is a clinical-metadata column, so the clinical-metadata v1.0.0 template is declared."
+  },
+  {
+   "location": "characteristics[treatment] / factor value[treatment] rows 1-327",
+   "value": "mitomycin C, 8 h (+/- ATR-45 ATRi, KU55933 ATMi); untreated; hydroxyurea, 3 h (+/- CHK1 inhibitor, + ATMi)",
+   "source_ids": [
+    "paper",
+    "containers",
+    "mq"
+   ],
+   "evidence": "Paper: cells 'blocked for 24 hr with thymidine and then treated for 8 hr with or without MMC'; 'MMC with and without ATR inhibitor (ATRi, ATR-45) and ATMi (KU55933)'; HU '3 hr'; 'one CHK1 inhibitor (CHK1i)'; Fig 5 conditions HU, +CHK1i, +CHK1i+ATMi. Per-file condition from file names (CTRL_NOMMC, MMC_DMSO, MMC_ATMi, MMC_ATRi, MMC_ATRi+ATMi, 3hHU, 3hHU-SCH, 3hHU-SCH-ATMi) and MaxQuant experiment names. The MMC+ATMi-only condition appears in the deposit though not in Fig 4B."
+  },
+  {
+   "location": "characteristics[biological replicate] / source name / comment[technical replicate] rows 1-327",
+   "value": "SILAC: bio rep 1 = experiment 1, 2 = experiment 2 (A/B and C/D portions = technical replicates 1/2); MMCATRiATMi: 4 replicates (20150720 series = 1, Replicate_*_01-03 = 2-4); HU series: EXP1-4 = 1-4, 1ST/2ND (or 20160226/20160229) injections = technical replicates 1/2; one source per condition, replicate and channel",
+   "source_ids": [
+    "containers",
+    "mq",
+    "paper"
+   ],
+   "evidence": "MaxQuant summary lists A and B (and C and D) under one experiment with the same fractions 1-10, so they are two portions of one mixed sample. Paper: 'Four biological replicates'. evidence.txt Experiment column pairs Rep0-Rep3 with the file series. HU files carry EXP1-4 and 1ST/2ND injection tags matching MaxQuant experiments '...-1ST'/'...-2ND'."
+  },
+  {
+   "location": "comment[label] rows 1-327",
+   "value": "SILAC light/medium/heavy (OriginalMMC, 150 rows); label free sample (177 rows)",
+   "source_ids": [
+    "mq"
+   ],
+   "evidence": "MMCFig1txt summary: Multiplicity 3 with Arg/Lys labels; the other three searches Multiplicity 1 (label-free), as the paper also states."
+  },
+  {
+   "location": "comment[sample preparation batch] rows 1-327",
+   "value": "SILAC SUMO-IP experiment 1 / 2; SILAC phospho experiment 1; not applicable (label-free)",
+   "source_ids": [
+    "mq"
+   ],
+   "evidence": "Each SILAC experiment is one mixed 3-plex (MaxQuant experiments 'SUMO E1/E2 Flag', 'Phospho E1 Flag')."
+  },
+  {
+   "location": "characteristics[enrichment process] / comment[experiment] / factor value[experiment] rows 1-327",
+   "value": "enrichment process: sample enrichment (EFO:0009106) for FLAG-SUMO2 protein IP and His10-SUMO2 Ni-NTA peptide enrichment; enrichment of phosphorylated protein (EFO:0010806) for TiO2 rows. experiment: MMC SILAC FLAG-SUMO2 protein IP / MMC SILAC phosphoproteome (TiO2) / MMC +/- ATRi/ATMi label-free FLAG-SUMO2 protein IP / HU +/- CHK1i/ATMi label-free His10-SUMO2 peptide enrichment / ... phosphoproteome (TiO2) / ... SUMO-PHOSPHO (TiO2)",
+   "source_ids": [
+    "paper",
+    "pride",
+    "ols",
+    "containers"
+   ],
+   "evidence": "Paper Methods 'SUMO Target Protein Enrichment' (ANTI-FLAG M2 beads, FLAG peptide elution), 'SUMO Peptide Enrichment' (Ni-NTA), and 'phospho-peptides were enriched with TiO2 beads'. No SUMO-specific term exists under EFO:0009090, so the parent 'sample enrichment' is used and the method is named in comment[experiment]. The six sub-experiments are the units compared in the paper (Figs 1-2, 4, 5), so factor value[experiment] separates them. SUMO-PHOSPHO is named only by its files; recorded as TiO2 phospho enrichment."
+  },
+  {
+   "location": "comment[fraction identifier] / comment[fractionation method] rows 1-327",
+   "value": "FLAG-IP runs fractions 1..n (_01-10, _01-06, _01-05) = SDS PAGE (PRIDE:0000568); MMC phospho _01-09 = 1-9 and pooled _1-4 = 15, High-pH reversed-phase; HU runs single-shot: 1, not applicable",
+   "source_ids": [
+    "paper",
+    "containers",
+    "mq"
+   ],
+   "evidence": "Paper: FLAG-enriched SUMO proteins 'were processed by in-gel digestion for LC-MS/MS analysis'; with 5-10 numbered runs per sample and MaxQuant fraction numbers per run, these are gel slices of an SDS PAGE separation (inferred: the slicing is described only in the Supplemental Procedures). Paper: 'Tryptic digests of whole-cell lysates were separated by offline high-pH reverse-phase fractionation, and phospho-peptides were enriched with TiO2 beads'. The pooled Phospho_Exp1_1-4 file is given fraction 15, outside the 1-14 range of the series, because it is a pool of fractions 1-4."
+  },
+  {
+   "location": "comment[instrument] / comment[dissociation method] / comment[proteomics data acquisition method] rows 1-327",
+   "value": "Q Exactive HF / HCD (beam-type CID) / Data-dependent acquisition",
+   "source_ids": [
+    "paper",
+    "containers"
+   ],
+   "evidence": "Paper: 'LC-MS/MS on a Q-Exactive high-frequency (HF) instrument'; RAW header instrument strings of the first RAW in OriginalMMC.zip, MMCATRiATMi.zip and HUCHK1iATMiSUMO.zip read 'Q Exactive HF' (RAR files share the QE3/QE5 codes). Q Exactive HF fragments by HCD in DDA mode."
+  },
+  {
+   "location": "comment[cleavage agent details] / comment[modification parameters] rows 1-327",
+   "value": "Trypsin (+ Lys-C for HU His10-SUMO2 peptides); per-search modifications incl. QQTGG/Pyro-QQTGG (K) for SUMO searches",
+   "source_ids": [
+    "mq",
+    "paper"
+   ],
+   "evidence": "MaxQuant parameters/summary: Trypsin/P, Carbamidomethyl (C) fixed; variable mods per search (MMCFig1: Oxidation, Acetyl Protein N-term, Gln->pyro-Glu, Phospho (STY), QQTGG, Pyro-QQTGG; MMCATRiATMiFig4: Oxidation, Acetyl, Deamidation (NQ), Gln->pyro-Glu, QQTGG, Pyro-QQTGG; HU SUMO: Oxidation, Acetyl, Phospho, Deamidation, Gln->pyro-Glu, Carbamyl (K, N-term), QQTGG, Pyro-QQTGG; HU Phospho: Oxidation, Acetyl, Phospho). Paper: His10-SUMO2 proteins were 'digested with endolysylpeptidase' (Lys-C) before trypsin."
+  },
+  {
+   "location": "comment[precursor mass tolerance] / comment[fragment mass tolerance] / comment[reduction reagent] / comment[alkylation reagent] rows 1-327",
+   "value": "not available / 20 ppm / not available / not available",
+   "source_ids": [
+    "mq"
+   ],
+   "evidence": "parameters.txt: 'MS/MS tol. (FTMS) 20 ppm'; no main-search precursor tolerance (no mqpar.xml deposited); reagents are only in the unavailable Supplemental Procedures."
+  },
+  {
+   "location": "comment[sdrf version] / comment[sdrf template] / comment[sdrf annotation tool] / technology type rows 1-327",
+   "value": "v2.0.0; ms-proteomics + human + cell-lines v1.1.0 + clinical-metadata v1.0.0; manual curation",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Human cell line U2OS treated with drugs (MMC, HU, kinase inhibitors) and carrying engineered SUMO2 constructs; clinical-metadata declared for the genotype column."
+  }
+ ],
+ "limitations": [
+  "About 138 searched RAW files are not deposited (OriginalMMC.zip truncated; proteome runs never uploaded); no rows are invented for them.",
+  "SDS PAGE for the FLAG-IP fractions is inferred from 'in-gel digestion' plus numbered fractions; the slicing protocol is in the Supplemental Procedures, which were not retrieved.",
+  "The E2 SILAC map (Heavy = MMC, Light = untreated) rests on the Fig 1B label-swap arrow and a weak ratio agreement (rho 0.23); the parental (Medium) channel is strongly supported.",
+  "The 20160405 SUMO-PHOSPHO-2hHU file names conflict with '3hHU' in MaxQuant experiments and the paper; 3 h used.",
+  "Phospho_Exp1_1-4 (pooled fractions 1-4) is given fraction identifier 15 to keep it distinct from fractions 1-9.",
+  "HF for the 48 RAR files is inferred from instrument codes, not read from headers.",
+  "Precursor tolerance not deposited: parse_sdrf convert-openms stops on the reserved word 'not available'.",
+  "sdrf-tools reconcile may report instrument_contradicted (PRIDE text says 'Q exactive plus or HF') and organism-part differences (PRIDE 'bone marrow'); both are explained in the claims.",
+  "Audit possible_aliquot_split_sources flags 'rep1/rep2' source names; these are independent biological replicates (paper: four biological replicates), not aliquots of one pool.",
+  "sdrf-tools check flags 'Gln->pyro-Glu' (UNIMOD:28), 'QQTGG' (UNIMOD:2082) and 'Pyro-QQTGG' (UNIMOD:2083) as hallucinated; OLS returns exactly these labels for these accessions, so these are tool false positives.",
+  "MMC phospho SILAC light/heavy genotype is 'not available' because the paper (all FLAG-SUMO2 cells) and the deposited MaxQuant triplet grouping (matching the SUMO E1 design with a parental light channel) disagree.",
+  "20141215_QE3_UPLC9_JOS_MMC_Phospho_Exp1_01.raw compresses unusually well inside OriginalMMC.zip (about 8.7 MB for 696 MB), so it may be damaged; it is annotated as deposited."
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD006932.sdrf.tsv",
+ "dataset": "PXD006932",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD006932/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD006932/files.json (220 RAW + experimentalDesignWithGroups.txt + txt.zip)"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "annotations/evidence/PXD006932/manuscript.txt (abstract only: Kelstrup et al., J Proteome Res 2018;17:727-738, doi:10.1021/acs.jproteome.7b00602, PMID 29183128; full text not open access)"
+  },
+  {
+   "id": "design",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD006932/experimentalDesignWithGroups.txt (deposited MaxQuant design: original folder path, parameter group, experiment and fraction per RAW file; 218 of 220 RAW)"
+  },
+  {
+   "id": "mqpar",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD006932/mqpar.xml, txt_parameters.txt, txt_summary.txt (from txt.zip on the PRIDE FTP; MaxQuant 1.5.8.3 search of 218 RAW)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "database",
+   "location": "Cellosaurus CVCL_0030 (HeLa): Homo sapiens, female, 30Y6M, HPV-related cervical adenocarcinoma, derived from uterine cervix (UBERON:0000002), epithelial"
+  },
+  {
+   "id": "ols",
+   "kind": "database",
+   "location": "https://www.ebi.ac.uk/ols4 (MS:1002877 Q Exactive HF-X; MS:1002523 Q Exactive HF; PRIDE:0000565 High-performance liquid chromatography; EFO:0010806; UNIMOD:4/35/1/28/7/21/737)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "comment[data file] / assay name rows 1-196",
+   "value": "196 label-free HeLa RAW files, one row each",
+   "source_ids": [
+    "files",
+    "design"
+   ],
+   "evidence": "files.json lists 220 RAW; 196 are label-free HeLa runs (Exp3A/B, Exp6A/B, Exp7A/B, x_LFQprot 46-fraction, LFQphos, PhosOpt). The 24 TMT10 Exp8 RAW are annotated in annotations/PXD006932-TMT.sdrf.tsv."
+  },
+  {
+   "location": "source name / characteristics[biological replicate] / comment[technical replicate] / comment[experiment] rows 1-196",
+   "value": "one 'HeLa digest <experiment>' source per deposited experiment; biological replicate 1; technical replicate = injection number within the source (1..n); experiment from the file name",
+   "source_ids": [
+    "files",
+    "design"
+   ],
+   "evidence": "Each experiment measures one HeLa digest repeatedly with different instrument settings (file names e.g. '20161213_NGHF_DBJ_SA_Exp3A_HeLa_1ug_15min_15000_01..03'); the deposited design groups files by experiment. No independent cultures are described, so biological replicate 1. The same source appearing under several method-variant factor values is intended: the benchmark compares acquisition methods on one digest (audit check biolrep_collapsed_within_factor is expected here). Technical replicates are numbered across all injections of a source (not per method), because the (source, replicate, fraction, label) coordinate must stay unique when one fractionated digest is run with two methods (x_LFQprot 15000 series = 1, 7500 series = 2)."
+  },
+  {
+   "location": "comment[method variant] / factor value[method variant] / factor value[instrument] rows 1-196",
+   "value": "gradient length, MS2 resolution and max IT parsed from the file name; instrument per file code",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "File names encode '<gradient>min_<MS2 resolution>' (e.g. '_7min_7500_', '_30min_30000_54ms') or max IT ('_128ms_', '_96ms_'); the abstract compares instruments, gradients and MS2 resolutions ('productive MS/MS acquisition above 40 Hz at 7500 resolution'). The file 20170517_..._PhosOpt_TiO2_Hela_LowBind_500ug_250ugBeads_2nd_02.raw is mapped in the deposited design to experiment 'Exp15A_LFQphos_Hela_500ug_pool_15min_45000_02' (and its MS/MS count, 7926, is close to that of 15min_45000_01, 7900), so it is annotated as an LFQphos 15 min / MS2 45000 run (technical replicate 13). The PRIDE file LFQphos_..._15min_45000_02.raw is also deposited but is not in the search; it keeps its file-name condition."
+  },
+  {
+   "location": "comment[instrument] rows 1-196",
+   "value": "Q Exactive HF-X (NGHF, QE5 files) / Q Exactive HF (HF files)",
+   "source_ids": [
+    "files",
+    "paper",
+    "design"
+   ],
+   "evidence": "RAW names carry the instrument code: '_HF_' = Q Exactive HF (MS:1002523); '_NGHF_' (the next-generation HF prototype; note that all deposited files share the 'NG-HF-Bremen' folder, so the file-name code, not the folder, separates the instruments) and '_QE5_' = Q Exactive HF-X (MS:1002877). The study is the HF-X versus HF benchmark (title/abstract: 'benchmarked the performance of ... the Q Exactive HF-X, against its predecessor'), and experiments are paired A (NGHF) / B (HF). The NGHF RAW headers report 'Q Exactive HF' because the prototype ran pre-release firmware (recorded in the earlier annotation round); PRIDE lists 'Q Exactive'."
+  },
+  {
+   "location": "characteristics[organism] / characteristics[organism part] / characteristics[disease] / characteristics[cell type] / characteristics[cell line] / characteristics[cellosaurus accession] / characteristics[cellosaurus name] / characteristics[material type] / characteristics[sex] / characteristics[age] / characteristics[developmental stage] rows 1-196",
+   "value": "Homo sapiens / uterine cervix / cervical adenocarcinoma / epithelial cell / HeLa / CVCL_0030 / HeLa / cell line / female / 30Y6M / adult",
+   "source_ids": [
+    "pride",
+    "files",
+    "cellosaurus"
+   ],
+   "evidence": "PRIDE protocol: 'HeLa cells were lysed and digested with trypsin'; file names say HeLa/Hela. Cellosaurus CVCL_0030 gives the donor and tissue facts."
+  },
+  {
+   "location": "characteristics[ancestry category] / characteristics[individual] rows 1-196",
+   "value": "not available",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Not stated in accessible sources."
+  },
+  {
+   "location": "characteristics[enrichment process] / factor value[enrichment process] rows 1-196",
+   "value": "enrichment of phosphorylated protein (LFQphos, PhosOpt: 13 rows); not applicable (proteome runs: 183 rows)",
+   "source_ids": [
+    "pride",
+    "files",
+    "mqpar"
+   ],
+   "evidence": "PRIDE protocol: 'Phosphopeptide enrichment ... performed as specified'; abstract: 'rapid phosphoproteomics with ... short single-shot 15 min LC-MS/MS'; file names 'LFQphos', 'PhosOpt_TiO2'; folder 'Exp15-CPH-PhosphoEnrich-Test-LFQ' searched with Phospho (STY). Enrichment is a compared condition of the benchmark, so it is also a factor."
+  },
+  {
+   "location": "comment[fraction identifier] / comment[fractionation method] rows 1-196",
+   "value": "file-name fraction number with High-performance liquid chromatography for Exp7A/B (12 fractions) and x_LFQprot (46 fractions); 1 and not applicable for single-shot runs",
+   "source_ids": [
+    "files",
+    "design",
+    "paper"
+   ],
+   "evidence": "The 12- and 46-fraction runs are offline fractions: deposited folder names 'Exp7-proteome 12 fracs concat' and 'Exp12-CPH-46fracs proteome' / 'Exp8-TMT10-Phospho' with file names '12frac'/'46frac' and MaxQuant fraction numbers per file; the abstract mentions 'offline peptide fractionation'. The chromatographic mode is not stated in accessible text, so the generic parent term High-performance liquid chromatography (PRIDE:0000565) is used; fraction identifier = the file-name fraction number."
+  },
+  {
+   "location": "comment[cleavage agent details] / comment[modification parameters] rows 1-196",
+   "value": "Trypsin; modifications per MaxQuant parameter group",
+   "source_ids": [
+    "mqpar",
+    "pride",
+    "design"
+   ],
+   "evidence": "PRIDE: 'digested with trypsin'. mqpar.xml parameterGroups: all groups Trypsin/P, max 2 missed cleavages, fixed Carbamidomethyl (C); variable mods Group 1 (Exp7, Exp12 46-fraction proteome): Oxidation (M), Acetyl (Protein N-term), Deamidation (NQ), Gln->pyro-Glu, Phospho (STY); Group 2 (Exp15 LFQ phospho test): Oxidation, Acetyl (Protein N-term), Gln->pyro-Glu, Phospho (STY); Group 3 (Exp3, Exp6): Oxidation, Acetyl (Protein N-term), Gln->pyro-Glu, Deamidation (NQ); Group 0 (Exp8 TMT): Acetyl (Protein N-term), Phospho (STY), Oxidation (M), Gln->pyro-Glu with TMT10plex isobaric labels. Group per file from experimentalDesignWithGroups.txt; the two files missing from the design (x_LFQprot ..._15min_7500_26, LFQphos ..._15min_45000_02) take the group of their series. Columns are 'not applicable' where a group lacks the mod."
+  },
+  {
+   "location": "comment[precursor mass tolerance] / comment[fragment mass tolerance] rows 1-196",
+   "value": "4.5 ppm / 20 ppm",
+   "source_ids": [
+    "mqpar"
+   ],
+   "evidence": "mqpar.xml: mainSearchTol 4.5 (searchTolInPpm true) for every parameter group; MS/MS match tolerance for FTMS 20 ppm (msmsParamsArray; txt_parameters.txt 'MS/MS tol. (FTMS) 20 ppm')."
+  },
+  {
+   "location": "comment[label] / comment[proteomics data acquisition method] / comment[dissociation method] / technology type rows 1-196",
+   "value": "label free sample / Data-dependent acquisition / HCD / proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride",
+    "mqpar"
+   ],
+   "evidence": "Label-free runs (MaxQuant lcmsRunType 'Standard', multiplicity 1 for groups 1-3); Q Exactive HF/HF-X acquire HCD MS/MS in data-dependent mode (PRIDE dissociation HCD; MaxQuant FTMS MS/MS). The abstract's DIA outlook runs are not part of this deposit."
+  },
+  {
+   "location": "comment[reduction reagent] / comment[alkylation reagent] rows 1-196",
+   "value": "not available",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "Not described in the PRIDE protocol or abstract (carbamidomethyl-C fixed implies alkylation, reagent unstated)."
+  },
+  {
+   "location": "comment[sdrf version] / comment[sdrf template] / comment[sdrf annotation tool] rows 1-196",
+   "value": "v2.0.0; ms-proteomics + human + cell-lines v1.1.0; manual curation",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Human cell line, DDA LC-MS/MS."
+  },
+  {
+   "location": "characteristics[mass] / factor value[mass] rows 1-196",
+   "value": "100 ng / 1 ug (injected amount, Exp3 and Exp6 single-shot runs); not available (Exp7 12-fraction and x_LFQprot 46-fraction runs, whose file names give the 100 ug starting digest, and LFQphos runs, whose file names give the 500 ug phospho-enrichment input)",
+   "source_ids": [
+    "files",
+    "design",
+    "paper"
+   ],
+   "evidence": "TERMS.tsv defines characteristics[mass] as the injected mass. File names of the single-shot runs carry the injected amount ('_100ng_', '_1ug_'); Exp6 ('Exp6-comparisonSensitivity') compares them and the abstract reports equal coverage 'at 10-fold lower sample loads', so mass is a factor. For the fractionated proteome series '_100ug_' is the digest split into 12 or 46 fractions and for LFQphos '_500ug_' is the amount taken into TiO2 enrichment; per-injection amounts are not stated, so 'not available'."
+  },
+  {
+   "location": "comment[technical replicate] / comment[fraction identifier] x_LFQprot fraction 26 rows",
+   "value": "..._15min_7500_26_02.raw = fraction 26 of the 7500 series (technical replicate 2); ..._15min_7500_26.raw = additional deposited injection of fraction 26 (technical replicate 3)",
+   "source_ids": [
+    "design",
+    "files"
+   ],
+   "evidence": "experimentalDesignWithGroups.txt lists '_15min_7500_26_02.raw' in experiment Exp12A_LFQprot_100ug_46frac_15min_7500_01-46 and does not list '_15min_7500_26.raw', which PRIDE nevertheless holds; the searched file is placed in the 46-fraction set and the unsearched one is kept as an extra injection."
+  }
+ ],
+ "limitations": [
+  "Paper full text is not accessible (ACS, no PMC copy); method details rely on file names, the deposited MaxQuant design and mqpar.xml.",
+  "Fractionation chemistry (likely high-pH reversed-phase with concatenation, per the 'fracs concat' folder name) is not stated in accessible text; recorded as the parent term HPLC.",
+  "NGHF instrument call (HF-X) contradicts the RAW header string 'Q Exactive HF'; see instrument claim. sdrf-tools reconcile MAJOR instrument_contradicted is the expected HF vs HF-X comparison.",
+  "sdrf-tools reconcile BLOCKER labelled_annotated_as_label_free: PRIDE registers TMT quantification for the dataset; the TMT runs are in the PXD006932-TMT SDRF and these 196 runs are label-free.",
+  "sdrf-tools check may flag 'Gln->pyro-Glu' (UNIMOD:28): tool false positive on the UNIMOD name.",
+  "Same HeLa digest source across method-variant factor groups is by design (benchmark of acquisition methods).",
+  "PhosOpt_TiO2_..._2nd_02.raw is annotated by the deposited design mapping (LFQphos 15 min / 45000) although its file name suggests a TiO2 bead-amount test; the separately deposited LFQphos_..._45000_02.raw was not searched.",
+  "Starting amounts not recorded as characteristics[mass]: 100 ug digest for the Exp7 and x_LFQprot fractionation series; 500 ug input for LFQphos TiO2 enrichment; 2 mg for the TMT experiment (in the TMT SDRF)."
+ ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD008988.sdrf.tsv",
+  "artifact_sha256": "e9a017ed5988957bc56cd6534c5546dfd8e8ea75a91a742037d6a36056320e49",
+  "verdict": "PASS",
+  "summary": "Fresh independent review of the fix-round SDRF (156 rows = 52 RAW files x 3 SILAC channels, 9 sources = 3 time points x 3 replicates). Deterministic validation passes for all three declared templates; every row's source, replicate, fraction, series, instrument, label, time point and batch was recomputed from the RAW headers (independently spot-checked on the PRIDE FTP) and the deposited msf (independently range-read). No blocker or important issue remains; four minor findings are listed.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent run directly by the caller; did not read producer transcript, report reasoning or prior review verdicts; re-fetched PRIDE file list, 5 RAW headers, the msf workflow XML and Cellosaurus independently"
+  },
+  "evidence_manifest": "annotations/PXD008988.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "parse_sdrf validate-sdrf: ms-proteomics 'Everything seems to be fine' (exit 0); vertebrates and cell-lines exit 0 with warnings only (NEDH not in NCBITaxon, INS-1E not in CLO/BTO/EFO - expected for Cellosaurus-backed cell line and breed); default template exit 0. sdrf-tools structure OK. Columns cover ms-proteomics/vertebrates/cell-lines(+sample-metadata) required set; row uniqueness source+assay+label holds (156 unique assay names, no duplicated source/fraction/label/technical-replicate key)."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check: 18/18 terms verified, CLEAN. Manually confirmed: Orbitrap Fusion MS:1002416, Q Exactive HF MS:1002523, HCD MS:1000422, DDA PRIDE:0000627, Trypsin MS:1001251, HILIC PRIDE:0000554; UBERON:0000006 = 'islet of Langerhans' (OLS); Cellosaurus CVCL_0351 INS-1E, Male, NEDH, NCBI_TaxID 10116, Rat insulinoma; UNIMOD 4/35/1/481/259/188/267 match the msf Modification elements."},
+    "source_evidence": {"status": "pass", "evidence": "msf (first 30 MB range-read from PRIDE FTP): Sequest HT PeptideTolerance 10 ppm, FragmentTolerance 0.5 Da, Trypsin KR/P, static Carbamidomethyl C (UNIMOD 4), dynamic Oxidation M, K Label:13C(2)15N(2) (1787), K Label:13C(6)15N(2) (259), R Label:13C(6) (188), R Label:13C(6)15N(4) (267), protein N-term Acetyl; quant method 'SILAC 3plex (Arg6, Lys4 | Arg10, Lys8)' with Medium = R 188 + K Label:2H(4) (481), Heavy = R 267 + K 259. PRIDE dataProcessingProtocol gives light=0, medium=2, heavy=5 min; abstract and PRIDE give 17 mM glucose and purified nuclei. RAW headers re-read for FUS05811, FUS05838, QHF_003920, QHF_003944 match raw_headers.tsv (sample name, instrument, method)."},
+    "file_mapping": {"status": "pass", "evidence": "PRIDE v3 files API (projectAccessions = PXD008988): 53 files = 52 RAW + 1 msf; all 52 RAW appear in comment[data file], each exactly 3 times (one per SILAC channel), no extra or non-raw files. msf WorkflowInputFiles: Replicate1 = FUS05821-26 + QHF_003920-31 (18), Replicate2 = FUS05827-32 + QHF_003932-44 incl. undeposited QHF_003943/_CORRUPTED (18 deposited), Replicate3 = FUS05811-20 + FUS05833-38 (16); matches the SDRF replicate assignment for all 52 files."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed per row from raw_headers.tsv: biological replicate = replicate number in sample name (and msf folder), fraction identifier = F/N index (phospho series +100), comment[experiment] series word, instrument by file prefix, assay name '<stem>-<label>', time point by label, treatment/concentration not applicable at 0 min and Glucose/17 mM at 2 and 5 min, sample preparation batch = replicate: 0 mismatches over 156 rows. Factor value[sampling time] mirrors characteristics[sampling time]; 3 conditions x 52 files; biological replicate 1-3 restarts per factor group; technical replicate 1 (no repeated sample names)."},
+    "omission_safety": {"status": "pass", "evidence": "Every characteristic traced to Cellosaurus, PRIDE, abstract, RAW header or msf. Nuclear fraction (cellular component), cell type, organism part and 17 mM glucose are captured. The only unclaimed material context is the chemistry behind the 'phosphorylation' series (no accessible text documents an enrichment; full text not open access), which is recorded via comment[experiment] and stated as a limitation rather than invented. PRIDE's mouse organism entry is correctly treated as a search-database artefact (msf search used MOUSE + rat FASTA; INS-1E is rat)."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (default, ms-proteomics, vertebrates, cell-lines) all exit 0; sdrf-tools structure exit 0 (OK); sdrf-tools check exit 0 (CLEAN 18/18); sdrf-tools score exit 0 (100/100). Validation log latest fix round also shows schema-check valid manifest, manifest-coverage complete, convert-openms success."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[fraction identifier], 54 rows of the phosphorylation fraction series (values 101-106)",
+      "message": "Phosphorylation-series fractions are encoded as F+100 (101-106) rather than the acquired fraction numbers F1-F6; the offset is documented only in the evidence manifest, not in the SDRF.",
+      "evidence": "RAW header sample names give F1-F6 (e.g. FUS05838_TK.raw 'SILAC_Nuclear_proteins_phosphorylation_3_F6' -> 106). The encoding keeps both series of one source in one fraction group, matching the deposited PD analysis that processed all files of a replicate folder together; comment[experiment] distinguishes the series. Acceptable, but downstream users must read the manifest to recover the original numbers."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "rows with comment[experiment] = 'phosphorylation fraction series'",
+      "message": "No characteristics[enrichment process] for the 'phosphorylation' series; if the paper full text (Kang et al. 2018, JPR 17:1664) confirms a phosphopeptide enrichment step (e.g. TiO2), add 'enrichment of phosphorylated Protein' to those rows.",
+      "evidence": "Only the RAW header sample names indicate the series; the abstract and PRIDE protocols do not describe an enrichment, and the deposited search contains no Phospho modification, so leaving it unclaimed is the safe choice."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[modification parameters] column 44 (NT=Label:2H(4);AC=UNIMOD:481;TA=K)",
+      "message": "The medium-lysine label follows the PD quantification method (Label:2H(4), UNIMOD:481, +4.0251) while the deposited Sequest node searched K +4.00078 (Label:13C(2)15N(2), UNIMOD:1787); the SDRF therefore does not reproduce the deposited search exactly.",
+      "evidence": "msf workflow XML: DynamicModification2 UnimodAccession=1787 DeltaMass=4.00078; quant method Medium channel K Label:2H(4) UnimodAccession=481 DeltaMass=4.02511. The reagent choice is reasonable for reanalysis and is documented in the manifest limitations."
+    },
+    {
+      "severity": "minor",
+      "category": "file_mapping",
+      "location": "comment[data file] FUS05832_TK.raw (3 rows, rep2 phosphorylation F6)",
+      "message": "FUS05832_TK.raw is only 45,400 bytes on PRIDE and probably contains no usable spectra; it is annotated because it is deposited.",
+      "evidence": "PRIDE files API fileSizeBytes 45400 vs 0.4-1.7 GB for every other RAW; header still readable (sample name phosphorylation_2_F6). Documented in manifest limitations."
+    }
+  ]
+}

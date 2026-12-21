@@ -34,3 +34,115 @@ annotations/PXD004055.evidence.json: valid evidence-manifest
 $ sdrf-tools manifest-coverage ...
 Manifest covers every column with a value (25 column(s)).
 exit 0
+
+===== fix round (2026-12-17T21:49:33Z) — factor value[enrichment process] added; sdrf version v2.0.0; evidence copied to annotations/evidence =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD004055.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: Sprague Dawley in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD004055.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD004055.sdrf.tsv
+Hallucination Report: annotations/PXD004055.sdrf.tsv
+  Terms checked:     15
+  Verified:          14
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339]: 'Gln->pyro-Glu' in comment[modification parameters]__4
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD004055.sdrf.tsv --record annotations/evidence/PXD004055/pride.json --accession PXD004055
+PXD004055: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_contradicted (characteristics[organism]): the record names only Homo sapiens and never Rattus norvegicus  [declared 'Rattus norvegicus']
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD004055.evidence.json
+annotations/PXD004055.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD004055.sdrf.tsv annotations/PXD004055.evidence.json
+Manifest covers every column with a value (26 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD004055.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 339 times.
+      1 WARNING: "No sample number identifier" occurred 678 times.
+      1 SUCCESS (WARNINGS=2): PXD004055.sdrf.tsv
+      1 PROCESSING: PXD004055.sdrf.tsv
+      1 Files per condition: dict_values([8, 8, 16, 8, 8, 16, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+      1 Factor columns: ['factor value[enrichment process]', 'factor value[bait peptide]', 'factor value[treatment]']
+      1 Conditions (96): dict_keys(['not applicable|not applicable|epidermal growth factor', 'metal oxide affinity chromatography|not applicable|epidermal growth factor', 'immunoprecipitation|not applicable|epidermal growth factor', 'not applicable|not applicable|saline', 'metal oxide affinity chromatography|not applicable|saline', 'immunoprecipitation|not applicable|saline', 'affinity chromatography|Egfr Y998 phosphopeptide SNFYRAL|not applicable', 'affinity chromatography|Egfr Y1069 phosphopeptide LQRYSSD|not applicable', 'affinity chromatography|Egfr Y1172 phosphopeptide NPDYQQD|not applicable', 'affinity chromatography|Egfr Y1197 phosphopeptide NAEYLRV|not applicable', 'affinity chromatography|none (empty streptavidin beads, background control)|not applicable', 'affinity chromatography|Ptk2 Y928 phosphopeptide DKVYENV|not applicable', 'affinity chromatography|Spna2 Y942 phosphopeptide PSAYGSV|not applicable', 'affinity chromatography|Gab1 Y659 phosphopeptide RVDYVVV|not applicable', 'affinity chromatography|Fam59a Y453 phosphopeptide ELPYEEL|not applicable', 'affinity chromatography|ACK1 Y518 phosphopeptide KPTYDPV|not applicable', 'affinity chromatography|Egfr Y870 phosphopeptide EKEYHAE|not applicable', 'affinity chromatography|Pabpc1 Y54 phosphopeptide SLGYAYV|not applicable', 'affinity chromatography|Pabpc1 Y56 phosphopeptide GYAYVNF|not applicable', 'affinity chromatography|Egfr Y1109 phosphopeptide NPVYHNQ|not applicable', 'affinity chromatography|ERFI Y859 phosphopeptide STHYYLL|not applicable', 'affinity chromatography|Vav1 Y826 phosphopeptide GEIYGRV|not applicable', 'affinity chromatography|Egfr Y1171 phosphopeptide NPDYQQD|not applicable', 'affinity chromatography|Gab2 Y603 phosphopeptide SVDYLAL|not applicable', 'affinity chromatography|Erk1 Y185 phosphopeptide LTEYVAT|not applicable', 'affinity chromatography|Egfr Y1137 phosphopeptide NPEYLNT|not applicable', 'affinity chromatography|Egfr Y1091 phosphopeptide VPEYINQ|not applicable', 'affinity chromatography|Egfr Y1016 phosphopeptide ADEYLIP|not applicable', 'affinity chromatography|Fgd5 Y898 phosphopeptide TLLYTHP|not applicable', 'affinity chromatography|hbp23 Y193 phosphopeptide SKEYFSK|not applicable', 'affinity chromatography|PLCg Y1253 phosphopeptide EARYQQP|not applicable', 'affinity chromatography|Tenc1 Y668 phosphopeptide DFGYRPA|not applicable', 'affinity chromatography|Bub2l1 Y854 phosphopeptide SLPYLEQ|not applicable', 'affinity chromatography|Mapk13 Y182 phosphopeptide MTGYVVT|not applicable', 'affinity chromatography|Gab1 Y317 phosphopeptide GNTYQVP|not applicable', 'affinity chromatography|Lyn Y244 phosphopeptide WMGYYNN|not applicable', 'affinity chromatography|FRP5 Y1150 phosphopeptide KVLYTYL|not applicable', 'affinity chromatography|Cpne8 Y423 phosphopeptide VQLYGPT|not applicable', 'affinity chromatography|Shank3 Y197 phosphopeptide FMDYVQL|not applicable', 'affinity chromatography|Fbp2 Y216 phosphopeptide NEGYAKY|not applicable', 'affinity chromatography|CrkL Y127 phosphopeptide NLEYVRT|not applicable', 'affinity chromatography|Efhd2 Y83 phosphopeptide FNPYTEF|not applicable', 'affinity chromatography|Ptpn11 Y546 phosphopeptide GHEYTNI|not applicable', 'affinity chromatography|Fgr Y197 phosphopeptide GGYYITT|not applicable', 'affinity chromatography|Shc1 Y423 phosphopeptide DPSYVNV|not applicable', 'affinity chromatography|SgK269 Y631 phosphopeptide PNAYDNL|not applicable', 'affinity chromatography|Pik3r1 Y580 phosphopeptide RDQYLMW|not applicable', 'affinity chromatography|Pbp1 Y92 phosphopeptide SINYMVA|not applicable', 'affinity chromatography|LckBP1 Y323 phosphopeptide RREYPVP|not applicable', 'affinity chromatography|eIF2b Y578 phosphopeptide SLKYAYN|not applicable', 'affinity chromatography|Gstp1 Y109 phosphopeptide TLIYTNY|not applicable', 'affinity chromatography|Slamf6 Y322 phosphopeptide MTIYSIV|not applicable', 'affinity chromatography|STAM1 Y199 phosphopeptide STLYPST|not applicable', 'affinity chromatography|Rufy1 Y314 phosphopeptide QKNYVEE|not applicable', 'affinity chromatography|Dlg2 Y726 phosphopeptide GRDYHFV|not applicable', 'affinity chromatography|Calm1 Y100 phosphopeptide GNGYISA|not applicable', 'affinity chromatography|Tjp2 Y1093 phosphopeptide PDIYAVP|not applicable', 'affinity chromatography|Wdr1 Y72 phosphopeptide SGFYIAS|not applicable', 'affinity chromatography|Tens1 Y652 phosphopeptide EGPYPYA|not applicable', 'affinity chromatography|Lmo7b Y133 phosphopeptide NNPYYHG|not applicable', 'affinity chromatography|Epha1 Y782 phosphopeptide DGTYETQ|not applicable', 'affinity chromatography|Pik3ap1 Y694 phosphopeptide FGVYESG|not applicable', 'affinity chromatography|PI3KR1 Y431 phosphopeptide VSKYQQD|not applicable', 'affinity chromatography|Pgam1 Y92 phosphopeptide ERHYGAL|not applicable', 'affinity chromatography|Sh2b1 Y55 phosphopeptide HPQYAEP|not applicable', 'affinity chromatography|Calu Y47 phosphopeptide NFDYDHD|not applicable', 'affinity chromatography|PAST2 Y451 phosphopeptide KPVYDEL|not applicable', 'affinity chromatography|Gpsm1 Y150 phosphopeptide RALYNIG|not applicable', 'affinity chromatography|Gdi1 Y133 phosphopeptide QHTYRKG|not applicable', 'affinity chromatography|EnaVASP Y38 phosphopeptide INIYHNT|not applicable', 'affinity chromatography|JNK1b Y185 phosphopeptide MTPYVVT|not applicable', 'affinity chromatography|Dbi Y29 phosphopeptide LFIYSHF|not applicable', 'affinity chromatography|Clasp2 Y1360 phosphopeptide FKNYAEL|not applicable', 'affinity chromatography|hnRNPU1 Y510 phosphopeptide TNVYGSA|not applicable', 'affinity chromatography|Rab10 Y6 phosphopeptide KTYDLLF|not applicable', 'affinity chromatography|RhoGEF6 Y715 phosphopeptide DTVYALK|not applicable', 'affinity chromatography|Prpf4b Y849 phosphopeptide ITPYLVS|not applicable', 'affinity chromatography|ActinB Y169 phosphopeptide YEGYALP|not applicable', 'affinity chromatography|hnRNP1 Y126 phosphopeptide QPIYIQF|not applicable', 'affinity chromatography|Epb41l2 Y606 phosphopeptide DNIYVRH|not applicable', 'affinity chromatography|Frmd4b Y871 phosphopeptide HNPYATL|not applicable', 'affinity chromatography|Zap70 Y392 phosphopeptide DNPYIVR|not applicable', 'affinity chromatography|DUB14 Y285 phosphopeptide EVKYLFT|not applicable', 'affinity chromatography|Rpsa Y139 phosphopeptide EASYVNL|not applicable', 'affinity chromatography|Taok1 Y43 phosphopeptide GAVYFAR|not applicable', 'affinity chromatography|TPP9 Y573 phosphopeptide PFIYSPI|not applicable', 'affinity chromatography|CR1 Y194 phosphopeptide NSAYGVT|not applicable', 'affinity chromatography|Crk Y136 phosphopeptide EAEYVRA|not applicable', 'affinity chromatography|Pcna Y211 phosphopeptide ALRYLNF|not applicable', 'affinity chromatography|Crk Y108 phosphopeptide KIHYLDT|not applicable', 'affinity chromatography|Pgm1 Y353 phosphopeptide IALYETP|not applicable', 'affinity chromatography|Erh Y92 phosphopeptide EKIYVLL|not applicable', 'affinity chromatography|CD45 Y652 phosphopeptide KNRYVDI|not applicable', 'affinity chromatography|Discs Y368 phosphopeptide GQDYHFV|not applicable', 'affinity chromatography|Wdr6 Y332 phosphopeptide GRGYPGL|not applicable', 'affinity chromatography|Pgam2 Y96 phosphopeptide ERHYGGL|not applicable'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[treatment]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+exit code: 0
+
+
+===== fix round (2026-12-17T22:17:04Z) — review round 1 fixes: enrichment EFO:0010806 + factor value[experiment]; pTyr a/b one source (fractions 1/2); pulldown factor saline, strain/sex; pulldown precursor not available; A549 runs split to PXD004055-A549 =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD004055.sdrf.tsv -t ms-proteomics -t vertebrates
+WARNING: Term: Sprague Dawley in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD004055.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD004055.sdrf.tsv
+Hallucination Report: annotations/PXD004055.sdrf.tsv
+  Terms checked:     15
+  Verified:          14
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339]: 'Gln->pyro-Glu' in comment[modification parameters]__4
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD004055.sdrf.tsv --record annotations/evidence/PXD004055/pride.json --accession PXD004055
+PXD004055: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_contradicted (characteristics[organism]): the record names only Homo sapiens and never Rattus norvegicus  [declared 'Rattus norvegicus']
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD004055.evidence.json
+annotations/PXD004055.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD004055.sdrf.tsv annotations/PXD004055.evidence.json
+Manifest covers every column with a value (27 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD004055.sdrf.tsv -t2 (in a temp dir)
+      2 Traceback (most recent call last):
+      1 ValueError: Error: Cannot read precursor mass tolerance: not available
+      1 ValueError: Cannot read precursor mass tolerance: not available
+      1 The above exception was the direct cause of the following exception:
+      1     sys.exit(main())
+      1     self._process_tolerances(row, f2c, raw)
+      1     rv = self.invoke(ctx)
+      1     return self.main(*args, **kwargs)
+      1     return _process_result(sub_ctx.command.invoke(sub_ctx))
+      1     return f(get_current_context(), *args, **kwargs)
+      1     return ctx.invoke(self.callback, **ctx.params)
+      1     return callback(*args, **kwargs)
+      1     raise ValueError(msg) from ex
+      1     raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+      1 PROCESSING: PXD004055.sdrf.tsv
+exit code: 1
+
+(manifest limitations updated after this round: convert-openms reserved-word crash, reconcile notes; schema-check re-run: valid)

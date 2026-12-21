@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD006932.sdrf.tsv",
+  "artifact_sha256": "40b63adebb36e3f379f054d95ef53360fbc21a4c9368265883fabb83cf259f2b",
+  "verdict": "PASS",
+  "summary": "Independent review of the 196-row label-free HeLa SDRF for PXD006932 found no blocker or important issues. Validators pass for ms-proteomics, human and cell-lines; all controlled terms resolve in OLS; modifications, tolerances, fractions and file mapping were recomputed from the deposited mqpar.xml, experimentalDesignWithGroups.txt and PRIDE file list and agree. Remaining items are minor and disclosed in the manifest limitations.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent run directly by the caller; no producer transcript read; only the SDRF, evidence manifest, local evidence files, spec and deterministic tool output were used"
+  },
+  "evidence_manifest": "annotations/PXD006932.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived from templates.yaml and the declared comment[sdrf template] columns: ms-proteomics, human, cell-lines (v1.1.0; human cell line, DDA). parse_sdrf validate-sdrf per template and combined (-t ms-proteomics -t human -t cell-lines): 'Everything seems to be fine', exit 0. sdrf-tools structure OK. 196 rows x 49 columns, factor columns last, reserved words lowercase, no duplicate (source, fraction, technical replicate, label) coordinate, assay name = data file stem for all rows."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Resolved in OLS4, none obsolete: EFO:0010806 enrichment of phosphorylated protein (descendant of EFO:0009090 enrichment process, as TERMS.tsv requires); PRIDE:0000565 High-performance liquid chromatography (child of PRIDE:0000550 Fractionation method); MS:1002523 Q Exactive HF; MS:1002877 Q Exactive HF-X; MS:1001251 Trypsin; MS:1000422 (HCD synonym); PRIDE:0000627 Data-dependent acquisition; UNIMOD:4 Carbamidomethyl, 35 Oxidation, 1 Acetyl, 28 Gln->pyro-Glu, 7 Deamidated, 21 Phospho; MONDO:0005153 cervical adenocarcinoma; UBERON:0000002 uterine cervix; CL:0000066 epithelial cell; EFO:0001272 adult; PATO female; Cellosaurus CVCL_0030 HeLa. The single sdrf-tools check 'hallucinated' flag (Gln->pyro-Glu) is a tool false positive: OLS returns UNIMOD:28 label 'Gln->pyro-Glu' exactly."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE record (HeLa lysed and trypsin-digested; phosphopeptide enrichment, fractionation, TMT 'as specified'; MaxQuant), abstract (HF-X vs predecessor benchmark; gradients, 7500 resolution, 10-fold lower loads, 15 min phosphoproteomics, offline fractionation) and mqpar.xml re-opened. Per-file variable modifications recomputed from the MaxQuant parameter group in experimentalDesignWithGroups.txt: 194/194 designed files match exactly (groups 1/2/3); fixed Carbamidomethyl (C) global; mainSearchTol 4.5 ppm, Trypsin/P in every group. Method variant, injected mass, instrument code (_HF_ -> HF; _NGHF_/_QE5_ -> HF-X), experiment and fraction number re-parsed from every file name and agree with the SDRF. Cell-line facts match Cellosaurus CVCL_0030."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json (accession PXD006932 asserted) lists 220 RAW + experimentalDesignWithGroups.txt + txt.zip. This SDRF has 196 unique RAW, the TMT SDRF 24 unique RAW, no overlap, no missing, no extra, no non-raw data files; no Exp8/TMT file in this SDRF. The two RAW absent from the MaxQuant design (x_LFQprot 15min_7500_26.raw, LFQphos 15min_45000_02.raw) are present on PRIDE and annotated."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "8 sources (one HeLa digest per deposited experiment: Exp3A 24, Exp3B 12, Exp6A 18, Exp6B 12, Exp7A 12, Exp7b 12, x_LFQprot 93, LFQphos 13), biological replicate 1 throughout (single cell line, no independent cultures documented). Benchmark variables (instrument, gradient/MS2 resolution/max IT, injected load, phospho enrichment) are each encoded as characteristics/comment + matching factor value columns, values identical between paired columns; no comparison hidden only in source name. Fractions 1-12 (Exp7A/B) and 1-46 (x_LFQprot, two method series) per file name; MaxQuant fraction numbers (1000, 101.., 401..) are encoding offsets only. 29 factor-level conditions, convert-openms succeeds."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every populated column is covered by a manifest claim (manifest-coverage OK) and each was traced to PRIDE, abstract, file names, the deposited design or mqpar.xml. Unknowns are 'not available' rather than guessed (reduction/alkylation reagents, per-injection amount for fractionated/phospho runs, ancestry, individual). Fractionation uses the generic parent HPLC rather than an unproven high-pH RP. No sample material omitted: HeLa cell line identity, phospho enrichment and fractionation are all recorded; the TMT runs are correctly excluded to the companion SDRF."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run by reviewer: parse_sdrf validate-sdrf (ms-proteomics, human, cell-lines; separately and combined) exit 0; sdrf-tools structure exit 0; sdrf-tools score 100/100; sdrf-tools check 17/18 verified with 1 flag (Gln->pyro-Glu) confirmed as false positive against OLS UNIMOD:28. Logged sdrf-tools reconcile BLOCKER (label free vs PRIDE TMT) and MAJOR (HF vs HF-X) reviewed: the TMT runs live in PXD006932-TMT.sdrf.tsv and these 196 runs are label-free (MaxQuant groups 1-3 have no isobaric labels); the HF/HF-X split is the study's comparison."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "row 196 (20170517_QE5_nLC7_DBJ_SA_PhosOpt_TiO2_Hela_LowBind_500ug_250ugBeads_2nd_02.raw): comment[method variant], factor value[method variant], comment[experiment], source name",
+      "message": "Condition '15 min gradient, MS2 resolution 45000' and LFQphos membership rest only on the deposited MaxQuant experiment name; the file name describes a TiO2 bead-amount optimisation run.",
+      "evidence": "experimentalDesignWithGroups.txt maps it to 'Exp15A_LFQphos_Hela_500ug_pool_15min_45000_02' (Group 2, Exp15 folder); limitation is disclosed in the manifest. Acceptable as is; revisit if the paper's full text becomes available."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name (all rows); Exp3A/Exp3B, Exp6A/Exp6B, Exp7A/Exp7b",
+      "message": "Paired A (HF-X) / B (HF) experiments probably measured the same HeLa digest, which would argue for a shared source name; separate per-experiment sources cannot be confirmed or refuted without the full text.",
+      "evidence": "Abstract describes a head-to-head instrument benchmark; deposit gives no digest identifiers. Factor values still encode the comparison, so analysis is unaffected."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[mass] within sources HeLa digest Exp6A and Exp6B; comment[technical replicate] numbering",
+      "message": "Injected load (100 ng vs 1 ug) varies within one source name, and technical replicates are numbered across all injections of a source (e.g. 1-24 for Exp3A) rather than restarting per condition.",
+      "evidence": "TERMS.tsv defines characteristics[mass] as injected mass (a per-run property), and the numbering keeps the (source, fraction, technical replicate) coordinate unique for the two x_LFQprot series; both are tolerated by the validators and documented in the manifest."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "rows 184-196 (LFQphos) and fractionated rows (Exp7A/B, x_LFQprot)",
+      "message": "Enrichment chemistry (TiO2, suggested by the PhosOpt file name) and fractionation chemistry are not recorded beyond the generic enrichment term and parent HPLC term.",
+      "evidence": "Accessible sources (PRIDE protocol, abstract) state neither; leaving them generic is the safe choice."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "comment[modification parameters] (Gln->pyro-Glu column), all rows",
+      "message": "sdrf-tools check reports Gln->pyro-Glu as hallucinated and exits 1.",
+      "evidence": "OLS4 resolves UNIMOD:28 with label 'Gln->pyro-Glu', not obsolete; the flag is a checker false positive and needs no SDRF change."
+    }
+  ]
+}
