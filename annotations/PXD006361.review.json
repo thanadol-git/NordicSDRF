@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD006361.sdrf.tsv",
+  "artifact_sha256": "6a38cf9fd57f19cea442d61430cd9ec7aa60f448dc35b8dfd75dd7eabd560902",
+  "verdict": "PASS",
+  "summary": "Independent fresh-context review of the PXD006361 SDRF (327 rows, 227 deposited RAW files) found no blocker or important issues. Layout, ontology terms, SILAC channel design, file mapping, instrument and search parameters were rechecked against the paper, Figure 1B, the deposited MaxQuant output and RAW headers. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent, run directly by the caller; no producer transcript or reasoning used; the producer report was not relied on"
+  },
+  "evidence_manifest": "annotations/PXD006361.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates checked against templates.yaml: ms-proteomics 1.1.0, human 1.1.0, cell-lines 1.1.0 and clinical-metadata 1.0.0 (latest versions; clinical-metadata defines characteristics[genotype] EFO:0000513). parse_sdrf validate-sdrf with all four templates exits 0 and only warns about free-text treatment values. sdrf-tools structure is OK. 55 columns, 327 rows, no duplicate (data file, label) pairs, factor value columns are last, reserved words are used correctly, and every assay name equals its file stem."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check verified 20 of 25 terms. The 5 'hallucinated' hits are Gln->pyro-Glu UNIMOD:28, QQTGG UNIMOD:2082 and Pyro-QQTGG UNIMOD:2083. A local unimod.obo (OpenMS CV) gives exactly these names for these IDs, so they are tool false positives. MS:1002523 Q Exactive HF, MS:1000422 beam-type CID, PRIDE:0000627 DDA, MS:1001251 Trypsin, MS:1001309 Lys-C, PRIDE:0000568 SDS PAGE, PRIDE:0000564 hpHRP and CVCL_0042 U2OS all pass. The enrichment terms raised no validator warning under the EFO:0009090 parent check."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The paper (manuscript.txt) supports U-2-OS cells, FLAG-SUMO2-Q87R and His10-SUMO2-K0-Q87R stable lines, parental control IPs, MMC 8 h after thymidine release, ATR-45/KU55933, HU 3 h with CHK1i/ATMi, four biological replicates each run twice by MS for HU, Lys-C before trypsin for His10 peptides, and TiO2 with high-pH fractionation for MMC phospho. Paper Figure 1B (page image) shows Light=parental+MMC, Medium=FLAG untreated, Heavy=FLAG+MMC, with a label swap between Light and Medium. The deposited proteinGroups agree: SUMO2/SUMO1/RANGAP1 IP intensity is about 10-30x lower in L of SUMO E1 and in M of SUMO E2. Search modifications per row block match each search's summary.txt Variable modifications; 20 ppm matches MS/MS tol. (FTMS). I range-fetched RAW headers myself: QE3 (OriginalMMC first RAW) and QE5 (MMCATRiATMi first RAW) both read 'Q Exactive HF', which supports HF for the QE3/QE5 RAR files too, so PRIDE's 'Q Exactive' and 'plus or HF' are overruled."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 227 comment[data file] values match the RAW names listed inside the 4 PRIDE archives (OriginalMMC.zip 50, MMCATRiATMi.zip 105, HUCHK1iATMiSUMO.zip 24, HUCHK1iATMiPhospho.rar 48), and comment[file container] matches each one. The only unmapped archive entry is the truncated 51st OriginalMMC entry (Phospho_Exp1_10.raw): the walk ends beyond the archive size, and its exclusion is documented. No non-raw files are included, and the 138 MaxQuant-searched files that were never deposited have no rows."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: SILAC SUMO-IP has 2 experiments x 3 channels x 2 portions (A/B, C/D; MaxQuant gives the same fractions 1-10 under one experiment) = technical replicates 1/2 of one source. MMC phospho has 3 channels x 10 runs. Label-free MMC +/- ATRi/ATMi has 5 conditions x 4 biological replicates (20150720 series + Replicate_01-03) with 5-6 fractions. HU has 3 sub-experiments x 3 conditions x 4 biological replicates x 2 injections, and MaxQuant 1ST/2ND experiments agree. Distinct biological replicates have distinct source names, and technical replicates/fractions share them. Treatment, genotype and sub-experiment are encoded as characteristics/comment plus matching factor value columns rather than only in source names."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Uncertain values are held back rather than guessed: MMC phospho light/heavy genotype (paper vs MaxQuant grouping conflict), HU phospho/SUMO-PHOSPHO genotype, precursor tolerance, reagents and cell type are 'not available'. PRIDE 'bone marrow' was correctly replaced by the Cellosaurus tibia origin (bone). The CHK1 inhibitor is left unnamed, as in the main text. Remaining inferences (SDS PAGE from in-gel digestion, '(TiO2)' for SUMO-PHOSPHO, fraction 15 for the pooled run) are disclosed as manifest limitations and recorded below as minor findings."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Rerun by the reviewer on sha256 6a38cf9f...: parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t clinical-metadata exit 0 (warnings only); sdrf-tools structure exit 0; sdrf-tools score 99/100; sdrf-tools schema-check on the evidence manifest is valid. sdrf-tools check exits 1 only because of the 5 UNIMOD labels shown above to be correct (false positives)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "rows 21-40, 61-80, 131-140 vs rows 151-171: characteristics[treatment] / factor value[treatment]",
+      "message": "The same no-MMC condition has two factor levels: 'untreated' (SILAC) and 'untreated (released into DMSO without MMC or inhibitors)' (label-free). Thymidine synchronization is also left out of all MMC treatment values.",
+      "evidence": "Fig 1B and the Fig 4 legend both describe thymidine-blocked cells released without MMC; the sub-experiments are already separated by factor value[experiment]."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "rows 304-327: comment[experiment] / factor value[experiment] 'HU +/- CHK1i/ATMi label-free SUMO-PHOSPHO (TiO2)'",
+      "message": "'(TiO2)' and 'enrichment of phosphorylated protein' for the SUMO-PHOSPHO files are inferred from the file name and the phospho-only MaxQuant search; no source describes this enrichment.",
+      "evidence": "HUCHK1iATMiFig5Phosphotxt summary groups these files as experiments '...-1ST_2/-2ND_2' next to the TIO2 '..._01' runs; the paper does not name SUMO-PHOSPHO."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "rows 130, 140, 150: comment[fraction identifier] = 15 for 20141215_..._Phospho_Exp1_1-4.raw",
+      "message": "15 is a made-up placeholder for a pool of fractions 1-4. MaxQuant gives it fraction 59.",
+      "evidence": "MMCFig1txt summary.txt Fraction column; the manifest limitation discloses the choice."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file: characteristics[developmental stage]",
+      "message": "The recommended developmental stage column is missing (sdrf-tools score completeness 97).",
+      "evidence": "sdrf-tools score output."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD006361.evidence.json claim for comment[instrument]",
+      "message": "The claim that RAW headers read 'Q Exactive HF' is not backed by any saved evidence file. The reviewer reproduced it for QE3 and QE5 RAWs by range requests, but the output is not stored under annotations/evidence/PXD006361/.",
+      "evidence": "containers.json and files_raw.json contain no instrument string."
+    }
+  ]
+}

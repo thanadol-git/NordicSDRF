@@ -1,149 +1,244 @@
 {
-  "schema_version": 1,
-  "artifact": "/home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD008988.sdrf.tsv",
-  "dataset": "PXD008988",
-  "sources": [
-    {
-      "id": "pride",
-      "kind": "repository",
-      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD008988"
-    },
-    {
-      "id": "files",
-      "kind": "repository",
-      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD008988/files/all (53 files: 52 RAW + 1 .msf; all projectAccessions = PXD008988)"
-    },
-    {
-      "id": "msf",
-      "kind": "deposited-search",
-      "location": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2018/03/PXD008988/SILAC3plex_Nuclear_Unmod.msf (Proteome Discoverer 2.1 SQLite; read by FTP range requests: Workflows.WorkflowXML and WorkflowInputFiles tables)"
-    },
-    {
-      "id": "rawhdr",
-      "kind": "raw-file-header",
-      "location": "first 200 KB of each of the 52 .raw files via FTP range, UTF-16 instrument strings"
-    },
-    {
-      "id": "cellosaurus",
-      "kind": "database",
-      "location": "https://api.cellosaurus.org/cell-line/CVCL_0351?format=json"
-    },
-    {
-      "id": "paper",
-      "kind": "publication",
-      "location": "doi:10.1021/acs.jproteome.7b00930 / PMID 29518335 (abstract only via Europe PMC; full text not accessible: not in PMC, ACS paywalled)"
-    }
-  ],
-  "claims": [
-    {
-      "location": "characteristics[organism] rows 1-156",
-      "value": "Rattus norvegicus",
-      "source_ids": [
-        "pride",
-        "cellosaurus"
-      ],
-      "evidence": "INS-1E is a rat insulinoma line (Cellosaurus CVCL_0351, NCBITaxon 10116). PRIDE organisms list both rat and mouse; the PD search database contains MOUSE_2013-06-30.fasta plus uniprot-rat.fasta, so the mouse entry is treated as a search database artefact, not a sample organism."
-    },
-    {
-      "location": "characteristics[cell line]/[cellosaurus accession]/[cellosaurus name]/[sex]/[strain or breed]/[disease]",
-      "value": "INS-1E / CVCL_0351 / INS-1E / male / NEDH / insulinoma",
-      "source_ids": [
-        "cellosaurus",
-        "pride"
-      ],
-      "evidence": "Cellosaurus record (sex Male, breed NEDH, disease Rat insulinoma); PRIDE title/description name INS-1E cells in the sample processing protocol."
-    },
-    {
-      "location": "characteristics[cell type] rows 1-156",
-      "value": "type B pancreatic cell",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "PRIDE organismParts CL:0000169."
-    },
-    {
-      "location": "comment[label] and characteristics[sampling time]/[treatment]/factor value[sampling time]",
-      "value": "SILAC light=0 min, SILAC medium=2 min, SILAC heavy=5 min after 17 mM glucose",
-      "source_ids": [
-        "pride",
-        "msf"
-      ],
-      "evidence": "PRIDE dataProcessingProtocol: '0 minute (light), 2 minutes (medium), 5 minutes (heavy)'; PD quantification method 'SILAC 3plex (Arg6, Lys4 | Arg10, Lys8)'. Applied identically to all three replicates; replicate-specific label swaps could not be excluded (paper full text unavailable)."
-    },
-    {
-      "location": "characteristics[biological replicate] and file assignment",
-      "value": "replicate 1/2/3",
-      "source_ids": [
-        "msf"
-      ],
-      "evidence": "WorkflowInputFiles paths S:\\PRpublic\\TK\\Nuclear\\Replicate1|2|3\\<file>.raw; rep1=18 files, rep2=18 deposited (QHF_003943 and QHF_003943_CORRUPTED listed in the msf but not deposited in PRIDE), rep3=16."
-    },
-    {
-      "location": "comment[instrument] per row",
-      "value": "FUS* files: Orbitrap Fusion (MS:1002416); QHF_* files: Q Exactive HF (MS:1002523)",
-      "source_ids": [
-        "rawhdr"
-      ],
-      "evidence": "All 52 raw headers decoded: 28 FUS files contain 'Orbitrap Fusion', 24 QHF files contain 'Q Exactive HF'. PRIDE lists only 'Q Exactive', which is incomplete/wrong."
-    },
-    {
-      "location": "comment[modification parameters]",
-      "value": "Carbamidomethyl C fixed; Oxidation M, protein N-term Acetyl, SILAC Lys/Arg labels variable",
-      "source_ids": [
-        "msf"
-      ],
-      "evidence": "Sequest HT node: StaticModification1 Carbamidomethyl (UNIMOD 4), DynamicModification1-5 Oxidation(35), Label:13C(2)15N(2) K (1787), Label:13C(6)15N(2) K (259), Label:13C(6) R (188), Label:13C(6)15N(4) R (267), DynamicModificationNProtein Acetyl (1)."
-    },
-    {
-      "location": "comment[cleavage agent details]",
-      "value": "Trypsin",
-      "source_ids": [
-        "msf"
-      ],
-      "evidence": "Sequest HT Enzyme: Trypsin, KR, inhibitor P, MaxMissedCleavages 2. PRIDE prose does not name the enzyme."
-    },
-    {
-      "location": "comment[precursor mass tolerance]/[fragment mass tolerance]",
-      "value": "10 ppm / 0.5 Da",
-      "source_ids": [
-        "msf"
-      ],
-      "evidence": "Sequest HT PeptideTolerance 10 ppm, FragmentTolerance 0.5 Da. PRIDE prose states 2 ppm / 0.05 Da (2 ppm is the Event Detector mass precision); the deposited search wins."
-    },
-    {
-      "location": "comment[fractionation method]",
-      "value": "HILIC",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "PRIDE sampleProcessingProtocol: peptide separation by hydrophilic interaction chromatography."
-    },
-    {
-      "location": "comment[fraction identifier]",
-      "value": "1..N per replicate",
-      "source_ids": [
-        "msf",
-        "files"
-      ],
-      "evidence": "INFERRED, NOT a verified HILIC fraction rank: a run-order index (1..18 rep1/rep2, 1..16 rep3). Files are numbered in the msf WorkflowInputFiles order: within a replicate FUS files first, then QHF files, each in numeric order. The deposit states no fraction rank. Rep2: QHF_003943 (91 KB) and QHF_003943_CORRUPTED are listed in the msf but not deposited, so QHF_003944 is indexed directly after QHF_003942 (17 of 18 deposited QHF/FUS files in sequence); if 003943 held a real fraction, indices after it would shift by one. Consumers should treat the value only as a unique per-file index within a replicate."
-    },
-    {
-      "location": "characteristics[treatment] rows with 2 and 5 minute",
-      "value": "Glucose",
-      "source_ids": [
-        "pride"
-      ],
-      "evidence": "PRIDE: stimulated with 17 mM glucose; the concentration is recorded here and in the report because the NCIT/EFO-backed column takes only a term."
-    }
-  ],
-  "limitations": [
-    "Full text of the paper was not accessible; culture medium, passage number, storage temperature, dissociation method, reduction/alkylation reagents and developmental stage are not available.",
-    "Fraction identifiers are a run-order index, not a verified HILIC fraction rank.",
-    "SILAC channel to time-point mapping comes from PRIDE prose and is assumed identical across replicates.",
-    "FUS05832_TK.raw is 45 KB and QHF_003943 is absent from PRIDE; the 45 KB file is annotated as deposited but probably holds no usable spectra.",
-    "PRIDE's instrument field (Q Exactive) disagrees with the raw headers; the raw headers were used.",
-    "Fraction identifier is a run-order index (see claim); this is a documented limitation, not verified fractionation order.",
-    "Glucose concentration (17 mM) is not encoded in the SDRF cell, only in this manifest and the report.",
-    "The PD Precursor Ions Quantifier defines medium as Lys4 (Label:2H(4), UNIMOD:481)+Arg6 and heavy as Lys8+Arg10, whereas the Sequest search lists Label:13C(2)15N(2) K (UNIMOD:1787); the SDRF follows the Sequest search verbatim, so UNIMOD:481 is absent."
-  ]
+ "schema_version": 1,
+ "artifact": "/home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD008988.sdrf.tsv",
+ "dataset": "PXD008988",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD008988/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD008988/files.json (53 files: 52 RAW + 1 .msf)"
+  },
+  {
+   "id": "msf",
+   "kind": "deposited-search",
+   "location": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2018/03/PXD008988/SILAC3plex_Nuclear_Unmod.msf (Proteome Discoverer 2.1 SQLite; read by FTP range requests: Workflows.WorkflowXML and WorkflowInputFiles tables)"
+  },
+  {
+   "id": "rawhdr",
+   "kind": "raw-file-header",
+   "location": "annotations/evidence/PXD008988/raw_headers.tsv: sample name and instrument method read from the first 400 KB of each of the 52 RAW files on the PRIDE FTP (HTTP range requests, UTF-16 strings of the Xcalibur file header)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "database",
+   "location": "https://api.cellosaurus.org/cell-line/CVCL_0351?format=json"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "annotations/evidence/PXD008988/manuscript.txt (abstract only; Kang et al. J Proteome Res 2018, doi:10.1021/acs.jproteome.7b00930, PMID 29518335; full text not open access)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "characteristics[organism] rows 1-156",
+   "value": "Rattus norvegicus",
+   "source_ids": [
+    "pride",
+    "cellosaurus"
+   ],
+   "evidence": "INS-1E is a rat insulinoma line (Cellosaurus CVCL_0351, NCBITaxon 10116). PRIDE organisms list both rat and mouse; the PD search database contains MOUSE_2013-06-30.fasta plus uniprot-rat.fasta, so the mouse entry is treated as a search database artefact, not a sample organism."
+  },
+  {
+   "location": "characteristics[cell line] / characteristics[cellosaurus accession] / characteristics[cellosaurus name] / characteristics[sex] / characteristics[strain or breed] / characteristics[disease] / characteristics[material type] rows 1-156",
+   "value": "INS-1E / CVCL_0351 / INS-1E / male / NEDH / insulinoma / cell line",
+   "source_ids": [
+    "cellosaurus",
+    "pride"
+   ],
+   "evidence": "Cellosaurus record (sex Male, breed NEDH, disease Rat insulinoma); PRIDE title/description name INS-1E cells in the sample processing protocol."
+  },
+  {
+   "location": "characteristics[cell type] rows 1-156",
+   "value": "type B pancreatic cell",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE organismParts CL:0000169."
+  },
+  {
+   "location": "comment[label] / characteristics[sampling time] / characteristics[treatment] / factor value[sampling time] rows 1-156",
+   "value": "SILAC light=0 min, SILAC medium=2 min, SILAC heavy=5 min after 17 mM glucose",
+   "source_ids": [
+    "pride",
+    "msf"
+   ],
+   "evidence": "PRIDE dataProcessingProtocol: '0 minute (light), 2 minutes (medium), 5 minutes (heavy)'; PD quantification method 'SILAC 3plex (Arg6, Lys4 | Arg10, Lys8)'. Applied identically to all three replicates; replicate-specific label swaps could not be excluded (paper full text unavailable)."
+  },
+  {
+   "location": "characteristics[biological replicate] and file assignment",
+   "value": "replicate 1/2/3; confirmed by the RAW header sample names (_1_/_2_/_3_ and N1/N2)",
+   "source_ids": [
+    "msf",
+    "rawhdr"
+   ],
+   "evidence": "WorkflowInputFiles paths S:\\PRpublic\\TK\\Nuclear\\Replicate1|2|3\\<file>.raw; rep1=18 files, rep2=18 deposited (QHF_003943 and QHF_003943_CORRUPTED listed in the msf but not deposited in PRIDE), rep3=16."
+  },
+  {
+   "location": "comment[instrument] per row",
+   "value": "FUS* files: Orbitrap Fusion (MS:1002416); QHF_* files: Q Exactive HF (MS:1002523)",
+   "source_ids": [
+    "rawhdr"
+   ],
+   "evidence": "All 52 raw headers decoded: 28 FUS files contain 'Orbitrap Fusion', 24 QHF files contain 'Q Exactive HF'. PRIDE lists only 'Q Exactive', which is incomplete/wrong."
+  },
+  {
+   "location": "comment[modification parameters]",
+   "value": "Carbamidomethyl C fixed; Oxidation M, protein N-term Acetyl, SILAC Lys/Arg labels variable; medium Lys label encoded as Label:2H(4) (UNIMOD:481)",
+   "source_ids": [
+    "msf"
+   ],
+   "evidence": "Sequest HT node: StaticModification1 Carbamidomethyl (UNIMOD 4), DynamicModification1-5 Oxidation(35), Label:13C(2)15N(2) K (1787), Label:13C(6)15N(2) K (259), Label:13C(6) R (188), Label:13C(6)15N(4) R (267), DynamicModificationNProtein Acetyl (1). The msf's quantification method 'SILAC 3plex (Arg6, Lys4 | Arg10, Lys8)' defines medium Lys4 as Label:2H(4) (UNIMOD:481), the label carried by the medium samples; the Sequest node lists K +4.0008 (Label:13C(2)15N(2), UNIMOD:1787), which is the configured search mass, not the reagent. The SDRF records the reagent label UNIMOD:481."
+  },
+  {
+   "location": "comment[cleavage agent details]",
+   "value": "Trypsin",
+   "source_ids": [
+    "msf"
+   ],
+   "evidence": "Sequest HT Enzyme: Trypsin, KR, inhibitor P, MaxMissedCleavages 2. PRIDE prose does not name the enzyme."
+  },
+  {
+   "location": "comment[precursor mass tolerance] / comment[fragment mass tolerance] rows 1-156",
+   "value": "10 ppm / 0.5 Da",
+   "source_ids": [
+    "msf"
+   ],
+   "evidence": "Sequest HT PeptideTolerance 10 ppm, FragmentTolerance 0.5 Da. PRIDE prose states 2 ppm / 0.05 Da (2 ppm is the Event Detector mass precision); the deposited search wins."
+  },
+  {
+   "location": "comment[fractionation method]",
+   "value": "HILIC",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE sampleProcessingProtocol: peptide separation by hydrophilic interaction chromatography."
+  },
+  {
+   "location": "comment[fraction identifier] rows 1-156",
+   "value": "non-modified series: fraction number n from the RAW header sample name (rep1 1-12, rep2 1-11 and 13, rep3 1-10); phosphorylation series: F<n> recorded as 100+n (101-106) so the two series of one source stay distinct",
+   "source_ids": [
+    "rawhdr",
+    "msf"
+   ],
+   "evidence": "Each RAW file header carries the acquisition sample name, e.g. FUS05830_TK.raw 'SILAC_Nuclear_proteins_phosphorylation_2_F4', QHF_003941.raw 'INS1E_SILAC_HighGlucose_Nuclear_proteins_N2_10' (full list in raw_headers.tsv). The replicate number in every sample name equals the replicate folder in the deposited msf (Replicate1/2/3), checked for all 52 files. QHF_003943 (would be N2_12) is not deposited, which explains the gap at fraction 12 in replicate 2. Because both series now share one source per replicate, the phosphorylation series fractions F1-F6 are encoded as 101-106 (offset 100) to keep the (source, replicate, fraction, label) coordinate unique; the RAW header sample name gives the original F number."
+  },
+  {
+   "location": "characteristics[treatment] rows with 2 and 5 minute",
+   "value": "Glucose",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "PRIDE: stimulated with 17 mM glucose; the concentration is recorded here and in the report because the NCIT/EFO-backed column takes only a term."
+  },
+  {
+   "location": "source name rows 1-156",
+   "value": "'INS-1E nuclei <0|2|5>min rep<1-3>' (9 sources: 3 time points x 3 replicates; each source covers both fraction series of its replicate)",
+   "source_ids": [
+    "rawhdr",
+    "pride"
+   ],
+   "evidence": "The deposited PD study defines samples R1-R3 x Light/Medium/Heavy (msf), and each replicate's file set holds both fraction series named in the RAW header sample names ('nonmodification' and 'phosphorylation'), so both series are measurements of the same SILAC-labelled material: one source per time point and replicate. The series is recorded in comment[experiment]."
+  },
+  {
+   "location": "comment[sample preparation batch] rows 1-156",
+   "value": "replicate 1 / replicate 2 / replicate 3",
+   "source_ids": [
+    "msf",
+    "rawhdr"
+   ],
+   "evidence": "Each SILAC 3-plex (light 0 min, medium 2 min, heavy 5 min) is one mixed preparation per replicate; files belong to replicate folders Replicate1/2/3 in the msf and carry the replicate number in their RAW header sample names."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-156",
+   "value": "NT=HCD;AC=MS:1000422",
+   "source_ids": [
+    "rawhdr"
+   ],
+   "evidence": "The instrument method recorded in every RAW header is an HCD method: Fusion files '103min_OT-OT_MSMS_HCD35.meth' / '93min_TOP15_OT-OT_MSMS_HCD35.meth' / '93min_HvTOP15_OT-OT_MSMS_HCD35.meth'; Q Exactive HF files '2Column_<n>min_SILAC_HCD25-30.meth'."
+  },
+  {
+   "location": "comment[data file] / assay name / comment[technical replicate] rows 1-156",
+   "value": "52 RAW files x 3 SILAC channels; assay name '<file stem>-SILAC <channel>'; technical replicate 1",
+   "source_ids": [
+    "files",
+    "rawhdr"
+   ],
+   "evidence": "files.json lists 52 RAW files; each is one LC-MS run of one fraction of one SILAC 3-plex (raw_headers.tsv gives one sample name per file, no repeated sample names), so every file is a single injection: technical replicate 1."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-156",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "rawhdr"
+   ],
+   "evidence": "Instrument methods are TOP15 / OT-OT MSMS data-dependent methods (e.g. '93min_TOP15_OT-OT_MSMS_HCD35.meth'); no DIA method appears in any header."
+  },
+  {
+   "location": "characteristics[sample type] rows 1-156",
+   "value": "study sample",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "All runs are measured INS-1E nuclear samples (PRIDE protocol); no QC/blank/reference runs are deposited."
+  },
+  {
+   "location": "comment[sdrf version] / comment[sdrf template] / comment[sdrf annotation tool] rows 1-156",
+   "value": "v2.0.0; ms-proteomics v1.1.0 + vertebrates v1.1.0 + cell-lines v1.1.0; manual curation",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Rat (vertebrate) cell line INS-1E, DDA LC-MS/MS: ms-proteomics + vertebrates + cell-lines templates; annotated by hand."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-156",
+   "value": "islet of Langerhans",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Cellosaurus CVCL_0351 (INS-1E): 'Derived from site: In situ; Pancreas, islets of Langerhans; UBERON=UBERON_0000006'."
+  },
+  {
+   "location": "comment[experiment] rows 1-156",
+   "value": "nonmodification fraction series / phosphorylation fraction series",
+   "source_ids": [
+    "rawhdr"
+   ],
+   "evidence": "Series word taken from the RAW header sample names; it is the only column that separates the two fraction series of one source. Not a factor."
+  },
+  {
+   "location": "characteristics[cellular component] rows 1-156",
+   "value": "nucleus (GO:0005634)",
+   "source_ids": [
+    "pride",
+    "paper"
+   ],
+   "evidence": "PRIDE protocol: 'MS-based quantitative proteomics was applied to the subcellular nuclear fraction of INS-1E cells'; abstract: 'We compared purified nuclei derived from β-cells stimulated with 17 mM glucose'. Every run is of the nuclear fraction."
+  },
+  {
+   "location": "characteristics[compound concentration] rows 1-156",
+   "value": "17 mM (glucose-stimulated 2 and 5 min rows); not applicable (0 min control)",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Abstract: 'purified nuclei derived from β-cells stimulated with 17 mM glucose for 0, 2, and 5 min'; PRIDE description repeats '17mM glucose'."
+  }
+ ],
+ "limitations": [
+  "SILAC channel to time-point mapping comes from PRIDE prose and is assumed identical across replicates.",
+  "FUS05832_TK.raw is 45 KB and QHF_003943 is absent from PRIDE; the 45 KB file is annotated as deposited but probably holds no usable spectra.",
+  "PRIDE's instrument field (Q Exactive) disagrees with the raw headers; the raw headers were used.",
+  "The 'nonmodification' vs 'phosphorylation' series names come only from the RAW header sample names; the chemistry behind the 'phosphorylation' series (likely a phosphopeptide enrichment) is not documented in accessible text and is not claimed in characteristics[enrichment process].",
+  "The QHF sample names (N1_*, N2_*) carry no series word; they are assigned to the non-modified series because each replicate's phosphorylation series is already present as FUS F1-F6.",
+  "FUS05832_TK.raw is about 45 KB on the PRIDE FTP and probably holds no usable spectra; it is annotated because it is deposited.",
+  "The Sequest search in the msf was configured with K +4.0008 (UNIMOD:1787) while the PD quantification method defines medium Lys4 as Label:2H(4) (UNIMOD:481); the SDRF follows the quantification method (the reagent). Search engines re-running this data should use Lys4 = 2H(4).",
+  "Phosphorylation-series fractions are encoded 101-106 (F1-F6 + 100) to share one source with the non-modified series of the same replicate.",
+  "The msf (11.8 GB) is cited remotely; no local excerpt is kept."
+ ]
 }

@@ -1,0 +1,158 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD006932-TMT.sdrf.tsv",
+ "dataset": "PXD006932",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD006932/pride.json"
+  },
+  {
+   "id": "files",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD006932/files.json (220 RAW + experimentalDesignWithGroups.txt + txt.zip)"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "annotations/evidence/PXD006932/manuscript.txt (abstract only: Kelstrup et al., J Proteome Res 2018;17:727-738, doi:10.1021/acs.jproteome.7b00602, PMID 29183128; full text not open access)"
+  },
+  {
+   "id": "design",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD006932/experimentalDesignWithGroups.txt (deposited MaxQuant design: original folder path, parameter group, experiment and fraction per RAW file; 218 of 220 RAW)"
+  },
+  {
+   "id": "mqpar",
+   "kind": "repository",
+   "location": "annotations/evidence/PXD006932/mqpar.xml, txt_parameters.txt, txt_summary.txt (from txt.zip on the PRIDE FTP; MaxQuant 1.5.8.3 search of 218 RAW)"
+  },
+  {
+   "id": "cellosaurus",
+   "kind": "database",
+   "location": "Cellosaurus CVCL_0030 (HeLa): Homo sapiens, female, 30Y6M, HPV-related cervical adenocarcinoma, derived from uterine cervix (UBERON:0000002), epithelial"
+  },
+  {
+   "id": "ols",
+   "kind": "database",
+   "location": "https://www.ebi.ac.uk/ols4 (MS:1002877 Q Exactive HF-X; MS:1002523 Q Exactive HF; PRIDE:0000565 High-performance liquid chromatography; EFO:0010806; UNIMOD:4/35/1/28/7/21/737)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "comment[data file] / assay name / comment[label] rows 1-240",
+   "value": "24 TMT10 RAW (Exp8A 12 fractions on HF-X, Exp8B 12 fractions on HF) x 10 channels TMT126..TMT131",
+   "source_ids": [
+    "files",
+    "design",
+    "mqpar"
+   ],
+   "evidence": "Files '20161214_{NGHF,HF}_DBJ_SA_Exp8{A,B}_TMT10_Cells_phospho_2mg_12frac_30min_01..12'; MaxQuant parameter group 0 'Reporter ion MS2' with TMT10plex labels 126C..131N (channels 126, 127N, 127C, 128N, 128C, 129N, 129C, 130N, 130C, 131)."
+  },
+  {
+   "location": "source name / characteristics[biological replicate] / comment[technical replicate] / comment[experiment] / comment[sample preparation batch] rows 1-240",
+   "value": "one source per TMT channel ('HeLa TMT10 phospho sample channel <label>', 10 sources) shared by Exp8A and Exp8B; biological replicate 1; technical replicate 1 = Exp8B (Q Exactive HF), 2 = Exp8A (Q Exactive HF-X); batch 'Exp8 TMT10 plex'",
+   "source_ids": [
+    "files",
+    "design",
+    "paper"
+   ],
+   "evidence": "Abstract: '16 700 phosphopeptides quantified across ten conditions in six gradient hours using TMT10-plex and offline peptide fractionation' (12 x 30 min = 6 h). Exp8A (NGHF) and Exp8B (HF) files share the same name stem '_TMT10_Cells_phospho_2mg_12frac_30min_01..12', the same date (20161214) and deposit folder 'Exp8-TMT10-Phospho', differing only in the instrument code, so they are the same labelled 10-plex fractions measured on both instruments: one source per channel, the two instrument runs as technical replicates, separated by factor value[instrument]. What the ten conditions are is not deposited, so no condition value is given."
+  },
+  {
+   "location": "characteristics[enrichment process] rows 1-240",
+   "value": "enrichment of phosphorylated protein",
+   "source_ids": [
+    "files",
+    "mqpar",
+    "paper"
+   ],
+   "evidence": "File names 'phospho'; Phospho (STY) variable in group 0; abstract: phosphopeptides quantified with TMT10-plex."
+  },
+  {
+   "location": "comment[instrument] / factor value[instrument] rows 1-240",
+   "value": "Q Exactive HF-X (Exp8A, NGHF) / Q Exactive HF (Exp8B, HF)",
+   "source_ids": [
+    "files",
+    "paper"
+   ],
+   "evidence": "RAW names carry the instrument code: '_HF_' = Q Exactive HF (MS:1002523); '_NGHF_' (folder 'NG-HF-Bremen', the next-generation HF prototype) and '_QE5_' = Q Exactive HF-X (MS:1002877). The study is the HF-X versus HF benchmark (title/abstract: 'benchmarked the performance of ... the Q Exactive HF-X, against its predecessor'), and experiments are paired A (NGHF) / B (HF). The NGHF RAW headers report 'Q Exactive HF' because the prototype ran pre-release firmware (recorded in the earlier annotation round); PRIDE lists 'Q Exactive'."
+  },
+  {
+   "location": "comment[fraction identifier] / comment[fractionation method] rows 1-240",
+   "value": "1-12 from the file name; High-performance liquid chromatography",
+   "source_ids": [
+    "files",
+    "design",
+    "paper"
+   ],
+   "evidence": "The 12- and 46-fraction runs are offline fractions: deposited folder names 'Exp7-proteome 12 fracs concat' and 'Exp12-CPH-46fracs proteome' / 'Exp8-TMT10-Phospho' with file names '12frac'/'46frac' and MaxQuant fraction numbers per file; the abstract mentions 'offline peptide fractionation'. The chromatographic mode is not stated in accessible text, so the generic parent term High-performance liquid chromatography (PRIDE:0000565) is used; fraction identifier = the file-name fraction number."
+  },
+  {
+   "location": "comment[method variant] rows 1-240",
+   "value": "30 min gradient",
+   "source_ids": [
+    "files"
+   ],
+   "evidence": "File names '_12frac_30min_'."
+  },
+  {
+   "location": "comment[cleavage agent details] / comment[modification parameters] rows 1-240",
+   "value": "Trypsin; Carbamidomethyl C and TMT6plex (UNIMOD:737) K and peptide N-term fixed; Oxidation M, Acetyl protein N-term, Gln->pyro-Glu, Phospho STY variable",
+   "source_ids": [
+    "mqpar"
+   ],
+   "evidence": "mqpar.xml parameterGroups: all groups Trypsin/P, max 2 missed cleavages, fixed Carbamidomethyl (C); variable mods Group 1 (Exp7, Exp12 46-fraction proteome): Oxidation (M), Acetyl (Protein N-term), Deamidation (NQ), Gln->pyro-Glu, Phospho (STY); Group 2 (Exp15 LFQ phospho test): Oxidation, Acetyl (Protein N-term), Gln->pyro-Glu, Phospho (STY); Group 3 (Exp3, Exp6): Oxidation, Acetyl (Protein N-term), Gln->pyro-Glu, Deamidation (NQ); Group 0 (Exp8 TMT): Acetyl (Protein N-term), Phospho (STY), Oxidation (M), Gln->pyro-Glu with TMT10plex isobaric labels. Group per file from experimentalDesignWithGroups.txt; the two files missing from the design (x_LFQprot ..._15min_7500_26, LFQphos ..._15min_45000_02) take the group of their series. Columns are 'not applicable' where a group lacks the mod. TMT10plex reagents use the TMT6plex mass (UNIMOD:737) on K and peptide N-termini, as configured by the isobaric labels 'TMT10plex-Nter*' and 'TMT10plex-Lys*'."
+  },
+  {
+   "location": "comment[precursor mass tolerance] / comment[fragment mass tolerance] rows 1-240",
+   "value": "4.5 ppm / 20 ppm",
+   "source_ids": [
+    "mqpar"
+   ],
+   "evidence": "mqpar.xml: mainSearchTol 4.5 (searchTolInPpm true) for every parameter group; MS/MS match tolerance for FTMS 20 ppm (msmsParamsArray; txt_parameters.txt 'MS/MS tol. (FTMS) 20 ppm')."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] / comment[dissociation method] / technology type / comment[reduction reagent] / comment[alkylation reagent] rows 1-240",
+   "value": "Data-dependent acquisition / HCD / proteomic profiling by mass spectrometry / not available / not available",
+   "source_ids": [
+    "pride",
+    "mqpar"
+   ],
+   "evidence": "Reporter ion MS2 quantification (MaxQuant lcmsRunType) on HCD MS/MS; reagents not described."
+  },
+  {
+   "location": "comment[sdrf version] / comment[sdrf template] / comment[sdrf annotation tool] rows 1-240",
+   "value": "v2.0.0; ms-proteomics + human + cell-lines v1.1.0; manual curation",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "HeLa cell line (PRIDE protocol), DDA LC-MS/MS."
+  },
+  {
+   "location": "characteristics[organism] / characteristics[organism part] / characteristics[disease] / characteristics[cell type] / characteristics[cell line] / characteristics[cellosaurus accession] / characteristics[cellosaurus name] / characteristics[material type] / characteristics[sex] / characteristics[age] / characteristics[developmental stage] rows 1-240",
+   "value": "Homo sapiens / uterine cervix / cervical adenocarcinoma / epithelial cell / HeLa / CVCL_0030 / HeLa / cell line / female / 30Y6M / adult",
+   "source_ids": [
+    "pride",
+    "mqpar",
+    "cellosaurus"
+   ],
+   "evidence": "PRIDE sample processing protocol (dataset-wide, covering the TMT runs): 'HeLa cells were lysed and digested with trypsin. Phosphopeptide enrichment, fractionation and TMT labeling were performed as specified.' Search FASTA is the human proteome (mqpar). Cellosaurus CVCL_0030 gives the donor and tissue facts."
+  },
+  {
+   "location": "characteristics[ancestry category] / characteristics[individual] rows 1-240",
+   "value": "not available",
+   "source_ids": [
+    "cellosaurus"
+   ],
+   "evidence": "Not stated in accessible sources."
+  }
+ ],
+ "limitations": [
+  "The ten TMT conditions are not deposited and the paper full text is not accessible: every channel is annotated without a condition, so the file supports identification and reporter extraction but not a condition-level analysis.",
+  "sdrf-tools check may flag 'Gln->pyro-Glu' (UNIMOD:28) as hallucinated: tool false positive.",
+  "Fractionation chemistry not stated; HPLC parent term used.",
+  "Exp8A/Exp8B are treated as the same labelled plex on two instruments (shared file stem, date and folder); this is not stated in accessible text. The 2 mg in the file names is the phospho-enrichment input, not an injected mass, so characteristics[mass] is not used."
+ ]
+}

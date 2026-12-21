@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD004055.sdrf.tsv",
+  "artifact_sha256": "5bb20762868e17bbfa4de00c037057623c4c9ae6025d1473db6155f3f6384af5",
+  "verdict": "PASS",
+  "summary": "Independent review of the rat-lung SDRF (339 runs) for PXD004055 found no blocker or important issues. The template validator passes. Every deposited RAW file is mapped exactly once across the rat SDRF and the separately reviewed A549 SDRF. The treatment and rat assignments agree with the deposited MaxQuant summaries and workbooks, and the pulldown bait and replicate values match ExpDesign-365.xlsx row by row. The remaining findings are minor optional enrichments and provenance notes.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent dispatched by the caller with only the original request, SDRF, evidence manifest, local evidence files, validation log and spec. No producer transcript or reasoning was read, and the annotator report was not used as evidence."
+  },
+  "evidence_manifest": "annotations/PXD004055.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "I derived the active templates as ms-proteomics v1.1.0 plus vertebrates v1.1.0 from templates.yaml, which fits a rat tissue LC-MS study. parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates exits 0 with one warning: 'Sprague Dawley' is not in NCBITaxon, but it is the valid term EFO:0001352. sdrf-tools structure reports OK. The file has 339 rows and 41 columns with a uniform row shape. Assay names and data files are unique, and no source/assay/label duplicates exist. Reserved words are used correctly. Two custom columns are present: characteristics[bait peptide] and comment[experiment]/factor value[experiment]."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Accessions were verified through sdrf-tools verify/OLS. EFO:0010806 enrichment of phosphorylated protein, PRIDE:0000627 DDA, MS:1001911 Q Exactive, MS:1001251 Trypsin, MS:1001309 Lys-C, MS:1000422 (HCD synonym), PRIDE:0000608 DTT, PRIDE:0000600 ClAA and PRIDE:0000599 IAA all resolve. UNIMOD 1/4/21/28/35 titles (Acetyl, Carbamidomethyl, Phospho, Gln->pyro-Glu, Oxidation) were confirmed against a local unimod.xml. sdrf-tools check flags 'Gln->pyro-Glu' as hallucinated, which is a tool false positive on the '->' label. EGF (EFO:0003298), saline (EFO:0002677) and Sprague Dawley (EFO:0001352) all resolve. Gln->pyro-Glu TA=Q;PP=Any N-term is correct."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Methods (manuscript.txt) were checked as follows. Animal experiments: 2 groups of 8 male Sprague Dawley rats (Crl:SD, 200 g), each split 4 EGF iv + 4 saline. Lys-C+trypsin digestion with 1 mM DTT and 5.5 mM chloroacetamide. pTyr IP whose supernatant feeds TiO2. Top10 HCD DDA. Precursor 7 ppm and MS/MS 0.02 Da. Pulldowns: trypsin-only on-bead digestion, DTT/IAA, lysates from saline-treated rats. PRIDE gives rat, lung and Q Exactive. pTyr summary peptide counts map QE5 files 1-8 to EGF_1a-8a, QE5 files 9-16 to Ctrl_1a-8a, and QE3 files to the *b experiments (a 10417 tie is documented). The Perseus export and the pTyr/TiO2 workbooks give experiment 1 as rats 1,3,5,6 + 9,11,13,15. The parameters.txt files confirm the mods and the 20 ppm / 0.02 Da fragment tolerances per sub-experiment. sdrf-tools reconcile reports organism_contradicted, which is a false positive: the PRIDE prose says 'human health', while the structured organism is NEWT:10116 rat."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json (accession PXD004055) lists 342 RAW files. The rat SDRF holds 339 unique files and the A549 SDRF holds 3 (6 SILAC rows). Their union equals the deposited set exactly: 0 missing, 0 extra, 0 overlap, and no non-raw files are listed. TiO2_7_2, which appears in MaxQuant design but is not deposited, is correctly absent."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed groups: 16 proteome, 16 TiO2 and 32 pTyr runs (16 sources x fractions 1/2 for the two consecutive IP incubations), plus 275 pulldowns. Treatment is EGF on 32 rows (rats 1-8) and saline on 307 rows. Biological replicates restart per treatment (1-8). All 275 pulldown rows match ExpDesign-365.xlsx on well, replicate and bait; the only difference is the case of 'y185'. Factors are experiment, bait peptide and treatment, and each mirrors a characteristics or comment column. Pulldown replicate n is distinct per bait, and no confounder was found: experiments 1 and 2 are each balanced 4 EGF + 4 saline. Separate source names per sub-experiment (proteome, TiO2, pTyr) are needed for structure-invariant uniqueness (a shared source collides on bio/tech/fraction/label) and are acceptable."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "I traced every value to a cited source. The documented specimen identity (lung tissue lysate, saline/EGF treatment, enrichment type, bait) is all encoded. Unknowns use 'not available': cell type, developmental stage and pulldown precursor tolerance. The strain/sex values on the pulldown rows are inferred from the single described cohort; the manifest discloses this, and the DBJ file names LUNG9/11/13/15 support it. No unsupported specificity was found. The omitted optional details are listed as minor findings."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Results: parse_sdrf validate-sdrf (ms-proteomics + vertebrates) exit 0 with warnings only. sdrf-tools structure exit 0, OK. sdrf-tools score 100/100. sdrf-tools check exit 1 with a single false positive on UNIMOD:28 'Gln->pyro-Glu' (label confirmed in unimod.xml). sdrf-tools reconcile exit 1 with a false-positive organism check (prose-only 'human'). sdrf-tools schema-check on the manifest is valid. manifest-coverage covers 27 columns. Artifact sha256 5bb20762868e17bbfa4de00c037057623c4c9ae6025d1473db6155f3f6384af5 was unchanged at the start and end of the review."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "rows 1-64 (lysate rows), no column",
+      "message": "The animal-experiment batch is not encoded. Rats 1,3,5,6,9,11,13,15 form experiment 1 and the remaining rats form experiment 2, and the paper computes ratios per experiment.",
+      "evidence": "Methods: 'Two groups of eight Sprague Dawley rats'. The pTyr/TiO2 workbook sheets 'experiment 1/2' give the rat membership. Consider adding comment[sample preparation batch] = experiment 1 / experiment 2."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[treatment] rows 1-64",
+      "message": "The EGF dose and time are not recorded: 100 ug/kg iv, perfusion 3.5 min after injection, 5-8 min from dosing to tissue collection.",
+      "evidence": "Methods, Animal experiments. Optional characteristics[dose] / time columns could carry these values."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name rows 1-64",
+      "message": "The proteome, TiO2 and pTyr derivatives of the same rat lung digest are linked only through the free-text 'rat NN' prefix of the source names.",
+      "evidence": "Methods: the TiO2 input is the pTyr IP supernatant of the same digest. Distinct sources are needed for structural uniqueness, so this is acceptable. A shared identifier column would make the linkage machine-readable."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "rows with comment[data file] *_DBJ_*_LUNG{9,11,13,15}.raw",
+      "message": "The DBJ pulldown lysates are named LUNG9/11/13/15, which suggests saline rats 9, 11, 13 and 15 of experiment 1. The SDRF keeps them as anonymous replicates 1-4 and does not cross-reference those rats.",
+      "evidence": "Raw file names and ExpDesign H2-H6 rep 1-4. The paper only says 'different rats treated with saline', so the conservative encoding is acceptable and the manifest documents it."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD004055.evidence.json sources[tio2_xlsx], limitations",
+      "message": "The manifest says Normalized_TiO2_ModSpecPeptides.xlsx is 'not kept locally', but the file is present in annotations/evidence/PXD004055/.",
+      "evidence": "Directory listing of annotations/evidence/PXD004055. Update the source location and limitation text."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "characteristics[bait peptide], comment[experiment], factor value[experiment]",
+      "message": "The custom column names are not ontology terms, although the spec says custom columns 'MUST be valid ontology terms'. factor value[experiment] encodes the analysis type rather than a biological variable.",
+      "evidence": "README.adoc 'Extending Templates'. The validator accepts the columns. A PSI-MI-based 'bait' term would be preferable if it is adopted."
+    }
+  ]
+}
