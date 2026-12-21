@@ -58,7 +58,7 @@
     "design",
     "paper"
    ],
-   "evidence": "Abstract: '16 700 phosphopeptides quantified across ten conditions in six gradient hours using TMT10-plex and offline peptide fractionation' (12 x 30 min = 6 h). Exp8A (NGHF) and Exp8B (HF) files share the same name stem '_TMT10_Cells_phospho_2mg_12frac_30min_01..12', the same date (20161214) and deposit folder 'Exp8-TMT10-Phospho', differing only in the instrument code, so they are the same labelled 10-plex fractions measured on both instruments: one source per channel, the two instrument runs as technical replicates, separated by factor value[instrument]. What the ten conditions are is not deposited, so no condition value is given."
+   "evidence": "Abstract: '16 700 phosphopeptides quantified across ten conditions in six gradient hours using TMT10-plex and offline peptide fractionation' (12 x 30 min = 6 h). Exp8A (NGHF) and Exp8B (HF) files share the same name stem '_TMT10_Cells_phospho_2mg_12frac_30min_01..12', the same date (20161214) and deposit folder 'Exp8-TMT10-Phospho', differing only in the instrument code, so they are the same labelled 10-plex fractions measured on both instruments: one source per channel, the two instrument runs as technical replicates. What the ten conditions are is not deposited, so no condition value is given."
   },
   {
    "location": "characteristics[enrichment process] rows 1-240",
@@ -71,13 +71,13 @@
    "evidence": "File names 'phospho'; Phospho (STY) variable in group 0; abstract: phosphopeptides quantified with TMT10-plex."
   },
   {
-   "location": "comment[instrument] / factor value[instrument] rows 1-240",
+   "location": "comment[instrument] rows 1-240",
    "value": "Q Exactive HF-X (Exp8A, NGHF) / Q Exactive HF (Exp8B, HF)",
    "source_ids": [
     "files",
     "paper"
    ],
-   "evidence": "RAW names carry the instrument code: '_HF_' = Q Exactive HF (MS:1002523); '_NGHF_' (folder 'NG-HF-Bremen', the next-generation HF prototype) and '_QE5_' = Q Exactive HF-X (MS:1002877). The study is the HF-X versus HF benchmark (title/abstract: 'benchmarked the performance of ... the Q Exactive HF-X, against its predecessor'), and experiments are paired A (NGHF) / B (HF). The NGHF RAW headers report 'Q Exactive HF' because the prototype ran pre-release firmware (recorded in the earlier annotation round); PRIDE lists 'Q Exactive'."
+   "evidence": "RAW names carry the instrument code: '_HF_' = Q Exactive HF (MS:1002523); '_NGHF_' (folder 'NG-HF-Bremen', the next-generation HF prototype) and '_QE5_' = Q Exactive HF-X (MS:1002877). The study is the HF-X versus HF benchmark (title/abstract: 'benchmarked the performance of ... the Q Exactive HF-X, against its predecessor'), and experiments are paired A (NGHF) / B (HF). The NGHF RAW headers report 'Q Exactive HF' because the prototype ran pre-release firmware (recorded in the earlier annotation round); PRIDE lists 'Q Exactive'. In this TMT SDRF the instrument is recorded as a comment only, not a factor: the HF vs HF-X runs are technical replicates (1/2) of the same labelled plex, and the biological factor of the TMT experiment (its ten conditions) is not deposited. Making instrument the only factor would group the same ten channel samples under both instruments as if they were separate study groups."
   },
   {
    "location": "comment[fraction identifier] / comment[fractionation method] rows 1-240",
@@ -153,6 +153,7 @@
   "The ten TMT conditions are not deposited and the paper full text is not accessible: every channel is annotated without a condition, so the file supports identification and reporter extraction but not a condition-level analysis.",
   "sdrf-tools check may flag 'Gln->pyro-Glu' (UNIMOD:28) as hallucinated: tool false positive.",
   "Fractionation chemistry not stated; HPLC parent term used.",
-  "Exp8A/Exp8B are treated as the same labelled plex on two instruments (shared file stem, date and folder); this is not stated in accessible text. The 2 mg in the file names is the phospho-enrichment input, not an injected mass, so characteristics[mass] is not used."
+  "Exp8A/Exp8B are treated as the same labelled plex on two instruments (shared file stem, date and folder); this is not stated in accessible text. The 2 mg in the file names is the phospho-enrichment input, not an injected mass, so characteristics[mass] is not used.",
+  "No factor value column: the TMT experiment's ten conditions are not deposited and the instrument is a technical variable (comment[instrument], technical replicate 1 = HF, 2 = HF-X). parse_sdrf convert-openms then falls back to characteristics as conditions."
  ]
 }

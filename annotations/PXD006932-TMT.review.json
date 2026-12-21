@@ -1,27 +1,79 @@
 {
-  "schema_version": 1,
-  "artifact": "annotations/PXD006932-TMT.sdrf.tsv",
-  "artifact_sha256": "401203c005f82a356fff12e89280c5a558b6c23fc034829280d84468b7174c96",
-  "verdict": "PASS",
-  "summary": "Independent review of the 24-RAW TMT10 phospho subset (Exp8A/Exp8B, 240 rows) found no blocker or important issue. Validators pass, ontology terms resolve, file mapping is exact, and search parameters match mqpar group 0. The remaining minor findings come from evidence the deposit does not contain (the ten TMT conditions, the full-text methods), and the manifest declares these gaps.",
-  "reviewer_context": {
-    "independent": true,
-    "context": "fresh reviewer subagent dispatched by the caller; producer transcript and reasoning not read; only the SDRF, evidence manifest, local evidence files, validation log, spec and tools were used"
+ "schema_version": 1,
+ "artifact": "annotations/PXD006932-TMT.sdrf.tsv",
+ "artifact_sha256": "e1d5fe980f43a8b31e3e5efa5359f9bbd15745a8f8e837c7fcfbfe275832a0ce",
+ "verdict": "PASS",
+ "summary": "Independent review of the 240-row TMT10 phospho SDRF (24 RAW x 10 channels, Exp8A/Exp8B) found no blocker or important issue. The corpus-audit flag (same sources recurring across factor groups with biological replicate 1) no longer applies: there is no factor value column, so no factor groups exist. The instrument is kept as a technical comment, and HF vs HF-X are technical replicates 1/2 of one plex. Remaining minor points come from evidence gaps that are documented as limitations.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh reviewer subagent dispatched by the caller; producer transcript and reasoning not read; used only the SDRF, evidence manifest, local evidence under annotations/evidence/PXD006932/, validation log, spec checkout and sdrf-tools/parse_sdrf"
+ },
+ "evidence_manifest": "annotations/PXD006932-TMT.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "Active templates ms-proteomics, human and cell-lines v1.1.0 (latest in templates.yaml) were derived independently from the HeLa cell-line DDA TMT content. parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exited 0 ('Everything seems to be fine'). sdrf-tools structure: OK. All 240 rows have 46 columns. (source name, label, fraction, technical replicate) is unique per row, and (data file, label) has 240 unique pairs. Labels TMT126..TMT131 follow the spec's TMT label form."
   },
-  "evidence_manifest": "annotations/PXD006932-TMT.evidence.json",
-  "checks": {
-    "spec_compliance": {"status": "pass", "evidence": "47 columns, 240 rows, uniform row width, no duplicate rows. Templates ms-proteomics + human + cell-lines v1.1.0 are declared, and the registry in templates.yaml confirms that pairing (cell-lines needs a technology layer, human is the sample layer). parse_sdrf validate-sdrf passed with the three templates and with auto-detection ('Everything seems to be fine', exit 0). Structured values (NT=/AC=/TA=/PP=/MT=) are well formed."},
-    "ontology_integrity": {"status": "pass", "evidence": "OLS resolved the following, none obsolete: UNIMOD:28 Gln->pyro-Glu, UNIMOD:737 TMT6plex, MS:1002877 Q Exactive HF-X, MS:1002523 Q Exactive HF, PRIDE:0000565 HPLC, PRIDE:0000627 DDA, MS:1000422 (HCD synonym), MS:1001251 Trypsin. Exact label matches: uterine cervix UBERON:0000002, cervical adenocarcinoma MONDO:0005153, epithelial cell CL:0000066, enrichment of phosphorylated protein EFO:0010806, adult, female. Cellosaurus CVCL_0030 = HeLa. sdrf-tools check reports 18/19 verified; the 1 flag (Gln->pyro-Glu) is a tool false positive, since OLS resolves UNIMOD:28 with that exact label."},
-    "source_evidence": {"status": "pass", "evidence": "mqpar.xml group 0 (lcmsRunType 'Reporter ion MS2', TMT10plex Nter/Lys 126C..131N, Trypsin/P, variable Acetyl(Protein N-term)/Phospho(STY)/Oxidation(M)/Gln->pyro-Glu, global fixed Carbamidomethyl(C), mainSearchTol 4.5 ppm, FTMS MS/MS 20 ppm) matches the label, modification and tolerance columns. HeLa comes from the PRIDE sampleProcessingProtocol, phospho enrichment from the protocol, file names and abstract, and the human FASTA from mqpar. Cell-line donor facts follow Cellosaurus convention."},
-    "file_mapping": {"status": "pass", "evidence": "The 24 distinct comment[data file] values equal exactly the 24 Exp8/TMT RAW in files.json (accession PXD006932), with 0 overlap with the label-free SDRF and a union of 220 = all deposited RAW. Each RAW carries 10 channel rows, every (file,label) pair is unique, and fraction identifier, experiment, instrument and technical replicate all agree with the file-name tokens and experimentalDesignWithGroups.txt on all 240 rows."},
-    "design_consistency": {"status": "pass", "evidence": "10 sources (one per TMT channel) x 12 fractions x 2 instruments = 240 rows. Exp8A (NGHF, HF-X) is technical replicate 2 and Exp8B (HF) is technical replicate 1, separated by factor value[instrument], which matches the HF-X vs HF benchmark design. biological replicate 1 is consistent with the abstract's 'ten conditions' (one channel per condition). Source names carry no hidden comparison. The shared sample preparation batch is consistent with one plex measured on two instruments."},
-    "omission_safety": {"status": "pass", "evidence": "No unsupported specificity found. The mass column was dropped because the 2 mg is a starting amount. Fractionation uses the generic HPLC parent term because the chemistry is unstated. Reduction and alkylation reagents are 'not available'. The undeposited TMT conditions are not invented and are declared in the manifest limitations. Cell type, disease and organism part from Cellosaurus are retained."},
-    "deterministic_validation": {"status": "pass", "evidence": "Rerun by reviewer: parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exit 0; sdrf-tools structure exit 0 'Structure OK'; sdrf-tools score 100/100; sdrf-tools check exit 1 only for the UNIMOD:28 false positive, which was independently refuted via OLS."}
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "sdrf-tools check verified 18 of 19 terms. The one flag, Gln->pyro-Glu UNIMOD:28 (TA=Q, PP=Any N-term), is a correct Unimod entry and a known tool false positive. OLS lookups confirmed PRIDE:0000565 High-performance liquid chromatography, UBERON:0000002 uterine cervix and MONDO/DOID 'cervical adenocarcinoma' (not obsolete). Also correct: MS:1002523 Q Exactive HF, MS:1002877 Q Exactive HF-X, MS:1001251 Trypsin, MS:1000422 HCD and PRIDE:0000627 DDA. 'enrichment of phosphorylated protein' is a listed example under the EFO:0009090 parent in sample-metadata.yaml. Mods UNIMOD:4/35/1/21/737 have correct names and targets."
   },
-  "findings": [
-    {"severity": "minor", "category": "design", "location": "file (all rows; no condition column)", "message": "The ten TMT conditions the abstract mentions are not encoded, so the SDRF cannot support a condition-level analysis.", "evidence": "Neither the deposit nor the abstract names the conditions, and the full text is not open access. The manifest declares this limitation. Correction: once the full text is available, add characteristics[...] plus a matching factor value[...] per channel."},
-    {"severity": "minor", "category": "provenance", "location": "comment[instrument] / factor value[instrument] rows with _NGHF_ files", "message": "Mapping NGHF (prototype) to Q Exactive HF-X is an inference from the study design; the RAW-header claim ('Q Exactive HF') is cited from an earlier round but not stored in the evidence folder.", "evidence": "The title/abstract benchmarks the HF-X against its predecessor, with paired A (NGHF) / B (HF) experiments. sdrf-tools reconcile flags the HF rows, which is expected for the predecessor arm."},
-    {"severity": "minor", "category": "design", "location": "comment[technical replicate] / source name rows 1-240", "message": "Treating Exp8A and Exp8B as the same labelled plex on two instruments is inferred, not stated in accessible text.", "evidence": "The files share a stem, date (20161214), folder and '2mg' input and differ only in instrument code. The manifest declares this limitation."},
-    {"severity": "minor", "category": "tooling", "location": "comment[modification parameters] (Gln->pyro-Glu)", "message": "sdrf-tools check reports UNIMOD:28 as hallucinated; this is a false positive.", "evidence": "OLS unimod returns UNIMOD:28 with label 'Gln->pyro-Glu', not obsolete."}
-  ]
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "Checked mqpar.xml parameter group 0, which covers all 24 Exp8 files in experimentalDesignWithGroups.txt. It has lcmsRunType 'Reporter ion MS2', TMT10plex isobaric labels on Nter and Lys for channels 126C..131N, and Trypsin/P. Variable mods are Acetyl (Protein N-term), Phospho (STY), Oxidation (M) and Gln->pyro-Glu; Carbamidomethyl (C) is the global fixed mod. mainSearchTol is 4.5 ppm and txt_parameters reports MS/MS tol (FTMS) 20 ppm. All of these match the SDRF. PRIDE protocol: HeLa cells, phospho enrichment, fractionation and TMT. The abstract reports the TMT10 phospho experiment with offline fractionation. Cellosaurus facts for CVCL_0030 (female, 30Y6M, cervical adenocarcinoma, uterine cervix) are applied consistently. The publication full text is not accessible: ACS returns 403 and Europe PMC has the abstract only. A web search turned up no open copy."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "The 24 unique comment[data file] values exactly equal the 24 Exp8/TMT RAW files in files.json (accession PXD006932 asserted), with no extras or non-raw files. Each file has 10 rows, one per channel. NGHF files map to Q Exactive HF-X / Exp8A / technical replicate 2, and HF files map to Q Exactive HF / Exp8B / technical replicate 1. The fraction identifier equals the file-name suffix 01..12 for every row, and assay name = file stem + '-' + label."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "10 sources (one per TMT channel) x 12 fractions x 2 instrument runs = 240 rows. The design file lists Exp8A and Exp8B as separate MaxQuant experiments in group 0. Their file stems, date (20161214) and folder are the same, which supports reading them as one plex measured on two instruments, so technical replicates 1/2 sharing source names is coherent. There is no factor value column, so the earlier corpus-audit pattern (sources recurring across factor groups with biological replicate 1) is absent. Biological replicate 1 per distinct source agrees with the abstract's 'ten conditions' (one sample per condition). parse_sdrf convert-openms is reported to succeed with a single fallback condition."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "No condition, treatment, pooled/reference channel, injected mass or fractionation chemistry is invented. Reduction and alkylation reagents are 'not available' rather than guessed. Ancestry and individual are 'not available'. Documented specimen identity (HeLa, phospho enrichment, cell type, disease, tissue) is kept. The unknown identity of the ten conditions, the same-plex inference and the generic HPLC term are all listed as limitations in the manifest."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "Reviewer runs on the frozen hash e1d5fe98...: parse_sdrf validate-sdrf (3 templates) exit 0; sdrf-tools structure exit 0; sdrf-tools check exit 1 only from the UNIMOD:28 false positive, judged a correct term; sdrf-tools score 95/100 (design 67: no factor value columns). The validation log's latest fix-round block reports the same results, plus schema-check and manifest-coverage both passing."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "design",
+   "location": "source name / characteristics[biological replicate], rows 1-240",
+   "message": "The abstract's ten TMT conditions are not encoded as characteristics/factor value. The ten sources differ only by the channel suffix in source name and all carry biological replicate 1. Add the conditions as characteristics[...] + factor value[...] if the paper full text or supplement becomes available.",
+   "evidence": "Abstract: phosphopeptides quantified across ten conditions with TMT10-plex. No deposited file or accessible text names the conditions, which the manifest records as a limitation."
+  },
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "comment[technical replicate] / comment[experiment], rows 1-240",
+   "message": "Treating Exp8A (HF-X) and Exp8B (HF) as the same labelled plex measured twice (technical replicates 1/2 with shared sources) is an inference. If they were separately prepared plexes, they would need distinct sources.",
+   "evidence": "Supported by identical file stems, date and folder, and by the HF-X vs HF benchmark design. Not stated in accessible text, and MaxQuant quantified them as separate experiments (Exp8A/Exp8B)."
+  },
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "comment[instrument], Exp8A rows (NGHF files)",
+   "message": "The Q Exactive HF-X assignment rests on the '_NGHF_' file-name code and the study design. sdrf-tools reconcile flags instrument_contradicted because PRIDE lists only 'Q Exactive' and the manifest says the NGHF RAW headers report 'Q Exactive HF'.",
+   "evidence": "The manifest instrument claim explains the prototype firmware. This is plausible from the title and abstract, but no RAW-header or methods text independently confirms HF-X."
+  },
+  {
+   "severity": "minor",
+   "category": "specificity",
+   "location": "comment[fractionation method] / comment[reduction reagent] / comment[alkylation reagent], rows 1-240",
+   "message": "Fractionation uses the generic HPLC parent term, and reduction/alkylation reagents are 'not available'. Refine these if the methods become accessible.",
+   "evidence": "The manifest limitation states that fractionation chemistry and reagents are not described in accessible sources."
+  },
+  {
+   "severity": "minor",
+   "category": "tooling",
+   "location": "comment[modification parameters] (Gln->pyro-Glu), rows 1-240",
+   "message": "sdrf-tools check reports UNIMOD:28 Gln->pyro-Glu as hallucinated, but the term is valid. This is a tool false positive, not an SDRF defect.",
+   "evidence": "UNIMOD:28 is Gln->pyro-Glu on Q at Any N-term, and it matches the mqpar variable mod 'Gln->pyro-Glu'."
+  }
+ ]
 }
