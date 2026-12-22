@@ -1,0 +1,59 @@
+===== fix round (2026-12-22T08:28:32Z) — deep-fix nordic5_20261221_1124: split proteome/phospho, treatment mirror, DIA template, v2.0.0. validate-sdrf run with --use_ols_cache_only because live OLS returned HTTP 500/502 on every retry; sdrf-tools check below verified all controlled terms online. =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD018744.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition --use_ols_cache_only
+WARNING: Term: rituximab (control antibody), weekly until disease progression in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: anti-NOTCH1 antibody OMP52M51, weekly until disease progression in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: rituximab (control antibody), acute treatment, 4 days before sacrifice in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: anti-NOTCH1 antibody OMP52M51, acute treatment, 4 days before sacrifice in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD018744.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD018744.sdrf.tsv
+Hallucination Report: annotations/PXD018744.sdrf.tsv
+  Terms checked:     15
+  Verified:          15
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD018744.sdrf.tsv --record annotations/evidence/PXD018744/pride.json --accession PXD018744
+PXD018744: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000314', 'name': 'TMT'}]
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Q Exactive HF-X', the annotation says 'Orbitrap Exploris 480'  [Q-Exactive HF-X]
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD018744.evidence.json
+annotations/PXD018744.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD018744.sdrf.tsv annotations/PXD018744.evidence.json
+Manifest covers every column with a value (29 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD018744.sdrf.tsv -t2 (in a temp dir)
+      2 Traceback (most recent call last):
+      1 ValueError: Error: Cannot read precursor mass tolerance: not available
+      1 ValueError: Cannot read precursor mass tolerance: not available
+      1 The above exception was the direct cause of the following exception:
+      1     sys.exit(main())
+      1     self._process_tolerances(row, f2c, raw)
+      1     rv = self.invoke(ctx)
+      1     return self.main(*args, **kwargs)
+      1     return _process_result(sub_ctx.command.invoke(sub_ctx))
+      1     return f(get_current_context(), *args, **kwargs)
+      1     return ctx.invoke(self.callback, **ctx.params)
+      1     return callback(*args, **kwargs)
+      1     raise ValueError(msg) from ex
+      1     raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+      1 PROCESSING: PXD018744.sdrf.tsv
+exit code: 1
+

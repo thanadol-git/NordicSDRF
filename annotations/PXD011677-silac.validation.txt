@@ -1,0 +1,69 @@
+
+===== fix round (2026-12-22T09:24:19Z) — split into 4 SDRFs, full re-annotation (nordic5_20261221_1124) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD011677-silac.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t clinical-metadata
+ERROR:sdrf_pipelines.ols.ols:OLS search term control no doxycycline error, retry number 2
+ERROR:sdrf_pipelines.ols.ols:OLS error searching term control no doxycycline. Error: 500 Server Error:  for url: https://www.ebi.ac.uk/ols4/api/search?q=control+no+doxycycline&name=class&rows=10&start=20&ontology=efo&exact=off
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/ols/ols.py", line 785, in _perform_ols_search
+    req.raise_for_status()
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error:  for url: https://www.ebi.ac.uk/ols4/api/search?q=control+no+doxycycline&name=class&rows=10&start=20&ontology=efo&exact=off
+ERROR:sdrf_pipelines.ols.ols:OLS search term bone error, retry number 0
+ERROR:sdrf_pipelines.ols.ols:OLS error searching term bone. Error: 500 Server Error:  for url: https://www.ebi.ac.uk/ols4/api/search?q=bone&name=class&rows=10&start=0&ontology=uberon&exact=on
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/ols/ols.py", line 785, in _perform_ols_search
+    req.raise_for_status()
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error:  for url: https://www.ebi.ac.uk/ols4/api/search?q=bone&name=class&rows=10&start=0&ontology=uberon&exact=on
+WARNING: Term: control (no doxycycline) in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: doxycycline, 24 hour in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: doxycycline, 24 hour + IL-1beta in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD011677-silac.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD011677-silac.sdrf.tsv
+Hallucination Report: annotations/PXD011677-silac.sdrf.tsv
+  Terms checked:     21
+  Verified:          21
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD011677-silac.sdrf.tsv --record annotations/evidence/PXD011677/pride.json --accession PXD011677
+PXD011677: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD011677-silac.evidence.json
+annotations/PXD011677-silac.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD011677-silac.sdrf.tsv annotations/PXD011677-silac.evidence.json
+Manifest covers every column with a value (34 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD011677-silac.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 78 times.
+      1 WARNING: "No sample number identifier" occurred 156 times.
+      1 SUCCESS (WARNINGS=2): PXD011677-silac.sdrf.tsv
+      1 PROCESSING: PXD011677-silac.sdrf.tsv
+      1 Files per condition: dict_values([22, 22, 22, 4, 4, 4])
+      1 Factor columns: ['factor value[treatment]', 'factor value[sample preparation method]']
+      1 Conditions (6): dict_keys(['control (no doxycycline)|in-gel digestion', 'doxycycline, 24 hour|in-gel digestion', 'doxycycline, 24 hour + IL-1beta|in-gel digestion', 'control (no doxycycline)|protein aggregation capture (PAC)', 'doxycycline, 24 hour|protein aggregation capture (PAC)', 'doxycycline, 24 hour + IL-1beta|protein aggregation capture (PAC)'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[material type]', 'characteristics[biological replicate]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[genotype]', 'characteristics[enrichment process]']
+exit code: 0
+
+$ schema-check + manifest-coverage re-run after the manifest file-count fix (155 -> 163)
+annotations/PXD011677-silac.evidence.json: valid evidence-manifest
+Manifest covers every column with a value (34 column(s)).
+exit code: 0

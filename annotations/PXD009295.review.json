@@ -1,0 +1,68 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD009295.sdrf.tsv",
+ "artifact_sha256": "ed59c0e2b78e8108684c814520634692cb674d13c80a936db49d0d4cabc2f4be",
+ "verdict": "PASS",
+ "summary": "Independent review of the 41-row dimethyl-labelled I/L-discrimination SDRF (2 antibodies x 4 proteases, light/medium halves, repeat injections). No blocker or important finding. All rows match the RAW-header sample strings, all 19 controlled terms resolve in live OLS, the mzid search parameters match the modification columns, and the live official validator passes. Corpus-audit findings are cleared: biolrep_all_ones is correct (one digest per antibody x protease), and this review supplies the missing receipt. Three minor findings.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh caller-dispatched reviewer subagent; no producer transcript or reasoning read; only SDRF, manifest, local evidence, spec, PRIDE FTP sources and deterministic outputs used"
+ },
+ "evidence_manifest": "annotations/PXD009295.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "Active templates ms-proteomics v1.1.0 + human v1.1.0 (with sample-metadata/base) derived independently from templates.yaml and the YAMLs; all required columns present; reserved words within each column's allow_not_available/allow_not_applicable; 41 rows x 41 columns, no ragged rows; no duplicate (source, label, technical replicate, fraction) keys; sdrf-tools structure OK."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "Resolved every unique accession by obo_id in live OLS4 (2026-12-22): MS:1002732 Orbitrap Fusion Lumos; MS:1001251 Trypsin, MS:1001306 Chymotrypsin, MS:1003979 Thermolysin, MS:1001311 PepsinA; PRIDE:0000848 DIMETHYL0, PRIDE:0000850 DIMETHYL4, PRIDE:0000627 Data-dependent acquisition, PRIDE:0000590 HCD, PRIDE:0000608 DTT, PRIDE:0000599 IAA; UNIMOD:4/7/27/28/35/36/199/425 match their stated NT. All labels exact, none obsolete. sdrf-tools check flags UNIMOD:425/28/27 as hallucinated, but that is a tool false positive: its OLSClient.resolve_accession returns None for every UNIMOD accession tested (also UNIMOD:35, which passes only via the offline map)."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "PRIDE record: two mAbs (SILu Lite SigmaMAb, trastuzumab), four proteases, DTT/IAA, light formaldehyde / intermediate formaldehyde-d2 labelling, 25 ug digested once and split in 2, 10 ppm / 0.05 Th, Orbitrap Fusion Lumos. RAW method block: DDA cycle-time, MS2 HCD 30%, a1-ion (114.1283) triggered MS3 HCD 30%, FirstMass 50. Streamed the Silu_DimM and Trastuzumab_DimL mzids myself: fixed Carbamidomethyl C, Dimethyl or Dimethyl:2H(4) on K and N-term; variable Deamidated N Q, Dioxidation W, Gln->pyro-Glu (N-term Q), Glu->pyro-Glu (N-term E), Oxidation M; tolerances 10 ppm / 0.05 Da. All match the SDRF."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "41 SDRF data files = 41 RAW files in files.json (including LUM_02325_SMT_170404064036.raw); no missing, extra or duplicate files; non-RAW deposits (mgf, mzid, csv, mztab) correctly excluded. Each row's antibody/protease/label was cross-checked against the RAW-header sample string: 0 mismatches over 41 rows."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "8 sources = antibody x protease digests (one digest each per PRIDE, so biological replicate 1 is correct). Light and medium halves share a source, distinguished by comment[label] and the label-specific fixed dimethyl mods. 16 source x label groups, with technical replicates 1..n in acquisition order matching the raw-name suffixes. Antibody and protease are both encoded as characteristic/comment + factor value. Fraction 1 (no fractionation)."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "Every value traces to PRIDE, the RAW headers or the mzid. Extra variable mods beyond the PRIDE text (Deamidated Q, Dioxidation W, pyro-Glu) are confirmed in the mzid, not invented. HCD (not the CID of the PRIDE text) is supported by the method body. Donor demographics are reserved words because these are purified antibodies, not donor samples. The antibody identity, the main design variable, is retained."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human with live OLS: 'Everything seems to be fine. Well done.' exit 0 (transient OLS 502 retries only). The --use_ols_cache_only run exits 1 only because MS:1003979 Thermolysin is absent from the bundled cache; live OLS resolves that term. sdrf-tools structure exit 0; score 99/100; check exit 1, from the 3 UNIMOD false positives explained under ontology_integrity."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "spec",
+   "location": "column characteristics[sample material] / factor value[sample material]",
+   "message": "The custom column name is not an exact ontology term (README 'Extending Templates' says custom column names MUST be valid ontology terms), and the values are free text without accessions.",
+   "evidence": "OLS phrase search finds no term labelled 'sample material'. TERMS.tsv has no column that fits antibody identity, and the validator accepts the column.",
+   "correction": "Optional: adopt an ontology-backed column name, or add accessions for the antibodies (e.g. an NCIT/ChEBI term for trastuzumab), if the spec gains a suitable column."
+  },
+  {
+   "severity": "minor",
+   "category": "spec",
+   "location": "comment[sdrf version] all rows",
+   "message": "Declares v2.0.0, while the spec checkout README gives the current spec version as v1.1.0 (examples: v1.1.0, v2.0.0-dev).",
+   "evidence": "README.adoc header 'Version v1.1.0'; the validator accepts the value; sdrf-skills NPXtoSDRF also emits v2.0.0.",
+   "correction": "Confirm the intended spec version label for the corpus; no change required for approval."
+  },
+  {
+   "severity": "minor",
+   "category": "tooling",
+   "location": "sdrf-tools check / --use_ols_cache_only",
+   "message": "Deterministic tool noise: check reports UNIMOD:425/28/27 as hallucinated, and the cache-only validator rejects MS:1003979. Both were disproved by live OLS.",
+   "evidence": "OLSClient.resolve_accession returned None for UNIMOD:35 as well; live OLS obo_id lookups resolve all of them.",
+   "correction": "Fix the tool's UNIMOD resolution and refresh the OLS cache in sdrf-skills; the SDRF needs no change."
+  }
+ ]
+}

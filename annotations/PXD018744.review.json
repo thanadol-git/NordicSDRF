@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD018744.sdrf.tsv",
+  "artifact_sha256": "0a2a420097e896d6632b10c47efbbdbc24e83c8b624c3eb20737a6913e0eb519",
+  "verdict": "PASS",
+  "summary": "Independent review of the PXD018744 DIA proteome SDRF (62 runs, 31 PDX mice x technical duplicates) found no blocker or important issues. The three corpus-audit findings are cleared: proteome and phospho runs are split into sibling files so (source, biological replicate, technical replicate, fraction, label) is unique; enrichment process is constant (not applicable) in this file; factor value[treatment] now mirrors characteristics[treatment] exactly. Excluding the 219 TMT DDA runs is justified for this artifact: no channel-to-sample map is published and the deposited MaxQuant proteinGroups carries only numbered reporter channels. Only minor improvements remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent dispatched by caller; no producer transcript or reasoning read; annotator report not relied on"
+  },
+  "evidence_manifest": "annotations/PXD018744.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived from templates.yaml: ms-proteomics 1.1.0 (technology), human 1.1.0 (sample, Homo sapiens), dia-acquisition 1.1.0 (experiment, DIA runs); all declared in comment[sdrf template]. All required columns present (source name, assay name, technology type, technical replicate, data file, organism, organism part, biological replicate, disease, age, sex, acquisition method, instrument, cleavage agent, label, fraction identifier). characteristics[xenograft] is a registered TERMS.tsv column used per SAMPLE-GUIDELINES PDX section (age refers to patient). Column order is characteristics, then comments, then factor values. 62 unique assay names and data files; no duplicate (source name, assay name, label) rows. Biological replicate restarts per factor group as README allows."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 15/15 terms verified online, 0 hallucinated/mismatched. Reviewer OLS spot checks: MONDO:0004963 T-cell acute lymphoblastic leukemia, UBERON:0002106 spleen, UBERON:0034919 juvenile stage (EFO import), PRIDE:0000600 Chloroacetamide (ClAA), PRIDE:0000609 Tris(2-carboxyethyl)phosphine (TCEP), none obsolete. MS:1003028 Orbitrap Exploris 480, MS:1000422 beam-type CID, MS:1001251 Trypsin, MS:1001309 Lys-C; UNIMOD 4/35/1/7 with correct targets. Treatment values are free text (validator warnings only); no ontology term exists for these antibody regimens."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-opened local evidence. manuscript.txt (PMC8097059): PDTALL11/PDTALL19 PDX in NOD/SCID mice; OMP52M51 or Rituximab weekly until disease progression; acute treatment (PDTALL19 only) four days prior to sacrifice; cells from splenocyte population; SDS/GndCl lysis with TCEP + CAA and LysC + trypsin (both protocols); Evosep One 30 SPD proteome on Orbitrap Exploris 480; 'Proteomes were analyzed in technical duplicates'; Spectronaut directDIA with Deamidation (NQ) plus defaults. RAW header of a proteome run: Orbitrap Exploris 480, DIA experiment, 13.7 m/z windows, HCD 27% NCE, precursor range 361-1033. Supplementary Data 1 sheet PDTALL: PDTALL11 6 years old, PDTALL19 16 years old; no sex reported."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json (accession PXD018744 asserted) lists 312 RAW files. All 62 DIA_PROT RAW files map 1:1 to SDRF rows; none invented. The 31 DIA_Phos files are covered by the sibling PXD018744-phospho.sdrf.tsv (no overlap). audit-existing --runs reports 250 unannotated: 31 phospho (sibling) + 219 TMT DDA runs (TMT6 cell-line proteome Rep1-3, TMT10 phospho Rep1-2/Rep2-3, DND-41 TMT10 proteome/phospho). TMT exclusion judged justified: the paper states only 'labeled with 1 of 11 different TMT reagents', and the deposited MQ_txt_GF_TMT10_DND-41_Proteome.zip proteinGroups.txt header (read by byte range) has only numbered 'Reporter intensity corrected 0..9' channels, so any channel map would be invented."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "31 sources = 31 mice: PDTALL11 RTX 5, aN1 6; PDTALL19 RTX 5, aN1 5, AT RTX 5, AT aN1 5 (paper: 5-6 mice/group), each with technical replicates 1/2 sharing source name. Factors: treatment (4 levels = antibody x long-term/acute) and individual (PDX patient), each mirrored by an identical characteristics column. Sibling phospho file uses identical characteristics for all 31 shared source names. Previous duplicate-coordinate, enrichment-without-factor and treatment-factor-without-column audit findings no longer apply."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Each value traces to a cited source; no per-sample values inferred from cohort summaries beyond PDX-level age. Sex and ancestry correctly 'not available' (not reported). Tolerances 'not available' since Spectronaut dynamic defaults were used. Developmental stage 'juvenile stage' is the most specific EFO-available term covering 6Y and 16Y pediatric patients. Omissions noted as minor: antibody dose (20 mg/kg weekly i.p.) not encoded."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t dia-acquisition: live OLS run timed out (300 s), rerun with --use_ols_cache_only exit 0 ('only warnings': 4 free-text treatment values). sdrf-tools structure exit 0 (Structure OK); check exit 0 (CLEAN, 15/15 verified online); score 100/100; audit-existing with --runs/--organism: only missing_runs (explained above) and minor source-name convention. Producer log: schema-check and manifest-coverage pass; reconcile flags TMT/Q Exactive HF-X from the record, which describe the excluded TMT runs, contradicted for these runs by RAW headers (Orbitrap Exploris 480) and paper (label-free single-shot)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[treatment] / factor value[treatment], all rows",
+      "message": "The documented antibody dose and route (20 mg/kg, weekly, i.p.) for the long-term arms is not encoded; add it to the treatment text or a characteristics[dose] column (acute-arm dose not separately stated).",
+      "evidence": "Paper methods: 'Animals were intraperitoneally (i.p.) treated ... Both antibodies were administrated weekly at 20 mg/kg'."
+    },
+    {
+      "severity": "minor",
+      "category": "coverage",
+      "location": "file-level (219 TMT DDA RAW files of PXD018744)",
+      "message": "TMT exclusion is justified (no channel map), but the dataset stays ~70% unannotated; the manifest limitation cites only the PRIDE record. Record it as an open item and run channel-evidence on Supplementary Data 2-5 / Source Data before closing the accession.",
+      "evidence": "MaxQuant proteinGroups.txt (DND-41 TMT10) has only 'Reporter intensity corrected 0..9'; paper gives no channel assignment; audit-existing coverage 62/312."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_style",
+      "location": "comment[proteomics data acquisition method], all rows",
+      "message": "Use the recommended NT=Data-independent acquisition;AC=PRIDE:0000450 form instead of the plain label.",
+      "evidence": "dia-acquisition 1.1.0 validator has recommend_nt_ac: true; plain text is allowed."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_style",
+      "location": "5th comment[modification parameters] column (column 45), all rows",
+      "message": "A placeholder modification column filled with 'not applicable' carries no information; drop it (kept presumably for parity with the phospho sibling's Phospho column).",
+      "evidence": "Proteome search used Carbamidomethyl, Oxidation, Acetyl, Deamidated only (paper); allowed by TERMS.tsv but redundant."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_style",
+      "location": "comment[experiment] column",
+      "message": "comment[experiment] is not registered in TERMS.tsv; keep only if the campaign convention requires it.",
+      "evidence": "No 'experiment' row in spec TERMS.tsv; validator does not object; column is common across this repository's annotations."
+    }
+  ]
+}

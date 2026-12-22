@@ -1,58 +1,72 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD015078-ftsh.sdrf.tsv",
-  "artifact_sha256": "9b635e5f07549e4040a039ac722302bb1a3d4d883c1c532d80a715f08d8e6cd7",
+  "artifact_sha256": "7a1471a3c99b8fd13884eece8eb7bbc5c731cbb71fc2125518e94f30a658e60b",
   "verdict": "PASS",
-  "summary": "Independent review found no blocking or important issues. Split of PXD015078 into supernatant (Q Exactive HF, Deamidation) and FtsH-band (Q Exactive, N-term acetyl) SDRFs is justified by differing instrument, sample prep and search modifications, and together they cover all 36 RAW files once.",
+  "summary": "Independent review of the post-fix FtsH SDRF found no blocking or important issues. The corpus-audit finding is cleared: characteristics[enrichment process] is now constant 'not applicable', and the hwFtsH/mFtsH gel bands are encoded as SDS PAGE fractions 1/2 of four total-extract sources. Genotype (wild type / gun1-102 knockout) x treatment (untreated / lincomycin) are the factors; 24 rows map one-to-one to the 24 FtsH RAW files, and together with the supernatant SDRF they cover all 36 deposited RAW files exactly once.",
   "reviewer_context": {
     "independent": true,
-    "context": "fresh subagent (independent-subagent-3) without producer transcript or report.md; own PRIDE API and .msf checks"
+    "context": "fresh reviewer subagent dispatched by caller; no producer transcript or report.md read; own runs of parse_sdrf and sdrf-tools, own reading of PRIDE record, files.json, msf parameters and RAW headers under annotations/evidence/PXD015078/"
   },
   "evidence_manifest": "annotations/PXD015078-ftsh.evidence.json",
   "checks": {
     "spec_compliance": {
       "status": "pass",
-      "evidence": "parse_sdrf validate-sdrf --template ms-proteomics and --template plants (declared) --use_ols_cache_only exit 0, warnings only; tools structure OK."
+      "evidence": "Templates derived from templates.yaml: ms-proteomics 1.1.0 (technology), plants 1.1.0 (sample; mutually exclusive only with human/vertebrates/invertebrates), clinical-metadata 1.0.0 (sample, 'applicable to any organism'; only template besides invertebrates/single-cell defining characteristics[genotype] per TERMS.tsv). parse_sdrf validate-sdrf -t ms-proteomics -t plants -t clinical-metadata --use_ols_cache_only exit 0 (one warning: 'untreated' not in ncit;efo). sdrf-tools structure: OK. 25 lines, 37 columns, sdrf version v2.0.0, no duplicate data files, factor columns have matching characteristics columns."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "tools check: 12/12 terms verified, 0 hallucinated, 0 mismatches. Free-text treatment/enrichment values only warn (no ontology match)."
+      "evidence": "sdrf-tools check: 14/14 terms verified, 0 hallucinated, 0 label mismatches, 0 wrong ontology, 0 UNIMOD swaps. Spot-checked: Q Exactive MS:1001911 (RAW headers 'Q Exactive - Orbitrap MS' for all FtsH files), HCD MS:1000422, Trypsin MS:1001251, DDA PRIDE:0000627, SDS PAGE PRIDE:0000568, DTT PRIDE:0000608, IAA PRIDE:0000599, UNIMOD:4/35/1/21 with correct targets; cotyledon and 'seedling development stage' resolve (no validator warning)."
     },
     "source_evidence": {
       "status": "pass",
-      "evidence": "Deposited GUN1_mFtsH.msf: instrument 'Q Exactive Orbitrap'; Mascot 10 ppm/0.02 Da, trypsin, Carbamidomethyl(C) fixed; Oxidation(M), Acetyl(Protein N-term), Phospho(ST,Y) variable (no deamidation); matches SDRF. Protocol: FtsH bands on Q-Exactive; same samples run twice more with FtsH2/FtsH5 inclusion lists (tech reps 2,3). Project title verified: 'GUN1 controls the accumulation of NEP-dependent transcripts in Arabidopsis cotyledons'."
+      "evidence": "pride.json (accession PXD015078 asserted): organism Arabidopsis thaliana, organismParts Cotyledon BTO:0000300, instrument Q Exactive; protocol: Laemmli total extract of 6 DAS seedlings, western-guided cut of hwFtsH and mFtsH bands 'from all samples', in-gel DTT/IAA/trypsin digestion, Q-Exactive for FtsH bands, 'same samples have been run twice more using an inclusion list' of FtsH2 or FtsH5 peptides; data protocol: FtsH bands searched with protein N-term acetylation instead of deamidation; 'Col-0 (+/- Lincomycin) and gun1-102 (+/-)'. GUN1_mFtsH.msf: 10 ppm / 0.02 Da, Trypsin (Full), Carbamidomethyl C static, Oxidation M, Acetyl protein N-term, Phospho S/T/Y dynamic - matches all four modification columns. RAW headers confirm hwFtsH and _FtsH2_inclusion files derive from the same band (161215_LT_Band4B_2of10in5_iRT vs ..._FTSH2_incl). The reconcile 'Q Exactive HF' flag refers to the supernatant runs only and is correctly not applied here."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "PRIDE v2 file listing (229 files, all projectAccessions=PXD015078) has 36 RAW; the 12 supernatant RAW + 24 FtsH RAW = 36 unique, no missing, no extra, no overlap."
+      "evidence": "files.json (accession PXD015078) lists 36 RAW; this SDRF has 24 unique RAW (all *FtsH* files), supernatant SDRF has 12; union = 36, no overlap, no missing, no extra, no non-RAW data files."
     },
     "design_consistency": {
       "status": "pass",
-      "evidence": "4 groups x 2 bands (hwFtsH, mFtsH) x 3 injections = 24 rows; injections as technical replicates 1-3."
+      "evidence": "Recomputed: 4 source names (Col-0, Col-0+lincomycin, gun1-102, gun1-102+lincomycin total extracts) x 2 SDS-PAGE bands (fraction 1 hwFtsH, 2 mFtsH) x 3 injections (technical replicate 1 plain DDA, 2 FtsH2 inclusion, 3 FtsH5 inclusion) = 24 rows; each (source, fraction, technical replicate) unique. Bands and re-injections of one extract share a source name; distinct groups have distinct source names; no replicate structure beyond one extract per group exists in the deposit. Both comparisons (genotype, lincomycin) encoded as characteristics + factor value; openms conversion yields 4 conditions x 6 files. Enrichment process no longer varies (audit finding cleared)."
     },
     "omission_safety": {
       "status": "pass",
-      "evidence": "Every value traced to PRIDE metadata/protocol or deposited .msf; no unsupported specifics. Semi-tryptic *_semi results are re-searches of same RAW, correctly add no rows."
+      "evidence": "No value exceeds its source: lincomycin concentration, light regime and pooling not encoded (absent from deposit, stated in manifest limitations); deamidation correctly omitted for FtsH searches; semi-tryptic re-searches add no rows. Material identity (total Laemmli extract, gel-band fractions, inclusion-list re-runs) is retained in source names, fraction columns and assay names. Organism part 'cotyledon' is supported by PRIDE organismParts and project description although the FtsH protocol says whole 6-DAS seedlings were ground (minor, see findings)."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "parse_sdrf (ms-proteomics, plants) exit 0; tools check CLEAN rc0; score 100/100 rc0; structure OK rc0."
+      "evidence": "parse_sdrf validate-sdrf (ms-proteomics + plants + clinical-metadata, --use_ols_cache_only) exit 0, warnings only; sdrf-tools structure exit 0 OK; sdrf-tools check exit 0 CLEAN; sdrf-tools score exit 0, 100/100. Producer log latest fix round (2026-12-22T08:02:07Z) agrees."
     }
   },
   "findings": [
     {
       "severity": "minor",
-      "category": "ontology",
-      "location": "characteristics[treatment] all rows",
-      "message": "'no lincomycin' / 'lincomycin' free text; concentration not recorded.",
-      "evidence": "Validator warning; PRIDE gives no concentration."
+      "category": "source_evidence",
+      "location": "characteristics[organism part] all rows",
+      "message": "'cotyledon' is broader-sourced than the FtsH protocol, which says total proteins were extracted from ground 6-DAS seedlings; the 'Cot_' RAW prefix only appears on supernatant runs.",
+      "evidence": "pride.json sampleProcessingProtocol vs organismParts BTO:0000300 Cotyledon and description 'cotyledons extracts'. Acceptable as deposited; consider 'whole plant'/'seedling' only if the paper full text contradicts cotyledon dissection."
     },
     {
       "severity": "minor",
-      "category": "provenance",
-      "location": "characteristics[enrichment process]",
-      "message": "Free-text labels with unexplained abbreviations (hwFtsH/mFtsH).",
-      "evidence": "Validator warning (not in pride;efo)."
+      "category": "design",
+      "location": "comment[technical replicate] 2 and 3 (all *_FtsH2_inclusion / *_FtsH5_inclusion rows)",
+      "message": "Inclusion-list re-injections are encoded as technical replicates although they used a different MS method; the method difference is visible only in assay name / data file.",
+      "evidence": "RAW header method '161215_3steps_35min_FTSH2_inclus_DoNotPick.meth' vs '161215_3steps_35min.meth'; note the 'DoNotPick' name conflicts with the protocol's 'if idle pick others'. Optionally record the inclusion list in a comment column."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "comment[sdrf template] NT=clinical-metadata;VV=v1.0.0",
+      "message": "clinical-metadata is declared on a plant study solely to define characteristics[genotype]; formally allowed ('applicable to any organism') and used elsewhere in the corpus, but semantically a stretch.",
+      "evidence": "TERMS.tsv: genotype usage = single-cell, invertebrates, clinical-metadata; plants template has no genotype column."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[treatment], factor value[treatment] rows with 'untreated'",
+      "message": "Validator warns 'untreated' is not in NCIT/EFO; lincomycin dose not recorded.",
+      "evidence": "parse_sdrf warning; clinical-metadata guidance recommends 'untreated' for controls; dose absent from deposit."
     }
   ]
 }

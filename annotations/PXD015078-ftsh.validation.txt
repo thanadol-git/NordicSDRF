@@ -1,0 +1,49 @@
+
+===== fix round (2026-12-22T08:02:07Z) — audit fix: v2.0.0, enrichment not applicable, untreated, seedling stage, clinical-metadata; ftsh bands as SDS PAGE fractions of 4 sources =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD015078-ftsh.sdrf.tsv -t ms-proteomics -t plants -t clinical-metadata
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD015078-ftsh.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD015078-ftsh.sdrf.tsv
+Hallucination Report: annotations/PXD015078-ftsh.sdrf.tsv
+  Terms checked:     14
+  Verified:          14
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD015078-ftsh.sdrf.tsv --record annotations/evidence/PXD015078/pride.json --accession PXD015078
+PXD015078: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Q Exactive HF', the annotation says 'Q Exactive'  [Q-Exactive HF]
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD015078-ftsh.evidence.json
+annotations/PXD015078-ftsh.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD015078-ftsh.sdrf.tsv annotations/PXD015078-ftsh.evidence.json
+Manifest covers every column with a value (24 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD015078-ftsh.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 24 times.
+      1 WARNING: "No sample number identifier" occurred 48 times.
+      1 SUCCESS (WARNINGS=2): PXD015078-ftsh.sdrf.tsv
+      1 PROCESSING: PXD015078-ftsh.sdrf.tsv
+      1 Files per condition: dict_values([6, 6, 6, 6])
+      1 Factor columns: ['factor value[genotype]', 'factor value[treatment]']
+      1 Conditions (4): dict_keys(['wild type|untreated', 'wild type|lincomycin', 'gun1-102 knockout|untreated', 'gun1-102 knockout|lincomycin'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[growth condition]']
+exit code: 0
+
