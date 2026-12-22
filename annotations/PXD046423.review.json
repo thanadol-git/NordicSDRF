@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD046423.sdrf.tsv",
+  "artifact_sha256": "0c6be19a01579a7adbdd7df75d0537609966e00a6edbda7b6044c4777c3e5935",
+  "verdict": "PASS",
+  "summary": "Round 3 independent review. The round-2 important finding is resolved: biological replicates are now numbered 1..n within every full factor-value group (26 groups recomputed, all contiguous; antibody-alone groups pooling WT and Delta series run 1..6). The TMT channel map was re-derived from two independently range-fetched .msf StudyDefinitions (WT Sample BRep1 T1, Delta Control BRep3 T6) and matches every row. All 72 deposited RAW files map exactly. Structure passes, validator gives only verified false-positive warnings, and sdrf-tools check flags only UNIMOD terms that resolve exactly in OLS4. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh-context adversarial reviewer subagent with no producer transcript; used only the SDRF, manifest, spec, validation log, and independently re-fetched PRIDE API/FTP data (file list, project record, Experimental_setup.docx, two .msf heads) and OLS4"
+  },
+  "evidence_manifest": "annotations/PXD046423.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "45 columns, all 720 rows same width. sdrf-tools structure exit 0 ('Structure OK'). comment[sdrf template] NT=ms-proteomics;VV=v1.1.0 matches templates.yaml latest (usable_alone); no organism/sample-layer template is warranted (recombinant viral RBD and monoclonal antibodies). Required sample-metadata and ms-proteomics columns are present; biological replicate pattern ^\\d+$|^pooled$ satisfied; pooled sample SN= values match the template pattern ^(not pooled|pooled|SN=.+(;SN=.+)*)$; sampling time uses 'minute' unit; ms1 scan range 350m/z-1500m/z and collision energy 30 NCE follow the TERMS.tsv patterns. source name+assay name+label is unique."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4 resolved, none obsolete: NCBITaxon:2697049 and NCBITaxon:10090 labels; MS:1003028 Orbitrap Exploris 480; MS:1001251 Trypsin; MS:1001309 Lys-C; MS:1000422 (HCD synonym); MS:1000484 orbitrap; PRIDE:0000627 DDA; PRIDE:0000608 DTT; PRIDE:0000599 IAA; UNIMOD:4 Carbamidomethyl, 737 TMT6plex, 7 Deamidated, 35 Oxidation, 425 Dioxidation, 345 Trioxidation, 1918 Carbonyl (exact labels, so the sdrf-tools check 'hallucinated' flags are false positives); PRIDE TMT126 (PRIDE:0000516)..TMT131 (PRIDE:0000529); 'study sample' PRIDE:0001013 and 'reference' PRIDE:0000899 under sample type; 'hydroxyl radical' NCIT:C1130. Custom column 'antibody' is an ontology term (EFO:0000264, NCIT:C16295); 'strain or breed' is GENO:0000112 in TERMS.tsv. 'untreated' is the template's own recommended control value."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project record re-fetched: Exploris 480, scan range 350-1500, HCD 30%, DTT/IAA, Lys-C then methylated trypsin, 10 ppm / 0.1 Da, TMT 11plex with 10 tags and one common channel, search modifications per round (union matches the 8 modification columns exactly). Preprint text gives EPI_ISL_402119 (WT, called 'Alpha') and EPI_ISL_2029113 (B.1.617.2), clones 20-14-5 and PAD4 14-11-3, anti-RBD from NMRI mice. Independently fetched .msf StudyDefinitions: 126 common (Sample_Type_Mix 'Control', time n/a), 127N Ab 3 min, 127C Ab 9, 128N Ag 0, 128C Ag 3, 129N Ag 9, 129C Ab_1_1_5_Ag 0, 130N Mix 3, 130C Mix 9, 131 Ab 0; PD quan channel named '131'. Experimental_setup.docx re-downloaded (identical SHA-256 to the evidence copy)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE v3 files/all re-fetched (projectAccessions PXD046423): 72 RAW, 72 .msf, 3 other. The SDRF set of comment[data file] equals the 72 RAW names exactly (0 missing, 0 extra); each RAW has exactly 10 rows with 10 distinct labels; assay names are <file stem>-<label>. Delta Sample BRep3 has 5 RAWs (T6 RAW not deposited) and WT Sample BRep2 has a T7 RAW, both annotated as deposited."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Programmatic recompute: 120 sources = 108 study sources (2 variants x 2 arms x 9 channel conditions x 3 BReps) + 12 pool aliquot sources (one per TMT mix). Every source name, characteristics value, technical replicate (= T#, constant per file) and sample preparation batch (= variant/arm/BRep mix, 12 mixes) agrees with file name and msf channel map, 0 mismatches. Characteristics are constant per source; all 4 factor columns mirror their characteristics row-for-row. Biological replicate is 1..n within each of 26 factor-value groups and single-valued per source; technical replicate injections share source names (no pseudo-replication). Pool SN= lists name 54 existing sources of the same variant. A single pool source per variant was re-tested in a scratch copy: sdrf-tools structure fails with duplicate-row-coordinate, so per-mix aliquot sources are justified."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No values beyond evidence: strain strings come verbatim from the preprint GISAID IDs; antibody clones from the preprint; times and treatment from the protocol. characteristics[mass] is absent (no injected-mass claim). Omitted but documented in manifest limitations: Expi293F expression host, PNGase F deglycosylation, missed cleavages; none is required. Residual inferences (anti-PAD4 species, pool scope, single organism on Mix rows) are disclosed and listed as minor findings."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics exit 0, 3 warnings: 2 SN= pooled-sample values (match the template pattern; values-validator false positive) and 'untreated' not in NCIT/EFO (template guidance says to use 'untreated'). sdrf-tools structure exit 0; sdrf-tools score 100/100; sdrf-tools check exit 1 only for Dioxidation/Trioxidation/Carbonyl, verified in OLS4 unimod as exact labels (false positive). sdrf-tools audit-existing: no defects. audit-corpus --deep: only minor possible_aliquot_split_sources on the pool aliquots (known false positive, re-verified)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[organism], rows with Mix (TMT129C/130N/130C) and TMT126 pool rows (288 rows)",
+      "message": "RBD+antibody mixes and the common-channel pool carry only 'Severe acute respiratory syndrome coronavirus 2' although they contain mouse monoclonal IgG (1:1.5 molar ratio, the mass-dominant protein).",
+      "evidence": "Preprint: 'a 1 to 1.5 molar ratio RBD and antibody'; anti-RBD mAb from NMRI mice. Disclosed in manifest limitations. Optional fix: add a second characteristics[organism] column holding 'Mus musculus' on Mix and pool rows and 'not applicable' elsewhere, if the corpus accepts repeated organism columns."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "characteristics[organism] = Mus musculus on anti-PAD4 antibody-alone rows (Delta/WT_Control_Ab_*)",
+      "message": "The species of the anti-PAD4 14-11-3 control antibody is not stated in text; it rests on the PRIDE organism list (SARS-CoV-2 and Mus musculus only).",
+      "evidence": "Preprint: 'Previously, developed and characterized antibody against peptidylarginine deiminase 4 (PAD4) was used as negative control'. No fix needed unless a source contradicting mouse origin turns up; keep the limitation."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[pooled sample] on TMT126 rows",
+      "message": "Pool scope is an interpretation: 'each sample from both experiments' is read as Control+Sample of one variant, while Experimental_setup.docx uses 'experiment' for the Alpha vs Delta series.",
+      "evidence": "PRIDE protocol defines 'the Control experiment ... and the Sample experiment', and the WT and Delta series were acquired a month apart, which supports the per-variant reading. Disclosed in limitations. Fix only if author or data evidence shows a cross-variant pool: extend each SN= list to all 108 study sources."
+    },
+    {
+      "severity": "minor",
+      "category": "specification",
+      "location": "assay name (720 unique, 10 per RAW file)",
+      "message": "Assay names are per channel (<file>-<label>), whereas README notes that multiplexed rows usually share one assay name per MS run.",
+      "evidence": "Uniqueness rules (source+assay+label) are satisfied and the per-channel form is the prevailing corpus convention (e.g. PXD004572, PXD006291). No change required for this corpus."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[label] TMT131",
+      "message": "The kit was TMT 11plex, where the tenth tag is physically 131N, but the label is TMT131.",
+      "evidence": "The deposited .msf quan method names the channel '131' (TMT10plex method), so TMT131 matches the search output. No change required."
+    }
+  ]
+}

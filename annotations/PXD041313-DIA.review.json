@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD041313-DIA.sdrf.tsv",
+  "artifact_sha256": "b8ce48454f4f6e0856d5d922efcdf1e874ea5f83026395e87890333bdcc7dd73",
+  "verdict": "PASS",
+  "summary": "Round-2 independent review of the PXD041313 diaPASEF sibling (46 runs). The round-1 important finding is fixed: dia-acquisition v1.1.0 is now declared. The three window columns are filled and match the deposited Bruker method. The acquisition-method value is the bare label 'Data-independent acquisition', the only DIA form the installed validator accepts. All 46 data files match the 7z member listing one to one. Per-sample clinical metadata is correctly 'not available' because no deposited source links the biopsy codes to runs. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent without producer transcript; producer manifest treated as untrusted and every key claim re-derived from deposited files"
+  },
+  "evidence_manifest": "annotations/PXD041313-DIA.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "41 columns, 46 rows, sdrf version v2.0.0. Templates declared: ms-proteomics v1.1.0, human v1.1.0 and dia-acquisition v1.1.0; the third one fixes the round-1 important finding. dia-acquisition is usable_alone=false and extends ms-proteomics, so that set is correct. Both window columns and the isolation width match the template pattern ^\\d+(\\.\\d+)?$. sdrf-tools structure on the artifact: 'Structure OK'. I added a constant factor value[disease] to a scratch copy: structure rejects it ('constant-factor-value ... omit it on a single-condition study'), so omitting the factor is correct for this file."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4 resolves each term, none obsolete: MS:1003005 timsTOF Pro, MS:1000133 collision-induced dissociation, MS:1001251 Trypsin, MS:1001309 Lys-C, PRIDE:0000608 Dithiothreitol (DTT), PRIDE:0000600 Chloroacetamide (ClAA), PRIDE:0000450 Data-independent acquisition, MONDO:0004992 cancer. UNIMOD:4, 35 and 1 have the correct names and targets. sdrf-tools check reports 12/12 verified, CLEAN. Acquisition method: the template YAML lists six allowed forms, including NT=diaPASEF;AC=PRIDE:0000650. I tested each in a scratch copy against the installed parse_sdrf (-t ms-proteomics -t human -t dia-acquisition). It rejects 'NT=Data-independent acquisition;AC=PRIDE:0000450', 'NT=diaPASEF;AC=PRIDE:0000650' and 'diaPASEF' ('must be one of the allowed values'). It accepts the bare 'Data-independent acquisition', which the template also allows."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Instrument: the paper says 'timsTOF Pro ... PASEF' and 'diaPASEF, DIA-NN'; analysis.tdf names timsTOF Pro. Digestion: the PRIDE sample protocol gives DTT, CAA, LysC then trypsin. Search settings: the DIA-NN protocol gives 15 ppm at MS1 and MS2, with C carbamidomethylation, Ox(M) and Ac(N-term). Windows: bruker-dia on analysis.tdf of run 10b gives 64 windows in 16 groups, isolation centres 412.5 to 1187.5 at 25 m/z width, so coverage is 400-1200 and width 25. DIAParameters.txt matches: 16 PASEF rows, 400-600 and 1000-1200 in 25 m/z steps. My own decode of the 7z header shows that all 46 .d folders contain <id>.m/DIAParameters.txt. I downloaded the pg xlsx and searched all 37256 shared strings and the only sheet: there is no run file name, run number or acquisition ID, only biopsy codes (1A, 9A, ...) with sex, age, primary cancer, tissue and time point. A per-run map therefore cannot be built from deposited data, and 'not available' for individual, sex, age and organism part is correct. Every code has age 33-80, so 'adult' holds for all 46 runs whatever the mapping."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "I range-read the start header and encoded header of Mundt_CoPPO_n46_BRAF_120min_dDIA.7z (457,555,616,375 bytes) from the PRIDE FTP and decoded them with LZMA1 (126,538 bytes unpacked). The archive holds exactly 46 '*_BRAFi_DIA_*.d' folders. They equal the set of 46 unique comment[data file] values. Each data file is its assay name plus '.d'. comment[file container] names this archive. The six Exploris .raw files belong to the DDA sibling."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "46 runs, 46 distinct source names, 46 assay names, technical replicate 1, fraction 1, no duplicates. One cohort, so no factor column; structure rejects a constant factor and convert-openms reports 1 condition with 46 files. Biological replicate is 1 on all rows. Serial biopsies of the same patients exist (2A/2B, 11A/C/D/E, ...) but cannot be placed on runs, so numbering 1..46 would claim independence that cannot be checked. 1 is acceptable and is common in the corpus for single-condition cohorts. No pseudo-replication. No characteristics[mass] column: 200 ng appears only in the run names, which is acceptable."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value claims more than its evidence supports. Disease is the general 'cancer' because cancer type is known only per biopsy code; the reconcile MINOR generic_disease_bucket flag is the known false positive. Organism part is 'not available', not an invented site. Specimen identity is kept: material type tissue, the AllPrep flowthrough and diaPASEF are in comment[experiment], and the window scheme is recorded. No enrichment or fractionation is wrongly claimed: the phospho enrichment and Spectronaut data are not in this deposit, and the runs are single-shot. The manifest discloses the 27-versus-46 sample-count gap and the fact that only 2 of 46 method files were read."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "I ran each of these myself on sha b8ce4845...: parse_sdrf validate-sdrf -t ms-proteomics -t human -t dia-acquisition gives 'Everything seems to be fine', exit 0. sdrf-tools structure exit 0. sdrf-tools check CLEAN, exit 0. sdrf-tools score 87/100, flagging only the generic disease and the absent factor. sdrf-tools reconcile: 1 MINOR (generic disease), exit 0. sdrf-tools audit-existing: MAJOR no_factor_value, which conflicts with structure's constant-factor rule; per project convention structure wins. schema-check on the manifest: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD041313-DIA.evidence.json limitations[3]",
+      "message": "The limitation says the PRIDE record lists two instruments (timsTOF Pro, Orbitrap Exploris 480). The saved pride.json lists only MS:1003028 Orbitrap Exploris 480.",
+      "evidence": "pride.json instruments: [{'accession': 'MS:1003028', 'name': 'Orbitrap Exploris 480'}]. Fix: reword to say PRIDE lists only Orbitrap Exploris 480, and that timsTOF Pro comes from the paper and analysis.tdf GlobalMetadata."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD041313-DIA.evidence.json sources[id=7zhdr]",
+      "message": "The 7z member listing is cited as 'read in the previous annotation round' and no file is stored. The reviewer re-derived it and it matches, but the provenance cannot be re-checked from the repository.",
+      "evidence": "No member-listing file in annotations/evidence/PXD041313/. Fix: save the decoded 7z member listing (the 46 .d names and their .m/DIAParameters.txt entries) as annotations/evidence/PXD041313/7z_members.txt and point sources[7zhdr].location at it."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "comment[proteomics data acquisition method] rows 1-46",
+      "message": "The bare label 'Data-independent acquisition' is valid but less specific than diaPASEF, and does not use the NT=/AC= form the template recommends. The installed validator rejects every NT=/AC= form and 'diaPASEF', even though dia-acquisition 1.1.0 lists them.",
+      "evidence": "The reviewer reproduced the validator rejections. Fix: keep the current value. Switch to NT=diaPASEF;AC=PRIDE:0000650 once the installed parse_sdrf accepts the template's allowed values."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[scan window lower limit] / comment[scan window upper limit] / comment[isolation window width] rows 1-46",
+      "message": "The window values were read from run 10b's analysis.tdf and DIAParameters.txt, plus a size or identity check on run 46. The other 44 runs are assumed to use the same method. The manifest discloses this, and every run carries a .m/DIAParameters.txt in the same archive.",
+      "evidence": "Fix (optional): range-decode one or two more DIAParameters.txt files from the 20210319 batch and cite them."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[biological replicate] rows 1-46",
+      "message": "All 46 distinct biopsies carry biological replicate 1. This is acceptable: independence between serial biopsies of one patient cannot be established at run level, and the manifest claim now gives this reasoning.",
+      "evidence": "pg xlsx codes show repeat biopsies (2A/2B, 4A/4B, 11A/11C/11D/11E, 16A/16B/16C, ...) with no run link. No fix required."
+    }
+  ]
+}

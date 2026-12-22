@@ -1,0 +1,163 @@
+
+===== fix round (2026-12-22T10:16:11Z) — nordic5_20261222_1013: factors (experiment, sample type, stationary phase, flow rate, injection volume), PRIDE:0000659 acquisition, sdrf v2.0.0 =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD021658.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD021658.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD021658.sdrf.tsv
+Hallucination Report: annotations/PXD021658.sdrf.tsv
+  Terms checked:     4
+  Verified:          4
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD021658.sdrf.tsv --record annotations/evidence/PXD021658/pride.json --accession PXD021658
+PXD021658: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD021658.evidence.json
+annotations/PXD021658.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD021658.sdrf.tsv annotations/PXD021658.evidence.json
+Manifest covers every column with a value (19 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD021658.sdrf.tsv -t2 (in a temp dir)
+      2 Traceback (most recent call last):
+      1 ValueError: Error: Cannot read precursor mass tolerance: not applicable
+      1 ValueError: Cannot read precursor mass tolerance: not applicable
+      1 The above exception was the direct cause of the following exception:
+      1     sys.exit(main())
+      1     self._process_tolerances(row, f2c, raw)
+      1     rv = self.invoke(ctx)
+      1     return self.main(*args, **kwargs)
+      1     return _process_result(sub_ctx.command.invoke(sub_ctx))
+      1     return f(get_current_context(), *args, **kwargs)
+      1     return ctx.invoke(self.callback, **ctx.params)
+      1     return callback(*args, **kwargs)
+      1     raise ValueError(msg) from ex
+      1     raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+      1 PROCESSING: PXD021658.sdrf.tsv
+exit code: 1
+
+
+===== fix round (2026-12-22T13:50:38Z) — review round 1 fixes: tech rep within source+factors, spiked compound, sources per preparation, blank, C18 blanks, injection volume setting, RAW headers =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD021658.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD021658.sdrf.tsv
+1 structural problem(s):
+  duplicate-row-coordinate [source name]: 235 row(s) repeat a coordinate that must be unique: 'Bradykinin and angiotensin II standard, Oct 2019 (new BK+Ang2)' (bio 1, tech 1, fraction 1, label label free sample) x32; 'Bradykinin and angiotensin II standard, Oct 2019 (new BK+Ang2)' (bio 1, tech 2, fraction 1, label label free sample) x32; ...
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD021658.sdrf.tsv
+Hallucination Report: annotations/PXD021658.sdrf.tsv
+  Terms checked:     4
+  Verified:          4
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD021658.sdrf.tsv --record annotations/evidence/PXD021658/pride.json --accession PXD021658
+PXD021658: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD021658.evidence.json
+annotations/PXD021658.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD021658.sdrf.tsv annotations/PXD021658.evidence.json
+Manifest covers every column with a value (20 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD021658.sdrf.tsv -t2 (in a temp dir)
+      2 Traceback (most recent call last):
+      1 ValueError: Error: Cannot read precursor mass tolerance: not applicable
+      1 ValueError: Cannot read precursor mass tolerance: not applicable
+      1 The above exception was the direct cause of the following exception:
+      1     sys.exit(main())
+      1     self._process_tolerances(row, f2c, raw)
+      1     rv = self.invoke(ctx)
+      1     return self.main(*args, **kwargs)
+      1     return _process_result(sub_ctx.command.invoke(sub_ctx))
+      1     return f(get_current_context(), *args, **kwargs)
+      1     return ctx.invoke(self.callback, **ctx.params)
+      1     return callback(*args, **kwargs)
+      1     raise ValueError(msg) from ex
+      1     raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+      1 PROCESSING: PXD021658.sdrf.tsv
+exit code: 1
+
+
+===== fix round (2026-12-22T13:52:35Z) — decision A: technical replicate = run counter per source (9 sources) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD021658.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD021658.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD021658.sdrf.tsv
+Hallucination Report: annotations/PXD021658.sdrf.tsv
+  Terms checked:     4
+  Verified:          4
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD021658.sdrf.tsv --record annotations/evidence/PXD021658/pride.json --accession PXD021658
+PXD021658: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD021658.evidence.json
+annotations/PXD021658.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD021658.sdrf.tsv annotations/PXD021658.evidence.json
+Manifest covers every column with a value (20 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD021658.sdrf.tsv -t2 (in a temp dir)
+      2 Traceback (most recent call last):
+      1 ValueError: Error: Cannot read precursor mass tolerance: not applicable
+      1 ValueError: Cannot read precursor mass tolerance: not applicable
+      1 The above exception was the direct cause of the following exception:
+      1     sys.exit(main())
+      1     self._process_tolerances(row, f2c, raw)
+      1     rv = self.invoke(ctx)
+      1     return self.main(*args, **kwargs)
+      1     return _process_result(sub_ctx.command.invoke(sub_ctx))
+      1     return f(get_current_context(), *args, **kwargs)
+      1     return ctx.invoke(self.callback, **ctx.params)
+      1     return callback(*args, **kwargs)
+      1     raise ValueError(msg) from ex
+      1     raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+      1 PROCESSING: PXD021658.sdrf.tsv
+exit code: 1
+
+
+===== fix round (2026-12-22T14:07:11Z) — decision A + biological replicate 2 for Jan 22 BK/AngII preparation (audit biolrep_collapsed_within_factor) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD021658.sdrf.tsv -t ms-proteomics
