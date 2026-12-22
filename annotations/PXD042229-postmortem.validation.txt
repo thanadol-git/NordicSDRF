@@ -1,0 +1,48 @@
+
+===== fix round (2026-12-22T13:04:58Z) — review round 1: new post-mortem SDRF, groups inferred from Table S3 correlation =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD042229-postmortem.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD042229-postmortem.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD042229-postmortem.sdrf.tsv
+Hallucination Report: annotations/PXD042229-postmortem.sdrf.tsv
+  Terms checked:     13
+  Verified:          13
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD042229-postmortem.sdrf.tsv --record annotations/evidence/PXD042229/pride.json --accession PXD042229
+PXD042229: 2 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [iPSC]
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin, Lys-C as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD042229-postmortem.evidence.json
+annotations/PXD042229-postmortem.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD042229-postmortem.sdrf.tsv annotations/PXD042229-postmortem.evidence.json
+Manifest covers every column with a value (18 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD042229-postmortem.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 21 times.
+      1 SUCCESS (WARNINGS=1): PXD042229-postmortem.sdrf.tsv
+      1 PROCESSING: PXD042229-postmortem.sdrf.tsv
+      1 Files per condition: dict_values([9, 12])
+      1 Factor columns: ['factor value[disease]']
+      1 Conditions (2): dict_keys(['normal', 'Alzheimer disease'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[individual]', 'characteristics[developmental stage]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[ancestry category]']
+exit code: 0
+

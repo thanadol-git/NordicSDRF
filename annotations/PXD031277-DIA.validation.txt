@@ -1,0 +1,181 @@
+
+===== fix round (2026-12-22T12:36:57Z) — nordic5_20261222_1013 fix: split DDA/DIA; comment[peptide input] mirrors factor; EFO enrichment term; v2.0.0; HeLa sources split by series =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD031277-DIA.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+ERROR:sdrf_pipelines.ols.ols:OLS search term sh-sy5y error, retry number 9
+ERROR:sdrf_pipelines.ols.ols:OLS error searching term sh-sy5y. Error: 502 Server Error: Bad Gateway for url: https://www.ebi.ac.uk/ols4/api/search?q=sh-sy5y&name=class&rows=10&start=90&ontology=bto&exact=on
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/ols/ols.py", line 785, in _perform_ols_search
+    req.raise_for_status()
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 502 Server Error: Bad Gateway for url: https://www.ebi.ac.uk/ols4/api/search?q=sh-sy5y&name=class&rows=10&start=90&ontology=bto&exact=on
+WARNING: Term: DLD-1 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD031277-DIA.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD031277-DIA.sdrf.tsv
+Hallucination Report: annotations/PXD031277-DIA.sdrf.tsv
+  Terms checked:     32
+  Verified:          31
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        1
+  Status:            CLEAN
+
+Unverified:
+  Row(s) [4, 5, 6, 7]: 'T-cell acute lymphoblastic leukemia' in characteristics[disease] - OLS error (HTTPError); not verified
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD031277-DIA.sdrf.tsv --record annotations/evidence/PXD031277/pride.json --accession PXD031277
+PXD031277: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000314', 'name': 'TMT'}]
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD031277-DIA.evidence.json
+annotations/PXD031277-DIA.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD031277-DIA.sdrf.tsv annotations/PXD031277-DIA.evidence.json
+Manifest covers every column with a value (28 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD031277-DIA.sdrf.tsv -t2 (in a temp dir)
+      2 Traceback (most recent call last):
+      1 ValueError: Error: Cannot read precursor mass tolerance: not available
+      1 ValueError: Cannot read precursor mass tolerance: not available
+      1 The above exception was the direct cause of the following exception:
+      1     sys.exit(main())
+      1     self._process_tolerances(row, f2c, raw)
+      1     rv = self.invoke(ctx)
+      1     return self.main(*args, **kwargs)
+      1     return _process_result(sub_ctx.command.invoke(sub_ctx))
+      1     return f(get_current_context(), *args, **kwargs)
+      1     return ctx.invoke(self.callback, **ctx.params)
+      1     return callback(*args, **kwargs)
+      1     raise ValueError(msg) from ex
+      1     raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+      1 PROCESSING: PXD031277-DIA.sdrf.tsv
+exit code: 1
+
+
+===== fix round (2026-12-22T13:43:32Z) — review round 1 fixes: dia-acquisition template, DIA window + MS1 range columns, DLD-1 tech rep by suffix, exact OLS labels, manifest rewrite =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD031277-DIA.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Term: DLD-1 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+ERROR: Value '350' does not match required pattern
+ERROR: Value '1400' does not match required pattern
+There were validation errors.
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD031277-DIA.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD031277-DIA.sdrf.tsv
+Hallucination Report: annotations/PXD031277-DIA.sdrf.tsv
+  Terms checked:     31
+  Verified:          31
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD031277-DIA.sdrf.tsv --record annotations/evidence/PXD031277/pride.json --accession PXD031277
+PXD031277: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000314', 'name': 'TMT'}]
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD031277-DIA.evidence.json
+annotations/PXD031277-DIA.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD031277-DIA.sdrf.tsv annotations/PXD031277-DIA.evidence.json
+Manifest covers every column with a value (33 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD031277-DIA.sdrf.tsv -t2 (in a temp dir)
+      2 Traceback (most recent call last):
+      1 ValueError: Error: Cannot read precursor mass tolerance: not available
+      1 ValueError: Cannot read precursor mass tolerance: not available
+      1 The above exception was the direct cause of the following exception:
+      1     sys.exit(main())
+      1     self._process_tolerances(row, f2c, raw)
+      1     rv = self.invoke(ctx)
+      1     return self.main(*args, **kwargs)
+      1     return _process_result(sub_ctx.command.invoke(sub_ctx))
+      1     return f(get_current_context(), *args, **kwargs)
+      1     return ctx.invoke(self.callback, **ctx.params)
+      1     return callback(*args, **kwargs)
+      1     raise ValueError(msg) from ex
+      1     raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+      1 PROCESSING: PXD031277-DIA.sdrf.tsv
+exit code: 1
+
+
+===== fix round (2026-12-22T13:47:13Z) — review round 1 fixes (rerun): ms min/max mz with m/z unit =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD031277-DIA.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Term: DLD-1 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD031277-DIA.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD031277-DIA.sdrf.tsv
+Hallucination Report: annotations/PXD031277-DIA.sdrf.tsv
+  Terms checked:     31
+  Verified:          31
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD031277-DIA.sdrf.tsv --record annotations/evidence/PXD031277/pride.json --accession PXD031277
+PXD031277: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000314', 'name': 'TMT'}]
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD031277-DIA.evidence.json
+annotations/PXD031277-DIA.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD031277-DIA.sdrf.tsv annotations/PXD031277-DIA.evidence.json
+Manifest covers every column with a value (33 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD031277-DIA.sdrf.tsv -t2 (in a temp dir)
+      2 Traceback (most recent call last):
+      1 ValueError: Error: Cannot read precursor mass tolerance: not available
+      1 ValueError: Cannot read precursor mass tolerance: not available
+      1 The above exception was the direct cause of the following exception:
+      1     sys.exit(main())
+      1     self._process_tolerances(row, f2c, raw)
+      1     rv = self.invoke(ctx)
+      1     return self.main(*args, **kwargs)
+      1     return _process_result(sub_ctx.command.invoke(sub_ctx))
+      1     return f(get_current_context(), *args, **kwargs)
+      1     return ctx.invoke(self.callback, **ctx.params)
+      1     return callback(*args, **kwargs)
+      1     raise ValueError(msg) from ex
+      1     raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+      1 PROCESSING: PXD031277-DIA.sdrf.tsv
+exit code: 1
+

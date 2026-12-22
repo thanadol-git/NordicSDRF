@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD031277-DDA.sdrf.tsv",
+  "artifact_sha256": "268686658eeb8be070c8043a2495a0534641327b3aa7220aa591d91e3acefd0e",
+  "verdict": "PASS",
+  "summary": "Independent adversarial review of the 168-run HeLa DDA phospho dilution-series SDRF found no blocker or important issue. The peptide-input factor now mirrors comment[peptide input], every row matches its file name and MaxQuant summary, all controlled terms resolve, and the 117 TMTpro16 runs are excluded with documentation; the deposited TMT MaxQuant output carries numbered reporter channels only, so no channel map exists. Four minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh-context reviewer subagent with no producer transcript; used only the task statement, SDRF, manifest, validation log, spec and PXD031277-scoped deposited files"
+  },
+  "evidence_manifest": "annotations/PXD031277-DDA.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Re-ran parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines: 'Everything seems to be fine', exit 0. 168 rows x 45 columns, uniform width, no duplicate data files or assay names. comment[sdrf version] v2.0.0; templates ms-proteomics, human and cell-lines v1.1.0 declared, which matches a DDA human cell-line deposit (dia-acquisition not needed). Factor value[peptide input] has a mirroring comment[peptide input] column with identical values on all 168 rows."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4: UBERON:0000002 uterine cervix, MONDO:0005153 cervical adenocarcinoma, CL:0000066 epithelial cell, EFO:0001272 adult, PATO:0000383 female, MS:1003028 Orbitrap Exploris 480, PRIDE:0000627 DDA, MS:1001251 Trypsin, MS:1001309 Lys-C, MS:1000422 (HCD), PRIDE:0000609 TCEP, PRIDE:0000600 chloroacetamide, none obsolete. EFO:0010806 'enrichment of phosphorylated protein' is a direct child of EFO:0009090; the specific method (Ti-IMAC-HP) is in comment[experiment]. UNIMOD:4/35/1/21 with targets C, M, Protein N-term, S,T,Y; sdrf-tools check reports 17/17 terms verified, CLEAN."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE record (accession PXD031277 checked): TCEP/CAA lysis, trypsin+LysC, Ti-IMAC-HP phospho-enrichment, Exploris 480, HCD, MaxQuant 1.6.17.0 with fixed Carbamidomethyl (C) and variable Oxidation (M), Acetyl (Protein N-term), Phospho (STY). Deposited MaxQuant summaries for 20/30/40/60SPD list exactly the HeLa runs and experiments (e.g. 15k-1ug-3, 15k_HeLa_Phos_400ug_2) with Trypsin/P and multiplicity 1 (label-free). parameters.txt gives MS/MS tol. (FTMS) 20 ppm; main-search precursor tolerance is absent, so 'not available' is correct. RAW headers show Orbitrap Exploris 480 and DDA method paths. TMT exclusion checked: downloaded txt-SingleShot1ug.zip contains no experimental design file, and its proteinGroups.txt names reporter channels only as 'Reporter intensity corrected 1..16'. No other file in the 319-file deposit maps channels to samples."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE file API lists 319 files (projectAccessions = PXD031277): 301 RAW plus 18 search outputs. 168 DDA SDRF data files and 16 DIA sibling files are all in the deposit, with no overlap. The 117 remaining RAW files all carry TMT tokens and are the documented TMTpro16 exclusion, so no label-free run is missing. assay name + '.raw' equals comment[data file] on every row."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Per-row parse of every file name matches comment[gradient], comment[ms2 resolution], comment[peptide input], factor value[peptide input], the source-name amount and series, and the comment[experiment] series on all 168 rows (0 mismatches). The 16 sources (8 amounts x 2 series) have 18 or 6 runs each. (source, technical replicate) is unique, technical replicate is constant per file, and biological replicate is 1 throughout because no deposited material shows independent cultures. Dates and instruments split cleanly: 14/16 Oct 2021 on EXPL8 (120 runs) and 19 Jan 2022 on EXPL2 (48 runs)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "characteristics[mass] is not used; the amounts (1-400 ug) are inputs to enrichment, which the abstract's 'peptide input per sample' supports and which are physically impossible as injected mass. The TMT runs are excluded rather than invented, and the manifest limitations record it. Cell-line demographics (female, 30Y6M, cervical adenocarcinoma, uterine cervix) match the known Cellosaurus CVCL_0030 record. No value asserts more than its evidence supports; the remaining gaps are listed as minor findings."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (ms-proteomics, human, cell-lines) exit 0, despite a transient OLS 500 retry; sdrf-tools structure exit 0 'Structure OK'; sdrf-tools check exit 0, CLEAN 17/17; sdrf-tools score 99/100. The reconcile labelled_annotated_as_label_free flag is the documented TMT-exclusion false positive: every annotated run is label-free (multiplicity 1, no TMT token). The convert-openms abort on 'not available' precursor tolerance is a known tool false positive."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name / characteristics[biological replicate], peptide-input levels 3, 6, 25, 50, 100, 200 ug",
+      "message": "The 2021 and 2022 HeLa series are separate sources at the same peptide-input level, but both carry biological replicate 1, so two distinct sources share one factor group with identical characteristics. The split rests only on acquisition date, instrument and differing amount sets, not on documented separate cultures or lysates.",
+      "evidence": "Source names differ only by '(2021 series)' and '(2022 series)'; the series is otherwise encoded only in comment[experiment]. The manifest claims 'distinct preparations' without a deposited statement.",
+      "correction": "Optional. Either state in the manifest limitations that the series split is inferred from date, instrument and amount set, or add comment[experiment]/batch as the explicit distinguishing variable. Number biological replicates 1 and 2 only if evidence shows independent HeLa cultures."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[gradient], comment[ms2 resolution]",
+      "message": "The dilution series is a full crossed design: 20/30/40/60SPD x 15k/45k MS2 resolution x amount. Only peptide input is a factor, and technical replicates 1..18 span different LC/MS methods.",
+      "evidence": "File names and MaxQuant experiments vary SPD and resolution systematically. The full text is not open, so whether these are study comparisons cannot be verified.",
+      "correction": "Optional. If the publication compares gradients or MS2 resolution, add factor value[gradient] and factor value[ms2 resolution] mirroring the existing comment columns."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "characteristics[ancestry category] rows 1-168",
+      "message": "Ancestry is 'not available', but Cellosaurus CVCL_0030 records the HeLa donor population as African American. This could not be re-confirmed live because Cellosaurus returned 503 during the review.",
+      "evidence": "HeLa donor population is a widely documented Cellosaurus attribute; the human template allows HANCESTRO values.",
+      "correction": "Optional. After confirming in Cellosaurus, set characteristics[ancestry category] to the HANCESTRO term for African American, and do the same in the DIA sibling."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file",
+      "message": "The recommended characteristics[cellosaurus name] column is absent.",
+      "evidence": "sdrf-tools score: 'Missing recommended column: characteristics[cellosaurus name]'.",
+      "correction": "Optional. Add characteristics[cellosaurus name] = HeLa."
+    }
+  ]
+}

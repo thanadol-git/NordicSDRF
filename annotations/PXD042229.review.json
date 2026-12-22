@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD042229.sdrf.tsv",
+  "artifact_sha256": "71fd2ba01fb43cf7a0c26b6aed2a400a50a6ba09d7f00abb8bd9d28c05e49925",
+  "verdict": "PASS",
+  "summary": "Round-2 independent review of the graft SDRF (48 runs). The round-1 findings are addressed. The 21 post-mortem runs are now in the sibling SDRF. The rows follow the spec PDX rule: organism Homo sapiens; donor sex, age, disease and individual; host details in characteristics[xenograft]. Genotype was added under the clinical-metadata template. The reviewer reproduced the Table S1 mouse numbering independently. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh-context adversarial reviewer subagent without producer transcript; judged from SDRF, manifest, evidence files, spec and re-downloaded deposited/supplementary files"
+  },
+  "evidence_manifest": "annotations/PXD042229.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Templates derived independently: genotype is a clinical-metadata term (TERMS.tsv line 49), xenograft and individual are human terms, so ms-proteomics v1.1.0 + human v1.1.0 + clinical-metadata v1.0.0 (all latest per templates.yaml) is the right set. The SAMPLE-GUIDELINES PDX rule says age and sex refer to the patient, with organism homo sapiens plus xenograft text, and the rows follow it. Column order passes sdrf-tools structure. Age values match the human-template pattern. Individual IDs are pattern-valid. 48 rows, no duplicate data files."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 12/12 terms verified, CLEAN. OLS4 spot-check: UBERON:0002421 'hippocampal formation', MONDO:0004975 'Alzheimer disease', EFO:0001272 'adult', MS:1002877 'Q Exactive HF-X', none obsolete. MS:1002481 HCD, MS:1001309 Lys-C, MS:1001251 Trypsin, PRIDE:0000627 DDA, UNIMOD:4/35/1 are consistent with their labels."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Every claim was re-checked in the stored manuscript (PMC10504768) and PRIDE record. Donor lines: 'CSC-37N (healthy control aged 56-year-old) and CSC-17F (APP p.V717I, heterozygous, aged 50-year-old)'; both donors female. Hosts: 'male 6-8 weeks old RAG-2-deficient mice'; transplantation was bilateral; grafts were collected six months after transplantation. Also confirmed: Lys-C then trypsin digestion; Q Exactive HF-X (RAW header and paper); NCE 28; 10 ppm / 0.02 Da; carbamidomethyl fixed, oxidation and protein N-term acetylation variable; combined human+mouse database search for the grafts. Mouse numbering: the reviewer re-downloaded 20210903_AD_MBr_3rep_Prot.txt (PRIDE) and Table S1 (MOESM2_ESM.xlsx, Springer ESM) and correlated each of the 48 runs separately with the 16 Table S1 columns, using a separate script and filter (1952 proteins, log2, protein-centred). All three injections of every graft give the same best match, bijectively: APP_1=130882, APP_2=130880, APP_3=124849, APP_4=124798, CTRL_1=130887, CTRL_2=130885, CTRL_3=124833, CTRL_4=124810. Suffix -1 maps to _2 and -2 to _1. Best r 0.855-0.965 against runner-up r 0.31-0.83. This matches the SDRF biological replicate values and the manifest, which states the result as an inference."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json: 69 RAW + 2 PD txt. The 48 comment[data file] values equal the set of 20210903_AD_MBr_* RAW files exactly, with no duplicates. The sibling post-mortem SDRF holds the other 21 AD_HumBr_* RAW files, so together they cover all 69 RAW files. Assay names match the file stems."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Design: 2 genotype groups x 4 mice x 2 grafts x 3 injections = 48. Each graft (mouse x suffix) has its own source name. All three injections R1-R3 share that source name and carry technical replicate 1-3, constant within each file. Biological replicate is numbered 1-4 within each factor group, one number per recipient mouse, and both grafts of a mouse share it, so the two grafts are not counted as independent replicates. characteristics[individual] shows that each group has a single donor line, which makes clear that the n=4 are recipient animals and not donors. factor value[genotype] mirrors characteristics[genotype]. Disease is fully confounded with genotype (AD/APP vs normal/wild type), so one factor is enough. parse_sdrf convert-openms (in the validation log) reports 2 conditions with 24 files each. The sibling SDRF uses consistent organism part, instrument and search parameters."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value asserts more than its source: host species, strain, sex and duration are stated only inside the xenograft text. The Cellosaurus lookup failure is recorded and no accession was invented. Ancestry is 'not available'. Mouse age at transplantation is left out because the paper contradicts itself (6-8 weeks vs 3 months). characteristics[mass] is left out on purpose, and the reason is recorded. The chimeric nature of the samples (human graft plus mouse host proteome) is stated in the limitations. Minor inference wording points are listed in the findings."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf -t ms-proteomics -t human -t clinical-metadata -> 'Everything seems to be fine' (exit 0); sdrf-tools structure OK (0); check CLEAN (0); score 99/100 (only missing recommended characteristics[cell type]); schema-check manifest valid; manifest-coverage covers 23 columns. reconcile exit 1, all three flags verified as false positives: disease_on_control_runs claims every row is 'Alzheimer disease' but rows 25-48 (CTRL) carry 'normal'; organism_part_from_cultured_material is triggered by 'iPSC' in xenograft text while the analysed material is in-vivo graft tissue dissected from hippocampus; cleavage_agent_unsupported is covered by the paper methods."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD042229.evidence.json limitations ('Graft suffix -1/-2 corresponds to the two hemispheres')",
+      "message": "The manifest states the hemisphere interpretation of suffix -1/-2 as fact. The paper says graft tissue 'from the left and right brain hemisphere were dissected, cut into two halves each', so -1/-2 could also be two halves of one hemisphere's graft. Fix: reword as an inference ('presumably the two hemisphere grafts; not stated in the deposit'). No SDRF change is needed: each piece is a distinct physical sample under either reading.",
+      "evidence": "manuscript.txt methods (perfusion/dissection paragraph); deposit file names carry only -1/-2."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "characteristics[genotype] / factor value[genotype] rows 25-48 ('wild type'); manifest genotype claim",
+      "message": "The control line is called 'wild type' for APP, but the stored text only describes CSC-37N as coming from a healthy, non-demented donor. Fix: state in the manifest claim that 'wild type' is an inference (no APP p.V717I variant reported for the control line), or cite the original line-characterisation reference.",
+      "evidence": "manuscript.txt: 'CSC-37N (healthy control aged 56-year-old)'; 'a non-demented female individual'."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "characteristics[mass] (absent)",
+      "message": "Optional: the paper and PRIDE protocol both state 'Two micrograms of peptides were separated', which is an injected amount. The '1ug' in the RAW method filename is a 2018 method-template name. Fix: either add characteristics[mass] '2 ug' with this citation, or keep it omitted as now (already documented).",
+      "evidence": "pride.json and manuscript.txt LC-MS paragraph; raw_headers.txt method path."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "characteristics[cell type] (absent; sdrf-tools score)",
+      "message": "Optional: the recommended cell type column is absent. The grafts are a mixed population (hippocampal neurons, neural progenitors, GFAP+ cells, plus host cells), so omitting it is defensible. Fix: leave it as is, or add a broad term only if the evidence supports one.",
+      "evidence": "manuscript.txt Results: 'spheroids containing hippocampal neurons and neural progenitors'; Fig. 1f marker panel."
+    }
+  ]
+}

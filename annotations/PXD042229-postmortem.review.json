@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD042229-postmortem.sdrf.tsv",
+  "artifact_sha256": "c4509f2126f015568282bc3392a4777bab3ce15bde46c1809bb7473759cc7d36",
+  "verdict": "PASS",
+  "summary": "Independent review of the 21-run post-mortem hippocampus sibling SDRF. The inferred sample-to-group map (samples 1-3 control, 4-7 Alzheimer disease) was reproduced from an independently downloaded, checksum-verified deposited PD table against the labelled Table S3 columns, per run and per sample, with large margins; every other value traced to the paper, PRIDE record or RAW headers. No blocker or important findings; three minor notes.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh-context reviewer subagent without producer transcript; only the task statement, SDRF, manifest, evidence files, spec and own downloads were used"
+  },
+  "evidence_manifest": "annotations/PXD042229-postmortem.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Active templates derived independently from templates.yaml: ms-proteomics 1.1.0 + human 1.1.0 (both latest; base/sample-metadata inherited). Required columns present (organism, organism part, disease, biological replicate, age, sex, technology type, data file, instrument, cleavage agent, label, fraction, mods, tolerances); age/sex/individual/ancestry use allowed 'not available'; structured values (NT/AC/TA/PP/MT) well-formed; 21 rows, no duplicate data files; factor value[disease] mirrors characteristics[disease]."},
+    "ontology_integrity": {"status": "pass", "evidence": "OLS4 resolved and non-obsolete: UBERON:0002421 hippocampal formation (synonym hippocampus), MONDO:0004975 Alzheimer disease, PATO:0000461 normal, EFO:0001272 adult, MS:1002877 Q Exactive HF-X, MS:1001309 Lys-C, MS:1001251 Trypsin, MS:1002481 higher energy beam-type collision-induced dissociation, PRIDE:0000627 Data-dependent acquisition; UNIMOD:4/35/1 names correct. sdrf-tools check: 13/13 verified."},
+    "source_evidence": {"status": "pass", "evidence": "Group map: reviewer downloaded 20220214_PostMortem_Prot.txt from PRIDE FTP (md5 5bae2dc71721bf96d25443137740b2a0, SHA-1 8ad1da86... equals PRIDE API checksum, projectAccessions PXD042229) and correlated protein-centred log10 abundances with Table S3 (MOESM4, sheet Protein_groups_(normalized), columns AD_1-4, Control_1-3) using own script: each of the 21 individual runs best-matches the claimed label (Pearson 0.77-0.92, Spearman 0.77-0.92; best runner-up <=0.43); replicate means r 0.96-0.98, uncentred r >=0.999; the optimal one-to-one assignment over all 5040 permutations is exactly 1-3->Control_1-3, 4-7->AD_1-4 (score 6.81 vs next 5.68, which only swaps AD_2/AD_3 and leaves groups unchanged). Paper (PMC10504768): hippocampi from AD patients and non-demented controls from the Netherlands Brain Bank (Table S6), LysC then Trypsin, 2 ug peptides, QExactive HF-X; PRIDE protocol: DDA, Top20, NCE 28, 10 ppm / 0.02 Da, Carbamidomethyl fixed, Met oxidation and protein N-term acetylation variable; RAW header 'Q Exactive HF-X - Orbitrap MS'. Table S6: 4 AD (F69, F70, M56, M69), 3 controls (F85, M93, F75), no IDs, so per-sample age/sex/individual are correctly 'not available'."},
+    "file_mapping": {"status": "pass", "evidence": "21 comment[data file] values = exactly the 21 AD_HumBr_20210416_{1..7}_R{1..3}.raw files in PRIDE files.json and PD table columns [F25]-[F45]; none missing or duplicated; graft sibling contains 0 AD_HumBr files, so no overlap."},
+    "design_consistency": {"status": "pass", "evidence": "7 distinct source names = 7 donors (4 AD + 3 control, matching Table S6); 3 injections per source with comment[technical replicate] 1-3 (one per data file); biological replicate numbered 1..n within each disease group (control 1-3, AD 1-4); no pseudo-replication; single factor disease encoded in characteristics + factor value; convert-openms reports 2 conditions (9 and 12 files)."},
+    "omission_safety": {"status": "pass", "evidence": "No unsupported specificity: characteristics[mass] omitted (RAW method name says 1ug vs paper 2 ug, conflicting); Braak stage, PMI, age and sex not assigned per sample because Table S6 has no IDs; reviewer checked whether sex could be inferred from Y-linked proteins in the PD table: only DDX3Y detected, sparsely and inconsistently across replicates, so no strong inference is possible and 'not available' is correct. Specimen identity (post-mortem hippocampal tissue, human, adult) retained. reconcile MAJOR organism_part_from_cultured_material is a false positive triggered by 'iPSC' in the shared project text (these runs are NBB tissue); reconcile MINOR cleavage agent is answered by the paper Methods."},
+    "deterministic_validation": {"status": "pass", "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0 ('Everything seems to be fine'; transient OLS 500 retried), parse_sdrf validate-sdrf (declared templates) exit 0, sdrf-tools structure exit 0 OK, sdrf-tools check exit 0 CLEAN 13/13, sdrf-tools score 99/100, sdrf-tools reconcile exit 0 (2 flags verified as above), schema-check of manifest valid, manifest-coverage covers all 18 valued columns."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file: characteristics[cell type] (absent)",
+      "message": "Recommended column characteristics[cell type] is absent (score completeness 96).",
+      "evidence": "sample-metadata 1.0.0 marks it recommended; bulk tissue has no single cell type. Optional fix: add characteristics[cell type] = 'not applicable' on all rows."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[disease] / factor value[disease] rows 1-9 (samples 1-3)",
+      "message": "All three controls are 'normal', but Table S6 lists one control as 'Control with cerebrovascular accident' (F, 85, Braak 2 B).",
+      "evidence": "The donor cannot be tied to sample 1, 2 or 3, and the authors treat all three as non-demented controls; the manifest already records this limitation. No change required; optionally add a free-text comment column noting that one control donor had a cerebrovascular accident."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD042229-postmortem.evidence.json claims[1]",
+      "message": "Mapping evidence reports only replicate-mean correlations.",
+      "evidence": "Reviewer per-run reproduction (21/21 runs map to the claimed label, r 0.77-0.92, runner-up <=0.43; optimal permutation unique at group level) strengthens the inference. Optional: add the per-run result and the PRIDE SHA-1 of the PD table to the manifest."
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+
+===== fix round (2026-12-22T09:45:50Z) — split from combined file (structure: mixed DDA/DIA); QC as 6 patient sources =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD041313-DIA.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD041313-DIA.sdrf.tsv
+Hallucination Report: annotations/PXD041313-DIA.sdrf.tsv
+  Terms checked:     13
+  Verified:          13
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD041313-DIA.sdrf.tsv --record annotations/evidence/PXD041313/pride.json --accession PXD041313
+PXD041313: 1 value(s) disagree with the deposit record:
+
+  MINOR    generic_disease_bucket (characteristics[disease]): 'cancer' is a registry bucket, not a diagnosis; the record title usually names the actual condition
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD041313-DIA.evidence.json
+annotations/PXD041313-DIA.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD041313-DIA.sdrf.tsv annotations/PXD041313-DIA.evidence.json
+Manifest covers every column with a value (20 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD041313-DIA.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 46 times.
+      1 WARNING: "No sample number identifier" occurred 92 times.
+      1 WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 46 times.
+      1 SUCCESS (WARNINGS=3): PXD041313-DIA.sdrf.tsv
+      1 PROCESSING: PXD041313-DIA.sdrf.tsv
+      1 Files per condition: dict_values([46])
+      1 Factor columns: []
+      1 Conditions (1): dict_keys(['Homo sapiens|not available|cancer|not applicable|tissue|1|not available|adult|not available|not available|not available'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[material type]', 'characteristics[biological replicate]', 'characteristics[individual]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]']
+exit code: 0
+
+
+===== fix round (2026-12-22T10:30:55Z) — added factor value[experiment] (audit no_factors) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD041313-DIA.sdrf.tsv
+1 structural problem(s):
+  constant-factor-value [factor value[experiment]]: every sample carries the same value ('BRAF-mutant cancer cohort (AllPrep flowthrough), diaPASEF'); a factor value column must vary across compared groups (omit it on a single-condition study)
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD041313-DIA.sdrf.tsv
+Hallucination Report: annotations/PXD041313-DIA.sdrf.tsv
+  Terms checked:     13
+  Verified:          13
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD041313-DIA.sdrf.tsv --record annotations/evidence/PXD041313/pride.json --accession PXD041313
+PXD041313: 1 value(s) disagree with the deposit record:
+
+  MINOR    generic_disease_bucket (characteristics[disease]): 'cancer' is a registry bucket, not a diagnosis; the record title usually names the actual condition
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD041313-DIA.evidence.json
+annotations/PXD041313-DIA.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD041313-DIA.sdrf.tsv annotations/PXD041313-DIA.evidence.json
+Manifest covers every column with a value (21 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD041313-DIA.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 46 times.
+      1 WARNING: "No sample number identifier" occurred 92 times.
+      1 SUCCESS (WARNINGS=2): PXD041313-DIA.sdrf.tsv
+      1 PROCESSING: PXD041313-DIA.sdrf.tsv
+      1 Files per condition: dict_values([46])
+      1 Factor columns: ['factor value[experiment]']
+      1 Conditions (1): dict_keys(['BRAF-mutant cancer cohort (AllPrep flowthrough), diaPASEF'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[material type]', 'characteristics[biological replicate]', 'characteristics[individual]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]']
+exit code: 0
+
+
+===== fix round (2026-12-22T12:17:37Z) — removed constant factor (structure: constant-factor-value) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD041313-DIA.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD041313-DIA.sdrf.tsv
+Hallucination Report: annotations/PXD041313-DIA.sdrf.tsv
+  Terms checked:     13
+  Verified:          13
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD041313-DIA.sdrf.tsv --record annotations/evidence/PXD041313/pride.json --accession PXD041313
+PXD041313: 1 value(s) disagree with the deposit record:
+
+  MINOR    generic_disease_bucket (characteristics[disease]): 'cancer' is a registry bucket, not a diagnosis; the record title usually names the actual condition
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD041313-DIA.evidence.json
+annotations/PXD041313-DIA.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD041313-DIA.sdrf.tsv annotations/PXD041313-DIA.evidence.json
+Manifest covers every column with a value (20 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD041313-DIA.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 46 times.
+      1 WARNING: "No sample number identifier" occurred 92 times.
+      1 WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 46 times.
+      1 SUCCESS (WARNINGS=3): PXD041313-DIA.sdrf.tsv
+      1 PROCESSING: PXD041313-DIA.sdrf.tsv
+      1 Files per condition: dict_values([46])
+      1 Factor columns: []
+      1 Conditions (1): dict_keys(['Homo sapiens|not available|cancer|not applicable|tissue|1|not available|adult|not available|not available|not available'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[material type]', 'characteristics[biological replicate]', 'characteristics[individual]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]']
+exit code: 0
+
+
+===== fix round (2026-12-22T13:06:37Z) — review round 1 fixes: dia-acquisition template, diaPASEF, scan/isolation windows from deposited method =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+ERROR: Invalid value 'NT=diaPASEF;AC=PRIDE:0000650' - must be one of the allowed values
+There were validation errors.
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD041313-DIA.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD041313-DIA.sdrf.tsv
+Hallucination Report: annotations/PXD041313-DIA.sdrf.tsv
+  Terms checked:     13
+  Verified:          13
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD041313-DIA.sdrf.tsv --record annotations/evidence/PXD041313/pride.json --accession PXD041313
+PXD041313: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  acquisition_contradicted_by_run_name (comment[proteomics data acquisition method]): 46 of 46 rows say 'diaPASEF' while the run name says 'Data-independent acquisition'  [20210316_TIMS1_nLC09_JKD_FM_SA_120min_200ng_BRAFi_DIA_10b_A10_1_3587]
+  MINOR    generic_disease_bucket (characteristics[disease]): 'cancer' is a registry bucket, not a diagnosis; the record title usually names the actual condition
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD041313-DIA.evidence.json
+annotations/PXD041313-DIA.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD041313-DIA.sdrf.tsv annotations/PXD041313-DIA.evidence.json
+Manifest covers every column with a value (23 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD041313-DIA.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 46 times.
+      1 WARNING: "No sample number identifier" occurred 92 times.
+      1 WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 46 times.
+      1 SUCCESS (WARNINGS=3): PXD041313-DIA.sdrf.tsv
+      1 PROCESSING: PXD041313-DIA.sdrf.tsv
+      1 Files per condition: dict_values([46])
+      1 Factor columns: []
+      1 Conditions (1): dict_keys(['Homo sapiens|not available|cancer|not applicable|tissue|1|not available|adult|not available|not available|not available'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[material type]', 'characteristics[biological replicate]', 'characteristics[individual]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]']
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t dia-acquisition
+ERROR: Invalid value 'NT=diaPASEF;AC=PRIDE:0000650' - must be one of the allowed values
+There were validation errors.
+exit code: 1
+
+
+===== fix round (2026-12-22T13:25:20Z) — acquisition method back to PRIDE:0000450 (validator/reconcile reject diaPASEF) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+ERROR: Invalid value 'NT=Data-independent acquisition;AC=PRIDE:0000450' - must be one of the allowed values
+There were validation errors.
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD041313-DIA.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD041313-DIA.sdrf.tsv
+Hallucination Report: annotations/PXD041313-DIA.sdrf.tsv
+  Terms checked:     13
+  Verified:          13
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD041313-DIA.sdrf.tsv --record annotations/evidence/PXD041313/pride.json --accession PXD041313
+PXD041313: 1 value(s) disagree with the deposit record:
+
+  MINOR    generic_disease_bucket (characteristics[disease]): 'cancer' is a registry bucket, not a diagnosis; the record title usually names the actual condition
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD041313-DIA.evidence.json
+annotations/PXD041313-DIA.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD041313-DIA.sdrf.tsv annotations/PXD041313-DIA.evidence.json
+Manifest covers every column with a value (23 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD041313-DIA.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 46 times.
+      1 WARNING: "No sample number identifier" occurred 92 times.
+      1 WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 46 times.
+      1 SUCCESS (WARNINGS=3): PXD041313-DIA.sdrf.tsv
+      1 PROCESSING: PXD041313-DIA.sdrf.tsv
+      1 Files per condition: dict_values([46])
+      1 Factor columns: []
+      1 Conditions (1): dict_keys(['Homo sapiens|not available|cancer|not applicable|tissue|1|not available|adult|not available|not available|not available'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[material type]', 'characteristics[biological replicate]', 'characteristics[individual]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]']
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t dia-acquisition
+ERROR: Invalid value 'NT=Data-independent acquisition;AC=PRIDE:0000450' - must be one of the allowed values
+There were validation errors.
+exit code: 1
+
+
+===== fix round (2026-12-22T13:39:19Z) — acquisition method as bare label (installed dia-acquisition validator) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD041313-DIA.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD041313-DIA.sdrf.tsv
+Hallucination Report: annotations/PXD041313-DIA.sdrf.tsv
+  Terms checked:     12
+  Verified:          12
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD041313-DIA.sdrf.tsv --record annotations/evidence/PXD041313/pride.json --accession PXD041313
+PXD041313: 1 value(s) disagree with the deposit record:
+
+  MINOR    generic_disease_bucket (characteristics[disease]): 'cancer' is a registry bucket, not a diagnosis; the record title usually names the actual condition
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD041313-DIA.evidence.json
+annotations/PXD041313-DIA.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD041313-DIA.sdrf.tsv annotations/PXD041313-DIA.evidence.json
+Manifest covers every column with a value (23 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD041313-DIA.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 46 times.
+      1 WARNING: "No sample number identifier" occurred 92 times.
+      1 WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 46 times.
+      1 SUCCESS (WARNINGS=3): PXD041313-DIA.sdrf.tsv
+      1 PROCESSING: PXD041313-DIA.sdrf.tsv
+      1 Files per condition: dict_values([46])
+      1 Factor columns: []
+      1 Conditions (1): dict_keys(['Homo sapiens|not available|cancer|not applicable|tissue|1|not available|adult|not available|not available|not available'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[material type]', 'characteristics[biological replicate]', 'characteristics[individual]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]']
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD041313-DIA.sdrf.tsv -t dia-acquisition
+Everything seems to be fine. Well done.
+exit code: 0
+
