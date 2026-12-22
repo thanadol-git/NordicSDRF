@@ -1,86 +1,84 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD021658.sdrf.tsv",
-  "artifact_sha256": "b221c0a4a15d32bd53238eceb13906ed27ccd49e940246c36a87ed5ae0b28b99",
-  "verdict": "FAIL",
-  "summary": "Independent review: factor columns, file mapping, instrument, flow rates, injection volumes, stationary phases and biological replicate (all 1) are correct. Two important findings block approval: (1) the technical replicate is a run counter across conditions rather than a repeat index within each condition; (2) the analyte identities and their documented amounts are hidden in source names instead of being encoded as sample characteristics (spiked compound).",
+  "artifact_sha256": "050fe9bbe780634a46b3c63a5a59bcae700ace0c2567bf7a92208c624a7157fc",
+  "verdict": "PASS",
+  "summary": "Round-3 independent review. The round-2 important finding is fixed: PS sequences are present on every bradykinin (RPPGFSPFR), angiotensin II (DRVYIHPF) and Glu-fibrinopeptide B (EGVNDNEEGFFSAR) value and are correct. The round-2 minor items are also addressed: SP=Homo sapiens on the Hb digest, vial positions cited, the phase-assignment rule stated, and the 191017_55/56 conflict documented. All 270 rows were re-derived from a freshly downloaded Metadata.xlsx (byte-identical to the deposited evidence copy) and the zip directories, and no value conflicts with them. No blocker or important findings remain. Five minor findings are documentation or optional refinements.",
   "reviewer_context": {
     "independent": true,
-    "context": "fresh subagent with no producer transcript; used only the task statement, the SDRF, the manifest, the validation log, the spec and independently re-fetched PRIDE, OLS, Metadata.xlsx and RAW headers"
+    "context": "fresh-context reviewer subagent without producer transcript; round 3; only PXD021658-scoped files and a fresh PRIDE API/FTP download used"
   },
   "evidence_manifest": "annotations/PXD021658.evidence.json",
   "checks": {
     "spec_compliance": {
       "status": "pass",
-      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics: 'Everything seems to be fine'; sdrf-tools structure OK; ms-proteomics is the only applicable template (synthetic standards and blanks; the 6 Hb rows are a commercial digest); factor columns are after comment columns; reserved words are lowercase. Only a minor custom-header issue remains."
+      "evidence": "Declared template is ms-proteomics v1.1.0, which extends sample-metadata. Both characteristics[sample type] and characteristics[spiked compound] are defined in sample-metadata, so no extra template is needed. parse_sdrf validate-sdrf -t ms-proteomics and the auto-detected run both returned 'Everything seems to be fine' (exit 0). The file has 270 rows x 34 columns with no ragged rows. Factor columns come last. Spiked-compound values match ^CT=.+(;(QY|PS|AC|CN|CV|SP)=.+)*$. Organism uses not applicable, which is allowed (not available is forbidden)."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "OLS4: MS:1001778 Synapt G2 MS, MS:1001251 Trypsin, MS:1002038 label free sample and PRIDE:0000659 are all non-obsolete. No PRIDE:0000659 child covers MS1-only acquisition, so the parent term is justified. sample type values are valid PRIDE:0000895 descendants; 'blank' would be more exact (minor)."
+      "evidence": "Resolved on OLS4, none obsolete: MS:1001778 Synapt G2 MS; MS:1001251 Trypsin; PRIDE:0000659 Proteomics data acquisition method (its descendants are SWATH/DIA/MSE/HDMSE/PAcIFIC/AIF/SONAR/PRM/DDA/SRM/diaPASEF, none of them MS1-only, so the parent is justified); PRIDE:0001016 blank (ancestor PRIDE:0000895 sample type). Custom-column header terms: CHMO:0000986 stationary phase, PATO:0001574 flow rate, AFO AFR_0001577 injection volume setting. RAW headers give SYNAPT-G2, which is more specific than PRIDE's Synapt MS. sdrf-tools check: 4/4 verified, CLEAN."
     },
     "source_evidence": {
       "status": "pass",
-      "evidence": "Re-downloaded Metadata.xlsx (hash identical) and compared all 270 rows by script: source name, flow rate (from LC method), injection volume (Sample load; 4 justified not available), stationary phase (section) and figure experiment all match. Hb organism Homo sapiens is supported by human HBA/HBB N-terminal peptides (VLSPADK, VHLTPEEK). RAW headers for 26 runs show SYNAPT-G2."
+      "evidence": "Metadata.xlsx was re-downloaded from ftp.pride.ebi.ac.uk over HTTPS; SHA-256 68e33789... matches the evidence copy. The PRIDE v3 file list (5 files, projectAccessions PXD021658) matches files.json. Per row: flow rate matches the LC-method flow token for 270/270; injection volume matches the 'Sample load (µL)' column for 266/270. The other 4 are not available: 200115_16 is N/A, and in 191017_55, 191018_49 and 191021_49 the sample id says 15 µL while the load column says 20. Sample type blank matches 'Blank' in the sample id for 270/270. Source split matches the sample-id wording and date series, and vial positions support it (Jan 17 02:07-02:11 vs Jan 22 02:25-02:28). Stationary phase matches the zip sub-folder for all 198 Fig. 2 rows. 'kun chip m,C18' supports C18 on the Fig. 4 BK/AngII rows. QY values are taken verbatim from the sample ids. PS sequences are the canonical sequences of the named peptides. Human Hb inference: the VHLTPEEK beta N-terminus is human, and the manifest marks it INFERRED. All 10 stored RAW headers report SYNAPT-G2."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "270 data files = 270 Metadata.xlsx file names = 270 .raw folders read independently from the 4 zip central directories (5/8/59/198). comment[archive file] matches the containing zip for every row; assay name equals the file stem; no duplicates."
+      "evidence": "Each of the 270 comment[data file] .raw folders is unique and matches 1:1 the 270 .raw folders in zip_contents.tsv and the 270 'File name' entries of Metadata.xlsx. comment[archive file] equals the containing zip for 270/270. assay name equals the file stem. Metadata.xlsx is the only non-raw deposit file and is correctly not mapped."
     },
     "design_consistency": {
-      "status": "fail",
-      "evidence": "Biological replicate 1 everywhere is correct (no independent biological preparations). Each factor mirrors its comment/characteristics column, except experiment (allowed). The technical replicate, however, is a cross-condition run counter (1..141), not a within-condition index (important finding 1)."
+      "status": "pass",
+      "evidence": "Recomputed counts: 9 sources (116 blank, 154 study sample); 8 experiment groups (192/6/1/9/15/34/8/5). Biological replicate is 2 only for the Jan 22 2020 BK/AngII preparation. It shares the Fig. 4 load-series factor group (C18, 20 uL/min, 10-100 uL) with the Jan 17 preparation (rep 1). Every other source is the only preparation of its analyte in its group. Technical replicate is a per-source run counter, constant within each file. sdrf-tools structure passes the (source, bio rep, tech rep, fraction, label) uniqueness check. Every factor mirrors a characteristics/comment column, except factor value[experiment], which is an allowed exception. No single sample is split across sources, and no comparison is hidden in source names."
     },
     "omission_safety": {
-      "status": "fail",
-      "evidence": "Spiked analyte identity and documented amounts (2.5 uM BK/AngII, 25 pmol GluFib/Hb, 0.25 uM protein mixture) are not encoded outside source-name strings (important finding 2). No unsupported values were found."
+      "status": "pass",
+      "evidence": "No value asserts more than the deposit supports. Unknown amounts are omitted rather than invented, the vendor (CV) is omitted, and the composition of the protein mixture is left unnamed. Phase is not available where no section, folder or sample id names it. Injection volume is not available where the sample id and the load column conflict. Hb organism-part, cell-type and disease are not available. Material identities that are documented (peptide standards, Hb tryptic digest, protein mixture, blanks, trap chip vs RPC-ESI chip, figure sub-experiments) are all encoded. characteristics[mass] is not used, so no non-injected masses appear."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "Reviewer reran: parse_sdrf validate-sdrf -t ms-proteomics passed (a transient OLS 504 traceback during one lookup, final result 'fine'); sdrf-tools structure OK; check CLEAN (4/4); score 91; reconcile agrees with the deposit; manifest schema-check valid; manifest-coverage full. convert-openms abort on 'not applicable' precursor tolerance is the known false positive (MS1-only, no database search)."
+      "evidence": "Reviewer runs: parse_sdrf validate-sdrf -t ms-proteomics exit 0; parse_sdrf validate-sdrf (auto) exit 0; sdrf-tools structure exit 0; sdrf-tools check exit 0 CLEAN; sdrf-tools score 91/100 exit 0 (flags 'organism not applicable' and factor value[experiment] without a mirror, both expected); sdrf-tools reconcile exit 0 (all values agree); sdrf-tools schema-check on the evidence manifest is valid; manifest-coverage covers 20 columns. The convert-openms abort on 'not applicable' precursor tolerance is a known false positive: this is an MS1-only study with no database search."
     }
   },
   "findings": [
     {
-      "severity": "important",
-      "category": "design_consistency",
-      "location": "comment[technical replicate], all 270 rows",
-      "message": "Technical replicate is a run counter per source name across all conditions (values 1..141 for 'Bradykinin and angiotensin II standard', 1..116 for 'Blank'), not an index of repeated measurements of the same sample under the same condition. For example, the 6 BK/AngII runs at 20 uL/min with 10 uL injected (Fig. 4 load series) carry 112,121,122,127,132,137. Injections on different stationary phases, flow rates and injection volumes are different measurements, not technical replicates of one another. Fix: renumber comment[technical replicate] 1..k within each (source name + all factor values) group, in acquisition (file-name) order. This yields 73 groups. Keep one value per data file, and update the manifest claim and limitation to match.",
-      "evidence": "README.adoc 'Encoding sample technical and biological replicates': technical replicate = 'Repeated measurements of the same sample (e.g., multiple injections)'. Recomputed: 73 distinct (source, factor) groups; the manifest itself says the index 'is not a replicate index within a condition'."
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "column comment[archive file] (all 270 rows)",
+      "message": "The column name is not an ontology term and is not defined in TERMS.tsv or any template, which conflicts with the corpus rule that custom column names must be ontology terms. It is needed to map .raw folders to the deposited zips, and 5 other corpus SDRFs use it.",
+      "evidence": "OLS4 search for 'archive file' returns only format terms (ZIP format EDAM:format_3987, NCIT:C190192). No spec or template mentions the column.",
+      "fix": "Optional: keep the column, and add a manifest limitation noting that it is a corpus-convention mapping column without an ontology term."
     },
     {
-      "severity": "important",
+      "severity": "minor",
       "category": "omission_safety",
-      "location": "new characteristics column (e.g. characteristics[spiked compound]); source name",
-      "message": "The analyte identity (bradykinin + angiotensin II, Glu-fibrinopeptide B, human hemoglobin tryptic digest, protein mixture) is held only in source-name free text. Documented amounts are dropped: '2.5 uM ANGII/BK' (200122_31-47), 'GluFib 25pmol', 'Tryptic digest Hb 25 pmol' and 'Protein mixture 0.25uM'. PRIDE calls these 'protein and peptide spiked samples', and sample-metadata provides characteristics[spiked compound] (PRIDE:0000496) for this case. Fix: add characteristics[spiked compound] with CT=peptide/protein;CN=<name>, and add QY=<amount> only on the rows whose sample id states it. Use not applicable for blanks and CT=mixture or not available for the protein mixture. In addition, either give the Jan 22 2020 '2.5 uM' BK/AngII preparation its own source name, or state in the manifest why one source name covers the BK/AngII solutions from Oct 2019 ('new BK+Ang2'), Jan 17 2020 and Jan 22 2020.",
-      "evidence": "Metadata.xlsx (sha256 68e33789..., re-downloaded independently, identical) Figure 4/5/6 sample ids; PRIDE sampleProcessingProtocol; TERMS.tsv 'spiked compound' row; SKILL.md design pass: identity must not be hidden in source-name strings."
+      "location": "characteristics[organism part] / characteristics[cell type], 6 Hb tryptic digest rows (191017_55, 191018_49, 191021_49, 200117_41/43/45)",
+      "message": "Hemoglobin comes from erythrocytes in blood by definition, so blood (UBERON:0000178) and erythrocyte (CL:0000232) would be well founded. not available is conservative but loses information.",
+      "evidence": "Metadata.xlsx Figure 5 sheet lists HBA/HBB peptides. The deposit gives no tissue, but the analyte identity implies one.",
+      "fix": "Optional: set organism part = blood and cell type = erythrocyte on the 6 Hb rows, with a manifest claim marked INFERRED from the analyte identity. Otherwise keep not available."
     },
     {
       "severity": "minor",
-      "category": "ontology_integrity",
-      "location": "characteristics[sample type] / factor value[sample type], 116 Blank rows",
-      "message": "Solvent blank injections are labelled 'negative control' (PRIDE:0000905). PRIDE has the more exact sibling 'blank' (PRIDE:0001016, a direct child of PRIDE:0000895), and the validator accepts any child of that term. Fix: change both columns to 'blank', or keep 'negative control' and justify it in the manifest.",
-      "evidence": "OLS4 PRIDE children of PRIDE:0000895: study sample, control sample, blank, single cell, multiplex sample, environmental sample."
-    },
-    {
-      "severity": "minor",
-      "category": "design_consistency",
-      "location": "comment[stationary phase] / factor value[stationary phase], 4 Blank rows of the Fig. 4 BK/AngII sample load series (200122_36, _42, _48, _49)",
-      "message": "Blanks run on the same RPC-ESI chip, interleaved with the C18 analyte runs, carry 'not available', while those analyte runs carry 'C18'. The stationary phase is a property of the chip, not of the injected solution. Fix: use C18 for blanks interleaved within that series, or say in the manifest why they differ.",
-      "evidence": "Metadata.xlsx Figure 4 'different loaded amounts' section: same LC method RRS_Emitterchip20uL... for blanks and analytes."
+      "category": "source_evidence",
+      "location": "comment[stationary phase]/factor value[stationary phase], rows 191017_55 and 191017_56",
+      "message": "These rows are recorded as LiChrosorb C18 5 um (Metadata section and zip folder). Their sample ids and the RAW header say 'bead size 10um', the runs were acquired 18-Oct-2019, and they use the STD_MS_Prot_MT12min method. The conflict is now documented as a limitation, which is acceptable.",
+      "evidence": "Metadata_sheets.tsv lines 172-173; raw_headers.txt 191017_55 Sample Description; zip folder LiChrosorb 5um.",
+      "fix": "None required. Keep the documented limitation, or switch both rows to not available if a stricter policy is preferred."
     },
     {
       "severity": "minor",
       "category": "spec_compliance",
-      "location": "comment[injection volume] / factor value[injection volume] header",
-      "message": "Custom column names must be valid ontology terms. 'stationary phase' (CHMO:0000986) and 'flow rate' (PATO:0001574) resolve exactly in OLS, but 'injection volume' has no exact match; the closest is AFO 'autosampler injection volume setting (chromatography)'. Fix: cite the ontology term behind the header in the manifest, or rename the column to a resolvable term.",
-      "evidence": "OLS4 exact search for 'injection volume' returned only an AFO term; README.adoc 'Extending Templates'."
+      "location": "characteristics[spiked compound]: 126 Oct 2019/Jan 17 BK/AngII rows, 3 Oct 2019 Hb rows and 200115_16 lack QY; Hb digest and protein-mixture values lack CV",
+      "message": "The SAMPLE-GUIDELINES key table marks QY as required for all compound types and CV as required for mixtures. The values are omitted because the deposit does not state them, which matches corpus precedent (e.g. 'CT=mixture;CN=iRT Kit;CV=Biognosys' without QY, and 'CT=protein;CN=HeLa protein lysate'). The omission is documented in the manifest limitations.",
+      "evidence": "SAMPLE-GUIDELINES.adoc 'Spiked-in Samples' table. Metadata.xlsx sample ids name no amount or vendor for these runs.",
+      "fix": "None required. Do not invent quantities or vendors. Add QY/CV only if the paper full text becomes available and states them."
     },
     {
       "severity": "minor",
-      "category": "provenance",
-      "location": "evidence manifest source 'rawhdr'",
-      "message": "The RAW header evidence was not stored. This reviewer read _HEADER.TXT over FTP range requests for 26 runs across all 4 zips and dates (Oct 2019 to Jan 2020); every one reports 'Instrument: SYNAPT-G2', which supports MS:1001778. Fix: store the header excerpts under annotations/evidence/PXD021658/ so the instrument claim can be re-checked.",
-      "evidence": "Reviewer scratch zipcheck.json; the zip raw-folder sets match zip_contents.tsv exactly (5/8/59/198)."
+      "category": "ontology_integrity",
+      "location": "characteristics[organism], 3 Protein mixture 0.25 uM rows (200117_84/86/88)",
+      "message": "not applicable is not strictly true for a protein mixture of biological origin, but the composition is unknown and the organism column forbids not available. This is the only permitted value without fabrication, and the manifest explains it.",
+      "evidence": "sample-metadata.yaml characteristics[organism] allow_not_available: false. No deposited file gives the mixture's composition.",
+      "fix": "None required. If the full text names the proteins, set organism (or SP/AC in the spiked compound) accordingly."
     }
   ]
 }
