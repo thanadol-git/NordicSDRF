@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD009383.sdrf.tsv",
+  "artifact_sha256": "f9892049ab2816253fde8c8d87b426e322cc57bcd07830817a07f4de7c19b7ce",
+  "verdict": "PASS",
+  "summary": "Independent review of the PXD009383 iTRAQ 4-plex SqCLC ER vs LR SDRF found no blocker or important issue. Every multiplexed run now carries comment[sample preparation batch] (one batch per G<n>F/G<n>R plex), which clears the corpus-audit finding. Channel layout matches Fig 1A and the forward/reverse methods text; all 62 deposited RAW files are mapped once per channel.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh caller-dispatched reviewer subagent; no producer transcript read; only SDRF, manifest, local evidence, spec and deterministic tool output used"
+  },
+  "evidence_manifest": "annotations/PXD009383.evidence.json",
+  "coverage": {
+    "deposited_runs": 62,
+    "annotated_runs": 62,
+    "matched_runs": 62,
+    "fraction": 1.0,
+    "missing": [],
+    "invented": []
+  },
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata exit 0 (warnings only: free-text phenotype values, which TERMS.tsv allows for phenotype as 'PATO, EFO, free text'). sdrf-tools structure OK. 248 rows x 42 columns, no empty cells, source+assay+label unique, all required columns of base/sample-metadata/human/ms-proteomics/clinical/oncology present; sdrf version v2.0.0 with four template declarations."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 16/16 terms verified, 0 hallucinated/mismatched/wrong-ontology/UNIMOD swaps. Labels iTRAQ114-117 match ms-proteomics v1.1.0 allowed values; MS:1001742 LTQ Orbitrap Velos, MS:1000422 beam-type CID (HCD), MS:1001313 Trypsin/P, UNIMOD:4/214/35, PRIDE:0000627/0000561/0000608/0000599 resolved."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-opened pride.json (projectAccessions PXD009383, protocol: 'Each two pairs of samples were labeled with 4-plex iTRAQ ... in both orders (forward and reverse)', 6 SCX fractions, LTQ Orbitrap Velos, HCD, DDA), Fig 1A (ER1->114/117, LR1->115/116, ER10->116/115, LR10->117/114; two tubes), Table S1 (all 20 patients Male, ages 59-75), manuscript text (PMC8393456, matched-pair design, each pair labelled twice), RAW headers (Velos, HCD, NCE 42.0) and Mascot header (Trypsin/P, Carbamidomethyl C fixed, iTRAQ4plex K/N-term + Oxidation M variable, 500 ppm/0.5 Da). Per-patient age/individual correctly left not available because no patient-to-plex map is published."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json lists 62 RAW (+62 Mascot .dat search outputs, correctly excluded); SDRF data-file set equals the RAW set exactly; each RAW appears 4 times (one per channel); fractions 1-7 for G1F/G1R and 1-6 for G2-G5 match file names; audit-existing run coverage 62/62."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 20 sources (10 ER, 10 LR), 4 per plex group (2 ER + 2 LR), each source in exactly two plexes (F tech rep 1, R tech rep 2) with swapped channels per Fig 1A; prep batch constant within each data file and distinct per plex (10 batches); biological replicate 1-10 within each phenotype, shared index encodes the ER/LR matched pair; phenotype encoded in characteristics + factor value. No confounding of phenotype with batch or channel (each plex balanced 2 ER/2 LR, channels swapped F vs R)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "sex=male and developmental stage=adult hold for every Table S1 patient, so they do not depend on the unpublished patient-to-plex map; age/individual/ancestry/TNM left not available rather than inferred from cohort summaries. Inferences (F/R tube assignment, uniform layout across G1-G5, IAA from submitter PTM MOD:00397, NCE from 3 headers) are disclosed in the manifest limitations. Material evidence (tumour tissue, lung, SqCLC, recurrence phenotype, SCX fractionation, reduction/alkylation) is captured."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf (4 templates) rc=0 warnings only; sdrf-tools structure rc=0; check rc=0 CLEAN 16/16; score 100/100 rc=0; manifest-coverage rc=0 (26 columns covered); reconcile rc=0 (1 MINOR); audit-existing rc=0 (1 MINOR); evidence manifest schema-valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "convention",
+      "location": "source name, all rows",
+      "message": "Source names G<n>_ER_A etc. do not follow the <ACCESSION>-Sample-<n> convention flagged by audit-existing.",
+      "evidence": "sdrf-tools audit-existing: MINOR source_name_convention [G1_ER_A]. Names are unique and design-informative, so not blocking."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[cleavage agent details], all rows",
+      "message": "PRIDE protocol text does not name the enzyme; Trypsin/P rests on Mascot CLE=Trypsin/P and the paper's 'tryptic digestion'.",
+      "evidence": "sdrf-tools reconcile MINOR cleavage_agent_unsupported; manifest cites headers and paper, which support the value."
+    },
+    {
+      "severity": "minor",
+      "category": "inference",
+      "location": "comment[label] / source name, all rows",
+      "message": "Channel-to-sample layout and which Fig 1A tube is forward are inferred from a generic scheme and applied to all five groups; no per-plex map was deposited.",
+      "evidence": "Manifest limitations state this; Fig 1A and methods are consistent with it, and phenotype balance per plex holds under any within-plex permutation of the same pairs."
+    },
+    {
+      "severity": "minor",
+      "category": "inference",
+      "location": "comment[alkylation reagent], all rows",
+      "message": "Iodoacetamide is inferred from the PRIDE PTM annotation MOD:00397 and fixed carbamidomethyl; methods prose does not name the reagent.",
+      "evidence": "pride.json identifiedPTMStrings MOD:00397 'iodoacetamide derivatized residue'; disclosed in limitations."
+    },
+    {
+      "severity": "minor",
+      "category": "annotation",
+      "location": "comment[precursor mass tolerance], all rows",
+      "message": "500 ppm precursor tolerance is unusually wide for Orbitrap data, though it is the deposited Mascot setting.",
+      "evidence": "Mascot header TOL=500 TOLU=ppm; disclosed in limitations."
+    }
+  ]
+}

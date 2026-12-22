@@ -1,0 +1,86 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD018744-phospho.sdrf.tsv",
+ "artifact_sha256": "aef538d7534fcb453ef1fa3c0728b29c06064cd05df807a54e991f3f4160d1cd",
+ "verdict": "PASS",
+ "summary": "Independent review of the 31-run PDX DIA phosphoproteome SDRF for PXD018744 found no blocker or important issues. All 31 Phos RAW files map one-to-one, the 2 PDX x 4 treatment-arm design (5-6 mice per group) is encoded in characteristics and factor values, and technical values match the RAW method header and the paper. Only minor improvements remain.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "Fresh reviewer subagent dispatched by the caller; it did not see the producer transcript or reasoning and re-derived all checks from the SDRF, spec, local evidence files and its own tool runs."
+ },
+ "evidence_manifest": "annotations/PXD018744-phospho.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "Active templates ms-proteomics 1.1.0, human 1.1.0, dia-acquisition 1.1.0 confirmed in templates.yaml. Required columns present; age matches the human pattern (6Y/16Y); sex/ancestry use allowed not available; DIA acquisition value is an allowed label; scan window and isolation width are numeric. xenograft, treatment and enrichment process are TERMS.tsv columns. sdrf-tools structure: OK. 31 rows x 48 columns, no duplicate assay names or data files."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "sdrf-tools check: 16/16 terms verified, 0 mismatches. Reviewer spot-checked OLS: MONDO:0004963 T-cell acute lymphoblastic leukemia, UBERON:0034919 juvenile stage, CL:0000084 T cell, PRIDE:0000609 TCEP, PRIDE:0000600 Chloroacetamide (ClAA), MS:1000422 beam-type collision-induced dissociation. None are obsolete. UNIMOD 4/35/1/7/21 have the correct targets. The treatment column is free text (validator warning only; column not in the active templates)."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "PRIDE record (accession PXD018744 confirmed): Dataset-3 is SDS/PAC lysis with LysC+trypsin, Ti-IMAC phospho enrichment, Evosep One with Orbitrap Exploris 480. Paper (PMC8097059): NOD/SCID PDX PDTALL11/PDTALL19, 5-6 mice/group, OMP52M51 vs rituximab weekly until progression, acute treatment 4 days before sacrifice (PDTALL19 only), splenocyte harvest, TCEP/CAA, Spectronaut directDIA with deamidation NQ and pSTY for phospho, 60 samples/day for phospho with one injection (proteomes in technical duplicates). Supplementary Data 1 sheet PDTALL: PDTALL11 6 years, PDTALL19 16 years, no sex. RAW header of a Phos run: Exploris 480, DIA, 13.7 m/z windows, HCD NCE 27, precursor range 472-1143."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "files.json (accession PXD018744, 312 RAW + 6 other files): 31 *_DIA_Phos_* RAW files exist. All 31 appear in the SDRF exactly once, and no SDRF file is missing from the deposit. The 62 DIA_PROT runs are in the sibling PXD018744.sdrf.tsv. 219 TMT DDA RAW files are annotated in neither file; the caller assigned that judgement to the other reviewer."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "Recomputed groups: PDTALL11 RTX 5, PDTALL11 aN1 6, PDTALL19 RTX 5, PDTALL19 aN1 5, PDTALL19 AT RTX 5, PDTALL19 AT aN1 5, consistent with the paper's 5-6 mice/group and AT for PDTALL19 only. Each mouse has one source name, biological replicate 1..n per group, technical replicate 1, fraction 1. Source names and all shared characteristics match the sibling proteome SDRF for the same 31 mice. factor value[treatment] (4 levels: antibody x regimen) and factor value[individual] (2 PDX) mirror their characteristics."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "Every value traced to the PRIDE record, paper, Supplementary Data 1 or RAW header. Sex/ancestry are not available rather than inferred. Precursor/fragment tolerances are not available (Spectronaut dynamic defaults, none stated). Identity facts (T-ALL, PDX host, splenocyte origin, Ti-IMAC enrichment) are retained. The documented 20 mg/kg dose is omitted (minor finding)."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "Reviewer run: parse_sdrf validate-sdrf -t ms-proteomics -t human -t dia-acquisition with live OLS timed out after 300 s (OLS unavailable); rerun with --use_ols_cache_only exit 0 with 4 warnings only (free-text treatment not in NCIT/EFO). sdrf-tools structure exit 0 (OK); sdrf-tools check exit 0 (CLEAN, 16/16 verified online); sdrf-tools score 100/100. The reconcile flags in the producer log (TMT label, Q Exactive HF-X) refer to Dataset-1/2 TMT runs, not these DIA runs: the RAW header and the PRIDE protocol confirm label-free Exploris 480 for Dataset-3."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "omission",
+   "location": "characteristics[treatment] / factor value[treatment], all rows",
+   "message": "The documented dose is not recorded. Correction: add '20 mg/kg i.p.' to the treatment text or add a dose column.",
+   "evidence": "Paper Methods: both antibodies administered weekly at 20 mg/kg i.p.; the acute-arm dose is not stated separately."
+  },
+  {
+   "severity": "minor",
+   "category": "ontology",
+   "location": "characteristics[treatment], all rows",
+   "message": "The treatment values are free text. The validator warns that they are not NCIT/EFO terms. Correction (optional): use the ontology names Rituximab (NCIT) and brontictuzumab/OMP-52M51, and put the regimen in a separate column.",
+   "evidence": "validate-sdrf warnings for all 4 treatment strings."
+  },
+  {
+   "severity": "minor",
+   "category": "specificity",
+   "location": "characteristics[developmental stage], PDTALL19 rows",
+   "message": "'juvenile stage' is defined as 'not reached sexual maturity', which is questionable for a 16-year-old donor. EFO has no adolescent term, so this is acceptable. Alternative: use 'not available', or keep the value as a pediatric proxy.",
+   "evidence": "UBERON:0034919 definition; Supplementary Data 1: PDTALL19 16 years old."
+  },
+  {
+   "severity": "minor",
+   "category": "source_evidence",
+   "location": "characteristics[organism part], all rows",
+   "message": "'spleen' is the NOD/SCID host spleen from which human T-ALL cells were harvested. The patient material came from bone marrow. Consider stating this in the xenograft text for clarity.",
+   "evidence": "Paper: cells obtained from the splenocyte population; primary cells from the bone marrow of newly diagnosed pediatric patients."
+  },
+  {
+   "severity": "minor",
+   "category": "source_evidence",
+   "location": "comment[instrument], comment[collision energy], scan window and isolation width columns, all rows",
+   "message": "Only one Phos RAW header was read. The values are assumed for all 31 runs.",
+   "evidence": "Manifest raw-headers source. All 31 files share the 20200701_EXPL5_Evo2_GF_SA_60spd_DIA_Phos prefix, which is consistent with one method."
+  },
+  {
+   "severity": "minor",
+   "category": "scope",
+   "location": "file",
+   "message": "219 TMT DDA RAW files of PXD018744 are annotated in neither SDRF. They are outside this artifact's scope; the other reviewer judges the exclusion.",
+   "evidence": "files.json: 312 RAW = 31 Phos DIA + 62 Prot DIA + 219 TMT."
+  }
+ ]
+}

@@ -1,58 +1,28 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD015078-supernatant.sdrf.tsv",
-  "artifact_sha256": "628edb72c9307c5b19f5ffbd8f4ef78f2a93870793953d42cb7d3769978f3ce6",
+  "artifact_sha256": "0cf83fcd957d72a11675e6b151e306856536ee255626f43320eec705e22c04f3",
   "verdict": "PASS",
-  "summary": "Independent review found no blocking or important issues. Split of PXD015078 into supernatant (Q Exactive HF, Deamidation) and FtsH-band (Q Exactive, N-term acetyl) SDRFs is justified by differing instrument, sample prep and search modifications, and together they cover all 36 RAW files once.",
+  "summary": "Independent review of the 12-row soluble-extract (supernatant) SDRF for PXD015078 found no blocker or important issues. The 2x2 genotype (Col-0 wild type vs gun1-102) x treatment (untreated vs lincomycin) design with 3 biological replicates per group is correctly encoded, every value traces to the PRIDE record, the deposited .msf search parameters or the RAW headers, and all 12 supernatant RAW files map 1:1 with the 24 FtsH files covered by the sibling SDRF. Only minor improvements remain.",
   "reviewer_context": {
     "independent": true,
-    "context": "fresh subagent (independent-subagent-3) without producer transcript or report.md; own PRIDE API and .msf checks"
+    "context": "fresh caller-dispatched reviewer subagent; no producer transcript; read only the SDRF, the manifest, local evidence under annotations/evidence/PXD015078/, the validation log, the batch audit and the spec"
   },
   "evidence_manifest": "annotations/PXD015078-supernatant.evidence.json",
   "checks": {
-    "spec_compliance": {
-      "status": "pass",
-      "evidence": "parse_sdrf validate-sdrf --template ms-proteomics and --template plants (declared) --use_ols_cache_only exit 0, warnings only; tools structure OK."
-    },
-    "ontology_integrity": {
-      "status": "pass",
-      "evidence": "tools check: 12/12 terms verified, 0 hallucinated, 0 mismatches. Free-text treatment/enrichment values only warn (no ontology match)."
-    },
-    "source_evidence": {
-      "status": "pass",
-      "evidence": "Deposited GUN1_biol2_Supernatant.msf: WorkflowInputFiles instrument 'Q Exactive HF Orbitrap'; Mascot 10 ppm/0.02 Da, trypsin, Carbamidomethyl(C) fixed; Oxidation(M), Deamidated(NQ), Phospho(ST,Y) variable; matches SDRF. Sample protocol states Q-Exactive HF for soluble extract. Project title verified: 'GUN1 controls the accumulation of NEP-dependent transcripts in Arabidopsis cotyledons'."
-    },
-    "file_mapping": {
-      "status": "pass",
-      "evidence": "PRIDE v2 file listing (229 files, all projectAccessions=PXD015078) has 36 RAW; the 12 supernatant RAW + 24 FtsH RAW = 36 unique, no missing, no extra, no overlap."
-    },
-    "design_consistency": {
-      "status": "pass",
-      "evidence": "4 groups (Col-0/gun1-102 x +/- lincomycin) x 3 biological replicates = 12 rows, 1 RAW each."
-    },
-    "omission_safety": {
-      "status": "pass",
-      "evidence": "Every value traced to PRIDE metadata/protocol or deposited .msf; no unsupported specifics. Semi-tryptic *_semi results are re-searches of same RAW, correctly add no rows."
-    },
-    "deterministic_validation": {
-      "status": "pass",
-      "evidence": "parse_sdrf (ms-proteomics, plants) exit 0; tools check CLEAN rc0; score 100/100 rc0; structure OK rc0."
-    }
+    "spec_compliance": {"status": "pass", "evidence": "Templates re-derived from templates.yaml: ms-proteomics 1.1.0 (technology), plants 1.1.0 (sample) and clinical-metadata 1.0.0 (sample, 'applicable to any organism', not mutually exclusive with plants; the only declared template that defines characteristics[genotype] per TERMS.tsv). The declared versions match the registry. 36 columns, 12 rows, no duplicate rows, factor columns last, the structured NT=/AC= syntax is valid, sdrf version v2.0.0. The plants-required disease and developmental stage columns are present."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check: 13/13 terms verified, CLEAN. OLS exact lookups: cotyledon BTO:0000300, lincomycin NCIT:C61811 / CHEBI:6472, seedling development stage PO:0007131 (resolves in EFO), all non-obsolete. Q Exactive HF MS:1002523, Trypsin MS:1001251, HCD MS:1000422, DDA PRIDE:0000627, DTT PRIDE:0000608, IAA PRIDE:0000599, UNIMOD 4/35/7/21 are all correct. The only warning is 'untreated', which is not an NCIT/EFO term (minor; clinical-metadata recommends this value for controls)."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE description/protocols: 6 DAS seedlings on plates +/- lincomycin, Col-0 and gun1-102, soluble extract, DTT/IAA, in-gel trypsin, single 0.5 cm gel piece, Q Exactive HF for the soluble extract, DDA. The variable mods (Met ox, N/Q deamidation, S/T/Y phospho) and fixed CAM match both the data protocol and Col-0_biol1_Supernatant.msf (10 ppm / 0.02 Da, Trypsin). The RAW headers for Col-0_biol1_Supernatant (171208_Cot_WT1_Super) and GUN1_lincomycin_biol2_Supernatant (171208_Cot_GUN2_Linco_Super) confirm the Q Exactive HF and the replicate numbering. The organism part cotyledon is supported by PRIDE organismParts, the title and the 'Cot_' RAW names."},
+    "file_mapping": {"status": "pass", "evidence": "files.json lists 36 RAW files (accession PXD015078). This SDRF claims the 12 *_Supernatant.raw files once each and the sibling -ftsh SDRF claims the other 24. There is no overlap, nothing is missing and there are no extra or non-RAW data files; the _semi re-searches add no RAW files."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed 4 conditions x 3 = 12 runs (convert-openms in the log: files per condition 3,3,3,3). One source name per biological sample, with distinct source names per group and replicate; biological replicate 1-3 within each group; technical replicate 1; fraction 1 (a single gel piece). Both studied variables are encoded as characteristics plus matching factor values (genotype, treatment). No confounders: all runs used the same instrument, method and date batch (171208)."},
+    "omission_safety": {"status": "pass", "evidence": "No value asserts more than the evidence supports. Lincomycin concentration and light regime are not in the deposit and are correctly left out. Enrichment process 'not applicable' is correct (no enrichment step; phospho is a search mod only). The soluble-fraction identity survives only in the assay names and file names (minor). The cotyledon-vs-seedling tension is noted in the manifest limitations (minor)."},
+    "deterministic_validation": {"status": "pass", "evidence": "Re-run by the reviewer: parse_sdrf validate-sdrf -t ms-proteomics -t plants -t clinical-metadata --use_ols_cache_only exit 0 (1 warning: untreated); sdrf-tools structure exit 0 (OK); sdrf-tools check exit 0 (CLEAN 13/13); sdrf-tools score exit 0 (100/100)."}
   },
   "findings": [
-    {
-      "severity": "minor",
-      "category": "ontology",
-      "location": "characteristics[treatment] all rows",
-      "message": "'no lincomycin' / 'lincomycin' free text; concentration not recorded.",
-      "evidence": "Validator warning; PRIDE gives no concentration."
-    },
-    {
-      "severity": "minor",
-      "category": "provenance",
-      "location": "characteristics[enrichment process]",
-      "message": "Free-text enrichment label is not an ontology term.",
-      "evidence": "Validator warning (not in pride;efo)."
-    }
+    {"severity": "minor", "category": "ontology", "location": "characteristics[treatment] / factor value[treatment], rows 1-3 and 7-9", "message": "'untreated' is not an NCIT/EFO term (validator warning). It is acceptable per the clinical-metadata guidance; optionally add characteristics[compound]=lincomycin / not applicable to carry an ontology-backed treatment.", "evidence": "parse_sdrf WARNING: Term: untreated ... not found in ncit;efo"},
+    {"severity": "minor", "category": "source_evidence", "location": "characteristics[organism part], all rows", "message": "The protocol says whole 6-DAS seedlings were ground, while PRIDE, the title and the RAW names say cotyledon. Cotyledon is kept with a manifest limitation; re-check it against the paper's Methods if the full text becomes available.", "evidence": "pride.json sampleProcessingProtocol 'Seedlings were grinded'; organismParts BTO:0000300; RAW '171208_Cot_WT1_Super'"},
+    {"severity": "minor", "category": "omission", "location": "file (sample material)", "message": "The soluble (16,000 g supernatant) protein fraction identity is not captured in any characteristics column after enrichment process became 'not applicable'; only the assay and file names carry 'Supernatant'. Consider a descriptive characteristic, for example a free-text sample description.", "evidence": "PRIDE description: 'DDA ... analysis of cotyledons soluble fractions'"},
+    {"severity": "minor", "category": "spec", "location": "characteristics[disease], all rows", "message": "'not applicable' is permitted, but the spec recommends 'normal' (PATO:0000461) for healthy samples. These are unstressed wild-type/mutant plants. Repository plant SDRFs use both values.", "evidence": "README.adoc: 'For healthy/control samples, use normal'"},
+    {"severity": "minor", "category": "provenance", "location": "annotations/PXD015078-supernatant.evidence.json, dissociation-method claim", "message": "The manifest cites 'Fragmentation_HCD ... normalized 27' from the RAW method XML, but raw_headers.txt does not contain that text. HCD on a Q Exactive HF is not in doubt; store the excerpt for full provenance.", "evidence": "annotations/evidence/PXD015078/raw_headers.txt lists only method paths, file names and model"}
   ]
 }

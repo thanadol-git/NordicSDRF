@@ -1,0 +1,50 @@
+
+===== fix round (2026-12-22T09:08:04Z) — split into 4 SDRFs, full re-annotation (nordic5_20261221_1124) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD011677-muscle.sdrf.tsv -t ms-proteomics -t vertebrates
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD011677-muscle.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD011677-muscle.sdrf.tsv
+Hallucination Report: annotations/PXD011677-muscle.sdrf.tsv
+  Terms checked:     12
+  Verified:          12
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD011677-muscle.sdrf.tsv --record annotations/evidence/PXD011677/pride.json --accession PXD011677
+PXD011677: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD011677-muscle.evidence.json
+annotations/PXD011677-muscle.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD011677-muscle.sdrf.tsv annotations/PXD011677-muscle.evidence.json
+Manifest covers every column with a value (22 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD011677-muscle.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+      1 WARNING: "No sample number identifier" occurred 12 times.
+      1 SUCCESS (WARNINGS=2): PXD011677-muscle.sdrf.tsv
+      1 PROCESSING: PXD011677-muscle.sdrf.tsv
+      1 Files per condition: dict_values([3, 3])
+      1 Factor columns: ['factor value[sample preparation method]']
+      1 Conditions (2): dict_keys(['filter-aided sample preparation (FASP)', 'protein aggregation capture (PAC)'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[material type]', 'characteristics[biological replicate]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+exit code: 0
+
+$ schema-check + manifest-coverage re-run after the manifest file-count fix (155 -> 163)
+annotations/PXD011677-muscle.evidence.json: valid evidence-manifest
+Manifest covers every column with a value (22 column(s)).
+exit code: 0

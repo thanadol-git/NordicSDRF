@@ -1,0 +1,175 @@
+
+===== fix round (2026-12-21T11:17:41Z) — nordic5_20261221_1124: v2.0.0, prep batch per plex, biorep per group, IAA =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD009383.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata
+WARNING: Term: early recurrence in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+WARNING: Term: late recurrence in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD009383.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD009383.sdrf.tsv
+Hallucination Report: annotations/PXD009383.sdrf.tsv
+  Terms checked:     15
+  Verified:          15
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD009383.sdrf.tsv --record annotations/evidence/PXD009383/pride.json --accession PXD009383
+PXD009383: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin/P as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD009383.evidence.json
+annotations/PXD009383.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD009383.sdrf.tsv annotations/PXD009383.evidence.json
+3 column(s) with values but no claim in the manifest:
+  characteristics[organism part]: 248 row(s) with a value, no claim (e.g. 'lung')
+  characteristics[disease]: 248 row(s) with a value, no claim (e.g. 'squamous cell lung carcinoma')
+  characteristics[material type]: 248 row(s) with a value, no claim (e.g. 'tissue')
+Add a claim that cites the source of each value and names the column in `location`. Use a reserved word only when no source supports the value.
+exit code: 1
+
+$ parse_sdrf convert-openms -s annotations/PXD009383.sdrf.tsv -t2 (in a temp dir)
+      2 Traceback (most recent call last):
+      1 ValueError: Label iTRAQ114 is not recognized
+      1 ValueError: Error: Label iTRAQ114 is not recognized
+      1 The above exception was the direct cause of the following exception:
+      1     sys.exit(main())
+      1     self._process_label(row, f2c, raw, sdrf)
+      1     rv = self.invoke(ctx)
+      1     return self.main(*args, **kwargs)
+      1     return _process_result(sub_ctx.command.invoke(sub_ctx))
+      1     return f(get_current_context(), *args, **kwargs)
+      1     return ctx.invoke(self.callback, **ctx.params)
+      1     return callback(*args, **kwargs)
+      1     raise ValueError(msg) from ex
+      1     raise ValueError("Label " + str(row["comment[label]"]) + " is not recognized")
+      1 PROCESSING: PXD009383.sdrf.tsv
+exit code: 1
+
+
+===== fix round (2026-12-21T14:11:19Z) — nordic5_20261221_1124: manifest per-column claims =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD009383.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata
+WARNING: Term: early recurrence in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+WARNING: Term: late recurrence in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD009383.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD009383.sdrf.tsv
+Hallucination Report: annotations/PXD009383.sdrf.tsv
+  Terms checked:     15
+  Verified:          15
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD009383.sdrf.tsv --record annotations/evidence/PXD009383/pride.json --accession PXD009383
+PXD009383: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin/P as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD009383.evidence.json
+annotations/PXD009383.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD009383.sdrf.tsv annotations/PXD009383.evidence.json
+Manifest covers every column with a value (25 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD009383.sdrf.tsv -t2 (in a temp dir)
+      2 Traceback (most recent call last):
+      1 ValueError: Label iTRAQ114 is not recognized
+      1 ValueError: Error: Label iTRAQ114 is not recognized
+      1 The above exception was the direct cause of the following exception:
+      1     sys.exit(main())
+      1     self._process_label(row, f2c, raw, sdrf)
+      1     rv = self.invoke(ctx)
+      1     return self.main(*args, **kwargs)
+      1     return _process_result(sub_ctx.command.invoke(sub_ctx))
+      1     return f(get_current_context(), *args, **kwargs)
+      1     return ctx.invoke(self.callback, **ctx.params)
+      1     return callback(*args, **kwargs)
+      1     raise ValueError(msg) from ex
+      1     raise ValueError("Label " + str(row["comment[label]"]) + " is not recognized")
+      1 PROCESSING: PXD009383.sdrf.tsv
+exit code: 1
+
+
+===== fix round (2026-12-21T14:12:19Z) — nordic5_20261221_1124: add developmental stage adult =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD009383.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata
+WARNING: Term: early recurrence in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+WARNING: Term: late recurrence in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD009383.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD009383.sdrf.tsv
+Hallucination Report: annotations/PXD009383.sdrf.tsv
+  Terms checked:     16
+  Verified:          16
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD009383.sdrf.tsv --record annotations/evidence/PXD009383/pride.json --accession PXD009383
+PXD009383: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin/P as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD009383.evidence.json
+annotations/PXD009383.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD009383.sdrf.tsv annotations/PXD009383.evidence.json
+Manifest covers every column with a value (26 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD009383.sdrf.tsv -t2 (in a temp dir)
+      2 Traceback (most recent call last):
+      1 ValueError: Label iTRAQ114 is not recognized
+      1 ValueError: Error: Label iTRAQ114 is not recognized
+      1 The above exception was the direct cause of the following exception:
+      1     sys.exit(main())
+      1     self._process_label(row, f2c, raw, sdrf)
+      1     rv = self.invoke(ctx)
+      1     return self.main(*args, **kwargs)
+      1     return _process_result(sub_ctx.command.invoke(sub_ctx))
+      1     return f(get_current_context(), *args, **kwargs)
+      1     return ctx.invoke(self.callback, **ctx.params)
+      1     return callback(*args, **kwargs)
+      1     raise ValueError(msg) from ex
+      1     raise ValueError("Label " + str(row["comment[label]"]) + " is not recognized")
+      1 PROCESSING: PXD009383.sdrf.tsv
+exit code: 1
+

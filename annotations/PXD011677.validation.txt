@@ -1,0 +1,106 @@
+
+===== fix round (2026-12-22T08:26:33Z) — split into 4 SDRFs, full re-annotation (nordic5_20261221_1124) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD011677.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: serum starvation 4 hour, then FBS 10% stimulation 10 minute in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD011677.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD011677.sdrf.tsv
+Hallucination Report: annotations/PXD011677.sdrf.tsv
+  Terms checked:     16
+  Verified:          16
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD011677.sdrf.tsv --record annotations/evidence/PXD011677/pride.json --accession PXD011677
+PXD011677: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD011677.evidence.json
+annotations/PXD011677.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD011677.sdrf.tsv annotations/PXD011677.evidence.json
+Manifest covers every column with a value (34 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD011677.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 109 times.
+      1 WARNING: "No sample number identifier" occurred 218 times.
+      1 SUCCESS (WARNINGS=2): PXD011677.sdrf.tsv
+      1 PROCESSING: PXD011677.sdrf.tsv
+      1 Files per condition: dict_values([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4])
+      1 Factor columns: ['factor value[experiment]', 'factor value[sample preparation method]', 'factor value[protease ratio]']
+      1 Conditions (52): dict_keys(['protease digestion efficiency|protein aggregation capture (PAC)|no Lys-C, trypsin 1:50', 'protease digestion efficiency|protein aggregation capture (PAC)|no Lys-C, trypsin 1:100', 'protease digestion efficiency|protein aggregation capture (PAC)|no Lys-C, trypsin 1:250', 'protease digestion efficiency|protein aggregation capture (PAC)|no Lys-C, trypsin 1:500', 'protease digestion efficiency|protein aggregation capture (PAC)|no Lys-C, trypsin 1:1000', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:100, trypsin 1:50', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:100, trypsin 1:100', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:100, trypsin 1:250', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:100, trypsin 1:500', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:100, trypsin 1:1000', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:250, trypsin 1:50', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:250, trypsin 1:100', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:250, trypsin 1:250', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:250, trypsin 1:500', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:250, trypsin 1:1000', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:500, trypsin 1:50', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:500, trypsin 1:100', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:500, trypsin 1:250', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:500, trypsin 1:500', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:500, trypsin 1:1000', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:1000, trypsin 1:50', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:1000, trypsin 1:100', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:1000, trypsin 1:250', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:1000, trypsin 1:500', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:1000, trypsin 1:1000', 'protease digestion efficiency|in-solution digestion|no Lys-C, trypsin 1:50', 'protease digestion efficiency|in-solution digestion|no Lys-C, trypsin 1:100', 'protease digestion efficiency|in-solution digestion|no Lys-C, trypsin 1:250', 'protease digestion efficiency|in-solution digestion|no Lys-C, trypsin 1:500', 'protease digestion efficiency|in-solution digestion|no Lys-C, trypsin 1:1000', 'protease digestion efficiency|in-solution digestion|Lys-C 1:100, trypsin 1:50', 'protease digestion efficiency|in-solution digestion|Lys-C 1:100, trypsin 1:100', 'protease digestion efficiency|in-solution digestion|Lys-C 1:100, trypsin 1:250', 'protease digestion efficiency|in-solution digestion|Lys-C 1:100, trypsin 1:500', 'protease digestion efficiency|in-solution digestion|Lys-C 1:100, trypsin 1:1000', 'protease digestion efficiency|in-solution digestion|Lys-C 1:250, trypsin 1:50', 'protease digestion efficiency|in-solution digestion|Lys-C 1:250, trypsin 1:100', 'protease digestion efficiency|in-solution digestion|Lys-C 1:250, trypsin 1:250', 'protease digestion efficiency|in-solution digestion|Lys-C 1:250, trypsin 1:500', 'protease digestion efficiency|in-solution digestion|Lys-C 1:250, trypsin 1:1000', 'protease digestion efficiency|in-solution digestion|Lys-C 1:500, trypsin 1:50', 'protease digestion efficiency|in-solution digestion|Lys-C 1:500, trypsin 1:100', 'protease digestion efficiency|in-solution digestion|Lys-C 1:500, trypsin 1:250', 'protease digestion efficiency|in-solution digestion|Lys-C 1:500, trypsin 1:500', 'protease digestion efficiency|in-solution digestion|Lys-C 1:500, trypsin 1:1000', 'protease digestion efficiency|in-solution digestion|Lys-C 1:1000, trypsin 1:50', 'protease digestion efficiency|in-solution digestion|Lys-C 1:1000, trypsin 1:100', 'protease digestion efficiency|in-solution digestion|Lys-C 1:1000, trypsin 1:250', 'protease digestion efficiency|in-solution digestion|Lys-C 1:1000, trypsin 1:500', 'protease digestion efficiency|in-solution digestion|Lys-C 1:1000, trypsin 1:1000', 'phosphoproteome|in-solution digestion (guanidine hydrochloride)|not available', 'phosphoproteome|protein aggregation capture (PAC)|not available'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[material type]', 'characteristics[biological replicate]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[treatment]', 'characteristics[enrichment process]']
+exit code: 0
+
+
+===== fix round (2026-12-22T09:33:34Z) — re-run after phospho comment[maxquant experiment] wording fix =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD011677.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+ERROR:sdrf_pipelines.ols.ols:OLS search term cervical adenocarcinoma error, retry number 0
+ERROR:sdrf_pipelines.ols.ols:OLS error searching term cervical adenocarcinoma. Error: 500 Server Error:  for url: https://www.ebi.ac.uk/ols4/api/search?q=cervical+adenocarcinoma&name=class&rows=10&start=0&ontology=efo&exact=on
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/ols/ols.py", line 785, in _perform_ols_search
+    req.raise_for_status()
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error:  for url: https://www.ebi.ac.uk/ols4/api/search?q=cervical+adenocarcinoma&name=class&rows=10&start=0&ontology=efo&exact=on
+WARNING: Term: serum starvation 4 hour, then FBS 10% stimulation 10 minute in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD011677.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD011677.sdrf.tsv
+Hallucination Report: annotations/PXD011677.sdrf.tsv
+  Terms checked:     16
+  Verified:          16
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD011677.sdrf.tsv --record annotations/evidence/PXD011677/pride.json --accession PXD011677
+PXD011677: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD011677.evidence.json
+annotations/PXD011677.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD011677.sdrf.tsv annotations/PXD011677.evidence.json
+Manifest covers every column with a value (34 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD011677.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 109 times.
+      1 WARNING: "No sample number identifier" occurred 218 times.
+      1 SUCCESS (WARNINGS=2): PXD011677.sdrf.tsv
+      1 PROCESSING: PXD011677.sdrf.tsv
+      1 Files per condition: dict_values([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4])
+      1 Factor columns: ['factor value[experiment]', 'factor value[sample preparation method]', 'factor value[protease ratio]']
+      1 Conditions (52): dict_keys(['protease digestion efficiency|protein aggregation capture (PAC)|no Lys-C, trypsin 1:50', 'protease digestion efficiency|protein aggregation capture (PAC)|no Lys-C, trypsin 1:100', 'protease digestion efficiency|protein aggregation capture (PAC)|no Lys-C, trypsin 1:250', 'protease digestion efficiency|protein aggregation capture (PAC)|no Lys-C, trypsin 1:500', 'protease digestion efficiency|protein aggregation capture (PAC)|no Lys-C, trypsin 1:1000', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:100, trypsin 1:50', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:100, trypsin 1:100', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:100, trypsin 1:250', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:100, trypsin 1:500', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:100, trypsin 1:1000', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:250, trypsin 1:50', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:250, trypsin 1:100', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:250, trypsin 1:250', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:250, trypsin 1:500', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:250, trypsin 1:1000', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:500, trypsin 1:50', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:500, trypsin 1:100', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:500, trypsin 1:250', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:500, trypsin 1:500', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:500, trypsin 1:1000', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:1000, trypsin 1:50', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:1000, trypsin 1:100', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:1000, trypsin 1:250', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:1000, trypsin 1:500', 'protease digestion efficiency|protein aggregation capture (PAC)|Lys-C 1:1000, trypsin 1:1000', 'protease digestion efficiency|in-solution digestion|no Lys-C, trypsin 1:50', 'protease digestion efficiency|in-solution digestion|no Lys-C, trypsin 1:100', 'protease digestion efficiency|in-solution digestion|no Lys-C, trypsin 1:250', 'protease digestion efficiency|in-solution digestion|no Lys-C, trypsin 1:500', 'protease digestion efficiency|in-solution digestion|no Lys-C, trypsin 1:1000', 'protease digestion efficiency|in-solution digestion|Lys-C 1:100, trypsin 1:50', 'protease digestion efficiency|in-solution digestion|Lys-C 1:100, trypsin 1:100', 'protease digestion efficiency|in-solution digestion|Lys-C 1:100, trypsin 1:250', 'protease digestion efficiency|in-solution digestion|Lys-C 1:100, trypsin 1:500', 'protease digestion efficiency|in-solution digestion|Lys-C 1:100, trypsin 1:1000', 'protease digestion efficiency|in-solution digestion|Lys-C 1:250, trypsin 1:50', 'protease digestion efficiency|in-solution digestion|Lys-C 1:250, trypsin 1:100', 'protease digestion efficiency|in-solution digestion|Lys-C 1:250, trypsin 1:250', 'protease digestion efficiency|in-solution digestion|Lys-C 1:250, trypsin 1:500', 'protease digestion efficiency|in-solution digestion|Lys-C 1:250, trypsin 1:1000', 'protease digestion efficiency|in-solution digestion|Lys-C 1:500, trypsin 1:50', 'protease digestion efficiency|in-solution digestion|Lys-C 1:500, trypsin 1:100', 'protease digestion efficiency|in-solution digestion|Lys-C 1:500, trypsin 1:250', 'protease digestion efficiency|in-solution digestion|Lys-C 1:500, trypsin 1:500', 'protease digestion efficiency|in-solution digestion|Lys-C 1:500, trypsin 1:1000', 'protease digestion efficiency|in-solution digestion|Lys-C 1:1000, trypsin 1:50', 'protease digestion efficiency|in-solution digestion|Lys-C 1:1000, trypsin 1:100', 'protease digestion efficiency|in-solution digestion|Lys-C 1:1000, trypsin 1:250', 'protease digestion efficiency|in-solution digestion|Lys-C 1:1000, trypsin 1:500', 'protease digestion efficiency|in-solution digestion|Lys-C 1:1000, trypsin 1:1000', 'phosphoproteome|in-solution digestion (guanidine hydrochloride)|not available', 'phosphoproteome|protein aggregation capture (PAC)|not available'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[material type]', 'characteristics[biological replicate]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[treatment]', 'characteristics[enrichment process]']
+exit code: 0
+
+$ schema-check + manifest-coverage re-run after the manifest file-count fix (155 -> 163)
+annotations/PXD011677.evidence.json: valid evidence-manifest
+Manifest covers every column with a value (34 column(s)).
+exit code: 0

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD011677-silac.sdrf.tsv",
+  "artifact_sha256": "f6919b17ea9d7e365ef7c53eb1415d6a6dd2fa3cbe9bf25fee464d47a8f59767",
+  "verdict": "PASS",
+  "summary": "Independent adversarial review of the U2OS GFP-TTP SILAC AP-MS SDRF (78 rows = 26 RAW x 3 SILAC channels) found no blocker or important issues. Labels, treatments, instruments, fractions, re-injections, modifications and the in-gel vs PAC factor all trace to the paper, Supplementary Fig. 3A, RAW headers and the deposited MaxQuant summary/parameters. Minor findings: split-eluate halves carry distinct source names (pairing not stated in the evidence), and ancestry/cell type/organism part are less specific than available evidence.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent dispatched by caller; no producer transcript or self-assessment used; only the SDRF, evidence manifest, local evidence files, spec and deterministic tool output"
+  },
+  "evidence_manifest": "annotations/PXD011677-silac.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "53 columns, all 79 lines same width; templates ms-proteomics 1.1.0, human 1.1.0, cell-lines 1.1.0, clinical-metadata 1.0.0 checked against templates.yaml; source name+assay name+label unique (0 duplicates); sdrf-tools structure OK; parse_sdrf validate-sdrf (all 4 templates, --use_ols_cache_only after live OLS timed out) exit 0 with only free-text treatment warnings."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check: 21/21 terms verified, CLEAN. Spot-checked in OLS: EFO:0009106 sample enrichment (child of EFO:0009090, not obsolete), MONDO:0009807 osteosarcoma, 'bone' resolves to UBERON:0001474 bone element synonym. UNIMOD 188 Label:13C(6) R, 481 Label:2H(4) K, 267 Label:13C(6)15N(4) R, 259 Label:13C(6)15N(2) K match MaxQuant Labels1 Arg6;Lys4 and Labels2 Arg10;Lys8. MS:1002732 Lumos, MS:1002877 Q Exactive HF-X, MS:1000422 HCD, PRIDE:0000568 SDS PAGE consistent. Cellosaurus CVCL_0042 U2OS: female, 15Y, osteosarcoma."},
+    "source_evidence": {"status": "pass", "evidence": "Supp. Fig. 3A: Control=Light (0/0), +Doxycyclin=Medium (6/4), +Doxycyclin+IL-1b=Heavy (10/8), mix 1:1:1, GFP pulldown, split In-gel/PAC; legend 3D gives 24 hour doxycycline. Paper Methods: pcDNA4/TO/GFP ZFP36 stable inducible U2OS; quadruplicate SILAC mixes; 'Elution from GFP-Trap beads were evenly split into half for either in-gel or PAC analysis'; two in-gel and one PAC replicate on Lumos, rest on HF-X; 4.5 ppm main search / 20 ppm fragment. PRIDE: TCEP/CAA and Lys-C+trypsin 'in all cases'. MaxQuant AP-MS parameters: Phospho (STY), Oxidation, Acetyl variable; Carbamidomethyl fixed; Ingel_1-4 fractions 1-5, PAC1-4 unfractionated."},
+    "file_mapping": {"status": "pass", "evidence": "26 distinct comment[data file] values equal exactly the 26 .raw entries listed inside AP-MSanalysis-IngelvsPAC.zip (ls_AP-MSanalysis-IngelvsPAC.txt); none appear in the three sibling SDRFs (137 files there; 137+26=163 deposited RAW). Each RAW has exactly 3 rows (light/medium/heavy); INGEL3_C_REDO and INGEL4_E_REDO are technical replicate 2 of fractions 3 and 5, matching MaxQuant summary."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed: 3 treatments x 2 methods = 6 conditions (22/22/22 in-gel files, 4/4/4 PAC files per convert-openms). Label-treatment mapping 1:1 on all 78 rows. Biological replicate 1-4 per treatment x method group matches 4 SILAC mixes; fractions 1-5 for in-gel per Supp. Fig. 3B; instrument per RAW (LUMOS1=Lumos 33 rows, QE3=HF-X 45 rows) matches paper and headers and is not confounded with either factor. Each source name has consistent characteristics. Factors encoded as factor value[treatment] (mirrors characteristics[treatment]) and factor value[sample preparation method] (mirrors comment[sample preparation method]). See minor finding on split-eluate source names."},
+    "omission_safety": {"status": "pass", "evidence": "Every non-trivial value traced to paper, supplement, PRIDE, MaxQuant or RAW evidence; doxycycline/IL-1beta dose and IL-1beta duration correctly left out (not stated). No unsupported specificity found. Minor omissions (ancestry, cell type, tibia) listed as findings; none affects analysis-relevant metadata."},
+    "deterministic_validation": {"status": "pass", "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t clinical-metadata --use_ols_cache_only exit 0 (live-OLS run timed out at 600 s, so cache-only mode was used); sdrf-tools structure exit 0; sdrf-tools check exit 0 CLEAN 21/21; sdrf-tools score 99/100 exit 0; sdrf-tools schema-check on evidence manifest valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name, all 78 rows (in-gel replicate n vs PAC replicate n)",
+      "message": "The paper states each of the 4 SILAC pulldown eluates was split in half for in-gel and PAC, so there are 4 biological samples per channel, but the SDRF uses 8 distinct source names per channel (in-gel replicate 1-4 and PAC replicate 1-4). The in-gel/PAC pairing is not stated in the evidence (Lumos/HF-X run dates do not resolve it), so distinct names avoid a fabricated pairing; the manifest documents this.",
+      "evidence": "manuscript.txt Methods: 'mixed to produce 4 separate samples ... Elution from GFP-Trap beads were evenly split into half for either in-gel or PAC analysis'. Correction criterion: if pairing becomes available (e.g. author confirmation that MaxQuant Ingel_n and PACn are the same mix), share source names across the split halves."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[ancestry category], rows 1-78",
+      "message": "Value is 'not available' although the cited Cellosaurus record gives a population for U2OS.",
+      "evidence": "CVCL_0042.txt: 'CC   Population: Caucasian.' and genome ancestry ~92% European. Could be 'European' (HANCESTRO) if the repository convention allows Cellosaurus-derived ancestry."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[cell type], rows 1-78; characteristics[organism part], rows 1-78",
+      "message": "Cell type is 'not available' although the paper describes U2OS as 'Human bone osteosarcoma epithelial (U2OS)' cells; organism part 'bone' is less specific than the Cellosaurus site (tibia, UBERON:0000979).",
+      "evidence": "manuscript.txt Methods cell culture paragraph; CVCL_0042.txt 'Derived from site: In situ; Bone, tibia'. Optional refinement; not required for validation."
+    },
+    {
+      "severity": "minor",
+      "category": "specification",
+      "location": "characteristics[treatment] / factor value[treatment], rows 1-78",
+      "message": "Treatment values are free text not resolvable in NCIT/EFO (validator warnings); clinical-metadata guidance suggests 'untreated' for controls and compound/exposure duration columns for drug treatments.",
+      "evidence": "parse_sdrf warnings for 'control (no doxycycline)', 'doxycycline, 24 hour', 'doxycycline, 24 hour + IL-1beta'; clinical-metadata 1.0.0 documentation. Warning-level only."
+    }
+  ]
+}

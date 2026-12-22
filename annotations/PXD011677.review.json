@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD011677.sdrf.tsv",
+  "artifact_sha256": "5d33845fdf9d02d69e1d0a93c37dfe587ca2ec56152eae131956b010ef445a0d",
+  "verdict": "PASS",
+  "summary": "Independent review of the HeLa protease-series and phosphoproteome SDRF (109 rows). The corpus-audit factor_without_matching_column finding is cleared: factor value[sample preparation method] and factor value[protease ratio] are mirrored by comment columns with identical values on every row. Validators, ontology checks, file mapping and the 52-condition design recompute cleanly against MaxQuant summary.txt and the paper; only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent dispatched by caller; no producer transcript, reasoning or report.md used; only the SDRF, evidence manifest, local evidence files, spec and deterministic tool output"
+  },
+  "evidence_manifest": "annotations/PXD011677.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exit 0 (warnings only: free-text treatment not in NCIT/EFO). sdrf-tools structure OK. 48 columns, 109 rows, no duplicate data files; templates declared match the material (HeLa cell line, human). corpus audit (sdrf-tools audit-existing --accession PXD011677) reports only MINOR source_name_convention; factor_without_matching_column no longer fires."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check (online): 16/16 terms verified, CLEAN. A first run reported Trypsin MS:1001251 as hallucinated during an OLS outage; direct OLS4 lookup returned MS:1001251 'Trypsin' not obsolete and the re-run was CLEAN. Cellosaurus CVCL_0030 confirms HeLa, female, AG 30Y6M, endocervical adenocarcinoma; MS:1002877 Q Exactive HF-X, MS:1001309 Lys-C, UNIMOD 4/35/1/21, EFO:0010806 enrichment of phosphorylated protein (listed in sample-metadata template)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Paper (PMC6495262): duplicates of 25 protease conditions x 2 methods, same biological source; phospho: serum starved 4 h, FBS 10% 10 min, GdnHCl lysis, 8 aliquots for quadruplicate in-solution vs PAC, Ti-IMAC; search: Carbamidomethyl fixed, Ox/Acetyl variable, Phospho STY for Ti-IMAC samples, 4.5/20 ppm. RAW headers show Q Exactive HF-X for digestion and phospho files. Every row's comment[maxquant experiment] equals mq_dig_summary.txt Experiment, and source name / sample preparation method / protease ratio / Lys-C column were recomputed from the SP3|InSol_<LysC>_<trypsin>_<rep> code with zero mismatches."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Artifact lists 101 Digestionanalysis-insolvsPAC.zip and 8 Phosphoanalysis-GndhclvsPAC.zip RAWs, matching ls_*.txt exactly. Across the four sibling SDRFs all 163 deposited RAWs are covered with no extras; repeated entries occur only in the -silac file (one row per SILAC channel)."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "52 conditions (2 methods x 25 protease ratios + 2 phospho arms) = 52 source names; 50 digestion conditions in duplicate, InSol_0_1000 with a third unsearched re-acquisition (SP3opt_055_180604164503) as technical replicate 3, phospho arms with 4 replicates each. Lys-C cleavage column is not applicable exactly where protease ratio says 'no Lys-C'. Phospho-only treatment, enrichment and Phospho modification are confined to rows 102-109 and separated by factor value[experiment]."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value beyond the evidence: digestion-series treatment left 'not available' (not stated), phospho protease ratio 'not available', ancestry 'not available'. SP3->PAC mapping is documented as inference from the two-arm design and supported by the paper's PAC/SP3 framing. Documented discarded PAC 0_50 replicate is kept because both RAWs are deposited and searched (stated in limitations). Cell identity, cell type, disease and treatment are all retained."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (3 templates) exit 0 with --use_ols_cache_only after the live-OLS run hit 500 errors and a 400 s timeout; sdrf-tools structure exit 0; sdrf-tools check exit 0 CLEAN on re-run; sdrf-tools score 99/100; sdrf-tools audit-existing 1 MINOR finding."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[experiment] vs comment[experiment], rows 1-109",
+      "message": "factor value[experiment] carries short labels ('protease digestion efficiency', 'phosphoproteome') while comment[experiment] carries long descriptions, so the pair does not mirror value-for-value.",
+      "evidence": "format-rules: factor value mirrors the column it derives from; 'experiment' is mirror-exempt in corpus_audit, so this does not block. Correction: make the two columns identical (or drop comment[experiment])."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "comment[maxquant experiment], data row 56 (SP3opt_055_180604164503.raw) and rows 102-109",
+      "message": "Values 'not applicable (re-acquisition ...)' and 'not applicable (no phosphoproteome search deposited)' are reserved words with appended prose rather than the exact reserved word.",
+      "evidence": "README Reserved words: the exact lowercase reserved word MUST be used. Correction: use 'not applicable' and move the explanation to the manifest/report."
+    },
+    {
+      "severity": "minor",
+      "category": "consistency",
+      "location": "comment/factor value[sample preparation method], rows 1-101 vs 102-109",
+      "message": "The in-solution arm is 'in-solution digestion' in the protease series but 'in-solution digestion (guanidine hydrochloride)' in the phospho series, although the paper describes the same chaotropic GdnHCl in-solution protocol (ref. 9, Poulsen 2013) for both.",
+      "evidence": "manuscript.txt: 'compared it to a commonly-used chaotropic agent based in-solution digestion protocol (9)' and 'In-solution digestion with guanidine hydrochloride buffer'. Correction: use one label for both arms; the experiment factor already separates the sub-studies."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "rows 102-109 comment[technical replicate] 1-4",
+      "message": "The four phospho replicates per arm are independently prepared and enriched aliquots of one extract, encoded as technical replicates under one source name; defensible (same biological source) but they are process replicates, not repeat injections.",
+      "evidence": "manuscript.txt: 'equally aliquated 8 times ... Each sample was independently prepared ... followed by independent enrichment'. Consistent with the duplicate-prep encoding of rows 1-101. Optional: note this in the report or add comment[sample preparation batch]."
+    },
+    {
+      "severity": "minor",
+      "category": "convention",
+      "location": "source name, all rows",
+      "message": "Source names are descriptive (e.g. 'HeLa FBS-stimulated lysate, PAC digestion') rather than <ACCESSION>-Sample-<n>.",
+      "evidence": "sdrf-tools audit-existing MINOR source_name_convention. Not a spec requirement."
+    }
+  ]
+}
