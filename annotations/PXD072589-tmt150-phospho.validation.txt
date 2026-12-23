@@ -1,0 +1,360 @@
+
+===== fix round (2026-12-23T19:30:33Z) — tmt150 initial build from .msf study factors + RAW headers =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD072589-tmt150-phospho.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD072589-tmt150-phospho.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD072589-tmt150-phospho.sdrf.tsv
+Hallucination Report: annotations/PXD072589-tmt150-phospho.sdrf.tsv
+  Terms checked:     15
+  Verified:          15
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD072589-tmt150-phospho.sdrf.tsv --record annotations/evidence/PXD072589/pride.json --accession PXD072589
+PXD072589: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Orbitrap Fusion Lumos'  [Orbitrap Exploris 480]
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD072589-tmt150-phospho.evidence.json
+annotations/PXD072589-tmt150-phospho.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD072589-tmt150-phospho.sdrf.tsv annotations/PXD072589-tmt150-phospho.evidence.json
+Manifest covers every column with a value (32 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD072589-tmt150-phospho.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 180 times.
+      1 WARNING: "No sample number identifier" occurred 360 times.
+      1 SUCCESS (WARNINGS=2): PXD072589-tmt150-phospho.sdrf.tsv
+      1 PROCESSING: PXD072589-tmt150-phospho.sdrf.tsv
+      1 Files per condition: dict_values([45, 45, 45, 45])
+      1 Factor columns: ['factor value[subcellular fraction]', 'factor value[treatment]']
+      1 Conditions (4): dict_keys(['P5,000 pellet (5000 x g)|control', 'P12,000 pellet (12000 x g)|control', 'P5,000 pellet (5000 x g)|potassium chloride', 'P12,000 pellet (12000 x g)|potassium chloride'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[passage number]', 'characteristics[organoid type]']
+exit code: 0
+
+
+===== fix round (2026-12-23T19:33:32Z) — manifest limitation added (reconcile note); SDRF unchanged =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD072589-tmt150-phospho.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD072589-tmt150-phospho.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD072589-tmt150-phospho.sdrf.tsv
+Hallucination Report: annotations/PXD072589-tmt150-phospho.sdrf.tsv
+  Terms checked:     15
+  Verified:          15
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD072589-tmt150-phospho.sdrf.tsv --record annotations/evidence/PXD072589/pride.json --accession PXD072589
+PXD072589: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Orbitrap Fusion Lumos'  [Orbitrap Exploris 480]
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD072589-tmt150-phospho.evidence.json
+annotations/PXD072589-tmt150-phospho.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD072589-tmt150-phospho.sdrf.tsv annotations/PXD072589-tmt150-phospho.evidence.json
+Manifest covers every column with a value (32 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD072589-tmt150-phospho.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 180 times.
+      1 WARNING: "No sample number identifier" occurred 360 times.
+      1 SUCCESS (WARNINGS=2): PXD072589-tmt150-phospho.sdrf.tsv
+      1 PROCESSING: PXD072589-tmt150-phospho.sdrf.tsv
+      1 Files per condition: dict_values([45, 45, 45, 45])
+      1 Factor columns: ['factor value[subcellular fraction]', 'factor value[treatment]']
+      1 Conditions (4): dict_keys(['P5,000 pellet (5000 x g)|control', 'P12,000 pellet (12000 x g)|control', 'P5,000 pellet (5000 x g)|potassium chloride', 'P12,000 pellet (12000 x g)|potassium chloride'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[passage number]', 'characteristics[organoid type]']
+exit code: 0
+
+
+===== fix round (2026-12-23T19:36:44Z) — replicate model: one source per condition, biorep 1, techrep 1 (tmt90 review convention) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD072589-tmt150-phospho.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f1')' in columns 'source name, assay name' is duplicated at rows: 135, 150, 165
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f10')' in columns 'source name, assay name' is duplicated at rows: 144, 159, 174
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f11')' in columns 'source name, assay name' is duplicated at rows: 145, 160, 175
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f12')' in columns 'source name, assay name' is duplicated at rows: 146, 161, 176
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f13')' in columns 'source name, assay name' is duplicated at rows: 147, 162, 177
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f14')' in columns 'source name, assay name' is duplicated at rows: 148, 163, 178
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f15')' in columns 'source name, assay name' is duplicated at rows: 149, 164, 179
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f2')' in columns 'source name, assay name' is duplicated at rows: 136, 151, 166
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f3')' in columns 'source name, assay name' is duplicated at rows: 137, 152, 167
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f4')' in columns 'source name, assay name' is duplicated at rows: 138, 153, 168
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f5')' in columns 'source name, assay name' is duplicated at rows: 139, 154, 169
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f6')' in columns 'source name, assay name' is duplicated at rows: 140, 155, 170
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f7')' in columns 'source name, assay name' is duplicated at rows: 141, 156, 171
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f8')' in columns 'source name, assay name' is duplicated at rows: 142, 157, 172
+ERROR: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f9')' in columns 'source name, assay name' is duplicated at rows: 143, 158, 173
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f1')' in columns 'source name, assay name' is duplicated at rows: 45, 60, 75
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f10')' in columns 'source name, assay name' is duplicated at rows: 54, 69, 84
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f11')' in columns 'source name, assay name' is duplicated at rows: 55, 70, 85
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f12')' in columns 'source name, assay name' is duplicated at rows: 56, 71, 86
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f13')' in columns 'source name, assay name' is duplicated at rows: 57, 72, 87
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f14')' in columns 'source name, assay name' is duplicated at rows: 58, 73, 88
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f15')' in columns 'source name, assay name' is duplicated at rows: 59, 74, 89
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f2')' in columns 'source name, assay name' is duplicated at rows: 46, 61, 76
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f3')' in columns 'source name, assay name' is duplicated at rows: 47, 62, 77
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f4')' in columns 'source name, assay name' is duplicated at rows: 48, 63, 78
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f5')' in columns 'source name, assay name' is duplicated at rows: 49, 64, 79
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f6')' in columns 'source name, assay name' is duplicated at rows: 50, 65, 80
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f7')' in columns 'source name, assay name' is duplicated at rows: 51, 66, 81
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f8')' in columns 'source name, assay name' is duplicated at rows: 52, 67, 82
+ERROR: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f9')' in columns 'source name, assay name' is duplicated at rows: 53, 68, 83
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f1')' in columns 'source name, assay name' is duplicated at rows: 90, 105, 120
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f10')' in columns 'source name, assay name' is duplicated at rows: 99, 114, 129
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f11')' in columns 'source name, assay name' is duplicated at rows: 100, 115, 130
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f12')' in columns 'source name, assay name' is duplicated at rows: 101, 116, 131
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f13')' in columns 'source name, assay name' is duplicated at rows: 102, 117, 132
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f14')' in columns 'source name, assay name' is duplicated at rows: 103, 118, 133
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f15')' in columns 'source name, assay name' is duplicated at rows: 104, 119, 134
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f2')' in columns 'source name, assay name' is duplicated at rows: 91, 106, 121
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f3')' in columns 'source name, assay name' is duplicated at rows: 92, 107, 122
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f4')' in columns 'source name, assay name' is duplicated at rows: 93, 108, 123
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f5')' in columns 'source name, assay name' is duplicated at rows: 94, 109, 124
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f6')' in columns 'source name, assay name' is duplicated at rows: 95, 110, 125
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f7')' in columns 'source name, assay name' is duplicated at rows: 96, 111, 126
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f8')' in columns 'source name, assay name' is duplicated at rows: 97, 112, 127
+ERROR: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f9')' in columns 'source name, assay name' is duplicated at rows: 98, 113, 128
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f1')' in columns 'source name, assay name' is duplicated at rows: 0, 15, 30
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f10')' in columns 'source name, assay name' is duplicated at rows: 9, 24, 39
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f11')' in columns 'source name, assay name' is duplicated at rows: 10, 25, 40
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f12')' in columns 'source name, assay name' is duplicated at rows: 11, 26, 41
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f13')' in columns 'source name, assay name' is duplicated at rows: 12, 27, 42
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f14')' in columns 'source name, assay name' is duplicated at rows: 13, 28, 43
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f15')' in columns 'source name, assay name' is duplicated at rows: 14, 29, 44
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f2')' in columns 'source name, assay name' is duplicated at rows: 1, 16, 31
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f3')' in columns 'source name, assay name' is duplicated at rows: 2, 17, 32
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f4')' in columns 'source name, assay name' is duplicated at rows: 3, 18, 33
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f5')' in columns 'source name, assay name' is duplicated at rows: 4, 19, 34
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f6')' in columns 'source name, assay name' is duplicated at rows: 5, 20, 35
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f7')' in columns 'source name, assay name' is duplicated at rows: 6, 21, 36
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f8')' in columns 'source name, assay name' is duplicated at rows: 7, 22, 37
+ERROR: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f9')' in columns 'source name, assay name' is duplicated at rows: 8, 23, 38
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f1')' in columns 'source name, assay name' is duplicated at rows: 135, 150, 165
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f10')' in columns 'source name, assay name' is duplicated at rows: 144, 159, 174
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f11')' in columns 'source name, assay name' is duplicated at rows: 145, 160, 175
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f12')' in columns 'source name, assay name' is duplicated at rows: 146, 161, 176
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f13')' in columns 'source name, assay name' is duplicated at rows: 147, 162, 177
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f14')' in columns 'source name, assay name' is duplicated at rows: 148, 163, 178
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f15')' in columns 'source name, assay name' is duplicated at rows: 149, 164, 179
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f2')' in columns 'source name, assay name' is duplicated at rows: 136, 151, 166
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f3')' in columns 'source name, assay name' is duplicated at rows: 137, 152, 167
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f4')' in columns 'source name, assay name' is duplicated at rows: 138, 153, 168
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f5')' in columns 'source name, assay name' is duplicated at rows: 139, 154, 169
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f6')' in columns 'source name, assay name' is duplicated at rows: 140, 155, 170
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f7')' in columns 'source name, assay name' is duplicated at rows: 141, 156, 171
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f8')' in columns 'source name, assay name' is duplicated at rows: 142, 157, 172
+WARNING: Combination '('ALICO_D150_P12000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f9')' in columns 'source name, assay name' is duplicated at rows: 143, 158, 173
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f1')' in columns 'source name, assay name' is duplicated at rows: 45, 60, 75
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f10')' in columns 'source name, assay name' is duplicated at rows: 54, 69, 84
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f11')' in columns 'source name, assay name' is duplicated at rows: 55, 70, 85
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f12')' in columns 'source name, assay name' is duplicated at rows: 56, 71, 86
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f13')' in columns 'source name, assay name' is duplicated at rows: 57, 72, 87
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f14')' in columns 'source name, assay name' is duplicated at rows: 58, 73, 88
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f15')' in columns 'source name, assay name' is duplicated at rows: 59, 74, 89
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f2')' in columns 'source name, assay name' is duplicated at rows: 46, 61, 76
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f3')' in columns 'source name, assay name' is duplicated at rows: 47, 62, 77
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f4')' in columns 'source name, assay name' is duplicated at rows: 48, 63, 78
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f5')' in columns 'source name, assay name' is duplicated at rows: 49, 64, 79
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f6')' in columns 'source name, assay name' is duplicated at rows: 50, 65, 80
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f7')' in columns 'source name, assay name' is duplicated at rows: 51, 66, 81
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f8')' in columns 'source name, assay name' is duplicated at rows: 52, 67, 82
+WARNING: Combination '('ALICO_D150_P12000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f9')' in columns 'source name, assay name' is duplicated at rows: 53, 68, 83
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f1')' in columns 'source name, assay name' is duplicated at rows: 90, 105, 120
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f10')' in columns 'source name, assay name' is duplicated at rows: 99, 114, 129
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f11')' in columns 'source name, assay name' is duplicated at rows: 100, 115, 130
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f12')' in columns 'source name, assay name' is duplicated at rows: 101, 116, 131
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f13')' in columns 'source name, assay name' is duplicated at rows: 102, 117, 132
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f14')' in columns 'source name, assay name' is duplicated at rows: 103, 118, 133
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f15')' in columns 'source name, assay name' is duplicated at rows: 104, 119, 134
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f2')' in columns 'source name, assay name' is duplicated at rows: 91, 106, 121
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f3')' in columns 'source name, assay name' is duplicated at rows: 92, 107, 122
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f4')' in columns 'source name, assay name' is duplicated at rows: 93, 108, 123
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f5')' in columns 'source name, assay name' is duplicated at rows: 94, 109, 124
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f6')' in columns 'source name, assay name' is duplicated at rows: 95, 110, 125
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f7')' in columns 'source name, assay name' is duplicated at rows: 96, 111, 126
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f8')' in columns 'source name, assay name' is duplicated at rows: 97, 112, 127
+WARNING: Combination '('ALICO_D150_P5000_KCl', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f9')' in columns 'source name, assay name' is duplicated at rows: 98, 113, 128
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f1')' in columns 'source name, assay name' is duplicated at rows: 0, 15, 30
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f10')' in columns 'source name, assay name' is duplicated at rows: 9, 24, 39
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f11')' in columns 'source name, assay name' is duplicated at rows: 10, 25, 40
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f12')' in columns 'source name, assay name' is duplicated at rows: 11, 26, 41
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f13')' in columns 'source name, assay name' is duplicated at rows: 12, 27, 42
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f14')' in columns 'source name, assay name' is duplicated at rows: 13, 28, 43
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f15')' in columns 'source name, assay name' is duplicated at rows: 14, 29, 44
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f2')' in columns 'source name, assay name' is duplicated at rows: 1, 16, 31
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f3')' in columns 'source name, assay name' is duplicated at rows: 2, 17, 32
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f4')' in columns 'source name, assay name' is duplicated at rows: 3, 18, 33
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f5')' in columns 'source name, assay name' is duplicated at rows: 4, 19, 34
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f6')' in columns 'source name, assay name' is duplicated at rows: 5, 20, 35
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f7')' in columns 'source name, assay name' is duplicated at rows: 6, 21, 36
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f8')' in columns 'source name, assay name' is duplicated at rows: 7, 22, 37
+WARNING: Combination '('ALICO_D150_P5000_control', 'ALICOs_d150_CBO2301_P5000andP12000_Phos_f9')' in columns 'source name, assay name' is duplicated at rows: 8, 23, 38
+There were validation errors.
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD072589-tmt150-phospho.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD072589-tmt150-phospho.sdrf.tsv
+Hallucination Report: annotations/PXD072589-tmt150-phospho.sdrf.tsv
+  Terms checked:     15
+  Verified:          15
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD072589-tmt150-phospho.sdrf.tsv --record annotations/evidence/PXD072589/pride.json --accession PXD072589
+PXD072589: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Orbitrap Fusion Lumos'  [Orbitrap Exploris 480]
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD072589-tmt150-phospho.evidence.json
+annotations/PXD072589-tmt150-phospho.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD072589-tmt150-phospho.sdrf.tsv annotations/PXD072589-tmt150-phospho.evidence.json
+Manifest covers every column with a value (32 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD072589-tmt150-phospho.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 180 times.
+      1 WARNING: "No sample number identifier" occurred 360 times.
+      1 SUCCESS (WARNINGS=2): PXD072589-tmt150-phospho.sdrf.tsv
+      1 PROCESSING: PXD072589-tmt150-phospho.sdrf.tsv
+      1 Files per condition: dict_values([45, 45, 45, 45])
+      1 Factor columns: ['factor value[subcellular fraction]', 'factor value[treatment]']
+      1 Conditions (4): dict_keys(['P5,000 pellet (5000 x g)|control', 'P12,000 pellet (12000 x g)|control', 'P5,000 pellet (5000 x g)|potassium chloride', 'P12,000 pellet (12000 x g)|potassium chloride'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[passage number]', 'characteristics[organoid type]']
+exit code: 0
+
+
+===== fix round (2026-12-23T19:39:15Z) — assay name = <file stem>_<channel> (unique source+assay) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD072589-tmt150-phospho.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD072589-tmt150-phospho.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD072589-tmt150-phospho.sdrf.tsv
+Hallucination Report: annotations/PXD072589-tmt150-phospho.sdrf.tsv
+  Terms checked:     15
+  Verified:          15
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD072589-tmt150-phospho.sdrf.tsv --record annotations/evidence/PXD072589/pride.json --accession PXD072589
+PXD072589: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Orbitrap Fusion Lumos'  [Orbitrap Exploris 480]
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD072589-tmt150-phospho.evidence.json
+annotations/PXD072589-tmt150-phospho.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD072589-tmt150-phospho.sdrf.tsv annotations/PXD072589-tmt150-phospho.evidence.json
+Manifest covers every column with a value (32 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD072589-tmt150-phospho.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 180 times.
+      1 WARNING: "No sample number identifier" occurred 360 times.
+      1 SUCCESS (WARNINGS=2): PXD072589-tmt150-phospho.sdrf.tsv
+      1 PROCESSING: PXD072589-tmt150-phospho.sdrf.tsv
+      1 Files per condition: dict_values([45, 45, 45, 45])
+      1 Factor columns: ['factor value[subcellular fraction]', 'factor value[treatment]']
+      1 Conditions (4): dict_keys(['P5,000 pellet (5000 x g)|control', 'P12,000 pellet (12000 x g)|control', 'P5,000 pellet (5000 x g)|potassium chloride', 'P12,000 pellet (12000 x g)|potassium chloride'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[passage number]', 'characteristics[organoid type]']
+exit code: 0
+
+
+===== fix round (2026-12-23T19:41:14Z) — manifest: assay-name format noted; SDRF unchanged =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD072589-tmt150-phospho.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD072589-tmt150-phospho.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD072589-tmt150-phospho.sdrf.tsv
+Hallucination Report: annotations/PXD072589-tmt150-phospho.sdrf.tsv
+  Terms checked:     15
+  Verified:          15
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD072589-tmt150-phospho.sdrf.tsv --record annotations/evidence/PXD072589/pride.json --accession PXD072589
+PXD072589: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Orbitrap Fusion Lumos'  [Orbitrap Exploris 480]
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD072589-tmt150-phospho.evidence.json
+annotations/PXD072589-tmt150-phospho.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD072589-tmt150-phospho.sdrf.tsv annotations/PXD072589-tmt150-phospho.evidence.json
+Manifest covers every column with a value (32 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD072589-tmt150-phospho.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 180 times.
+      1 WARNING: "No sample number identifier" occurred 360 times.
+      1 SUCCESS (WARNINGS=2): PXD072589-tmt150-phospho.sdrf.tsv
+      1 PROCESSING: PXD072589-tmt150-phospho.sdrf.tsv
+      1 Files per condition: dict_values([45, 45, 45, 45])
+      1 Factor columns: ['factor value[subcellular fraction]', 'factor value[treatment]']
+      1 Conditions (4): dict_keys(['P5,000 pellet (5000 x g)|control', 'P12,000 pellet (12000 x g)|control', 'P5,000 pellet (5000 x g)|potassium chloride', 'P12,000 pellet (12000 x g)|potassium chloride'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[sampling time]', 'characteristics[enrichment process]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[passage number]', 'characteristics[organoid type]']
+exit code: 0
+

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD072589-diahs-cortex.sdrf.tsv",
+  "artifact_sha256": "e8b469377051f429d178312561e0f192da1239346a78ef548d74ee070b06b1d7",
+  "verdict": "PASS",
+  "summary": "Independent review of the 20-run human neocortex DIA-PASEF split of PXD072589 found no blocking or important issues; three minor notes only.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent context without producer transcript; used only SDRF, evidence manifest, validation log, spec and PXD072589-scoped evidence files"
+  },
+  "evidence_manifest": "annotations/PXD072589-diahs-cortex.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Templates ms-proteomics/human/dia-acquisition v1.1.0 derived independently (human tissue, label-free diaPASEF); all required columns present; 20 rows x 43 columns, no duplicate assay names or data files; structured values (NT/AC, MT/TA/PP, ms1 scan range pattern) well formed; subcellular fraction is a custom characteristics column with matching factor value, accepted by validator."},
+    "ontology_integrity": {"status": "pass", "evidence": "OLS4: UBERON:0000956 cerebral cortex, PATO:0000461 normal, EFO:0001272 adult, MS:1003005 timsTOF Pro, MS:1001309 Lys-C, MS:1001251 Trypsin, MS:1000133 CID, PRIDE:0000608 Dithiothreitol (DTT), PRIDE:0000599 Iodoacetamide (IAA), UNIMOD:4/35/765 Carbamidomethyl/Oxidation/Met-loss, PRIDE:0000450 Data-independent acquisition, PRIDE:0000650 diaPASEF, MS:1002038 label free sample; none obsolete. sdrf-tools check 'hallucinated' Met-loss is a local-table false positive (UNIMOD:765 resolves to Met-loss)."},
+    "source_evidence": {"status": "pass", "evidence": "manuscript.txt Methods: non-tumorous cortical tissue from glioma surgery, homogenate + P5,000/P12,000/P22,000/S22,000 fractions, S1 split into 3-4 replicates, DTT/IAA, Lys-C + trypsin, timsTOF Pro DIA-PASEF 100-1700 m/z scan, 395.6-1020.6 window range for human cortex, DIA-NN 10/15 ppm, M excision + Met oxidation variable, C carbamidomethyl fixed; Statistics: single preparation per tissue, technical replicates not independent biological samples; Fig. legends: adult human cortex. analysis.tdf of Human_Cortex_H_1_4496 confirms timsTOF Pro and dia-PASEF method."},
+    "file_mapping": {"status": "pass", "evidence": "files.json (accession PXD072589) lists 196 run files; exactly 20 contain 'Cortex' and all 20 match comment[data file] one-to-one, none extra; HumanCortex_results_DIA.pg_matrix.tsv run columns (Cytosolic/H/P5,000/P12,000/P22,000 x 1-4) match the 20 runs. No cortex file appears in any sibling PXD072589-* SDRF; scope claim (human cortex label-free only) is consistent."},
+    "design_consistency": {"status": "pass", "evidence": "5 fractions x 4 technical replicates = 20 runs; factor value[subcellular fraction] mirrors characteristics; 5 source names (one per derived fraction material), biological replicate 1 throughout consistent with 'single preparation'; technical replicate 1-4 matches file-name replicate index; convert-openms yields 5 conditions x 4 files; no comparison hidden in source names."},
+    "omission_safety": {"status": "pass", "evidence": "Age, sex, individual, ancestry correctly 'not available' (paper gives none); isolation window width 'not available' rather than borrowing ALI-CO 26 m/z; no stimulation/TMT attributes applied to label-free runs; CID inference from timsTOF PASEF documented as limitation; no invented donor or cell-type data."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t dia-acquisition: 'Everything seems to be fine' exit 0; sdrf-tools structure OK; sdrf-tools score 100/100; sdrf-tools check flags only the Met-loss false positive; evidence manifest schema-check valid."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "provenance", "location": "annotations/PXD072589-diahs-cortex.evidence.json", "message": "Manifest carries organoid-specific sources/claims (Cellosaurus, ALI-CO window settings, ALI-CO replicate examples) that do not apply to this cortex-only file.", "evidence": "claims for organism, disease, scan window cite cello/dia and ALI-CO/FBO runs; harmless but could be trimmed to cortex scope."},
+    {"severity": "minor", "category": "design", "location": "characteristics[disease] all rows", "message": "'normal' is defensible for non-tumorous tissue, but the donor's high-grade glioma context could be noted (e.g. comment or sampling-site note) for downstream users.", "evidence": "Methods: tissue collected 'during surgeries for high-grade gliomas'; recorded only in manifest limitations."},
+    {"severity": "minor", "category": "tooling", "location": "comment[modification parameters] (Met-loss)", "message": "sdrf-tools check reports UNIMOD:765 Met-loss as hallucinated; known local-table false positive.", "evidence": "OLS4 unimod search returns UNIMOD:765 'Met-loss'."}
+  ]
+}
