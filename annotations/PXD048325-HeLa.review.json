@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD048325-HeLa.sdrf.tsv",
+  "artifact_sha256": "a711f45cd65f2edcdf45c3b4a9571e216f0f6adf4783e64cb318741045568300",
+  "verdict": "PASS",
+  "summary": "Round-2 independent review. The round-1 pseudo-replication blocker is resolved: the 192 OT-2 plate runs share one source 'HeLa lysate (OT-2 plate reproducibility)' with technical replicate 1..192, unique within the source, and plate 2 numbered as the well index + 96. All round-1 minor findings were addressed: cellosaurus name, DMEM culture medium (NCIT:C185409), ancestry HANCESTRO:0568, the injection-amount factor dropped, and 'days' plurals. Deterministic validation, ontology, file mapping and the HeLa/plasma split are sound. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh-context reviewer subagent (nordic5-20261222-r2). It used only the task inputs: SDRF, evidence manifest, validation log, local evidence (pride.json, files.json, manuscript.txt PMC11251069, raw_header_excerpts.txt), spec and OLS. It read the prior round-1 review report only to check resolution, and no producer transcript."
+  },
+  "evidence_manifest": "annotations/PXD048325-HeLa.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "277 rows x 53 columns, uniform row shape, no empty cells. Templates ms-proteomics v1.1.0, human v1.1.0, cell-lines v1.1.0, clinical-metadata v1.0.0 declared and appropriate: all rows are HeLa, and compound/dose/exposure duration are clinical-metadata columns. assay name = data-file stem on every row; source+assay unique. Recommended cell-lines columns are now present: cellosaurus name, culture medium. Dose '1 uM' and exposure '0.5/1/2/0 hour' match the TERMS patterns."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check: 19/19 verified, CLEAN. Reviewer OLS exact-match lookups: NCIT:C185409 'Dulbecco's Modified Eagle Medium', HANCESTRO:0568 'African American', CHEBI:338412 '(-)-anisomycin', EFO:0010806 'enrichment of phosphorylated protein', MONDO:0005153 'cervical adenocarcinoma', none obsolete. Instruments MS:1003028/MS:1003378, HCD MS:1000422, Trypsin MS:1001251, Lys-C MS:1001309, PRIDE:0000609 TCEP, PRIDE:0000600 ClAA, UNIMOD 4/35/1/21 are consistent with their labels."},
+    "source_evidence": {"status": "pass", "evidence": "Re-checked in manuscript.txt: 'two full plates of HeLa cell lysate' with one BCA-measured lysate at 4 ug/ul, diluted to 1 ug with a 50% Evotip load (500 ng); Orbitrap Astral at 100 SPD; storage at 4 C / 23 C 'up to 6 days' on an Exploris; DMEM for both HeLa preparations; TCEP/CAA; trypsin + Lys-C; 1 uM anisomycin for 0/0.5/1/2 h with 40,000 cells per well; Ti-IMAC enrichment; Phospho(STY) search. RAW header excerpts: Orbitrap Astral for plate2_F6_66; Exploris 480 for the storage t1_4c_1 and Aniso_CTRL_01 runs. HeLa donor sex, age and population come from Cellosaurus CVCL_0030 (female, 30Y6M, African American); the reviewer could not re-fetch it because api.cellosaurus.org timed out, but the values match the well-known record."},
+    "file_mapping": {"status": "pass", "evidence": "files.json (accession PXD048325 asserted) lists 511 RAW files. All 277 HeLa data files are present and unique. The plasma SDRF has 134 files, also all present, with zero overlap with HeLa. 277 + 134 + 100 excluded = 511. The excluded runs are 36 Cells_Phos (10k x18; 20k/40k/60k x6) and 64 FH_SA_500ng (8 groups x8), with reasons stated in the manifest limitations. The instrument token (AST0 = Astral, EXPL = Exploris) matches comment[instrument] on every row."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed: 50 source names. Plates: one source with 192 runs, technical replicate 1..192 = plate 1 well index and plate 2 well index + 96 (verified on every row); plate kept in comment[experiment]. Storage: one source with 37 runs (t0 x5; 1/2/3/6 days x 4 C/23 C x4), technical replicate 1..37, condition encoded in characteristics[sample storage] + factor value[sample storage]. Anisomycin: 48 sources (one per well), biological replicate = well number 1..12 within each time point, technical replicate 1, and exposure in characteristics + factor value. No technical-replicate duplicates within any source. Storage and plate sources stay separate (acquired Sept 2023 vs Mar 2024; no evidence of a shared lysate), which is a defensible choice."},
+    "omission_safety": {"status": "pass", "evidence": "No unsupported specificity found. The storage-day values are dated inferences from the file names (t4 = 20230918 = 6 days, matching 'up to 6 days'), stated in the manifest. Phospho injection amount is 'not available'. Tolerances are 'not available' (Spectronaut dynamic). Excluded runs are disclosed with reasons. The anisomycin replicate interpretation is stated in the limitations. Round-1 omissions (culture medium, cellosaurus name, ancestry) are now filled from cited evidence."},
+    "deterministic_validation": {"status": "pass", "evidence": "Re-run by reviewer on sha a711f45c...: parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t clinical-metadata -> 'Everything seems to be fine. Well done.' (exit 0); sdrf-tools structure -> OK (exit 0); sdrf-tools check -> CLEAN 19/19 (exit 0); sdrf-tools score -> 100/100 (exit 0); sdrf-tools schema-check on the manifest -> valid (exit 0). convert-openms fails only on the 'not available' tolerances (a known tool limitation, documented)."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "source name 'HeLa digest (storage test)' (37 rows), characteristics[sample storage]",
+      "message": "One source carries 9 different characteristics[sample storage] values. This is consistent with 'one source name = one biological sample', because the storage aliquots come from one digest. Some consumers, however, expect characteristics to be constant per source. Consider noting in the manifest that sample storage is an aliquot-level condition.",
+      "evidence": "Per-source characteristic constancy check: only this source varies, in sample storage only."
+    },
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "factor value[experiment], all rows",
+      "message": "factor value[experiment] has no matching characteristics column, and its wording differs from comment[experiment] ('Evotip storage' vs 'Evotip storage stability (HeLa)'). The three sub-experiments are not compared with one another. Consider aligning the wording or keeping it as a comment only.",
+      "evidence": "Column profile: factor value[experiment] has 3 values; comment[experiment] has 4 values with different strings."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "characteristics[ancestry category], characteristics[age], characteristics[sex]",
+      "message": "The Cellosaurus CVCL_0030 values (African American, 30Y6M, female) were not re-fetched by the producer or by this reviewer, because the Cellosaurus API timed out. Store a local copy of the Cellosaurus record in evidence/PXD048325/ when it becomes reachable.",
+      "evidence": "The manifest limitations state that it was not re-fetched; reviewer curl to api.cellosaurus.org and www.cellosaurus.org returned HTTP 000."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[compound], characteristics[dose] for the 12 'HeLa control well' rows",
+      "message": "The paper describes the control as anisomycin '0 h' ('1 uM anisomycin ... for 0, 0.5, 1, and 2 h'). The compound and dose are 'not applicable', with exposure 0 hour. This is acceptable and stated in the limitations, but either encoding is defensible.",
+      "evidence": "manuscript.txt line 66."
+    }
+  ]
+}

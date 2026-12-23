@@ -1,0 +1,84 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD050784-rat.sdrf.tsv",
+ "artifact_sha256": "74e830980446641d3206f7ec56c24f5fde866eecfdc76c910566298f395ab28f",
+ "verdict": "PASS",
+ "summary": "Independent review of the 978-row rat SDRF found no blocker or important issues. All RAW members of the three rat zips map 1:1 with correct organ per zip folder; reconcile flags are confirmed false positives; design, ontology and technical values are supported by the paper, RAW headers and DIA-NN logs. Minor findings only.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh-context reviewer subagent (nordic5-20261222-r1) without producer transcript; re-derived zip member lists, re-ran validators and reconcile"
+ },
+ "evidence_manifest": "annotations/PXD050784-rat.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates -t dia-acquisition -t clinical-metadata exit 0, 44 ontology warnings only (free-text treatment strings, RMC-4550, Wistar), identical to producer log. sdrf-tools structure OK. clinical-metadata extends sample-metadata so characteristics[treatment] is in scope; layer combination accepted."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "sdrf-tools check: 25/25 terms verified, 0 mismatches. MS:1003028 Exploris 480, MS:1000422 HCD, MS:1001251/MS:1001309, UNIMOD:4, PRIDE:0000609/0000600, UBERON organ labels (hippocampal formation, cerebellum, prefrontal cortex, skeletal muscle tissue) correct. RMC-4550/SHP099 lack ChEBI terms (accepted limitation)."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "Paper Methods: adult male Wistar rats; organs liver/spleen/kidney/quadriceps/hippocampus/cerebellum/whole brain; 37 C 10 min drug incubation; TCEP/CAA; Lys-C+trypsin; label-free DIA on EvoSep/Exploris 480; fixed carbamidomethyl only. RAW headers: Exploris 480, DIA, HCD 27%. DIA-NN kidney metabolic log: --unimod4, no var mods, auto mass accuracy (tolerance not available justified). Doses parsed correctly from file tokens (100um/1mm/10mm); cancer-panel and staurosporine doses kept not available."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "Re-read zip central directories from PRIDE FTP: Cancer 224, Metabolic 643, Staurosporine 111 RAW = 978; exact set equality with comment[data file], no duplicates; comment[file container] matches every row. Organ per zip subfolder matches characteristics[organism part] for all rows (e.g. 56 untagged cancer runs all in Muscle/). Pilot_experiments.zip (45 runs: U2OS TMT/LFQ, Lumos filter test) contains no rat runs; human sibling has 288 rows from PISA_HeLa_HepG2, so split is coherent."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "234 sources; characteristics constant within each source; technical replicates unique and contiguous per source (209 x4, others 3-10 where extra plates/re-acquisitions exist). Paper n=4 replicate wells of one extract treated as technical replicates (defensible: aliquots of a single lysate). Kidney metabolic 20210120/26/27 merge supported by a single 122-file DIA-NN search. Reconcile run_names_name_another_organ is a false positive (all 192 LIVER-named runs are liver); TMT flag applies to excluded pilot only. Factors compound/dose/exposure duration/treatment/organism part/incubation temperature encode all comparisons."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "No values beyond evidence: age, pooling, staurosporine/cancer-panel concentrations, WF organ identity and scan windows left not available/omitted and listed as limitations. 4 C and 5/30/60 min values come directly from file-name tokens. No discarded specimen identity found."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf (4 templates) exit 0; sdrf-tools structure exit 0, check CLEAN exit 0, score 100/100 exit 0; reconcile exit 1 with 2 verified false positives + 1 minor (enzyme from paper)."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "design",
+   "location": "rows for 'rat skeletal muscle tissue lysate, staurosporine test, *' (20200903 EXPL8 and 20200918 EXPL2 runs)",
+   "message": "Two separate staurosporine test batches (different dates/instruments, analysed as separate experiments) are merged under one source with interleaved technical replicates 1-8; batch is not encoded except via file names.",
+   "evidence": "20200903 batch accompanies cere/hippo/pref; 20200918 batch accompanies brain/kidney/WF. Paper: 'Data from the same experiment were analyzed together'.",
+   "correction": "Optionally add a batch/acquisition comment or number tech reps per batch; state in the manifest that same-extract identity across batches is an inference."
+  },
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "evidence.json claim 'source name, characteristics[biological replicate]...'",
+   "message": "'All wells derive from one organ extract per organ' is presented as evidence rather than as an inference.",
+   "evidence": "Methods describe extraction and aliquoting but do not state that a single extract per organ served all plates.",
+   "correction": "Reword as an inference."
+  },
+  {
+   "severity": "minor",
+   "category": "annotation",
+   "location": "comment[sample code] for 20201124_EXPL1_EVOPRI_TSB_SA_DMF_01_20201125133915.raw",
+   "message": "Sample code 'DMF_01' is inconsistent with sibling rows ('DMF').",
+   "evidence": "Other three replicates give 'DMF'; the trailing tokens are replicate and timestamp.",
+   "correction": "Use 'DMF'."
+  },
+  {
+   "severity": "minor",
+   "category": "specificity",
+   "location": "comment[scan window lower/upper limit] (absent)",
+   "message": "dia-acquisition recommended scan-window columns are omitted although some method names encode 361-1033 m/z.",
+   "evidence": "raw_headers.txt methods 30SPD_DIA-prot_*-361-1033-SV2000; 44min_DIA_15k2s-SV2000 does not encode it.",
+   "correction": "Optional: add per-run scan window where the method name/header states it."
+  },
+  {
+   "severity": "minor",
+   "category": "specificity",
+   "location": "characteristics[organism part] skeletal muscle tissue",
+   "message": "Paper specifies quadriceps muscle; a more specific UBERON term could be used.",
+   "evidence": "Paper: 'quadriceps muscle'.",
+   "correction": "Optional: quadriceps femoris (UBERON:0001377) or keep generic."
+  }
+ ]
+}

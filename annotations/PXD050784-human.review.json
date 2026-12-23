@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD050784-human.sdrf.tsv",
+  "artifact_sha256": "3cc2bbc41806a0e5b40c3b0f13ae573ea197fbe82075acb6482c7571ea0ef1b4",
+  "verdict": "PASS",
+  "summary": "Round-2 independent review. The 288 rows match the deposited HeLa/HepG2 FileLists exactly for compound, dose, replicate and cell line. They also match the live PISA_HeLa_HepG2.zip central directory. All 1311 deposited RAWs reconcile: 288 human, 978 rat, 45 pilot excluded, with no overlap. The round-1 important finding is resolved: the three per-subset pilot exclusion reasons are now accurate against the zip listing, File info.txt, the RAW headers, the PRIDE record and the paper main text. Excluding them is acceptable. The newly added DIA window values (361-1033 m/z, 13.7 m/z) are supported by the RAW headers and the Methods. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh-context adversarial reviewer subagent (round 2); no producer transcript used; producer manifest and prior review treated as untrusted and re-checked against local evidence plus live PRIDE FTP zip central directories and Europe PMC"
+  },
+  "evidence_manifest": "annotations/PXD050784-human.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Templates ms-proteomics, human, cell-lines, dia-acquisition and clinical-metadata were derived independently. The study is a cell-line drug-treatment study, and every run is DIA per the RAW headers. All 288 rows have 51 columns. Assay names and data files are unique (288 each), and there are no duplicate (source name, technical replicate) pairs. The template declarations match the validator. Custom comment columns (file container, experiment, sample code, incubation temperature) are allowed extensions."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 20/20 terms verified, CLEAN. Instrument MS:1003028, Trypsin MS:1001251, Lys-C MS:1001309, HCD MS:1000422, TCEP PRIDE:0000609, CAA PRIDE:0000600, UNIMOD:4 Carbamidomethyl. Cellosaurus CVCL_0030 HeLa and CVCL_0027 Hep-G2 are correct, with donor sex and age taken from Cellosaurus. The 'juvenile stage' value for the 15Y HepG2 donor is valid EFO-importable UBERON and is accepted (no EFO adolescent term). RMC-4550 has no ChEBI/NCIT/EFO term (validator warning only)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Rows were recomputed against HeLa_FileList.txt and HepG2_FileList.txt: 288/288 match on compound (normalized names, e.g. Afatanib->afatinib, Adriamycin->doxorubicin), dose ('-' -> not available), replicate and folder cell line. Methods support Lys-C then trypsin, TCEP/CAA, 'incubation at 37 °C for 10 minutes', and the DIA parameters 'Isolation window size of 13.7' and 'DIA mass range of 361-1033 m/z' with HCD 27%. raw_headers.txt records 'Precursor MassRange (m/z) = 361-1033' and 'Isolation Window (m/z) = 13.7' for one run per human acquisition series. The only 30k4s method seen is in a rat file."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Live central directories were read by HTTP range request. PISA_HeLa_HepG2.zip has 288 RAWs (plus 2 FileLists), equal to comment[data file]. Pilot_experiments.zip has 45, Rat_organ_Cancer_Drugs 224, Rat_organ_Metabolic_Drugs 643 and Rat_organ_staurosporin_test 111: 1311 RAWs in total with no duplicate basenames. Human 288 + rat 978 = 1266, with no overlap and no SDRF file absent from the zips. The 45 uncovered RAWs are exactly Pilot_experiments.zip, and each subset carries an accurate exclusion reason (see design_consistency)."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "There are 72 sources (cell line x panel x compound x dose), each with exactly 4 technical replicates and internally consistent characteristics. Factors compound, dose and cell line mirror the characteristics. Recording the 4 wells as technical replicates of one lysate is defensible given 'aliquoted prior to storage' and the 96-well split. Pilot exclusion reasons were each verified. (a) 20 TMT runs (count confirmed): no channel map is deposited, and the Methods list only the 10 TPP temperatures and the 3 PISA temperatures. (b) 6 U2OS LFQ DDA runs: U2OS appears in neither manuscript.txt nor pride.json, and the PRIDE sample protocol names only HeLa and HepG2. (c) 19 Lumos DIA runs: File info.txt maps treatment and insoluble-removal method only. The paper's Fig. 3 text names no lysate, and DIA-NN_analysis.zip has no pilot search folder (only HeLa/HepG2/rat organ folders). Excluding these runs is acceptable: a pilot SDRF would need organism, cell line or organ, and (for TMT) channel identity to be guessed or left 'not available', giving no reusable design. The sibling rat manifest and report carry the same text, so the split is coherent."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported additions were found. Variable mods are absent, matching DIA-NN and the Methods. Vehicle dose is 'not available'. Tolerances are 'not available' because DIA-NN optimised them automatically per search. Window values come from RAW headers and the paper. Documented specimen identity (HeLa/HepG2 extracts, compound, dose, 37 °C 10 min) is all encoded. The deposited File info.txt is now cited and summarised rather than omitted."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run by reviewer on sha256 3cc2bbc4...: parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t dia-acquisition -t clinical-metadata, exit 0 (one warning, RMC-4550). sdrf-tools structure, exit 0. sdrf-tools check, CLEAN, exit 0. sdrf-tools score, 99/100 (missing recommended ancestry category). schema-check of the manifest, valid. manifest-coverage, 37 columns covered. Per the producer log, reconcile flags labelled_annotated_as_label_free. That flag is explained: TMT exists only in the excluded pilot runs, and PRIDE also lists Label free."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD050784-human.evidence.json limitations (pilot subset c)",
+      "message": "The statement that no 'paper sentence states which lysate' was checked against the main text only. Supplementary Information and Supplementary Data 2 (cited for the filter-vs-centrifuge comparison) could not be retrieved: the Europe PMC supplementary bundle stalled, and the europepmc.org/bin links returned HTML.",
+      "evidence": "Results: 'we compared 30-minute centrifugation ... with 0.45 µm ... filter plate on TPP-PISA samples treated with DMSO or Staurosporine (Fig., Supplementary Data 2)'. Optional: check Supplementary Data 2 and the SI; if they name the lysate, consider a pilot SDRF later."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD050784-human.evidence.json limitations (pilot subsets a, b)",
+      "message": "The paper states that the DDA raw files (TMT and LFQ DDA, i.e. the 26 QE HF-X pilot runs) were searched against the human UniProt FASTA, which implies human material. Organism is therefore not the blocker for these subsets (channel map and cell-line identity are). The exclusion remains valid; the manifest could note this.",
+      "evidence": "Methods: 'DDA raw files ... analyzed by MaxQuant ... searched against the human UniProt FASTA database (UP000005640)'."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "column characteristics[ancestry category] (absent)",
+      "message": "The recommended human-template column is absent. Cellosaurus records donor ancestry for HeLa (African American) and Hep-G2. sdrf-tools score flags it as the only completeness gap.",
+      "evidence": "human template v1.1.0 recommends HANCESTRO ancestry; score 99/100."
+    }
+  ]
+}

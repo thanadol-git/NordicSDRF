@@ -1,0 +1,106 @@
+
+===== fix round (2026-12-22T20:37:04Z) — nordic5_20261222_2122 deep-fix: split HeLa file; sample storage, anisomycin phospho rows =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD048325-HeLa.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD048325-HeLa.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD048325-HeLa.sdrf.tsv
+Hallucination Report: annotations/PXD048325-HeLa.sdrf.tsv
+  Terms checked:     18
+  Verified:          18
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD048325-HeLa.sdrf.tsv --record annotations/evidence/PXD048325/pride.json --accession PXD048325
+PXD048325: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD048325-HeLa.evidence.json
+annotations/PXD048325-HeLa.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD048325-HeLa.sdrf.tsv annotations/PXD048325-HeLa.evidence.json
+Manifest covers every column with a value (34 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD048325-HeLa.sdrf.tsv -t2 (in a temp dir)
+      2 Traceback (most recent call last):
+      1 ValueError: Error: Cannot read precursor mass tolerance: not available
+      1 ValueError: Cannot read precursor mass tolerance: not available
+      1 The above exception was the direct cause of the following exception:
+      1     sys.exit(main())
+      1     self._process_tolerances(row, f2c, raw)
+      1     rv = self.invoke(ctx)
+      1     return self.main(*args, **kwargs)
+      1     return _process_result(sub_ctx.command.invoke(sub_ctx))
+      1     return f(get_current_context(), *args, **kwargs)
+      1     return ctx.invoke(self.callback, **ctx.params)
+      1     return callback(*args, **kwargs)
+      1     raise ValueError(msg) from ex
+      1     raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+      1 PROCESSING: PXD048325-HeLa.sdrf.tsv
+exit code: 1
+
+
+===== fix round (2026-12-22T21:05:55Z) — review fix: one plate source, cellosaurus name, culture medium, ancestry, drop injection-amount factor, storage plurals =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD048325-HeLa.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD048325-HeLa.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD048325-HeLa.sdrf.tsv
+Hallucination Report: annotations/PXD048325-HeLa.sdrf.tsv
+  Terms checked:     19
+  Verified:          19
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD048325-HeLa.sdrf.tsv --record annotations/evidence/PXD048325/pride.json --accession PXD048325
+PXD048325: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD048325-HeLa.evidence.json
+annotations/PXD048325-HeLa.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD048325-HeLa.sdrf.tsv annotations/PXD048325-HeLa.evidence.json
+Manifest covers every column with a value (36 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD048325-HeLa.sdrf.tsv -t2 (in a temp dir)
+      2 Traceback (most recent call last):
+      1 ValueError: Error: Cannot read precursor mass tolerance: not available
+      1 ValueError: Cannot read precursor mass tolerance: not available
+      1 The above exception was the direct cause of the following exception:
+      1     sys.exit(main())
+      1     self._process_tolerances(row, f2c, raw)
+      1     rv = self.invoke(ctx)
+      1     return self.main(*args, **kwargs)
+      1     return _process_result(sub_ctx.command.invoke(sub_ctx))
+      1     return f(get_current_context(), *args, **kwargs)
+      1     return ctx.invoke(self.callback, **ctx.params)
+      1     return callback(*args, **kwargs)
+      1     raise ValueError(msg) from ex
+      1     raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+      1 PROCESSING: PXD048325-HeLa.sdrf.tsv
+exit code: 1
+
