@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD078037.sdrf.tsv",
+  "artifact_sha256": "6e87ae78966dcc151def340dff1b2e44c09d52bd5ad8dfed90b058175ba87b71",
+  "verdict": "PASS",
+  "summary": "Fresh round-2 review (batch5-r2). The round-1 F4 issues are resolved and independently verified: the zip central directory read by HTTP range matches all 22 CRC-32/size rows of F4_file_identity.tsv; decoded RAW headers confirm deposited PureBlank_03 = original PureBlank_012 (Spectronaut T_SN 6, annotated as tumor nucleus #6), and SingleNuclei_tumor_05 and _08 both = original PureBlank_05_20260304161406 with byte-identical first 1.97 MB and the same method GUID, so annotating only tumor_08 is correct. All five templates validate (one expected warning), and no blocker or important finding remains.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh-context reviewer subagent (gate id batch5-r2); no producer transcript; read only the SDRF, manifest, validation log, annotations/evidence/PXD078037 and live PRIDE range reads into scratchpad/PXD078037/review_PXD078037"
+  },
+  "evidence_manifest": "annotations/PXD078037.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived independently: human FFPE tissue (human), Orbitrap Astral nDIA (ms-proteomics + dia-acquisition), age/sex (clinical-metadata), tumor grading / histologic subtype (oncology-metadata). Single-cell does not apply (LMD tissue regions; paper says LMD cannot isolate single pure nuclei). 163 rows x 55 columns; source name, assay name and data file each unique; sdrf-tools structure OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 10/10 terms verified, 0 mismatches. Orbitrap Astral MS:1003378, Trypsin MS:1001251, Lys-C MS:1001309, HCD MS:1000422, Oxidation UNIMOD:35 (M), Acetyl UNIMOD:1 (Protein N-term), invasive ductal breast carcinoma (MONDO); NCIT grade and subtype values raised no validator warnings. Only warning: free-text sampling site 'tumor region' is not in UBERON/BTO (disclosed)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Checked against manuscript PMC13740325, Table 2, readme sheet, Spectronaut reports and RAW headers. Areas and thicknesses match the text: 1000-50,000 um2 at 10 um; 20,000 um2 at 10 um for TNBC; 4000 um2 at 5 um for the gradient and subtype series; ~60 um2 at 5 um for nuclei. No reduction or alkylation; Ox(M)/Acetyl(N-term) variable; 4 Th windows; 380-980 m/z. F5 patient tokens mapped to Table 2 (age, grade, IHC); ERBB2/PGR medians are consistent with that mapping. F4 IHC string matches the Results text."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 163 data files exist in the zip listings with matching containers. F4 independently verified from the live zip central directory (22 members; CRC/compressed/uncompressed sizes all equal to F4_file_identity.tsv) plus decoded headers of PureBlank_03, SingleNuclei_tumor_05 and _08. Excluded files (314 F1, 24 F2 collection tests, 6 F4 blanks, duplicate tumor_05) are declared in the limitations."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: F2 area titration 4x6, gradient 2x6; F3 8 tumor + 8 stroma; F4 8 T_SN (replicates 1-8 follow the Spectronaut T_SN order, incl. PureBlank_03 = T_SN 6) + 7 S_SN (S_SN 8 not deposited); F5 4 patients x 2 sites x 12. One source per LMD region, technical replicate 1, and biological replicate numbered 1..n per group. Experiment, sampling site, area, gradient and subtype are each in characteristics/comment and matching factor value columns."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Unknowns are 'not available' rather than guessed: Fig. 2/3/4-5 individual, age and grade; Fig. 4-5 subtype, where the Luminal B heading conflicts with the HER2(-) IHC; tolerances. The 'Fig4-5_specimen' label is supported by the 'single-patient dataset' wording. The 25 vs 27 NCE conflict is resolved in favour of the RAW header, and the 2000/20000 vs 4000 um2 naming conflict is disclosed. No unsupported specificity found."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata -t oncology-metadata: exit 0, only warnings (1x 'tumor region' not in uberon;bto). sdrf-tools structure exit 0, check CLEAN exit 0, score 100/100. Manifest schema-check valid; manifest-coverage complete (validation log). convert-openms aborts on 'not available' precursor tolerance, which is a tool limitation and not a spec error."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "file: 6 F4 blank RAW (PureBlank_01/02/04, SampleBlank_01-03) and 24 F2 5cells/20cells collection-test RAW",
+      "message": "These are analysed in Fig. 4A and Suppl. Fig. 3 but are not annotated. Optional fix: add them, for example with characteristics[sample type] = negative control for the blanks, or in a sibling SDRF.",
+      "evidence": "Fig. 4 legend: 'Reagent blank (n = 3 technical replicates), Process blank (n = 3 technical replicates)'. The exclusion is declared in the manifest limitations, and the header identities of all 6 blanks are confirmed as Pure_blank/Sample_blank."
+    },
+    {
+      "severity": "minor",
+      "category": "scope",
+      "location": "file: 314 F1 method-optimisation RAW",
+      "message": "The SDRF covers 163 of about 508 RAW files. A future sibling SDRF could cover the F1 buffer, DDM, decrosslinking and enzyme series.",
+      "evidence": "zip_contents.tsv. Partial scope is declared in the limitations."
+    },
+    {
+      "severity": "minor",
+      "category": "source",
+      "location": "comment[dissected area] rows of the LC gradient comparison series (12 rows)",
+      "message": "The RAW-internal names (2000um2 for 80 SPD, 20000um2 for 120 SPD) conflict with the deposit and paper value of 4000 um2. The value was kept and the conflict disclosed.",
+      "evidence": "Manifest limitations; paper '(4000 um2, 5 um)'."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "comment[sdrf template] columns 23-27",
+      "message": "clinical-metadata is the parent of oncology-metadata, and ms-proteomics is the parent of dia-acquisition. Declaring the parents is redundant but harmless.",
+      "evidence": "templates.yaml: oncology-metadata extends clinical-metadata; dia-acquisition extends ms-proteomics. The validator and structure checks pass."
+    }
+  ]
+}

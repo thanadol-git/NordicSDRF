@@ -1,0 +1,172 @@
+{
+  "accession": "PXD078037",
+  "title": "High-Throughput Spatial Proteomics from Cellular to Subcellular Scales via a Hanging Droplet Workflow",
+  "additionalAttributes": [],
+  "projectDescription": "Formalin-fixed paraffin-embedded (FFPE) samples are essential for clinical research and spatial proteomics (SP). However, a workflow integrating high-throughput capability, ease of handling, time efficiency, and subcellular resolution is still required. To address these challenges, we present a streamlined micro-FFPE proteomics sample preparation protocol for laser-microdissected (LMD) samples. This protocol enables the scalable high-throughput processing of samples in a 96-well format, completing the entire process from tissue lysis to mass spectrometry-ready Evotips in just 2 hours. Our method integrates whole-slide imaging, laser capture microdissection, and ultrasensitive nDIA mass spectrometry. It facilitates enhanced lysis, de-crosslinking, and digestion directly within Teflon-based EVO96 chips by utilizing nano-wells and the hanging droplet concept. This workflow enables to quantify >5,500 protein groups (PGs) from 50,000 µm² (~250 cells) and maintained robust performance down to ~2,500 PGs from 1000 µm2(~5 cells). Individually excised subcellular regions (~60 µm²) yielded ~1,800 PGs, demonstrating reliable micro-scale spatial proteomic profiling approaching near-organelle resolution.",
+  "sampleProcessingProtocol": "Sample preparation by hanging on droplet(on)  To initiate the de-crosslinking process, 12 µL of 25 mM ABC buffer is added to the wells of the EVO 96 chip, which is positioned on a standard 96-well plate with the pillars facing inward. The assembly is then heated in a heating block at 95 °C for 40 minutes. After the heating period, the EVO 96 chips are carefully removed from the 96-well plate and allowed to cool to room temperature for 5 minutes. Subsequently, to initiate the digestion process 2.5 µL of a 10 ng/µL trypsin and Lys-C mix is added. The EVO 96 chips are then placed back on the 96-well plate and incubated at 37 °C for 1 hour. After digestion, the reaction is quenched by adding 1 µL of 10% formic acid (FA) to each well. Subsequently, samples are purified on EVOTIPS (Evosep) following the standard Evosep protocol and stored on EVOTIPS at -4 °C until LC-MS/MS analysis. Alternatively, the samples on the EVO 96 chips are suspended above the 96-well plate and stored at -20 °C until needed.   Sample preparation by On-tip digestion  To initiate the de-crosslinking process, 12 µL of 25 mM ABC buffer is added to the wells of the EVO 96 chip, which is positioned on a standard 96-well plate with the pillars facing inward. The assembly is then heated in a heating block at 95 °C for 40 minutes. After the heating period, the EVO 96 chips are carefully removed from the 96-well plate and allowed to cool to room temperature for 5 minutes. Thereafter, 2.5 µL of a 10 ng/µL trypsin and Lys-C mix are added. Prepare the Evotips following the vendor’s instructions Rinse: Wash dry Evotips with 20 μl of Solvent B (0.1% FA in acetonitrile) and centrifuge at 800 g for 60 seconds. Condition: Soak the Evotips in 100 μl of 1-propanol until they turn pale white Equilibrate: Saturate the conditioned Evotips with 20 μl of Solvent A (0.1% FA in water) and centrifuge at 800 g for 60 seconds.   The sample on EVO 96 chip was transferred to the EVOTIPS by centrifugation at 100 rpm for 20 seconds, Add water to the Evotip box to the level of the C18 resin in the Evotips,.put the evotip box into incubator and the digestion was performed in an incubator incubated at 37 °C for 1 hour. Load: add 50 μl of Solvent A to the Evotips and centrifuge for 60 seconds at 800 g. Wash: Rinse the tips with 20 μl of Solvent A and centrifuge for 60 seconds at 800 g Wet: Add 100 μl of Solvent A to the tips and centrifuge for 10 seconds at 800 g to keep the tips wet. The EVOTIPS were stored at -4 °C until analysis by LC-MS/MS.  LC separation and Mass analysis  LC-MS/MS analysis was performed on an Orbitrap Astral MS using Thermo Tune software (version 1.0.100.40), coupled with an Evosep One system (EvoSep Biosystems) operated via Chronos software (Chronos 4.10.0.0, Chronos plugin 1.0.25.4). Samples were analyzed using the predefined 80SPD method (5.6-minute gradient), on a 5-cm commercial analytical column (Aurora Elite TS, IonOpticks), interfaced online with an EASY-Spray™ source. The Orbitrap Astral MS was operated at a full MS resolution of 240,000 and injection time was restricted to 3 ms, covering a full scan range of 380–980 m/z. The full MS AGC was set to 500%. MS/MS scans.  The isolation window was set to 4 Th and the maximum ion injection time (IT) were restricted to 6 ms. The MS/MS scanning range was set to 380 to 980 m/z, with a normalized collision energy (NCE) of 27%.",
+  "dataProcessingProtocol": "Proteomics raw data analysis  Raw files were analyzed in Spectronaut v19 (Biognosys) with a spectral library-free approach (directDIA +) using the human protein reference database (Uniprot 2024 release, 20,588 sequences) for all samples complemented with common contaminants (246 sequences). Note, as the protocol does not involve reduction and alkylation, database searches were performed with free cysteine sulfhydryls and hence cysteine carbamylation was not set as a fixed modification, whereas methionine oxidation and protein N-termini acetylation were set as variable modifications. Precursor filtering was set to perform based on Q-values, and cross run normalization was checked. Method evaluation mode was enaled for method optimization.   Bioinformatic analysis  Proteomics data analysis was performed using R software (version 4.4.2). Prior to analysis, all contaminant proteins were removed. The data were stringently filtered to retain only proteins with 30% or fewer missing values. Missing values were imputed using half of the minimum value (0.5 × min) for each protein row.  Data visualization was performed using the following R packages: ggplot2 (version 3.5.2) was used to generate volcano plots, density plots, principal component analysis (PCA) plots, boxplots, and bar plots. pheatmap (version 1.0.13) was used for heatmap visualization. eulerr (version 7.0.4) was employed to generate Venn diagrams. ggpubr (version 0.6.3) was used for correlation analysis.  Differential expression analysis was conducted using limma (version 3.64.1). For functional enrichment analysis, Gene Ontology (GO) enrichment analysis and Kyoto Encyclopedia of Genes and Genomes (KEGG) pathway enrichment analysis were performed using clusterProfiler (version 4.16.0), with the human background gene set retrieved from the org.Hs.eg.db annotation database (version 3.21.0). Gene Set Enrichment Analysis (GSEA) was carried out using the fgsea package (version 1.34.2)",
+  "projectTags": [],
+  "keywords": [
+    "From lysis to mass spectrometry in 2 hours",
+    "Streamlined micro-ffpe protocol enables scalable and high-throughput processing of lmdlmd samples"
+  ],
+  "doi": "",
+  "submissionType": "PARTIAL",
+  "license": "Creative Commons Public Domain (CC0)",
+  "submissionDate": "2026-05-06",
+  "publicationDate": "2026-10-10",
+  "submitters": [
+    {
+      "title": "Mr",
+      "firstName": "Hao",
+      "lastName": "Chen",
+      "identifier": "7544379",
+      "affiliation": "University of Copenhagen",
+      "email": "chenhao081120@gmail.com",
+      "country": "Denmark",
+      "orcid": "0009-0003-8612-3895",
+      "name": "Hao Chen",
+      "id": "7544379"
+    }
+  ],
+  "labPIs": [
+    {
+      "title": "Dr",
+      "firstName": "Jesper Velgaard",
+      "lastName": "Olsen",
+      "identifier": "3449108",
+      "affiliation": "Novo Nordisk Foundation Center for Protein Research; University of Copenhagen",
+      "email": "jesper.olsen@sund.ku.dk",
+      "country": "",
+      "orcid": "",
+      "name": "Jesper Velgaard Olsen",
+      "id": "3449108"
+    }
+  ],
+  "instruments": [
+    {
+      "@type": "CvParam",
+      "cvLabel": "MS",
+      "accession": "MS:1003378",
+      "name": "Orbitrap Astral"
+    }
+  ],
+  "softwares": [
+    {
+      "@type": "CvParam",
+      "cvLabel": "MS",
+      "accession": "MS:1001327",
+      "name": "Spectronaut"
+    }
+  ],
+  "experimentTypes": [
+    {
+      "@type": "CvParam",
+      "cvLabel": "PRIDE",
+      "accession": "PRIDE:0000450",
+      "name": "Data-independent acquisition"
+    },
+    {
+      "@type": "CvParam",
+      "cvLabel": "PRIDE",
+      "accession": "PRIDE:0000428",
+      "name": "Bottom-up proteomics"
+    }
+  ],
+  "quantificationMethods": [],
+  "countries": [
+    "Denmark"
+  ],
+  "sampleAttributes": [
+    {
+      "@type": "Tuple",
+      "key": {
+        "cvLabel": "EFO",
+        "accession": "EFO:0000635",
+        "name": "organism part"
+      },
+      "value": [
+        {
+          "cvLabel": "BTO",
+          "accession": "BTO:0000149",
+          "name": "breast"
+        }
+      ]
+    },
+    {
+      "@type": "Tuple",
+      "key": {
+        "cvLabel": "EFO",
+        "accession": "OBI:0100026",
+        "name": "organism"
+      },
+      "value": [
+        {
+          "cvLabel": "NEWT",
+          "accession": "NEWT:9606",
+          "name": "Homo sapiens (Human)"
+        }
+      ]
+    },
+    {
+      "@type": "Tuple",
+      "key": {
+        "cvLabel": "EFO",
+        "accession": "EFO:0000408",
+        "name": "disease"
+      },
+      "value": [
+        {
+          "cvLabel": "DOID",
+          "accession": "DOID:1612",
+          "name": "breast cancer"
+        }
+      ]
+    }
+  ],
+  "organisms": [
+    {
+      "@type": "CvParam",
+      "cvLabel": "NEWT",
+      "accession": "NEWT:9606",
+      "name": "Homo sapiens (human)"
+    }
+  ],
+  "organismParts": [
+    {
+      "@type": "CvParam",
+      "cvLabel": "BTO",
+      "accession": "BTO:0000149",
+      "name": "Breast"
+    }
+  ],
+  "diseases": [
+    {
+      "@type": "CvParam",
+      "cvLabel": "DOID",
+      "accession": "DOID:1612",
+      "name": "Breast cancer"
+    }
+  ],
+  "references": [
+    {
+      "pubmedID": 0,
+      "doi": "10.1038/S41467-026-78415-X"
+    }
+  ],
+  "identifiedPTMStrings": [
+    {
+      "@type": "CvParam",
+      "cvLabel": "MOD",
+      "accession": "MOD:00425",
+      "name": "monohydroxylated residue"
+    },
+    {
+      "@type": "CvParam",
+      "cvLabel": "MOD",
+      "accession": "MOD:00394",
+      "name": "acetylated residue"
+    }
+  ],
+  "totalFileDownloads": 0
+}

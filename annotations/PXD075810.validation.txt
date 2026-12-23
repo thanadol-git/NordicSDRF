@@ -1,0 +1,153 @@
+
+===== fix round (2026-12-23T09:04:52Z) — nordic5_20261223_0915 deep-fix: factor mirroring, DIA-NN mods/tolerances, DIA windows =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD075810.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition -t clinical-metadata
+WARNING: Term: IFN-alpha 0.684 ng/mL 24 h in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: IFN-gamma 100 ng/mL 24 h in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: TNF-alpha 5 ng/mL last 6 h in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+ERROR: Invalid value 'NT=Data-independent acquisition;AC=PRIDE:0000450' - must be one of the allowed values
+There were validation errors.
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD075810.sdrf.tsv
+1 structural problem(s):
+  characteristics-uses-nt-ac [characteristics[compound]]: 1 value(s) written as an NT=/AC= pair ('NT=doxycycline;AC=CHEBI:50845'); a sample property is the bare label, or the accession alone where the column is an accession
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD075810.sdrf.tsv
+Hallucination Report: annotations/PXD075810.sdrf.tsv
+  Terms checked:     21
+  Verified:          21
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD075810.sdrf.tsv --record annotations/evidence/PXD075810/pride.json --accession PXD075810
+PXD075810: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record's digest names Trypsin but not Lys-C; a Lys-C pre-digest is often left out of the record, so cite the paper or the search output
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD075810.evidence.json
+annotations/PXD075810.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD075810.sdrf.tsv annotations/PXD075810.evidence.json
+Manifest covers every column with a value (36 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD075810.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "No sample number identifier" occurred 112 times.
+      1 SUCCESS (WARNINGS=1): PXD075810.sdrf.tsv
+      1 PROCESSING: PXD075810.sdrf.tsv
+      1 Files per condition: dict_values([8, 8, 8, 8, 8, 8, 8])
+      1 Factor columns: ['factor value[treatment]', 'factor value[compound]', 'factor value[cell line]']
+      1 Conditions (7): dict_keys(['none|not applicable|A549', 'IFN-alpha 0.684 ng/mL 24 h|not applicable|A549', 'IFN-gamma 100 ng/mL 24 h|not applicable|A549', 'none|not applicable|HeLa', 'none|NT=doxycycline;AC=CHEBI:50845|HeLa', 'IFN-alpha 0.684 ng/mL 24 h|NT=doxycycline;AC=CHEBI:50845|HeLa', 'TNF-alpha 5 ng/mL last 6 h|NT=doxycycline;AC=CHEBI:50845|HeLa'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[cellosaurus accession]', 'characteristics[material type]', 'characteristics[genotype]', 'characteristics[biological replicate]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]', 'characteristics[individual]', 'characteristics[dose]', 'characteristics[exposure duration]']
+exit code: 0
+
+
+===== fix round (2026-12-23T12:05:26Z) — round 2: plain DIA label, bare compound label =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD075810.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition -t clinical-metadata
+WARNING: Term: IFN-alpha 0.684 ng/mL 24 h in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: IFN-gamma 100 ng/mL 24 h in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: TNF-alpha 5 ng/mL last 6 h in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD075810.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD075810.sdrf.tsv
+Hallucination Report: annotations/PXD075810.sdrf.tsv
+  Terms checked:     18
+  Verified:          18
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD075810.sdrf.tsv --record annotations/evidence/PXD075810/pride.json --accession PXD075810
+PXD075810: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record's digest names Trypsin but not Lys-C; a Lys-C pre-digest is often left out of the record, so cite the paper or the search output
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD075810.evidence.json
+annotations/PXD075810.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD075810.sdrf.tsv annotations/PXD075810.evidence.json
+Manifest covers every column with a value (36 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD075810.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "No sample number identifier" occurred 112 times.
+      1 SUCCESS (WARNINGS=1): PXD075810.sdrf.tsv
+      1 PROCESSING: PXD075810.sdrf.tsv
+      1 Files per condition: dict_values([8, 8, 8, 8, 8, 8, 8])
+      1 Factor columns: ['factor value[treatment]', 'factor value[compound]', 'factor value[cell line]']
+      1 Conditions (7): dict_keys(['none|not applicable|A549', 'IFN-alpha 0.684 ng/mL 24 h|not applicable|A549', 'IFN-gamma 100 ng/mL 24 h|not applicable|A549', 'none|not applicable|HeLa', 'none|doxycycline|HeLa', 'IFN-alpha 0.684 ng/mL 24 h|doxycycline|HeLa', 'TNF-alpha 5 ng/mL last 6 h|doxycycline|HeLa'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[cellosaurus accession]', 'characteristics[material type]', 'characteristics[genotype]', 'characteristics[biological replicate]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]', 'characteristics[individual]', 'characteristics[dose]', 'characteristics[exposure duration]']
+exit code: 0
+
+
+===== fix round (2026-12-23T12:34:57Z) — round 3: reviewer scope fix (siblings), untreated label =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD075810.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition -t clinical-metadata
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: IFN-alpha 0.684 ng/mL 24 h in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: IFN-gamma 100 ng/mL 24 h in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: TNF-alpha 5 ng/mL last 6 h in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD075810.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD075810.sdrf.tsv
+Hallucination Report: annotations/PXD075810.sdrf.tsv
+  Terms checked:     18
+  Verified:          18
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD075810.sdrf.tsv --record annotations/evidence/PXD075810/pride.json --accession PXD075810
+PXD075810: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record's digest names Trypsin but not Lys-C; a Lys-C pre-digest is often left out of the record, so cite the paper or the search output
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD075810.evidence.json
+annotations/PXD075810.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD075810.sdrf.tsv annotations/PXD075810.evidence.json
+Manifest covers every column with a value (36 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD075810.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "No sample number identifier" occurred 112 times.
+      1 SUCCESS (WARNINGS=1): PXD075810.sdrf.tsv
+      1 PROCESSING: PXD075810.sdrf.tsv
+      1 Files per condition: dict_values([8, 8, 8, 8, 8, 8, 8])
+      1 Factor columns: ['factor value[treatment]', 'factor value[compound]', 'factor value[cell line]']
+      1 Conditions (7): dict_keys(['untreated|not applicable|A549', 'IFN-alpha 0.684 ng/mL 24 h|not applicable|A549', 'IFN-gamma 100 ng/mL 24 h|not applicable|A549', 'untreated|not applicable|HeLa', 'untreated|doxycycline|HeLa', 'IFN-alpha 0.684 ng/mL 24 h|doxycycline|HeLa', 'TNF-alpha 5 ng/mL last 6 h|doxycycline|HeLa'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[cellosaurus accession]', 'characteristics[material type]', 'characteristics[genotype]', 'characteristics[biological replicate]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]', 'characteristics[individual]', 'characteristics[dose]', 'characteristics[exposure duration]']
+exit code: 0
+
