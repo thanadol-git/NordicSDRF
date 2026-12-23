@@ -1,0 +1,54 @@
+
+===== fix round (2026-12-23T07:28:32Z) — nordic5_20261222_2204 deep-fix: split from PXD064627.sdrf.tsv =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD064627-neutrophil.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t dia-acquisition
+WARNING: Value '0.1 %' does not match required pattern
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD064627-neutrophil.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD064627-neutrophil.sdrf.tsv
+Hallucination Report: annotations/PXD064627-neutrophil.sdrf.tsv
+  Terms checked:     12
+  Verified:          12
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD064627-neutrophil.sdrf.tsv --record annotations/evidence/PXD064627/pride.json --accession PXD064627
+PXD064627: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD064627-neutrophil.evidence.json
+annotations/PXD064627-neutrophil.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD064627-neutrophil.sdrf.tsv annotations/PXD064627-neutrophil.evidence.json
+Manifest covers every column with a value (28 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD064627-neutrophil.sdrf.tsv -t2 (in a temp dir)
+      2 Traceback (most recent call last):
+      1 ValueError: Error: Cannot read precursor mass tolerance: not available
+      1 ValueError: Cannot read precursor mass tolerance: not available
+      1 The above exception was the direct cause of the following exception:
+      1     sys.exit(main())
+      1     self._process_tolerances(row, f2c, raw)
+      1     rv = self.invoke(ctx)
+      1     return self.main(*args, **kwargs)
+      1     return _process_result(sub_ctx.command.invoke(sub_ctx))
+      1     return f(get_current_context(), *args, **kwargs)
+      1     return ctx.invoke(self.callback, **ctx.params)
+      1     return callback(*args, **kwargs)
+      1     raise ValueError(msg) from ex
+      1     raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+      1 PROCESSING: PXD064627-neutrophil.sdrf.tsv
+exit code: 1
+

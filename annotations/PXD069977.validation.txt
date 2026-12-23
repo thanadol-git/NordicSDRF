@@ -1,0 +1,150 @@
+
+===== fix round (2026-12-22T21:30:01Z) — batch4: genotype factor mirroring, strain DSM2542, technical replicates per paper, HCD/NCE from RAW, v2.0.0 =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD069977.sdrf.tsv -t ms-proteomics -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD069977.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD069977.sdrf.tsv
+Hallucination Report: annotations/PXD069977.sdrf.tsv
+  Terms checked:     11
+  Verified:          9
+  Hallucinated:      2
+  Label mismatches:  0
+  Wrong ontology:    1
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93]: 'Met-loss' in comment[modification parameters]__4
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93]: 'Met-loss+Acetyl' in comment[modification parameters]__5
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD069977.sdrf.tsv --record annotations/evidence/PXD069977/pride.json --accession PXD069977
+PXD069977: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD069977.evidence.json
+annotations/PXD069977.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD069977.sdrf.tsv annotations/PXD069977.evidence.json
+Manifest covers every column with a value (21 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD069977.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 93 times.
+      1 WARNING: "No sample number identifier" occurred 186 times.
+      1 SUCCESS (WARNINGS=2): PXD069977.sdrf.tsv
+      1 PROCESSING: PXD069977.sdrf.tsv
+      1 Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+      1 Factor columns: ['factor value[sampling time]', 'factor value[genotype]']
+      1 Conditions (31): dict_keys(['6 hour|wild type', '7 hour|wild type', '8 hour|wild type', '9 hour|wild type', '10 hour|wild type', '13 hour|wild type', '8 hour|Δspo0A', '9 hour|Δspo0A', '10 hour|Δspo0A', '11 hour|Δspo0A', '12 hour|Δspo0A', '14 hour|Δspo0A', '9 hour|Δspo0B', '10 hour|Δspo0B', '11 hour|Δspo0B', '12 hour|Δspo0B', '13 hour|Δspo0B', '14 hour|Δspo0B', '24 hour|Δspo0B', '5 hour|Δspo0F', '6 hour|Δspo0F', '7 hour|Δspo0F', '8 hour|Δspo0F', '10 hour|Δspo0F', '6 hour|ΔsigF', '7 hour|ΔsigF', '8 hour|ΔsigF', '9 hour|ΔsigF', '10 hour|ΔsigF', '12 hour|ΔsigF', '13 hour|ΔsigF'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]']
+exit code: 0
+
+
+===== fix round (2026-12-23T07:12:12Z) — batch4 r2: HCD accession MS:1000422 =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD069977.sdrf.tsv -t ms-proteomics -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD069977.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD069977.sdrf.tsv
+Hallucination Report: annotations/PXD069977.sdrf.tsv
+  Terms checked:     11
+  Verified:          9
+  Hallucinated:      2
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93]: 'Met-loss' in comment[modification parameters]__4
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93]: 'Met-loss+Acetyl' in comment[modification parameters]__5
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD069977.sdrf.tsv --record annotations/evidence/PXD069977/pride.json --accession PXD069977
+PXD069977: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD069977.evidence.json
+annotations/PXD069977.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD069977.sdrf.tsv annotations/PXD069977.evidence.json
+Manifest covers every column with a value (21 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD069977.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 93 times.
+      1 WARNING: "No sample number identifier" occurred 186 times.
+      1 SUCCESS (WARNINGS=2): PXD069977.sdrf.tsv
+      1 PROCESSING: PXD069977.sdrf.tsv
+      1 Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+      1 Factor columns: ['factor value[sampling time]', 'factor value[genotype]']
+      1 Conditions (31): dict_keys(['6 hour|wild type', '7 hour|wild type', '8 hour|wild type', '9 hour|wild type', '10 hour|wild type', '13 hour|wild type', '8 hour|Δspo0A', '9 hour|Δspo0A', '10 hour|Δspo0A', '11 hour|Δspo0A', '12 hour|Δspo0A', '14 hour|Δspo0A', '9 hour|Δspo0B', '10 hour|Δspo0B', '11 hour|Δspo0B', '12 hour|Δspo0B', '13 hour|Δspo0B', '14 hour|Δspo0B', '24 hour|Δspo0B', '5 hour|Δspo0F', '6 hour|Δspo0F', '7 hour|Δspo0F', '8 hour|Δspo0F', '10 hour|Δspo0F', '6 hour|ΔsigF', '7 hour|ΔsigF', '8 hour|ΔsigF', '9 hour|ΔsigF', '10 hour|ΔsigF', '12 hour|ΔsigF', '13 hour|ΔsigF'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]']
+exit code: 0
+
+
+===== fix round (2026-12-23T07:38:19Z) — batch4 r3 (review fix): flask = biological replicate 1..3, one source per flask x time, tech rep 1, strain 'DSM 2542' =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD069977.sdrf.tsv -t ms-proteomics -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD069977.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD069977.sdrf.tsv
+Hallucination Report: annotations/PXD069977.sdrf.tsv
+  Terms checked:     11
+  Verified:          9
+  Hallucinated:      2
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93]: 'Met-loss' in comment[modification parameters]__4
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93]: 'Met-loss+Acetyl' in comment[modification parameters]__5
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD069977.sdrf.tsv --record annotations/evidence/PXD069977/pride.json --accession PXD069977
+PXD069977: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD069977.evidence.json
+annotations/PXD069977.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD069977.sdrf.tsv annotations/PXD069977.evidence.json
+Manifest covers every column with a value (21 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD069977.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 93 times.
+      1 WARNING: "No sample number identifier" occurred 186 times.
+      1 SUCCESS (WARNINGS=2): PXD069977.sdrf.tsv
+      1 PROCESSING: PXD069977.sdrf.tsv
+      1 Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+      1 Factor columns: ['factor value[sampling time]', 'factor value[genotype]']
+      1 Conditions (31): dict_keys(['6 hour|wild type', '7 hour|wild type', '8 hour|wild type', '9 hour|wild type', '10 hour|wild type', '13 hour|wild type', '8 hour|Δspo0A', '9 hour|Δspo0A', '10 hour|Δspo0A', '11 hour|Δspo0A', '12 hour|Δspo0A', '14 hour|Δspo0A', '9 hour|Δspo0B', '10 hour|Δspo0B', '11 hour|Δspo0B', '12 hour|Δspo0B', '13 hour|Δspo0B', '14 hour|Δspo0B', '24 hour|Δspo0B', '5 hour|Δspo0F', '6 hour|Δspo0F', '7 hour|Δspo0F', '8 hour|Δspo0F', '10 hour|Δspo0F', '6 hour|ΔsigF', '7 hour|ΔsigF', '8 hour|ΔsigF', '9 hour|ΔsigF', '10 hour|ΔsigF', '12 hour|ΔsigF', '13 hour|ΔsigF'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]']
+exit code: 0
+

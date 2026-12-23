@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD069977.sdrf.tsv",
+  "artifact_sha256": "e8b61eb5ab180b4d3b8b5f49572121cf05dbd3f929d8b3c7d87d12d16b0ecf7a",
+  "verdict": "PASS",
+  "summary": "Independent review of 93-run label-free DDA time course (5 P. thermoglucosidasius genotypes x 5-7 sampling times x 3 flasks) found no blocker or important issues; three minor suggestions only.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh sub-agent dispatched with only the reviewer brief; no producer transcript or reasoning read; evidence limited to annotations/evidence/PXD069977/ and the manifest"
+  },
+  "evidence_manifest": "annotations/PXD069977.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "37 columns, 93 rows, unique assay names and data files; templates ms-proteomics v1.1.0 + clinical-metadata v1.0.0 declared (clinical-metadata defines characteristics[genotype] and sampling time and states 'Applicable to any organism'); no bacterial organism template exists; DDA only so dia-acquisition not needed; collision energy '40 NCE' matches TERMS pattern; reserved words used correctly."},
+    "ontology_integrity": {"status": "pass", "evidence": "OLS4 live lookups: UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation, UNIMOD:1 Acetyl, UNIMOD:765 Met-loss, UNIMOD:766 Met-loss+Acetyl, MS:1003028 Orbitrap Exploris 480, MS:1001251 Trypsin, MS:1001309 Lys-C, MS:1000422 beam-type CID (synonym HCD), PRIDE:0000627 Data-dependent acquisition all resolve, labels match, none obsolete; NCBITaxon:1426 Parageobacillus thermoglucosidasius exact. sdrf-tools check 'hallucinated' flags for Met-loss/Met-loss+Acetyl are false positives."},
+    "source_evidence": {"status": "pass", "evidence": "Genotypes, DSM2542 strain, flask design and pellet sampling checked in manuscript.txt (sections 4.1, 4.3, 4.7); instrument, DDA, Trypsin+LysC, 10 ppm / 0.02 Da in pride.json protocols; HCD NCE 40 in Prot146_1 embedded ddMSnScan method (raw_headers.txt); modifications in mzTab MTD fixed_mod/variable_mod lines; label free from mzTab quantification method."},
+    "file_mapping": {"status": "pass", "evidence": "files.json lists 93 Prot146_N.raw; SDRF data files are exactly that set, each once, assay name = stem. Recomputed Fk -> Prot146_k mapping from Experimental_design.tsv (forward-filled strain/time): 0/93 mismatches in genotype, sampling time, replicate (characteristics and factor values). mzTab ms_run[k]=Prot146_k.raw; abundance cross-check places 91/93 in the expected strain x time triplet."},
+    "design_consistency": {"status": "pass", "evidence": "31 genotype x time conditions x 3 = 93 (WT 6, d-spo0A 6, d-spo0B 7, d-spo0F 5, d-sigF 7 time points) matching design file and convert-openms output. Factors genotype and sampling time mirrored by characteristics. Each flask x time point is a separately sampled, lysed and digested sample, so distinct source names with biological replicate 1..3 and technical replicate 1 follow the spec definition (technical replicate = repeated measurement of same sample); authors' 'technical replicates'/shared pre-culture documented in manifest limitations. No fractions."},
+    "omission_safety": {"status": "pass", "evidence": "No value asserts more than sources: organism species-level, strain from paper, developmental stage left not available (per-time phase assignment only in figure), protein N-term positions for Met-loss mods are their UNIMOD definition. Sample material (cell pellet) encoded as material type cell. No enrichment/fractionation omitted. Optional reduction/alkylation reagents absent (minor)."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t clinical-metadata: 'Everything seems to be fine', exit 0 (also passes with ms-proteomics alone); sdrf-tools structure exit 0; sdrf-tools score 100/100; sdrf-tools check exit 1 solely for UNIMOD:765/766 which OLS confirms exist with exact labels (tool false positive)."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "design", "location": "characteristics[biological replicate], all rows", "message": "The three flasks per strain share one pre-culture (authors: 'one biological replicate per strain'); consider recording this, e.g. a comment column or sample description, so downstream users do not read 1..3 as independent pre-cultures.", "evidence": "manuscript.txt line 106; documented in manifest limitations but not in the SDRF."},
+    {"severity": "minor", "category": "omission", "location": "comment[reduction reagent] / comment[alkylation reagent]", "message": "Optional TCEP and 2-chloroacetamide reagent columns could be added.", "evidence": "pride.json sampleProcessingProtocol: 5 mM TCEP, 10 mM CAA."},
+    {"severity": "minor", "category": "template", "location": "comment[sdrf template] NT=clinical-metadata", "message": "clinical-metadata is declared only to host characteristics[genotype] for a bacterial culture; acceptable per template text but semantically loose; validation also passes without it.", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics alone exit 0."}
+  ]
+}

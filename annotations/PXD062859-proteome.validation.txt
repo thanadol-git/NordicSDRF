@@ -1,0 +1,52 @@
+
+===== fix round (2026-12-23T08:01:15Z) — split per review: proteome =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD062859-proteome.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t clinical-metadata
+WARNING: Term: untreated in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: T47D in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: FGFR2 knockout in column 'characteristics[genetic modification]', is not found in the given ontology list efo
+WARNING: Term: wild type in column 'characteristics[genetic modification]', is not found in the given ontology list efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD062859-proteome.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD062859-proteome.sdrf.tsv
+Hallucination Report: annotations/PXD062859-proteome.sdrf.tsv
+  Terms checked:     15
+  Verified:          15
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD062859-proteome.sdrf.tsv --record annotations/evidence/PXD062859/pride.json --accession PXD062859
+PXD062859: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Q Exactive HF', the annotation says 'Orbitrap Exploris 480'  [Q Exactive HF]
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD062859-proteome.evidence.json
+annotations/PXD062859-proteome.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD062859-proteome.sdrf.tsv annotations/PXD062859-proteome.evidence.json
+Manifest covers every column with a value (34 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD062859-proteome.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 60 times.
+      1 WARNING: "No sample number identifier" occurred 120 times.
+      1 SUCCESS (WARNINGS=2): PXD062859-proteome.sdrf.tsv
+      1 PROCESSING: PXD062859-proteome.sdrf.tsv
+      1 Files per condition: dict_values([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+      1 Factor columns: ['factor value[exposure duration]', 'factor value[genetic modification]', 'factor value[treatment]']
+      1 Conditions (20): dict_keys(['40 minute|FGFR2 knockout|fibroblast growth factor 10', '72 hour|FGFR2 knockout|fibroblast growth factor 10', '40 minute|FGFR2 knockout|fibroblast growth factor 1', '72 hour|FGFR2 knockout|fibroblast growth factor 1', '40 minute|FGFR2 knockout|fibroblast growth factor 3', '72 hour|FGFR2 knockout|fibroblast growth factor 3', '40 minute|FGFR2 knockout|fibroblast growth factor 7', '72 hour|FGFR2 knockout|fibroblast growth factor 7', '40 minute|FGFR2 knockout|untreated', '72 hour|FGFR2 knockout|untreated', '40 minute|wild type|fibroblast growth factor 10', '72 hour|wild type|fibroblast growth factor 10', '40 minute|wild type|fibroblast growth factor 1', '72 hour|wild type|fibroblast growth factor 1', '40 minute|wild type|fibroblast growth factor 3', '72 hour|wild type|fibroblast growth factor 3', '40 minute|wild type|fibroblast growth factor 7', '72 hour|wild type|fibroblast growth factor 7', '40 minute|wild type|untreated', '72 hour|wild type|untreated'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[dose]', 'characteristics[culture medium]', 'characteristics[sampling site]']
+exit code: 0
+

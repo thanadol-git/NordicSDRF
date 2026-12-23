@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD064353.sdrf.tsv",
+  "artifact_sha256": "53c796fcd23515201a97282b3b7982225c48a308acccfee63a31975d3a72f9b3",
+  "verdict": "PASS",
+  "summary": "Independent fresh-context review of the 36-row PXD064353 SDRF (18 men x pre/post 10-week resistance training, label-free diaPASEF on timsTOF SCP) found no blocking or important issues; the unresolvable per-subject placebo/fexofenadine arm is correctly left 'not available' and documented.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent without producer transcript; used only the SDRF, manifest, validation log, spec and local evidence under annotations/evidence/PXD064353/"
+  },
+  "evidence_manifest": "annotations/PXD064353.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "43 columns, uniform row width (43) across 36 rows; templates ms-proteomics/human/dia-acquisition v1.1.0 declared and match content (human tissue, label-free DIA); sdrf version v2.0.0; sampling time/treatment columns come from sample-metadata, inherited by ms-proteomics; reserved words used correctly; no duplicate rows."},
+    "ontology_integrity": {"status": "pass", "evidence": "OLS4 resolved non-obsolete: MS:1003231 timsTOF SCP, MS:1001309 Lys-C, MS:1001251 Trypsin, MS:1000133 collision-induced dissociation, PRIDE:0000608 Dithiothreitol (DTT), PRIDE:0000600 Chloroacetamide (ClAA), PRIDE:0000450 Data-independent acquisition, UBERON:0001134 skeletal muscle tissue; UNIMOD:4 Carbamidomethyl on C; sdrf-tools check CLEAN (10/10 verified)."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE record (title/accession PXD064353 verified): timsTOF SCP, DIA-PASEF, 100-1700 m/z full scan, 400-1000 DIA range with 25 Da windows, LysC+trypsin, CAA+DTT, label-free, 18 men; registry NCT06152497: healthy volunteers, male, 18-45 y; sample_to_file.csv gives subject/timepoint per run."},
+    "file_mapping": {"status": "pass", "evidence": "All 36 comment[data file] values equal the 36 .d.rar archives in files.json (set equality, no duplicates); each maps via sample_to_file.csv to the correct sample_id, subject and timepoint; assay name = run stem; non-raw files (pg_matrix, sample_to_file.csv) correctly excluded."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed from sample_to_file.csv: 18 subjects (1,2,4-8,10-20) x pre/post = 36 biopsies, 0 mismatches in source name, individual, biological replicate (subject rank, shared across a subject's paired biopsies), sampling time and factor value; pre/post biopsies are distinct samples with distinct source names; one run per sample, technical replicate 1, fraction 1."},
+    "omission_safety": {"status": "pass", "evidence": "Age and ancestry left 'not available' rather than inferred from the 18-45 y cohort range; treatment arm (placebo vs fexofenadine, 9/9) not deposited per subject (sample_to_file.csv has no arm column, paper full text not open, registry has no allocation) so 'not available' is correct and documented; no unsupported variable modifications or tolerances added."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t dia-acquisition: 'Everything seems to be fine' exit 0; sdrf-tools structure OK exit 0; sdrf-tools check CLEAN exit 0; sdrf-tools score 100/100 exit 0."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "design", "location": "characteristics[treatment] all rows", "message": "The study's second comparison (placebo vs 180 mg fexofenadine, n=9 each) cannot be encoded because per-subject allocation is not deposited.", "evidence": "PRIDE description and registry arms; sample_to_file.csv lacks an arm column. If the J Physiol supplementary or authors supply allocation, add characteristics[treatment] and factor value[treatment]."},
+    {"severity": "minor", "category": "specificity", "location": "comment[proteomics data acquisition method]", "message": "Generic 'Data-independent acquisition' used instead of the more specific diaPASEF (PRIDE:0000650) because the installed dia-acquisition validator only accepts the bare label.", "evidence": "PRIDE experimentTypes lists diaPASEF; validation log shows rejection of NT=diaPASEF;AC=PRIDE:0000650."},
+    {"severity": "minor", "category": "spec", "location": "comment[time point], comment[sample id]", "message": "Custom comment columns not in TERMS.tsv; comment[time point] duplicates sampling time in free text.", "evidence": "TERMS.tsv has no 'time point' or 'sample id' term; harmless and traceable to sample_to_file.csv."}
+  ]
+}

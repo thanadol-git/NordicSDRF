@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD062859-phospho.sdrf.tsv",
+  "artifact_sha256": "8fa564f7b9ed7401a550a70d19b9c6d167ae412a2c6e3606e73103171f89b022",
+  "verdict": "PASS",
+  "summary": "Independent review of the 120-run phosphoproteome split of PXD062859 found no blocking or important issues; three minor findings recorded.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent reviewer without producer transcript; used only the SDRF, manifest, local evidence for PXD062859, spec templates and live OLS"
+  },
+  "evidence_manifest": "annotations/PXD062859-phospho.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t clinical-metadata exit 0, warnings only (free-text treatment/genetic modification/cell line not in ontology lists). sdrf-tools structure OK. Templates declared match the columns present (cell-lines needs cellosaurus columns; clinical-metadata hosts dose/exposure duration/genetic modification); 50 columns, 120 rows, no duplicate assay names or data files."},
+    "ontology_integrity": {"status": "pass", "evidence": "OLS4 resolved non-obsolete: MS:1003028, MS:1001251, MS:1001309, MS:1000422, PRIDE:0000627, PRIDE:0000608, PRIDE:0000600, CHMO:0002305, UNIMOD:4/35/1/28/21, EFO:0010806, UBERON:0000310, UBERON:0000175, CL:0000066, NCIT:C178973, MONDO:0006256 (invasive breast carcinoma), MS:1002038. sdrf-tools check 'hallucinated' flags for CHMO:0002305 and Gln->pyro-Glu (UNIMOD:28) are false positives: both resolve with exact labels in OLS."},
+    "source_evidence": {"status": "pass", "evidence": "Methods (manuscript.txt) confirm T47D/ATCC HTB-133, RPMI 1640, CRISPR FGFR2 KO, FGF7 100 ng/mL for 40 min or 72 h, DTT/CAA, Lys-C+trypsin, TiO2 enrichment with two NH3 elutions, NCE 28, 7 ppm/20 ppm, MaxQuant variable mods incl. Gln->pyro-Glu and Phospho STY. raw_headers.tsv shows Orbitrap Exploris 480 for all 120 STY files (overrides PRIDE Q Exactive HF; paper also cites Exploris 480 elsewhere). summary.txt Experiment/Fraction columns match every row's genotype, ligand tag, time, replicate and fraction. Donor facts (54Y female, ductal carcinoma, pleural effusion) from BTO:0001248."},
+    "file_mapping": {"status": "pass", "evidence": "files.json (accession PXD062859) lists 180 RAW: 120 *_STY_* all present exactly once here, 60 *_PRO_* in the sibling proteome SDRF; assay name == data file stem for all 120 rows; no non-raw files referenced."},
+    "design_consistency": {"status": "pass", "evidence": "60 source names = 2 genotypes x 5 treatments x 2 times x 3 replicates, each with 2 fraction rows (fraction id = file suffix _01/_02, confirmed by MaxQuant Fraction column). Factors genetic modification, treatment, exposure duration each match their characteristics column on every row. Sibling PXD062859-proteome shares all 60 source names with identical characteristics except enrichment process (expected). Date/time-point confounding is disclosed in the manifest."},
+    "omission_safety": {"status": "pass", "evidence": "Inferred values are disclosed in manifest limitations: F1/F3/F10 = FGF1/FGF3/FGF10 (consistent with FGFR2b ligand panel; F7 = FGF7 stated in paper), dose 'not available' for non-FGF7 ligands rather than assuming 100 ng/mL, source pairing with proteome by replicate index. No unsupported per-sample demographics; cell-line donor values are cell-line-level facts."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (4 templates) exit 0; sdrf-tools structure exit 0; sdrf-tools check exit 1 with only 2 verified false positives; sdrf-tools score 98/100; sdrf-tools schema-check on manifest valid."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "ontology", "location": "characteristics[cell line] rows 1-120", "message": "Value 'T47D' is the author spelling; the repository convention and Cellosaurus name is 'T-47D' (already in characteristics[cellosaurus name]).", "evidence": "Validator warning: 'T47D' not found in clo;bto;efo. Other repo SDRFs use Cellosaurus names (MCF-7, HCT 116)."},
+    {"severity": "minor", "category": "source_evidence", "location": "characteristics[treatment] / factor value[treatment] rows with F1/F3/F10", "message": "FGF1/FGF3/FGF10 identity is inferred from file tags; paper names only FGF7. Disclosed in manifest; consider citing the lab's earlier FGFR2 ligand study if one confirms it.", "evidence": "manuscript.txt mentions only FGF7 (F7); RAW and MaxQuant tags F1/F3/F10."},
+    {"severity": "minor", "category": "ontology", "location": "characteristics[disease] rows 1-120", "message": "'invasive breast carcinoma' (MONDO:0006256) is correct but broader than the ductal carcinoma described for T-47D; a more specific term could be used once Cellosaurus is reachable.", "evidence": "BTO:0001248: 'Tumor: carcinoma, ductal'; PRIDE disease 'Breast cancer'."}
+  ]
+}
