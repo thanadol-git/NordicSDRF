@@ -1,0 +1,104 @@
+
+===== fix round (2026-12-23T13:15:50Z) — initial build: human cortex DIA-PASEF split =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD072589-diahs-cortex.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD072589-diahs-cortex.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD072589-diahs-cortex.sdrf.tsv
+Hallucination Report: annotations/PXD072589-diahs-cortex.sdrf.tsv
+  Terms checked:     12
+  Verified:          11
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]: 'Met-loss' in comment[modification parameters]__3
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD072589-diahs-cortex.sdrf.tsv --record annotations/evidence/PXD072589/pride.json --accession PXD072589
+PXD072589: 3 value(s) disagree with the deposit record:
+
+  BLOCKER  run_names_name_another_organ (characteristics[organism part]): 20 of 20 run names name brain, but every row says 'cerebral cortex'  [Human_Cortex_Cytosolic_1_4527.d]
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000314', 'name': 'TMT'}]
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'timsTOF Pro'  [Orbitrap Exploris 480]
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD072589-diahs-cortex.evidence.json
+annotations/PXD072589-diahs-cortex.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD072589-diahs-cortex.sdrf.tsv annotations/PXD072589-diahs-cortex.evidence.json
+Manifest covers every column with a value (25 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD072589-diahs-cortex.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "No sample number identifier" occurred 40 times.
+      1 SUCCESS (WARNINGS=1): PXD072589-diahs-cortex.sdrf.tsv
+      1 PROCESSING: PXD072589-diahs-cortex.sdrf.tsv
+      1 Files per condition: dict_values([4, 4, 4, 4, 4])
+      1 Factor columns: ['factor value[subcellular fraction]']
+      1 Conditions (5): dict_keys(['S22,000 supernatant (cytosolic fraction)', 'homogenate (total, before differential centrifugation)', 'P12,000 pellet (12000 x g)', 'P22,000 pellet (22000 x g)', 'P5,000 pellet (5000 x g)'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+exit code: 0
+
+
+===== fix round (2026-12-23T13:19:00Z) — manifest: reconcile false positives recorded =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD072589-diahs-cortex.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD072589-diahs-cortex.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD072589-diahs-cortex.sdrf.tsv
+Hallucination Report: annotations/PXD072589-diahs-cortex.sdrf.tsv
+  Terms checked:     12
+  Verified:          11
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]: 'Met-loss' in comment[modification parameters]__3
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD072589-diahs-cortex.sdrf.tsv --record annotations/evidence/PXD072589/pride.json --accession PXD072589
+PXD072589: 3 value(s) disagree with the deposit record:
+
+  BLOCKER  run_names_name_another_organ (characteristics[organism part]): 20 of 20 run names name brain, but every row says 'cerebral cortex'  [Human_Cortex_Cytosolic_1_4527.d]
+  BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000314', 'name': 'TMT'}]
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'timsTOF Pro'  [Orbitrap Exploris 480]
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD072589-diahs-cortex.evidence.json
+annotations/PXD072589-diahs-cortex.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD072589-diahs-cortex.sdrf.tsv annotations/PXD072589-diahs-cortex.evidence.json
+Manifest covers every column with a value (25 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD072589-diahs-cortex.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "No sample number identifier" occurred 40 times.
+      1 SUCCESS (WARNINGS=1): PXD072589-diahs-cortex.sdrf.tsv
+      1 PROCESSING: PXD072589-diahs-cortex.sdrf.tsv
+      1 Files per condition: dict_values([4, 4, 4, 4, 4])
+      1 Factor columns: ['factor value[subcellular fraction]']
+      1 Conditions (5): dict_keys(['S22,000 supernatant (cytosolic fraction)', 'homogenate (total, before differential centrifugation)', 'P12,000 pellet (12000 x g)', 'P22,000 pellet (22000 x g)', 'P5,000 pellet (5000 x g)'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+exit code: 0
+

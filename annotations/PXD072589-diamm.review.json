@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD072589-diamm.sdrf.tsv",
+  "artifact_sha256": "c40b8e4afab76dc03b70b5390347bacbb2829bbac7ce7d41764d27d3c457d923",
+  "verdict": "PASS",
+  "summary": "Independent review of the 56-run mouse DIA split of PXD072589 found no blocking or important issues; three minor findings.",
+  "reviewer_context": {"independent": true, "context": "fresh reviewer subagent without producer transcript; read only the SDRF, manifest, spec and annotations/evidence/PXD072589"},
+  "evidence_manifest": "annotations/PXD072589-diamm.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates -t dia-acquisition exit 0 (only warning: C57BL/6J not in ncbitaxon, expected for a strain); sdrf-tools structure OK; 56 rows x 44 columns, templates declared match the content (label-free DIA, vertebrate tissue)."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check verified 16/17 terms; the single flag is Met-loss, which sdrf-tools ols --ontology unimod resolves as UNIMOD:765 Met-loss (tool false positive). Instruments MS:1003028 Orbitrap Exploris 480 and MS:1003005 timsTOF Pro, enzymes MS:1001309/MS:1001251, HCD MS:1000422, CID MS:1000133, UNIMOD:4/35 verified."},
+    "source_evidence": {"status": "pass", "evidence": "Re-read manuscript.txt (PMC13158549): C57BL/6J, 2-day-old and 8-week-old male mice, cerebellum removed in adults, single preparation per tissue type, 3-4 technical replicates, Exploris 480 DIA 400-1000 m/z for mouse P2/W8, timsTOF Pro DIA-PASEF 395.6-1020.6 for Percoll F3/F4, DIA-NN 15/10 ppm, Met excision + Ox variable, CAM fixed, DTT/IAA, Lys-C + trypsin. RAW headers: all 40 .raw are Orbitrap Exploris 480; tdf metadata: timsTOF_Pro, 25 x 25 m/z windows 395.64-1020.64."},
+    "file_mapping": {"status": "pass", "evidence": "files.json (accession PXD072589) lists 196 run files; the 56 Mouse_* files (40 .raw + 16 .d.zip) equal the SDRF comment[data file] set exactly, no duplicates. All 7 PXD072589 SDRFs together cover 196/196 with no overlap (20+55+56+15+20+15+15); no non-raw files listed."},
+    "design_consistency": {"status": "pass", "evidence": "14 source names = 3 workflows x fractions (5+5+4), 4 technical replicates each (comment[technical replicate] 1-4 matches file suffix); biological replicate 1 consistent with 'single preparation for each source'. Developmental stage, experiment and subcellular fraction encoded as characteristics/comment plus factor values; pg_matrix correlation (diamm_pg_matrix_runs.tsv) groups every run with its stated fraction, supporting the disclosed RAW-header name discrepancies."},
+    "omission_safety": {"status": "pass", "evidence": "P2 sex left not available (paper states sex only for adults); Exploris isolation width not available rather than guessed; no pooling claim; HCD for Exploris and CID for timsTOF are instrument-inherent and disclosed as inferences; cerebellum removal, paper instrument inconsistency and RAW-header name mismatches disclosed in limitations."},
+    "deterministic_validation": {"status": "pass", "evidence": "validate-sdrf exit 0 (warnings only); structure exit 0; score 100/100 exit 0; check exit 1 solely for the Met-loss false positive verified via OLS. Outputs in scratchpad/PXD072589/review_PXD072589-diamm/."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "provenance", "location": "evidence.json limitations[0]", "message": "Scope note names siblings '-diahs, -tmt90 and -tmt150' but the deposit is split into -diahs, -diahs-cortex, -tmt90-proteome, -tmt90-phospho, -tmt150-proteome, -tmt150-phospho; the 140-file count is correct.", "evidence": "glob annotations/PXD072589*.sdrf.tsv"},
+    {"severity": "minor", "category": "provenance", "location": "evidence.json limitations (Percoll P1)", "message": "Limitation quotes the P1 value as 'Percoll workflow P1 pellet (800 x g)' but the SDRF uses 'P1 pellet (800 x g)'.", "evidence": "SDRF rows 53-56 characteristics[subcellular fraction]"},
+    {"severity": "minor", "category": "completeness", "location": "comment[isolation window width] rows 1-40", "message": "Exploris DIA isolation width is 'not available'; it could be read from the instrument method embedded deeper in the RAW files.", "evidence": "Only the first 400 kB of RAW headers were scanned."}
+  ]
+}

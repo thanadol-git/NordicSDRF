@@ -1,0 +1,192 @@
+
+===== fix round (2026-12-23T13:18:51Z) — tmt90 initial build from .msf StudyInformation and search params =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD072589-tmt90-proteome.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD072589-tmt90-proteome.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD072589-tmt90-proteome.sdrf.tsv
+Hallucination Report: annotations/PXD072589-tmt90-proteome.sdrf.tsv
+  Terms checked:     13
+  Verified:          13
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD072589-tmt90-proteome.sdrf.tsv --record annotations/evidence/PXD072589/pride.json --accession PXD072589
+PXD072589: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Orbitrap Eclipse'  [Orbitrap Exploris 480]
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD072589-tmt90-proteome.evidence.json
+annotations/PXD072589-tmt90-proteome.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD072589-tmt90-proteome.sdrf.tsv annotations/PXD072589-tmt90-proteome.evidence.json
+Manifest covers every column with a value (30 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD072589-tmt90-proteome.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 180 times.
+      1 WARNING: "No sample number identifier" occurred 360 times.
+      1 SUCCESS (WARNINGS=2): PXD072589-tmt90-proteome.sdrf.tsv
+      1 PROCESSING: PXD072589-tmt90-proteome.sdrf.tsv
+      1 Files per condition: dict_values([45, 45, 45, 45])
+      1 Factor columns: ['factor value[sample fraction]', 'factor value[treatment]']
+      1 Conditions (4): dict_keys(['P5,000 pellet (5000 x g, 10 min)|control', 'P5,000 pellet (5000 x g, 10 min)|potassium chloride', 'P12,000 pellet (12000 x g, 20 min)|control', 'P12,000 pellet (12000 x g, 20 min)|potassium chloride'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[material type]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[ancestry category]', 'characteristics[enrichment process]', 'characteristics[biological replicate]']
+exit code: 0
+
+
+===== fix round (2026-12-23T13:21:06Z) — align with diahs: age not available + sampling time, no material type, subcellular fraction =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD072589-tmt90-proteome.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD072589-tmt90-proteome.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD072589-tmt90-proteome.sdrf.tsv
+Hallucination Report: annotations/PXD072589-tmt90-proteome.sdrf.tsv
+  Terms checked:     13
+  Verified:          13
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD072589-tmt90-proteome.sdrf.tsv --record annotations/evidence/PXD072589/pride.json --accession PXD072589
+PXD072589: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Orbitrap Eclipse'  [Orbitrap Exploris 480]
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD072589-tmt90-proteome.evidence.json
+annotations/PXD072589-tmt90-proteome.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD072589-tmt90-proteome.sdrf.tsv annotations/PXD072589-tmt90-proteome.evidence.json
+Manifest covers every column with a value (29 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD072589-tmt90-proteome.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 180 times.
+      1 WARNING: "No sample number identifier" occurred 360 times.
+      1 SUCCESS (WARNINGS=2): PXD072589-tmt90-proteome.sdrf.tsv
+      1 PROCESSING: PXD072589-tmt90-proteome.sdrf.tsv
+      1 Files per condition: dict_values([45, 45, 45, 45])
+      1 Factor columns: ['factor value[subcellular fraction]', 'factor value[treatment]']
+      1 Conditions (4): dict_keys(['P5,000 pellet (5000 x g, 10 min)|control', 'P5,000 pellet (5000 x g, 10 min)|potassium chloride', 'P12,000 pellet (12000 x g, 20 min)|control', 'P12,000 pellet (12000 x g, 20 min)|potassium chloride'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[sampling time]', 'characteristics[ancestry category]', 'characteristics[enrichment process]', 'characteristics[biological replicate]']
+exit code: 0
+
+
+===== fix round (2026-12-23T19:37:36Z) — review fix: biorep 1, 4 condition-level sources, PD sample in assay name =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD072589-tmt90-proteome.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD072589-tmt90-proteome.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD072589-tmt90-proteome.sdrf.tsv
+Hallucination Report: annotations/PXD072589-tmt90-proteome.sdrf.tsv
+  Terms checked:     13
+  Verified:          13
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD072589-tmt90-proteome.sdrf.tsv --record annotations/evidence/PXD072589/pride.json --accession PXD072589
+PXD072589: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Orbitrap Eclipse'  [Orbitrap Exploris 480]
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD072589-tmt90-proteome.evidence.json
+annotations/PXD072589-tmt90-proteome.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD072589-tmt90-proteome.sdrf.tsv annotations/PXD072589-tmt90-proteome.evidence.json
+Manifest covers every column with a value (29 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD072589-tmt90-proteome.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 180 times.
+      1 WARNING: "No sample number identifier" occurred 360 times.
+      1 SUCCESS (WARNINGS=2): PXD072589-tmt90-proteome.sdrf.tsv
+      1 PROCESSING: PXD072589-tmt90-proteome.sdrf.tsv
+      1 Files per condition: dict_values([45, 45, 45, 45])
+      1 Factor columns: ['factor value[subcellular fraction]', 'factor value[treatment]']
+      1 Conditions (4): dict_keys(['P5,000 pellet (5000 x g, 10 min)|control', 'P5,000 pellet (5000 x g, 10 min)|potassium chloride', 'P12,000 pellet (12000 x g, 20 min)|control', 'P12,000 pellet (12000 x g, 20 min)|potassium chloride'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[sampling time]', 'characteristics[ancestry category]', 'characteristics[enrichment process]', 'characteristics[biological replicate]']
+exit code: 0
+
+
+===== fix round (2026-12-23T20:14:05Z) — manifest only: technical-replicate claim cites corpus-audit rule and channel-to-aliquot map =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD072589-tmt90-proteome.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD072589-tmt90-proteome.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD072589-tmt90-proteome.sdrf.tsv
+Hallucination Report: annotations/PXD072589-tmt90-proteome.sdrf.tsv
+  Terms checked:     13
+  Verified:          13
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD072589-tmt90-proteome.sdrf.tsv --record annotations/evidence/PXD072589/pride.json --accession PXD072589
+PXD072589: 1 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Orbitrap Eclipse'  [Orbitrap Exploris 480]
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD072589-tmt90-proteome.evidence.json
+annotations/PXD072589-tmt90-proteome.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD072589-tmt90-proteome.sdrf.tsv annotations/PXD072589-tmt90-proteome.evidence.json
+Manifest covers every column with a value (29 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD072589-tmt90-proteome.sdrf.tsv -t2 (in a temp dir)
+      1 WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 180 times.
+      1 WARNING: "No sample number identifier" occurred 360 times.
+      1 SUCCESS (WARNINGS=2): PXD072589-tmt90-proteome.sdrf.tsv
+      1 PROCESSING: PXD072589-tmt90-proteome.sdrf.tsv
+      1 Files per condition: dict_values([45, 45, 45, 45])
+      1 Factor columns: ['factor value[subcellular fraction]', 'factor value[treatment]']
+      1 Conditions (4): dict_keys(['P5,000 pellet (5000 x g, 10 min)|control', 'P5,000 pellet (5000 x g, 10 min)|potassium chloride', 'P12,000 pellet (12000 x g, 20 min)|control', 'P12,000 pellet (12000 x g, 20 min)|potassium chloride'])
+      1 Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[cell type]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[developmental stage]', 'characteristics[sex]', 'characteristics[age]', 'characteristics[sampling time]', 'characteristics[ancestry category]', 'characteristics[enrichment process]', 'characteristics[biological replicate]']
+exit code: 0
+
