@@ -1,0 +1,89 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD055973.sdrf.tsv",
+ "artifact_sha256": "9f65a60c12342d91c986c31ad4531ab0b054b1b096cdcac544aeef828799295c",
+ "verdict": "PASS",
+ "summary": "Independent adversarial review of the 269-run DIA plasma proteomics SDRF (two hospitalized COVID-19 cohorts, Orbitrap Exploris 480, Evosep/Spectronaut) found no blocker or important issues. Official validation (ms-proteomics + human + dia-acquisition) passes, ontology terms resolve, all 269 data files match the PRIDE list exactly, and the cohort factor mapping (file token Cohort1 = VC, Cohort2 = DC) is a strong, explicitly declared inference supported by exact run counts in three independent statements and by the sample-number structure. Five minor representation/completeness findings remain.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh-context reviewer subagent (nordic5-20261222-r1) without access to the producer transcript; used only the SDRF, evidence manifest, local evidence files, spec and re-run deterministic tools"
+ },
+ "evidence_manifest": "annotations/PXD055973.evidence.json",
+ "coverage": {
+  "deposited_runs": 301,
+  "annotated_runs": 269,
+  "matched_runs": 269,
+  "fraction": 0.8937,
+  "missing": [
+   "32 x 20221018_EXPL11_Evo8_CovidRerun_Cohort_Plate{1-4}_Empty*.raw blank runs"
+  ],
+  "invented": []
+ },
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "Active templates derived independently: human plasma (human, sample layer) + DIA (dia-acquisition, experiment layer, extends ms-proteomics) -> ms-proteomics/human/dia-acquisition v1.1.0, all declared in three comment[sdrf template] columns; clinical-metadata is optional and not required since no per-sample clinical data exist. 269 rows x 40 columns, no duplicate rows, unique assay names and data files, factor value[cohort] has matching characteristics[cohort]. Required dia-acquisition column comment[proteomics data acquisition method] present; reserved words only where allowed (biological replicate/individual 'pooled' allowed per TERMS.tsv). Structured NT=/AC=/TA=/PP=/MT= values well formed. Non-standard comment[sample type] noted as minor."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "Resolved on OLS4 (live): UBERON:0001969 blood plasma, UBERON:0001977 blood serum, MONDO:0100096 COVID-19, EFO:0001272 adult, MS:1003028 Orbitrap Exploris 480, MS:1001251 Trypsin, MS:1001309 Lys-C, MS:1000422 beam-type CID (HCD) - none obsolete. UNIMOD:4 Carbamidomethyl/C fixed, UNIMOD:35 Oxidation/M, UNIMOD:1 Acetyl/Protein N-term are correct pairs. sdrf-tools check: 12 terms verified, 0 hallucinated, 0 label mismatches, CLEAN."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "Re-opened pride.json, manuscript.txt, Spectronaut setup excerpt and 4 RAW headers. Instrument Orbitrap Exploris 480 + HCD 30% + method 21min_DIA_22windows in all 4 RAW headers and paper (PRIDE 'Q Exactive' correctly overridden). Trypsin+LysC, PreOmics lysis (reduce/alkylate, reagents unnamed -> 'not available' honest), Evosep 60 SPD single-shot, label free, DIA, EDTA plasma, adults >=18 with RT-PCR-confirmed SARS-CoV-2 all confirmed. Tolerances 'not available' justified by 'Dynamic' MS1/MS2 strategy. Cohort mapping: PRIDE description ('subset of this cohort [DC] (n = 80) ... survivors (n = 60) and non-survivors (n = 20)'), Methods (DC proteomics n = 80, VC n = 135) and Results (80 DC / 135 VC) agree; file tokens give exactly 80 numbered Cohort2 runs and 135 numbered Cohort1 runs. Independent structural support found by reviewer: Cohort2 sample numbers are sparse (80 of 6-231, a 'random subset'), Cohort1 numbers near-complete (135 of 1-145), consistent with DC subset vs nearly all VC samples. Contrary evidence (token names vs paper's 'cohort 1 = DC'; abstract VC n = 80, which matches neither VC biomarker n = 112 nor VC proteomics n = 135 and is an evident abstract error) is disclosed in the manifest, and the inference is explicitly labelled INFERENCE. Per-run sex/age correctly 'not available' (cohort summaries only). Modifications inferred from PRIDE PTM list (MOD:00397/00425/00394) and MaxQuant-built library, declared as inference."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "files.json (accession PXD055973 asserted) lists 301 unique RAW. All 269 SDRF comment[data file] values are exact, unique matches; 0 invented; assay name = file stem on every row; plate token = comment[sample preparation batch] on every row; cohort token consistent with characteristics/factor value on every row. 32 unannotated files are all *_Empty*.raw blank injections (disclosed in manifest limitations; consistent with repo precedent of omitting blanks). Report .tsv/.setup.txt are processed files, correctly not listed."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "Recomputed: 135 VC + 80 DC patient runs (one source per patient, biological replicate 1, technical replicate 1) + 50 HD-#### runs (cohort/disease/stage not available) + 1 'serum pool' source with 4 runs (one per plate, technical replicates 1-4, biological replicate/individual pooled) = 269 rows, 266 sources. Plates: 88/88/88/5 match file tokens. Only multi-group comparison deposited per run is cohort (DC vs VC), encoded as characteristics[cohort] + factor value[cohort]; 30-day survival not deposited per run, so its omission is correct. Treatment is fully confounded with cohort and disclosed. No hidden grouping in source names beyond the file token."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "Checked every non-trivial value for over-assertion: HD runs not given disease/cohort/stage (not described anywhere); serum pool not given disease; sex/age/ancestry not available rather than imputed from Table 2 summaries; tolerances and reagents not available rather than guessed; inferences (cohort mapping, pool merge, modifications, HD plasma) declared in manifest. Minor omissions: documented DIA scan range not encoded; treatment descriptor generalizes a 95.5% cohort statistic."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "Re-run by reviewer: parse_sdrf validate-sdrf -s annotations/PXD055973.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition -> 'Everything seems to be fine. Well done.' (exit 0, live OLS); sdrf-tools structure -> OK; sdrf-tools check -> CLEAN (12/12); sdrf-tools score -> 100/100; sdrf-tools schema-check manifest -> valid; sdrf-tools manifest-coverage -> all 20 valued columns covered; sdrf-tools audit-existing --runs files.json -> 269/301 matched, 0 invented, missing = 32 Empty blanks; convert-openms aborts on 'not available' tolerance (known tool behaviour, not a spec error)."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "spec_compliance",
+   "location": "column 38 comment[sample type] (all rows)",
+   "message": "Sample role is recorded in a non-standard comment[sample type] column with free text ('COVID-19 patient plasma', 'HD-labelled sample (not described)', 'serum pool QC'), shadowing the controlled characteristics[sample type] (PRIDE:0000895) defined by the inherited sample-metadata template, so the validator cannot check it.",
+   "evidence": "TERMS.tsv: 'sample type | characteristics | PRIDE:0000895 ... study sample ... pooled, empty ... quality control sample'; sample-metadata.yaml defines characteristics[sample type] with ontology validator parent PRIDE:0000895. Correction criterion: replace with characteristics[sample type] = 'study sample' for the 215 cohort runs, 'quality control sample' (or 'pooled') for the 4 serum pool runs, and 'not available' for the 50 HD runs."
+  },
+  {
+   "severity": "minor",
+   "category": "omission",
+   "location": "missing comment[scan window lower limit] / comment[scan window upper limit] (dia-acquisition, recommended)",
+   "message": "The DIA scan range is documented but not encoded; the manifest's justification ('no single width') applies only to isolation window width.",
+   "evidence": "Paper: 'full MS range from 350 to 1650' and 'tMS2 ... scan range of m/z 349.5 to 1650.5'; setup MS2 windows 349.2-1649.5. Correction criterion: add scan window lower/upper limits (e.g. 350 and 1650) or record why not."
+  },
+  {
+   "severity": "minor",
+   "category": "file_mapping",
+   "location": "32 x *_Cohort_Plate{1-4}_Empty*.raw",
+   "message": "Blank injections are excluded (89% run coverage); 30 of them were part of the Spectronaut search (299 run blocks).",
+   "evidence": "audit-existing: 'missing_runs: 32 deposited run(s) are not annotated'; setup excerpt 'Run blocks: 299'. Disclosed in manifest limitations and consistent with repo precedent, so not blocking. Optional: annotate them with characteristics[sample type] 'empty' for full coverage."
+  },
+  {
+   "severity": "minor",
+   "category": "source_evidence",
+   "location": "characteristics[cohort] / factor value[cohort], 135 VC rows",
+   "message": "The cohort label 'validation cohort (remdesivir and dexamethasone)' generalizes a cohort-level statistic to every sample.",
+   "evidence": "Paper: '95.5% of patients with VC receiving both dexamethasone and remdesivir before sampling'. Correction criterion (optional): use a plain cohort label (e.g. 'validation cohort') and keep treatment in the manifest, or keep as cohort descriptor and note the 95.5% in the manifest."
+  },
+  {
+   "severity": "minor",
+   "category": "naming",
+   "location": "source name / characteristics[individual], 215 cohort rows",
+   "message": "Source names 'cohort1 sample N' / 'cohort2 sample N' reuse the file tokens, which are the reverse of the paper's numbering (paper cohort 1 = DC, here cohort1 = VC); users reading source names against the paper may be misled. HD names also do not follow the <ACCESSION>-Sample-<n> convention.",
+   "evidence": "Manuscript: 'Cohort 1 consisted of 80 samples from the DC'; SDRF row 'cohort1 sample 1' -> 'validation cohort'. audit-existing: 'source_name_convention ... [HD-1510]'. Optional: prefix with the file token explicitly (e.g. 'fileCohort1 sample N') or note the reversal in the manifest (already noted)."
+  }
+ ]
+}

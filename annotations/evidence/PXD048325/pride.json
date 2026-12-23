@@ -1,0 +1,172 @@
+{
+  "accession": "PXD048325",
+  "title": "Fully automated workflow for integrated sample digestion and Evotip loading enabling high-throughput clinical proteomics",
+  "additionalAttributes": [],
+  "projectDescription": "Protein identification and quantification is an important tool for biomarker discovery. With the increased sensitivity and speed of modern mass spectrometers, sample-preparation remains a bottleneck for studying large cohorts. To address this issue, we prepared and evaluated a simple and efficient workflow on the Opentrons OT-2 (OT-2) robot that combines sample digestion, cleanup and Evotip loading in a fully automated manner, allowing the processing of up to 192 samples in 6 hours. Our results demonstrate a highly sensitive workflow yielding both reproducibility and stability even at low sample inputs. The workflow is optimized for minimal sample starting amount to reduce the costs for reagents needed for sample preparation, which is critical when analyzing large biological cohorts. Building on the digesting workflow, we incorporated an automated phosphopeptide enrichment step using magnetic Ti-IMAC beads. This allows for a fully automated proteome and phosphoproteome sample preparation in a single step with high sensitivity. Using the integrated workflow, we evaluated the effects of cancer immune therapy on the plasma proteome in metastatic melanoma patients.",
+  "sampleProcessingProtocol": "The automated PAC workflow is prepared by mixing sample, magnetic beads and acetonitrile in wells of a 96-well sample plate (Eppendorf twin.tec® PCR Plate 96 LoBind®, cat# 0030129512). The samples were diluted until the desired protein input could be contained in 5 ul and then transferred to each well in the sample plate. Immediately before starting the protocol on the OT-2, 5 uL Magnetic beads (MagReSyn hydroxyl beads, cat# MR-HYX2L, ReSyn Biosciences, Ltd, South Africa) and 40 uL MS-grade acetonitrile (ACN) was added to the well for a final aggregation volume of 50 uL. 5 The OT-2 deck positions including the reservoir plate was set up according to the Evosep step-by-step guide available at https://www.evosep.com/support/automation-opentrons-ot2 with an enzyme:protein mass ratio of 1:25 for trypsin (Cat# T6567, Sigma Aldrich) and 1:100 for endoproteinase Lys-C (Cat# 129-02541, FUJIFILM Wako Pure Chemical Corporation, Richmond, VA) prepared in 50mM Triethyl ammonium bicarbonate (TEAB). Digestion was carried out at room temperature using 4 hours incubation time unless otherwise specified. Run protocols directly compatible with the Opentrons app was downloaded from the Evosep website where they are available in an easy-to-use HTML format: https://www.evosep.com/support/automation-opentrons-ot2 For the phospho-enrichment protocol, 10 uL Ti-IMAC beads (MagReSyn Ti-IMAC HP, cat# MR-TIM010, ReSyn Biosciences) were pre-prepared in 100% Acetonitrile and placed on the right half of the 96-well plate and 30 uL of lysate mixed with 65 uL ACN and 5 uL Hydroxyl beads (MagReSyn) was placed in the left half of the plate. A solvent reservoir plate was prepared containing ACN (100% v/v), EtOH (100% v/v), Loading buffer (80% ACN, 5% Trifluoroacetic acid (TFA), 1M Glycolic acid, aq.), Wash buffer 2 (70% ACN, 1% TFA, aq.), Wash buffer 3 (20% ACN, 0.1% TFA, aq.), Elution buffer (1% Ammonium, aq.), Digestion buffer (100 mM TEAB), Isopropanol (100% v/v), Enzyme stocks (Trypsin at 1:40 and LysC at 1:80 Protease to protein ratio; stored in acidic conditions before dilution for the digest) and Evotip loading buffer (0.1% FA aq.). A peptide plate was prepared containing 5 uL of (10% v/v) TFA. For running the phospho protocol, a python script was prepared in jupyter notebook (version 6.48).",
+  "dataProcessingProtocol": "The MS RAW-files were analyzed using Spectronaut v18 (Biognosys AG, Schlieren, Switzerland) with directDIA+ using default search settings against a FASTA file containing the human proteome (SwissProt, 20,431 sequences, with signal peptides removed) and the sequences of the two proteolytic enzymes. For the patient samples an additional FASTA file containing the protein sequences for the checkpoint inhibitor drugs was included. Carbamidomethyl was set as a fixed modification and N-terminal acetylation and oxidation of methionine as variable modifications. A Q-value of 1% against mutated decoys was applied to filter identifications. Quantification was performed using the automatic setting and normalized with the integrated cross-run normalization feature unless otherwise specified. The method evaluation feature was applied when comparing different sample preparations within the same search. Phosphoproteomics data additionally was searched using Phosphorylation (STY) as a variable modification in the PTM tab, with a localization probability cutoff of 0.75.",
+  "projectTags": [],
+  "keywords": [
+    "Automation",
+    "Plasma proteomics",
+    "Dia",
+    "Biomarkers"
+  ],
+  "doi": "",
+  "submissionType": "PARTIAL",
+  "license": "Creative Commons Public Domain (CC0)",
+  "submissionDate": "2024-01-09",
+  "publicationDate": "2024-06-12",
+  "submitters": [
+    {
+      "title": "Dr",
+      "firstName": "Anders",
+      "lastName": "Kverneland",
+      "identifier": "2575950",
+      "affiliation": "NNF Center for Protein Research, University of Copenhagen",
+      "email": "akverneland@sund.ku.dk",
+      "country": "Denmark",
+      "orcid": "0000-0002-9883-936X",
+      "name": "Anders Kverneland",
+      "id": "2575950"
+    }
+  ],
+  "labPIs": [
+    {
+      "title": "Dr",
+      "firstName": "Jesper Velgaard",
+      "lastName": "Olsen",
+      "identifier": "2815160",
+      "affiliation": "NNF Center for Protein Research, University of Copenhagen",
+      "email": "jesper.olsen@cpr.ku.dk",
+      "country": "",
+      "orcid": "",
+      "name": "Jesper Velgaard Olsen",
+      "id": "2815160"
+    }
+  ],
+  "instruments": [
+    {
+      "@type": "CvParam",
+      "cvLabel": "MS",
+      "accession": "MS:1003028",
+      "name": "Orbitrap Exploris 480"
+    }
+  ],
+  "softwares": [
+    {
+      "@type": "CvParam",
+      "cvLabel": "MS",
+      "accession": "MS:1001327",
+      "name": "Spectronaut"
+    }
+  ],
+  "experimentTypes": [
+    {
+      "@type": "CvParam",
+      "cvLabel": "PRIDE",
+      "accession": "PRIDE:0000450",
+      "name": "Data-independent acquisition"
+    },
+    {
+      "@type": "CvParam",
+      "cvLabel": "PRIDE",
+      "accession": "PRIDE:0000428",
+      "name": "Bottom-up proteomics"
+    }
+  ],
+  "quantificationMethods": [],
+  "countries": [
+    "Denmark"
+  ],
+  "sampleAttributes": [
+    {
+      "@type": "Tuple",
+      "key": {
+        "cvLabel": "EFO",
+        "accession": "EFO:0000635",
+        "name": "organism part"
+      },
+      "value": [
+        {
+          "cvLabel": "BTO",
+          "accession": "BTO:0000214",
+          "name": "cell culture"
+        },
+        {
+          "cvLabel": "BTO",
+          "accession": "BTO:0000567",
+          "name": "HeLa cell"
+        },
+        {
+          "cvLabel": "BTO",
+          "accession": "BTO:0000131",
+          "name": "blood plasma"
+        }
+      ]
+    },
+    {
+      "@type": "Tuple",
+      "key": {
+        "cvLabel": "EFO",
+        "accession": "OBI:0100026",
+        "name": "organism"
+      },
+      "value": [
+        {
+          "cvLabel": "NEWT",
+          "accession": "NEWT:9606",
+          "name": "Homo sapiens (Human)"
+        }
+      ]
+    }
+  ],
+  "organisms": [
+    {
+      "@type": "CvParam",
+      "cvLabel": "NEWT",
+      "accession": "NEWT:9606",
+      "name": "Homo sapiens (human)"
+    }
+  ],
+  "organismParts": [
+    {
+      "@type": "CvParam",
+      "cvLabel": "BTO",
+      "accession": "BTO:0000214",
+      "name": "Cell culture"
+    },
+    {
+      "@type": "CvParam",
+      "cvLabel": "BTO",
+      "accession": "BTO:0000567",
+      "name": "Hela cell"
+    },
+    {
+      "@type": "CvParam",
+      "cvLabel": "BTO",
+      "accession": "BTO:0000131",
+      "name": "Blood plasma"
+    }
+  ],
+  "diseases": [],
+  "references": [
+    {
+      "referenceLine": "Kverneland AH, Harking F, Vej-Nielsen JM, Huusfeldt M, Bekker-Jensen DB, Svane IM, Bache N, Olsen JV. Fully automated workflow for integrated sample digestion and Evotip loading enabling high-throughput clinical proteomics. Mol Cell Proteomics. 2024:100790",
+      "pubmedID": 38777088,
+      "doi": "10.1016/j.mcpro.2024.100790"
+    }
+  ],
+  "identifiedPTMStrings": [
+    {
+      "@type": "CvParam",
+      "cvLabel": "MOD",
+      "accession": "MOD:00696",
+      "name": "phosphorylated residue"
+    }
+  ],
+  "totalFileDownloads": 32515,
+  "botCount": 5390,
+  "hubCount": 26730,
+  "organicCount": 395
+}

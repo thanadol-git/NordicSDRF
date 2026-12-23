@@ -1,0 +1,153 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD055973.sdrf.tsv",
+ "dataset": "PXD055973",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD055973 (local copy annotations/evidence/PXD055973/pride.json)"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "PRIDE file list for PXD055973: 301 RAW + Spectronaut report and setup (local copy annotations/evidence/PXD055973/files.json)"
+  },
+  {
+   "id": "paper",
+   "kind": "publication",
+   "location": "Nielsen AB et al. iScience 2025, doi:10.1016/j.isci.2025.112046, Europe PMC full text (local copy annotations/evidence/PXD055973/manuscript.txt)"
+  },
+  {
+   "id": "spectronaut-setup",
+   "kind": "deposited file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/02/PXD055973/20221025_111352_Covid_Rerun_Report.setup.txt (Spectronaut 15.6 setup; excerpt annotations/evidence/PXD055973/Covid_Rerun_Report.setup.excerpt.txt)"
+  },
+  {
+   "id": "raw-headers",
+   "kind": "deposited file",
+   "location": "Byte-range reads of 4 RAW headers on the PRIDE FTP (local copies annotations/evidence/PXD055973/*.rawheader.txt: Cohort1_Plate1_1, Cohort2_Plate3_160, Cohort1_Plate3_HD-3031, Cohort_Plate2_SerumPool)"
+  },
+  {
+   "id": "ols",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4 (MONDO:0100096 COVID-19, UBERON/BTO blood plasma and blood serum, MS:1003028, MS:1000422, MS:1001251, MS:1001309, PRIDE:0000450; UNIMOD 4/35/1)"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, characteristics[individual], characteristics[biological replicate], assay name, comment[data file], comment[technical replicate]",
+   "value": "269 of 301 RAW annotated: 135 'cohort1 sample N', 80 'cohort2 sample N', 50 'HD-####' (one source per run, one sample per patient, biological replicate 1; individual = 'cohortN_sampleN' or the HD code) and one 'serum pool' source injected once per plate (technical replicates 1-4, biological replicate 'pooled'); 32 'Empty' blank runs excluded",
+   "source_ids": [
+    "pride-files",
+    "paper",
+    "spectronaut-setup"
+   ],
+   "evidence": "File names carry cohort, plate and sample number (e.g. 'CovidRerun_Cohort2_Plate3_160'). Paper: 'We cannot state anything about temporal trends ... as we do not have continuous sampling' and 'Blood sampling was performed within four days of admission'. Each plate holds 96 runs (plate 1: 41+21+25+9)."
+  },
+  {
+   "location": "characteristics[cohort], factor value[cohort]",
+   "value": "file token Cohort1 (135 numbered runs) = validation cohort (remdesivir and dexamethasone); Cohort2 (80 runs) = derivation cohort (standard of care); HD runs not available; serum pool not applicable",
+   "source_ids": [
+    "paper",
+    "pride",
+    "pride-files"
+   ],
+   "evidence": "Paper: 'derivation cohort (DC) (biomarker analysis: n = 126, proteomics analysis: n = 80) and a validation cohort (VC) (... proteomics analysis: n = 135)'; 'VC patients received SOC along with remdesivir and dexamethasone'; DC 'received standard of care (SOC)'. PRIDE: 'From a subset of this cohort (n = 80), we performed plasma proteomics'. INFERENCE from run counts (135 vs 80); the paper's own 'Cohort 1' label refers to the DC, opposite to the file tokens."
+  },
+  {
+   "location": "characteristics[organism], characteristics[organism part], characteristics[material type], characteristics[cell type]",
+   "value": "Homo sapiens; blood plasma (patients and HD runs), blood serum (serum pool QC); organism part; not applicable",
+   "source_ids": [
+    "pride",
+    "paper",
+    "pride-files"
+   ],
+   "evidence": "PRIDE organism part 'Blood serum' and 'Blood plasma'; paper: 'Ethylene Diamine Tetra Acetic acid (EDTA) plasma'; protocol: 'plasma samples were aliquoted into a 96-well format plate'; file names 'SerumPool'."
+  },
+  {
+   "location": "characteristics[disease], characteristics[developmental stage], characteristics[sex], characteristics[age], characteristics[ancestry category], comment[sample type]",
+   "value": "COVID-19 / adult for cohort runs; HD runs disease and stage not available; sex, age, ancestry not available per run",
+   "source_ids": [
+    "paper",
+    "pride-files"
+   ],
+   "evidence": "Paper: 'The DC comprised adults aged 18 years or older admitted ... with confirmed SARS-CoV-2 infection'; 'The VC included adults aged 18 years or older'. Sex and age only as cohort summaries (Table 2); no per-run sample sheet deposited; HD samples are not described in the record or paper."
+  },
+  {
+   "location": "comment[sample preparation batch]",
+   "value": "Plate1-Plate4 from file names",
+   "source_ids": [
+    "pride-files",
+    "pride"
+   ],
+   "evidence": "Protocol: 'plasma samples were aliquoted into a 96-well format plate and introduced to the Bravo Robot'; file names carry '_Plate1_' to '_Plate4_'."
+  },
+  {
+   "location": "comment[proteomics data acquisition method], comment[sdrf template], comment[sdrf version], comment[sdrf annotation tool]",
+   "value": "Data-independent acquisition; ms-proteomics, human, dia-acquisition v1.1.0; v2.0.0; manual curation",
+   "source_ids": [
+    "pride",
+    "paper",
+    "raw-headers"
+   ],
+   "evidence": "Paper: 'The mass spectrometer was operated in a data-independent mode (DIA)'; RAW method '21min_DIA_22windows_MQL_No_FAIMS.meth'."
+  },
+  {
+   "location": "comment[instrument], comment[dissociation method]",
+   "value": "Orbitrap Exploris 480 (MS:1003028); HCD",
+   "source_ids": [
+    "raw-headers",
+    "paper",
+    "ols"
+   ],
+   "evidence": "RAW headers: 'Orbitrap Exploris 480 Method Summary', 'HCD Collision Energy (%) = 30'. Paper: 'injected to an Exploris 480'; 'high-energy collisional dissociation (HCD) fragmentation'. PRIDE record lists Q Exactive (overridden)."
+  },
+  {
+   "location": "comment[cleavage agent details]",
+   "value": "Trypsin and Lys-C",
+   "source_ids": [
+    "paper",
+    "pride"
+   ],
+   "evidence": "Paper: 'trypsin and LysC were added in a ratio of 1 μg enzyme to 100 μg proteins'."
+  },
+  {
+   "location": "comment[label], comment[fraction identifier], comment[fractionation method]",
+   "value": "label free sample; 1; not applicable",
+   "source_ids": [
+    "paper",
+    "raw-headers"
+   ],
+   "evidence": "Single-shot Evosep runs: 'A preset chromatographic method was used corresponding to 60 samples per day'; RAW 'Evosep One Chronos plugin ... 60 samples per day'; no labelling or fractionation described."
+  },
+  {
+   "location": "comment[reduction reagent], comment[alkylation reagent]",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Paper: 'diluted 1:10 with the PreOmics Lysis buffer ... to denature proteins, reduce disulfide bridges and alkylate cysteines'; reagents are not named."
+  },
+  {
+   "location": "comment[modification parameters], comment[precursor mass tolerance], comment[fragment mass tolerance]",
+   "value": "Carbamidomethyl C fixed; Oxidation M and Acetyl protein N-term variable; tolerances not available (Spectronaut dynamic)",
+   "source_ids": [
+    "pride",
+    "paper",
+    "spectronaut-setup"
+   ],
+   "evidence": "PRIDE PTMs: 'iodoacetamide derivatized residue', 'monohydroxylated residue', 'acetylated residue'. Paper: 'Dynamic mass and retention time tolerances (for both MS1 and MS2) were applied'; setup: 'MS1 Mass Tolerance Strategy: Dynamic'. Mod set INFERRED from these PTM terms and the MaxQuant-built library defaults."
+  }
+ ],
+ "limitations": [
+  "Scope: 269 of 301 RAW files annotated. 32 'Empty' blank runs are left out (2 of them are not even in the Spectronaut setup).",
+  "Cohort mapping is an inference from run counts: file token Cohort1 has 135 numbered runs (= VC proteomics n 135) and Cohort2 has 80 (= DC proteomics n 80). The paper's Results call the DC 'cohort 1', so the file tokens are the reverse of the paper's numbering; the abstract also gives VC n = 80, an internal inconsistency in the paper. The Spectronaut setup has 'Condition: Not Defined' for all 299 searched runs, so no deposited condition map exists.",
+  "The 50 'HD-####' runs (file token Cohort1) are not described in the record or paper; disease, developmental stage and cohort are 'not available'. Organism part blood plasma follows the protocol statement that plasma samples were plated.",
+  "30-day survival (the study's main comparison, 60 survivors / 20 non-survivors in the DC) is not deposited per run, so no survival column is given. Sex and age exist only as cohort summaries.",
+  "The 4 'SerumPool' runs (one per plate, identical file token) are treated as one pooled QC source with technical replicates 1-4; the record does not state whether the same pool was used on every plate.",
+  "Treatment (remdesivir and dexamethasone in the VC, standard of care in the DC) is encoded in the cohort value rather than a separate treatment column, because it is fully confounded with cohort.",
+  "DIA window columns (scan window, isolation window width) are omitted: 22 variable-width windows (setup 'MS2 Method' 349.2-1649.5 m/z), no single width.",
+  "Instrument: PRIDE lists 'Q Exactive' but the RAW headers and paper give Orbitrap Exploris 480, which is used. Known tool behaviour: convert-openms aborts on 'not available' tolerances."
+ ]
+}
