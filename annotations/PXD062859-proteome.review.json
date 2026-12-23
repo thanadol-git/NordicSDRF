@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD062859-proteome.sdrf.tsv",
+  "artifact_sha256": "c1aaf5c2c088f209f3ad59067af5b7c55c4209af318c8d286531367de72a951a",
+  "verdict": "PASS",
+  "summary": "Independent review of the 60-run PXD062859 proteome split found no blocking or important issues; file mapping, conditions, search parameters and instrument are supported by deposited MaxQuant summary, RAW headers and the paper.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent without producer transcript; used only SDRF, manifest, validation log, local evidence for PXD062859 and the spec"
+  },
+  "evidence_manifest": "annotations/PXD062859-proteome.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t clinical-metadata exit 0 (4 ontology warnings only for free-text-allowed values untreated/T47D/FGFR2 knockout/wild type); sdrf-tools structure OK. Template set derived independently: ms-proteomics (technology), human + clinical-metadata (sample; justified by dose/exposure duration/genetic modification columns), cell-lines (experiment). 48 columns, 60 rows, no duplicate rows."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check: 15/15 terms verified, 0 mismatches. Manually re-resolved via sdrf-tools ols --exact: invasive breast carcinoma (MONDO:0006256/NCIT:C9245), FGF1/3/7/10 (NCIT:C20548/C20549/C20436/C26125), RPMI 1640 (NCIT:C178973), pleural effusion (UBERON:0000175 per ols_terms.txt). MS:1003028 Exploris 480, MS:1001251 Trypsin, MS:1001309 Lys-C, MS:1000422 HCD, UNIMOD:4/35/1, PRIDE:0000608/0000600/0000627 correct. CVCL_0553 = T-47D."},
+    "source_evidence": {"status": "pass", "evidence": "Paper: T47D from ATCC, CRISPR FGFR2 KO, RPMI 1640, FGF7 100 ng/mL for 40 min or 72 h, DTT/CAA, Lys-C + trypsin, NCE 28, 7 ppm / 20 ppm, 1% aliquot reserved for proteome (no enrichment), Top12 DDA for proteome. RAW method 90min_1ul_T12 consistent. Donor age/sex/site from BTO:0001248. F1/F3/F10 ligand identity and other doses honestly flagged as inference/not available in manifest."},
+    "file_mapping": {"status": "pass", "evidence": "files.json (accession PXD062859 verified) has 180 RAW: 60 *_PRO_* all present exactly once in SDRF, 0 extra, 0 duplicates; the 120 STY files belong to the sibling phospho SDRF. All 60 RAW headers: Orbitrap Exploris 480, FTQNNR2, proteome method."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed 2 genotypes x 5 treatments x 2 durations x 3 replicates = 60; every row's genotype/treatment/duration/replicate matches its MaxQuant Experiment name (PRO_<t>_<lig>_<KO|WT>_0n) in summary.txt: 0 mismatches. 20 conditions x 3 files. Factors genetic modification/treatment/exposure duration mirror characteristics. Source names identical to sibling phospho file with identical characteristics except enrichment process (shared lysate, per protocol). Fraction 1 correct (MaxQuant Fraction 4/5/6 is a grouping device)."},
+    "omission_safety": {"status": "pass", "evidence": "Modifications match deposited per-file search (Oxidation M, Acetyl Protein N-term, Carbamidomethyl C); paper's deamidation NQ not used in deposited search, documented in manifest. Instrument from RAW headers overrides PRIDE/paper Q Exactive HF, documented. No unsupported specificity found; doses for F1/F3/F10 left not available rather than copied from FGF7."},
+    "deterministic_validation": {"status": "pass", "evidence": "Re-ran: parse_sdrf validate-sdrf (4 templates) exit 0 warnings only; sdrf-tools structure exit 0; sdrf-tools check CLEAN; sdrf-tools score 98/100. Logged reconcile instrument MAJOR is a known false positive (RAW headers authoritative)."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "provenance", "location": "characteristics[treatment] rows with F1/F3/F10", "message": "Ligand identity FGF1/FGF3/FGF10 inferred from file tags only; paper describes FGF7 only.", "evidence": "Manifest limitation acknowledges inference; tag pattern consistent with FGFR2b ligands."},
+    {"severity": "minor", "category": "omission", "location": "characteristics[culture medium] / treatment", "message": "Overnight serum starvation before ligand treatment is not encoded.", "evidence": "Paper: 'T47D were serum starved overnight and treated with 100 ng/mL of FGF7'. Optional; could be noted in a comment or culture medium value."},
+    {"severity": "minor", "category": "completeness", "location": "file", "message": "Recommended columns ancestry category and developmental stage absent.", "evidence": "sdrf-tools score completeness note; values not required."}
+  ]
+}
