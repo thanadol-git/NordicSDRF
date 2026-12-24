@@ -22,17 +22,17 @@ deep/nordic/
 
 ## Corpus action status
 
-From [`audits/full.tsv`](audits/full.tsv) (2623 Nordic accessions). Live copy: [`audits/STATUS.md`](audits/STATUS.md).
+From [`audits/full.tsv`](audits/full.tsv) (2623 Nordic accessions), audited 2026-12-25 against `bigbio/sdrf-annotated-datasets` upstream `main` (`825b18448`). Always audit against a fresh upstream `main`, not the fork checkout: bulk upstream PRs (#7445, #7816, #7909) add many Nordic PXDs. Live copy: [`audits/STATUS.md`](audits/STATUS.md).
 
 | Action | Count | Meaning | Queue |
 |--------|------:|---------|-------|
-| `promote` | 17 | Local/sandbox SDRF looks ready; local ones have a current PASS review receipt | [`by_action/promote.txt`](accessions/by_action/promote.txt) |
-| `review` | 22 | Local SDRF without a current PASS review receipt (missing / stale / failed) | [`by_action/review.txt`](accessions/by_action/review.txt) |
-| `fix` | 27 | Major findings; repair before promote | [`by_action/fix.txt`](accessions/by_action/fix.txt) |
-| `annotate` | 171 | Missing locally and in BigBio | [`by_action/annotate.txt`](accessions/by_action/annotate.txt) |
-| `inspect` | 344 | Needs human judgment (blocked notes, return criteria, BigBio datasets with row-coordinate defects, …) | [`by_action/inspect.txt`](accessions/by_action/inspect.txt) |
-| `keep` | 1984 | Already in `datasets/` without major findings | [`by_action/keep.txt`](accessions/by_action/keep.txt) |
-| `delete_sandbox` | 58 | Leftover / empty sandbox (cleanup) | [`by_action/delete_sandbox.txt`](accessions/by_action/delete_sandbox.txt) |
+| `promote` | 7 | Local/sandbox SDRF looks ready; local ones have a current PASS review receipt | [`by_action/promote.txt`](accessions/by_action/promote.txt) |
+| `review` | 1 | Local SDRF without a current PASS review receipt (missing / stale / failed) | [`by_action/review.txt`](accessions/by_action/review.txt) |
+| `fix` | 3 | Major findings; repair before promote | [`by_action/fix.txt`](accessions/by_action/fix.txt) |
+| `annotate` | 106 | Missing locally and in BigBio | [`by_action/annotate.txt`](accessions/by_action/annotate.txt) |
+| `inspect` | 1034 | Needs human judgment (blocked notes, return criteria, BigBio datasets with row-coordinate defects, …) | [`by_action/inspect.txt`](accessions/by_action/inspect.txt) |
+| `keep` | 1362 | Already in `datasets/` without major findings | [`by_action/keep.txt`](accessions/by_action/keep.txt) |
+| `delete_sandbox` | 110 | Leftover / empty sandbox (cleanup) | [`by_action/delete_sandbox.txt`](accessions/by_action/delete_sandbox.txt) |
 
 Since sdrf-skills `22da6c6`, audit-corpus reads the review gate (read-only) and flags `techrep_varies_within_file`, `duplicate_row_coordinate` and miscased standard column names; the 80 BigBio `keep` → `inspect` moves come from those row-coordinate / technical-replicate defects. Refresh counts with a full audit:
 
