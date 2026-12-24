@@ -1,0 +1,244 @@
+===== nordic5_20261223_2044 round 1 (2026-12-23T21:18:05Z) — sha256 0c5f13f6975e438fd91033730556bb9d4224bfefb22c469522289cca5d2749ca =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t ms-proteomics
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t human
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t clinical-metadata
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t oncology-metadata
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD000604.sdrf.tsv
+1 structural problem(s):
+  technical-replicate-varies-within-file [comment[technical replicate]]: 42 data file(s) carry more than one technical replicate value ('100409_Exp2_fr25.raw' has ['1', '2']; '100409_Exp2_fr26.raw' has ['1', '2']; '100409_Exp2_fr27.raw' has ['1', '2']; ...); every row of one run shares its injection, so give a sample that two runs share one source name per run instead
+exit code: 1
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD000604.sdrf.tsv
+Hallucination Report: annotations/PXD000604.sdrf.tsv
+  Terms checked:     19
+  Verified:          19
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools score annotations/PXD000604.sdrf.tsv
+Quality Score: 95/100 (Excellent)
+
+  Completeness:  91/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   83/100 ████████░░
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[cell type]
+    - Missing recommended column: characteristics[developmental stage]
+
+  Consistency issues:
+    - Age '29Y-84Y' not in standard format (e.g. 58Y)
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD000604.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD000604/pride.json --accession PXD000604
+PXD000604: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 0
+$ (cd scratch) /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf convert-openms -s annotations/PXD000604.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD000604.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[tumor size]', 'characteristics[clinical data]', 'characteristics[survival time]', 'characteristics[cellular component]']
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 90, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 150, in openms_convert
+    self._process_label(row, f2c, raw, sdrf)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 293, in _process_label
+    raise ValueError("Label " + str(row["comment[label]"]) + " is not recognized")
+ValueError: Label iTRAQ113 is not recognized
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 790, in main
+    cli()
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 93, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Label iTRAQ113 is not recognized
+exit code: 1
+
+===== round 2 (2026-12-23T21:22:49Z) — technical replicate 1 on every row (internal-standard pool in both sets; rows separated by label); rebuilt; sha256 ff34d265e144f8ad17a3c2d952a2f83744bb0bad31dc746979cbd3a9849b0a4d =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t ms-proteomics
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t human
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t clinical-metadata
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t oncology-metadata
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD000604.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD000604.sdrf.tsv
+Hallucination Report: annotations/PXD000604.sdrf.tsv
+  Terms checked:     19
+  Verified:          19
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools score annotations/PXD000604.sdrf.tsv
+Quality Score: 95/100 (Excellent)
+
+  Completeness:  91/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   83/100 ████████░░
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[cell type]
+    - Missing recommended column: characteristics[developmental stage]
+
+  Consistency issues:
+    - Age '29Y-84Y' not in standard format (e.g. 58Y)
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD000604.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD000604/pride.json --accession PXD000604
+PXD000604: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 0
+$ (in scratch dir) parse_sdrf convert-openms -s annotations/PXD000604.sdrf.tsv -t2
+    raise ValueError(msg) from ex
+ValueError: Error: Label iTRAQ113 is not recognized
+exit code: 1
+note: known sdrf-pipelines converter defect — case-sensitive 'ITRAQ' match rejects the spec-canonical iTRAQ1xx labels (same failure recorded for approved PXD009383); SDRF labels kept canonical.
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD000604.evidence.json
+annotations/PXD000604.evidence.json: valid evidence-manifest
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD000604.sdrf.tsv annotations/PXD000604.evidence.json
+Manifest covers every column with a value (30 column(s)).
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools review-gate track annotations/PXD000604.sdrf.tsv --cwd /home/thanadol/Documents/GitHub/NordicSDRF
+annotations/PXD000604.sdrf.tsv
+exit code: 0
+
+===== round 3 (2026-12-24T08:27:18Z) — review FAIL fixes: last follow up added (Table 1 footnote a), survival time only for dead of disease (3410/372/882), 'Met. status: yes' source wording, pool biological replicate 'pooled'; rebuilt; sha256 97cff208eea685c8d4cc1f88a610bcb2c960115a610acb1184c3c14cdcd5952a =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t ms-proteomics
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t human
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t clinical-metadata
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000604.sdrf.tsv -t oncology-metadata
+WARNING: Invalid value 'SN=ACA_1105;SN=ACA_2302;SN=ACA_2414;SN=ACA_3669;SN=ACA_2915;SN=ACA_4539;SN=ACC_1151;SN=ACC_1739;SN=ACC_3072;SN=ACC_3353;SN=ACC_3410;SN=ACC_372;SN=ACC_2931;SN=ACC_882' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD000604.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD000604.sdrf.tsv
+Hallucination Report: annotations/PXD000604.sdrf.tsv
+  Terms checked:     19
+  Verified:          19
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools score annotations/PXD000604.sdrf.tsv
+Quality Score: 95/100 (Excellent)
+
+  Completeness:  91/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   83/100 ████████░░
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[cell type]
+    - Missing recommended column: characteristics[developmental stage]
+
+  Consistency issues:
+    - Age '29Y-84Y' not in standard format (e.g. 58Y)
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD000604.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD000604/pride.json --accession PXD000604
+PXD000604: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 0
+$ (in scratch dir) parse_sdrf convert-openms -s annotations/PXD000604.sdrf.tsv -t2
+ValueError: Error: Label iTRAQ113 is not recognized
+exit code: 1
+note: known sdrf-pipelines converter defect (case-sensitive 'ITRAQ'); canonical labels kept.
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD000604.evidence.json
+annotations/PXD000604.evidence.json: valid evidence-manifest
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD000604.sdrf.tsv annotations/PXD000604.evidence.json
+Manifest covers every column with a value (31 column(s)).
+exit code: 0
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools review-gate track annotations/PXD000604.sdrf.tsv --cwd /home/thanadol/Documents/GitHub/NordicSDRF
+annotations/PXD000604.sdrf.tsv
+exit code: 0

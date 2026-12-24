@@ -1,0 +1,142 @@
+===== PXD001411 validation round 1 (2026-12-23T21:13:22Z) =====
+$ parse_sdrf validate-sdrf -s annotations/PXD001411.sdrf.tsv -t ms-proteomics -t vertebrates
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD001411.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD001411.sdrf.tsv -t vertebrates
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD001411.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD001411.sdrf.tsv
+Hallucination Report: annotations/PXD001411.sdrf.tsv
+  Terms checked:     30
+  Verified:          30
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD001411.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD001411.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD001411/evidence/pride.json --accession PXD001411
+PXD001411: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'elastase' but the record's digest names Trypsin
+exit code: 1
+
+$ (in scratch) parse_sdrf convert-openms -s PXD001411.sdrf.tsv -t2
+PROCESSING: PXD001411.sdrf.tsv
+Factor columns: ['factor value[organism]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (8): dict_keys(['Toxodon sp. FW-2014', 'Macrauchenia sp. FW-2014', 'Equus', 'Mylodon darwinii', 'Tapirus terrestris', 'Hippopotamus amphibius', 'Orycteropus afer', 'Cyclopes didactylus'])
+Files per condition: dict_values([4, 5, 7, 1, 1, 1, 1, 2])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 12 times.
+SUCCESS (WARNINGS=1): PXD001411.sdrf.tsv
+exit code: 0
+experimental_design.tsv
+openms.tsv
+PXD001411.sdrf.tsv
+NOTE on reconcile exit 1 (cleavage_agent_contradicted, 'elastase'): treated as a tool false positive.
+The PRIDE record itself says "Modifications include the use of trypsin and elastase as digestion
+enzymes for separate preparations. Resulting digests were pooled for the same bone/skin sample", and
+the paper (Methods 'MS/MS sequence analysis'; Extended Data Table 2 'Trypsin/P+elastase' for York12-15,
+Tapirus, Hippopotamus, Cyclopes) names elastase. The reconcile check only recognises trypsin.
+'elastase' is written as NT=elastase without accession because PSI-MS has no generic elastase term
+(only MS:1001915 leukocyte elastase) and the source enzyme is not stated.
+NOTE on convert-openms warning "No dissociation method provided. Assuming HCD." (12 rows): the 12
+Bruker maXis/maXis HD rows carry 'not available' because neither the paper nor the BAF headers read
+state the fragmentation mode.
+$ sdrf-tools schema-check annotations/PXD001411.evidence.json
+annotations/PXD001411.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD001411.sdrf.tsv annotations/PXD001411.evidence.json
+Manifest covers every column with a value (17 column(s)).
+exit code: 0
+
+===== PXD001411 validation round 2 (2026-12-23T21:17:50Z): elastase -> NT=leukocyte elastase;AC=MS:1001915 (only PSI-MS elastase term; paper does not name the elastase source) =====
+$ parse_sdrf validate-sdrf -s annotations/PXD001411.sdrf.tsv -t ms-proteomics -t vertebrates
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD001411.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD001411.sdrf.tsv -t vertebrates
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD001411.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD001411.sdrf.tsv
+Hallucination Report: annotations/PXD001411.sdrf.tsv
+  Terms checked:     31
+  Verified:          31
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD001411.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD001411.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD001411/evidence/pride.json --accession PXD001411
+PXD001411: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'leukocyte elastase' but the record's digest names Trypsin
+exit code: 1
+
+$ (in scratch) parse_sdrf convert-openms -s PXD001411.sdrf.tsv -t2
+PROCESSING: PXD001411.sdrf.tsv
+Factor columns: ['factor value[organism]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (8): dict_keys(['Toxodon sp. FW-2014', 'Macrauchenia sp. FW-2014', 'Equus', 'Mylodon darwinii', 'Tapirus terrestris', 'Hippopotamus amphibius', 'Orycteropus afer', 'Cyclopes didactylus'])
+Files per condition: dict_values([4, 5, 7, 1, 1, 1, 1, 2])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 12 times.
+SUCCESS (WARNINGS=1): PXD001411.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools schema-check annotations/PXD001411.evidence.json
+annotations/PXD001411.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD001411.sdrf.tsv annotations/PXD001411.evidence.json
+Manifest covers every column with a value (17 column(s)).
+exit code: 0
+
+NOTE (round 2) on reconcile exit 1 for 'leukocyte elastase': the same false positive as round 1. The PRIDE
+sampleProcessingProtocol names "trypsin and elastase", and the reconcile check only recognises trypsin.

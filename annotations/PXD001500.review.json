@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD001500.sdrf.tsv",
+  "artifact_sha256": "6dd1125e49d74dbbe03c627a3af5dcd42fc734ee148312f93ff65bf9ca147922",
+  "verdict": "PASS",
+  "summary": "Independent fresh-context review (round 3, after removal of the non-spec characteristics[sample material] column) found no blocker or important issue. 480 rows = 240 RAW files x 2 dimethyl channels; every file, experiment, fraction, technical replicate, label and WT treatment direction re-verified against PRIDE v3, MaxQuant txt.zip (summary, parameters, evidence, proteinGroups) and RAW headers.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent reviewer without producer transcript; producer report and prior reviews not read; sources re-fetched into a private PXD001500-scoped scratchpad"
+  },
+  "evidence_manifest": "annotations/PXD001500.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates independently derived: ms-proteomics 1.1.0 (technology, DDA, no dia-acquisition) + vertebrates 1.1.0 (Mus musculus primary cells; no cell line, not human). parse_sdrf validate-sdrf passes for -t ms-proteomics, -t vertebrates and the union (exit 0). sdrf-tools structure OK (exit 0). All 43 header columns name terms present in TERMS.tsv (no non-spec column remains; sample material column is gone). Reserved words only where TERMS allow not available (treatment, developmental stage, strain or breed, sex). No duplicate (data file, label) pairs; 480 rows = 240 files x 2 labels."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 22/22 terms verified, 0 hallucinated, 0 label mismatches, 0 UNIMOD swaps; its 2 'wrong ontology' items are DIMETHYL0/DIMETHYL4 in comment[label], which TERMS.tsv requires from PRIDE (tool false positive). Re-resolved in OLS: CL:0000037 hematopoietic stem cell, CL:0008001 hematopoietic precursor cell, NCIT:C758 Poly IC, NCIT:C184728 Vehicle Control, EFO:0009108 fluorescence-activated cell sorting (ancestors include EFO:0009090 enrichment process), PRIDE:0000848 DIMETHYL0, PRIDE:0000850 DIMETHYL4, PRIDE:0000553 Isoelectric focusing, PRIDE:0000627 DDA, PRIDE:0000608 DTT, PRIDE:0000599 IAA, MS:1003096 Orbitrap Velos Pro, MS:1000083 radial ejection linear ion trap, MS:1000133 CID, MS:1001251 Trypsin, UBERON:0002371 bone marrow, PATO:0000461 normal. UNIMOD:36 Dimethyl / UNIMOD:199 Dimethyl:2H(4) applied per channel."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE v3 project: sorting gates Lin-cKit+CD150+CD48- HSC / CD48+ progenitors, FACS, WT and IFNAR-/-, 16 h after PBS or pI:C, 3 (wt) and 2 (IFNAR-/-) biological replicates, dimethyl light CH2O / heavy CD2O, OFFGEL 12 fractions, technical duplicates, Orbitrap Velos Pro, top15 ion-trap CID NCE 40%, m/z 300-1700, DTT/IAA, trypsin, 6 ppm main search / 0.5 Da. MaxQuant summary.txt: 240 runs Multiplicity 2, Labels0 DimethLys0;DimethNter0, Labels1 DimethLys4;DimethNter4, Trypsin/P, Oxidation (M) variable; parameters.txt Carbamidomethyl (C) fixed, ITMS 0.5 Da. RAW headers (6 runs spanning all series incl. both misnamed files) read 'Orbitrap Velos Pro MS' and Top15 method; PRIDE instruments field (LTQ Orbitrap Velos) correctly overruled. WT channel->treatment re-derived from proteinGroups Ratio H/L Normalized: Isg15, Ifit1, Ifit3, Bst2, Stat1, Oasl1, Rsad2 strongly positive in Rep1/Rep3 and negative in Rep2 for both HSC and Prog, matching heavy=Poly IC in Rep1/Rep3 and light=Poly IC in Rep2 as written."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE files/all (projectAccessions = PXD001500): 240 RAW + txt.zip; the set of comment[data file] values equals the 240 RAW names exactly; assay name = file stem on every row; comment[fraction identifier] = file-name suffix on every row. Streamed evidence.txt (first ~40 MB decompressed, all 240 Raw Files seen, each in exactly one Experiment): every row's source-name prefix equals the MaxQuant Experiment of its file (0 mismatches). Misnamed 120510_JH_IFNAR_KO_HSc_12a_9 (Experiment KO_HSC_Rep1, MQ fraction 89) and 120510_JH_IFNAR_KO_Prog_12b_12 (KO_HSC_Rep1, MQ fraction 92) are correctly placed as KO_HSC_Rep1 tech 1 fr 9 and tech 2 fr 12; MQ fraction ordering is consistent across all 20 injection series."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 10 labelled mixes (WT HSC/Prog Rep1-3, KO HSC/Prog Rep1-2) x 12 OFFGEL fractions x 2 injections = 240 runs; 20 source names (one per animal-group channel), each spanning 24 runs (12 fractions x techrep 1-2). PBS and pI:C channels of one mix are distinct biological samples with distinct source names; the two injections share source. Factors cell type, genotype and treatment are encoded in matching characteristics[...] and factor value[...] columns. WT label swap in Rep2 only matches the protocol and ISG ratios. KO treatment is not available (see minor finding)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value asserts more than its sources: WT treatment direction is inferred but unambiguous (|log2 H/L| ~2-5 for ISGs, sign flips only in Rep2); KO direction, mouse sex/age/strain are left not available rather than guessed; the protocol's KO-swap sentence conflicts with weak residual data, so withholding is correct. Documented specimen identity is retained: cell type, FACS enrichment, bone marrow, 16 h sampling time, genotype. The removed sample-material column carried only gate text now held in the manifest; no TERMS column for these templates holds immunophenotype gates (enrichment marker is single-cell only), so nothing required was dropped."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics: exit 0; -t vertebrates: exit 0; union: exit 0. sdrf-tools structure exit 0; sdrf-tools score 100/100; sdrf-tools check exit 1 solely for 2 PRIDE-label false positives; sdrf-tools audit-corpus --deep on this accession: action promote, severity info, no findings. sdrf-tools schema-check evidence manifest valid; manifest-coverage covers all columns (producer validation file, re-consistent with these runs)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[treatment] / factor value[treatment], KO_* rows (192 rows)",
+      "message": "IFNAR-/- PBS vs poly(I:C) channel assignment is unknown, so the KO treatment comparison is not encoded.",
+      "evidence": "ISGs absent from KO proteinGroups; Stat1 KO H/L -0.27 to 0.94; protocol swap sentence ambiguous; paper full text HTTP 403. If the paper or authors later state the KO channel map, replace not available with Vehicle Control / Poly IC per channel."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "comment[label]",
+      "message": "sdrf-tools check flags DIMETHYL0/DIMETHYL4 as wrong ontology and parse_sdrf convert-openms rejects dimethyl labels.",
+      "evidence": "TERMS.tsv requires PRIDE for comment[label]; both are tool limitations, not SDRF errors."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[cell type] Prog_* rows",
+      "message": "Progenitor population uses the generic CL:0008001 hematopoietic precursor cell; PRIDE tags CL:0000837 multipotent progenitor.",
+      "evidence": "The Lin-cKit+CD150+CD48+ gate (no Sca-1) is not a multipotent-progenitor gate; the generic parent is the defensible choice."
+    }
+  ]
+}

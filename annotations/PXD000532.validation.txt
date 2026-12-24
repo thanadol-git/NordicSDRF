@@ -1,0 +1,203 @@
+===== round 1 (2026-12-23T21:23:43Z) — nordic5_20261223_2044 initial annotation; sha256 3d9febe3a8f114e57f4c7b7f29ec0dce5d09a862c78046415348c64e9916ff9e =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000532.sdrf.tsv -t ms-proteomics -t plants -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000532.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000532.sdrf.tsv -t ms-proteomics -t plants
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ timeout 900 /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000532.sdrf.tsv -t ms-proteomics -t clinical-metadata   (rerun: the first attempt hung >20 min on OLS network calls and was killed)
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD000532.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD000532.sdrf.tsv
+Hallucination Report: annotations/PXD000532.sdrf.tsv
+  Terms checked:     12
+  Verified:          12
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools score annotations/PXD000532.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD000532.sdrf.tsv --record annotations/evidence/PXD000532/pride.json --accession PXD000532
+PXD000532: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD000532.sdrf.tsv -t2   (run in scratch dir)
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD000532.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[growth condition]']
+Conditions (3): dict_keys(['wild type', 'hipI-SOD antisense line AS-SOD9', 'hipI-SOD antisense line AS-SOD24'])
+Files per condition: dict_values([9, 9, 9])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 27 times.
+WARNING: "No sample number identifier" occurred 54 times.
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD000532.sdrf.tsv
+exit code: 0
+experimental_design.tsv
+openms.tsv
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD000532.evidence.json
+annotations/PXD000532.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD000532.sdrf.tsv annotations/PXD000532.evidence.json
+Manifest covers every column with a value (25 column(s)).
+exit code: 0
+
+NOTE: reconcile MINOR cleavage_agent_unsupported is answered by the paper ('0.6 ug of trypsin ... digested overnight') and PRIDE XML 'enzyme digestion: Trypsin' (manifest sources paper, pride-xml).
+===== round 2 (2026-12-24T08:29:33Z) — external review FAIL fixes: clinical-metadata template removed (genotype kept); characteristics[age]=12W added; sha256 0289c3400f2e08681873d49d79f2062003d757f23254f6bfb820f3eafd4fe207 =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000532.sdrf.tsv -t ms-proteomics -t plants
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000532.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD000532.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD000532.sdrf.tsv
+Hallucination Report: annotations/PXD000532.sdrf.tsv
+  Terms checked:     12
+  Verified:          12
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools score annotations/PXD000532.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD000532.sdrf.tsv --record annotations/evidence/PXD000532/pride.json --accession PXD000532
+PXD000532: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD000532.sdrf.tsv -t2   (run in scratch dir)
+Files per condition: dict_values([9, 9, 9])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 27 times.
+WARNING: "No sample number identifier" occurred 54 times.
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD000532.sdrf.tsv
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD000532.evidence.json
+annotations/PXD000532.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD000532.sdrf.tsv annotations/PXD000532.evidence.json
+Manifest covers every column with a value (26 column(s)).
+exit code: 0
+
+===== round 3 (2026-12-24T09:28:15Z) — corpus-audit fix: comment[fractionation method] = NT=gas-phase fractionation (no PRIDE:0000550 child exists for gas-phase / precursor m/z-window fractionation; NT-only form, validator warning expected); sha256 b5577dbfa93b203ea0de0ce25708f39ffd8a03bc57b2ad3fd596f0d4e0604804 =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000532.sdrf.tsv -t ms-proteomics -t plants
+WARNING: Term: NT=gas-phase fractionation in column 'comment[fractionation method]', is not found in the given ontology list pride
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD000532.sdrf.tsv -t ms-proteomics
+WARNING: Term: NT=gas-phase fractionation in column 'comment[fractionation method]', is not found in the given ontology list pride
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD000532.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD000532.sdrf.tsv
+Hallucination Report: annotations/PXD000532.sdrf.tsv
+  Terms checked:     12
+  Verified:          12
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools score annotations/PXD000532.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD000532.sdrf.tsv --record annotations/evidence/PXD000532/pride.json --accession PXD000532
+PXD000532: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD000532.sdrf.tsv -t2   (run in scratch dir)
+Files per condition: dict_values([9, 9, 9])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 27 times.
+WARNING: "No sample number identifier" occurred 54 times.
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD000532.sdrf.tsv
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools audit-corpus --root /home/thanadol/Documents/GitHub/sdrf-annotated-datasets --accessions <file: PXD000532> --local-annotations annotations --deep --no-review-gate
+Corpus audit — 1 accessions
+Root: /home/thanadol/Documents/GitHub/sdrf-annotated-datasets
+
+Presence:
+  local_sdrf                   1
+
+Actions:
+  promote                      1
+
+Priority rows (showing up to 40 of 1):
+ACCESSION    ACTION           SEV      CLASSES / FINDINGS
+PXD000532    promote          info     local_sdrf  
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD000532.evidence.json
+annotations/PXD000532.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD000532.sdrf.tsv annotations/PXD000532.evidence.json
+Manifest covers every column with a value (27 column(s)).
+exit code: 0
+

@@ -1,0 +1,167 @@
+===== round 1 (2026-12-23T21:21:34Z) — PXD000531 annotation, batch nordic5_20261223_2044 =====
+$ parse_sdrf validate-sdrf -s annotations/PXD000531.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD000531.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD000531.sdrf.tsv -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD000531.sdrf.tsv -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD000531.sdrf.tsv
+1 structural problem(s):
+  technical-replicate-varies-within-file [comment[technical replicate]]: 72 data file(s) carry more than one technical replicate value ('110316_FM_pool2_IPG_4_425_fr_01.raw' has ['1', '2']; '110316_FM_pool2_IPG_4_425_fr_02.raw' has ['1', '2']; '110316_FM_pool2_IPG_4_425_fr_03.raw' has ['1', '2']; ...); every row of one run shares its injection, so give a sample that two runs share one source name per run instead
+exit code: 1
+
+$ sdrf-tools check annotations/PXD000531.sdrf.tsv
+Hallucination Report: annotations/PXD000531.sdrf.tsv
+  Terms checked:     19
+  Verified:          19
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD000531.sdrf.tsv
+Quality Score: 99/100 (Excellent)
+
+  Completeness:  96/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[developmental stage]
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD000531.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD000531/evidence/pride.json --accession PXD000531
+PXD000531: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD000531.sdrf.tsv -t2 (in scratch dir)
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD000531.sdrf.tsv
+Factor columns: ['factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[sample type]', 'characteristics[depletion]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 90, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 150, in openms_convert
+    self._process_label(row, f2c, raw, sdrf)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 293, in _process_label
+    raise ValueError("Label " + str(row["comment[label]"]) + " is not recognized")
+ValueError: Label iTRAQ113 is not recognized
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 790, in main
+    cli()
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 93, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Label iTRAQ113 is not recognized
+exit code: 1
+===== round 2 (2026-12-24T07:55:38Z) — fixes: internal-standard aliquot per iPool as its own source (technical replicate 1 everywhere); age 'pooled' -> 'not available' (validator rejects 'pooled' for age) =====
+$ parse_sdrf validate-sdrf -s annotations/PXD000531.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD000531.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD000531.sdrf.tsv -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD000531.sdrf.tsv -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD000531.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD000531.sdrf.tsv
+Hallucination Report: annotations/PXD000531.sdrf.tsv
+  Terms checked:     19
+  Verified:          19
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD000531.sdrf.tsv
+Quality Score: 99/100 (Excellent)
+
+  Completeness:  96/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[developmental stage]
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD000531.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD000531/evidence/pride.json --accession PXD000531
+PXD000531: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD000531.sdrf.tsv -t2 (in scratch dir)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 93, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Label iTRAQ113 is not recognized
+exit code: 1
+NOTE: convert-openms fails on bare 'iTRAQ113' labels because sdrf_pipelines/converters/openms/openms.py _process_label tests the case-sensitive substring 'ITRAQ'; the bare 'iTRAQ113' form is the one format-rules.md prescribes. Tool defect, not an SDRF error.
+$ sdrf-tools schema-check annotations/PXD000531.evidence.json
+annotations/PXD000531.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD000531.sdrf.tsv annotations/PXD000531.evidence.json
+Manifest covers every column with a value (25 column(s)).
+exit code: 0
+
+$ sdrf-tools review-gate track annotations/PXD000531.sdrf.tsv --cwd /home/thanadol/Documents/GitHub/NordicSDRF
+annotations/PXD000531.sdrf.tsv
+exit code: 0

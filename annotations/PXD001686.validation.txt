@@ -1,0 +1,222 @@
+===== round 1 (2026-12-23T21:05:52Z) =====
+$ parse_sdrf validate-sdrf -s annotations/PXD001686.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata
+WARNING: Invalid value 'SN=TIF_patient55;SN=TIF_patient69;SN=TIF_patient70;SN=TIF_patient74;SN=TIF_patient78;SN=TIF_patient79;SN=TIF_patient84;SN=TIF_patient86;SN=TIF_patient87;SN=TIF_patient94;SN=TIF_patient102;SN=TIF_patient104;SN=TIF_patient105;SN=TIF_patient106;SN=TIF_patient109;SN=TIF_patient111;SN=TIF_patient112;SN=TIF_patient117;SN=TIF_patient120;SN=TIF_patient128;SN=TIF_patient129;SN=TIF_patient133;SN=TIF_patient155;SN=TIF_patient158;SN=TIF_patient161;SN=TIF_patient200;SN=TIF_patient202;SN=TIF_patient203;SN=TIF_patient229;SN=TIF_patient232;SN=TIF_patient234;SN=TIF_patient237;SN=TIF_patient258;SN=TIF_patient289;SN=TIF_patient383' - must be one of the allowed values
+WARNING: Term: luminal breast cancer subtype in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+WARNING: Term: HER2 breast cancer subtype in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+WARNING: Term: TNBC breast cancer subtype in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+ERROR: Value 'pooled' does not match required pattern
+ERROR: Value 'patient 55' does not match required pattern
+ERROR: Value 'patient 69' does not match required pattern
+ERROR: Value 'patient 70' does not match required pattern
+ERROR: Value 'patient 74' does not match required pattern
+ERROR: Value 'patient 78' does not match required pattern
+ERROR: Value 'patient 79' does not match required pattern
+ERROR: Value 'patient 84' does not match required pattern
+ERROR: Value 'patient 86' does not match required pattern
+ERROR: Value 'patient 87' does not match required pattern
+ERROR: Value 'patient 94' does not match required pattern
+ERROR: Value 'patient 102' does not match required pattern
+ERROR: Value 'patient 104' does not match required pattern
+ERROR: Value 'patient 105' does not match required pattern
+ERROR: Value 'patient 106' does not match required pattern
+ERROR: Value 'patient 109' does not match required pattern
+ERROR: Value 'patient 111' does not match required pattern
+ERROR: Value 'patient 112' does not match required pattern
+ERROR: Value 'patient 117' does not match required pattern
+ERROR: Value 'patient 120' does not match required pattern
+ERROR: Value 'patient 128' does not match required pattern
+ERROR: Value 'patient 129' does not match required pattern
+ERROR: Value 'patient 133' does not match required pattern
+ERROR: Value 'patient 155' does not match required pattern
+ERROR: Value 'patient 158' does not match required pattern
+ERROR: Value 'patient 161' does not match required pattern
+ERROR: Value 'patient 200' does not match required pattern
+ERROR: Value 'patient 202' does not match required pattern
+ERROR: Value 'patient 203' does not match required pattern
+ERROR: Value 'patient 229' does not match required pattern
+ERROR: Value 'patient 232' does not match required pattern
+ERROR: Value 'patient 234' does not match required pattern
+ERROR: Value 'patient 237' does not match required pattern
+ERROR: Value 'patient 258' does not match required pattern
+ERROR: Value 'patient 289' does not match required pattern
+ERROR: Value 'patient 383' does not match required pattern
+There were validation errors.
+exit code: 1
+
+$ sdrf-tools structure annotations/PXD001686.sdrf.tsv
+1 structural problem(s):
+  technical-replicate-varies-within-file [comment[technical replicate]]: 216 data file(s) carry more than one technical replicate value ('Maria_20140814_TIF_pool2_TMT10_250ugIPG37-49_7of15ul_fr01.raw' has ['1', '2']; 'Maria_20140814_TIF_pool2_TMT10_250ugIPG37-49_7of15ul_fr02.raw' has ['1', '2']; 'Maria_20140814_TIF_pool2_TMT10_250ugIPG37-49_7of15ul_fr03.raw' has ['1', '2']; ...); every row of one run shares its injection, so give a sample that two runs share one source name per run instead
+exit code: 1
+
+$ sdrf-tools check annotations/PXD001686.sdrf.tsv
+Hallucination Report: annotations/PXD001686.sdrf.tsv
+  Terms checked:     18
+  Verified:          18
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD001686.sdrf.tsv
+Quality Score: 96/100 (Excellent)
+
+  Completeness:  96/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   83/100 ████████░░
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[developmental stage]
+
+  Consistency issues:
+    - Age 'pooled' not in standard format (e.g. 58Y)
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD001686.sdrf.tsv --record annotations/evidence/PXD001686/pride.json --accession PXD001686
+PXD001686: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD001686.sdrf.tsv -t2 (in scratch dir)
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD001686.sdrf.tsv
+Factor columns: ['factor value[phenotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[treatment status]', 'characteristics[sampling site]', 'characteristics[tumor grading]']
+Conditions (4): dict_keys(['luminal breast cancer subtype', 'HER2 breast cancer subtype', 'TNBC breast cancer subtype', 'not applicable'])
+Files per condition: dict_values([1368, 288, 864, 288])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 2808 times.
+WARNING: "No sample number identifier" occurred 5616 times.
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD001686.sdrf.tsv
+exit code: 0
+===== round 2 (2026-12-23T21:09:21Z) — fixes: characteristics[individual] patient_<id> (identifier pattern); per-TMT-set internal-standard source names so technical replicate is constant within each file =====
+$ parse_sdrf validate-sdrf -s annotations/PXD001686.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata
+WARNING: Invalid value 'SN=TIF_patient55;SN=TIF_patient69;SN=TIF_patient70;SN=TIF_patient74;SN=TIF_patient78;SN=TIF_patient79;SN=TIF_patient84;SN=TIF_patient86;SN=TIF_patient87;SN=TIF_patient94;SN=TIF_patient102;SN=TIF_patient104;SN=TIF_patient105;SN=TIF_patient106;SN=TIF_patient109;SN=TIF_patient111;SN=TIF_patient112;SN=TIF_patient117;SN=TIF_patient120;SN=TIF_patient128;SN=TIF_patient129;SN=TIF_patient133;SN=TIF_patient155;SN=TIF_patient158;SN=TIF_patient161;SN=TIF_patient200;SN=TIF_patient202;SN=TIF_patient203;SN=TIF_patient229;SN=TIF_patient232;SN=TIF_patient234;SN=TIF_patient237;SN=TIF_patient258;SN=TIF_patient289;SN=TIF_patient383' - must be one of the allowed values
+WARNING: Term: luminal breast cancer subtype in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+WARNING: Term: HER2 breast cancer subtype in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+WARNING: Term: TNBC breast cancer subtype in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+ERROR: Value 'pooled' does not match required pattern
+There were validation errors.
+exit code: 1
+
+$ sdrf-tools structure annotations/PXD001686.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD001686.sdrf.tsv
+Hallucination Report: annotations/PXD001686.sdrf.tsv
+  Terms checked:     18
+  Verified:          18
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD001686.sdrf.tsv
+Quality Score: 96/100 (Excellent)
+
+  Completeness:  96/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   83/100 ████████░░
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[developmental stage]
+
+  Consistency issues:
+    - Age 'pooled' not in standard format (e.g. 58Y)
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD001686.sdrf.tsv --record annotations/evidence/PXD001686/pride.json --accession PXD001686
+PXD001686: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD001686.sdrf.tsv -t2 (in scratch dir)
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD001686.sdrf.tsv
+Factor columns: ['factor value[phenotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[treatment status]', 'characteristics[sampling site]', 'characteristics[tumor grading]']
+Conditions (4): dict_keys(['luminal breast cancer subtype', 'HER2 breast cancer subtype', 'TNBC breast cancer subtype', 'not applicable'])
+Files per condition: dict_values([1368, 288, 864, 288])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 2808 times.
+WARNING: "No sample number identifier" occurred 5616 times.
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD001686.sdrf.tsv
+exit code: 0
+
+===== round 3 (2026-12-23T21:13:18Z) — fix: internal-standard characteristics[age] 'pooled' -> 'not available' (installed age validator rejects 'pooled'); one round beyond the two-round budget because the fix was a single sentinel value =====
+$ parse_sdrf validate-sdrf -s annotations/PXD001686.sdrf.tsv -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata
+WARNING: Invalid value 'SN=TIF_patient55;SN=TIF_patient69;SN=TIF_patient70;SN=TIF_patient74;SN=TIF_patient78;SN=TIF_patient79;SN=TIF_patient84;SN=TIF_patient86;SN=TIF_patient87;SN=TIF_patient94;SN=TIF_patient102;SN=TIF_patient104;SN=TIF_patient105;SN=TIF_patient106;SN=TIF_patient109;SN=TIF_patient111;SN=TIF_patient112;SN=TIF_patient117;SN=TIF_patient120;SN=TIF_patient128;SN=TIF_patient129;SN=TIF_patient133;SN=TIF_patient155;SN=TIF_patient158;SN=TIF_patient161;SN=TIF_patient200;SN=TIF_patient202;SN=TIF_patient203;SN=TIF_patient229;SN=TIF_patient232;SN=TIF_patient234;SN=TIF_patient237;SN=TIF_patient258;SN=TIF_patient289;SN=TIF_patient383' - must be one of the allowed values
+WARNING: Term: luminal breast cancer subtype in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+WARNING: Term: HER2 breast cancer subtype in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+WARNING: Term: TNBC breast cancer subtype in column 'characteristics[phenotype]', is not found in the given ontology list pato;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD001686.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD001686.sdrf.tsv
+Hallucination Report: annotations/PXD001686.sdrf.tsv
+  Terms checked:     18
+  Verified:          18
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD001686.sdrf.tsv
+Quality Score: 99/100 (Excellent)
+
+  Completeness:  96/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[developmental stage]
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD001686.sdrf.tsv --record annotations/evidence/PXD001686/pride.json --accession PXD001686
+PXD001686: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD001686.sdrf.tsv -t2 (in scratch dir)
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD001686.sdrf.tsv
+Factor columns: ['factor value[phenotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[treatment status]', 'characteristics[sampling site]', 'characteristics[tumor grading]']
+Conditions (4): dict_keys(['luminal breast cancer subtype', 'HER2 breast cancer subtype', 'TNBC breast cancer subtype', 'not applicable'])
+Files per condition: dict_values([1368, 288, 864, 288])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 2808 times.
+WARNING: "No sample number identifier" occurred 5616 times.
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/annotations/PXD001686.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools schema-check annotations/PXD001686.evidence.json
+annotations/PXD001686.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD001686.sdrf.tsv annotations/PXD001686.evidence.json
+Manifest covers every column with a value (31 column(s)).
+exit code: 0
+
+===== manifest checks after limitation wording edit =====
+$ sdrf-tools schema-check annotations/PXD001686.evidence.json
+annotations/PXD001686.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD001686.sdrf.tsv annotations/PXD001686.evidence.json
+Manifest covers every column with a value (31 column(s)).
+exit code: 0
+

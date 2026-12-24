@@ -1,0 +1,79 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD001810-sites.sdrf.tsv",
+ "artifact_sha256": "0e7dde517a374e67753fcb3908d87955e71035fcf5995da46ac3defe7ef863bf",
+ "verdict": "PASS",
+ "summary": "Site arm (Q Exactive, 16 label-free RAW) independently verified; only minor findings; sdrf-tools check flag on QQTGG is a refuted false positive.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh-context adversarial reviewer subagent (review round 5); producer transcript, prior review.json files and PXD001810.report.md not read; all sources re-fetched into private scratch review5-PXD001810/"
+ },
+ "evidence_manifest": "annotations/PXD001810-sites.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t clinical-metadata: exit 0, warnings only; parse_sdrf auto-template validate: exit 0; sdrf-tools structure: exit 0 'Structure OK'; every column name matched to TERMS.tsv; 4 declared templates exist in templates.yaml (human and clinical-metadata are both sample layer, not mutually exclusive); no reserved-word or structured-value errors."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "OLS4 live: CHEBI:25255 methyl methanesulfonate, NCIT:C83280 Exposure Duration, MONDO:0005153 cervical adenocarcinoma, HANCESTRO:0568 African American, CL:0000066 epithelial cell, UBERON:0000002 uterine cervix, PRIDE:0000568 SDS PAGE, PRIDE:0000627 DDA, MS:1000083, MS:1001309 Lys-C all resolve, none obsolete; UNIMOD 481 Label:2H(4), 188 Label:13C(6), 259 Label:13C(6)15N(2), 267 Label:13C(6)15N(4), 7 Deamidated, 2082 QQTGG, 2083 Pyro-QQTGG resolve. All column names are TERMS.tsv terms (compound, dose, exposure duration, genetic modification, sampling site licensed by declared clinical-metadata v1.0.0; treatment/enrichment process are sample-metadata terms inherited by all templates)."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "PRIDE: His10-SUMO-2-K0-Q87R HeLa, label-free, Lys-C then trypsin, Q-Exactive, MaxQuant 1.5.1.2 with QQTGG/pyro-QQTGG variable. Paper Fig 1E: four sets MMS 0.02% 90 min, four control treated. Supp: top 5, NCE 25%, scan range 300-1,750 m/z, 6 ppm precursor, 20 ppm fragment, Carbamidomethyl fixed, Acetyl/Oxidation/QQTGG/Pyro-QQTGG variable. Cellosaurus CVCL_RJ62 'HeLa His10-SUMO-2 K0-Q87R' (HI CVCL_0030, female, African American, cervix; RX PubMed=25218447). RAW headers of 11/16 site files read (others throttled): Q Exactive, HCD 25, sample names 'Hela1223 CTRL_n'/'MMS_n' match BRn in the file names; TR1/TR2 of one BR share the same sample name (re-injection)."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "16 QE_IA_QQMMS RAW files (Control/MMS x BR1-4 x TR1-2), one row each; all present in PRIDE files/all; none missing or duplicated; no overlap with -exp1/-exp2."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "8 source names = 4 BR x 2 conditions; TR1/TR2 share source name; factor value[treatment] encodes the comparison; biological replicate 1-4 within condition; label free sample; fraction 1."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "All values traced; derived Cellosaurus line used rather than parent. No unsupported specificity found."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t clinical-metadata: exit 0, warnings only; parse_sdrf auto-template validate: exit 0; sdrf-tools structure: exit 0 'Structure OK'; sdrf-tools score 99/100. sdrf-tools check reports QQTGG/Pyro-QQTGG as 'hallucinated' from its offline map; independently refuted via OLS4 (UNIMOD:2082 'QQTGG', UNIMOD:2083 'Pyro-QQTGG', 'SUMOylation leaving ...', not obsolete) - tool false positive, not an artifact defect."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "ontology",
+   "location": "characteristics[genetic modification] / factor value[genetic modification] all rows",
+   "message": "Free-text construct descriptions instead of EFO terms (validator warning).",
+   "evidence": "clinical-metadata template validator is warning-level; values describe a transduced construct, consistent with repository convention (e.g. PXD024634, PXD007577). Optional improvement: none required."
+  },
+  {
+   "severity": "minor",
+   "category": "spec",
+   "location": "characteristics[dose] MMS rows",
+   "message": "'0.02 %' does not match the dose unit list (warning).",
+   "evidence": "Paper and Figure 1 legend state only '0.02% MMS'; conversion would need unstated assumptions, so keeping the reported value is acceptable."
+  },
+  {
+   "severity": "minor",
+   "category": "ontology",
+   "location": "characteristics[disease] all rows",
+   "message": "Cellosaurus disease is the more specific 'Human papillomavirus-related endocervical adenocarcinoma' (NCIt C27677); MONDO cervical adenocarcinoma is a correct, less specific parent.",
+   "evidence": "Cellosaurus CVCL_0030 / CVCL_RJ62 DI lines."
+  },
+  {
+   "severity": "minor",
+   "category": "consistency",
+   "location": "characteristics[treatment] / factor value[treatment] control rows",
+   "message": "Control level is 'mock treatment' here but 'untreated' in -exp1/-exp2.",
+   "evidence": "Paper wording differs ('control treated' for sites, 'untreated' in Results for SILAC); acceptable, harmonising would aid cross-file comparison."
+  },
+  {
+   "severity": "minor",
+   "category": "technical",
+   "location": "BR1 TR1 rows (Control_BR1_TR1, MMS_BR1_TR1)",
+   "message": "RAW headers show method 'Rochellle_setting_2ul_10 longer gradient' for these runs vs '4ul_250MS2IT_Top5' for most others; annotated SDRF columns (HCD, 25 NCE, orbitrap) are unaffected.",
+   "evidence": "RAW header method paths; no SDRF column encodes TopN/injection volume."
+  }
+ ]
+}
