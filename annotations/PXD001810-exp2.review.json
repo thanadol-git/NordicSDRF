@@ -1,0 +1,65 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD001810-exp2.sdrf.tsv",
+ "artifact_sha256": "2ed51bbf388002f7fc82a56b34095d8ae910d01dd88cbdc361baafa65368b033",
+ "verdict": "PASS",
+ "summary": "Exp2 (Q Exactive, 20 RAW, 60 SILAC rows) independently verified; channel assignment confirmed by proteins2 ratios; only minor findings.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh-context adversarial reviewer subagent (review round 5); producer transcript, prior review.json files and PXD001810.report.md not read; all sources re-fetched into private scratch review5-PXD001810/"
+ },
+ "evidence_manifest": "annotations/PXD001810-exp2.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t clinical-metadata: exit 0, warnings only; parse_sdrf auto-template validate: exit 0; sdrf-tools structure: exit 0 'Structure OK'; every column name matched to TERMS.tsv; 4 declared templates exist in templates.yaml (human and clinical-metadata are both sample layer, not mutually exclusive); no reserved-word or structured-value errors."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "OLS4 live: CHEBI:25255 methyl methanesulfonate, NCIT:C83280 Exposure Duration, MONDO:0005153 cervical adenocarcinoma, HANCESTRO:0568 African American, CL:0000066 epithelial cell, UBERON:0000002 uterine cervix, PRIDE:0000568 SDS PAGE, PRIDE:0000627 DDA, MS:1000083, MS:1001309 Lys-C all resolve, none obsolete; UNIMOD 481 Label:2H(4), 188 Label:13C(6), 259 Label:13C(6)15N(2), 267 Label:13C(6)15N(4), 7 Deamidated, 2082 QQTGG, 2083 Pyro-QQTGG resolve. All column names are TERMS.tsv terms (compound, dose, exposure duration, genetic modification, sampling site licensed by declared clinical-metadata v1.0.0; treatment/enrichment process are sample-metadata terms inherited by all templates)."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "Paper: second replicate MMS FLAG-SUMO-2 light, mock FLAG-SUMO-2 medium, parental heavy; medium K4/R6, heavy K8/R10. Supp: Q-Exactive HCD NCE 25%, 4.5 ppm/20 ppm, two elutions (FLAG peptide, SDS) x ten slices. _proteins2_proteinGroups.txt re-downloaded: experiments Pep-MMS2 and SDS-MMS2; SMT3B H/L 0.05, H/M 0.04 (heavy=parental); JARID1B M/L norm 3.49 and JARID1C 0.58 (light=MMS, consistent with Exp1 direction and paper); 'Deamidation (NQ) Site IDs' column present (absent in proteins1), supporting Deamidated variable mod. RAW headers S1 (20120105) and S11 (20120102): Q Exactive, method CE25_150min_FastMethod_nolockmass, NCE 25.0."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "20 Q Exactive RAW files S1-S20 (S1-S10 dated 20120105, S11-S20 dated 20120102), 3 SILAC rows each; all present in PRIDE files/all, none duplicated, no overlap with -exp1/-sites."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "60 rows = 20 runs x 3 channels; 3 source names for 3 cultures; factors genetic modification x treatment encoded; biological replicate numbering consistent with -exp1; technical replicate 1; fraction 1-20 unique per run; one sample preparation batch (single SILAC mix)."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "Elution-to-slice assignment is unknown and correctly not encoded (disclosed). Deamidation taken from deposited search output, not invented. No unsupported specificity found."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t clinical-metadata: exit 0, warnings only; parse_sdrf auto-template validate: exit 0; sdrf-tools structure: exit 0 'Structure OK'; sdrf-tools check: CLEAN; sdrf-tools score 99/100."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "ontology",
+   "location": "characteristics[genetic modification] / factor value[genetic modification] all rows",
+   "message": "Free-text construct descriptions instead of EFO terms (validator warning).",
+   "evidence": "clinical-metadata template validator is warning-level; values describe a transduced construct, consistent with repository convention (e.g. PXD024634, PXD007577). Optional improvement: none required."
+  },
+  {
+   "severity": "minor",
+   "category": "spec",
+   "location": "characteristics[dose] MMS rows",
+   "message": "'0.02 %' does not match the dose unit list (warning).",
+   "evidence": "Paper and Figure 1 legend state only '0.02% MMS'; conversion would need unstated assumptions, so keeping the reported value is acceptable."
+  },
+  {
+   "severity": "minor",
+   "category": "ontology",
+   "location": "characteristics[disease] all rows",
+   "message": "Cellosaurus disease is the more specific 'Human papillomavirus-related endocervical adenocarcinoma' (NCIt C27677); MONDO cervical adenocarcinoma is a correct, less specific parent.",
+   "evidence": "Cellosaurus CVCL_0030 / CVCL_RJ62 DI lines."
+  }
+ ]
+}

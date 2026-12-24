@@ -1,0 +1,72 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD001810-exp1.sdrf.tsv",
+ "artifact_sha256": "7305ac57a74bf5bdeb8e15940e8720d2bd1c20bc7f71c4c03180cf7cb891982f",
+ "verdict": "PASS",
+ "summary": "Exp1 (Velos, 42 RAW, 84 SILAC rows) independently verified against PRIDE, paper, supplement, proteins1 MaxQuant ratios, RAW headers and Cellosaurus; only minor findings.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh-context adversarial reviewer subagent (review round 5); producer transcript, prior review.json files and PXD001810.report.md not read; all sources re-fetched into private scratch review5-PXD001810/"
+ },
+ "evidence_manifest": "annotations/PXD001810-exp1.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t clinical-metadata: exit 0, warnings only; parse_sdrf auto-template validate: exit 0; sdrf-tools structure: exit 0 'Structure OK'; every column name matched to TERMS.tsv; 4 declared templates exist in templates.yaml (human and clinical-metadata are both sample layer, not mutually exclusive); no reserved-word or structured-value errors."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "OLS4 live: CHEBI:25255 methyl methanesulfonate, NCIT:C83280 Exposure Duration, MONDO:0005153 cervical adenocarcinoma, HANCESTRO:0568 African American, CL:0000066 epithelial cell, UBERON:0000002 uterine cervix, PRIDE:0000568 SDS PAGE, PRIDE:0000627 DDA, MS:1000083, MS:1001309 Lys-C all resolve, none obsolete; UNIMOD 481 Label:2H(4), 188 Label:13C(6), 259 Label:13C(6)15N(2), 267 Label:13C(6)15N(4), 7 Deamidated, 2082 QQTGG, 2083 Pyro-QQTGG resolve. All column names are TERMS.tsv terms (compound, dose, exposure duration, genetic modification, sampling site licensed by declared clinical-metadata v1.0.0; treatment/enrichment process are sample-metadata terms inherited by all templates)."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "PRIDE v3 project (Velos for Exp1, light/heavy SILAC, FLAG-IP, SDS-PAGE, in-gel trypsin). Paper PMC4514456: 0.02% MMS 90 min; label-swap rep1 MMS heavy / mock light. Supp: Velos HCD NCE 35%, 4.5 ppm precursor, 20 ppm fragment, Carbamidomethyl fixed, Oxidation/Acetyl variable, ten slices per elution. _proteins1_proteinGroups.txt re-downloaded: experiments CTRL and MMS2 only, Ratio H/L only; CTRL SUMO2 H/L 11.6, RanGAP1 15.0 (heavy=FLAG-SUMO-2, light=parental); CTRL JARID1C H/L norm 0.49 (no MMS-induced enrichment, supports untreated CTRL mix); MMS2 JARID1B 0.32, PML 0.19, JARID1C 7.77 normalized (heavy=MMS, matching paper's down/up regulation). RAW headers read: 20091127 H01/S05 'LTQ Orbitrap Velos', Activation Type CID, method 150min_Top10-CID-ITMS2; 20091203 H11 Activation HCD, 60min_Top10HCD. Cellosaurus CVCL_0030 female 30Y6M, African American, cervix."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "PRIDE files/all (83 entries, all projectAccessions contain PXD001810, 78 RAW): this SDRF covers the 42 Velos RAW files (H01-H10/S01-S10 of 20091127 and H01-H11/S01-S11 of 20091203), each with 2 SILAC rows; none missing, duplicated or non-RAW; union with -exp2 (20) and -sites (16) = 78 distinct files, no overlap."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "84 rows = 42 runs x 2 channels. 4 source names = 4 independently labelled cultures; factors genetic modification x treatment encoded in characteristics + factor value. Biological replicate numbering within (modification, treatment) group consistent with -exp2 (parental 1/2; FLAG untreated 1,2/3; FLAG MMS 1/2). Technical replicate 1 = 20091127 CID series, 2 = 20091203 HCD series of same slice digests; fraction = slice number; dissociation/analyzer/CE/fragment tolerance vary per series as headers show. Sample preparation batch = SILAC mix."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "Every nontrivial value traced to paper, supp, MaxQuant output, RAW header or Cellosaurus. CID-series collision energy and ion-trap fragment tolerance left 'not available' rather than guessed; Exp1 CTRL-mix mapping disclosed as file-name inference (corroborated by ratios above). Donor age/sex/ancestry are Cellosaurus donor facts. No unsupported specificity found; no documented specimen identity omitted."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t clinical-metadata: exit 0, warnings only; parse_sdrf auto-template validate: exit 0; sdrf-tools structure: exit 0 'Structure OK'; sdrf-tools check: CLEAN (18/18 verified); sdrf-tools score 99/100. Warnings: free-text enrichment process, genetic modification, 'untreated', dose pattern."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "ontology",
+   "location": "characteristics[genetic modification] / factor value[genetic modification] all rows",
+   "message": "Free-text construct descriptions instead of EFO terms (validator warning).",
+   "evidence": "clinical-metadata template validator is warning-level; values describe a transduced construct, consistent with repository convention (e.g. PXD024634, PXD007577). Optional improvement: none required."
+  },
+  {
+   "severity": "minor",
+   "category": "spec",
+   "location": "characteristics[dose] MMS rows",
+   "message": "'0.02 %' does not match the dose unit list (warning).",
+   "evidence": "Paper and Figure 1 legend state only '0.02% MMS'; conversion would need unstated assumptions, so keeping the reported value is acceptable."
+  },
+  {
+   "severity": "minor",
+   "category": "ontology",
+   "location": "characteristics[disease] all rows",
+   "message": "Cellosaurus disease is the more specific 'Human papillomavirus-related endocervical adenocarcinoma' (NCIt C27677); MONDO cervical adenocarcinoma is a correct, less specific parent.",
+   "evidence": "Cellosaurus CVCL_0030 / CVCL_RJ62 DI lines."
+  },
+  {
+   "severity": "minor",
+   "category": "technical",
+   "location": "comment[fragment mass tolerance] / comment[collision energy] rows with technical replicate 1 (20091127 CID series)",
+   "message": "'not available' blocks parse_sdrf convert-openms for this file.",
+   "evidence": "No source reports ion-trap fragment tolerance or CID NCE; not available is permitted by TERMS.tsv. Optional: note downstream users must supply a tolerance (e.g. 0.5 Da) if reprocessing."
+  }
+ ]
+}

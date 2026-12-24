@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000444.sdrf.tsv",
+  "artifact_sha256": "eecb1aba991dcff4627f819348799753866d28a52c2a7e35e1460f7c2ba414c1",
+  "verdict": "PASS",
+  "summary": "Round-4 independent review: 195 rows / 65 sources map 1:1 to the 195 deposited .raw files; substrate and condition labels match the PRIDE label key for every row (only documented harmonisation: 2013 'F1b-H2' written as 'F1beta H-2 43-53', confirmed identical FASTA entry KGFLLNRAVQY in both series' msf); instrument, scan range, HCD 30 NCE, Orbitrap MS2 confirmed in RAW headers of both series; search parameters confirmed in msf files of both series; replicate structure matches SI 'analytical triplicates' (3 uL of 18 uL acidified sample). No blocker or important findings; minor findings only.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; producer transcript and report not read; prior review files not relied upon; all sources re-fetched into review4-PXD000444 scratch"
+  },
+  "evidence_manifest": "annotations/PXD000444.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics and default: exit 0, only warnings that free-text treatment values are not NCIT/EFO terms. sdrf-tools structure: OK. Columns are TERMS.tsv/template columns (ms1 scan range PRIDE:0001008 pattern satisfied; sample preparation batch free text) plus one user-defined characteristics[enzyme substrate] mirrored by factor value. No duplicate assay names; 195 unique data files. Active template ms-proteomics v1.1.0 (extends sample-metadata/base) is the right sole template for in vitro peptide assays with no organism-layer sample."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4 re-resolved, none obsolete: MS:1001911 Q Exactive, MS:1001956 unspecific cleavage, MS:1000422 beam-type CID, MS:1000484 orbitrap, PRIDE:0000627 DDA, MS:1002038 label free sample, UNIMOD:2 Amidated, UNIMOD:35 Oxidation, NCBITaxon 3702/4092/10116/4932/9606 labels match. sdrf-tools check 'hallucinated Amidated' is a false positive (OLS confirms UNIMOD:2 = Amidated). material type 'synthetic' is in the template value list."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE v3 project: label key 2012oct12 (1 OOP, 2 PreP1, 3 ctrl; A-L peptides) and 2013jul12 (1 ctrl, 2 OOP, 3 PreP1; A-I) reproduced programmatically for all 195 rows. Paper (PMC3791733) Table 1 source organisms (pF1beta N. plumbaginifolia; pL29, tpACS, pThrRS A. thaliana; SytII rat; octMdh1/octSdh1/Cyt1p/pCox4 S. cerevisiae); 2012 msf FASTA 'P1' = GIKTRKFVFNPPKPRK = Cyt1p 294-309 (yeast). Synthetic origin per SI Peptide Synthesis and Methods (JPT, GenicBio); thrRS-2 = MASSHSLLFSSSFLSKPSS = pThrRS 1-19 (GenicBio). OOP delta1-82 and PreP1 recombinant in E. coli per Results and SI purification. RAW headers (2012 A1_r1, L3_r3; 2013 A11a, I41c): 'Q Exactive - Orbitrap MS', scan range 150-1700 (2012) / 300-1700 (2013), Top10/Top5, 70k/17.5k, 30NCE method names. msf (2012 J1_r1, 2013 C21a): No-Enzyme (Unspecific), 10 ppm, 20 mmu, DynCTermMod Amidated, DynMod Oxidation (M)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files/all: 391 entries, all projectAccessions PXD000444; 195 .raw exactly equal to the set of comment[data file]; assay name = file stem; 2012 H3 has no deposited files and is absent; .msf and community SDRF correctly not listed as data files."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "35 sources x 3 (2012) + 30 sources x 3 (2013) = 195. SI: 3 uL assay + 15 uL FA (=18 uL, matching '3of18ul') run in analytical triplicates -> r1-r3 / a-c are technical replicates 1-3 sharing a source name. Biological replicate numbered within substrate x treatment: F1beta H-2 43-53 and L29 assayed in both series -> 2013 sources = replicate 2; F41/F42 (undefined condition 4) = 1/2. Batch encoded in comment[sample preparation batch]. convert-openms: 58 conditions, 3 or 6 files each. Both comparisons (substrate, enzyme) are in characteristics + factor value columns, not hidden in source names."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Unknowns are left as 'not available' (material type for gifted/Sigma/unstated peptides; condition 4 treatment) or 'control (type not stated)' rather than guessing OOP-E572Q vs no-enzyme; no organism part/cell type/disease invented. Instrument taken from RAW headers over the contradicting PRIDE 'LTQ Orbitrap' field, with limitation recorded. No added per-sample values unsupported by PRIDE, paper, SI, msf or RAW evidence found."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run by reviewer with project .venv: parse_sdrf validate-sdrf -t ms-proteomics exit 0 (warnings only); parse_sdrf validate-sdrf exit 0; sdrf-tools structure exit 0; sdrf-tools check exit 1 solely for the Amidated false positive (verified against OLS); sdrf-tools score 92/100 (organism 'not applicable' consistency note); sdrf-tools schema-check evidence exit 0; manifest-coverage exit 0."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[organism], rows for 2012oct12_E1-E3 (CysD) and 2012oct12_J1-J3 (P22), 18 rows",
+      "message": "Substrate source organism is unknown, not inapplicable; 'not applicable' is used only because the template disallows 'not available'.",
+      "evidence": "CysD has no msf FASTA entry and P22 (CAEQSDVKKEPLNEESKP) is absent from Table 1/Methods. Keep as is unless the source becomes known; the limitation is already recorded in the manifest."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "characteristics[organism], Abeta28/Abeta40 rows (Homo sapiens)",
+      "message": "Human origin of the Sigma amyloid-beta peptides is inferred (standard Sigma product sequence), not stated explicitly in the paper.",
+      "evidence": "Methods: 'Amyloid-beta 1-28, amyloid-beta 1-40 ... purchased from Sigma' without species; could be confirmed from the 2012 L / 2013 I msf FASTA sequence."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[treatment] 'control (type not stated)'",
+      "message": "Paper uses catalytically inactive OOP-E572Q as negative control in gel assays, but the PRIDE 'ctrl' is undefined; current wording is appropriately conservative.",
+      "evidence": "Results: 'As a control ... catalytically inactive OOP variant (OOPE572Q)'; SI MS paragraph names only OOP and AtPreP1."
+    }
+  ]
+}
