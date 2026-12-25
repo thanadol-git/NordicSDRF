@@ -1,0 +1,66 @@
+# PXD003190 validation log (round 1; no errors, no rebuild needed)
+# tools: sdrf_pipelines 0.1.6; sdrf-tools from /home/thanadol/Documents/GitHub/sdrf-skills/.venv
+
+$ parse_sdrf validate-sdrf -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261224_2330/annotations/PXD003190.sdrf.tsv -t ms-proteomics -t vertebrates
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261224_2330/annotations/PXD003190.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261224_2330/annotations/PXD003190.sdrf.tsv
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261224_2330/annotations/PXD003190.sdrf.tsv
+  Terms checked:     57
+  Verified:          57
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261224_2330/annotations/PXD003190.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit code: 0
+
+$ sdrf-tools reconcile /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261224_2330/annotations/PXD003190.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD003190/pride.json --accession PXD003190
+PXD003190: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261224_2330/annotations/PXD003190.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261224_2330/annotations/PXD003190.sdrf.tsv
+Factor columns: ['factor value[organism]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (25): dict_keys(['Aepyceros melampus', 'Axis axis', 'Capra ibex', 'Capreolus capreolus', 'Castor fiber', 'Coelodonta antiquitatis', 'Crocuta crocuta', 'Cuon alpinus', 'Dama dama', 'Equus hydruntinus', 'Gulo gulo', 'Lutra lutra', 'Lynx lynx', 'Martes martes', 'Megaloceros giganteus', 'Meles meles', 'Panthera leo', 'Rangifer tarandus', 'Rupicapra rupicapra', 'Saiga tatarica', 'Ursus americanus', 'Ursus arctos', 'Ursus maritimus', 'Vulpes lagopus', 'Vulpes vulpes'])
+Files per condition: dict_values([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+WARNING: "No sample number identifier" occurred 50 times.
+SUCCESS (WARNINGS=1): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261224_2330/annotations/PXD003190.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools schema-check annotations/PXD003190.evidence.json
+annotations/PXD003190.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD003190.sdrf.tsv annotations/PXD003190.evidence.json
+Manifest covers every column with a value (17 column(s)).
+exit code: 0
+
+$ sdrf-tools audit-corpus --root /home/thanadol/Documents/GitHub/sdrf-annotated-datasets --accessions <PXD003190> --local-annotations annotations --deep  (run_nordic_batch.py could not locate sdrf-skills from the worktree, so audit-corpus was run directly)
+wrote /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD003190/audit_deep.json
+PXD003190    review           major    local_sdrf  PXD003190.sdrf.tsv: all rows use biological replicate=1 with 25 distinct source names (often correct; verify only if paper describes numbered replicates)
+findings: biolrep_all_ones (info); review_missing (major, expected: external review pending)
+exit code: 0
+
+$ sdrf-tools review-gate track annotations/PXD003190.sdrf.tsv --cwd /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261224_2330
+annotations/PXD003190.sdrf.tsv
+exit code: 0
+

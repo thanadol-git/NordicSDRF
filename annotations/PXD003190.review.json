@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD003190.sdrf.tsv",
+  "artifact_sha256": "8447a5babbe3f6b955638ce9d6926a22b34b0c56b86eff08475de5866ce884ca",
+  "verdict": "PASS",
+  "summary": "Independent review of the 25-run COL1 reference-species SDRF (Welker et al. 2016 PNAS, Collagen type I database section) found no blocker or important issues; organism, per-run search parameters and instrument were re-derived from PRIDE files/all, the SI, all 25 pepXML search summaries and all 25 RAW headers.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; producer transcript and report.md not read; all sources re-fetched into a private scratchpad (review-PXD003190/)"
+  },
+  "evidence_manifest": "annotations/PXD003190.evidence.json",
+  "confidence": 0.9,
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Every column name is a TERMS.tsv term (33/33). Templates ms-proteomics v1.1.0 + vertebrates v1.1.0 are correct for mammal shotgun MS (no more specific template applies). parse_sdrf validate-sdrf passed for both templates (exit 0); 25 rows, 33 columns, no duplicates."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "All 25 organism binomials resolve to exact, non-obsolete NCBITaxon labels in OLS (e.g. Dama dama NCBITaxon:30532, Equus hydruntinus NCBITaxon:379504). MS:1001911 Q Exactive, MS:1001251 Trypsin, MS:1000422 (HCD), MS:1000484 orbitrap, PRIDE:0000627 DDA, UNIMOD:35, UNIMOD:7 verified; sdrf-tools check: 57/57 verified, 0 hallucinated."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE PXD003190 cites Welker 2016 PNAS (PMID 27638212); SI 'Collagen type I database' names PXD003190 (the AR-30 hominin data are PXD003208). pepXML: parent_error 5.0 ppm in exactly Gulo, Lynx, Martes, Ursus x3, Vulpes lagopus, 10.0 ppm in the other 18 (matches SDRF rows); delta 0.07 Da in all 25; 24/25 declare the 9 variable mods N/Q +0.984, D/K/M/N/P/R/Y +15.995 and no Cys mod. RAW headers (25/25): 'Q Exactive - Orbitrap MS', Full MS/dd-MS2 Top15, NCE 28, MS2 res 17,500. Protocol (PRIDE + SI) has no reduction/alkylation for database extracts; DTT/chloroacetamide only for AR-30A/B in PXD003208, so not applicable is supported."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE v3 files/all: 50 files (25 .raw + 25 .pep.xml), projectAccessions=PXD003190; all 25 .raw mapped exactly once, no extras."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "One specimen/one run per species: 25 distinct source names, biological replicate 1, technical replicate 1, fraction 1; organism is the only varied factor and is encoded as characteristics+factor value[organism]. Per-file identity confirmed: pepXML protein ids and PMF numbers match RAW original names (e.g. Damadama.raw = QE0345_Frido_210115_PMF53, pepXML 'Dama_dama_PEAKS_real' PMF53), so Dama dama is correct despite PRIDE listing Alces alces instead."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value asserts more than the evidence: organism part, sex, developmental stage, disease are not available because the per-specimen Dataset S2 is behind Cloudflare 403 / reCAPTCHA at pnas.org and PMC (confirmed, not bypassed) and Europe PMC has no OA supplement. Material type 'tissue' is supported by the protocol (bone, antler, dentine or skin tissue)."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (ms-proteomics, vertebrates) exit 0; sdrf-tools structure OK, check CLEAN, score 100/100; audit-corpus --deep: structure_ok, check_clean, only findings biolrep_all_ones (info, correct here) and review_missing (expected before receipt)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "sample_metadata",
+      "location": "characteristics[organism part] rows 1-25",
+      "message": "Per-row tissue is not available, although PRIDE lists Skin/Antler/Tooth/Bone at project level.",
+      "evidence": "Dataset S2 holds per-specimen tissue but cannot be retrieved without passing a CAPTCHA. Fix when S2 is available: set the UBERON tissue per row (e.g. bone tissue UBERON:0002481, antler, dentine, skin)."
+    },
+    {
+      "severity": "minor",
+      "category": "modifications",
+      "location": "comment[modification parameters] row Equushydruntinus",
+      "message": "The mod set is inferred; Equushydruntinus.pep.xml declares no aminoacid_modification.",
+      "evidence": "Its PSMs carry P/K/M/R +15.99 and N/Q +0.98, plus the same PEAKS PTM-mode extras (P+31.99 etc.) seen in all 25 files. The inference is reasonable and is documented in the manifest limitations."
+    },
+    {
+      "severity": "minor",
+      "category": "protocol",
+      "location": "comment[cleavage agent details] 18 rows",
+      "message": "18 searches used PEAKS enzyme 'Trypsin with [D|P]' (adds acid cleavage at D/P).",
+      "evidence": "The wet-lab enzyme is trypsin, so the value is correct. Optionally add comment[number of missed cleavages] / a note on the search enzyme."
+    },
+    {
+      "severity": "minor",
+      "category": "sample_metadata",
+      "location": "file",
+      "message": "Specimen age class (modern/Holocene/Pleistocene) and extract type (AmBic vs post-HCl) are not encoded.",
+      "evidence": "Not available per specimen without Dataset S2. Optional characteristics once the source is obtained."
+    }
+  ]
+}
