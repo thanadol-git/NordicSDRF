@@ -1,0 +1,95 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD003637-pellet-tails.sdrf.tsv",
+ "artifact_sha256": "a0eb61e574b2394e3cada024f89c73080e2e942065104374444e1b67669f8959",
+ "verdict": "PASS",
+ "summary": "Independent re-review of the pellet TAILS SDRF: the previously missing N-terminal enrichment is now encoded on every row; channel map, 28 TAILS runs, instrument, search parameters and design verified against PRIDE v3, the paper, Table S1, deposited Mascot/X!Tandem pep.xml and mzXML headers. Only minor findings remain.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh reviewer subagent; producer transcript, report.md and prior review reports not used as evidence; all sources re-fetched into scratchpad/review2-PXD003637"
+ },
+ "evidence_manifest": "annotations/PXD003637-pellet-tails.evidence.json",
+ "confidence": 0.88,
+ "coverage": {
+  "deposited_runs": 28,
+  "annotated_runs": 28,
+  "matched_runs": 28,
+  "fraction": 1.0,
+  "missing": [],
+  "invented": []
+ },
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "Templates ms-proteomics 1.1.0 + vertebrates 1.1.0 + clinical-metadata 1.0.0 (all extend sample-metadata, which licenses characteristics[enrichment process]; clinical-metadata licenses characteristics[genotype]). 224 rows x 43 columns, no empty cells, no duplicate (data file,label) pairs; structured NT=/AC= syntax correct; sdrf-tools structure OK."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "Resolved live in OLS4: NCBITaxon Mus musculus; UBERON:0001264 pancreas; MONDO:0019954 pancreatic neuroendocrine tumor; EFO:0001272 adult; MS:1000657 QSTAR XL; MS:1001251 Trypsin; MS:1000133 CID; MS:1000084 time-of-flight; PRIDE:0000561 SCX; PRIDE:0000627 DDA; UNIMOD:4 Carbamidomethyl, 730 iTRAQ8plex, 1 Acetyl, 35 Oxidation, 26 Pyro-carbamidomethyl, 27 Glu->pyro-Glu, 28 Gln->pyro-Glu (labels exact, none obsolete). sdrf-tools check 'hallucinated' hits on UNIMOD 26/27/28 are offline-map false positives. Enrichment process is free text (no EFO:0009090 child exists) - minor."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "PRIDE v3 project (title, protocols: 24 mice, 2 WT + 6 KO per 8-plex, soluble/pellet separately, pre-TAILS and TAILS, SCX, QStar XL); paper Experimental Procedures (RT2 mice, 13.5-week endpoint, 'N-terminal peptides were enriched using a dendritic polyglycerol aldehyde polymer', 0.4 Da tolerances); Table S1 (mmc2.xlsx, Index title verified) channel map: all 24 channels (3 plexes x 8 tags) match Table S1 pellet block exactly (animal id, genotype code, tag); interact_PPPULL1/PP2PULL/PP3PULL _mascot_p0_l1 and _tandem_p0_l1 pep.xml search_summary: MODS Carbamidomethyl(C), iTRAQ8plex(K); IT_MODS Acetyl/iTRAQ8plex N-term, Oxidation(M); TOL/ITOL 0.4 Da; X!Tandem adds N-term pyro Q/E/C (^) - all encoded. mzXML headers (4 sampled across both fractions): ABI/SCIEX QSTAR XL System, TOFMS, ESI, mzwiff from .wiff."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "PRIDE files/all (270 entries, all projectAccessions=PXD003637): 28 pellet TAILS mzXML.gz = AnnaPPPULL1_* (plex 1, 10 runs), AnnaPP2PULLTR* (plex 2, 9), AnnaPP3PULLTR* (plex 3, 9); every SDRF comment[data file] matches one deposited file, each used by exactly 8 rows (8 iTRAQ channels), none missing or invented. No .wiff deposited; mzXML (PRIDE RAW category) is the correct reference."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "24 source names = 24 animals (3 x 8-plex), each with one iTRAQ channel in one batch; genotype factor 7 levels (6 KO x 3 animals, WT x 6); biological replicate 1-3 per KO and 1-6 for WT; fractions = first SCX fraction in file name; technical replicate 1 throughout; source names, labels, genotypes and replicates identical to the approved pellet-pretails sibling for every (batch,label) pair, as expected for the same labelled pool before/after enrichment."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "Every value traced to PRIDE/paper/Table S1/search/headers or a justified inference (CID, DDA from QSTAR architecture). Strain, sex, reduction/alkylation reagents correctly 'not available' (absent from paper and PRIDE). Previously omitted TAILS N-terminal enrichment now present on all rows; soluble/pellet fraction carried by sibling split, source-name suffix and sample preparation batch. No unsupported specificity added."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates -t clinical-metadata exit 0 (one warning: free-text enrichment process); sdrf-tools structure exit 0; sdrf-tools score 100/100; sdrf-tools check exit 1 solely for UNIMOD:26/27/28, refuted by live OLS4 unimod labels. convert-openms fails on 'iTRAQ113' casing (converter limitation, not an SDRF spec error)."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "ontology",
+   "location": "characteristics[enrichment process] all rows",
+   "message": "Free-text value 'enrichment of N-terminal peptides (TAILS)' is not an EFO/PRIDE descendant of EFO:0009090 (validator warning only).",
+   "evidence": "OLS4 hierarchicalDescendants of EFO:0009090 contain no N-terminal/TAILS enrichment term; template validator is error_level warning. The value is accurate per the paper ('N-terminal peptides were enriched using a dendritic polyglycerol aldehyde polymer'). Replace with an ontology term if one is created."
+  },
+  {
+   "severity": "minor",
+   "category": "source_evidence",
+   "location": "comment[cleavage agent details] all rows",
+   "message": "Trypsin is the digest enzyme; searches used semi-ArgC because lysines are iTRAQ-blocked. sdrf-tools reconcile flags missing Arg-C; this is a search setting, not a second enzyme, so Trypsin alone is acceptable.",
+   "evidence": "Paper: 'digested by trypsin'; Mascot CLE=semi-ArgC, X!Tandem 'protein, cleavage site' [R]|{P} with cleavage semi=yes in all three pellet TAILS pools."
+  },
+  {
+   "severity": "minor",
+   "category": "source_evidence",
+   "location": "characteristics[disease] all rows",
+   "message": "reconcile 'control arm' warning is a false positive: the 'wild type' arm is cathepsin-WT RT2 mice, which still carry PanNET.",
+   "evidence": "Paper: 'Pancreatic tumors from 24 individual RT2 mice'; 'two WT RT2 mice and six different cathepsin KO'."
+  },
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "evidence manifest claim on comment[technical replicate]",
+   "message": "The claim text mentions AnnaPSPN1_*_2 runs (pre-TAILS) that are not part of this TAILS artifact; all rows here are technical replicate 1, which is correct.",
+   "evidence": "No *_2 file among the 28 PULL runs in PRIDE files/all."
+  },
+  {
+   "severity": "minor",
+   "category": "completeness",
+   "location": "comment[reduction reagent], comment[alkylation reagent]",
+   "message": "'not available' is justified: the paper cites prior protocols without naming reagents; Carbamidomethyl fixed is supported by the deposited searches.",
+   "evidence": "Paper: 'Samples were denatured, reduced, and alkylated (auf dem Keller et al., 2013; ...)'."
+  },
+  {
+   "severity": "minor",
+   "category": "file_mapping",
+   "location": "comment[data file] AnnaPPPULL1_* rows",
+   "message": "mzXML parentFile paths for AnnaPPPULL1 runs sit in a 'pullout_SOL' folder on the conversion PC; file stems (PP = pellet), Table S1 pellet block, the search base_name '.../pellet_pullout_1/...' and distinct wiff SHA1s confirm they are pellet runs. Table S1 also lists AnnaPP3PULLTRFr12_13, which is not deposited and correctly has no row.",
+   "evidence": "Headers of AnnaPPPULL1_Fr4 and _Fr14_15 (sha1 b8744dc8..., 3703a4c9...) vs AnnaPSPULL1_Fr14_15 (46859fb9...); interact_PPPULL1_mascot_p0_l1.pep.xml base_name."
+  }
+ ]
+}

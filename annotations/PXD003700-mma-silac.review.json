@@ -1,0 +1,65 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD003700-mma-silac.sdrf.tsv",
+ "artifact_sha256": "f8c9555ebf3c5c46428bd9922019eca6819f8e61be40698bd8f0c10f8d097c67",
+ "verdict": "PASS",
+ "summary": "SILAC MMA-IP arm (siPRMT1/siPRMT4/siPRMT5/EPZ light vs heavy control, 4 x 14 hpH fractions, 56 RAW, 112 rows) is consistent with PRIDE, RAW method headers and an independent full-spectrum SILAC check; the earlier curator-note and reserved-word issues are gone. No blocking or important findings.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "Fresh independent reviewer subagent (second review). Producer transcript, report.md and prior review files not used; evidence re-derived from the PRIDE v3 project and files/all API, RAW header range reads, a full RAW file converted with ThermoRawFileParser, Europe PMC and OLS."
+ },
+ "evidence_manifest": "annotations/PXD003700-mma-silac.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "The SDRF declares ms-proteomics, human and cell-lines v1.1.0 with sdrf version v2.0.0. Every column is a TERMS.tsv term covered by those templates, cell-lines extending sample-metadata for treatment and enrichment process. The required cell line and cellosaurus accession columns are filled. Reserved words are used only where allowed: cell type and age are not available, which both permit. There are 112 rows with uniform shape and no duplicate (data file, label) pair, and the treatment values are plain text with no curator notes."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "OLS4 resolves PRIDE:0000954 antibody enrichment, PRIDE:0000564 hpHRP and PRIDE:0000627 DDA, none obsolete. sdrf-tools check reports 15 verified terms, 0 hallucinated, 0 UNIMOD swaps: MS:1002523 Q Exactive HF, MS:1000422 HCD, MS:1000484 orbitrap, MS:1001251 Trypsin, UNIMOD 4/35/1/34/259/267 and CVCL_0045 HEK293 (female, kidney). The treatment values are free text, which TERMS.tsv allows for NCIT/EFO-typed columns, so the validator only warns."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "PRIDE v3 gives Larsen et al. 2016 Sci Signal (PMID 27577262), HEK293 and a protocol of HpH fractionation followed by IP enrichment of arginine-methylated peptides, searched in MaxQuant. Range reads of the RAW headers for EPZ_light_MMA_01 (QE4) and siPRMT1_light_01 (QE6) show 'Q Exactive HF - Orbitrap MS', NCE 28, scan range 300-1750 m/z, TopN 7 DDA and the 15cm_77min sensitive method used for the MMA-IP runs. I downloaded 20150717_QE4_UPLC5_SCL_SA_293_SILAC_EPZ_light_MMA_10.raw in full and converted it to MGF (23,477 MS2). Same-charge precursor pairs within 60 s cluster at +10.01 (1,628), +8.01 (1,399) and +20.02 (1,219) Da. Heavy y1 ions occur in 17,131 spectra for R10 and 13,473 for K8, against only 30 for R6 and 66 for K4. This confirms a two-plex Lys8/Arg10 heavy channel with no medium channel. The paper is subscription-only (Europe PMC: no PMC copy) and was not read; no bot check was bypassed."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "files/all lists 141 entries, all with projectAccessions PXD003700: 140 RAW plus MaxQuant_output.zip. This SDRF claims 56 RAW, each on exactly two rows (light and heavy). Across the four sibling SDRFs together, all 140 RAW are claimed once, with no duplicates, none left unclaimed and none absent from PRIDE. No SILAC, EPZ or proteome file is claimed by a sibling."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "There are 8 source names: 4 light perturbations, each biological replicate 1, and 4 heavy control cultures, numbered 1-4. Each light/heavy pair shares one sample preparation batch and 14 files with fraction identifiers 1-14. The siPRMT1 series is split over 20150716 (_01-_07) and 20150717 (_08-_14) and still maps to fractions 1-14. The factor value matches characteristics[treatment] on every row. convert-openms yields 5 conditions: 14 files for each perturbation and 56 for control."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "I looked for unsupported specificity and found none. The EPZ compound is not named in PRIDE, the file names, the RAW headers or the abstract, so 'EPZ inhibitor treatment' with no compound, dose or duration columns is appropriately conservative. Reduction and alkylation reagents are not available because the paper could not be read. The heavy-channel identity and the separate control cultures are inferred and are disclosed in the manifest limitations. No documented specimen identity was dropped."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf exited 0 with warnings only, for free-text treatment terms. sdrf-tools structure exited 0 ('Structure OK'), check exited 0 (CLEAN) and score exited 0 (Standards 100, Design 100; only recommended tolerances, ancestry and developmental stage are missing)."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "characteristics[treatment]/factor value[treatment], rows HEK293_MMA_SILAC_EPZ_*",
+   "message": "The EPZ compound is unidentified. If the Methods become readable (for example EPZ015666), add the compound, dose and duration.",
+   "evidence": "File names say only 'EPZ'. The paper is subscription-only."
+  },
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "comment[modification parameters] Oxidation/Acetyl/Methyl",
+   "message": "No search output covers these runs. The variable-modification set is carried over from the exp1 MaxQuant search.",
+   "evidence": "MaxQuant_output.zip covers only the label-free exp1 files. The SILAC labels and the carbamidomethyl modification are spectrally supported."
+  },
+  {
+   "severity": "minor",
+   "category": "completeness",
+   "location": "file",
+   "message": "Precursor and fragment tolerances and the optional developmental stage column (HEK293 is embryonic per Cellosaurus) are absent.",
+   "evidence": "sdrf-tools score lists these as recommended or optional."
+  }
+ ]
+}

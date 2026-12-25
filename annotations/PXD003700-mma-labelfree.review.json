@@ -1,0 +1,79 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD003700-mma-labelfree.sdrf.tsv",
+ "artifact_sha256": "785374fbca222e8ac3131e198900d3ab1403912bd24216426933766b42741fe7",
+ "verdict": "PASS",
+ "summary": "Label-free MMA-IP arm (exp1/exp2 x GndCl/RIPA, 55 fractions) is consistent with PRIDE, the deposited MaxQuant search and RAW headers; no blocking or important issues.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "Fresh independent reviewer subagent; producer transcript and report.md not read; evidence re-derived from PRIDE v3 API, MaxQuant_output.zip, RAW headers and one full RAW spectrum file."
+ },
+ "evidence_manifest": "annotations/PXD003700-mma-labelfree.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "Every column resolves to a TERMS.tsv term whose usage includes a declared template (ms-proteomics, human, cell-lines v1.1.0; treatment/enrichment process via cell-lines extends sample-metadata). sdrf version v2.0.0, column order and row shape validated."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "Instrument MS:1002523 Q Exactive HF, HCD MS:1000422, orbitrap MS:1000484, DDA PRIDE:0000627, hpHRP PRIDE:0000564, Trypsin MS:1001251, UNIMOD 4/35/1/34, CVCL_0045 HEK293 (female, kidney), PATO normal all resolve; sdrf-tools check CLEAN."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "MaxQuant parameters.txt (v1.3.0.5): fixed Carbamidomethyl (C), variable Oxidation (M), Acetyl (Protein N-term), Methyl (KR), MS/MS tol FTMS 20 ppm; evidence.txt Experiment GndCl fractions 1-14 / RIPA 15-28 for 20150313 files. RAW headers: reviewer range-read all 140 RAW headers: 140/140 'Q Exactive HF - Orbitrap MS'; embedded acquisition name equals deposited name for 139/140, the exception being exp2_GndCl_14 (= 20150327_QE4_UPLC7_MVM_MNT_Hela_03.raw, HeLa maintenance method); methods: 54 label-free MMA ingel_sensitive_950bar, 56 SILAC-MMA 15cm_77min_sensitive_500MP, 28 proteome ingel_fast; scan range 300-1750 m/z, NCE 28. Paper (Larsen 2016 Sci Signal, closed access; Europe PMC/Unpaywall/OpenAlex report no OA copy) abstract only."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "PRIDE v3 files/all: 141 entries, all projectAccessions=PXD003700 (140 .raw + MaxQuant_output.zip). The four PXD003700 siblings list 55+56+28+1 = 140 distinct data files; sorted union equals the PRIDE RAW list exactly, no duplicates across or within siblings. assay name = file stem on every row; fraction identifier equals the _NN suffix on every row. This sibling: 14+14+13+14 files; exp2_GndCl_14 correctly excluded (HeLa QC)."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "4 source names = exp x lysis; BR 1 (exp1) / 2 (exp2) within each lysis group; lysis (GndCl vs RIPA) in characteristics[treatment] + factor value[treatment]; batch column mirrors groups. exp2 as BR2 is inferred from naming/date (documented limitation)."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "No unsupported specificity: reagents, age, cell type left not available; exp2 search parameters explicitly flagged as carried over from exp1."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exit 0 (warnings only: free-text treatment values guanidine hydrochloride lysis, RIPA buffer lysis); sdrf-tools structure OK; sdrf-tools check CLEAN (0 hallucinated/unverified); sdrf-tools score 97/100. scripts/run_nordic_batch.py nordic5_20261225_0006 --no-branch exit 0: PXD003700 only finding is review_missing (expected)."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "evidence manifest",
+   "message": "Manifest carries no artifact_sha256 field; reviewer froze the hash independently.",
+   "evidence": "Keys: schema_version, artifact, dataset, sources, claims, limitations (schema does not require it)."
+  },
+  {
+   "severity": "minor",
+   "category": "search_parameters",
+   "location": "comment[cleavage agent details]",
+   "message": "Deposited search used MaxQuant Trypsin/P (MS:1001313); SDRF gives Trypsin (MS:1001251). Acceptable as the digestion enzyme; consider Trypsin/P for searched files.",
+   "evidence": "summary.txt Protease column = Trypsin/P for all 28 exp1 files."
+  },
+  {
+   "severity": "minor",
+   "category": "semantics",
+   "location": "characteristics[treatment] / factor value[treatment]",
+   "message": "Lysis buffer is a sample-processing variable, not a biological perturbation; acceptable as free text since TERMS.tsv has no lysis-buffer column, but consider stating it in a protocol comment too.",
+   "evidence": "TERMS.tsv treatment = 'Treatment or perturbation applied to the sample'."
+  },
+  {
+   "severity": "minor",
+   "category": "ontology",
+   "location": "characteristics[enrichment process]",
+   "message": "'antibody enrichment' (PRIDE:0000954) is not a descendant of EFO:0009090 (it is the immunopeptidomics antibody-clone column term). No EFO/PRIDE child for methyl-peptide IP exists; acceptable, optionally use free text 'anti-monomethylarginine antibody enrichment'.",
+   "evidence": "OLS ancestors of PRIDE:0000954: PRIDE:0000017 only."
+  },
+  {
+   "severity": "minor",
+   "category": "search_parameters",
+   "location": "comment[fragment mass tolerance] exp2 rows",
+   "message": "20 ppm on exp2 rows is carried over from the exp1 search (exp2 not searched in deposit).",
+   "evidence": "summary.txt lists only 28 exp1 files."
+  }
+ ]
+}

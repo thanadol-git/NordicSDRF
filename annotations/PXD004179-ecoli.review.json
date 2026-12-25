@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD004179-ecoli.sdrf.tsv",
+  "artifact_sha256": "41ae8a728e223fa03812ee6c9be09890487bdd8338a80702a4c162cb884c5f4e",
+  "verdict": "PASS",
+  "summary": "Independent re-review of the 3 E. coli Waters-digest runs of PXD004179. All values traced to PRIDE v3 files/all and project record, the E. coli mqpar.xml, the embedded RAW instrument methods and the paper main text. Stepped HCD 27/30/33 NCE now matches the RAW headers. No blocker or important finding remains; only minor findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent without producer transcript; prior review and producer report not used; all sources re-fetched into a private scratch directory scoped to PXD004179-ecoli"
+  },
+  "evidence_manifest": "annotations/PXD004179-ecoli.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "ms-proteomics v1.1.0 (usable_alone, technology layer) is the only declared template; all required columns present (source name, organism, organism part, biological replicate, assay name, technology type, technical replicate, data file, acquisition method, instrument, cleavage agent, label, fraction identifier, sdrf version/template). Collision energy uses the TERMS.tsv stepped form '{value} {unit};{value} {unit}'. 3 unique rows, no duplicates."},
+    "ontology_integrity": {"status": "pass", "evidence": "OLS4 resolved live, labels match, none obsolete: NCBITaxon:562 Escherichia coli, MS:1002417 Orbitrap Fusion ETD, MS:1000422 beam-type CID, MS:1000598 ETD, MS:1000484 orbitrap, MS:1001251 Trypsin, PRIDE:0000627 DDA, UNIMOD:4 Carbamidomethyl, UNIMOD:1 Acetyl, UNIMOD:35 Oxidation, UNIMOD:34 Methyl. material type 'whole organism' is in the fixed value list. sdrf-tools check: 11/11 verified, CLEAN."},
+    "source_evidence": {"status": "pass", "evidence": "RAW headers (range read, first 2 MB of each file): model Orbitrap Fusion; sample 'E coli waters digestion 5ug/ul'; HCD30_quan01/02 method 280min_r60_r15-HCD30: ActivationType=HCD, Is Stepped Collision Energy On=True, Stepped Collision Energy (%)=3, Collision Energy (%)=30 -> 27;30;33 NCE, MS2 Detector Orbitrap 15K; ETD70 method: ActivationType=ETD, ETD Reaction Time 70 ms, ETD Supplemental Activation=False, EThcD False, Orbitrap 30K -> collision energy not applicable is correct. mqparMQresultEcoliK-methylationsearch mqpar.xml: exactly these 3 raw files; Trypsin/P, 2 missed cleavages; fixed Carbamidomethyl (C); variable Acetyl (Protein N-term), Oxidation (M), Methyl (K); mainSearchTol 5 ppm; FTMS MatchTolerance 18 ppm; multiplicity 1. PRIDE project: organisms include NEWT:562 E. coli, instrument MS:1002417, data processing protocol matches mods/tolerances. Paper (PMC5098037 main text): 'Tryptic digest was purchased from Waters'; E. coli cell lysate digest analysed with the same setup; ETD-enabled Orbitrap Fusion Tribrid."},
+    "file_mapping": {"status": "pass", "evidence": "PRIDE v3 files/all (116 entries, projectAccessions all PXD004179) contains exactly 3 E. coli RAW files (20141002_..._HCD30_quan01.raw, ..._quan02.raw, 20141004_..._ETD70.raw); all 3 mapped once each; none appear in sibling SDRFs PXD004179.sdrf.tsv or PXD004179-gel.sdrf.tsv."},
+    "design_consistency": {"status": "pass", "evidence": "One commercial digest = one source name, biological replicate 1; three LC-MS injections = technical replicates 1-3; unfractionated (fraction 1, fractionation not applicable); label free (mqpar multiplicity 1). The E. coli digest is a single comparison sample with no experimental groups, so the absence of factor value columns hides no comparison; HCD vs ETD difference is encoded per row in comment[dissociation method]/[collision energy]."},
+    "omission_safety": {"status": "pass", "evidence": "No value asserts more than the sources: organism kept at species level (strain of Waters digest not stated though searched against K-12); Lys-C (in PRIDE protocol for S. islandicus samples only) correctly not asserted for the purchased digest; reduction/alkylation 'not available' since not described for the commercial digest; ETD collision energy follows the RAW header (no supplemental activation) rather than the paper's generic S. islandicus ETD text. Sample identity (commercial tryptic digest of E. coli cell lysate) is retained in characteristics[sample material]."},
+    "deterministic_validation": {"status": "pass", "evidence": "Re-run by reviewer: parse_sdrf validate-sdrf -t ms-proteomics exit 0 ('Everything seems to be fine'); parse_sdrf validate-sdrf (declared template) exit 0; sdrf-tools structure exit 0 (Structure OK); sdrf-tools check exit 0 (CLEAN, 11/11); sdrf-tools score exit 0 (95/100)."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[collision energy] / comment[dissociation method] row 3 (ETD70)",
+      "message": "Paper main text describes bottom-up ETD with CID supplemental activation at 20, but the ETD70 RAW method shows ETD Supplemental Activation = False; the SDRF correctly follows the RAW header.",
+      "evidence": "RAW embedded method 280min_r60_r30-ETD70_top5s_mipsOn vs PMC5098037 Experimental Procedures. No change needed; the discrepancy could be noted in the evidence manifest limitations."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "characteristics[sample material] (all rows)",
+      "message": "Free-text column not defined in TERMS.tsv; accepted by the validator and informative, consistent with approved sibling SDRFs.",
+      "evidence": "TERMS.tsv has no 'sample material' term."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[material type] (all rows)",
+      "message": "'whole organism' for a commercial cell-lysate digest is acceptable by sibling/corpus convention; 'cell' would be an equally defensible fixed value.",
+      "evidence": "PRIDE:0000837 fixed values: tissue, cell, cell line, organism part, whole organism, synthetic."
+    }
+  ]
+}

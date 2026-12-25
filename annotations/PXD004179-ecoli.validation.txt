@@ -1,0 +1,58 @@
+# Validation of annotations/PXD004179-ecoli.sdrf.tsv  (sha256 41ae8a728e223fa03812ee6c9be09890487bdd8338a80702a4c162cb884c5f4e)  2026-12-25T10:03:58Z
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD004179-ecoli.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD004179-ecoli.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD004179-ecoli.sdrf.tsv
+Hallucination Report: annotations/PXD004179-ecoli.sdrf.tsv
+  Terms checked:     11
+  Verified:          11
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools score annotations/PXD004179-ecoli.sdrf.tsv
+Quality Score: 95/100 (Excellent)
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        67/100 ██████░░░░
+  Design issues:
+    - No factor value columns defined
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD004179-ecoli.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD004179/pride.json --accession PXD004179
+PXD004179: 1 value(s) disagree with the deposit record:
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin/Lys-C digest but only Trypsin is declared  [missing: Lys-C]
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_0006/annotations/PXD004179-ecoli.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_0006/annotations/PXD004179-ecoli.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sample material]']
+Conditions (1): dict_keys(['Escherichia coli|not applicable|not applicable|1|not applicable|whole organism|commercial tryptic digest of cell lysate'])
+Files per condition: dict_values([3])
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 3 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 3 times.
+WARNING: "No sample number identifier" occurred 6 times.
+SUCCESS (WARNINGS=3): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_0006/annotations/PXD004179-ecoli.sdrf.tsv
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD004179-ecoli.evidence.json
+annotations/PXD004179-ecoli.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD004179-ecoli.sdrf.tsv annotations/PXD004179-ecoli.evidence.json
+Manifest covers every column with a value (17 column(s)).
+exit code: 0
