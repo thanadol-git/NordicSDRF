@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD003102-scx.sdrf.tsv",
+  "artifact_sha256": "fa0e5f470fc05ab1c96a8f025be62e8d50a0adb5a0158ed175621547495019e7",
+  "verdict": "PASS",
+  "summary": "Independent review of the 12-run SCX SDRF (Late BR1, 6 fractions x HCD/ETD) found no blocking or important issues.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent without producer transcript or report.md; evidence re-fetched into scratchpad/review-PXD003102"
+  },
+  "evidence_manifest": "annotations/PXD003102-scx.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf exit 0 (one ETD-synonym warning); sdrf-tools structure OK; 35 columns incl. comment[fractionation method] (TERMS); justified extension characteristics[cellular component]; no duplicate rows."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check CLEAN (15 terms verified). OLS4: NCBITaxon:1241935 Saccharolobus islandicus LAL14/1, MS:1002417, MS:1000422 (syn HCD), MS:1000598 (syn ETD), MS:1000484, MS:1001309, MS:1001251, PRIDE:0000627/0000608/0000599, GO:0005829, UNIMOD:4/1/35/34; none obsolete. PRIDE:0000561 SCX child of PRIDE:0000550."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE v3 project (Orbitrap Fusion ETD, cytosolic fraction, Lys-C+trypsin, Methyl K variable). RAW heads of all 45 files: HCD files ActivationType=HCD, CE 28%, stepped off; ETD files ActivationType=ETD, SA CID 20%, EThcD off; MS1 330-1530; Orbitrap MS2. LFQ and SCX parameters.txt/summary.txt: fixed Carbamidomethyl (C); variable Acetyl (Protein N-term);Oxidation (M);Methyl (K); FTMS MS/MS tol 18 ppm. Paper Methods: OD600 stages, 3 biological replicates, 3 HCD technical replicates + 1 ETD run per BR, 5/18 ppm, DTT/IAA. SCX protocol (PRIDE + paper) confirms fractions and salt steps; file stem 'S3-late-exp' consistent with stage 3 = Late."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "12 SCX RAW files (6 HCD28 20141231 + 6 ETD70 20150101) match PRIDE files/all exactly; together with the 33-run SDRF all 45 RAW covered once."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Paper: SCX used 'the Late stage sample replicate 1', flow-through + 50/100/250/500 mM + 1 M AF = 6 fractions; encoded as Sisl_Late_BR1 (same source as LFQ Late BR1), fraction identifier 1 (unretained) to 6 (1M); HCD = technical replicate 1, ETD = 2 within each fraction; SCX MaxQuant summary lists exactly these 12 runs. Single-level factor value is consistent with the companion SDRF."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value beyond evidence: organism part/cell type/disease 'not applicable' for archaeal culture; no age/sex invented; cytosol and growth stage are documented sample identity and retained; ETciD under-specification noted as minor."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf exit 0 (warnings only); sdrf-tools structure exit 0; check exit 0 CLEAN; score 100/100; run_nordic_batch.py nordic5_20261224_2330 --no-branch: only finding for PXD003102 is review_missing."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "technical-metadata",
+      "location": "comment[dissociation method]/comment[collision energy], all ETD70 rows",
+      "message": "ETD runs used CID supplemental activation (ETciD) but are encoded as plain ETD (MS:1000598) with '20 NCE', which is the supplemental-activation CID energy, not an ETD parameter.",
+      "evidence": "RAW method in every ETD70 file: ActivationType = ETD; ETD Supplemental Activation = True; Is EThcD Active = False; SA Collision Energy (%) = 20; ETD Reaction Time (ms) = 70. Paper Methods: 'CID supplementary activation at collision energy of 20'. OLS: PRIDE:0000592 ETciD is a descendant of MS:1000044 (the manifest's limitation claiming otherwise is inaccurate); parse_sdrf accepts it, but sdrf-tools check currently flags it as wrong ontology, so plain ETD is kept as a defensible primary-activation encoding. Optional improvement: NT=ETciD;AC=PRIDE:0000592 once tooling accepts it."
+    },
+    {
+      "severity": "minor",
+      "category": "spec-extension",
+      "location": "characteristics[cellular component]",
+      "message": "Column is not a TERMS.tsv term; accepted as a justified ontology-backed extension.",
+      "evidence": "Value cytosol = GO:0005829 (GO cellular_component branch, GO:0005575). PRIDE protocol 'Proteins of the cytosolic subcellular fraction'; paper: membranes removed by 100,000 x g ultracentrifugation, cytosolic fraction digested. No TERMS.tsv term encodes subcellular fraction."
+    },
+    {
+      "severity": "minor",
+      "category": "spec-extension",
+      "location": "characteristics[growth condition] / factor value[growth condition]",
+      "message": "growth condition (EFO:0000523) is a TERMS.tsv term scoped to the plants template; used here outside that template for microbial growth stage. Accepted: values are free text per TERMS, and no non-plant template term covers culture growth phase.",
+      "evidence": "Paper: Early exponential OD600 0.15, mid (0.6), stationary OD600 1.2; Results name them Early/Mid/'stationary (Late)'. Values early exponential phase / mid-exponential phase / stationary phase match; raw names EarlyExp/MidExp/LateExp."
+    },
+    {
+      "severity": "minor",
+      "category": "validator-noise",
+      "location": "comment[dissociation method] NT=ETD",
+      "message": "parse_sdrf warns NT=ETD;AC=MS:1000598 'not found in ontology list'; OLS shows MS:1000598 'electron transfer dissociation' with exact synonym ETD, not obsolete. Warning only, exit 0.",
+      "evidence": "OLS4 ms term MS:1000598 synonyms ['ETD']."
+    }
+  ]
+}

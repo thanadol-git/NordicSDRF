@@ -11,19 +11,21 @@ Source: Nordic `annotate` queue (2026-12-24), next five PXDs without local files
 | PXD / SDRF | Gate | Rounds | Rows | Notes |
 |-----|------|--------|------|-------|
 | PXD003190 | APPROVED | 1 | 25 | Welker 2016 PNAS collagen reference database, 25 species x 1 specimen; Dama dama file listed by PRIDE as Alces alces (pepXML confirms Dama); organism part `not available` (Dataset S2 behind bot check) |
-| PXD003102 / PXD003102-scx | REVIEW PENDING | — | 33 / 12 | Archaeon growth stages; same raw files as PXD004179 (batch nordic5_20261225_0006); committed in a follow-up once approved |
+| PXD003102 | APPROVED | 1 | 33 | Archaeon growth stages Early/Mid/Late (`growth condition`) x BR1-3, HCD q01-q03 + ETD (supplemental CID 20 NCE); same raw files as PXD004179 (batch nordic5_20261225_0006) |
+| PXD003102-scx | APPROVED | 1 | 12 | SCX 6 fractions x HCD/ETD of Late BR1 (file names say S3; paper says Late replicate 1) |
+
+Note: BigBio upstream added PXD003190 to `datasets/` after this batch started (audit now `keep`); our version is an alternative annotation.
 
 Dropped (already in BigBio `datasets/` from upstream bulk PRs, workers stopped, files not committed): PXD002236, PXD002446, PXD003074.
 
-
 ## Audit
 
-_Refreshed 2026-12-24 23:18 UTC_
+_Refreshed 2026-12-25 16:14 UTC_
 
 | PXD | action | severity | findings |
 |-----|--------|----------|----------|
-| PXD002236 | `review` | major | major:review_missing |
-| PXD002446 | `review` | major | major:review_missing |
-| PXD003074 | `review` | major | major:review_missing; major:review_missing; major:review_missing |
+| PXD002236 | `keep` | minor | minor:generic_source_names |
+| PXD002446 | `keep` | minor | minor:generic_source_names |
+| PXD003074 | `keep` | minor | info:biolrep_all_ones; minor:no_factors |
 | PXD003102 | `review` | major | major:review_missing; major:review_missing |
-| PXD003190 | `promote` | info | info:biolrep_all_ones; info:review_approved |
+| PXD003190 | `keep` | info | info:biolrep_all_ones |
