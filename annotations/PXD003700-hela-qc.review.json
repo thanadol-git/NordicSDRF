@@ -1,0 +1,58 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD003700-hela-qc.sdrf.tsv",
+ "artifact_sha256": "221ed33397bf6953c5a3797d1ab8544cba58ccb3753d39f146baf823b478b0f7",
+ "verdict": "PASS",
+ "summary": "The single deposited file named exp2_GndCl_14 is internally a HeLa maintenance QC run and is correctly isolated in its own SDRF; no blocking or important issues.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "Fresh independent reviewer subagent; producer transcript and report.md not read; evidence re-derived from PRIDE v3 API, MaxQuant_output.zip, RAW headers and one full RAW spectrum file."
+ },
+ "evidence_manifest": "annotations/PXD003700-hela-qc.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "Every column resolves to a TERMS.tsv term whose usage includes a declared template (ms-proteomics, human, cell-lines v1.1.0; treatment/enrichment process via cell-lines extends sample-metadata). sdrf version v2.0.0, column order and row shape validated."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "HeLa, uterine cervix, MONDO cervical adenocarcinoma (parent of Cellosaurus CVCL_0030 NCIt C27677), female, instrument/HCD/orbitrap/DDA terms resolve; validator 'Everything seems to be fine'."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "Reviewer RAW header of 20150320_QE4_UPLC7_KBS_SCL_SA_ARG_MET_exp2_GndCl_14.raw: embedded C:\\Xcalibur\\Data\\20150327_QE4_UPLC7_MVM_MNT_Hela_03.raw, method Maintenance\\MNT_950bar_d20_15cm_145min_HeLa_5ul.meth, Q Exactive HF, TopN12, NCE 28, 300-1750 m/z."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "PRIDE v3 files/all: 141 entries, all projectAccessions=PXD003700 (140 .raw + MaxQuant_output.zip). The four PXD003700 siblings list 55+56+28+1 = 140 distinct data files; sorted union equals the PRIDE RAW list exactly, no duplicates across or within siblings. assay name = file stem on every row; fraction identifier equals the _NN suffix on every row. This sibling: 1 file."
+  },
+  "design_consistency": {
+   "status": "not_applicable",
+   "evidence": "Single QC injection; no comparison, no factor value required."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "Stock (HeLa vs HeLa S3), enrichment, mods and accession left not available rather than guessed."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exit 0 (warnings only: free-text treatment values none); sdrf-tools structure OK; sdrf-tools check CLEAN (0 hallucinated/unverified); sdrf-tools score 91/100. scripts/run_nordic_batch.py nordic5_20261225_0006 --no-branch exit 0: PXD003700 only finding is review_missing (expected)."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "evidence manifest",
+   "message": "Manifest carries no artifact_sha256 field; reviewer froze the hash independently.",
+   "evidence": "Keys: schema_version, artifact, dataset, sources, claims, limitations (schema does not require it)."
+  },
+  {
+   "severity": "minor",
+   "category": "cell_line",
+   "location": "characteristics[cellosaurus accession]/[cellosaurus name]",
+   "message": "cell line 'HeLa' with accession 'not available' is mildly inconsistent; CVCL_0030 could be used if parental HeLa is accepted, otherwise keep as is.",
+   "evidence": "Cellosaurus HeLa = CVCL_0030; HeLa S3 = CVCL_0058."
+  }
+ ]
+}

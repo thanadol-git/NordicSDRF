@@ -1,0 +1,98 @@
+# Validation log for PXD003637-pellet-pretails.sdrf.tsv  (2026-12-24T23:50:02Z)
+# sha256 a5c5aa8a9e6f35a178ef1c951526e148ff8896ce66d76734a5c970b1ccb2f854
+
+$ parse_sdrf validate-sdrf -s PXD003637-pellet-pretails.sdrf.tsv -t ms-proteomics -t vertebrates -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure PXD003637-pellet-pretails.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check PXD003637-pellet-pretails.sdrf.tsv
+Hallucination Report: PXD003637-pellet-pretails.sdrf.tsv
+  Terms checked:     15
+  Verified:          15
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score PXD003637-pellet-pretails.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit code: 0
+
+$ sdrf-tools reconcile PXD003637-pellet-pretails.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD003637/evidence/pride.json --accession PXD003637
+PXD003637: 2 value(s) disagree with the deposit record:
+
+  MAJOR    disease_with_control_arm_in_record (characteristics[disease]): the record describes a control arm, so 'pancreatic neuroendocrine tumor' cannot hold for every row  [wild-type]
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin/Arg-C digest but only Trypsin is declared  [missing: Arg-C]
+exit code: 0
+
+$ (cd scratch) parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_0006/annotations/PXD003637-pellet-pretails.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_0006/annotations/PXD003637-pellet-pretails.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 90, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 150, in openms_convert
+    self._process_label(row, f2c, raw, sdrf)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 293, in _process_label
+    raise ValueError("Label " + str(row["comment[label]"]) + " is not recognized")
+ValueError: Label iTRAQ113 is not recognized
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 790, in main
+    cli()
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 93, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Label iTRAQ113 is not recognized
+exit code: 1
+
+# NOTE convert-openms exit 1: sdrf_pipelines openms.py _process_label matches upper-case 'ITRAQ' only; bare iTRAQ113..iTRAQ121 labels follow format-rules (converter defect).
+
+$ sdrf-tools schema-check annotations/PXD003637-pellet-pretails.evidence.json
+annotations/PXD003637-pellet-pretails.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD003637-pellet-pretails.sdrf.tsv annotations/PXD003637-pellet-pretails.evidence.json
+Manifest covers every column with a value (23 column(s)).
+exit code: 0
+
+$ sdrf-tools review-gate track annotations/PXD003637-pellet-pretails.sdrf.tsv --cwd /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_0006
+annotations/PXD003637-pellet-pretails.sdrf.tsv
+exit code: 0

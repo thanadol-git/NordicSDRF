@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD004179-gel.sdrf.tsv",
+  "artifact_sha256": "c20a953ef81015eeabae14a17716971d33e4af70e23631bdd31108e5fa93e968",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocker or important issue in the 8 SDS-PAGE band runs; stage only where the RAW description states it, trypsin-only digestion and the gel search's extra Acetyl (K) are correctly encoded.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh-context reviewer subagent; producer transcript and report.md not read; all claims re-derived from PRIDE v3 files/all (116 entries, projectAccessions=PXD004179), PMC5098037 Experimental Procedures, 22 deposited mqpar.xml, and RAW header range reads of all 68 files"
+  },
+  "evidence_manifest": "annotations/PXD004179-gel.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "35 uniform columns, ms-proteomics v1.1.0, factor value last, unique keys. Custom columns: characteristics[growth condition] is EFO:0000523 (valid ontology term, in TERMS.tsv; usage plants only) used as an undeclared extension column per README 'Extending Templates' (column names must be ontology terms). characteristics[sampling time] (sample-metadata, inherited by ms-proteomics) requires number+time unit; the paper defines stages only by OD600 (0.15/0.6/1.2, doubling ~11 h, no harvest times), so converting to sampling time would fabricate hours: growth condition is the correct, non-fabricating choice. characteristics[sample material] is not a TERMS.tsv term, but sdrf-annotate format-rules/sample-values explicitly prescribe it for specimen context; the constant value records the paper's 100,000 x g cytosolic fraction (no TERMS/template column fits: enrichment process children do not include ultracentrifugation)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Re-resolved in OLS4: NCBITaxon:1241935 'Saccharolobus islandicus LAL14/1', MS:1002417 Orbitrap Fusion ETD, MS:1000422, MS:1003182 electron-transfer/collision-induced dissociation, MS:1000598, MS:1000484 orbitrap, MS:1001251 Trypsin, MS:1001309 Lys-C, PRIDE:0000561 SCX, PRIDE:0000568 SDS PAGE, PRIDE:0000608 DTT, PRIDE:0000599 IAA, PRIDE:0000627 DDA; all current, non-obsolete, labels exact. UNIMOD 4/1/35/34 names match mqpar. Instrument: RAW headers say 'Orbitrap Fusion'/'Thermo Orbitrap Fusion', ETD scans acquired on it, paper 'ETD-enabled Orbitrap Fusion Tribrid', PRIDE lists Orbitrap Fusion ETD -> MS:1002417 justified."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "RAW sample descriptions: 'S isl Gel 03/03 band Early 15K', 'band Early 10K', 'band Mid 10K', 'band Late 10K', 'band 12K/45K/50K/65K' (no stage); method 150min_r60_r15-HCD28_2s_mipsOff, HCD CE 28, stepped OFF, Orbitrap MS2. Paper: cytosolic fractions of the three stages on NuPAGE 4-12%; in-gel digestion with trypsin. GelBand* mqpar: fixed Carbamidomethyl (C); variable Acetyl (K), Acetyl (Protein N-term), Methyl (K), Oxidation (M); 5 ppm / 18 ppm."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "8 gel-band RAW files, all present in PRIDE files/all and absent from the sibling SDRFs; assay name = file stem."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Early lane = one source with 15K (fraction 1) and 10K (fraction 2); Mid and Late lanes one band each; unstaged bands get their own sources with growth condition 'not available' rather than a guessed lane. Split from the main SDRF is justified by different cleavage agents (trypsin only) and modifications (Acetyl K). biological replicate 1 per source (which culture replicate was loaded is not stated; audit flag biolrep_all_ones is info)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Stage and Lys-C not asserted where unsupported; reduction/alkylation 'not available' because in-gel chemistry is only cited ('as described previously'); cytosolic context preserved."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics exit 0 ('Everything seems to be fine'); sdrf-tools structure exit 0; sdrf-tools check exit 0 (CLEAN, 0 hallucinated); sdrf-tools score 100/100; scripts/run_nordic_batch.py nordic5_20261225_0006 --no-branch: PXD004179 findings = no_factors (minor, -ecoli), biolrep_all_ones (info, -gel), review_missing (major, all three; excluded by caller); no other fix/major."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "characteristics[growth condition], characteristics[sample material] (all rows)",
+      "message": "Undeclared extension columns; acceptable (see main SDRF review).",
+      "evidence": "TERMS.tsv growth condition usage=plants; sample material not in TERMS.tsv."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD003700-proteome-silac.sdrf.tsv",
+ "artifact_sha256": "36e00706c45b6edde34411831756a89e47823746aa346c1049138b1619122f55",
+ "verdict": "PASS",
+ "summary": "SILAC proteome arm (siPRMT1 and siPRMT5 light vs heavy control, 2 x 14 hpH fractions, 28 RAW, 56 rows) is consistent with PRIDE, the RAW method headers and an independent full-spectrum SILAC check. 'not applicable' for enrichment is valid. No blocking or important findings.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "Fresh independent reviewer subagent (second review). The producer transcript, report.md and prior review files were not used. Evidence was re-derived from the PRIDE v3 project and files/all API, RAW header range reads, one full RAW file converted with ThermoRawFileParser, Europe PMC and OLS."
+ },
+ "evidence_manifest": "annotations/PXD003700-proteome-silac.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "The file declares ms-proteomics, human and cell-lines v1.1.0 with sdrf version v2.0.0. All columns are TERMS.tsv terms within these templates. characteristics[enrichment process] 'not applicable' is permitted (TERMS.tsv allow_not_applicable=true) and is correct for unenriched proteome runs. 56 rows, uniform shape, no duplicate (data file, label) pairs, no curator notes in any value."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "sdrf-tools check reports 14 terms verified, 0 hallucinated and 0 UNIMOD swaps: MS:1002523 Q Exactive HF, MS:1000422 HCD, MS:1000484 orbitrap, MS:1001251 Trypsin, UNIMOD 4/35/1/259/267, CVCL_0045 HEK293. OLS4 confirms PRIDE:0000564 hpHRP and PRIDE:0000627 DDA, both non-obsolete. Treatment values are free text, so the validator raises only warnings."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "PRIDE v3 gives HEK293, HpH fractionation and the Larsen et al. 2016 Sci Signal reference. RAW header range reads of the siPRMT1 fraction 01 and siPRMT5 fraction 14 proteome files show 'Q Exactive HF - Orbitrap MS', NCE 28, scan range 300-1750 m/z, TopN 12 DDA and the ingel_15cm_77min_fast method. That method differs from the TopN 7 sensitive method used for the MMA-IP runs, which supports treating these runs as unenriched. The file names state 'siPRMTxlight-controlheavy'. I downloaded 20150513_..._siPRMT1light-controlheavy_fractionated_02.raw in full and converted it to MGF (39,923 MS2 spectra). Same-charge precursor pairs within 60 s cluster at +8.01 Da (5,621) and +10.01 Da (4,835). Heavy y1 ions appear in 32,009 spectra for K8 and 33,216 for R10, against only 49 for K4 and 33 for R6. This confirms a two-plex Lys8/Arg10 design. The paper is subscription-only and was not read; no bot check was bypassed."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "This SDRF claims 28 RAW files, 14 per siRNA series, each on exactly two rows (light and heavy). All are present in files/all, where all 141 entries carry projectAccessions PXD003700. Across the 4 sibling SDRFs, all 140 RAW files are claimed exactly once, with none unclaimed."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "There are 4 source names: siPRMT1 light, siPRMT5 light (each biological replicate 1) and two heavy control cultures (replicates 1 and 2). Each pair shares a sample preparation batch and fraction identifiers 1-14. Factor values equal the treatment characteristic on every row, giving 3 conditions: 14, 14 and 28 files. The Methyl variable modification is correctly omitted for the unenriched proteome."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "No value claims more than the evidence supports. Reduction and alkylation reagents and the siRNA details are 'not available' because the paper is inaccessible. The mapping of 'control' to the heavy channel is read directly from the file names. Treating the two heavy controls as separate cultures is an inference, and the manifest discloses it."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf exited 0 with warnings only (free-text treatments). sdrf-tools structure exited 0 with 'Structure OK'. check exited 0 with status CLEAN. score exited 0 with Standards 100 and Design 100; it lists missing recommended tolerances, ancestry and developmental stage columns."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "comment[modification parameters] Oxidation/Acetyl",
+   "message": "No deposited search covers these runs. The variable modifications are carried over from the exp1 MaxQuant search of the same lab.",
+   "evidence": "MaxQuant_output.zip covers only the exp1 label-free files. The SILAC labels are spectrally confirmed."
+  },
+  {
+   "severity": "minor",
+   "category": "completeness",
+   "location": "file",
+   "message": "Precursor and fragment tolerances and the optional developmental stage (embryonic) are absent.",
+   "evidence": "sdrf-tools score lists these as recommended or optional."
+  }
+ ]
+}

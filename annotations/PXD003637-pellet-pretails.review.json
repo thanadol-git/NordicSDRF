@@ -1,0 +1,95 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD003637-pellet-pretails.sdrf.tsv",
+ "artifact_sha256": "a5c5aa8a9e6f35a178ef1c951526e148ff8896ce66d76734a5c970b1ccb2f854",
+ "verdict": "PASS",
+ "summary": "Independent review found no blocking or important issues; channel map, files, instrument, mods and design verified against PRIDE, paper, Table S1, search files and mzXML headers.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh independent reviewer subagent; producer transcript and report.md not read; sources re-fetched into scratchpad/review-PXD003637"
+ },
+ "evidence_manifest": "annotations/PXD003637-pellet-pretails.evidence.json",
+ "confidence": 0.85,
+ "coverage": {
+  "deposited_runs": 30,
+  "annotated_runs": 30,
+  "matched_runs": 30,
+  "fraction": 1.0,
+  "missing": [],
+  "invented": []
+ },
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates -t clinical-metadata: 'Everything seems to be fine' exit 0; sdrf-tools structure OK; every column name is a TERMS.tsv term; templates pinned to released versions in templates.yaml."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "OLS4: MS:1000657 QSTAR XL, MONDO:0019954 pancreatic neuroendocrine tumor, EFO:0001272 adult, UBERON:0001264 pancreas, PRIDE:0000561 SCX, PRIDE:0000627 DDA, UNIMOD:4/730/1/35 all resolve, labels match, none obsolete."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "Table S1 (mmc2.xlsx re-downloaded, Index title matches paper) iTRAQ tag->animal->genotype for 3 x 8-plex matches every row (X=Ctsz); WT controls are RT2 tumour-bearing, so disease on all rows is correct; mzXML header (AnnaPSPN1_Fr2_3) msModel 'QSTAR XL System', TOFMS, parent .wiff converted by mzwiff; tolerances 0.4 Da from Mascot/X!Tandem; Carbamidomethyl C fixed, iTRAQ8plex K fixed, iTRAQ8plex/Acetyl N-term variable, Oxidation M variable match Mascot MODS/IT_MODS re-read from interact_PP3NP_mascot.pep.xml and the paper; pre-TAILS used Mascot only, so no pyro mods is correct."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "PRIDE v3 files/all (projectAccessions asserted PXD003637): 120 RAW mzXML(.gz); this artifact maps 30 runs (AnnaPPNP1_* (10), AnnaPP2NPTR* (10), AnnaPP3NPTR* (10)), each with exactly 8 iTRAQ channels; the 4 siblings together cover all 120 once, no extras. No vendor .wiff deposited; mzXML (PRIDE category RAW) is the only spectral raw-equivalent, so using it is acceptable (sandbox block reason was format-only)."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "24 source names = 24 animals, one per channel per 8-plex; biological replicate 1-3 per knockout and 1-6 for the six WT animals, identical for an animal across siblings; factor value[genotype] = characteristics[genotype]; sample preparation batch = 8-plex pool; fraction = first SCX fraction in file name; no duplicate (data file,label)."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "No value asserts more than evidence: sex/strain/reagents 'not available', age only as 'adult'; pre-TAILS status is implicit in absence of enrichment (optional column noted as minor)."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf exit 0; sdrf-tools structure OK; score 100; sdrf-tools check CLEAN; scripts/run_nordic_batch.py nordic5_20261225_0006 --no-branch: only finding for PXD003637 is review_missing (plus info sandbox_blocked_only)."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "design",
+   "location": "characteristics[enrichment process] (absent)",
+   "message": "Optional: add characteristics[enrichment process] = 'not applicable' so the pre-TAILS/TAILS siblings are distinguishable when merged.",
+   "evidence": "TERMS.tsv enrichment process licensed via sample-metadata."
+  },
+  {
+   "severity": "minor",
+   "category": "source_evidence",
+   "location": "source name / characteristics[biological replicate], soluble 8-plex 2 iTRAQ119 and 8-plex 3 iTRAQ116",
+   "message": "Table S1 soluble block lists 9466 WT (8-plex 2, 119) and 9265 WT (8-plex 3, 116), duplicating WT animals of other plexes; the SDRF uses the pellet-block ids 9270 and 9645.",
+   "evidence": "Reviewer re-read mmc2.xlsx Table S1: pellet block gives 24 distinct animals; paper: 'Pancreatic tumors from 24 individual RT2 mice', two WT per 8-plex, Fig S1 WT n=6. Pellet reading is the only one consistent with 24 animals; genotype (WT) is unchanged either way. Keep, documented in evidence limitations."
+  },
+  {
+   "severity": "minor",
+   "category": "design",
+   "location": "characteristics[...] (all rows)",
+   "message": "Soluble vs pellet fraction identity is carried only by the source-name suffix, sibling file name and comment[sample preparation batch]; no TERMS column fits a differential-centrifugation fraction (EFO:0009090 descendants have no such term). Acceptable as a split; optionally note it.",
+   "evidence": "Paper: homogenates 'centrifuged ... to separate soluble proteins from the organelles and membranes'; Table S1 'soluble' / 'pellet' blocks are separate 8-plex pools."
+  },
+  {
+   "severity": "minor",
+   "category": "source_evidence",
+   "location": "comment[reduction reagent], comment[alkylation reagent]",
+   "message": "'not available' is conservative; paper defers to earlier TAILS protocols ('reduced and alkylated as described previously'). Carbamidomethyl fixed and PRIDE identified PTM 'iodoacetamide derivatized residue' (MOD:00397) imply iodoacetamide but the reagent is not stated in this paper.",
+   "evidence": "PRIDE v3 project identifiedPTMStrings; paper TAILS mass spectrometry analysis section."
+  },
+  {
+   "severity": "minor",
+   "category": "spec",
+   "location": "comment[sdrf template] NT=clinical-metadata",
+   "message": "clinical-metadata is declared only to license characteristics[genotype] (vertebrates does not); justified by the template text ('Applicable to any organism'), disease is required there and filled.",
+   "evidence": "TERMS.tsv genotype usage: single-cell, invertebrates, clinical-metadata."
+  },
+  {
+   "severity": "minor",
+   "category": "spec",
+   "location": "comment[cleavage agent details]",
+   "message": "Trypsin is the physical enzyme; all deposited searches used semi-ArgC (lysines blocked by protein-level iTRAQ). sdrf-tools reconcile flags Arg-C missing; not an error, but reanalysis must use semi-specific Arg-C-like rules.",
+   "evidence": "Mascot CLE=semi-ArgC; X!Tandem 'protein, cleavage site' [R]|{P}, 'cleavage semi' yes; paper: 'digested by trypsin'."
+  }
+ ]
+}
