@@ -1,0 +1,59 @@
+===== round 1 (2026-12-24T23:07:22Z) — PXD003102-scx, nordic5_20261224_2330 =====
+$ parse_sdrf validate-sdrf -s annotations/PXD003102-scx.sdrf.tsv -t ms-proteomics
+Round 1 interrupted before completion; corpus audit (no_factors, minor) prompted adding factor value[growth condition]=stationary phase to samples-scx.tsv; rebuilt and re-validated below.
+
+===== round 2 (2026-12-24T23:09:12Z) — PXD003102-scx, nordic5_20261224_2330 =====
+$ parse_sdrf validate-sdrf -s annotations/PXD003102-scx.sdrf.tsv -t ms-proteomics
+WARNING: Term: NT=ETD;AC=MS:1000598 in column 'comment[dissociation method]', is not found in the given ontology list ms;pride
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD003102-scx.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD003102-scx.sdrf.tsv
+Hallucination Report: annotations/PXD003102-scx.sdrf.tsv
+  Terms checked:     15
+  Verified:          15
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD003102-scx.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD003102-scx.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD003102/pride.json --accession PXD003102
+PXD003102: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD003102-scx.sdrf.tsv -t2 (run in scratch dir /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD003102/openms_scx)
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261224_2330/annotations/PXD003102-scx.sdrf.tsv
+Factor columns: ['factor value[growth condition]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[cellular component]']
+Conditions (1): dict_keys(['stationary phase'])
+Files per condition: dict_values([12])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 12 times.
+SUCCESS (WARNINGS=1): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261224_2330/annotations/PXD003102-scx.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools schema-check annotations/PXD003102-scx.evidence.json
+annotations/PXD003102-scx.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD003102-scx.sdrf.tsv annotations/PXD003102-scx.evidence.json
+Manifest covers every column with a value (22 column(s)).
+exit code: 0
+
