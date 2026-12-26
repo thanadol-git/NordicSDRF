@@ -1,0 +1,308 @@
+$ parse_sdrf validate-sdrf -s PXD009651.sdrf.tsv -t ms-proteomics -t plants -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure PXD009651.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check PXD009651.sdrf.tsv
+Hallucination Report: PXD009651.sdrf.tsv
+  Terms checked:     12
+  Verified:          12
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score PXD009651.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit code: 0
+
+$ sdrf-tools reconcile PXD009651.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD009651/project.json --accession PXD009651
+PXD009651: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD009651.sdrf.tsv -t2
+PROCESSING: PXD009651.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[growth condition]']
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 90, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 135, in openms_convert
+    self._process_tolerances(row, f2c, raw)
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 204, in _process_tolerances
+    raise ValueError(f"Cannot read fragment mass tolerance: {f_tol_str}")
+ValueError: Cannot read fragment mass tolerance: not available
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 790, in main
+    cli()
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 93, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read fragment mass tolerance: not available
+exit code: 1
+
+=== ROUND 2: removed comment[fragment mass tolerance] (MSGF+ uses an instrument-class setting, no numeric tolerance; convert-openms rejects 'not available') ===
+$ sdrf-tools build --samples samples.tsv --technical technical.tsv --files files.json -t ms-proteomics@1.1.0 -t plants@1.1.0 -t clinical-metadata@1.0.0 -o /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1142/annotations/PXD009651.sdrf.tsv
+wrote /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1142/annotations/PXD009651.sdrf.tsv: 800 rows x 36 columns
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD009651.sdrf.tsv -t ms-proteomics -t plants -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure PXD009651.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check PXD009651.sdrf.tsv
+Hallucination Report: PXD009651.sdrf.tsv
+  Terms checked:     12
+  Verified:          12
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score PXD009651.sdrf.tsv
+Quality Score: 94/100 (Excellent)
+
+  Completeness:  80/100 ████████░░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: comment[fragment mass tolerance]
+exit code: 0
+
+$ sdrf-tools reconcile PXD009651.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD009651/project.json --accession PXD009651
+PXD009651: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD009651.sdrf.tsv -t2
+PROCESSING: PXD009651.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[growth condition]']
+Conditions (5): dict_keys(['wild type', 'prep1 prep2 double knockout', 'prep1 prep2 oop triple knockout line 1', 'prep1 prep2 oop triple knockout line 2', 'm1 m17 aminopeptidase double knockout'])
+Files per condition: dict_values([160, 160, 160, 160, 160])
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 800 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 800 times.
+WARNING: "No sample number identifier" occurred 1600 times.
+SUCCESS (WARNINGS=3): PXD009651.sdrf.tsv
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD009651.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD009651.sdrf.tsv -t plants
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD009651.sdrf.tsv -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools schema-check PXD009651.evidence.json
+PXD009651.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD009651.sdrf.tsv PXD009651.evidence.json
+Manifest covers every column with a value (21 column(s)).
+exit code: 0
+
+=== ROUND 3 (corpus-audit fix): added comment[sample preparation batch] = TMT10plex Set1 ===
+$ sdrf-tools build --samples samples.tsv --technical technical.tsv --files files.json -t ms-proteomics@1.1.0 -t plants@1.1.0 -t clinical-metadata@1.0.0 -o /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1142/annotations/PXD009651.sdrf.tsv
+wrote /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1142/annotations/PXD009651.sdrf.tsv: 800 rows x 37 columns
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD009651.sdrf.tsv -t ms-proteomics -t plants -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD009651.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD009651.sdrf.tsv -t plants
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD009651.sdrf.tsv -t clinical-metadata
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure PXD009651.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check PXD009651.sdrf.tsv
+Hallucination Report: PXD009651.sdrf.tsv
+  Terms checked:     12
+  Verified:          12
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score PXD009651.sdrf.tsv
+Quality Score: 94/100 (Excellent)
+
+  Completeness:  80/100 ████████░░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: comment[fragment mass tolerance]
+exit code: 0
+
+$ sdrf-tools reconcile PXD009651.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD009651/project.json --accession PXD009651
+PXD009651: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code: 0
+
+$ sdrf-tools schema-check PXD009651.evidence.json
+PXD009651.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD009651.sdrf.tsv PXD009651.evidence.json
+Manifest covers every column with a value (22 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD009651.sdrf.tsv -t2
+PROCESSING: PXD009651.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[growth condition]']
+Conditions (5): dict_keys(['wild type', 'prep1 prep2 double knockout', 'prep1 prep2 oop triple knockout line 1', 'prep1 prep2 oop triple knockout line 2', 'm1 m17 aminopeptidase double knockout'])
+Files per condition: dict_values([160, 160, 160, 160, 160])
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 800 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 800 times.
+WARNING: "No sample number identifier" occurred 1600 times.
+SUCCESS (WARNINGS=3): PXD009651.sdrf.tsv
+exit code: 0
+
+=== ROUND 4 (coordinator fix): dropped clinical-metadata template; genotype kept ===
+$ sdrf-tools build --samples samples.tsv --technical technical.tsv --files files.json -t ms-proteomics@1.1.0 -t plants@1.1.0 -o /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1142/annotations/PXD009651.sdrf.tsv
+wrote /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1142/annotations/PXD009651.sdrf.tsv: 800 rows x 36 columns
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD009651.sdrf.tsv -t ms-proteomics -t plants
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD009651.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s PXD009651.sdrf.tsv -t plants
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure PXD009651.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check PXD009651.sdrf.tsv
+Hallucination Report: PXD009651.sdrf.tsv
+  Terms checked:     12
+  Verified:          12
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score PXD009651.sdrf.tsv
+Quality Score: 94/100 (Excellent)
+
+  Completeness:  80/100 ████████░░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: comment[fragment mass tolerance]
+exit code: 0
+
+$ sdrf-tools reconcile PXD009651.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD009651/project.json --accession PXD009651
+PXD009651: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD009651.sdrf.tsv -t2
+PROCESSING: PXD009651.sdrf.tsv
+Factor columns: ['factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[growth condition]']
+Conditions (5): dict_keys(['wild type', 'prep1 prep2 double knockout', 'prep1 prep2 oop triple knockout line 1', 'prep1 prep2 oop triple knockout line 2', 'm1 m17 aminopeptidase double knockout'])
+Files per condition: dict_values([160, 160, 160, 160, 160])
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 800 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 800 times.
+WARNING: "No sample number identifier" occurred 1600 times.
+SUCCESS (WARNINGS=3): PXD009651.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools schema-check PXD009651.evidence.json
+PXD009651.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage PXD009651.sdrf.tsv PXD009651.evidence.json
+Manifest covers every column with a value (22 column(s)).
+exit code: 0
+

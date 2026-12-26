@@ -1,0 +1,65 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD005914.sdrf.tsv",
+ "artifact_sha256": "7eb2571255979de9f442b5fab22ff61e522fb15226ba3fa112d7c8994eb7f52d",
+ "verdict": "PASS",
+ "summary": "Independent round-3 review: 510 rows (51 RAW x 10 TMT channels, 30 sources) re-derived from PRIDE v3 files/all, Edfors 2018 (PMC6175901) Methods, Supplementary Data 9, MaxQuant parameters.txt/summary.txt and RAW method headers. No blocker or important findings; minor reserved-word and recommended-column notes only.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh reviewer agent, no producer transcript; sources re-fetched into private scratch review3-PXD005914"
+ },
+ "evidence_manifest": "annotations/PXD005914.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "Active templates ms-proteomics, human, cell-lines v1.1.0 (declared and derived: human cell lines). parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exit 0 (warnings only: pooled cell line, free-text culture medium). sdrf-tools structure OK. No duplicate (data file, label) pairs; characteristics constant per source name. ms1 scan range, collision energy, tolerance formats match TERMS.tsv patterns."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "sdrf-tools check: 54/54 terms verified, CLEAN. Spot checks in OLS: MONDO:0019781 astrocytoma (exact synonym 'astrocytoma'; Orphanet_94/NCIt C60781 equivalent per Cellosaurus), MONDO:0004986 urinary bladder carcinoma, CL:1001608 foreskin fibroblast, UBERON:0001471 skin of prepuce of penis; MS:1002523 Q Exactive HF, UNIMOD 737/4/35/1."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "Paper Methods channel map Reference Pool 126, SK-MEL-24 127N, SK-MEL-28 127C, U-2 OS 128N, A549 128C, U-251 129N, BJ 129C, RT4 130N, Hep G2 130C, CACO-2 131 matches every row; culture media per cell line match Methods verbatim; DTT/2-chloroacetamide, Lys-C then trypsin, basic RP fractionation, 34% HCD, top10 DDA. Supplementary Data 9 columns POOL/cell lines _r1.._r3 support three sets with per-set pool. Cellosaurus CVCL records match disease, site, cell type, age (BJ <1M), sex for all 9 lines. RAW headers (3 files spot-checked) Q Exactive HF, scan 370-1600 m/z, NCE 34, TopN 10, MS2 30,000. MaxQuant parameters.txt MS/MS tol FTMS 20 ppm, fixed Carbamidomethyl (C); summary.txt variable Oxidation (M);Acetyl (Protein N-term), Trypsin/P, Reporter ion MS2; precursor 4.5 ppm from PRIDE protocol."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "PRIDE v3 files/all (projectAccessions asserted PXD005914): 52 files = 51 RAW + txt.zip. SDRF data files == 51 RAW set exactly == MaxQuant summary.txt raw files. assay name = file stem; fraction identifier = frNN in file name; technical replicate 2 iff _reRun; biological replicate n iff MixN \u2014 0 mismatches."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "3 TMT10plex sets (Mix1 18 files, Mix2 23, Mix3 10; MaxQuant E1-E3) = biological replicate 1-3 and sample preparation batch TMT set 1-3; 9 cell lines x 3 replicates = 27 distinct sources plus one pool source per set (30). Factor value[cell line] matches characteristics[cell line]; pooled sample = pooled only on TMT126. Reruns share source and fraction with original injection."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "No value asserts more than sources: pool composition left as 'pooled' with no SN= list; cell type not available where Cellosaurus lacks it; no phospho modification added despite PRIDE text (absent from MaxQuant search). Incomplete Mix2/Mix3 deposit is reflected, not padded. Paper's SK-MEL-30 mention is in the Western blot section, not the TMT design (SD9 confirms SK-Mel 24/28)."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "Re-run by reviewer: parse_sdrf validate-sdrf exit 0; sdrf-tools structure exit 0; check exit 0 CLEAN; score 96/100 exit 0; schema-check evidence manifest valid. scripts/run_nordic_batch.py nordic5_20261225_1142 --no-branch exit 0: only PXD005914 finding is the missing review receipt."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "reserved-words",
+   "location": "TMT126 rows (51): characteristics[sex], characteristics[disease], characteristics[organism part]",
+   "message": "Reference pool of mixed-sex/disease cell lines uses 'not applicable'; 'pooled' (allowed for sex per TERMS.tsv) would describe a mixture more precisely and match characteristics[cell line]=pooled.",
+   "evidence": "README.adoc reserved words: use pooled for TMT reference channel fields; TERMS.tsv sex allow_pooled=true."
+  },
+  {
+   "severity": "minor",
+   "category": "spec-conflict",
+   "location": "TMT126 rows: characteristics[cell line]",
+   "message": "'pooled' conflicts with TERMS.tsv allow_pooled=false for cell line, but no other reserved word is allowed there and README recommends pooled for TMT reference channels; validator only warns.",
+   "evidence": "TERMS.tsv cell line allow_not_available/not_applicable/pooled all false."
+  },
+  {
+   "severity": "minor",
+   "category": "completeness",
+   "location": "file",
+   "message": "Recommended columns characteristics[developmental stage] and ancestry category absent; SK-MEL-24 metastatic site could be carried in characteristics[sampling site].",
+   "evidence": "sdrf-tools score completeness 93; Cellosaurus CVCL_0599 'Derived from site: Metastatic; Lymph node'."
+  }
+ ]
+}
