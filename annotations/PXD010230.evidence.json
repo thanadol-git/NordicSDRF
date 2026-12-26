@@ -1,0 +1,225 @@
+{
+ "schema_version": 1,
+ "artifact": "PXD010230.sdrf.tsv",
+ "artifact_sha256": "3a389bf6198a2be2e5dbd2c98b6284c7d5979da83ff0192b74a31e5feb8f0a51",
+ "dataset": "PXD010230",
+ "sources": [
+  {
+   "id": "pride",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD010230 (local copy /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD010230/evidence/pride.json)"
+  },
+  {
+   "id": "pride-files",
+   "kind": "repository",
+   "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD010230/files/all (local copy /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD010230/files_all.json; 45 entries, every projectAccessions contains PXD010230: 9 RAW sample1-9.yep, 9 RESULT sample1-9.mzid.gz, 9 deposited MGF peak lists, 18 PRIDE-generated mgf.gz/mztab.gz)"
+  },
+  {
+   "id": "mzid",
+   "kind": "search-output",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/08/PXD010230/sample1.mzid.gz ... sample9.mzid.gz (local copies /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD010230/dl/sample1-9.mzid.gz; Mascot Server 2.6.2.1)"
+  },
+  {
+   "id": "mgf",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/08/PXD010230/Homira18Oprov1.mgf, Homira18Oprov2.Aug3mgf.mgf, Homira3sep21.mgf, Homira18Oprov4.mgf, Homira18Oprov5.mgf, Homira18Oprov6.mgf, Homira7.mgf, Homira18Oprov8.mgf, Homira18Oprov9.mgf (HTTP range reads of the DataAnalysis export header, first 1.5 KB of each)"
+  },
+  {
+   "id": "yep",
+   "kind": "raw-file",
+   "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/08/PXD010230/sample1.yep ... sample9.yep (Agilent DataAnalysis .yep; binary/compressed, header range reads carry no readable metadata; sample2.yep downloaded once to confirm SHA-1)"
+  },
+  {
+   "id": "paper-abstract",
+   "kind": "publication",
+   "location": "PMID 30092220, doi:10.1016/j.yexcr.2018.08.007 (Eriksdotter et al., Exp Cell Res 2018;371:175-184); abstract only - closed access (Unpaywall oa_status closed, no PMC copy, Europe PMC 'Subscription required')"
+  },
+  {
+   "id": "pride-ontology",
+   "kind": "ontology",
+   "location": "https://www.ebi.ac.uk/ols4/ontologies/pride (PRIDE:0000888 '18O heavy', PRIDE:0000889 '18O light', both children of PRIDE:0000514 Label); https://www.ebi.ac.uk/ols4/ontologies/ms (MS:1000475 '6330 Ion Trap LC/MS')"
+  }
+ ],
+ "claims": [
+  {
+   "location": "source name, assay name, comment[data file], comment[technical replicate], comment[fraction identifier] rows 1-18",
+   "value": "two rows per deposited sampleN.yep (N=1-9): CSF_sampleN (18O light) and CSF_18O_IS_pool_aliquot_sampleN (18O heavy); assay name sampleN; technical replicate 1; fraction 1",
+   "source_ids": [
+    "pride-files",
+    "pride",
+    "mzid"
+   ],
+   "evidence": "files/all lists 9 RAW sample1-9.yep. PRIDE sample protocol: 'The individual samples were subjected to tryptic digestion in H216O. The samples (30 uL) and the internal standard were mixed at a 1:1 ratio' -> each run holds one individual 16O sample plus one aliquot of the 18O pooled internal standard. Each sample is analysed in one run (one mzid/MGF per sample), so technical replicate 1, no fractionation stated. The pool aliquot in each run gets a per-run source name because each 1:1 mixture is a separate aliquot and the row-coordinate rules (unique source/biorep/techrep/fraction/label; constant techrep within a file) cannot hold one source across 9 single-injection runs; its pooled-sample value names the shared origin."
+  },
+  {
+   "location": "comment[label] rows 1-18",
+   "value": "NT=18O light;AC=PRIDE:0000889 on odd rows 1,3,...,17 (CSF_sample1-9); NT=18O heavy;AC=PRIDE:0000888 on even rows 2,4,...,18 (CSF_18O_IS_pool_aliquot_sample1-9)",
+   "source_ids": [
+    "pride",
+    "pride-ontology",
+    "mzid"
+   ],
+   "evidence": "PRIDE quantificationMethods 18O (PRIDE:0000318); protocol: pooled internal standard 'labelled with 18O by trypsin digestion in H218O', individual samples digested 'in H216O'. Mascot mzid AnalysisSampleCollection declares samples 18O0/18O1/18O2. PRIDE:0000888/0000889 verified in OLS as children of PRIDE:0000514 Label."
+  },
+  {
+   "location": "characteristics[organism] rows 1-18",
+   "value": "Homo sapiens",
+   "source_ids": [
+    "pride",
+    "paper-abstract"
+   ],
+   "evidence": "PRIDE organisms NEWT:9606 Homo sapiens; abstract: CSF from AD, LBD and SCI patients."
+  },
+  {
+   "location": "characteristics[organism part] rows 1-18",
+   "value": "cerebrospinal fluid",
+   "source_ids": [
+    "pride",
+    "paper-abstract"
+   ],
+   "evidence": "PRIDE organismParts BTO:0000237 Cerebrospinal fluid; title 'Human Cerebrospinal fluid mass-spec'; protocol 'CSF samples'."
+  },
+  {
+   "location": "characteristics[biological replicate] rows 1-18",
+   "value": "1-9 on odd rows 1,3,...,17 (CSF_sample1-9) (one per distinct patient; disease group unknown, so numbered across the single annotated group); 'pooled' on even rows 2,4,...,18 (CSF_18O_IS_pool_aliquot_sample1-9)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Protocol: individual CSF samples of 9 patients (3 SCI, 3 LBD, 3 AD); internal standard = pool. Because the per-sample disease is not deposited, all 9 individual samples sit in one factor level (not available) and are numbered 1-9."
+  },
+  {
+   "location": "characteristics[pooled sample] rows 1-18",
+   "value": "not pooled on odd rows 1,3,...,17 (CSF_sample1-9); SN=CSF_sample1;...;SN=CSF_sample9 on even rows 2,4,...,18 (CSF_18O_IS_pool_aliquot_sample1-9)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Protocol: 'Aliquots of CSF samples from 3 SCI, 3 LBD and 3AD patients were pooled and labelled with 18O ... used as internal standard' and 'As internal standard, all samples were pooled, prepared with H218O'. That the 9 pooled patients are the same 9 individually analysed samples is read from 'all samples were pooled' (stated) plus matching counts (3+3+3 = 9 runs)."
+  },
+  {
+   "location": "characteristics[age] rows 1-18",
+   "value": "pooled on even rows 2,4,...,18 (CSF_18O_IS_pool_aliquot_sample1-9) (light rows not available)",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Pool of 9 patients' CSF (protocol); per-patient ages are not in the deposit or the abstract."
+  },
+  {
+   "location": "characteristics[disease] rows 1-18",
+   "value": "not available on odd rows 1,3,...,17 (CSF_sample1-9); not applicable on even rows 2,4,...,18 (CSF_18O_IS_pool_aliquot_sample1-9)",
+   "source_ids": [
+    "pride",
+    "paper-abstract",
+    "mzid",
+    "mgf"
+   ],
+   "evidence": "Each individual sample is one of AD (3), LBD (3) or SCI (3) per protocol, but no deposited file maps sampleN to a group: mzid files carry only 18O0/18O1/18O2 sample objects, MGF headers only 'Homira N', .yep is binary, paper full text is closed. The pool mixes all three diagnoses, so no single disease applies. No factor value column is written: a factor carrying only reserved words is refused by sdrf-tools structure (reserved-only-factor-value)."
+  },
+  {
+   "location": "comment[instrument] rows 1-18",
+   "value": "NT=6330 Ion Trap LC/MS;AC=MS:1000475",
+   "source_ids": [
+    "mgf",
+    "pride",
+    "pride-ontology"
+   ],
+   "evidence": "Every deposited MGF header: 'Instrument: Agilent 6330 Ion Trap', exported from D:\\DATA\\PING\\<run>.D\\Analysis.yep; PRIDE instruments MS:1000475; data protocol 'Agilent 6330 Ion Trap liquid chromatography/mass spectrometer'."
+  },
+  {
+   "location": "comment[proteomics data acquisition method] rows 1-18",
+   "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+   "source_ids": [
+    "mgf",
+    "mzid"
+   ],
+   "evidence": "MGF spectra titles are precursor-specific auto-MS/MS compounds ('Cmpd 1, +MSn(648.1), 6.7 min', PEPMASS per spectrum) searched by Mascot ms-ms search; PRIDE experimentTypes 'All-ion fragmentation' contradicts the per-precursor MSn scans and is overruled."
+  },
+  {
+   "location": "comment[dissociation method] rows 1-18",
+   "value": "NT=collision-induced dissociation;AC=MS:1000133",
+   "source_ids": [
+    "mgf",
+    "mzid"
+   ],
+   "evidence": "Inferred: the Agilent 6330 is a 3D ion trap whose MS/MS mode is resonance CID (no ETD on this model; ETD is the 6340), and the Mascot instrument setting is ESI-TRAP (b/y ions). Not stated in prose."
+  },
+  {
+   "location": "comment[cleavage agent details] rows 1-18",
+   "value": "NT=Trypsin;AC=MS:1001251",
+   "source_ids": [
+    "pride",
+    "mzid"
+   ],
+   "evidence": "Protocol: 'Trypsin Gold, Promega'; mzid Enzyme MS:1001251 Trypsin, missedCleavages 1."
+  },
+  {
+   "location": "comment[precursor mass tolerance] rows 1-18",
+   "value": "1.2 Da",
+   "source_ids": [
+    "mzid"
+   ],
+   "evidence": "mzid ParentTolerance +/-1.2 dalton (identical SpectrumIdentificationProtocol in all 9 mzid files)."
+  },
+  {
+   "location": "comment[fragment mass tolerance] rows 1-18",
+   "value": "0.4 Da",
+   "source_ids": [
+    "mzid"
+   ],
+   "evidence": "mzid FragmentTolerance +/-0.4 dalton."
+  },
+  {
+   "location": "comment[modification parameters] rows 1-18",
+   "value": "NT=Label:18O(1);AC=UNIMOD:258;PP=Any C-term;MT=Variable | NT=Label:18O(2);AC=UNIMOD:193;PP=Any C-term;MT=Variable",
+   "source_ids": [
+    "mzid"
+   ],
+   "evidence": "mzid ModificationParams (all 9 files identical): SearchModification fixedMod=false UNIMOD:258 Label:18O(1) +2.004246 and UNIMOD:193 Label:18O(2) +4.008491, specificity 'modification specificity C-term' (peptide C-term). No fixed modifications, no Carbamidomethyl."
+  },
+  {
+   "location": "comment[reduction reagent], comment[alkylation reagent] rows 1-18",
+   "value": "not applicable",
+   "source_ids": [
+    "pride",
+    "mzid"
+   ],
+   "evidence": "The full digestion protocol (RapiGest, 95 C 10 min, trypsin 24 h, HCl, ZipTip) contains no reduction or alkylation step, and the deposited Mascot search declares no Carbamidomethyl/fixed modification."
+  },
+  {
+   "location": "comment[ms1 scan range] rows 1-18",
+   "value": "230m/z-1800m/z",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Data protocol: 'Mass spectra were recorded from m/z 230 to m/z 1,800'."
+  },
+  {
+   "location": "comment[acquisition date] rows 1-18",
+   "value": "sample1 2017-06-20; sample2,4,5,6,7 2017-08-03; sample3 2017-05-23; sample8,9 2017-08-04",
+   "source_ids": [
+    "mgf",
+    "mzid"
+   ],
+   "evidence": "Run folder in each MGF header: 2017JUNE20B0001.D (Homira18Oprov1), 2017AUG03A00002.D (prov2), 2017MAY23000002.D (Homira3sep21), 2017AUG03A00003-6.D (prov4,5,6, Homira7), 2017AUG04A00002.D (prov8), 2017AUG04B00001.D (prov9). sampleN.mzid SpectraData names its MGF, linking sampleN.yep to that MGF by the shared sampleN name."
+  },
+  {
+   "location": "comment[sdrf version], comment[sdrf template], comment[sdrf annotation tool], technology type rows 1-18",
+   "value": "v2.0.0; ms-proteomics v1.1.0 + human v1.1.0; manual curation; proteomic profiling by mass spectrometry",
+   "source_ids": [
+    "pride"
+   ],
+   "evidence": "Human MS-proteomics deposit; templates pinned to the spec's released versions; technology type filled by sdrf-tools build."
+  }
+ ],
+ "limitations": [
+  "Per-sample diagnosis (AD / LBD / SCI) is not deposited and the paper is closed access: characteristics[disease] is 'not available' on all 9 individual samples and no factor value column can be written. Paper Methods/SI (closed, doi:10.1016/j.yexcr.2018.08.007) would unblock the 3-group factor.",
+  "sample2.yep and sample3.yep are byte-identical (PRIDE checksum 8a6f7d0ac896574cc044b056c9db2bfd9f546d41 for both; confirmed by downloading sample2.yep). Their MGF peak lists differ (Homira18Oprov2.Aug3mgf.mgf from run 2017AUG03A00002 vs Homira 3sep21.mgf from run 2017MAY23000002), so one of the two raw files was mis-uploaded; which one is wrong cannot be decided from the binary .yep. Both are annotated under their deposited names; reprocessing from RAW would double-count one sample.",
+  "The sampleN.yep -> MGF -> 'Homira N' link rests on matching file names (sampleN.mzid cites its MGF); the .yep binary could not be decoded to confirm.",
+  "Dissociation method CID is inferred from the instrument model (Agilent 6330 3D ion trap) and Mascot ESI-TRAP, not stated.",
+  "Age, sex and ancestry of the 9 patients are not in the deposit or abstract: not available.",
+  "The 18O pooled internal standard is written as one source per run (CSF_18O_IS_pool_aliquot_sampleN) with SN= naming its 9 constituents; it is one pooled preparation.",
+  "sdrf-tools build's channel regex knows only TMT/iTRAQ/SILAC; build was run through a scratch wrapper (/tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD010230/bin/build18o.py) that only adds the PRIDE 18O light/heavy labels to that regex.",
+  "parse_sdrf convert-openms -t2 fails with 'Label 18O light is not recognized': the OpenMS/quantms converter supports only label-free, TMT, iTRAQ and SILAC, so 18O two-state labelling cannot be converted; this is a converter coverage limit, not an SDRF error (18O light/heavy are valid PRIDE:0000514 Label children).",
+  "parse_sdrf warns that the SN= pooled-sample value is not one of the fixed values; the spec README documents SN=sample1;SN=sample2 for pools with known members.",
+  "Status BLOCKED (see PXD010230.BLOCKED.md): sample1-9 to diagnosis map missing; not sent to review, not reviewed or approved by the producer."
+ ]
+}

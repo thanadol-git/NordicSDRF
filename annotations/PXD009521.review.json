@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD009521.sdrf.tsv",
+  "artifact_sha256": "c11f986572543e84b5ad44be39c153bebd396e7478547f40b89c0609761583de",
+  "verdict": "PASS",
+  "summary": "Round-3 independent review. 99/99 RAW files mapped 1:1. 15 conditions x 3 incubations (45 sources), with injections as technical replicates. 24 PD report columns match Supp Data 2 exactly, which supports the paper-derived HP/MP/BALF/FBS attributes. The particle and diluted-HP arms are not in the paper and carry no unsourced fluid attributes. MS settings match the RAW headers and the 45 PD 1.4 Sequest nodes. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh-context reviewer subagent. Did not read the producer's transcript, report.md or earlier review JSONs. All evidence was re-fetched into the private scratchpad review3-PXD009521/."
+  },
+  "evidence_manifest": "annotations/PXD009521.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Templates declared: ms-proteomics v1.1.0 + vertebrates v1.1.0 (latest in templates.yaml). Vertebrates fits because the fluids are human, macaque and bovine; ms-proteomics extends sample-metadata, so pooled sample and treatment are inherited. sdrf-tools structure OK. Column order is characteristics > comment > factor value. Reserved words are lowercase. No duplicate assay names or data files. Structured values (NT/AC, TA/MT, collision energy, ms1 scan range, tolerances) follow TERMS.tsv patterns."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Checked live on OLS4, all non-obsolete with exact labels: BTO:0000155, UBERON:0001969, UBERON:0001977, MS:1003096, MS:1000083, PRIDE:0000608/0000599/0000627, EFO:0001272, PATO:0000461. sdrf-tools check: 17/17 verified, 0 hallucinated, 0 label mismatches. Validator warnings cover only free-text treatment, fetal stage and strain values (see minor findings)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE v3: organisms human/macaque/bovine/RSV, LTQ Orbitrap Velos. All 5 sampled RAW headers (series 1 and 2) show the device Orbitrap Velos Pro MS, FTMS 300-1700, and top-5 ITMS CID at 35 NCE, with HCD 32.5 also acquired. pep.xml: all 45 nodes use 10 ppm / 0.36 Da, Carbamidomethyl C static, Oxidation M dynamic, and filters ITMS + CID. Paper Methods support the rest: DTT/IAA, trypsin, HEp-2 grown in VP-SFM serum-free, adult HP pooled from >=3 healthy donors, MP pooled from >=3 Indian rhesus macaques, BALF from healthy adults, commercial FBS. Supp Data 2 vs multiconsensus: RSV, RSV+HP/FBS/MP/BALF and NI, NI+HP/FBS match 1.000 per column. NH2/COOH particle and dil-HP columns match nothing (<=4%), so leaving their fluid attributes not available is correct."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE files/all: 101 entries, all projectAccessions = PXD009521, 99 RAW + 2 SEARCH. The 99 SDRF data files equal the RAW set exactly: 0 missing, 0 extra, 0 duplicates, and no non-raw files listed."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "15 conditions. Series 1 (MPKAAS, 6 conditions) has 3 incubations x 1 injection. Series 2 (9 conditions) has 3 incubations x 3 injections (r1-r3), and pep.xml searched each r1-3 group together. Total 18+81=99 runs. Each incubation is its own source, with biorep 1-3 and techrep = injection, so sources are unique per incubation. The three dil-HP analyses (07c/08c/09c) are separate PD reports 1-3. The material x fluid comparisons sit in characteristics + factor value[sample material]/[treatment], not hidden in source names. Run series is captured in sample preparation batch. Organism follows the fluid and agrees with the per-arm PD databases (bos-only for particle+FBS, rhesus-only for particle+MP)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Paper-only attributes appear only on the arms Supp Data 2 confirms: pooled/normal/adult on RSV_HP and NI_HP; normal/adult on BALF; pooled/Indian rhesus on RSV_MP. Particle arms and dil-HP carry not available, and particle composition is not asserted as lipid vesicles. Retained identity: HEp-2 CVCL_1906, RSV A2-GFP, VP-SFM serum-free and NH2/COOH functionalisation (in sample material). BALF sex/pooling and FBS pooling are not available, which matches the evidence. No unsupported values found."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only: exit 0, warnings only (9). It was run cache-only, but every accession was re-verified live on OLS by the reviewer and by sdrf-tools check. sdrf-tools structure exit 0; check exit 0 (CLEAN); score 100/100. run_nordic_batch.py nordic5_20261225_1142 --no-branch exit 0; its only PXD009521 finding is review_missing (the receipt)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[treatment] / factor value[treatment], all rows",
+      "message": "Treatment values are free text, not NCIT/EFO terms.",
+      "evidence": "parse_sdrf warns for all 7 treatment values. No precise ontology term for incubation with a specific biofluid was found, so free text is acceptable."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[developmental stage], FBS rows (24)",
+      "message": "'fetal stage' is not an EFO term (the HsapDv/MmusDv/NCIT:C89885 labels exist).",
+      "evidence": "OLS has no EFO fetal-stage class; validator warning only."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "RSV_* and NI_* rows (45)",
+      "message": "The HEp-2 producer cell line (CVCL_1906) and RSV (PRIDE organism NEWT:11252) appear only in free-text sample material. An optional characteristics[cell line] column could make the cell line machine-readable.",
+      "evidence": "Paper Methods: HEp-2 RSV culture. PRIDE organisms list RSV. The single-valued organism column follows the fluid."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[sample preparation batch]",
+      "message": "The batch label is an acquisition-series and date label (20170202 / 20170612), not a documented prep batch.",
+      "evidence": "Supported only by RAW naming and the PD input folder."
+    }
+  ]
+}

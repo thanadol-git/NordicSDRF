@@ -1,0 +1,116 @@
+##### Round 1 — 2026-12-25T12:35:40+01:00 — sha256 3a389bf6198a2be2e5dbd2c98b6284c7d5979da83ff0192b74a31e5feb8f0a51
+$ parse_sdrf validate-sdrf -s annotations/PXD010230.sdrf.tsv -t ms-proteomics -t human
+WARNING: Invalid value 'SN=CSF_sample1;SN=CSF_sample2;SN=CSF_sample3;SN=CSF_sample4;SN=CSF_sample5;SN=CSF_sample6;SN=CSF_sample7;SN=CSF_sample8;SN=CSF_sample9' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD010230.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD010230.sdrf.tsv
+Hallucination Report: annotations/PXD010230.sdrf.tsv
+  Terms checked:     10
+  Verified:          8
+  Hallucinated:      2
+  Label mismatches:  0
+  Wrong ontology:    2
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]: 'Label:18O(1)' in comment[modification parameters]
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]: 'Label:18O(2)' in comment[modification parameters]__2
+exit code: 1
+
+$ sdrf-tools score annotations/PXD010230.sdrf.tsv
+Quality Score: 90/100 (Good)
+
+  Completeness:  91/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   83/100 ████████░░
+  Standards:     100/100 ██████████
+  Design:        67/100 ██████░░░░
+
+  Completeness issues:
+    - Missing recommended column: characteristics[cell type]
+    - Missing recommended column: characteristics[developmental stage]
+
+  Consistency issues:
+    - Age 'pooled' not in standard format (e.g. 58Y)
+
+  Design issues:
+    - No factor value columns defined
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD010230.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD010230/evidence/pride.json --accession PXD010230
+PXD010230: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ (cd /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD010230/openms) parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1142/annotations/PXD010230.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1142/annotations/PXD010230.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]']
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/NordicSDRF/.venv/lib/python3.14/site-packages/sdrf_pipelines/parse_sdrf.py", line 92, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/NordicSDRF/.venv/lib/python3.14/site-packages/sdrf_pipelines/converters/openms/openms.py", line 152, in openms_convert
+    self._process_label(row, f2c, raw, sdrf)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/NordicSDRF/.venv/lib/python3.14/site-packages/sdrf_pipelines/converters/openms/openms.py", line 289, in _process_label
+    raise ValueError("Label " + label + " is not recognized")
+ValueError: Label 18O light is not recognized
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/thanadol/Documents/GitHub/NordicSDRF/.venv/bin/parse_sdrf", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/thanadol/Documents/GitHub/NordicSDRF/.venv/lib/python3.14/site-packages/sdrf_pipelines/parse_sdrf.py", line 850, in main
+    cli()
+    ~~~^^
+  File "/home/thanadol/Documents/GitHub/NordicSDRF/.venv/lib/python3.14/site-packages/click/core.py", line 1653, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/NordicSDRF/.venv/lib/python3.14/site-packages/click/core.py", line 1560, in main
+    rv = self.invoke(ctx)
+  File "/home/thanadol/Documents/GitHub/NordicSDRF/.venv/lib/python3.14/site-packages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/NordicSDRF/.venv/lib/python3.14/site-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/NordicSDRF/.venv/lib/python3.14/site-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+  File "/home/thanadol/Documents/GitHub/NordicSDRF/.venv/lib/python3.14/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/home/thanadol/Documents/GitHub/NordicSDRF/.venv/lib/python3.14/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Label 18O light is not recognized
+exit code: 1
+
+$ sdrf-tools schema-check annotations/PXD010230.evidence.json
+annotations/PXD010230.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD010230.sdrf.tsv annotations/PXD010230.evidence.json
+Manifest covers every column with a value (18 column(s)).
+exit code: 0
+
+##### Round 1 (manifest limitations updated, SDRF unchanged) — 2026-12-25T14:02:18+01:00
+$ sdrf-tools schema-check annotations/PXD010230.evidence.json
+annotations/PXD010230.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD010230.sdrf.tsv annotations/PXD010230.evidence.json
+Manifest covers every column with a value (18 column(s)).
+exit code: 0
+
+$ sdrf-tools review-gate track annotations/PXD010230.sdrf.tsv --cwd /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1142
+annotations/PXD010230.sdrf.tsv
+exit code: 0
+

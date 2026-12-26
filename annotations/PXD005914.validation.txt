@@ -1,0 +1,342 @@
+===== Round 5 (2026-12-25T17:09:54Z) — external review round 2 FAIL (PXD005914.review.json, sha 68ca5f74...): reference pool TMT set 1/2/3 biological replicate pooled -> 1/2/3; nothing else changed; earlier rounds below =====
+===== Round 4b (2026-12-25T16:38:00Z) — external review FAIL (PXD005914.review.json). Round 3 merged the pool into one source and sdrf-tools structure failed (technical-replicate-varies-within-file; a whole-run 1-5 numbering then gave technical-replicate-not-contiguous). Pool kept per TMT set; BJ age <1M. Round 4 first attempt reused a stale samples.tsv (structure: technical-replicate-not-contiguous); this round 4b regenerates samples.tsv; earlier rounds below =====
+===== Round 4 (2026-12-25T16:32:35Z) — external review FAIL (PXD005914.review.json). Round 3 merged the pool into one source and sdrf-tools structure failed (technical-replicate-varies-within-file; a whole-run 1-5 numbering then gave technical-replicate-not-contiguous). Pool kept per TMT set; BJ age <1M; earlier rounds below =====
+===== Round 3 (2026-12-25T16:27:40Z) — external review FAIL (PXD005914.review.json): reference pool merged to one source 'reference pool' (technical replicate 1-5 per injection series), BJ age <1M; prior rounds 1-2 below =====
+===== Round 2 (2026-12-25T13:05:51Z) — round 1 found ERROR "Value 'pooled' does not match required pattern" (age of TMT126 pool rows); fixed to 'not available'; added comment[sample preparation batch] =====
+$ parse_sdrf validate-sdrf -s annotations/PXD005914.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: pooled in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: EMEM supplemented with 15% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: EMEM supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: McCoy supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: DMEM supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD005914.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD005914.sdrf.tsv
+Hallucination Report: annotations/PXD005914.sdrf.tsv
+  Terms checked:     54
+  Verified:          54
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD005914.sdrf.tsv
+Quality Score: 98/100 (Excellent)
+
+  Completeness:  93/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[ancestry category]
+    - Missing recommended column: characteristics[developmental stage]
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD005914.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD005914/evidence/pride.json --accession PXD005914
+PXD005914: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools schema-check annotations/PXD005914.evidence.json
+error: cannot read annotations/PXD005914.evidence.json: [Errno 2] No such file or directory: 'annotations/PXD005914.evidence.json'
+exit code: 2
+
+$ sdrf-tools manifest-coverage annotations/PXD005914.sdrf.tsv annotations/PXD005914.evidence.json
+error: cannot read evidence manifest annotations/PXD005914.evidence.json: [Errno 2] No such file or directory: 'annotations/PXD005914.evidence.json'
+exit code: 2
+
+$ parse_sdrf convert-openms -s PXD005914.sdrf.tsv -t2 (in /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD005914/openms)
+PROCESSING: PXD005914.sdrf.tsv
+Factor columns: ['factor value[cell line]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]']
+Conditions (10): dict_keys(['pooled', 'SK-MEL-24', 'SK-MEL-28', 'U2OS', 'A549', 'U-251 MG', 'BJ', 'RT4', 'HepG2', 'Caco-2'])
+Files per condition: dict_values([51, 51, 51, 51, 51, 51, 51, 51, 51, 51])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 1020 times.
+WARNING: "No sample number identifier" occurred 1020 times.
+SUCCESS (WARNINGS=2): PXD005914.sdrf.tsv
+exit code: 0
+===== Round 2b (2026-12-25T13:08:22Z) — manifest generator syntax error fixed; manifest checks re-run on the unchanged round-2 SDRF =====
+$ sdrf-tools schema-check annotations/PXD005914.evidence.json
+annotations/PXD005914.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD005914.sdrf.tsv annotations/PXD005914.evidence.json
+Manifest covers every column with a value (32 column(s)).
+exit code: 0
+
+===== Round 3 commands =====
+$ parse_sdrf validate-sdrf -s annotations/PXD005914.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: pooled in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: EMEM supplemented with 15% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: EMEM supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: McCoy supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: DMEM supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD005914.sdrf.tsv
+1 structural problem(s):
+  technical-replicate-varies-within-file [comment[technical replicate]]: 33 data file(s) carry more than one technical replicate value ('HF2_20160127_GM_TMT_Western_Mix2_fr01.raw' has ['1', '2']; 'HF2_20160127_GM_TMT_Western_Mix2_fr01_reRun.raw' has ['2', '3']; 'HF2_20160127_GM_TMT_Western_Mix2_fr02.raw' has ['1', '2']; ...); every row of one run shares its injection, so give a sample that two runs share one source name per run instead
+exit code: 1
+
+$ sdrf-tools check annotations/PXD005914.sdrf.tsv
+Hallucination Report: annotations/PXD005914.sdrf.tsv
+  Terms checked:     54
+  Verified:          54
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD005914.sdrf.tsv
+Quality Score: 96/100 (Excellent)
+
+  Completeness:  93/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   83/100 ████████░░
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[ancestry category]
+    - Missing recommended column: characteristics[developmental stage]
+
+  Consistency issues:
+    - Age '<1M' not in standard format (e.g. 58Y)
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD005914.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD005914/evidence/pride.json --accession PXD005914
+PXD005914: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools schema-check annotations/PXD005914.evidence.json
+annotations/PXD005914.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD005914.sdrf.tsv annotations/PXD005914.evidence.json
+Manifest covers every column with a value (32 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD005914.sdrf.tsv -t2 (in /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD005914/openms)
+PROCESSING: PXD005914.sdrf.tsv
+Factor columns: ['factor value[cell line]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]']
+Conditions (10): dict_keys(['pooled', 'SK-MEL-24', 'SK-MEL-28', 'U2OS', 'A549', 'U-251 MG', 'BJ', 'RT4', 'HepG2', 'Caco-2'])
+Files per condition: dict_values([51, 51, 51, 51, 51, 51, 51, 51, 51, 51])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 1020 times.
+WARNING: "No sample number identifier" occurred 1020 times.
+SUCCESS (WARNINGS=2): PXD005914.sdrf.tsv
+exit code: 0
+===== Round 4 commands =====
+$ parse_sdrf validate-sdrf -s annotations/PXD005914.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: pooled in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: EMEM supplemented with 15% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: EMEM supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: McCoy supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: DMEM supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD005914.sdrf.tsv
+1 structural problem(s):
+  technical-replicate-not-contiguous [comment[technical replicate]]: 18 sample(s) number technical replicates with a gap or not from 1 ('SK-MEL-24 biological replicate 2' has [2, 3]; 'SK-MEL-28 biological replicate 2' has [2, 3]; 'U2OS biological replicate 2' has [2, 3]; ...); within one sample they run 1..n
+exit code: 1
+
+$ sdrf-tools check annotations/PXD005914.sdrf.tsv
+Hallucination Report: annotations/PXD005914.sdrf.tsv
+  Terms checked:     54
+  Verified:          54
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD005914.sdrf.tsv
+Quality Score: 96/100 (Excellent)
+
+  Completeness:  93/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   83/100 ████████░░
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[ancestry category]
+    - Missing recommended column: characteristics[developmental stage]
+
+  Consistency issues:
+    - Age '<1M' not in standard format (e.g. 58Y)
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD005914.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD005914/evidence/pride.json --accession PXD005914
+PXD005914: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools schema-check annotations/PXD005914.evidence.json
+annotations/PXD005914.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD005914.sdrf.tsv annotations/PXD005914.evidence.json
+Manifest covers every column with a value (32 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD005914.sdrf.tsv -t2 (in /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD005914/openms)
+PROCESSING: PXD005914.sdrf.tsv
+Factor columns: ['factor value[cell line]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]']
+Conditions (10): dict_keys(['pooled', 'SK-MEL-24', 'SK-MEL-28', 'U2OS', 'A549', 'U-251 MG', 'BJ', 'RT4', 'HepG2', 'Caco-2'])
+Files per condition: dict_values([51, 51, 51, 51, 51, 51, 51, 51, 51, 51])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 1020 times.
+WARNING: "No sample number identifier" occurred 1020 times.
+SUCCESS (WARNINGS=2): PXD005914.sdrf.tsv
+exit code: 0
+===== Round 4b commands =====
+$ parse_sdrf validate-sdrf -s annotations/PXD005914.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: pooled in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: EMEM supplemented with 15% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: EMEM supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: McCoy supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: DMEM supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD005914.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD005914.sdrf.tsv
+Hallucination Report: annotations/PXD005914.sdrf.tsv
+  Terms checked:     54
+  Verified:          54
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD005914.sdrf.tsv
+Quality Score: 96/100 (Excellent)
+
+  Completeness:  93/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   83/100 ████████░░
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[ancestry category]
+    - Missing recommended column: characteristics[developmental stage]
+
+  Consistency issues:
+    - Age '<1M' not in standard format (e.g. 58Y)
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD005914.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD005914/evidence/pride.json --accession PXD005914
+PXD005914: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools schema-check annotations/PXD005914.evidence.json
+annotations/PXD005914.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD005914.sdrf.tsv annotations/PXD005914.evidence.json
+Manifest covers every column with a value (32 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD005914.sdrf.tsv -t2 (in /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD005914/openms)
+PROCESSING: PXD005914.sdrf.tsv
+Factor columns: ['factor value[cell line]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]']
+Conditions (10): dict_keys(['pooled', 'SK-MEL-24', 'SK-MEL-28', 'U2OS', 'A549', 'U-251 MG', 'BJ', 'RT4', 'HepG2', 'Caco-2'])
+Files per condition: dict_values([51, 51, 51, 51, 51, 51, 51, 51, 51, 51])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 1020 times.
+WARNING: "No sample number identifier" occurred 1020 times.
+SUCCESS (WARNINGS=2): PXD005914.sdrf.tsv
+exit code: 0
+===== Round 5 commands =====
+$ parse_sdrf validate-sdrf -s annotations/PXD005914.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: pooled in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: EMEM supplemented with 15% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: EMEM supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: McCoy supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+WARNING: Term: DMEM supplemented with 10% FBS and 1% streptomycin in column 'characteristics[culture medium]', is not found in the given ontology list ncit
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD005914.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD005914.sdrf.tsv
+Hallucination Report: annotations/PXD005914.sdrf.tsv
+  Terms checked:     54
+  Verified:          54
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD005914.sdrf.tsv
+Quality Score: 96/100 (Excellent)
+
+  Completeness:  93/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   83/100 ████████░░
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[ancestry category]
+    - Missing recommended column: characteristics[developmental stage]
+
+  Consistency issues:
+    - Age '<1M' not in standard format (e.g. 58Y)
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD005914.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD005914/evidence/pride.json --accession PXD005914
+PXD005914: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools schema-check annotations/PXD005914.evidence.json
+annotations/PXD005914.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD005914.sdrf.tsv annotations/PXD005914.evidence.json
+Manifest covers every column with a value (32 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD005914.sdrf.tsv -t2 (in /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD005914/openms)
+PROCESSING: PXD005914.sdrf.tsv
+Factor columns: ['factor value[cell line]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[culture medium]']
+Conditions (10): dict_keys(['pooled', 'SK-MEL-24', 'SK-MEL-28', 'U2OS', 'A549', 'U-251 MG', 'BJ', 'RT4', 'HepG2', 'Caco-2'])
+Files per condition: dict_values([51, 51, 51, 51, 51, 51, 51, 51, 51, 51])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 1020 times.
+WARNING: "No sample number identifier" occurred 1020 times.
+SUCCESS (WARNINGS=2): PXD005914.sdrf.tsv
+exit code: 0
