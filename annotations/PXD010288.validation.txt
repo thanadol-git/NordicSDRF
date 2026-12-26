@@ -1,0 +1,58 @@
+# Round 2 (final). Round 1 found: dia-acquisition single-cardinality error with DDA+DIA in one file (-> split into PXD010288 / PXD010288-dda), structure/check failures on AC= in spiked compound (-> removed), convert-openms failure on 'not available' SWATH tolerances (-> columns omitted).
+
+$ parse_sdrf validate-sdrf -s annotations/PXD010288.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t dia-acquisition
+WARNING: Term: double thymidine block in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: thymidine block followed by nocodazole and mitotic shake-off in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD010288.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD010288.sdrf.tsv
+Hallucination Report: annotations/PXD010288.sdrf.tsv
+  Terms checked:     15
+  Verified:          15
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD010288.sdrf.tsv
+Quality Score: 98/100 (Excellent)
+
+  Completeness:  93/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: comment[precursor mass tolerance]
+    - Missing recommended column: comment[fragment mass tolerance]
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD010288.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD010288/evidence/pride.json --accession PXD010288
+PXD010288: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools schema-check annotations/PXD010288.evidence.json
+annotations/PXD010288.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD010288.sdrf.tsv annotations/PXD010288.evidence.json
+Manifest covers every column with a value (33 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s annotations/PXD010288.sdrf.tsv -t2   (run in scratch dir /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD010288/openms_main)
+exit code: 0
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 394 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 394 times.
+WARNING: "No sample number identifier" occurred 788 times.
+SUCCESS (WARNINGS=3): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1750/annotations/PXD010288.sdrf.tsv
+
