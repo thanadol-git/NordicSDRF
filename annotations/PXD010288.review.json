@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD010288.sdrf.tsv",
+  "artifact_sha256": "fbbb05434c641380b3daf0ad79972c750c6d052c768dcc991b2bb3da4bc2b156",
+  "verdict": "PASS",
+  "summary": "SWATH SDRF independently verified: 394 rows match the deposited per-file annotation (condition, replicate, fraction_number, fractionated flag, SWATH64vw_60min) with 0 mismatches; the 2 unannotated SWATH files are justified omissions. Only minor findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh-context adversarial reviewer subagent; producer transcript and report.md not read; evidence re-fetched into private scratch review-PXD010288 (PRIDE v3 project + files/all with projectAccessions asserted PXD010288, HeLaCCL2_SEC_annotation_full.xlsx, PMC7042714 via NCBI efetch with title asserted, search.properties/mailtext.txt and feature_alignment.out.txt/input.ini by HTTP/FTP range, mzXML headers)"
+  },
+  "evidence_manifest": "annotations/PXD010288.evidence.json",
+  "confidence": 0.85,
+  "coverage": {
+    "deposited_runs": 396,
+    "annotated_runs": 394,
+    "matched_runs": 394,
+    "missing": [
+      "samon_I161105_130.mzXML.gz",
+      "samon_I161105_134.mzXML.gz"
+    ],
+    "invented": []
+  },
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "All 48 columns are TERMS.tsv terms; usage covered by declared ms-proteomics/human/cell-lines/dia-acquisition v1.1.0 (treatment/spiked compound/enrichment via sample-metadata inherited by human and cell-lines). Reserved words only where allow_not_available/applicable=true. dia-acquisition values validator accepts plain 'Data-independent acquisition'."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4 resolved non-obsolete: PRIDE:0000557 Size-exclusion chromatography (SEC), PRIDE:0000609 TCEP, PRIDE:0000599 IAA, PRIDE:0000447 SWATH MS, PRIDE:0000627 Data-dependent acquisition, MS:1002533 TripleTOF 6600, MS:1000422 beam-type CID, MONDO:0005153 cervical adenocarcinoma, UBERON:0000002 uterine cervix; MS:1001251 Trypsin, UNIMOD:4/35 verified by sdrf-tools check (15/15 CLEAN). Cellosaurus CVCL_0030 HeLa: SX Female, AG 30Y6M, cervix, ATCC CCL-2 matches paper RRID."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE protocol/paper: TripleTOF 6600, Analyst TF 1.7.1 (mzXML headers generic 'AB SCIEX instrument model'), TCEP 5 mM, IAA 10 mM, trypsin, 0.4 pmol b-gal digest, iRT 1:20, DMEM, MS1 360-1460, SWATH 300-2000, 64 variable windows over 400-1200; search.properties/mailtext: Carbamidomethyl(C) static, Oxidation(M) variable, 50 ppm/0.1 Da (DDA library); input.ini EXTRACTION_WINDOW 0.04 Thomson justifies omitting ppm/Da tolerances."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "394 unique data files all in PRIDE files/all RAW (579 RAW total); 0 duplicates; 'b' reruns have no deposited original. Omitted samon_I161105_130/_134 are absent from the annotation table and from the TRIC input (feature_alignment.out.txt lists samon_I161105_101/_104 = Mitosis rep1 F49/F52, which are not deposited); their sizes (2.5/3.2 GB) resemble F61-65 runs not F49-52 (7-8.7 GB), so no fraction can be assigned without invention."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "6 SEC sources (2 conditions x 3 replicates, 65 fractions each, mitosis rep1 63) + 6 unfractionated-extract sources (fraction 1, fractionation not applicable) = 390-2+6 runs; biological replicate 1-3 per condition consistent with annotation 'replicate' and paper 'triplicate extraction', each processed independently; factor value[treatment] 1:1 with annotation condition; technical replicate 1 throughout (no duplicate source+fraction)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every value traced to PRIDE, paper, annotation table, search params or Cellosaurus; isolation window width 'not available' justified by variable 5.9-90.9 m/z windows; collision energy omitted (rolling CE); no unsupported specificity found."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t dia-acquisition exit 0 (2 warnings, free-text treatment); sdrf-tools structure OK exit 0; check CLEAN 15/15 exit 0; score 98/100 exit 0. run_nordic_batch.py nordic5_20261225_1750 --no-branch: no PXD010288 finding for this file besides review receipts."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[ancestry category], all rows",
+      "message": "Ancestry written 'not available' although Cellosaurus CVCL_0030 (already cited for age/sex) states 'Population: African American'.",
+      "evidence": "api.cellosaurus.org CVCL_0030: 'CC Population: African American.'",
+      "correction": "Use the HANCESTRO term for African American, or keep not available with a stated reason."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[spiked compound] (beta-galactosidase)",
+      "message": "Spiked protein lacks AC=P00722; paper itself cites P00722.",
+      "evidence": "Paper: 'internal standard spike-in peptides of E. coli beta-galactosidase (P00722'.",
+      "correction": "Add AC=P00722 once tooling accepts AC= inside characteristics; otherwise acceptable."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[treatment] / factor value[treatment]",
+      "message": "Comparison (interphase early S vs prometaphase) is encoded only by synchronization-protocol free text (parse_sdrf warns not NCIT/EFO); cell-cycle state is only in source name. Acceptable because cell cycle phase is single-cell-template-only and treatment maps 1:1 to condition.",
+      "evidence": "Paper STAR Methods: interphase by double-thymidine block; mitosis by single thymidine block + nocodazole + mitotic shake-off; annotation 'condition' Interphase/Mitosis matches all rows.",
+      "correction": "Optional: prefix values with the phase (e.g. 'interphase (early S phase) by double thymidine block')."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name *_unfractionated (6 rows)",
+      "message": "The unfractionated extract aliquot is the same biological sample as the SEC series of that replicate but carries a separate source name; linkage is kept only via biological replicate number.",
+      "evidence": "Paper: 'An aliquot of the unfractionated mild proteome extract was included'; annotation fractionated=0, fraction_number=-1.",
+      "correction": "Acceptable (avoids a fraction-1 key collision); optionally document the link in the manifest."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "comment[proteomics data acquisition method]; comment[isolation window width]",
+      "message": "Plain label used where template recommends NT=...;AC=PRIDE:0000450 (or NT=SWATH MS;AC=PRIDE:0000447); variable windows could be 'not applicable' rather than 'not available'.",
+      "evidence": "dia-acquisition.yaml recommend_nt_ac: true; mzXML window widths 5.9-90.9 m/z.",
+      "correction": "Optional normalization."
+    }
+  ]
+}

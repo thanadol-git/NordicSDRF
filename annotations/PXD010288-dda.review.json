@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD010288-dda.sdrf.tsv",
+  "artifact_sha256": "e125b2ed696d38feb56792d9c95ea260c01f396b161595e93dcbd221cc5ef94e",
+  "verdict": "PASS",
+  "summary": "Second-round independent review of the PXD010288 DDA SDRF (183 runs). All 183 DDA runs in the deposited annotation table (83 DDA_top20_120min library runs + 100 DDA_top20_60min rep-3 runs) are present, map to PRIDE RAW files, and match condition/replicate/fraction per file; the 83 library runs equal the search.properties MZXML inputs exactly. The non_integer_fraction audit hit on -3/-1 is ruled an accepted false positive (authors' own integer SEC fraction labels, no FAIMS/DMS). No blocker or important findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent without producer transcript; prior reviews and producer report not used; sources re-fetched into private scratch review2-PXD010288/"
+  },
+  "evidence_manifest": "annotations/PXD010288-dda.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Templates ms-proteomics + human + cell-lines (v1.1.0) re-derived from templates.yaml (DDA acquisition, so dia-acquisition not applicable; HeLa = human + cell-lines). parse_sdrf validate-sdrf exit 0 (only warnings: free-text treatment not in NCIT/EFO). sdrf-tools structure OK. 45 columns, no duplicate (source, fraction, technical replicate) tuples; fraction identifier values are integers per TERMS.tsv type 'integer'; spiked compound values follow the TERMS.tsv CT/QY/CN/CV pattern."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check: 15/15 verified, CLEAN. OLS4 re-resolved independently: PRIDE:0000557 Size-exclusion chromatography (SEC), PRIDE:0000627 Data-dependent acquisition, MS:1002533 TripleTOF 6600, MS:1000422 beam-type collision-induced dissociation, PRIDE:0000609 TCEP, PRIDE:0000599 IAA, MONDO:0005153 cervical adenocarcinoma, UBERON:0000002 uterine cervix, CL:0000066 epithelial cell; none obsolete. UNIMOD:4 Carbamidomethyl / UNIMOD:35 Oxidation match search.properties."},
+    "source_evidence": {"status": "pass", "evidence": "Re-fetched PRIDE v3 project and files/all (587 entries, projectAccessions = PXD010288 only), HeLaCCL2_SEC_annotation_full.xlsx (579 rows), search.properties from DDA_SearchResult4SpectrumLibrary zip (PRECMASSERR 50 ppm, FRAGMASSERR 0.1 Da, STATIC Carbamidomethyl (C), VARIABLE Oxidation (M), Trypsin), paper PMC7042714 via NCBI efetch (title verified: 'A Global Screen for Assembly State Changes of the Mitotic Proteome by SEC-SWATH-MS'), and mzXML headers (Analyst TF 1.7.1, AB SCIEX model, MS2 windowWideness 1.0 = DDA). Paper supports TripleTOF 6600, top-20 DDA with 360-1460/50-2000 m/z (120 min), DMEM, HeLa CCL-2 CVCL_0030, double thymidine (interphase) vs thymidine+nocodazole+shake-off (mitosis), 0.4 pmol beta-galactosidase digest, iRT 1:20, TCEP/IAA/trypsin, SEC on SRT-C-SEC 500, 83 library fractions up to F89."},
+    "file_mapping": {"status": "pass", "evidence": "183 comment[data file] values, all unique, all present as RAW in PRIDE files/all; set equals the 183 DDA rows of the annotation table (no missing, no extra). 83 DDA_top20_120min files equal the 83 search.properties MZXML inputs (case-insensitive identical) including samon_I170124_002/_003. assay name = file stem + .mzXML. The 2 PRIDE RAW files absent from the annotation table (samon_I161105_130/_134) were checked: mzXML MS2 windowWideness 7.5-9 m/z variable windows = SWATH, so out of scope for this DDA file."},
+    "design_consistency": {"status": "pass", "evidence": "Per-row recomputation against the annotation table: source name HeLaCCL2_<condition>_rep<replicate>, biological replicate, fraction identifier, treatment/factor value and scan-range rule (120 min rows have ranges, 60 min rows not available) match for all 183 rows (0 mismatches). 6 sources: interphase rep1 23, mitosis rep1 22, interphase rep2 19, mitosis rep2 19 (120 min); interphase rep3 50, mitosis rep3 50 (60 min, F1-50). The cell-cycle comparison is encoded in characteristics[treatment] + factor value[treatment]; source names are consistent with the sibling SWATH SDRF."},
+    "omission_safety": {"status": "pass", "evidence": "No value asserts beyond evidence: 60 min DDA scan ranges left not available (not described); collision energy omitted (rolling CE); passage number/ancestry not available; instrument model from paper/PRIDE with header limitation disclosed. Negative fraction labels -3/-1 are carried verbatim from the authors' table (fractionated=True) rather than reinterpreted, and the ambiguity is disclosed in the manifest limitations. No material evidence omitted (spike-ins, culture medium, cell type, disease, synchronization all recorded)."},
+    "deterministic_validation": {"status": "pass", "evidence": "Run by reviewer with sdrf-skills .venv: parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exit 0 (2 warnings, free-text treatment); sdrf-tools structure exit 0; sdrf-tools check exit 0 CLEAN 15/15; sdrf-tools score 100/100."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "fraction_identifier",
+      "location": "comment[fraction identifier] rows for samon_I170124_002.mzXML.gz (-3) and samon_I170124_003.mzXML.gz (-1)",
+      "message": "Ruling on audit-corpus non_integer_fraction (major): accepted false positive, not a defect. -3/-1 are integers (TERMS.tsv type integer), unique within their sources, and are the authors' verbatim fraction_number labels for fractionated=True SEC samples; they fit the every-4th-fraction sampling pattern of replicate 2 (mitosis -3,1,5,...; interphase -1,3,7,...). The rule targets FAIMS CVs; the instrument is a TripleTOF 6600, the paper mentions no FAIMS/SelexION DMS, and mzXML scans carry no compensation-voltage attributes. Residual ambiguity: Methods describe 90 fractions starting at F1 (20 min), so the physical meaning of sub-F1 labels is unexplained; downstream tools expecting fraction >= 1 may need care.",
+      "evidence": "annotation table rows samon_I170124_002 (Mitosis, rep 2, -3, True, DDA_top20_120min) and samon_I170124_003 (Interphase, rep 2, -1, True); both in search.properties MZXML; mzXML header/scan attributes; file sizes (1.18/1.21 GB) below F1 (1.37 GB), consistent with early low-content eluates rather than unfractionated extracts."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[spiked compound] (beta-galactosidase column)",
+      "message": "Spiked protein lacks AC=P00722 (and optionally SP=Escherichia coli), which the spec pattern allows; disclosed as a tool limitation.",
+      "evidence": "Paper: traces scaled to E. coli beta-galactosidase (P00722); TERMS.tsv spiked compound pattern includes AC=accession."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[treatment] / factor value[treatment]",
+      "message": "Free-text treatment values are not NCIT/EFO terms (validator warnings only); acceptable since no precise ontology term for the synchronization protocols was identified.",
+      "evidence": "parse_sdrf warnings for both treatment values."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+# Validation of annotations/PXD011836-phospho.sdrf.tsv (sha256 0954320050a33db4e772445d06e0611eaa36627550b11e911ce4187bc5b9da77), 2026-12-26T10:40:20Z
+
+$ parse_sdrf validate-sdrf -s annotations/PXD011836-phospho.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Term: HeLa/Fucci in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD011836-phospho.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD011836-phospho.sdrf.tsv
+Hallucination Report: annotations/PXD011836-phospho.sdrf.tsv
+  Terms checked:     23
+  Verified:          22
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  1
+  Unverified:        0
+  Status:            CLEAN
+
+Cellosaurus only (no ontology term):
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]: 'HeLa/Fucci' in characteristics[cell line] - no ontology term (Cellosaurus name or synonym of CVCL_E070)
+exit code: 0
+
+$ sdrf-tools score annotations/PXD011836-phospho.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD011836-phospho.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD011836/evidence/pride.json --accession PXD011836
+PXD011836: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ sdrf-tools schema-check annotations/PXD011836-phospho.evidence.json
+annotations/PXD011836-phospho.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD011836-phospho.sdrf.tsv annotations/PXD011836-phospho.evidence.json
+Manifest covers every column with a value (37 column(s)).
+exit code: 0
+
+$ parse_sdrf convert-openms -s PXD011836-phospho.sdrf.tsv -t2 (in a temp dir)
+exit code: 0
+err
+experimental_design.tsv
+openms.tsv
+PXD011836-phospho.sdrf.tsv
+

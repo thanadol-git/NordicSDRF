@@ -1,0 +1,92 @@
+===== round 1 (2026-12-25T17:07:11Z) =====
+$ parse_sdrf validate-sdrf -s annotations/PXD013480.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t clinical-metadata
+WARNING: Term: GFP-Trap affinity purification in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: lentiviral stable expression of GFP in column 'characteristics[genetic modification]', is not found in the given ontology list efo
+WARNING: Term: lentiviral stable expression of GFP-WDFY2 in column 'characteristics[genetic modification]', is not found in the given ontology list efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD013480.sdrf.tsv -t ms-proteomics
+WARNING: Term: GFP-Trap affinity purification in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD013480.sdrf.tsv -t human
+WARNING: Term: GFP-Trap affinity purification in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD013480.sdrf.tsv -t cell-lines
+WARNING: Term: GFP-Trap affinity purification in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD013480.sdrf.tsv -t clinical-metadata
+WARNING: Term: GFP-Trap affinity purification in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Term: lentiviral stable expression of GFP in column 'characteristics[genetic modification]', is not found in the given ontology list efo
+WARNING: Term: lentiviral stable expression of GFP-WDFY2 in column 'characteristics[genetic modification]', is not found in the given ontology list efo
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD013480.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD013480.sdrf.tsv
+Hallucination Report: annotations/PXD013480.sdrf.tsv
+  Terms checked:     14
+  Verified:          14
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score annotations/PXD013480.sdrf.tsv
+Quality Score: 98/100 (Excellent)
+
+  Completeness:  93/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[ancestry category]
+    - Missing recommended column: characteristics[developmental stage]
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD013480.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD013480/evidence/pride.json --accession PXD013480
+PXD013480: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin/P' but the record's digest names Trypsin
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin digest but only Trypsin/P is declared  [missing: Trypsin]
+exit code: 1
+
+$ parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1750/annotations/PXD013480.sdrf.tsv -t2 (cwd /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD013480/convert)
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1750/annotations/PXD013480.sdrf.tsv
+Factor columns: ['factor value[genetic modification]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[sample type]', 'characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[passage number]']
+Conditions (2): dict_keys(['lentiviral stable expression of GFP', 'lentiviral stable expression of GFP-WDFY2'])
+Files per condition: dict_values([3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 6 times.
+SUCCESS (WARNINGS=1): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1750/annotations/PXD013480.sdrf.tsv
+exit code: 0
+$ sdrf-tools schema-check annotations/PXD013480.evidence.json
+annotations/PXD013480.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD013480.sdrf.tsv annotations/PXD013480.evidence.json
+Manifest covers every column with a value (31 column(s)).
+exit code: 0
+
+$ python3 scripts/run_nordic_batch.py nordic5_20261225_1750 --no-branch (PXD013480 audit line)
+PXD013480	false	false		true	false	review	major	local_sdrf	info:biolrep_all_ones:PXD013480.sdrf.tsv: all rows use biological replicate=1 with 2 distinct source names (often correct; verify only if paper describes numbered replicates) | major:review_missing:PXD013480.sdrf.tsv: no independent review receipt — run sdrf-adversarial-review
+exit code: 0
+
+$ sdrf-tools review-gate track annotations/PXD013480.sdrf.tsv --cwd /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1750
+annotations/PXD013480.sdrf.tsv
+exit code: 0

@@ -1,0 +1,58 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD011836-proteome.sdrf.tsv",
+ "artifact_sha256": "ec8b5f4539f84cb20fab0cc86cda68ccb740ddc69d797b1199165162d0e03998",
+ "verdict": "PASS",
+ "summary": "Independent second-round review: CID/ion-trap columns correctly added on Fusion rows only, no collateral cell damage; RAW/MaxQuant/Perseus evidence supports all values. Minor findings only.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh subagent reviewer (second round); no producer transcript; prior reviews and producer reports not used; own fetches in review2-PXD011836 scratch"
+ },
+ "evidence_manifest": "annotations/PXD011836-proteome.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "360 rows x 55 cols, every row 55 fields, no CR/BOM/blank/whitespace-padded cells, no duplicate rows; templates ms-proteomics/human/cell-lines v1.1.0 declared and appropriate; inserted 2nd comment[dissociation method] (col 38) and 2nd comment[ms2 mass analyzer] (col 51) are CID/ion trap on exactly the 180 Fusion rows and 'not applicable' on the 180 QE1 rows; instrument, data file prefix and assay name agree on every row; other columns undisturbed (validators pass, per-file attributes consistent)."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "sdrf-tools check CLEAN (0 hallucinated/mismatch); OLS: EFO:0009108 FACS and EFO:0010806 enrichment of phosphorylated protein are non-obsolete descendants of EFO:0009090; MS:1000422 HCD, MS:1000133 CID, MS:1000484 orbitrap, MS:1000264 ion trap, MS:1001911 Q Exactive, MS:1002416 Orbitrap Fusion, UNIMOD 737/4/35/1/21 consistent with MaxQuant mods; HeLa/Fucci is Cellosaurus CVCL_E070 (validator warning only)."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "PRIDE v3 project + files/all (41 entries, all projectAccessions=PXD011836, 38 RAW); Herr et al. 2020 MCP (White Rose CC-BY PDF) Methods; MaxQuant summary.txt/parameters.txt of both search zips; proteinGroups.txt vs 'proteinGroups_for Johan.txt' and Phospho(STY)Sites vs PerseusOutput correlated r=1.000 per channel; RAW header range reads (QE1 fr01, fr18; Fusion MixB 0601 fr1, 0606 inj1 fr01, MixC inj1 fr01, inj2 fr04; phospho sorted_1, sorted_2). RAW: QE1 'Q Exactive - Orbitrap MS', 375-1600 m/z, HCD NCE 30, 70k/35k; Fusion method ddMS2_1e5HCD37OT_CID35IT: MS1 350-1550, HCD 37 Orbitrap MS2 + CID 35 IonTrap MS2. Paper's HF/34%/35% text overridden by RAW, documented in manifest."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "36 data files = 18 QE1 + 10 MixB + 8 MixC, exactly the non-phospho RAW in files/all; each file 10 rows with 10 distinct TMT labels; assay name = file stem; fractions/experiments match MaxQuant summary and deposited design template (E1/E3/E4)."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "Channel map 126..131 = G1 r1-3, S r1-3, G2/M r1-3, pool verified by r=1.000 correlation for E1, E3 (Soluble) and E4 (Insoluble); E3=MixB=soluble, E4=MixC=insoluble confirmed; factors cell cycle phase and subcellular fraction encoded as characteristics+factor values; tech reps (inj2, 20160601 fr1 reinjection) share source/fraction; pool per layer distinct source with biological replicate 'pooled'."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "Every value traced to PRIDE/paper/MaxQuant/RAW/Cellosaurus; undeposited MaxQuant E2 (MVPHWC_QE2) correctly not annotated; excluded insoluble replicates kept because RAW contains them (manifest limitation). Only minor omissions noted (CID collision energy, ITMS tolerance)."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf (sdrf_pipelines 0.1.7) -t ms-proteomics -t human -t cell-lines exit 0 (warning: HeLa/Fucci not in clo/bto/efo only); sdrf-tools structure OK exit 0; check CLEAN exit 0; score 100/100 exit 0; run_nordic_batch.py --no-branch: only PXD011836 finding is review_missing."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "technical",
+   "location": "comment[collision energy], Fusion rows",
+   "message": "Only the HCD 37 NCE is recorded; the paired CID MS2 at 35 NCE (RAW method) is in the manifest only.",
+   "evidence": "RAW: ActivationType=CID, Collision Energy (%)=35, Detector=IonTrap. Optional improvement; single-valued column carries the quant-relevant HCD value."
+  },
+  {
+   "severity": "minor",
+   "category": "technical",
+   "location": "comment[fragment mass tolerance], Fusion rows",
+   "message": "ITMS tolerance 0.5 Da for CID ion-trap scans not represented (20 ppm FTMS only).",
+   "evidence": "parameters.txt MS/MS tol. (ITMS) 0.5 Da. Non-blocking."
+  }
+ ]
+}

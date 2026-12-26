@@ -1,0 +1,85 @@
+# PXD011377 validation (round 1; SDRF built by sdrf-tools build, sha256 be951ac9ac46164be2afde8d7ad0e75209e7f6c60096041e5c46029c2e6d5813)
+# tools: /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf, /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools
+
+$ parse_sdrf validate-sdrf -s annotations/PXD011377.sdrf.tsv -t ms-proteomics -t vertebrates
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD011377.sdrf.tsv -t ms-proteomics
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s annotations/PXD011377.sdrf.tsv -t vertebrates
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure annotations/PXD011377.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check annotations/PXD011377.sdrf.tsv
+Hallucination Report: annotations/PXD011377.sdrf.tsv
+  Terms checked:     13
+  Verified:          11
+  Hallucinated:      2
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8]: 'Glu->pyro-Glu' in comment[modification parameters]__5
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8]: 'Gln->pyro-Glu' in comment[modification parameters]__6
+exit code: 1
+
+$ sdrf-tools score annotations/PXD011377.sdrf.tsv
+Quality Score: 96/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   75/100 ███████░░░
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Consistency issues:
+    - Organism 'not applicable' — should follow binomial nomenclature
+exit code: 0
+
+$ sdrf-tools reconcile annotations/PXD011377.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD011377/evidence/pride.json --accession PXD011377
+PXD011377: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1750/annotations/PXD011377.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1750/annotations/PXD011377.sdrf.tsv
+Factor columns: ['factor value[protein extraction protocol]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[sample type]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[sex]']
+Conditions (3): dict_keys(['ammonium bicarbonate extraction', 'acid demineralization', 'not available'])
+Files per condition: dict_values([3, 3, 2])
+WARNING: "No sample number identifier" occurred 16 times.
+SUCCESS (WARNINGS=1): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1750/annotations/PXD011377.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools ols Glu->pyro-Glu --ontology unimod --rows 1
+UNIMOD:27	Glu->pyro-Glu	unimod
+exit code: 0
+
+$ sdrf-tools ols Gln->pyro-Glu --ontology unimod --rows 1
+UNIMOD:28	Gln->pyro-Glu	unimod
+exit code: 0
+
+# note: sdrf-tools check 'hallucinated' pyro-Glu findings are the known offline-map false positive; OLS above confirms UNIMOD:27/UNIMOD:28 labels.
+
+$ sdrf-tools schema-check annotations/PXD011377.evidence.json
+annotations/PXD011377.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD011377.sdrf.tsv annotations/PXD011377.evidence.json
+Manifest covers every column with a value (22 column(s)).
+exit code: 0
+
+$ sdrf-tools review-gate track annotations/PXD011377.sdrf.tsv --cwd /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1750
+annotations/PXD011377.sdrf.tsv
+exit code: 0
+
