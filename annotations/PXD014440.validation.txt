@@ -1,0 +1,118 @@
+# PXD014440 validation log
+# tools: sdrf-pipelines (parse_sdrf) and sdrf-tools from /home/thanadol/Documents/GitHub/sdrf-skills/.venv; templates ms-proteomics@1.1.0 + vertebrates@1.1.0
+
+## Round 1 (cleavage agent Trypsin/P from MaxQuant summary.txt)
+$ parse_sdrf validate-sdrf -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv -t ms-proteomics -t vertebrates
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv
+  Terms checked:     17
+  Verified:          17
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit code: 0
+
+$ sdrf-tools reconcile /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD014440/evidence/pride.json --accession PXD014440
+PXD014440: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin/P' but the record's digest names Trypsin
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin digest but only Trypsin/P is declared  [missing: Trypsin]
+exit code: 1
+
+$ parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv
+Factor columns: ['factor value[cell type]', 'factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (4): dict_keys(['microglial cell|wild type', 'microglial cell|tmTNF delta/delta', 'neuron|wild type', 'neuron|tmTNF delta/delta'])
+Files per condition: dict_values([12, 12, 12, 12])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 48 times.
+WARNING: "No sample number identifier" occurred 96 times.
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv
+exit code: 0
+
+## Round 1 fix: reconcile flagged Trypsin/P vs the record's trypsin digest; technical.tsv changed to NT=Trypsin;AC=MS:1001251 and rebuilt
+
+## Round 2 (final)
+$ sdrf-tools build --samples samples.tsv --technical technical.tsv --files evidence/files.json -t ms-proteomics@1.1.0 -t vertebrates@1.1.0 -o /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv
+wrote /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv: 48 rows x 39 columns
+exit code: 0
+
+$ parse_sdrf validate-sdrf -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv -t ms-proteomics -t vertebrates
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv
+  Terms checked:     17
+  Verified:          17
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit code: 0
+
+$ sdrf-tools reconcile /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD014440/evidence/pride.json --accession PXD014440
+PXD014440: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv
+Factor columns: ['factor value[cell type]', 'factor value[genotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (4): dict_keys(['microglial cell|wild type', 'microglial cell|tmTNF delta/delta', 'neuron|wild type', 'neuron|tmTNF delta/delta'])
+Files per condition: dict_values([12, 12, 12, 12])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 48 times.
+WARNING: "No sample number identifier" occurred 96 times.
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014440.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools schema-check annotations/PXD014440.evidence.json
+annotations/PXD014440.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD014440.sdrf.tsv annotations/PXD014440.evidence.json
+Manifest covers every column with a value (28 column(s)).
+exit code: 0
+
+$ python3 scripts/run_nordic_batch.py nordic5_20261225_1800 --no-branch  (corpus audit)
+PXD014440 line: PXD014440	false	false		true	false	review	major	local_sdrf	major:review_missing:PXD014440.sdrf.tsv: no independent review receipt — run sdrf-adversarial-review
+(only finding: review_missing, expected before external review)
+

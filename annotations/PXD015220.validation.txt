@@ -1,0 +1,60 @@
+# PXD015220 validation log (round 1; no errors, no rebuild needed)
+# tools: sdrf-tools / parse_sdrf from /home/thanadol/Documents/GitHub/sdrf-skills/.venv; templates ms-proteomics v1.1.0 + human v1.1.0 (released latest)
+
+$ parse_sdrf validate-sdrf -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD015220.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD015220.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD015220.sdrf.tsv
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD015220.sdrf.tsv
+  Terms checked:     14
+  Verified:          14
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD015220.sdrf.tsv
+Quality Score: 99/100 (Excellent)
+
+  Completeness:  96/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[developmental stage]
+exit code: 0
+
+$ sdrf-tools reconcile /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD015220.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD015220/evidence/pride.json --accession PXD015220
+PXD015220: every annotated value agrees with the deposit record.
+exit code: 0
+
+$ parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD015220.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD015220.sdrf.tsv
+Factor columns: ['factor value[sampling time]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (5): dict_keys(['0 day', '7 day', '14 day', '21 day', '35 day'])
+Files per condition: dict_values([10, 10, 10, 10, 10])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 100 times.
+WARNING: "No sample number identifier" occurred 100 times.
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD015220.sdrf.tsv
+exit code: 0
+
+$ sdrf-tools schema-check annotations/PXD015220.evidence.json
+annotations/PXD015220.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD015220.sdrf.tsv annotations/PXD015220.evidence.json
+Manifest covers every column with a value (23 column(s)).
+exit code: 0
+
