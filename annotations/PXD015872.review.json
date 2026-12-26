@@ -1,0 +1,81 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD015872.sdrf.tsv",
+ "artifact_sha256": "e139d5fc60545d0800ec02fdadfbc689c74ed440e95a86720e74536ba8bc7ecc",
+ "verdict": "PASS",
+ "summary": "Independent review against PRIDE v3, Pinto et al. 2021 (PMC8255674) Methods and Fig. 2 legend, the deposited PD 2.3 .msf/.pdResult (HTTP-range SQLite) and RAW headers found no blocking or important issues; triplex map, treatments, replicates, fractions, label modifications and instrument settings are supported. Only minor findings remain.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh-context reviewer subagent; producer transcript and report.md not read; all evidence re-fetched into /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/review-PXD015872"
+ },
+ "evidence_manifest": "annotations/PXD015872.evidence.json",
+ "confidence": 0.9,
+ "coverage": {
+  "deposited_runs": 24,
+  "annotated_runs": 24,
+  "matched_runs": 24,
+  "fraction": 1.0,
+  "missing": [],
+  "invented": []
+ },
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "All 56 column headers resolve to TERMS.tsv terms; templates ms-proteomics v1.1.0, human v1.1.0, cell-lines v1.1.0, clinical-metadata v1.0.0 match templates.yaml latest versions and are appropriate (human cell line + compound/dose/exposure duration from clinical-metadata). parse_sdrf validate-sdrf with all four templates: warnings only (free-text treatment), exit 0; sdrf-tools structure OK."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "OLS4 verified PRIDE:0000848/0000850/0000852 DIMETHYL0/4/8, MS:1002523 Q Exactive HF, MS:1000422, PRIDE:0000561, PRIDE:0000627, PRIDE:0000608, PRIDE:0000599, MS:1001251, MS:1000484, CL:0000235 macrophage, CHEBI:37537, EFO:1001944, HANCESTRO:0019, UBERON:0000178, NCIT:C178973 RPMI 1640. UNIMOD 4/35/7/1/766/36/199/330 confirmed by unimod.org and by UnimodAccession attributes in the .msf Sequest HT nodes; sdrf-tools check 'hallucinated' Dimethyl:2H(6)13C(2)/Met-loss+Acetyl and PRIDE-label 'wrong ontology' are offline-map false positives."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "Paper Methods: Condition A 50 ng/ml PMA 72 h + 48 h rest; B 50 ng/ml 16 h + 48 h rest; C 5 ng/ml 48 h + 3 h rest; A/B/C labelled CH2O light / CD2O medium / 13CD2O+NaBD3CN heavy; Fig. 2A legend repeats A Light, B Medium, C Heavy; biological quadruplicates; DTT/IAA; HCD 30%; 350-1650 m/z. pdResult AnalysisDefinition: four file sets R1-R4 each with Light (Control)/Medium/Heavy samples, Light = Control in every set, so the map is constant across R1-R4; no label swap. RAW headers (R1_SCX_6, R2_SCX_3, R4_SCX_1): Q Exactive HF, nce 30, TopN 10, 350-1650 m/z. msf Sequest HT: 10 ppm / 0.02 Da. Cellosaurus CVCL_0006: male, 1Y, Japanese, peripheral blood, NCIt C9163."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "PRIDE files/all (26 entries, projectAccessions PXD015872): 24 .raw + .msf + .pdResult. All 24 RAW present exactly 3 times (one row per dimethyl channel); assay name = file stem; .msf WorkflowInputFiles lists the same 24 RAW as F1.1-F4.6."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "72 rows = 24 RAW x 3 channels. Recomputed per row: source name condition/replicate matches label and R number; biological replicate = R; fraction identifier = SCX_n (6 per replicate, as deposited; the paper's 'four plugs of SCX material' is StageTip packing, not fraction count); sample preparation batch = triplex set R; label->treatment/dose/exposure duration constant across R1-R4; factor value[treatment] equals characteristics[treatment] and uniquely encodes the three conditions. 12 sources = 3 conditions x 4 independent biological replicates."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "Every value traced to paper, PRIDE, msf/pdResult, RAW headers or Cellosaurus. Per-channel Fixed dimethyl modifications match the .msf, which runs three Sequest HT nodes each with one static Dimethyl state on K and Any N-terminus (the paper's 'variable' wording is contradicted by the deposited search; search params win). Reserved words used only where no source exists (passage number, storage temperature, individual)."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf (4 templates) exit 0 warnings only; sdrf-tools structure exit 0; sdrf-tools check ISSUES FOUND limited to verified false positives (UNIMOD:330/766 names confirmed at unimod.org and in msf; PRIDE labels valid for comment[label]); sdrf-tools score 99/100; schema-check evidence manifest valid; manifest-coverage complete; run_nordic_batch.py nordic5_20261225_1800 --no-branch reports for PXD015872 only the missing review receipt."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "ontology",
+   "location": "characteristics[treatment], factor value[treatment] rows 1-72",
+   "message": "Treatment values are free text (validator warning: not in NCIT/EFO).",
+   "evidence": "Composite protocol text is accurate to the paper; compound/dose/exposure duration carry the structured part. Acceptable; optionally keep as is."
+  },
+  {
+   "severity": "minor",
+   "category": "completeness",
+   "location": "characteristics[developmental stage]",
+   "message": "Recommended column absent; THP-1 donor was 1 year old (Cellosaurus AG 1Y).",
+   "evidence": "sdrf-tools score completeness note; could add the donor stage (e.g. an EFO/HsapDv infant/child stage term) if desired."
+  },
+  {
+   "severity": "minor",
+   "category": "biology",
+   "location": "characteristics[cell type] rows for condition C",
+   "message": "Condition C cells are described as morphologically closer to monocytes than macrophage-like.",
+   "evidence": "Paper Results: highest variance in condition C, phenotype 'much closer to the monocytic cell type'; Methods still frames all three as differentiation to resting macrophages, so 'macrophage' is defensible."
+  },
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "paper vs RAW",
+   "message": "Paper states top-speed 3 s cycle; RAW method shows TopN 10 (no TopN column in SDRF, so no change needed).",
+   "evidence": "RAW headers of R1_SCX_6, R2_SCX_3, R4_SCX_1."
+  }
+ ]
+}

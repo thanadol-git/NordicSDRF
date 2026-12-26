@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD014038.sdrf.tsv",
+  "artifact_sha256": "092951a936382a9c04b52661fc6b6caf31de19d6979b02a05c03c326f3764a68",
+  "verdict": "FAIL",
+  "summary": "Round-2 independent review. Spec, ontology, file mapping and technical metadata verified against PRIDE v3, 23/24 RAW headers, the PD protein table and the accepted manuscript. FAIL on donor identity: characteristics[individual]/[biological replicate] encode 10 infants (6 ZIKV, 4 CZS) while the publication states 5 Zikv and 3 ZikvCZS subjects (Results text and Table 1, both manuscript and bioRxiv), so at least two coded individuals duplicate one real infant and the replicate structure overstates independence.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent reviewer; no producer transcript or prior review read; all sources re-fetched into review2-PXD014038 scratch (PRIDE v3 project + files/all with projectAccessions asserted, FTP range reads of 23/24 RAW headers, PD protein table header, SDU accepted manuscript, bioRxiv v1)"
+  },
+  "evidence_manifest": "annotations/PXD014038.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0 ('Everything seems to be fine'); sdrf-tools structure OK; templates ms-proteomics v1.1.0 + human v1.1.0 match templates.yaml latest; clinical-metadata is optional (usable_alone false) and no per-sample clinical data exists."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check 16/16 verified CLEAN; OLS: MONDO:0018661 Zika virus infectious disease, MONDO:0000890 Zika virus congenital syndrome, UBERON:0010409 ocular surface region, all non-obsolete; MS:1002732, MS:1000422, MS:1000484, MS:1001251, PRIDE:0000627/0000608/0000599, UNIMOD:4/35/1 consistent."},
+    "source_evidence": {"status": "fail", "evidence": "Technical values confirmed: RAW headers (23/24 read; 03284 unreachable, sibling files identical) show Orbitrap Fusion Lumos, HCD, CE 35%, scan range 350-1600, method 110-120min_50ms_OT-OT; paper 2.2-2.4 confirm DTT/IAA, trypsin, mods, DDA, label-free. Disease per file from RAW sample comments 'Child ZIKV' (03280-03293) vs 'Child ZIKV-CZS' (03294-03303), matching PD groups B (14) and A (10). Individual count contradicts the paper (see finding 1)."},
+    "file_mapping": {"status": "pass", "evidence": "files/all: 25 files, all projectAccessions contain PXD014038; 24 RAW LUM2_03280..03303 each mapped exactly once; the PD Proteins.txt is search output, correctly excluded. Control membranes (PD group C F1-F13) and PRM runs are not deposited."},
+    "design_consistency": {"status": "fail", "evidence": "Per-code membrane counts ZIKV {1,3,4,2,2,2} (6 codes) vs paper Table 1 Zikv {1,2,2,3,6} (5 subjects): the paper's 6-membrane subject exists only if the 4-membrane code (ZIKV-P03) and one 2-membrane code are the same infant. CZS: 4 codes vs paper N=3 ('three infants belonging to the ZikvCZS condition'); two codes (CZS-P03, files 03300-03301, and CZS-P04, files 03302-03303) are one-letter variants of each other, consistent with one infant. Biological replicate per infant therefore over-counts independent donors 10 vs 8."},
+    "omission_safety": {"status": "pass", "evidence": "No unsupported additions: age/sex/ancestry left not available (Table 1 is cohort-level only); cell type not available is defensible for mixed impression-cytology material; laterality not asserted (D/E not defined in any source); tolerances not available (not stated anywhere). Omission pass completed; the over-assertion of donor distinctness is reported under design_consistency."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf exit 0; sdrf-tools structure exit 0; sdrf-tools check exit 0 CLEAN; sdrf-tools score 99/100; scripts/run_nordic_batch.py nordic5_20261225_1800 --no-branch reports for PXD014038 only the missing review receipt (major, expected)."}
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design",
+      "location": "characteristics[individual], characteristics[biological replicate] rows 1-24",
+      "message": "Ten coded infants (ZIKV-P01..P06, CZS-P01..P04) contradict the publication's 5 Zikv + 3 ZikvCZS subjects, so at least two coded individuals are duplicates of one real infant and biological replication is overstated.",
+      "evidence": "Paper Results ('The number of subjects was 5, 5 and 3') and Table 1 (N patients 5/5/3; Zikv membranes/subject 1,2,2,3,6) in both the JPR accepted manuscript and bioRxiv v1. No RAW code has 6 membranes; ZIKV codes give 1,3,4,2,2,2. CZS code for files 03300-03301 is a subset string of the code for files 03302-03303.",
+      "correction": "Resolve donor identity from SI Table S7 (membrane/patient list) obtained without bypassing the ACS bot check (e.g. ask the user for the SI file). If S7 is unobtainable: merge CZS-P03 and CZS-P04 into one individual/biological replicate (supported by paper N=3 and the code overlap), and either identify which 2-membrane ZIKV code pairs with ZIKV-P03 from evidence or block the dataset; do not ship 10 independent donors when the paper states 8."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD014038.evidence.json limitations (developmental stage)",
+      "message": "Limitation says HsapDv infant stage is <12 months; OLS defines HsapDv:0000083 infant stage as over 31 days and under 24 months.",
+      "evidence": "OLS hsapdv HsapDv:0000083 description. Omitting developmental stage remains correct because ages 22.4 +/- 3.5 and 22.3 +/- 4.2 months straddle the infant/child (HsapDv:0000081) boundary and no per-sample ages exist.",
+      "correction": "Fix the rationale text in the evidence manifest; no SDRF change needed."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[disease] rows 1-14",
+      "message": "Zikv group is defined as gestationally exposed infants without CZS; the paper's Table 1 legend says 'infected', the Results say 'exposed'. MONDO:0018661 is acceptable but the exposure-vs-infection wording should be noted in the manifest.",
+      "evidence": "Paper Results 'Zikv, infants exposed to ZIKV with no microcephaly'; Table 1 legend 'children infected by Zika virus during gestation and without Congenital Zika Syndrome'.",
+      "correction": "Optional: add a manifest note; no SDRF change required."
+    }
+  ]
+}

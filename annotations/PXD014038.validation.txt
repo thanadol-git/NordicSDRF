@@ -1,0 +1,64 @@
+# PXD014038 validation log, round 2 (after external review FAIL: biological replicate per infant; coded individual IDs)
+# tools: sdrf-pipelines 0.1.6; sdrf-tools from /home/thanadol/Documents/GitHub/sdrf-skills/.venv
+
+$ parse_sdrf validate-sdrf -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014038.sdrf.tsv -t ms-proteomics -t human
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ sdrf-tools structure /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014038.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ sdrf-tools check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014038.sdrf.tsv
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014038.sdrf.tsv
+  Terms checked:     16
+  Verified:          16
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ sdrf-tools score /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014038.sdrf.tsv
+Quality Score: 99/100 (Excellent)
+
+  Completeness:  96/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[developmental stage]
+exit code: 0
+
+$ sdrf-tools reconcile /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014038.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD014038/pride.json --accession PXD014038
+PXD014038: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it names Trypsin only in another role (an inhibitor, an activity or a level)
+exit code: 1
+
+# reconcile note: false positive. PRIDE dataProcessingProtocol says 'trypsin as cleavage enzyme'; paper Methods 2.2: 'porcine trypsin (Promega) was added to 1:50 ratio. The digestion, which proceeded for 16 hours at 37°C'. Trypsin is the digest enzyme.
+
+$ parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014038.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800/annotations/PXD014038.sdrf.tsv
+Factor columns: ['factor value[disease]']
+ValueError: Error: Cannot read precursor mass tolerance: not available
+(traceback trimmed; full log /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD014038/openms/convert.log)
+exit code: 1
+
+$ sdrf-tools schema-check annotations/PXD014038.evidence.json
+annotations/PXD014038.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ sdrf-tools manifest-coverage annotations/PXD014038.sdrf.tsv annotations/PXD014038.evidence.json
+Manifest covers every column with a value (21 column(s)).
+exit code: 0
+
+$ sdrf-tools review-gate track annotations/PXD014038.sdrf.tsv --cwd /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261225_1800
+annotations/PXD014038.sdrf.tsv
+exit code: 0
+
