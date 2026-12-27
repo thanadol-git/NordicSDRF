@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD033394-fly-cg13850-lf-ip.sdrf.tsv",
+  "artifact_sha256": "b2513b623377a6308d072154323704321f29816c9ad6bfa93eeb51afe705305b",
+  "verdict": "FAIL",
+  "summary": "Independent review of the eight CG13850 label-free IP runs finds comment[label]=label free sample supported by the paper, deposited meta.txt, one-file-per-sample design, and Q Exactive HF RAW headers. Mixed PRIDE quantificationMethods (Label free; TMT; SILAC) do not apply to these eight files. The SDRF still fails datasets review: sdrf-tools rules and reconcile report a label BLOCKER against the mixed record, and comment[modification parameters] asserts Carbamidomethyl fixed with no search protocol for these runs. Sibling TMT, SILAF, and mouse runs were not required in this split SDRF.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh adversarial reviewer subagent; producer transcript, producer validation, and sibling reviews unread; Composer independent review"
+  },
+  "evidence_manifest": "annotations/PXD033394-fly-cg13850-lf-ip.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived from the SDRF as ms-proteomics v2.0.0 plus invertebrates v1.1.0. parse_sdrf validate-sdrf -s ... -t ms-proteomics -t invertebrates exit 0 with warnings only (missing recommended comment[technical replicate]; white Dahomey not in NCBITaxon). sdrf-tools structure exit 0. Eight rows, 31 columns, no empty cells, unique source/assay/file combinations, comment[sdrf version] v2.0.0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check exit 0 CLEAN (12/12 terms verified). OLS: Drosophila melanogaster NCBITaxon:7227; larva BTO:0000707 / UBERON:0002548; larval stage UBERON:0000069 in EFO; Q Exactive HF MS:1002523; Data-dependent acquisition PRIDE:0000627; HCD MS:1000422; Lys-C MS:1001309; Trypsin MS:1001251; label free sample MS:1002038; orbitrap MS:1000484; DTT PRIDE:0000608; IAA PRIDE:0000599; Carbamidomethyl UNIMOD:4; normal PATO:0000461. No obsolete or swapped accessions."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Identity: pride.json accession PXD033394, title matches Nat Commun 2022 Angel2 paper; live PRIDE files API and pride_files_all.json every projectAccessions=['PXD033394']; files.json accession PXD033394 and all URLs under that archive path; PMC9525292 / DOI 10.1038/s41467-022-33368-9; supplements named 41467_2022_33368_*. Independent label call for THESE eight files: paper Methods grow CG13850/CG13850-FLAG larvae on standard food (SILAF lysine used only for DmANGEL-FLAG IPs) and distinguish Label-free IPs from SILAF-IPs and TMT; meta.txt rows for the eight IP files have label NA and experiment 'IP enrichment ofCG13850 in mitochondria'; one RAW per biological sample; RAW headers name Q Exactive HF, not the Fusion method described for SILAF. Folder token LauraTMT and mixed PRIDE quantificationMethods are not evidence these runs were labelled. Per-file acquisition (8/8 headers downloaded to the isolated review dir): instrument Q Exactive HF supported 8/8; data files match deposit 8/8. Collision energy 28% NCE and ms1 375-1500 rest on paper LF/TMT acquisition text; first 2 MiB of IP1 RAW did not yield an MS scan filter, so those settings remain paper-backed and unverified in the header (0 contradicted). Search: paper and PRIDE dataProcessingProtocol describe Proteome Discoverer for TMT and MaxQuant Lys0/Lys6 for SILAF only; no LF IP search protocol or parameter file. Carbamidomethyl Fixed is therefore unsupported as a searched modification (0/8 files supported). Tolerances correctly left not available. Europe PMC supplementaryFiles retry returned HTTP 200 with a zip whose first member is 41467_2022_33368_MOESM6_ESM.pdf; local supplements with that article prefix were used."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All eight comment[data file] values are deposited PXD033394 RAW names. Live file list and files.json contain each claimed file; none invented. RAW header embedded paths match the eight filenames. meta.txt used a constant 20200817_05_ prefix; deposited names including 20200817_13_HF1_IP7_Ctrl.raw and 20200817_12_HF1_IP8_FLAG.raw were kept. audit-existing matched_runs=8, invented=[]. The 17 unmatched deposit files belong to sibling TMT, SILAF, and mouse splits and were not required of this artifact."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Eight source names, one per biological sample: CTRL and FLAG overexpression, biological replicates 1-4, each with one unfractionated RAW (fraction identifier 1). Factor genotype mirrors characteristics[genotype] on every row. Paper Fig. 6b: CG13850-FLAG IP n=4; meta.txt CTRL/FLAG replicates 1-4. One source name per sample; no multiplex rows required for these label-free files. Disease is normal on CTRL rows and not applicable on FLAG rows; both arms are non-disease overexpression IPs, recorded as a minor inconsistency rather than a hidden factor. Sibling runs were not required."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "Most sample and acquisition values stay within paper/header support: larva from mitochondrial isolation from 4-dael/third-instar larvae; white Dahomey; mitochondria as sample material; Lys-C plus trypsin for label-free IPs; DTT wash and IAA alkylation from the SILAF-IP protocol applied to label-free IPs; sex not available (larval sex unreported). Unsupported addition: comment[modification parameters] Carbamidomethyl/UNIMOD:4 Fixed on all eight rows without a deposited or paper search protocol for these LF IP runs. PRIDE identifiedPTMStrings is 'No PTMs are included in the dataset'. IAA alkylation supports chemistry, not a searched fixed modification."
+    },
+    "deterministic_validation": {
+      "status": "fail",
+      "evidence": "Digest frozen with sdrf-tools digest: b2513b623377a6308d072154323704321f29816c9ad6bfa93eeb51afe705305b (unchanged at report write). parse_sdrf validate-sdrf -s annotations/PXD033394-fly-cg13850-lf-ip.sdrf.tsv -t ms-proteomics -t invertebrates exit 0. PYTHONPATH=/tmp/sdrf-skills-main-wt python -m tools: structure exit 0; check exit 0; score exit 0 (98/100); schema-check evidence-manifest exit 0 (conflicts: 1 resolved; unavailable: 2); manifest-coverage exit 0; manifest-scope exit 0 (no scoped claims). rules --record scratchpad/PXD033394/evidence/pride.json --files scratchpad/PXD033394/evidence/files.json exit 1 BLOCKER label (PRIDE SILAC, TMT). reconcile --record pride.json exit 1 BLOCKER labelled_annotated_as_label_free. Datasets curation rules therefore fail even though independent evidence supports label-free for these eight runs. Producer validation.txt was not used as evidence."
+    }
+  },
+  "findings": [
+    {
+      "severity": "blocker",
+      "category": "label",
+      "error_class": "other",
+      "location": "comment[label] rows 1-8",
+      "message": "sdrf-tools rules and reconcile emit a datasets BLOCKER because every row is label free sample while the mixed PXD033394 record registers TMT and SILAC. Independently, these eight CG13850 IP runs are label-free; the BLOCKER is a contribute blocker for bigbio/sdrf-annotated-datasets and is reported here. Do not relabel these runs as TMT or SILAC.",
+      "evidence": "rules exit 1: 'Every row says label free, but a source names a labelling reagent... (record: the PRIDE record states SILAC, TMT labelling)'. reconcile exit 1 labelled_annotated_as_label_free against quantificationMethods TMT. Paper Methods: CG13850-FLAG IP larvae grown in standard fly food; 'Label-free IPs were processed as SILAF-IPs, except for the addition of 0.5 μg trypsin overnight.' meta.txt label NA for the eight IP files. Eight RAW files, one per sample. RAW headers: Q Exactive HF. PRIDE quantificationMethods lists Label free, TMT and SILAC for the mixed deposit."
+    },
+    {
+      "severity": "important",
+      "category": "search_settings",
+      "error_class": "unsupported-value",
+      "location": "comment[modification parameters] rows 1-8",
+      "message": "Carbamidomethyl on cysteine as a fixed searched modification is not supported for these label-free IP runs. No deposited search parameter file exists, and the paper/PRIDE data-processing text gives search settings only for TMT (Proteome Discoverer defaults) and SILAF (MaxQuant Lys0/Lys6). Iodoacetamide alkylation shows the samples were alkylated; it does not establish the search modification list. Correction: cite a search protocol for these files, or use not available.",
+      "evidence": "Paper Proteomics data analysis and PRIDE dataProcessingProtocol name PD 2.5 for TMT and MaxQuant 1.6.3.4 for SILAF; neither describes the CG13850 label-free IP search. files.json other_files are Result_file.zip and meta.txt only. Result_file.xlsx sheet 'DmCG13850 IP' is a logFC table without search parameters. PRIDE identifiedPTMStrings: No PTMs are included in the dataset. Manifest claim cites paper IAA alkylation only."
+    },
+    {
+      "severity": "minor",
+      "category": "disease",
+      "error_class": "spec-format",
+      "location": "characteristics[disease] rows 2,4,6,8",
+      "message": "FLAG overexpression IP rows use disease 'not applicable' while matched CTRL overexpression rows use 'normal'. Neither arm is a disease model; the compared factor is genotype. Use one reserved-word or ontology value for all eight non-disease samples.",
+      "evidence": "Paper: reciprocal IP of larvae expressing CG13850 or CG13850-FLAG; no disease diagnosis. SDRF factor is genotype, not disease. Invertebrates template requires characteristics[disease]; 'normal' (PATO:0000461) and 'not applicable' are both allowed, but the split is unsupported."
+    },
+    {
+      "severity": "minor",
+      "category": "developmental_stage",
+      "error_class": "term-granularity",
+      "location": "characteristics[developmental stage] rows 1-8",
+      "message": "'larval stage' is correct but coarser than the paper and reporting summary, which collect CG13850 IP mitochondria from 4-dael / third-instar larvae.",
+      "evidence": "Paper Methods: mitochondria isolation 4 days after egg laying. Reporting summary: experiments performed on third instar larvae or one-day flies as indicated. OLS larval stage UBERON:0000069."
+    },
+    {
+      "severity": "minor",
+      "category": "sample_assignment",
+      "error_class": "record",
+      "location": "annotations/PXD033394-fly-cg13850-lf-ip.evidence.json claims for comment[fraction identifier]",
+      "message": "One manifest claim still says fraction identifiers follow 12 concatenated high-pH fractions or 1 for unfractionated runs. That mixes sibling TMT design into this label-free IP artifact. The SDRF correctly uses 1 on all eight rows.",
+      "evidence": "SDRF comment[fraction identifier] is 1 for every claimed RAW. Paper TMT fly peptides were combined into 12 fractions; label-free IPs were single injections. A later claim correctly states label-free IPs were not fractionated."
+    }
+  ]
+}
