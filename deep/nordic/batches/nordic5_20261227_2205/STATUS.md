@@ -11,7 +11,7 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2005`. Next f
 | PXD / SDRF | Gate | Rounds | Rows | Notes |
 |-----|------|--------|------|-------|
 | PXD025837 | BLOCKED | 0 | 0 | Sweden; PRIDE countries=['Sweden']; TMTpro channel-to-sample map unpublished; no SDRF built |
-| PXD027331 | REVIEW_PENDING_EXTERNAL | 0 | 32 | Denmark; PRIDE countries=['Denmark']; HSPC miR-130a targetome; 32 RAW claimed; independent review dispatched |
+| PXD027331 | REVIEW_FAILED | 1 | 32 | Denmark; PRIDE countries=['Denmark']; independent FAIL: chromatography duration is planned 200 min, not observed RT span; repair in progress |
 | PXD029144 | IN_PROGRESS | 0 | 0 | Norway; PRIDE countries=['Norway']; Anoplocephala perfoliata proteomics |
 | PXD029885 | IN_PROGRESS | 0 | 0 | Denmark / Copenhagen; PRIDE countries=['Denmark']; prior local report said run map incomplete; re-verify from sources |
 | PXD033394 | IN_PROGRESS | 0 | 0 | Sweden; PRIDE countries=['Sweden']; Angel2 mitochondrial RNA processing |
