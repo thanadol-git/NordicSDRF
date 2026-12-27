@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD071610.sdrf.tsv",
+  "artifact_sha256": "1ba9b40d4c533dd2b640dd886b588df87efa752897e34e01d50e005ab0ba0e09",
+  "verdict": "PASS",
+  "summary": "Independent falsification of the repaired PXD071610 SDRF found no blocker or important error. Deterministic validators passed, all 55 vendor .d.zip runs matched the live PRIDE file list, and independent SampleInfo/TDF reads confirmed per-run dates, instrument, diaPASEF windows and collision energies. Remaining issues are minor naming, granularity, and record notes.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer context in worktree nordic5_20261227_2005. Producer transcripts, provenance.json, sandbox-BLOCKED.md, report.md and prior review JSON were not read. Only PXD071610-scoped artifacts and independently reopened sources were used."
+  },
+  "evidence_manifest": "annotations/PXD071610.evidence.json",
+  "coverage": {
+    "deposited_runs": 55,
+    "annotated_runs": 55,
+    "matched_runs": 55,
+    "fraction": 1.0,
+    "missing": [],
+    "invented": []
+  },
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived from the SDRF are ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0 and dia-acquisition v1.1.0, matching templates.yaml latest versions and all 55 rows. File has 55 data rows and 56 columns, including four comment[sdrf template] columns and two modification-parameter columns. Required headers for those templates are present. parse_sdrf validate-sdrf with the four templates together exited 0 ('Everything seems to be fine'). sdrf-tools structure exited 0. Organism part is colon on every row, never not available."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check reported CLEAN (15/15 verified). Independent OLS verify confirmed MS:1003404 timsTOF HT, PRIDE:0000650 diaPASEF, MS:1001251 Trypsin, PRIDE:0000608 DTT, PRIDE:0000599 IAA, UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation, MS:1000084 time-of-flight, HANCESTRO:0005 European ancestry, NCIT:C185409 DMEM, UBERON:0001155/BTO:0000269 colon, NCIT:C4910 Colon Carcinoma, CL:0001064 malignant cell, EFO:0001272 adult, NCBITaxon:9606 Homo sapiens, PRIDE:0000905 negative control, MS:1002038 label free sample. Live Cellosaurus CVCL_0291 is HCT 116 / HCT116, 48Y, Male, Colon carcinoma, site Colon."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Identity: live PRIDE project PXD071610 title 'CUT&ID for 8 targets in HCT116 cells'; live file list 57 records, every projectAccessions=['PXD071610']; manuscript.txt PMC13624661/PMID 42813370 detects PXD071610 and E-MTAB-16382; ArrayExpress E-MTAB-16382 title 'CUT&ID of 8 targets in HCT116'. HTTPS to ftp.pride.ebi.ac.uk timed out in TLS; the same public mirror answered HTTP 206. Independent range reads of SampleInfo.xml and analysis.tdf from all 55 .d.zip archives: acquisition date 55 supported / 0 contradicted / 0 unverified; collision energy 55/0/0; instrument timsTOF HT 55/0/0; diaPASEF method 55/0/0; isolation coverage 475-1000 and uniform width 25 55/0/0. TDF MzAcqRange is 100-1700, matching the paper MS1 range; SDRF scan windows record DIA isolation coverage from DiaFrameMsMsWindows. Paper CE ramp 20-59 eV vs TDF ~30.3-43.2 eV is a recorded resolved acquisition conflict; TDF values match every SDRF row. Instrument conflict (PRIDE timsTOF series vs TDF/paper/SampleInfo timsTOF HT) is recorded and TDF wins. Modifications match paper Methods and PRIDE dataProcessingProtocol; PRIDE identifiedPTMStrings conflict is recorded. Dissociation: TDF GlobalMetadata has no dissociation key; Bcat_1 method file has FragmentationMode 0 and CID-related instrument parameters but no named dissociation term; paper/PRIDE/supplement silent; not available is acceptable after the header read. Search tolerances: paper/PRIDE/supplement silent; both .sne files yielded run names only, no readable ppm/tolerance strings; not available is acceptable. Sample metadata: HCT116, male, DMEM, antibodies, fresh/frozen/fixed, and IgG controls match paper, Supp Table 4 and Supp Fig S2/S3. Age 48Y, ancestry, Cellosaurus ids from live CVCL_0291. Frozen nuclei stored at -80 C is nuclei storage; cell-lines column is cell-line storage temperature, which the paper does not report."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Live PRIDE list contains 55 .d.zip vendor archives and two .sne files. SDRF comment[data file] has 55 unique names, exact match to the .d.zip set, none missing, none invented, no duplicates. IgG1_3.d.zip is absent from the deposit. .sne search exports are correctly omitted. sdrf-tools audit-existing --runs files.json --accession PXD071610: deposited_runs 55, matched_runs 55, missing [], invented []. 16 .d.zip files are categorised OTHER rather than RAW, but they remain Bruker .d.zip archives and each contained SampleInfo.xml plus analysis.tdf."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "28 source names; technical replicates of one biological sample share a source name. Paper Results: two technical replicates per biological replicate. SampleInfo IDs confirm A/B pairing for batch2 and batch3 (e.g. H3K27ac 1A/1B and 2A/2B; Frozen 1A/1B and 2A/2B; Fresh 3A/3B and 4A/4B; Fixed 5A/5B and 6A/6B; IgG_Fresh 9A/9B and 10A/10B). Batch1 IDs C1-C4, S1-S4, I1/I2/I4 are consecutive; pairing is inferred from the paper and recorded as an uncertainty. IgG1_4 SampleID is I4; I3 is absent; comment[technical replicate]=1 is the structure-valid encoding of the sole deposited run of IgG1_bio2 and is documented. Supp Table 4 lists four proteomics samples A-D per group and IgG/IgG2/IgG3 controls, matching file prefixes. Factors antibody, sample preparation and sample preparation batch mirror their characteristic/comment columns on all 55 rows. Three batches match acquisition periods 2025-11-03/04, 2025-11-17/18/19 and 2026-03-02/03 and the IgG/IgG2/fresh-IgG controls named in Supp Fig S2/S3."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported extra specificity was found in organism, cell line, instrument, acquisition method, modifications, cleavage, reduction or alkylation. characteristics[sample storage temperature] is not available on all rows; the cell-lines/TERMS definition is cell-line storage temperature, which paper, PRIDE, supplement and Cellosaurus do not report. Paper Methods frozen-nuclei storage at -80 C is specimen handling already encoded as characteristics[sample preparation]=frozen on SMARCA4_Frozen_* rows. Passage and individual are not available and are unreported. Search tolerances and dissociation remain not available after the required source reads. Scan-window columns carry TDF isolation coverage rather than an invented manuscript-derived width."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Independent rerun, not the supplied validation log: digest 1ba9b40d4c533dd2b640dd886b588df87efa752897e34e01d50e005ab0ba0e09 exit 0; schema-check evidence-manifest valid, conflicts 3 (0 unresolved), uncertainties 3, exit 0; structure OK exit 0; check CLEAN 15/15 exit 0; score 100 exit 0; rules no finding with pride.json and files.json exit 0; manifest-coverage every valued column exit 0; manifest-scope no scope claims, text_only 2145, sentinel 330, exit 0; audit-existing coverage 55/55 exit 0 with minor source_name_convention; parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t dia-acquisition exit 0. Hash recomputed after the falsification passes and unchanged."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_name",
+      "error_class": "other",
+      "location": "source name rows 1-55",
+      "message": "Source names such as Bcat_bio1 identify biological samples but do not follow the audit-existing convention <ACCESSION>-Sample-<n>.",
+      "evidence": "sdrf-tools audit-existing --accession PXD071610 reported minor source_name_convention with evidence Bcat_bio1. Coverage remains 55/55."
+    },
+    {
+      "severity": "minor",
+      "category": "disease",
+      "error_class": "term-granularity",
+      "location": "characteristics[disease] rows 1-55",
+      "message": "colon carcinoma is the Cellosaurus donor-tissue disease for HCT 116 and is compatible with the paper, but it is finer than the paper wording colorectal cancer.",
+      "evidence": "Paper Methods: 'HCT116 human male colorectal cancer cells'. Live Cellosaurus CVCL_0291 disease Colon carcinoma NCIt C4910. PRIDE diseases: colon cancer DOID:219. ArrayExpress E-MTAB-16382: colorectal neoplasm. cell-lines template defines disease as the donor tissue from which the line was established."
+    },
+    {
+      "severity": "minor",
+      "category": "sample_storage_temperature",
+      "error_class": "record",
+      "location": "annotations/PXD071610.evidence.json limitations; characteristics[sample storage temperature] rows 1-55",
+      "message": "The SDRF value not available can stand for cell-line storage temperature, but the manifest limitation that sample storage temperature is not reported is incomplete because the paper reports frozen-nuclei storage at -80 C.",
+      "evidence": "TERMS.tsv and cell-lines v1.1.0: storage temperature of the cell line. Paper Methods: 'For frozen nuclei, after the third wash, all supernatant was removed and pellets were frozen in an isopropyl chamber and stored at -80 C.' Those frozen samples are already marked characteristics[sample preparation]=frozen on rows 48-51."
+    },
+    {
+      "severity": "minor",
+      "category": "assay_name",
+      "error_class": "record",
+      "location": "annotations/PXD071610.evidence.json assay name claim; assay name rows 1-55",
+      "message": "Assay names equal the deposited run stems and are acceptable, but the manifest claim that they match SampleInfo DataPath is wrong.",
+      "evidence": "Independent SampleInfo for Bcat_1.d.zip has SampleID '200 ng 5A_251117' and DataPath ending '200 ng 5A_251117_Slot1-10_1_3365.d'. SDRF assay name is Bcat_1, the deposited file stem."
+    },
+    {
+      "severity": "minor",
+      "category": "technical_replicate",
+      "error_class": "design-structure",
+      "location": "comment[technical replicate] row 19 (IgG1_4.d.zip); source name IgG1_bio2",
+      "message": "IgG1_4 is SampleID I4, the surviving second acquisition of the I3/I4 pair, but comment[technical replicate] is 1 because I3 was not deposited.",
+      "evidence": "Independent SampleInfo: IgG1_1 I1, IgG1_2 I2, IgG1_4 I4; live file list has no IgG1_3.d.zip. Manifest limitations and uncertainties record the missing I3 and the structure invariant that technical replicates of one source run 1..n."
+    }
+  ]
+}

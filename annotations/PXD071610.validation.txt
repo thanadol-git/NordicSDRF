@@ -101,3 +101,15 @@ prov_exit=0
 ===== parse_sdrf =====
 Everything seems to be fine. Well done.
 parse_exit=0
+
+===== re-review follow-up 2026-12-27 =====
+digest 1ba9b40d4c533dd2b640dd886b588df87efa752897e34e01d50e005ab0ba0e09
+schema-check evidence-manifest: valid; conflicts: 3 (0 unresolved); uncertainties: 3
+manifest-coverage: every valued column covered
+parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t dia-acquisition: exit 0
+structure: exit 0
+rules --record scratchpad/PXD071610/evidence/pride.json --files scratchpad/PXD071610/evidence/files.json: exit 0
+provenance append --step review --review-report annotations/PXD071610.review.json: entries[4] PASS
+provenance append --step annotate --addresses 3:0=rejected: entries[5]
+provenance check --require-review --require-reasons: OK; final content reviewed in entries[4]
+review-gate: APPROVED annotations/PXD071610.sdrf.tsv independent-hook-agent 1ba9b40d4c533dd2b640dd886b588df87efa752897e34e01d50e005ab0ba0e09
