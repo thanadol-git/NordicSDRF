@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD033394-mouse-heart-tmt.sdrf.tsv",
+  "artifact_sha256": "4f857368cfc73903cc4fa3ef6ff958dae06677157b66b419941516b27ff11a7b",
+  "verdict": "PASS",
+  "summary": "Independent review of the mouse-heart TMT split of PXD033394 found no blocker or important error. The six rows match the single deposited heart RAW file, the TMT channel map in meta.txt, and the Q Exactive HF method. Only minor notes remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh adversarial reviewer; producer transcript, producer report, producer validation, sibling SDRF reviews and provenance were not used as evidence"
+  },
+  "evidence_manifest": "annotations/PXD033394-mouse-heart-tmt.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared templates ms-proteomics v2.0.0 and vertebrates v1.1.0 match mouse MS data. parse_sdrf validate-sdrf -s ... -t ms-proteomics -t vertebrates exited 0 with warnings only (missing recommended comment[technical replicate]; C57BL/6N not in NCBITAXON). sdrf-tools structure: OK. Six rows, 30 columns, no empty cells. Extra characteristics[genotype] is allowed and mirrored by factor value[genotype]."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 10 terms, 0 hallucinated, CLEAN. OLS/verify confirmed Mus musculus NCBITaxon:10090, heart UBERON:0000948, adult EFO:0001272, normal PATO:0000461, Q Exactive HF MS:1002523, Trypsin MS:1001251, HCD/beam-type CID MS:1000422, orbitrap MS:1000484, Data-dependent acquisition PRIDE:0000627, TMT6plex UNIMOD:737, TMT126 PRIDE:0000516, TMT127C PRIDE:0000518, TMT128C PRIDE:0000521, TMT129C PRIDE:0000524, TMT130C PRIDE:0000527, TMT131 PRIDE:0000529. None obsolete. UNIMOD has no separate TMT10plex mass; 737 is the TMT6/10plex tag."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Identity: live PRIDE PXD033394 title matches pride.json; live file list 27/27 projectAccessions PXD033394; scratchpad pride_files_all.json 27/27 PXD033394; PMC9525292 / PMID 36180430 title matches; independently downloaded meta.txt equals scratchpad; RAW first 256 KiB equals raw_headers/mouse_tmt.bin and names 20200831_HF2_03_Paula_200625_heart_TMT.raw. Europe PMC supplementaryFiles retry returned a zip whose members are 41467_2022_33368_MOESM*; local supplements opened. Per claimed file 20200831_HF2_03_Paula_200625_heart_TMT.raw (1 acquisition, 6 channels): instrument supported 1/1 (RAW 'Q Exactive HF - Orbitrap MS'); acquisition DDA supported 1/1 (FULL MS / DD-MS2 TOPN); dissociation HCD supported 1/1 (Fragmentation_HCD); collision energy supported 1/1 (nce: 33); MS1 range supported 1/1 (375 to 1500 m/z); MS2 analyzer orbitrap supported 1/1 (QE HF, MS2 R=60,000); cleavage Trypsin supported for this split (paper and PRIDE mouse-heart protocol); TMT-10plex / UNIMOD:737 supported; search tolerances not available documented (PD 2.5 default settings, no mqpar); reduction/alkylation not available for mouse heart (paper names DTT/IAA only for fly TMT). Sample fields: organism, heart total proteome, C57BL/6N, 16-week/adult, n=3 WT vs KO, sex unmapped. Channel map 6/6 from deposited meta.txt (design rank). Quantitative exports (MOESM4 / Result_file Mouse heart proteomics) are DE tables without sample or channel columns. Contradicted files: 0. Unverified acquisition files: 0. Lys-C reconcile hit is the mixed PRIDE protocol, recorded as a resolved preparation conflict."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "This artifact claims only 20200831_HF2_03_Paula_200625_heart_TMT.raw. Live and scratchpad lists contain that RAW under PXD033394; it is the only Mus musculus heart TMT file. Sibling fly TMT fractions, SILAF and label-free IP runs are out of scope for this split and correctly absent. No duplicate, unmatched or non-raw claimed file. Assay name is the RAW stem; all six TMT rows share that assay."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Six biological samples, one source name each: CTRL-1/2/3 and KO-1/2/3. Biological replicate 1-3 restarts per genotype, matching Fig. 1g / Supp. Fig. 2k n=3 and meta.txt. Labels TMT126, TMT127C, TMT128C, TMT129C, TMT130C, TMT131 map CTRL1, KO1, KO2, CTRL2, CTRL3, KO3 exactly as independently fetched meta.txt. Unused TMT10 channels 127N/128N/129N/130N are absent from the design sheet and correctly omitted. Factor value[genotype] equals characteristics[genotype] on every row. Fraction identifier 1: mouse heart TMT was not fractionated (one RAW; fly TMT was the 12-fraction experiment). No pooled reference channel is listed."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No invented reduction/alkylation, sex, or numeric search tolerances. Organism part is heart, matching heart-tissue homogenate / Heart total proteome, not isolated mitochondria. Genotype is encoded as characteristics plus factor rather than hidden in source names. Optional isolation width 1.4 m/z and MS2 scan range are documented in the RAW method but not claimed. TMT modifications use the specification TMT6plex encoding for the 10-plex reagent."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Digest 4f857368cfc73903cc4fa3ef6ff958dae06677157b66b419941516b27ff11a7b frozen and unchanged. parse_sdrf exit 0; structure exit 0; check exit 0 CLEAN; score 98/100; rules --record pride.json --files files.json exit 0 no finding; schema-check evidence-manifest valid (1 resolved conflict, 2 unavailable); manifest-coverage covers 19 valued columns; manifest-scope: no scoped claims; reconcile exit 0 with one MAJOR cleavage_agent_incomplete explained by mixed-project Lys-C text. Producer validation.txt was not used."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "disease",
+      "error_class": "spec-format",
+      "location": "characteristics[disease] rows 2,3,6 (PXD033394-MmHeart-KO-1/2/3)",
+      "message": "Angel2 knockout rows use 'not applicable' while wild-type rows use 'normal'. Knockout mice are not a disease diagnosis; disease still applies, and 'normal' is the usual healthy-animal value.",
+      "evidence": "Paper: MmAngel2KO mice viable without obvious phenotype until 15 months; proteomics at 16 weeks. TERMS/vertebrates: use 'normal' for healthy samples. Genotype is already the factor."
+    },
+    {
+      "severity": "minor",
+      "category": "strain",
+      "error_class": "term-granularity",
+      "location": "characteristics[strain or breed] rows 1-6",
+      "message": "C57BL/6N is the substrain named by the paper and reporting summary; parse_sdrf warns it is not in NCBITAXON. EFO has C57BL/6 and C57BL/6NJ, not C57BL/6N.",
+      "evidence": "Methods and Nature reporting summary: backcrossed to C57BL/6N (Charles River). parse_sdrf warning only; TERMS allow free text for strain or breed."
+    },
+    {
+      "severity": "minor",
+      "category": "evidence_manifest",
+      "error_class": "record",
+      "location": "annotations/PXD033394-mouse-heart-tmt.evidence.json claim comment[sdrf template]",
+      "message": "The SDRF declares NT=vertebrates;VV=v1.1.0, but the manifest evidence sentence says invertebrates v1.1.0. The artifact value is correct for mouse.",
+      "evidence": "SDRF comment[sdrf template] second column is NT=vertebrates;VV=v1.1.0. Manifest claim evidence text: 'MS proteomics core template at v2.0.0 plus invertebrates v1.1.0.'"
+    }
+  ]
+}

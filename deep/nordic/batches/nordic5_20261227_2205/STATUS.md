@@ -14,7 +14,7 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2005`. Next f
 | PXD027331 | REVIEW_FAILED | 1 | 32 | Denmark; PRIDE countries=['Denmark']; independent FAIL: chromatography duration is planned 200 min, not observed RT span; repair in progress |
 | PXD029144 | REVIEW_PENDING_EXTERNAL | 0 | 8 | Norway; PRIDE countries=['Norway']; 3 h LFQ annotated; 8 h SW/LW map blocked; independent review dispatched |
 | PXD029885 | IN_PROGRESS | 0 | 0 | Denmark / Copenhagen; PRIDE countries=['Denmark']; prior local report said run map incomplete; re-verify from sources |
-| PXD033394-mouse-heart-tmt | REVIEW_PENDING_EXTERNAL | 0 | 6 | Sweden; mouse heart TMT; independent review dispatched |
+| PXD033394-mouse-heart-tmt | REVIEW_PASS | 1 | 6 | Sweden; independent PASS; held with sibling files until the PXD033394 set settles |
 | PXD033394-fly-mitochondria-tmt | REVIEW_PASS | 1 | 96 | Sweden; independent PASS; held with sibling files until the PXD033394 set settles |
 | PXD033394-fly-dmangel-silaf-ip | REVIEW_FAILED | 1 | 8 | Sweden; independent FAIL: RAW NCE 28 and MS1 350-1600 vs paper; incomplete MaxQuant mods; disease split; DTT wash recorded as reduction; repair in progress |
 | PXD033394-fly-cg13850-lf-ip | REVIEW_PENDING_EXTERNAL | 0 | 8 | Sweden; fly CG13850 label-free IP; rules exit 1 because mixed PRIDE record lists TMT/SILAC; independent review dispatched |
