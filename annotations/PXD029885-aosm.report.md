@@ -1,6 +1,6 @@
 # PXD029885-aosm annotation report
 
-Status: REVIEW_PENDING_EXTERNAL
+Status: REVIEW_FAILED
 
 ## Size
 - Rows: 1
@@ -19,7 +19,7 @@ One source: AOSM trypsin after neuraminidase.
 validate-sdrf exit 0 with warnings. structure OK. rules exit 0. reconcile exit 1: trypsin versus PRIDE Lys-C protocol. convert-openms exit 0 with warnings.
 
 ## Review
-External reviewer hand-off. This producer did not dispatch, approve or self-review. Status REVIEW_PENDING_EXTERNAL.
+Independent review of digest `2e02cb003f6bd20c4e6fa383fca3d4ffae3f6a8a39bfb8a2aa11e289ca3115ee` is FAIL. Important finding: the AOSM trypsin RAW was acquired and searched with both ETD and HCD, but `comment[dissociation method]` records only HCD. Provenance `--step review` recorded this FAIL. This file is not contribute-ready.
 
 ## Open items
 - `not available`: developmental stage; strain; sex; reduction; alkylation.
