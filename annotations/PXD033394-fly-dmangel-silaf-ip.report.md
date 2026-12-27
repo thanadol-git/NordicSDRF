@@ -8,14 +8,15 @@
 - Status: REVIEW_PENDING_EXTERNAL
 - Model: Composer
 - SDRF: `annotations/PXD033394-fly-dmangel-silaf-ip.sdrf.tsv`
-- Rows: 8; columns: 33
+- Digest: `625b83f8d3db6f38bc6a1e4bbc66ffa9e40ceaf7e12ecf22288e2f29c6b8a285`
+- Rows: 8; columns: 35
 - Templates: ms-proteomics@2.0.0, invertebrates@1.1.0
 - `comment[sdrf version]`: v2.0.0
 - Core template: NT=ms-proteomics;VV=v2.0.0
 
 ## Sample groups
 
-SILAF IP of DmAngel from larval mitochondria. Label swap across experiments.
+SILAF IP of DmAngel from third-instar larval mitochondria. Label swap across experiments.
 
 | source | file | label | genotype |
 |---|---|---|---|
@@ -28,7 +29,7 @@ SILAF IP of DmAngel from larval mitochondria. Label swap across experiments.
 | DmSILAF-FLAG-4 | EXP4 | SILAC light | DmAngel-FLAG overexpression |
 | DmSILAF-CTRL-4 | EXP4 | SILAC heavy | DmAngel overexpression |
 
-Factor: `factor value[genotype]`. Disease: normal on untagged overexpression, `not applicable` on FLAG overexpression. Organism part `larva`; sample material mitochondria. Strain white Dahomey. Sex `not available`.
+Factor: `factor value[genotype]`. Disease: `normal` on all eight healthy overexpression rows. Developmental stage: `third instar larva stage` (EFO:0002682). Organism part `larva`; sample material mitochondria. Strain white Dahomey. Sex `not available`.
 
 ## File mapping
 
@@ -42,24 +43,36 @@ Factor: `factor value[genotype]`. Disease: normal on untagged overexpression, `n
 ## Acquisition
 
 - Instrument: Q Exactive HF from RAW headers and PRIDE. Paper Methods name Orbitrap Fusion; the header wins.
-- DDA, HCD, 30% NCE (paper)
+- DDA, HCD, 28% NCE from RAW method records. Paper SILAF Methods say 30% NCE; header wins.
+- MS1 scan range 350m/z-1600m/z from RAW Full MS. Paper SILAF Methods say 375 to 1500; header wins.
 - Lys-C
-- DTT / IAA
-- Modifications: Carbamidomethyl C; Label:13C(6) K variable
-- Search tolerances: `not available`
+- Reduction reagent `not available` (SILAF protocol has a 1 mM DTT bead wash, no disulfide-reduction step). Alkylation IAA kept.
+- Modifications: Carbamidomethyl C fixed; Label:13C(6) K variable; MaxQuant 1.6.3.4 defaults Oxidation M and Acetyl Protein N-term variable
+- Search tolerances: `not available` (no deposited parameter file)
+
+## Repair after independent FAIL
+
+- 1:0 collision energy: 30% NCE -> 28% NCE
+- 1:1 ms1 scan range: 375m/z-1500m/z -> 350m/z-1600m/z
+- 1:2 modifications: added Oxidation and Acetyl
+- 1:3 disease: FLAG rows `not applicable` -> `normal`
+- 1:4 reduction reagent: DTT -> `not available`
+- 1:5 developmental stage: `larval stage` -> `third instar larva stage`
+- 1:6 tolerances: deferred; kept `not available`
 
 ## Validation
 
-- parse_sdrf round 1: ERROR `30%` collision energy pattern
-- parse_sdrf round 2 and current: warnings only (technical replicate missing; white Dahomey not in NCBITaxon); exit 0
+- parse_sdrf: warnings only (technical replicate missing; white Dahomey not in NCBITaxon); exit 0
 - structure: OK
 - rules: no finding; exit 0
 - reconcile: MAJOR cleavage_agent_incomplete (PRIDE protocol concatenates trypsin and Lys-C); this split is Lys-C-only; exit 0
 - convert-openms: FAIL, precursor tolerance `not available`
+- schema-check evidence-manifest: valid; conflicts 3 resolved
+- manifest-coverage: 21 columns covered
 
 ## Open items
 
-- Paper vs RAW instrument conflict resolved to Q Exactive HF
+- Paper vs RAW instrument, NCE and scan-range conflicts resolved to the header
 - Search tolerances unrecorded
 - Technical replicate column omitted
 - Independent review pending external reviewer
@@ -69,3 +82,4 @@ Factor: `factor value[genotype]`. Disease: normal on untagged overexpression, `n
 - `annotations/PXD033394-fly-dmangel-silaf-ip.validation.txt`
 - `annotations/PXD033394-fly-dmangel-silaf-ip.evidence.json`
 - `annotations/PXD033394-fly-dmangel-silaf-ip.provenance.json`
+- `annotations/PXD033394-fly-dmangel-silaf-ip.review.json`

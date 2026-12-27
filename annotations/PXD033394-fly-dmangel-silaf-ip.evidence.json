@@ -77,6 +77,16 @@
       "id": "raw_silaf",
       "kind": "raw-file",
       "location": "scratchpad/PXD033394/evidence/raw_headers/silaf.bin"
+    },
+    {
+      "id": "raw_silaf_2mb",
+      "kind": "raw-file",
+      "location": "scratchpad/PXD033394/evidence/raw_headers/silaf_2mb/"
+    },
+    {
+      "id": "raw_silaf_2mb_extract",
+      "kind": "raw-file",
+      "location": "scratchpad/PXD033394/evidence/raw_headers/silaf_2mb/method_extract.txt"
     }
   ],
   "claims": [
@@ -88,7 +98,8 @@
         "paper",
         "meta"
       ],
-      "evidence": "PRIDE organisms include Drosophila melanogaster; meta.txt species column and the paper's fly experiments agree."
+      "evidence": "PRIDE organisms include Drosophila melanogaster; meta.txt species column and the paper's fly experiments agree.",
+      "id": "organism-1"
     },
     {
       "location": "characteristics[organism part] rows 1-8",
@@ -97,7 +108,8 @@
         "paper",
         "reporting"
       ],
-      "evidence": "Paper and reporting summary: fly mitochondria were isolated from 4-dael / third-instar larvae. Organism part is larva; mitochondrial material is recorded separately."
+      "evidence": "Paper and reporting summary: fly mitochondria were isolated from 4-dael / third-instar larvae. Organism part is larva; mitochondrial material is recorded separately.",
+      "id": "organism-part-2"
     },
     {
       "location": "characteristics[sample material] rows 1-8",
@@ -106,16 +118,24 @@
         "paper",
         "meta"
       ],
-      "evidence": "Methods isolate mitochondria from Drosophila larvae; meta.txt experiment names mitochondrial enrichments or IP from mitochondria."
+      "evidence": "Methods isolate mitochondria from Drosophila larvae; meta.txt experiment names mitochondrial enrichments or IP from mitochondria.",
+      "id": "sample-material-3"
     },
     {
+      "id": "developmental-stage-1",
       "location": "characteristics[developmental stage] rows 1-8",
-      "value": "larval stage",
+      "value": "third instar larva stage",
       "source_ids": [
         "paper",
-        "reporting"
+        "reporting",
+        "ols"
       ],
-      "evidence": "Proteomics used 4-dael larvae; reporting summary says experiments were performed on third instar larvae."
+      "evidence": "Methods: mitochondria were isolated from third-instar larvae; SILAF IPs purified mitochondria from larvae as described above. Fig. 6a uses 4 dael larvae. Reporting summary: experiments on third instar larvae or one-day flies as indicated. OLS EFO:0002682 label is third instar larva stage; invertebrates template developmental stage is EFO.",
+      "locators": {
+        "paper": "Methods, Isolation of mitochondria from larvae; Fig. 6a",
+        "reporting": "MOESM6 experiments on third instar larvae",
+        "ols": "EFO:0002682 third instar larva stage"
+      }
     },
     {
       "location": "characteristics[strain or breed] rows 1-8",
@@ -124,7 +144,8 @@
         "paper",
         "reporting"
       ],
-      "evidence": "All Drosophila lines were backcrossed to the Wolbachia-free white Dahomey background."
+      "evidence": "All Drosophila lines were backcrossed to the Wolbachia-free white Dahomey background.",
+      "id": "strain-or-breed-4"
     },
     {
       "location": "characteristics[sex] rows 1-8",
@@ -132,7 +153,8 @@
       "source_ids": [
         "reporting"
       ],
-      "evidence": "Larval sex is not reported per sample; adult male-only rule does not apply to larval proteomics."
+      "evidence": "Larval sex is not reported per sample; adult male-only rule does not apply to larval proteomics.",
+      "id": "sex-5"
     },
     {
       "location": "comment[instrument] rows 1-8",
@@ -142,7 +164,8 @@
         "paper",
         "pride"
       ],
-      "evidence": "Thermo RAW headers name Q Exactive HF - Orbitrap MS. Paper Methods name Q Exactive HF for TMT and label-free IP runs."
+      "evidence": "Thermo RAW headers name Q Exactive HF - Orbitrap MS. Paper Methods name Q Exactive HF for TMT and label-free IP runs.",
+      "id": "instrument-6"
     },
     {
       "location": "comment[proteomics data acquisition method] rows 1-8",
@@ -151,7 +174,8 @@
         "paper",
         "pride"
       ],
-      "evidence": "Methods describe data-dependent HCD acquisition; PRIDE experimentTypes is Shotgun proteomics."
+      "evidence": "Methods describe data-dependent HCD acquisition; PRIDE experimentTypes is Shotgun proteomics.",
+      "id": "proteomics-data-acquisition-method-7"
     },
     {
       "location": "comment[dissociation method] rows 1-8",
@@ -159,7 +183,8 @@
       "source_ids": [
         "paper"
       ],
-      "evidence": "Methods state higher-energy collisional dissociation (HCD)."
+      "evidence": "Methods state higher-energy collisional dissociation (HCD).",
+      "id": "dissociation-method-8"
     },
     {
       "location": "comment[ms2 mass analyzer] rows 1-8",
@@ -168,15 +193,52 @@
         "paper",
         "raw_headers"
       ],
-      "evidence": "Q Exactive HF methods acquire MS2 in the Orbitrap; RAW header names Orbitrap MS."
+      "evidence": "Q Exactive HF methods acquire MS2 in the Orbitrap; RAW header names Orbitrap MS.",
+      "id": "ms2-mass-analyzer-9"
     },
     {
+      "id": "ms1-scan-range-1",
       "location": "comment[ms1 scan range] rows 1-8",
-      "value": "375m/z-1500m/z",
+      "value": "350m/z-1600m/z",
       "source_ids": [
-        "paper"
+        "raw_silaf_2mb",
+        "raw_silaf_2mb_extract",
+        "paper",
+        "pride_json"
       ],
-      "evidence": "Methods: mass spectra acquired ranging from m/z 375 to 1500."
+      "evidence": "Independent 2 MB RAW range reads of EXP1-EXP4 Full MS method records Scan range 350 to 1600 m/z. Paper and PRIDE SILAF Methods say ranging from m/z 375 to 1500. Acquisition order: raw-file header > paper Methods.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw_silaf_2mb",
+            "locator": "Full MS method block of EXP1-EXP4 2 MB prefixes",
+            "value": "Scan range 350 to 1600 m/z"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, SILAF IP peptides",
+            "value": "ranging from m/z 375 to 1500"
+          },
+          {
+            "source_id": "pride_json",
+            "locator": "sampleProcessingProtocol SILAF IP peptides",
+            "value": "ranging from m/z 375 to 1500"
+          }
+        ],
+        "chosen": "350m/z-1600m/z",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "ranging from m/z 375 to 1500"
+          },
+          {
+            "source_id": "pride_json",
+            "value": "ranging from m/z 375 to 1500"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
     },
     {
       "location": "comment[sdrf version] rows 1-8",
@@ -184,7 +246,8 @@
       "source_ids": [
         "spec"
       ],
-      "evidence": "New SDRF files declare specification version v2.0.0."
+      "evidence": "New SDRF files declare specification version v2.0.0.",
+      "id": "sdrf-version-10"
     },
     {
       "location": "comment[sdrf template] rows 1-8",
@@ -192,7 +255,8 @@
       "source_ids": [
         "spec"
       ],
-      "evidence": "MS proteomics core template at v2.0.0 plus invertebrates v1.1.0."
+      "evidence": "MS proteomics core template at v2.0.0 plus invertebrates v1.1.0.",
+      "id": "sdrf-template-11"
     },
     {
       "location": "comment[sdrf annotation tool] rows 1-8",
@@ -200,7 +264,8 @@
       "source_ids": [
         "spec"
       ],
-      "evidence": "Annotation produced with the sdrf-annotate skill tools bundle 0.1.0."
+      "evidence": "Annotation produced with the sdrf-annotate skill tools bundle 0.1.0.",
+      "id": "sdrf-annotation-tool-12"
     },
     {
       "location": "technology type rows 1-8",
@@ -208,7 +273,8 @@
       "source_ids": [
         "spec"
       ],
-      "evidence": "Filled by build from the ms-proteomics template."
+      "evidence": "Filled by build from the ms-proteomics template.",
+      "id": "technology-type-13"
     },
     {
       "location": "comment[precursor mass tolerance] rows 1-8",
@@ -217,7 +283,8 @@
         "paper",
         "pride"
       ],
-      "evidence": "No deposited search parameter file; paper reports Proteome Discoverer or MaxQuant default settings without numeric tolerances."
+      "evidence": "No deposited mqpar.xml, parameters.txt or summary.txt. Paper reports MaxQuant v1.6.3.4 default settings without numeric tolerances. Defaults are not written without a parameter file.",
+      "id": "precursor-tol-1"
     },
     {
       "location": "comment[fragment mass tolerance] rows 1-8",
@@ -226,7 +293,8 @@
         "paper",
         "pride"
       ],
-      "evidence": "No deposited search parameter file with fragment tolerance."
+      "evidence": "No deposited search parameter file with fragment tolerance.",
+      "id": "fragment-tol-1"
     },
     {
       "location": "assay name rows 1-8",
@@ -234,7 +302,8 @@
       "source_ids": [
         "files"
       ],
-      "evidence": "Assay name is the deposited RAW file stem assigned by build."
+      "evidence": "Assay name is the deposited RAW file stem assigned by build.",
+      "id": "assay-name-14"
     },
     {
       "location": "comment[data file] rows 1-8",
@@ -243,7 +312,8 @@
         "files",
         "files_all"
       ],
-      "evidence": "Every comment[data file] is a deposited vendor RAW listed in files.json; projectAccessions are PXD033394."
+      "evidence": "Every comment[data file] is a deposited vendor RAW listed in files.json; projectAccessions are PXD033394.",
+      "id": "data-file-15"
     },
     {
       "location": "comment[fraction identifier] rows 1-8",
@@ -252,7 +322,8 @@
         "paper",
         "files"
       ],
-      "evidence": "Fraction identifiers follow deposited file names and the paper's 12 concatenated high-pH fractions, or 1 for unfractionated runs."
+      "evidence": "Fraction identifiers follow deposited file names and the paper's 12 concatenated high-pH fractions, or 1 for unfractionated runs.",
+      "id": "fraction-identifier-16"
     },
     {
       "location": "source name rows 1-8",
@@ -261,7 +332,8 @@
         "meta",
         "paper"
       ],
-      "evidence": "Source names encode the biological sample from meta.txt condition and replicate, not the injection."
+      "evidence": "Source names encode the biological sample from meta.txt condition and replicate, not the injection.",
+      "id": "source-name-17"
     },
     {
       "location": "characteristics[biological replicate] rows 1-8",
@@ -270,15 +342,22 @@
         "meta",
         "paper"
       ],
-      "evidence": "meta.txt replicate 1-4; paper SILAF IP n = 4."
+      "evidence": "meta.txt replicate 1-4; paper SILAF IP n = 4.",
+      "id": "biological-replicate-18"
     },
     {
+      "id": "disease-1",
       "location": "characteristics[disease] rows 1-8",
-      "value": "normal / not applicable",
+      "value": "normal",
       "source_ids": [
-        "paper"
+        "paper",
+        "reporting"
       ],
-      "evidence": "Untagged overexpression controls are normal; FLAG overexpression is not a disease diagnosis."
+      "evidence": "Paper Fig. 6a: DmANGEL-FLAG versus DmANGEL overexpressing larvae. Both arms are healthy overexpression larvae; disease is not the compared variable. SAMPLE-GUIDELINES require normal (PATO:0000461) for healthy samples.",
+      "locators": {
+        "paper": "Results Fig. 6a; Methods generation of overexpression lines",
+        "reporting": "MOESM6 third instar larvae"
+      }
     },
     {
       "location": "characteristics[genotype] rows 1-8",
@@ -287,7 +366,8 @@
         "paper",
         "meta"
       ],
-      "evidence": "Paper: DmANGEL-FLAG versus DmANGEL overexpressing larvae. meta.txt CTRL/FLAG."
+      "evidence": "Paper: DmANGEL-FLAG versus DmANGEL overexpressing larvae. meta.txt CTRL/FLAG.",
+      "id": "genotype-19"
     },
     {
       "location": "factor value[genotype] rows 1-8",
@@ -296,7 +376,8 @@
         "paper",
         "meta"
       ],
-      "evidence": "Compared variable is FLAG tag versus untagged overexpression."
+      "evidence": "Compared variable is FLAG tag versus untagged overexpression.",
+      "id": "genotype-20"
     },
     {
       "location": "comment[label] rows 1-8",
@@ -305,7 +386,8 @@
         "meta",
         "paper"
       ],
-      "evidence": "SILAF Lys0/Lys6. meta.txt maps L (K+0) and H (K+6); light/heavy assignment swaps between replicates."
+      "evidence": "SILAF Lys0/Lys6. meta.txt maps L (K+0) and H (K+6); light/heavy assignment swaps between replicates.",
+      "id": "label-21"
     },
     {
       "location": "comment[cleavage agent details] rows 1-8",
@@ -313,23 +395,66 @@
       "source_ids": [
         "paper"
       ],
-      "evidence": "SILAF-IPs were digested with Lys-C. MaxQuant LysC/P is the search rule, recorded separately from preparation."
+      "evidence": "SILAF-IPs were digested with Lys-C. MaxQuant LysC/P is the search rule, recorded separately from preparation.",
+      "id": "cleavage-agent-details-22"
     },
     {
+      "id": "collision-energy-1",
       "location": "comment[collision energy] rows 1-8",
-      "value": "30% NCE",
+      "value": "28% NCE",
       "source_ids": [
-        "paper"
+        "raw_silaf_2mb",
+        "raw_silaf_2mb_extract",
+        "paper",
+        "pride_json"
       ],
-      "evidence": "Methods: SILAF IP peptides, normalized collision energy 30%."
+      "evidence": "Independent 2 MB RAW range reads of EXP1-EXP4: (N)CE / stepped (N)CE nce: 28 and Fragmentation_HCD EnergyType=normalized value 28. Paper and PRIDE SILAF Methods say normalised collision energy 30%. Acquisition order: raw-file header > paper Methods. TERMS allow 28% NCE.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw_silaf_2mb",
+            "locator": "dd-MS2 method block of EXP1-EXP4 2 MB prefixes",
+            "value": "nce: 28"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, SILAF IP peptides",
+            "value": "normalised collision energy to 30%"
+          },
+          {
+            "source_id": "pride_json",
+            "locator": "sampleProcessingProtocol SILAF IP peptides",
+            "value": "normalized collision energy to 30%"
+          }
+        ],
+        "chosen": "28% NCE",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "normalised collision energy to 30%"
+          },
+          {
+            "source_id": "pride_json",
+            "value": "normalized collision energy to 30%"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
     },
     {
+      "id": "reduction-1",
       "location": "comment[reduction reagent] rows 1-8",
-      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "value": "not available",
       "source_ids": [
-        "paper"
+        "paper",
+        "pride_json"
       ],
-      "evidence": "Beads were washed with buffer containing 1 mM DTT."
+      "evidence": "SILAF-IP protocol: beads washed in 1 M urea, 50 mM Tris-HCl pH 7.5, 1 mM DTT; peptides later alkylated with iodoacetamide. No disulfide-reduction step is described. The fly TMT mitochondria protocol separately reduces with DTT; that method is a different experiment.",
+      "locators": {
+        "paper": "Methods, Sample preparation for SILAF-IPs",
+        "pride_json": "sampleProcessingProtocol SILAF-IPs"
+      }
     },
     {
       "location": "comment[alkylation reagent] rows 1-8",
@@ -337,15 +462,22 @@
       "source_ids": [
         "paper"
       ],
-      "evidence": "Peptide solutions were alkylated with iodoacetamide."
+      "evidence": "Peptide solutions were alkylated with iodoacetamide.",
+      "id": "alkylation-1"
     },
     {
+      "id": "modifications-1",
       "location": "comment[modification parameters] rows 1-8",
-      "value": "Carbamidomethyl; Label:13C(6) K",
+      "value": "Carbamidomethyl C fixed; Label:13C(6) K variable; Oxidation M variable; Acetyl Protein N-term variable",
       "source_ids": [
-        "paper"
+        "paper",
+        "pride_json"
       ],
-      "evidence": "IAA supports Carbamidomethyl; Lys6 is Label:13C(6) on K."
+      "evidence": "IAA alkylation supports Carbamidomethyl. SILAF Lys6 is Label:13C(6) on K. Paper and PRIDE: SILAF mapped in MaxQuant v1.6.3.4 at default settings with Lys0 or Lys6. MaxQuant 1.6.3 defaults include variable Oxidation (M) and Acetyl (Protein N-term). Deposit has no mqpar.xml or parameters file showing those defaults were turned off.",
+      "locators": {
+        "paper": "Methods, Proteomics data analysis; SILAF-IP alkylation",
+        "pride_json": "dataProcessingProtocol"
+      }
     },
     {
       "location": "comment[instrument] rows 1-8",
@@ -353,9 +485,10 @@
       "source_ids": [
         "raw_silaf",
         "paper",
-        "pride"
+        "pride",
+        "raw_silaf_2mb"
       ],
-      "evidence": "All four SILAF RAW headers name Q Exactive HF - Orbitrap MS.",
+      "evidence": "All four SILAF RAW 2 MB prefixes name Q Exactive HF - Orbitrap MS. Paper Methods name Orbitrap Fusion Tribrid. Header wins.",
       "conflict": {
         "observations": [
           {
@@ -383,7 +516,8 @@
         ],
         "rule": "acquisition",
         "status": "resolved"
-      }
+      },
+      "id": "instrument-1"
     },
     {
       "location": "comment[data file] rows 1-8",
@@ -392,7 +526,8 @@
         "files",
         "meta"
       ],
-      "evidence": "Deposited names kept; meta.txt EXP4 filename date 20191210 differs from deposited 20191213_HF2_14_...EXP4.raw."
+      "evidence": "Deposited names kept; meta.txt EXP4 filename date 20191210 differs from deposited 20191213_HF2_14_...EXP4.raw.",
+      "id": "data-file-23"
     },
     {
       "location": "source name rows 1-8",
@@ -400,7 +535,8 @@
       "source_ids": [
         "meta"
       ],
-      "evidence": "CTRL and FLAG biological replicates 1-4; label swap follows meta.txt."
+      "evidence": "CTRL and FLAG biological replicates 1-4; label swap follows meta.txt.",
+      "id": "source-name-24"
     },
     {
       "location": "assay name rows 1-8",
@@ -408,7 +544,8 @@
       "source_ids": [
         "files"
       ],
-      "evidence": "One assay per SILAF RAW; light and heavy share the assay."
+      "evidence": "One assay per SILAF RAW; light and heavy share the assay.",
+      "id": "assay-name-25"
     },
     {
       "location": "comment[fraction identifier] rows 1-8",
@@ -416,14 +553,18 @@
       "source_ids": [
         "files"
       ],
-      "evidence": "SILAF IPs were not fractionated."
+      "evidence": "SILAF IPs were not fractionated.",
+      "id": "fraction-identifier-26"
     }
   ],
   "limitations": [
-    "Paper Methods name Orbitrap Fusion for SILAF IPs; RAW headers and PRIDE name Q Exactive HF. Header wins.",
-    "SILAF collision energy 30% NCE is taken from Methods; RAW headers did not yield NCE in the first 256 KB.",
-    "Search tolerances unavailable; convert-openms fails.",
-    "meta.txt EXP4 filename does not match the deposited RAW name; deposited name kept."
+    "Paper and PRIDE Methods name Orbitrap Fusion for SILAF IPs; RAW headers and PRIDE instruments name Q Exactive HF. Header wins.",
+    "Paper and PRIDE SILAF Methods say 30% NCE and m/z 375-1500; RAW method records say nce 28 and 350 to 1600 m/z. Header wins.",
+    "Search tolerances remain not available: no deposited MaxQuant parameter file confirms numeric defaults. convert-openms fails on not available precursor tolerance.",
+    "comment[reduction reagent] is not available: SILAF protocol mentions 1 mM DTT only in a bead wash, with no disulfide-reduction step.",
+    "MaxQuant default Oxidation and Acetyl were added from paper default-settings wording; no mqpar.xml is deposited.",
+    "meta.txt EXP4 filename does not match the deposited RAW name; deposited name kept.",
+    "Finding 1:6 deferred: tolerances stay not available without a parameter file."
   ],
   "unavailable": [
     {
