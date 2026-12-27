@@ -52,3 +52,114 @@ PXD029885: 2 value(s) disagree with the deposit record:
   BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin' but the record's digest names Lys-C
   MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Lys-C digest but only Trypsin is declared  [missing: Lys-C]
 
+
+## repair round 1 after independent FAIL
+## validate-sdrf
+command: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD029885-aosm.sdrf.tsv -t ms-proteomics -t vertebrates
+exit: 0
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Recommended column 'characteristics[biological replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: neuraminidase in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+
+## structure
+command: /tmp/sdrf-pipelines-2/bin/python -m tools structure annotations/PXD029885-aosm.sdrf.tsv
+exit: 0
+Structure OK: acquisition, template declaration and column order are consistent.
+
+## check
+command: /tmp/sdrf-pipelines-2/bin/python -m tools check annotations/PXD029885-aosm.sdrf.tsv --offline
+exit: 0
+Hallucination Report: annotations/PXD029885-aosm.sdrf.tsv
+  Terms checked:     9
+  Verified:          2
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+
+## convert-openms
+command: parse_sdrf convert-openms -s ../../annotations/PXD029885-aosm.sdrf.tsv -t2
+PROCESSING: ../../../annotations/PXD029885-aosm.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[disease]', 'characteristics[treatment]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (1): dict_keys(['Ovis aries|submandibular gland|not available|neuraminidase|not available|not available|not available'])
+Files per condition: dict_values([1])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 1 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 1 times.
+SUCCESS (WARNINGS=2): ../../../annotations/PXD029885-aosm.sdrf.tsv
+exit: 0
+
+## rules
+command: /tmp/sdrf-pipelines-2/bin/python -m tools rules annotations/PXD029885-aosm.sdrf.tsv --record scratchpad/PXD029885/evidence/pride.json --files scratchpad/PXD029885/evidence/files.json --offline
+exit: 0
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+
+## reconcile
+command: /tmp/sdrf-pipelines-2/bin/python -m tools reconcile annotations/PXD029885-aosm.sdrf.tsv --record scratchpad/PXD029885/evidence/pride.json --accession PXD029885
+exit: 1
+PXD029885: 2 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin' but the record's digest names Lys-C
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Lys-C digest but only Trypsin is declared  [missing: Lys-C]
+
+## score
+command: /tmp/sdrf-pipelines-2/bin/python -m tools score annotations/PXD029885-aosm.sdrf.tsv
+exit: 0
+Quality Score: 81/100 (Good)
+
+  Completeness:  88/100 ████████░░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        0/100 ░░░░░░░░░░
+
+  Completeness issues:
+    - Missing recommended column: characteristics[cell type]
+    - Missing recommended column: characteristics[biological replicate]
+    - Missing recommended column: comment[technical replicate]
+
+  Design issues:
+    - No factor value columns defined
+    - Missing characteristics[biological replicate]
+
+## schema-check evidence-manifest
+command: python -m tools schema-check --schema evidence-manifest annotations/PXD029885-aosm.evidence.json
+annotations/PXD029885-aosm.evidence.json: valid evidence-manifest
+conflicts: 2 (0 unresolved); uncertainties: 0
+unavailable: 3 source(s); 1 transient, 0 permanent, 2 unknown
+exit: 0
+## manifest-coverage
+command: python -m tools manifest-coverage annotations/PXD029885-aosm.sdrf.tsv annotations/PXD029885-aosm.evidence.json
+Manifest covers every column with a value (13 column(s)).
+exit: 0
+## manifest-scope
+command: python -m tools manifest-scope annotations/PXD029885-aosm.sdrf.tsv annotations/PXD029885-aosm.evidence.json
+Binding: ok, artifact_sha256 matches the SDRF.
+Cells: conflict 0, mismatch 0, claimed 3, inferred 0, context_only 0, text_only 12, unclaimed 0; sentinel 6.
+Per column:
+  characteristics[organism]: text_only 1
+  characteristics[organism part]: text_only 1
+  characteristics[disease]: sentinel 1
+  characteristics[treatment]: text_only 1
+  characteristics[developmental stage]: sentinel 1
+  characteristics[strain or breed]: sentinel 1
+  characteristics[sex]: sentinel 1
+  comment[proteomics data acquisition method]: text_only 1
+  comment[instrument]: claimed 1
+  comment[cleavage agent details]: text_only 1
+  comment[fraction identifier]: text_only 1
+  comment[dissociation method]: text_only 2
+  comment[precursor mass tolerance]: claimed 1
+  comment[fragment mass tolerance]: claimed 1
+  comment[reduction reagent]: sentinel 1
+  comment[alkylation reagent]: sentinel 1
+  comment[modification parameters]: text_only 4
+Identity columns, checked by `sdrf-tools audit-existing --runs`: comment[data file], comment[label]
+No problem found. Whether the cited sources support each value is the reviewer's question.
+exit: 0
