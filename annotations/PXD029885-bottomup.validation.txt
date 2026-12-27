@@ -1,35 +1,54 @@
 # PXD029885-bottomup validation log
 
-## validate-sdrf round 1
-command: parse_sdrf validate-sdrf -s annotations/PXD029885-bottomup.sdrf.tsv -t ms-proteomics -t human -t cell-lines
-exit: 0
+## repair1 after independent FAIL
 
-WARNING: Column 'comment[modification parameters]' has 10 empty cell(s): write 'not available' or 'not applicable' instead
+## validate-sdrf
+command: parse_sdrf validate-sdrf -s annotations/PXD029885-bottomup.sdrf.tsv -t ms-proteomics -t human -t cell-lines
 WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
 WARNING: Term: neuraminidase in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
 Most seems to be fine. There were only warnings.
-
-## validate-sdrf round 2 after modification padding
-command: parse_sdrf validate-sdrf -s annotations/PXD029885-bottomup.sdrf.tsv -t ms-proteomics -t human -t cell-lines
-exit: 0
-
-WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
-WARNING: Term: neuraminidase in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
-Most seems to be fine. There were only warnings.
+exit:0
 
 ## structure
-command: sdrf-tools structure annotations/PXD029885-bottomup.sdrf.tsv
-exit: 0
-
+command: PYTHONPATH=/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools structure annotations/PXD029885-bottomup.sdrf.tsv
 Structure OK: acquisition, template declaration and column order are consistent.
+exit:0
+
+## check
+command: PYTHONPATH=/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools check annotations/PXD029885-bottomup.sdrf.tsv
+Hallucination Report: annotations/PXD029885-bottomup.sdrf.tsv
+  Terms checked:     22
+  Verified:          22
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit:0
+
+## rules
+command: PYTHONPATH=/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools rules annotations/PXD029885-bottomup.sdrf.tsv --record scratchpad/PXD029885/evidence/pride.json --files scratchpad/PXD029885/evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit:0
+
+## reconcile
+command: PYTHONPATH=/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools reconcile annotations/PXD029885-bottomup.sdrf.tsv --record scratchpad/PXD029885/evidence/pride.json --accession PXD029885
+PXD029885: 3 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'glutamyl endopeptidase' but the record's digest names Lys-C
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Asp-N' but the record's digest names Lys-C
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin' but the record's digest names Lys-C
+exit:1
 
 ## convert-openms
 command: parse_sdrf convert-openms -s annotations/PXD029885-bottomup.sdrf.tsv -t2
-exit: 1
-
-PROCESSING: ../../../../annotations/PXD029885-bottomup.sdrf.tsv
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD029885-bottomup.sdrf.tsv
 Factor columns: ['factor value[genotype]', 'factor value[reporter]', 'factor value[treatment]']
-Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[culture medium]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[culture medium]', 'characteristics[sample material]']
 Traceback (most recent call last):
   File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 92, in openms_from_sdrf
     OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
@@ -68,22 +87,9 @@ Traceback (most recent call last):
   File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
     raise ValueError(msg) from ex
 ValueError: Error: Cannot read precursor mass tolerance: not available
+exit:1
 
-## rules
-command: sdrf-tools rules annotations/PXD029885-bottomup.sdrf.tsv --record scratchpad/PXD029885/evidence/pride.json --files scratchpad/PXD029885/evidence/files.json
-exit: 0
-
-## Curation rules (sdrf-tools rules)
-
-No finding: organism part and label follow the curation rules.
-
-## reconcile
-command: sdrf-tools reconcile annotations/PXD029885-bottomup.sdrf.tsv --record scratchpad/PXD029885/evidence/pride.json --accession PXD029885
-exit: 1
-
-PXD029885: 3 value(s) disagree with the deposit record:
-
-  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Asp-N' but the record's digest names Lys-C
-  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Trypsin' but the record's digest names Lys-C
-  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'glutamyl endopeptidase' but the record's digest names Lys-C
-
+## schema-check / coverage / scope
+schema-check evidence-manifest exit 0
+manifest-coverage exit 0 (28 columns)
+manifest-scope exit 0
