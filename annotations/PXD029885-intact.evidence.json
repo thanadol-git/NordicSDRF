@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD029885-intact.sdrf.tsv",
-  "artifact_sha256": "a7fef155dff7d88519c3c448187c2558b3f31ff12ee170ce4d67aafbf6f2ff13",
+  "artifact_sha256": "82022d12568511aa642a2a7e397ef935ba2a333e6b53ad0f8dc1b5031bbd4d81",
   "dataset": "PXD029885",
   "sources": [
     {
@@ -63,6 +63,11 @@
       "id": "pxd024851",
       "kind": "repository",
       "location": "scratchpad/PXD029885/evidence/pxd024851_files_all.json"
+    },
+    {
+      "id": "raw_headers_repair1",
+      "kind": "raw-file",
+      "location": "scratchpad/PXD029885/intact/header_fullms_repair1.txt"
     }
   ],
   "claims": [
@@ -214,12 +219,34 @@
     {
       "id": "med",
       "location": "characteristics[culture medium] rows 1-21",
-      "value": "Dulbecco's Modified Eagle Medium",
+      "value": "not available",
       "source_ids": [
-        "paper",
-        "ols"
+        "paper"
       ],
-      "evidence": "Paper Methods: HEK293 cells were cultured in Dulbecco's modified Eagle's medium. OLS NCIT:C185409."
+      "evidence": "Paper Methods Cell culture: adherent HEK293 in DMEM; a suspension HEK293 line in F17. Production of secreted mucin TR reporters: seeding 0.25 x 10^6 cells/ml for 5 days, without naming the medium or stating that production used the suspension protocol. DMEM is therefore not established for these productions. Culture medium is not available.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, Cell culture, adherent HEK293",
+            "value": "Dulbecco's modified Eagle's medium"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Cell culture, suspension HEK293",
+            "value": "F17 medium"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Production and purification",
+            "value": "seeding cells at 0.25 × 10^6 cells/ml and culturing for 5 days"
+          }
+        ],
+        "chosen": "not available",
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "Production medium is not named. F17 is used only if production is shown to be the suspension protocol; that is not shown."
+      }
     },
     {
       "id": "assay",
@@ -280,12 +307,38 @@
     {
       "id": "acq",
       "location": "comment[proteomics data acquisition method] rows 1-21",
-      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "value": "Full MS only",
       "source_ids": [
-        "pride",
-        "paper"
+        "raw_headers",
+        "raw_headers_repair1",
+        "paper",
+        "ols"
       ],
-      "evidence": "PRIDE experiment types include Top-down proteomics. Intact methods are untargeted Orbitrap acquisitions, recorded as DDA."
+      "evidence": "All 21 intact RAW headers name method TopDown Full MS only, Orbitrap Fusion Lumos, and no ActivationType or Data-dependent token. Paper Intact MS analysis: Orbitrap detection of intact masses, resolution 7500, microscans 20. OLS children and descendants of PRIDE:0000659 are DDA, DIA, PRM, SRM and DIA flavours; none is Full MS-only. DDA is not asserted. The header acquisition is recorded as Full MS only; the missing PRIDE term is an ontology gap.",
+      "scope": {
+        "column": "comment[proteomics data acquisition method]",
+        "all_rows": true,
+        "expected_rows": 21,
+        "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw_headers_repair1",
+            "locator": "21/21 intact RAW method names",
+            "value": "TopDown Full MS only"
+          },
+          {
+            "source_id": "ols",
+            "locator": "descendants of PRIDE:0000659",
+            "value": "Data-dependent acquisition; Data-independent acquisition; Parallel reaction monitoring; Selected reaction monitoring; SWATH MS; MSE; HDMSE; PAcIFIC; All-ion fragmentation; SONAR; PRM; diaPASEF"
+          }
+        ],
+        "chosen": "Full MS only",
+        "rule": "acquisition",
+        "status": "unresolved",
+        "note": "Headers decide acquisition. No PRIDE descendant names Full MS-only acquisition, so the recorded header string is not an ontology term."
+      }
     },
     {
       "id": "lab",
@@ -371,14 +424,39 @@
       "value": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
       "source_ids": [
         "raw_headers",
+        "raw_headers_repair1",
         "pride"
       ],
-      "evidence": "Every intact RAW header names Orbitrap Fusion Lumos. Filenames start with Lumos. PRIDE lists Lumos and Fusion; headers decide per run.",
+      "evidence": "Every intact RAW header names Orbitrap Fusion Lumos. Filenames start with Lumos. PRIDE instruments list Orbitrap Fusion Lumos and Orbitrap Fusion; headers decide per run.",
       "scope": {
         "column": "comment[instrument]",
         "all_rows": true,
         "expected_rows": 21,
         "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw_headers_repair1",
+            "locator": "21/21 intact RAW instrument strings",
+            "value": "Orbitrap Fusion Lumos"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments",
+            "value": "Orbitrap Fusion Lumos; Orbitrap Fusion"
+          }
+        ],
+        "chosen": "NT=Orbitrap Fusion Lumos;AC=MS:1002732",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Orbitrap Fusion Lumos; Orbitrap Fusion"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition weighting: raw-file header over archive structured fields. These 21 files are Lumos."
       }
     },
     {
@@ -416,13 +494,11 @@
       "value": "HEK293 SimpleCell Tn",
       "source_ids": [
         "paper",
-        "si",
-        "pride_supp",
         "pmc_xlsx",
-        "nason",
+        "pride_supp",
         "files"
       ],
-      "evidence": "190313_Lumos__LC1200__nanoFlex_Andy_MUC13_Try_130319__PNGaseF_IntactMass_HighC_1h_OT_15k__300nL_1_20190315183753.raw is a Tn SimpleCell intact run reused from or contemporary with Nason 2021 / this study, but COSMC versus C1GALT1 is not settled. Paper Results: SimpleCells with KO of COSMC or C1GALT1 both yield Tn. SI S3 labels MUC2 TR1/TR2 HEK293KO COSMC. Nason Fig. 3 caption: HEK293 KO C1GALT1. PMC Fig.3 labels MUC5AC and MUC13 dCOSMC; deposited Supporting File Fig.3 labels them dC1GALT1. Chosen HEK293 SimpleCell Tn without inventing COSMC or C1GALT1.",
+      "evidence": "characteristics[genotype] row 1 remains HEK293 SimpleCell Tn because COSMC versus C1GALT1 is unresolved. Reporter-specific labels: Results, SimpleCells: HEK293 SimpleCells with KO of either COSMC or C1GALT1; Fig.3 headers: MUC13 dCOSMC; Fig.3 headers: MUC13 dC1GALT1; Table 1 title: HEK293KOC1GALT1",
       "conflict": {
         "observations": [
           {
@@ -431,24 +507,19 @@
             "value": "HEK293 SimpleCells with KO of either COSMC or C1GALT1"
           },
           {
-            "source_id": "si",
-            "locator": "Figure S3",
-            "value": "MUC2 TR1/TR2 HEK293KO COSMC"
-          },
-          {
-            "source_id": "nason",
-            "locator": "Fig. 3 legend",
-            "value": "HEK293 KO C1GALT1"
-          },
-          {
             "source_id": "pmc_xlsx",
             "locator": "Fig.3 headers",
-            "value": "MUC5AC dCOSMC; MUC13 dCOSMC"
+            "value": "MUC13 dCOSMC"
           },
           {
             "source_id": "pride_supp",
             "locator": "Fig.3 headers",
-            "value": "MUC5AC dC1GALT1; MUC13 dC1GALT1"
+            "value": "MUC13 dC1GALT1"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Table 1 title",
+            "value": "HEK293KOC1GALT1"
           }
         ],
         "chosen": "HEK293 SimpleCell Tn",
@@ -555,7 +626,7 @@
         "raw_headers",
         "paper"
       ],
-      "evidence": "RAW header Orbitrap Resolution for 190313_Lumos__LC1200__nanoFlex_Andy_MUC13_Try_130319__PNGaseF_IntactMass_HighC_1h_OT_15k__300nL_1_20190315183753.raw maps to 15000 at 200m/z. Paper Methods state 7500; 2019 reused files are 15K in the header.",
+      "evidence": "RAW header Orbitrap Resolution for 190313_Lumos__LC1200__nanoFlex_Andy_MUC13_Try_130319__PNGaseF_IntactMass_HighC_1h_OT_15k__300nL_1_20190315183753.raw maps to 15000 at 200m/z. Paper Methods state 7500; 2019 reused files are 15K in the header. Conflict recorded: header 15K versus paper 7500; SDRF follows the header.",
       "scope": {
         "column": "comment[ms1 resolution]",
         "runs": [
@@ -564,6 +635,30 @@
           }
         ],
         "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw_headers",
+            "locator": "Orbitrap Resolution",
+            "value": "15K"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Intact MS analysis",
+            "value": "resolution of 7500 (at m/z 200)"
+          }
+        ],
+        "chosen": "15000 at 200m/z",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "resolution of 7500 (at m/z 200)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition weighting: raw-file header over paper Methods. The 2019 reused files record 15K."
       }
     },
     {
@@ -572,9 +667,9 @@
       "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Intact Tn proteoforms annotated as HexNAc (UNIMOD:43) on Ser/Thr, matching paper Results and Supporting File 1 mass tables."
     },
     {
       "id": "rep-2",
@@ -612,12 +707,11 @@
       "source_ids": [
         "paper",
         "si",
-        "pride_supp",
         "pmc_xlsx",
-        "nason",
+        "pride_supp",
         "files"
       ],
-      "evidence": "190313_Lumos__LC1200__nanoFlex_Andy_MUC22_Try_130319__IntactMass_HighC_1h_OT_15k__300nL_1.raw is a Tn SimpleCell intact run reused from or contemporary with Nason 2021 / this study, but COSMC versus C1GALT1 is not settled. Paper Results: SimpleCells with KO of COSMC or C1GALT1 both yield Tn. SI S3 labels MUC2 TR1/TR2 HEK293KO COSMC. Nason Fig. 3 caption: HEK293 KO C1GALT1. PMC Fig.3 labels MUC5AC and MUC13 dCOSMC; deposited Supporting File Fig.3 labels them dC1GALT1. Chosen HEK293 SimpleCell Tn without inventing COSMC or C1GALT1.",
+      "evidence": "characteristics[genotype] row 2 remains HEK293 SimpleCell Tn because COSMC versus C1GALT1 is unresolved. Reporter-specific labels: Results, SimpleCells: HEK293 SimpleCells with KO of either COSMC or C1GALT1; Figure S2: upper MUC22 HEK293KO COSMC; lower MUC22 HEK293KO C1GALT1; Suppl. Fig. 2 headers: MUC22 dCOSMC; Suppl. Fig. 2 headers: MUC22 dC1GALT1; Table 1 title: HEK293KOC1GALT1",
       "conflict": {
         "observations": [
           {
@@ -627,23 +721,23 @@
           },
           {
             "source_id": "si",
-            "locator": "Figure S3",
-            "value": "MUC2 TR1/TR2 HEK293KO COSMC"
-          },
-          {
-            "source_id": "nason",
-            "locator": "Fig. 3 legend",
-            "value": "HEK293 KO C1GALT1"
+            "locator": "Figure S2",
+            "value": "upper MUC22 HEK293KO COSMC; lower MUC22 HEK293KO C1GALT1"
           },
           {
             "source_id": "pmc_xlsx",
-            "locator": "Fig.3 headers",
-            "value": "MUC5AC dCOSMC; MUC13 dCOSMC"
+            "locator": "Suppl. Fig. 2 headers",
+            "value": "MUC22 dCOSMC"
           },
           {
             "source_id": "pride_supp",
-            "locator": "Fig.3 headers",
-            "value": "MUC5AC dC1GALT1; MUC13 dC1GALT1"
+            "locator": "Suppl. Fig. 2 headers",
+            "value": "MUC22 dC1GALT1"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Table 1 title",
+            "value": "HEK293KOC1GALT1"
           }
         ],
         "chosen": "HEK293 SimpleCell Tn",
@@ -750,7 +844,7 @@
         "raw_headers",
         "paper"
       ],
-      "evidence": "RAW header Orbitrap Resolution for 190313_Lumos__LC1200__nanoFlex_Andy_MUC22_Try_130319__IntactMass_HighC_1h_OT_15k__300nL_1.raw maps to 15000 at 200m/z. Paper Methods state 7500; 2019 reused files are 15K in the header.",
+      "evidence": "RAW header Orbitrap Resolution for 190313_Lumos__LC1200__nanoFlex_Andy_MUC22_Try_130319__IntactMass_HighC_1h_OT_15k__300nL_1.raw maps to 15000 at 200m/z. Paper Methods state 7500; 2019 reused files are 15K in the header. Conflict recorded: header 15K versus paper 7500; SDRF follows the header.",
       "scope": {
         "column": "comment[ms1 resolution]",
         "runs": [
@@ -759,17 +853,42 @@
           }
         ],
         "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw_headers",
+            "locator": "Orbitrap Resolution",
+            "value": "15K"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Intact MS analysis",
+            "value": "resolution of 7500 (at m/z 200)"
+          }
+        ],
+        "chosen": "15000 at 200m/z",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "resolution of 7500 (at m/z 200)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition weighting: raw-file header over paper Methods. The 2019 reused files record 15K."
       }
     },
     {
       "id": "mod-2",
       "location": "comment[modification parameters] row 2",
-      "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
+      "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable | NT=Hex;AC=UNIMOD:41;TA=N;MT=Variable | NT=HexNAc;AC=UNIMOD:43;TA=N;MT=Variable | NT=dHex;AC=UNIMOD:295;TA=N;MT=Variable | NT=NeuAc;AC=UNIMOD:1303;TA=N;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp",
+        "pmc_xlsx"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Supporting File 1 Suppl. Fig. 2 right panel footnote: with N-glycan (NeuAc1-Gal5-GlcNAc4-Fuc1). Tn HexNAc remains. Oxidation and deamidation footnotes on the MUC22 tables."
     },
     {
       "id": "rep-3",
@@ -807,12 +926,11 @@
       "source_ids": [
         "paper",
         "si",
-        "pride_supp",
         "pmc_xlsx",
-        "nason",
+        "pride_supp",
         "files"
       ],
-      "evidence": "190406_Lumos__LC1200__nanoFlex_Andy_MUC2_111_LysC_Intact_1h_5to30__OT_15k__2ul.raw is a Tn SimpleCell intact run reused from or contemporary with Nason 2021 / this study, but COSMC versus C1GALT1 is not settled. Paper Results: SimpleCells with KO of COSMC or C1GALT1 both yield Tn. SI S3 labels MUC2 TR1/TR2 HEK293KO COSMC. Nason Fig. 3 caption: HEK293 KO C1GALT1. PMC Fig.3 labels MUC5AC and MUC13 dCOSMC; deposited Supporting File Fig.3 labels them dC1GALT1. Chosen HEK293 SimpleCell Tn without inventing COSMC or C1GALT1.",
+      "evidence": "characteristics[genotype] row 3 remains HEK293 SimpleCell Tn because COSMC versus C1GALT1 is unresolved. Reporter-specific labels: Results, SimpleCells: HEK293 SimpleCells with KO of either COSMC or C1GALT1; Figure S3: MUC2 TR1/TR2 HEK293KO COSMC; Suppl. Fig. 3 headers: MUC2 TR1/TR2 dCOSMC; Suppl. Fig. 3 headers: MUC2 TR1/TR2 dC1GALT1; Table 1 title: HEK293KOC1GALT1",
       "conflict": {
         "observations": [
           {
@@ -826,19 +944,19 @@
             "value": "MUC2 TR1/TR2 HEK293KO COSMC"
           },
           {
-            "source_id": "nason",
-            "locator": "Fig. 3 legend",
-            "value": "HEK293 KO C1GALT1"
-          },
-          {
             "source_id": "pmc_xlsx",
-            "locator": "Fig.3 headers",
-            "value": "MUC5AC dCOSMC; MUC13 dCOSMC"
+            "locator": "Suppl. Fig. 3 headers",
+            "value": "MUC2 TR1/TR2 dCOSMC"
           },
           {
             "source_id": "pride_supp",
-            "locator": "Fig.3 headers",
-            "value": "MUC5AC dC1GALT1; MUC13 dC1GALT1"
+            "locator": "Suppl. Fig. 3 headers",
+            "value": "MUC2 TR1/TR2 dC1GALT1"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Table 1 title",
+            "value": "HEK293KOC1GALT1"
           }
         ],
         "chosen": "HEK293 SimpleCell Tn",
@@ -902,7 +1020,7 @@
         "raw_headers",
         "paper"
       ],
-      "evidence": "RAW header Orbitrap Resolution for 190406_Lumos__LC1200__nanoFlex_Andy_MUC2_111_LysC_Intact_1h_5to30__OT_15k__2ul.raw maps to 15000 at 200m/z. Paper Methods state 7500; 2019 reused files are 15K in the header.",
+      "evidence": "RAW header Orbitrap Resolution for 190406_Lumos__LC1200__nanoFlex_Andy_MUC2_111_LysC_Intact_1h_5to30__OT_15k__2ul.raw maps to 15000 at 200m/z. Paper Methods state 7500; 2019 reused files are 15K in the header. Conflict recorded: header 15K versus paper 7500; SDRF follows the header.",
       "scope": {
         "column": "comment[ms1 resolution]",
         "runs": [
@@ -911,6 +1029,30 @@
           }
         ],
         "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw_headers",
+            "locator": "Orbitrap Resolution",
+            "value": "15K"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Intact MS analysis",
+            "value": "resolution of 7500 (at m/z 200)"
+          }
+        ],
+        "chosen": "15000 at 200m/z",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "resolution of 7500 (at m/z 200)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition weighting: raw-file header over paper Methods. The 2019 reused files record 15K."
       }
     },
     {
@@ -919,9 +1061,9 @@
       "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Intact Tn proteoforms annotated as HexNAc (UNIMOD:43) on Ser/Thr, matching paper Results and Supporting File 1 mass tables."
     },
     {
       "id": "rep-4",
@@ -958,13 +1100,11 @@
       "value": "HEK293 SimpleCell Tn",
       "source_ids": [
         "paper",
-        "si",
-        "pride_supp",
         "pmc_xlsx",
-        "nason",
+        "pride_supp",
         "files"
       ],
-      "evidence": "190408_Lumos__LC1200__nanoFlex_Andy_MUC5AC_SC_LysC_Intact_1h_5to30__OT_15k__2ul_C4_68.raw is a Tn SimpleCell intact run reused from or contemporary with Nason 2021 / this study, but COSMC versus C1GALT1 is not settled. Paper Results: SimpleCells with KO of COSMC or C1GALT1 both yield Tn. SI S3 labels MUC2 TR1/TR2 HEK293KO COSMC. Nason Fig. 3 caption: HEK293 KO C1GALT1. PMC Fig.3 labels MUC5AC and MUC13 dCOSMC; deposited Supporting File Fig.3 labels them dC1GALT1. Chosen HEK293 SimpleCell Tn without inventing COSMC or C1GALT1.",
+      "evidence": "characteristics[genotype] row 4 remains HEK293 SimpleCell Tn because COSMC versus C1GALT1 is unresolved. Reporter-specific labels: Results, SimpleCells: HEK293 SimpleCells with KO of either COSMC or C1GALT1; Fig.3 headers: MUC5AC dCOSMC; Fig.3 headers: MUC5AC dC1GALT1; Table 1 title: HEK293KOC1GALT1",
       "conflict": {
         "observations": [
           {
@@ -973,24 +1113,19 @@
             "value": "HEK293 SimpleCells with KO of either COSMC or C1GALT1"
           },
           {
-            "source_id": "si",
-            "locator": "Figure S3",
-            "value": "MUC2 TR1/TR2 HEK293KO COSMC"
-          },
-          {
-            "source_id": "nason",
-            "locator": "Fig. 3 legend",
-            "value": "HEK293 KO C1GALT1"
-          },
-          {
             "source_id": "pmc_xlsx",
             "locator": "Fig.3 headers",
-            "value": "MUC5AC dCOSMC; MUC13 dCOSMC"
+            "value": "MUC5AC dCOSMC"
           },
           {
             "source_id": "pride_supp",
             "locator": "Fig.3 headers",
-            "value": "MUC5AC dC1GALT1; MUC13 dC1GALT1"
+            "value": "MUC5AC dC1GALT1"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Table 1 title",
+            "value": "HEK293KOC1GALT1"
           }
         ],
         "chosen": "HEK293 SimpleCell Tn",
@@ -1054,7 +1189,7 @@
         "raw_headers",
         "paper"
       ],
-      "evidence": "RAW header Orbitrap Resolution for 190408_Lumos__LC1200__nanoFlex_Andy_MUC5AC_SC_LysC_Intact_1h_5to30__OT_15k__2ul_C4_68.raw maps to 15000 at 200m/z. Paper Methods state 7500; 2019 reused files are 15K in the header.",
+      "evidence": "RAW header Orbitrap Resolution for 190408_Lumos__LC1200__nanoFlex_Andy_MUC5AC_SC_LysC_Intact_1h_5to30__OT_15k__2ul_C4_68.raw maps to 15000 at 200m/z. Paper Methods state 7500; 2019 reused files are 15K in the header. Conflict recorded: header 15K versus paper 7500; SDRF follows the header.",
       "scope": {
         "column": "comment[ms1 resolution]",
         "runs": [
@@ -1063,6 +1198,30 @@
           }
         ],
         "basis": "direct"
+      },
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw_headers",
+            "locator": "Orbitrap Resolution",
+            "value": "15K"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Intact MS analysis",
+            "value": "resolution of 7500 (at m/z 200)"
+          }
+        ],
+        "chosen": "15000 at 200m/z",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "resolution of 7500 (at m/z 200)"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved",
+        "note": "Acquisition weighting: raw-file header over paper Methods. The 2019 reused files record 15K."
       }
     },
     {
@@ -1071,9 +1230,9 @@
       "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Intact Tn proteoforms annotated as HexNAc (UNIMOD:43) on Ser/Thr, matching paper Results and Supporting File 1 mass tables."
     },
     {
       "id": "rep-5",
@@ -1230,12 +1389,13 @@
     {
       "id": "mod-5",
       "location": "comment[modification parameters] row 5",
-      "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
+      "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable | NT=Deamidated;AC=UNIMOD:7;TA=N,Q;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp",
+        "pmc_xlsx"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Supporting File 1 Suppl. Fig. 2 PNGaseF MUC22: Tn HexNAc after PNGase F; oxidation and deamidation footnotes."
     },
     {
       "id": "rep-6",
@@ -1352,9 +1512,9 @@
       "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Intact Tn proteoforms annotated as HexNAc (UNIMOD:43) on Ser/Thr, matching paper Results and Supporting File 1 mass tables."
     },
     {
       "id": "rep-7",
@@ -1471,9 +1631,9 @@
       "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Intact Tn proteoforms annotated as HexNAc (UNIMOD:43) on Ser/Thr, matching paper Results and Supporting File 1 mass tables."
     },
     {
       "id": "rep-8",
@@ -1511,12 +1671,11 @@
       "source_ids": [
         "paper",
         "si",
-        "pride_supp",
         "pmc_xlsx",
-        "nason",
+        "pride_supp",
         "files"
       ],
-      "evidence": "191108_Lumos__LC2100__Andy_MUC2_110_SC_LysC_C4_purified_1ug_20ul_C18__Ctr1.raw is a Tn SimpleCell intact run reused from or contemporary with Nason 2021 / this study, but COSMC versus C1GALT1 is not settled. Paper Results: SimpleCells with KO of COSMC or C1GALT1 both yield Tn. SI S3 labels MUC2 TR1/TR2 HEK293KO COSMC. Nason Fig. 3 caption: HEK293 KO C1GALT1. PMC Fig.3 labels MUC5AC and MUC13 dCOSMC; deposited Supporting File Fig.3 labels them dC1GALT1. Chosen HEK293 SimpleCell Tn without inventing COSMC or C1GALT1.",
+      "evidence": "characteristics[genotype] row 8 remains HEK293 SimpleCell Tn because COSMC versus C1GALT1 is unresolved. Reporter-specific labels: Results, SimpleCells: HEK293 SimpleCells with KO of either COSMC or C1GALT1; Figure S3: MUC2 TR1/TR2 HEK293KO COSMC; Suppl. Fig. 3 headers: MUC2 TR1/TR2 dCOSMC; Suppl. Fig. 3 headers: MUC2 TR1/TR2 dC1GALT1; Table 1 title: HEK293KOC1GALT1",
       "conflict": {
         "observations": [
           {
@@ -1530,19 +1689,19 @@
             "value": "MUC2 TR1/TR2 HEK293KO COSMC"
           },
           {
-            "source_id": "nason",
-            "locator": "Fig. 3 legend",
-            "value": "HEK293 KO C1GALT1"
-          },
-          {
             "source_id": "pmc_xlsx",
-            "locator": "Fig.3 headers",
-            "value": "MUC5AC dCOSMC; MUC13 dCOSMC"
+            "locator": "Suppl. Fig. 3 headers",
+            "value": "MUC2 TR1/TR2 dCOSMC"
           },
           {
             "source_id": "pride_supp",
-            "locator": "Fig.3 headers",
-            "value": "MUC5AC dC1GALT1; MUC13 dC1GALT1"
+            "locator": "Suppl. Fig. 3 headers",
+            "value": "MUC2 TR1/TR2 dC1GALT1"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Table 1 title",
+            "value": "HEK293KOC1GALT1"
           }
         ],
         "chosen": "HEK293 SimpleCell Tn",
@@ -1623,9 +1782,9 @@
       "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Intact Tn proteoforms annotated as HexNAc (UNIMOD:43) on Ser/Thr, matching paper Results and Supporting File 1 mass tables."
     },
     {
       "id": "rep-9",
@@ -1739,12 +1898,12 @@
     {
       "id": "mod-9",
       "location": "comment[modification parameters] row 9",
-      "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
+      "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Supporting File 1 Fig. 3 MUC1 dT7/dT10: Tn HexNAc and oxidation footnote."
     },
     {
       "id": "rep-10",
@@ -1861,9 +2020,9 @@
       "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Intact Tn proteoforms annotated as HexNAc (UNIMOD:43) on Ser/Thr, matching paper Results and Supporting File 1 mass tables."
     },
     {
       "id": "rep-11",
@@ -1980,9 +2139,9 @@
       "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Intact Tn proteoforms annotated as HexNAc (UNIMOD:43) on Ser/Thr, matching paper Results and Supporting File 1 mass tables."
     },
     {
       "id": "rep-12",
@@ -2099,9 +2258,9 @@
       "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Intact Tn proteoforms annotated as HexNAc (UNIMOD:43) on Ser/Thr, matching paper Results and Supporting File 1 mass tables."
     },
     {
       "id": "rep-13",
@@ -2218,9 +2377,9 @@
       "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Intact Tn proteoforms annotated as HexNAc (UNIMOD:43) on Ser/Thr, matching paper Results and Supporting File 1 mass tables."
     },
     {
       "id": "rep-14",
@@ -2380,9 +2539,9 @@
       "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Intact Tn proteoforms annotated as HexNAc (UNIMOD:43) on Ser/Thr, matching paper Results and Supporting File 1 mass tables."
     },
     {
       "id": "rep-15",
@@ -2539,12 +2698,13 @@
     {
       "id": "mod-15",
       "location": "comment[modification parameters] row 15",
-      "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
+      "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp",
+        "pmc_xlsx"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Supporting File 1 Fig. 3 MUC22 dT7/dT10: Tn HexNAc and oxidation footnote."
     },
     {
       "id": "rep-16",
@@ -2661,9 +2821,9 @@
       "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Intact Tn proteoforms annotated as HexNAc (UNIMOD:43) on Ser/Thr, matching paper Results and Supporting File 1 mass tables."
     },
     {
       "id": "rep-17",
@@ -2777,12 +2937,12 @@
     {
       "id": "mod-17",
       "location": "comment[modification parameters] row 17",
-      "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
+      "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Supporting File 1 Fig. 3 MUC1 dC1GALT1: Tn HexNAc and oxidation footnote."
     },
     {
       "id": "rep-18",
@@ -2899,9 +3059,9 @@
       "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Intact Tn proteoforms annotated as HexNAc (UNIMOD:43) on Ser/Thr, matching paper Results and Supporting File 1 mass tables."
     },
     {
       "id": "rep-19",
@@ -3018,9 +3178,9 @@
       "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Intact Tn proteoforms annotated as HexNAc (UNIMOD:43) on Ser/Thr, matching paper Results and Supporting File 1 mass tables."
     },
     {
       "id": "rep-20",
@@ -3134,12 +3294,12 @@
     {
       "id": "mod-20",
       "location": "comment[modification parameters] row 20",
-      "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable",
+      "value": "NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Supporting File 1 Fig. 2 MUC17: HexNAc(Oxidation) compositions."
     },
     {
       "id": "rep-21",
@@ -3253,24 +3413,26 @@
     {
       "id": "mod-21",
       "location": "comment[modification parameters] row 21",
-      "value": "NT=Hex(1)HexNAc(2);AC=UNIMOD:148;TA=S,T;MT=Variable",
+      "value": "NT=Hex(1)HexNAc(2);AC=UNIMOD:148;TA=S,T;MT=Variable | NT=HexNAc;AC=UNIMOD:43;TA=S,T;MT=Variable | NT=Hex(1)HexNAc(1);AC=UNIMOD:793;TA=S,T;MT=Variable | NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
       "source_ids": [
         "paper",
-        "pride"
+        "pride_supp"
       ],
-      "evidence": "Intact annotation uses the expected Tn HexNAc (UNIMOD:43) proteoform, or Hex(1)HexNAc(2) (UNIMOD:148) for desialylated core3 MUC1, matching paper Results."
+      "evidence": "Paper Results: desialylated core3 Hex(1)HexNAc(2); residual Tn HexNAc and core1 at PDTR/GSTA. Supporting File Fig. 4A includes HexNAc and Hex compositions besides HexHexNAc2; oxidation footnote."
     }
   ],
   "limitations": [
     "No authors' RAW-to-sample design table exists. Mapping uses paper/SI plus filenames; filenames are last-rank evidence.",
     "MUC2_110 and MUC2_111 are filename identifiers. Paper/SI discuss MUC2 TR1 and TR2 without stating which filename is which TR.",
     "Genotype COSMC versus C1GALT1 is unresolved for the reused 2019 Tn intact runs written as HEK293 SimpleCell Tn.",
-    "Culture medium is DMEM from the adherent HEK293 Methods; the paper also names F17 for a suspension HEK293 line, and the deposit does not say which reporters used F17.",
     "Intact comment[dissociation method] is not available. Header dump of 191108 MUC2_110 contains an HCD token; that run is still annotated as intact MS from the filename and paper.",
     "comment[technical replicate] is omitted because replicate identity is not stated per run.",
     "Six deposited RAWs are omitted from this file: two MUC2 StcE, two HC12, and two AOSM glycoprotease runs. See annotations/PXD029885.BLOCKED.md.",
     "OpenMS conversion fails because precursor mass tolerance is not available on intact MS.",
-    "PNGase F and neuraminidase are not exact NCIT/EFO treatment labels; paper strings were kept. GO:0000224 is an enzyme activity, not a treatment."
+    "PNGase F and neuraminidase are not exact NCIT/EFO treatment labels; paper strings were kept. GO:0000224 is an enzyme activity, not a treatment.",
+    "Culture medium is not available: DMEM is named for adherent HEK293 and F17 for a suspension HEK293 line; production was seeded at 0.25e6 cells/ml without naming the medium or showing the suspension protocol.",
+    "comment[proteomics data acquisition method] records Full MS only from all 21 intact RAW headers. PRIDE:0000659 has no Full MS-only descendant; DDA is not asserted. parse_sdrf therefore reports Full MS only as not found in PRIDE.",
+    "characteristics[sampling site] remains kidney: Cellosaurus site name Fetal kidney does not resolve in UBERON/BTO; the Cellosaurus xref label is kidney."
   ],
   "unavailable": [
     {
@@ -3320,6 +3482,15 @@
       ],
       "fallback": "those RAW files left unannotated",
       "note": "No PSI-MS cleavage accession exists for StcE or BT4244. not available is not allowed on comment[cleavage agent details]."
+    },
+    {
+      "location": "OLS PRIDE descendants of PRIDE:0000659",
+      "reason": "not-found",
+      "columns": [
+        "comment[proteomics data acquisition method]"
+      ],
+      "fallback": "raw_headers_repair1",
+      "note": "No PRIDE term exists for Full MS-only acquisition. Header method TopDown Full MS only is recorded; DDA was not kept and no term was invented."
     }
   ],
   "uncertainties": [
@@ -3349,6 +3520,21 @@
         "paper",
         "si",
         "files"
+      ]
+    },
+    {
+      "column": "characteristics[culture medium]",
+      "reason": "Production medium unnamed; DMEM versus F17 unresolved",
+      "candidate_sources": [
+        "paper"
+      ]
+    },
+    {
+      "column": "comment[proteomics data acquisition method]",
+      "reason": "Full MS-only acquisition has no PRIDE descendant of PRIDE:0000659",
+      "candidate_sources": [
+        "raw_headers_repair1",
+        "ols"
       ]
     }
   ]

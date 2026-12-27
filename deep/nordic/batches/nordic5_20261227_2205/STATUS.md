@@ -13,7 +13,7 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2005`. Next f
 | PXD025837 | BLOCKED | 0 | 0 | Sweden; PRIDE countries=['Sweden']; TMTpro channel-to-sample map unpublished; no SDRF built |
 | PXD027331 | REVIEW_FAILED | 1 | 32 | Denmark; PRIDE countries=['Denmark']; independent FAIL: chromatography duration is planned 200 min, not observed RT span; repair in progress |
 | PXD029144 | REVIEW_FAILED | 2 | 12 | Norway; round-2 FAIL: missing factor value[sampling time] for 3 h vs 8 h; 8 h worm size still not available; unattended stop after two failed rounds |
-| PXD029885-intact | REVIEW_FAILED | 1 | 21 | Denmark; independent FAIL: Full MS-only headers contradict DDA; DMEM unsupported; untreated MUC22 N-glycan omitted; repair in progress |
+| PXD029885-intact | BLOCKED | 1 | 21 | Denmark; repair recorded Full MS only; parse fails; PRIDE:0000659 has no Full MS term and not available is forbidden; unattended stop |
 | PXD029885-bottomup | REVIEW_PENDING_EXTERNAL | 1 | 6 | Denmark; culture medium not available; sample material restored; independent re-review dispatched |
 | PXD029885-aosm | REVIEW_PENDING_EXTERNAL | 1 | 1 | Denmark; ETD+HCD encoded; independent re-review dispatched |
 | PXD029885 | BLOCKED | 0 | 0 | Six deposited RAWs unannotated: StcE/BT4244 have no PSI-MS cleavage term; HC12 identity unpublished |

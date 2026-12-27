@@ -1,86 +1,91 @@
-# PXD029885-intact validation log
+# PXD029885-intact validation log (repair 1)
 
-## validate-sdrf round 1
+## validate-sdrf round 1 repair
 command: parse_sdrf validate-sdrf -s annotations/PXD029885-intact.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t top-down
-exit: 0
+exit: 1
+
+WARNING: Column 'comment[modification parameters]' has 111 empty cell(s): write 'not available' or 'not applicable' instead
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: PNGase F in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo; it is a related, broad or narrow synonym of 'peptide-N4-(N-acetyl-beta-glucosaminyl)asparagine amidase activity' (GO:0000224), not an exact one: use that label if it is the term you mean
+WARNING: Term: neuraminidase in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+ERROR: Term: Full MS only in column 'comment[proteomics data acquisition method]', is not found in the given ontology list pride
+There were validation errors.
+
+## validate-sdrf round 2 repair
+command: parse_sdrf validate-sdrf -s annotations/PXD029885-intact.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t top-down
+exit: 1
+
+WARNING: Column 'comment[modification parameters]' has 111 empty cell(s): write 'not available' or 'not applicable' instead
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+WARNING: Term: PNGase F in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo; it is a related, broad or narrow synonym of 'peptide-N4-(N-acetyl-beta-glucosaminyl)asparagine amidase activity' (GO:0000224), not an exact one: use that label if it is the term you mean
+WARNING: Term: neuraminidase in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+ERROR: Term: Full MS only in column 'comment[proteomics data acquisition method]', is not found in the given ontology list pride
+There were validation errors.
+
+## unused modification slots padded with not applicable, then validate-sdrf
+command: parse_sdrf validate-sdrf -s annotations/PXD029885-intact.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t top-down
+exit: 1
 
 WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
 WARNING: Term: PNGase F in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo; it is a related, broad or narrow synonym of 'peptide-N4-(N-acetyl-beta-glucosaminyl)asparagine amidase activity' (GO:0000224), not an exact one: use that label if it is the term you mean
 WARNING: Term: neuraminidase in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
-Most seems to be fine. There were only warnings.
-
-## validate-sdrf round 2 after Lys-C rebuild
-command: parse_sdrf validate-sdrf -s annotations/PXD029885-intact.sdrf.tsv -t ms-proteomics -t human -t cell-lines -t top-down
-exit: 0
-
-WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
-WARNING: Term: PNGase F in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo; it is a related, broad or narrow synonym of 'peptide-N4-(N-acetyl-beta-glucosaminyl)asparagine amidase activity' (GO:0000224), not an exact one: use that label if it is the term you mean
-WARNING: Term: neuraminidase in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
-Most seems to be fine. There were only warnings.
+ERROR: Term: Full MS only in column 'comment[proteomics data acquisition method]', is not found in the given ontology list pride
+There were validation errors.
 
 ## structure
-command: sdrf-tools structure annotations/PXD029885-intact.sdrf.tsv
+command: python -m tools structure annotations/PXD029885-intact.sdrf.tsv
 exit: 0
 
 Structure OK: acquisition, template declaration and column order are consistent.
+
+## check
+command: python -m tools check annotations/PXD029885-intact.sdrf.tsv
+exit: 0
+
+Hallucination Report: annotations/PXD029885-intact.sdrf.tsv
+  Terms checked:     19
+  Verified:          19
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+
+## rules
+command: python -m tools rules annotations/PXD029885-intact.sdrf.tsv --record scratchpad/PXD029885/evidence/pride.json --files scratchpad/PXD029885/evidence/files.json
+exit: 0
+
+No finding: organism part and label follow the curation rules.
+
+## reconcile
+command: python -m tools reconcile annotations/PXD029885-intact.sdrf.tsv --record scratchpad/PXD029885/evidence/pride.json --accession PXD029885
+exit: 0
+
+PXD029885: every annotated value agrees with the deposit record.
 
 ## convert-openms
 command: parse_sdrf convert-openms -s annotations/PXD029885-intact.sdrf.tsv -t2
 exit: 1
 
-PROCESSING: ../../../../annotations/PXD029885-intact.sdrf.tsv
-Factor columns: ['factor value[genotype]', 'factor value[reporter]', 'factor value[treatment]']
-Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[culture medium]']
-Traceback (most recent call last):
-  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 92, in openms_from_sdrf
-    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
-  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 138, in openms_convert
-    self._process_tolerances(row, f2c, raw)
-  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 197, in _process_tolerances
-    raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
-ValueError: Cannot read precursor mass tolerance: not available
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/tmp/sdrf-pipelines-2/bin/parse_sdrf", line 8, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 885, in main
-    cli()
-  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1653, in __call__
-    return self.main(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1560, in main
-    rv = self.invoke(ctx)
-         ^^^^^^^^^^^^^^^^
-  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 2054, in invoke
-    return _process_result(sub_ctx.command.invoke(sub_ctx))
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1414, in invoke
-    return ctx.invoke(self.callback, **ctx.params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 911, in invoke
-    return callback(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
-    return f(get_current_context(), *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
-    raise ValueError(msg) from ex
 ValueError: Error: Cannot read precursor mass tolerance: not available
 
-## rules
-command: sdrf-tools rules annotations/PXD029885-intact.sdrf.tsv --record scratchpad/PXD029885/evidence/pride.json --files scratchpad/PXD029885/evidence/files.json
+## schema-check evidence-manifest
+command: python -m tools schema-check --schema evidence-manifest annotations/PXD029885-intact.evidence.json
 exit: 0
 
-## Curation rules (sdrf-tools rules)
+valid evidence-manifest
 
-No finding: organism part and label follow the curation rules.
-
-## reconcile
-command: sdrf-tools reconcile annotations/PXD029885-intact.sdrf.tsv --record scratchpad/PXD029885/evidence/pride.json --accession PXD029885
+## manifest-coverage
+command: python -m tools manifest-coverage annotations/PXD029885-intact.sdrf.tsv annotations/PXD029885-intact.evidence.json
 exit: 0
 
-PXD029885: every annotated value agrees with the deposit record.
+Manifest covers every column with a value (26 column(s)).
 
+## manifest-scope
+command: python -m tools manifest-scope annotations/PXD029885-intact.sdrf.tsv annotations/PXD029885-intact.evidence.json
+exit: 0
+
+Binding: ok, artifact_sha256 matches the SDRF.
+No problem found.
