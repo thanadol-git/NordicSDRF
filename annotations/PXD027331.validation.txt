@@ -1,0 +1,103 @@
+PXD027331 validation log
+
+=== round 1: reconcile ===
+$ PYTHONPATH=/tmp/sdrf-skills-main-wt /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools reconcile annotations/PXD027331.sdrf.tsv --record scratchpad/PXD027331/evidence/pride.json --accession PXD027331
+=== reconcile ===
+PXD027331: every annotated value agrees with the deposit record.
+EXIT:0
+
+=== round 1: structure ===
+$ PYTHONPATH=/tmp/sdrf-skills-main-wt /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools structure annotations/PXD027331.sdrf.tsv
+=== structure ===
+Structure OK: acquisition, template declaration and column order are consistent.
+EXIT:0
+
+=== round 1: parse_sdrf validate-sdrf ===
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD027331.sdrf.tsv -t ms-proteomics -t human
+=== parse_sdrf validate-sdrf ===
+Everything seems to be fine. Well done.
+EXIT:0
+
+=== round 1: convert-openms ===
+$ parse_sdrf convert-openms -s annotations/PXD027331.sdrf.tsv -t2
+=== convert-openms ===
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD027331.sdrf.tsv
+Factor columns: ['factor value[phenotype]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]']
+EXIT:1
+
+=== round 1: rules ===
+$ PYTHONPATH=/tmp/sdrf-skills-main-wt /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools rules annotations/PXD027331.sdrf.tsv --record scratchpad/PXD027331/evidence/pride.json --files scratchpad/PXD027331/evidence/files.json
+=== rules ===
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+EXIT:0
+
+=== round 1: check ===
+$ PYTHONPATH=/tmp/sdrf-skills-main-wt /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools check annotations/PXD027331.sdrf.tsv
+=== check ===
+Hallucination Report: annotations/PXD027331.sdrf.tsv
+  Terms checked:     18
+  Verified:          18
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+EXIT:0
+
+=== Step 9.5 schema-check ===
+$ python -m tools schema-check --schema evidence-manifest annotations/PXD027331.evidence.json
+annotations/PXD027331.evidence.json: valid evidence-manifest
+conflicts: 1 (0 unresolved); uncertainties: 2
+observations: 1 claim(s), 3 entries; 0 claim(s) with differing values and no conflict
+unavailable: 9 source(s); 2 transient, 3 permanent, 4 unknown
+EXIT:0
+
+=== Step 9.5 manifest-coverage ===
+$ python -m tools manifest-coverage annotations/PXD027331.sdrf.tsv annotations/PXD027331.evidence.json
+Manifest covers every column with a value (29 column(s)).
+EXIT:0
+
+=== Step 9.5 manifest-scope ===
+$ python -m tools manifest-scope annotations/PXD027331.sdrf.tsv annotations/PXD027331.evidence.json
+Binding: ok, artifact_sha256 matches the SDRF.
+Cells: conflict 0, mismatch 0, claimed 576, inferred 0, context_only 0, text_only 448, unclaimed 0; sentinel 128.
+Per column:
+  characteristics[organism]: claimed 32
+  characteristics[organism part]: claimed 32
+  characteristics[cell type]: claimed 32
+  characteristics[biological replicate]: text_only 32
+  characteristics[pooled sample]: claimed 32
+  characteristics[disease]: claimed 32
+  characteristics[material type]: claimed 32
+  characteristics[ancestry category]: sentinel 32
+  characteristics[age]: claimed 32
+  characteristics[sex]: sentinel 32
+  characteristics[developmental stage]: claimed 32
+  characteristics[individual]: text_only 32
+  characteristics[phenotype]: text_only 32
+  comment[technical replicate]: text_only 32
+  comment[proteomics data acquisition method]: claimed 32
+  comment[instrument]: claimed 32
+  comment[cleavage agent details]: text_only 64
+  comment[fraction identifier]: text_only 32
+  comment[dissociation method]: claimed 32
+  comment[fractionation method]: claimed 32
+  comment[collision energy]: claimed 32
+  comment[precursor mass tolerance]: sentinel 32
+  comment[fragment mass tolerance]: sentinel 32
+  comment[reduction reagent]: claimed 32
+  comment[alkylation reagent]: claimed 32
+  comment[modification parameters]: text_only 160
+  comment[ms2 mass analyzer]: claimed 32
+  comment[acquisition date]: text_only 32
+  comment[chromatography duration]: claimed 32
+  comment[ms1 scan range]: claimed 32
+  factor value[phenotype]: text_only 32
+Identity columns, checked by `sdrf-tools audit-existing --runs`: comment[data file], comment[label]
+No problem found. Whether the cited sources support each value is the reviewer's question.
+EXIT:0
