@@ -12,7 +12,7 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2005`. Next f
 |-----|------|--------|------|-------|
 | PXD025837 | BLOCKED | 0 | 0 | Sweden; PRIDE countries=['Sweden']; TMTpro channel-to-sample map unpublished; no SDRF built |
 | PXD027331 | REVIEW_FAILED | 1 | 32 | Denmark; PRIDE countries=['Denmark']; independent FAIL: chromatography duration is planned 200 min, not observed RT span; repair in progress |
-| PXD029144 | REVIEW_FAILED | 1 | 8 | Norway; independent FAIL: 8 h runs omitted; size map still unsettled; repair to include 8 h files with worm size not available |
+| PXD029144 | REVIEW_PENDING_EXTERNAL | 1 | 12 | Norway; 8 h runs added with worm size not available; independent re-review dispatched |
 | PXD029885 | IN_PROGRESS | 0 | 0 | Denmark / Copenhagen; PRIDE countries=['Denmark']; prior local report said run map incomplete; re-verify from sources |
 | PXD033394-mouse-heart-tmt | REVIEW_PASS | 1 | 6 | Sweden; independent PASS; held with sibling files until the PXD033394 set settles |
 | PXD033394-fly-mitochondria-tmt | REVIEW_PASS | 1 | 96 | Sweden; independent PASS; held with sibling files until the PXD033394 set settles |
