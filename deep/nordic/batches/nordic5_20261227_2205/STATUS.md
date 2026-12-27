@@ -17,4 +17,4 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2005`. Next f
 | PXD033394-mouse-heart-tmt | REVIEW_PASS | 1 | 6 | Sweden; independent PASS; held with sibling files until the PXD033394 set settles |
 | PXD033394-fly-mitochondria-tmt | REVIEW_PASS | 1 | 96 | Sweden; independent PASS; held with sibling files until the PXD033394 set settles |
 | PXD033394-fly-dmangel-silaf-ip | REVIEW_FAILED | 1 | 8 | Sweden; independent FAIL: RAW NCE 28 and MS1 350-1600 vs paper; incomplete MaxQuant mods; disease split; DTT wash recorded as reduction; repair in progress |
-| PXD033394-fly-cg13850-lf-ip | REVIEW_PENDING_EXTERNAL | 0 | 8 | Sweden; fly CG13850 label-free IP; rules exit 1 because mixed PRIDE record lists TMT/SILAC; independent review dispatched |
+| PXD033394-fly-cg13850-lf-ip | REVIEW_FAILED | 1 | 8 | Sweden; independent FAIL: mixed-record label BLOCKER; unsupported Carbamidomethyl search mod; do not relabel these runs |
