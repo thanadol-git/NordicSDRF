@@ -16,5 +16,5 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2005`. Next f
 | PXD029885 | IN_PROGRESS | 0 | 0 | Denmark / Copenhagen; PRIDE countries=['Denmark']; prior local report said run map incomplete; re-verify from sources |
 | PXD033394-mouse-heart-tmt | REVIEW_PASS | 1 | 6 | Sweden; independent PASS; held with sibling files until the PXD033394 set settles |
 | PXD033394-fly-mitochondria-tmt | REVIEW_PASS | 1 | 96 | Sweden; independent PASS; held with sibling files until the PXD033394 set settles |
-| PXD033394-fly-dmangel-silaf-ip | REVIEW_PENDING_EXTERNAL | 1 | 8 | Sweden; repaired to RAW NCE 28 / MS1 350-1600; independent re-review dispatched |
+| PXD033394-fly-dmangel-silaf-ip | REVIEW_FAILED | 2 | 8 | Sweden; round-2 FAIL: search mods unsupported without MaxQuant parameter file; unattended stop after two failed rounds |
 | PXD033394-fly-cg13850-lf-ip | REVIEW_FAILED | 1 | 8 | Sweden; independent FAIL: mixed-record label BLOCKER; unsupported Carbamidomethyl; unattended stop, do not relabel these runs |
