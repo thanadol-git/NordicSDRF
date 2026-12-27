@@ -1,65 +1,125 @@
 {
- "schema_version": 1,
- "artifact": "annotations/PXD003700-mma-silac.sdrf.tsv",
- "artifact_sha256": "f8c9555ebf3c5c46428bd9922019eca6819f8e61be40698bd8f0c10f8d097c67",
- "verdict": "PASS",
- "summary": "SILAC MMA-IP arm (siPRMT1/siPRMT4/siPRMT5/EPZ light vs heavy control, 4 x 14 hpH fractions, 56 RAW, 112 rows) is consistent with PRIDE, RAW method headers and an independent full-spectrum SILAC check; the earlier curator-note and reserved-word issues are gone. No blocking or important findings.",
- "reviewer_context": {
-  "independent": true,
-  "context": "Fresh independent reviewer subagent (second review). Producer transcript, report.md and prior review files not used; evidence re-derived from the PRIDE v3 project and files/all API, RAW header range reads, a full RAW file converted with ThermoRawFileParser, Europe PMC and OLS."
- },
- "evidence_manifest": "annotations/PXD003700-mma-silac.evidence.json",
- "checks": {
-  "spec_compliance": {
-   "status": "pass",
-   "evidence": "The SDRF declares ms-proteomics, human and cell-lines v1.1.0 with sdrf version v2.0.0. Every column is a TERMS.tsv term covered by those templates, cell-lines extending sample-metadata for treatment and enrichment process. The required cell line and cellosaurus accession columns are filled. Reserved words are used only where allowed: cell type and age are not available, which both permit. There are 112 rows with uniform shape and no duplicate (data file, label) pair, and the treatment values are plain text with no curator notes."
+  "schema_version": 1,
+  "artifact": "annotations/PXD003700-mma-silac.sdrf.tsv",
+  "artifact_sha256": "6a5386f78de57e699f9db92d4316d64a69dda9540c80289ad0485f8ebe840d15",
+  "verdict": "FAIL",
+  "summary": "Independent falsification of PXD003700-mma-silac found four important issues: heavy-channel treatment=control is inferred from sibling proteome filenames and is not named on these 56 MMA files; heavy biological replicates 1-4 assert four control cultures without evidence; search modifications other than last-resort SILAC labels are carried from a MaxQuant search that covers none of these runs; Trypsin is not named by any source that covers these files. Deterministic validation, file mapping, ontology terms and RAW acquisition settings otherwise hold. Closed paper and supplements were not read; Cloudflare challenges were not bypassed.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh independent reviewer context. Did not read producer transcripts, provenance, prior review JSON, campaign report, or other PXD files. Used only this sibling SDRF, its evidence manifest, supplied validation log as untrusted, scratchpad/PXD003700 evidence, live PRIDE record and file list, RAW headers, one full RAW/MGF, deposited MaxQuant members covering other files, abstract, Cellosaurus and OLS. Sibling SDRFs were read only for the comment[data file] column."
   },
-  "ontology_integrity": {
-   "status": "pass",
-   "evidence": "OLS4 resolves PRIDE:0000954 antibody enrichment, PRIDE:0000564 hpHRP and PRIDE:0000627 DDA, none obsolete. sdrf-tools check reports 15 verified terms, 0 hallucinated, 0 UNIMOD swaps: MS:1002523 Q Exactive HF, MS:1000422 HCD, MS:1000484 orbitrap, MS:1001251 Trypsin, UNIMOD 4/35/1/34/259/267 and CVCL_0045 HEK293 (female, kidney). The treatment values are free text, which TERMS.tsv allows for NCIT/EFO-typed columns, so the validator only warns."
+  "evidence_manifest": "annotations/PXD003700-mma-silac.evidence.json",
+  "confidence": 0.86,
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared templates independently match the file: NT=ms-proteomics;VV=v2.0.0, NT=human;VV=v1.1.0, NT=cell-lines;VV=v1.1.0. 112 rows x 43 columns, uniform row shape. parse_sdrf validate-sdrf -s annotations/PXD003700-mma-silac.sdrf.tsv -t ms-proteomics -t human -t cell-lines exited 0 with treatment free-text warnings only. sdrf-tools structure OK. Factor values match characteristics[treatment] on every row. Organism part is kidney, never not available. All comment[data file] values end in .raw."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check CLEAN 15/15. Independently resolved OLS labels: Homo sapiens NCBITaxon:9606; kidney UBERON:0002113; normal PATO:0000461; HEK293 CLO:0001230; CVCL_0045; Q Exactive HF MS:1002523; Data-dependent acquisition PRIDE:0000627; Trypsin MS:1001251; SILAC light PRIDE:0000326; SILAC heavy PRIDE:0000325; beam-type collision-induced dissociation MS:1000422; hpHRP PRIDE:0000564; antibody enrichment PRIDE:0000954; orbitrap MS:1000484; UNIMOD:4 Carbamidomethyl; UNIMOD:35 Oxidation; UNIMOD:1 Acetyl; UNIMOD:34 Methyl; UNIMOD:259 Label:13C(6)15N(2) on K; UNIMOD:267 Label:13C(6)15N(4) on R. None obsolete. sdrf-tools rules --offline: no finding."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Identity: live PRIDE project accession PXD003700, title Human Arginine Methylome...; files/all 141 entries all projectAccessions=['PXD003700'] (140 RAW + MaxQuant_output.zip); Europe PMC/Unpaywall title matches PMID 27577262 Larsen et al. Sci Signal 2016; manuscript.txt ABSTRACT ONLY. Paper closed (is_oa false); supplement PDF/ZIP HTTP 403 cf-mitigated challenge, not bypassed. Acquisition joined by filename: 56/56 RAW headers Q Exactive HF - Orbitrap MS, method 15cm_77min_5ul_sensitive_500MP.meth, TopN 7, HCD 28 NCE, MS1 300-1750, MS2 resolution 60000, embedded names match; 0 contradicted. Contrast proteome file used TopN 12 fast method. Search: MaxQuant_output.zip summary.txt covers only 28 files 20150313_*_ARG_MET_{GndCl,RIPA}_01-14, Multiplicity 1, Labels0 empty, Protease Trypsin/P; 0/56 MMA-SILAC files appear. SILAC Lys8/Arg10 independently measured on 20150717_QE6_UPLC6_SCL_SA_293_SILAC_siPRMT4_light_04.raw (full FTP download 1009131288 bytes, TRFP MGF 22116 MS2): precursor-pair deltas peak at 10.01 and 8.01 Da; y1 R10 77.6% and K8 76.8%; CAM immonium 20.9%. Observed hits do not establish search roles. Heavy=control: 0/56 MMA names contain control or heavy; all 28 sibling proteome names are siPRMT1/5light-controlheavy. Cleavage: PRIDE protocol silent; Trypsin only on the unsearched-here MQ subset. Counts per claimed field: instrument 56 supported / 0 contradicted / 0 unverified; collision energy 56/0/0; DDA 56/0/0; HCD 56/0/0; MS1 range 56/0/0; MS2 orbitrap 56/0/0; fraction 56/0/0; light treatment 56 filename-supported; heavy treatment 0/0/56 unverified-as-named; cleavage 0/0/56; Oxidation/Acetyl/Methyl/CAM search mods 0/0/56; Label mods 1 spectrally supported file, 55 inferred."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Live files/all identity asserted PXD003700. Local scratchpad/PXD003700/evidence/files.json accession PXD003700, 140 RAW names match the live RAW set, URLs all contain PXD003700. This SDRF claims 56 unique RAW files, each twice (SILAC light+heavy), all present in the live list, all vendor .raw, none missing or unmatched. Sibling data-file columns only: hela-qc 1, mma-labelfree 55, mma-silac 56, proteome-silac 28; union 140; double-claimed empty. Embedded acquisition names match all 56 filenames."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Recomputed: 8 source names, 14 fractions each, technical replicate 1, two label rows per file. Light sources each have biological replicate 1. Heavy channels are numbered biological replicate 1-4 across HEK293_MMA_SILAC_{siPRMT1,siPRMT4,siPRMT5,EPZ}_heavy_control. No readable source states four independent heavy cultures versus one shared heavy lysate; the manifest limitation admits the inference. Factor treatment encodes four knockdown/inhibitor groups versus control, but the heavy group identity is not named on these files. Fractions 1-14 match filename suffixes. siPRMT1 fractions 01-07 (20150716) and 08-14 (20150717) correctly share one source name."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The SDRF asserts more than the cited sources support: heavy treatment=control, four heavy biological replicates, Trypsin on these 56 files, and Oxidation/Acetyl/Methyl/Carbamidomethyl as search modifications for runs with no deposited search. EPZ is left as EPZ inhibitor treatment without inventing EPZ015666. Reduction/alkylation reagents are not available. Tolerances are omitted rather than copied from the other-file MaxQuant search. Age and cell type not available are allowed. Cellosaurus CVCL_0045 supports HEK293, kidney, female, Fetus; optional developmental stage is omitted (minor)."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Reviewer reran checks; supplied annotations/PXD003700-mma-silac.validation.txt was not trusted. digest=6a5386f78de57e699f9db92d4316d64a69dda9540c80289ad0485f8ebe840d15 (unchanged after review). parse_sdrf validate-sdrf exit 0. structure OK. check CLEAN. score 95/100 fallback lists. rules --record pride.json --files files.json --offline: no finding. schema-check evidence-manifest valid; conflicts 0; uncertainties 0; unavailable 0. manifest-coverage 26 columns. manifest-scope: no scope. reconcile MINOR cleavage_agent_unsupported. Default PATH sdrf-tools was not used."
+    }
   },
-  "source_evidence": {
-   "status": "pass",
-   "evidence": "PRIDE v3 gives Larsen et al. 2016 Sci Signal (PMID 27577262), HEK293 and a protocol of HpH fractionation followed by IP enrichment of arginine-methylated peptides, searched in MaxQuant. Range reads of the RAW headers for EPZ_light_MMA_01 (QE4) and siPRMT1_light_01 (QE6) show 'Q Exactive HF - Orbitrap MS', NCE 28, scan range 300-1750 m/z, TopN 7 DDA and the 15cm_77min sensitive method used for the MMA-IP runs. I downloaded 20150717_QE4_UPLC5_SCL_SA_293_SILAC_EPZ_light_MMA_10.raw in full and converted it to MGF (23,477 MS2). Same-charge precursor pairs within 60 s cluster at +10.01 (1,628), +8.01 (1,399) and +20.02 (1,219) Da. Heavy y1 ions occur in 17,131 spectra for R10 and 13,473 for K8, against only 30 for R6 and 66 for K4. This confirms a two-plex Lys8/Arg10 heavy channel with no medium channel. The paper is subscription-only (Europe PMC: no PMC copy) and was not read; no bot check was bypassed."
-  },
-  "file_mapping": {
-   "status": "pass",
-   "evidence": "files/all lists 141 entries, all with projectAccessions PXD003700: 140 RAW plus MaxQuant_output.zip. This SDRF claims 56 RAW, each on exactly two rows (light and heavy). Across the four sibling SDRFs together, all 140 RAW are claimed once, with no duplicates, none left unclaimed and none absent from PRIDE. No SILAC, EPZ or proteome file is claimed by a sibling."
-  },
-  "design_consistency": {
-   "status": "pass",
-   "evidence": "There are 8 source names: 4 light perturbations, each biological replicate 1, and 4 heavy control cultures, numbered 1-4. Each light/heavy pair shares one sample preparation batch and 14 files with fraction identifiers 1-14. The siPRMT1 series is split over 20150716 (_01-_07) and 20150717 (_08-_14) and still maps to fractions 1-14. The factor value matches characteristics[treatment] on every row. convert-openms yields 5 conditions: 14 files for each perturbation and 56 for control."
-  },
-  "omission_safety": {
-   "status": "pass",
-   "evidence": "I looked for unsupported specificity and found none. The EPZ compound is not named in PRIDE, the file names, the RAW headers or the abstract, so 'EPZ inhibitor treatment' with no compound, dose or duration columns is appropriately conservative. Reduction and alkylation reagents are not available because the paper could not be read. The heavy-channel identity and the separate control cultures are inferred and are disclosed in the manifest limitations. No documented specimen identity was dropped."
-  },
-  "deterministic_validation": {
-   "status": "pass",
-   "evidence": "parse_sdrf validate-sdrf exited 0 with warnings only, for free-text treatment terms. sdrf-tools structure exited 0 ('Structure OK'), check exited 0 (CLEAN) and score exited 0 (Standards 100, Design 100; only recommended tolerances, ancestry and developmental stage are missing)."
-  }
- },
- "findings": [
-  {
-   "severity": "minor",
-   "category": "provenance",
-   "location": "characteristics[treatment]/factor value[treatment], rows HEK293_MMA_SILAC_EPZ_*",
-   "message": "The EPZ compound is unidentified. If the Methods become readable (for example EPZ015666), add the compound, dose and duration.",
-   "evidence": "File names say only 'EPZ'. The paper is subscription-only."
-  },
-  {
-   "severity": "minor",
-   "category": "provenance",
-   "location": "comment[modification parameters] Oxidation/Acetyl/Methyl",
-   "message": "No search output covers these runs. The variable-modification set is carried over from the exp1 MaxQuant search.",
-   "evidence": "MaxQuant_output.zip covers only the label-free exp1 files. The SILAC labels and the carbamidomethyl modification are spectrally supported."
-  },
-  {
-   "severity": "minor",
-   "category": "completeness",
-   "location": "file",
-   "message": "Precursor and fragment tolerances and the optional developmental stage column (HEK293 is embryonic per Cellosaurus) are absent.",
-   "evidence": "sdrf-tools score lists these as recommended or optional."
-  }
- ]
+  "findings": [
+    {
+      "severity": "important",
+      "category": "sample_assignment",
+      "error_class": "sample-mapping",
+      "location": "characteristics[treatment], factor value[treatment], source name; SILAC heavy rows (56 rows), e.g. HEK293_MMA_SILAC_siPRMT1_heavy_control",
+      "message": "Heavy-channel treatment=control is not named on these MMA-SILAC files. The 56 RAW names contain _light and never control or heavy. control is inferred from sibling proteome filenames siPRMT1light-controlheavy and siPRMT5light-controlheavy. Design reconstruction from filenames is last resort and must be recorded under uncertainties; the manifest lists uncertainties: 0.",
+      "evidence": "Live PXD003700 file list: all 56 claimed names match 2015071[67]_QE*_293_SILAC_{siPRMT1,siPRMT4,siPRMT5,EPZ}_light[_MMA]_NN.raw. All 28 proteome RAW names contain light-controlheavy. Abstract mentions quantitative proteomics and RNAi but does not map SILAC channels. No design table or MaxQuant experimentalDesign is deposited. Manifest limitations admit the inference."
+    },
+    {
+      "severity": "important",
+      "category": "biological_replicate",
+      "error_class": "design-structure",
+      "location": "characteristics[biological replicate] on SILAC heavy rows: siPRMT1_heavy_control=1, siPRMT4_heavy_control=2, siPRMT5_heavy_control=3, EPZ_heavy_control=4",
+      "message": "Numbering the four heavy control channels as biological replicates 1-4 asserts four independent control cultures. No paper, supplement, design file or filename states whether those mixes used four cultures or one shared heavy lysate. Placeholder replicate structure is not supported.",
+      "evidence": "Manifest claim: 'That these were four separate control cultures rather than one shared heavy lysate is inferred (limitation).' Limitation: 'if one shared heavy lysate was used they would be a single source.' No readable source gives culture counts. Light conditions occur once each, so biorep 1 on light rows is consistent with the deposited files."
+    },
+    {
+      "severity": "important",
+      "category": "search_settings",
+      "error_class": "unsupported-value",
+      "location": "comment[modification parameters] rows 1-112: Carbamidomethyl UNIMOD:4 Fixed C; Oxidation UNIMOD:35 Variable M; Acetyl UNIMOD:1 Protein N-term Variable; Methyl UNIMOD:34 Variable K,R",
+      "message": "These search modifications are carried from the deposited MaxQuant search of 28 other files. No deposited search covers the 56 MMA-SILAC runs. Observed CAM immonium or methyl biology cannot establish fixed/variable search roles. Modification parameters allow not available.",
+      "evidence": "MaxQuant_output.zip members parameters.txt and summary.txt: 28 raw files 20150313_*_ARG_MET_{GndCl,RIPA}_01-14 only; Multiplicity 1; Labels0 empty; Fixed Carbamidomethyl (C); Variable Oxidation (M), Acetyl (Protein N-term), Methyl (KR). None of the 56 claimed SILAC MMA names appear. Independent MGF of siPRMT4_light_04.raw shows CAM immonium 133.043 in 20.9% of MS2, which is a sample observation, not a search setting. Contract: observed modification hits alone cannot establish search settings."
+    },
+    {
+      "severity": "important",
+      "category": "cleavage_agent",
+      "error_class": "unsupported-value",
+      "location": "comment[cleavage agent details] rows 1-112",
+      "message": "NT=Trypsin;AC=MS:1001251 is written on all 56 MMA-SILAC files, but no source that covers these files names the digestion enzyme. PRIDE sample protocol is silent. The abstract does not name an enzyme. MaxQuant Trypsin/P is a search rule on a different 28-file subset and is only a preparation check, not evidence of the digest used here. The column cannot be not available, so an unsupported enzyme is still an unsupported value.",
+      "evidence": "pride.json sampleProcessingProtocol: 'Peptides are fractionated by HpH fractionation, arginine methylated peptides enriched by IP and subsequently analyzed by high-resolution mass spectrometry'. dataProcessingProtocol names MaxQuant only. summary.txt Protease Trypsin/P for 20150313 ARG_MET files only. sdrf-tools reconcile: MINOR cleavage_agent_unsupported. Paper methods unread (closed)."
+    },
+    {
+      "severity": "minor",
+      "category": "instrument",
+      "error_class": "record",
+      "location": "comment[instrument] rows 1-112; evidence claim comment[instrument]",
+      "message": "The SDRF value Q Exactive HF follows acquisition source order and matches every RAW header, but PRIDE instruments Q Exactive MS:1001911 and MaxQuant summary Instrument Q Exactive disagree and are recorded only in claim prose, not as a conflict.",
+      "evidence": "All 56 MMA RAW headers and TRFP metadata of siPRMT4_light_04.raw: Q Exactive HF. Live PRIDE instruments: Q Exactive MS:1001911. MaxQuant summary.txt Instrument: Q Exactive. schema-check evidence: conflicts 0."
+    },
+    {
+      "severity": "minor",
+      "category": "organism_part",
+      "error_class": "record",
+      "location": "characteristics[organism part] rows 1-112; evidence claim characteristics[organism part]",
+      "message": "kidney follows sample-metadata order from the abstract and Cellosaurus and is required by curation rules, but PRIDE organismParts Cell culture and Electrically active cell disagree and are recorded only in prose.",
+      "evidence": "Abstract: human embryonic kidney 293 cells. Cellosaurus CVCL_0045 derived-from-site Fetal kidney UBERON_0002113. pride.json organismParts BTO:0000214 Cell culture and CL:0000211 Electrically active cell. Curation rules reject cell culture as organism part. No conflict object on the claim."
+    },
+    {
+      "severity": "minor",
+      "category": "design_inference",
+      "error_class": "record",
+      "location": "evidence manifest uncertainties; source name, characteristics[treatment], comment[label] rows 1-112",
+      "message": "Light-channel treatments are reconstructed from filenames (_light plus siPRMT1/4/5 or EPZ). Filename reconstruction is last-resort design evidence and belongs in uncertainties; the manifest records none.",
+      "evidence": "schema-check: uncertainties: 0. All 56 MMA names contain _light. Abstract supports RNAi of PRMT1, PRMT4/CARM1 and PRMT5 in HEK293 but does not assign labels to channels. EPZ is not named in the abstract."
+    },
+    {
+      "severity": "minor",
+      "category": "unavailable_sources",
+      "error_class": "record",
+      "location": "annotations/PXD003700-mma-silac.evidence.json unavailable list",
+      "message": "Closed full text and Cloudflare-blocked supplements are described in limitations and the abstract source, but the optional unavailable list is empty, so schema-check reports 0 unread sources.",
+      "evidence": "Unpaywall: is_oa false, oa_status closed, title match. Europe PMC isOpenAccess N, inPMC N. science.org 9_rs9_sm.pdf and 9_rs9_tables_s1_to_s5.zip returned HTTP 403 cf-mitigated challenge. Reviewer did not bypass. sdrf-tools unavailable: 0 entries."
+    },
+    {
+      "severity": "minor",
+      "category": "developmental_stage",
+      "error_class": "omission",
+      "location": "optional characteristics[developmental stage] absent; characteristics[age] rows 1-112 = not available",
+      "message": "Cellosaurus gives donor age Fetus for CVCL_0045. Age format cannot take Fetus, so not available is allowed, but the optional developmental stage column is omitted even though the catalog supplies fetal stage.",
+      "evidence": "Cellosaurus JSON CVCL_0045: age Fetus, sex Female, derived-from-site Fetal kidney. human template 1.1.0 developmental stage optional, example fetal stage. sdrf-tools cellline lookup: Age not available, Sex Female."
+    },
+    {
+      "severity": "minor",
+      "category": "label_reagent_coverage",
+      "error_class": "unsupported-value",
+      "location": "comment[modification parameters] Label:13C(6)15N(2) UNIMOD:259 K and Label:13C(6)15N(4) UNIMOD:267 R, rows for 55 files other than 20150717_QE6_UPLC6_SCL_SA_293_SILAC_siPRMT4_light_04.raw",
+      "message": "Lys8/Arg10 labeling is independently confirmed on one MMA-SILAC RAW. The same Label modifications are written on the other 55 files from study-level SILAC filenames and the PRIDE SILAC quantification field, without spectra or a search of those files. SILAC curation requires Label mods when the channel is SILAC heavy; coverage beyond the measured file remains inferred.",
+      "evidence": "PRIDE quantificationMethods SILAC PRIDE:0000315. Filenames contain SILAC. Independent MGF of siPRMT4_light_04.raw: pair deltas peak at 10.01 and 8.01 Da (3647 and 3606 pairs within 0.03 Da); y1 Arg10 185.127 in 77.6% of MS2 and Lys8 155.118 in 76.8%. MaxQuant search of this deposit has Multiplicity 1 and empty Labels0 and does not include these files. No mqpar.xml in the zip."
+    }
+  ]
 }
