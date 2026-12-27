@@ -1,100 +1,76 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD033394-fly-dmangel-silaf-ip.sdrf.tsv",
-  "artifact_sha256": "96e4ac54a7cd5c44d17208a9cdfd6f3b53f5816022a09028cb0f23b488c8d568",
+  "artifact_sha256": "625b83f8d3db6f38bc6a1e4bbc66ffa9e40ceaf7e12ecf22288e2f29c6b8a285",
   "verdict": "FAIL",
-  "summary": "Independent review of the four DmAngel SILAF IP RAW files found acquisition values taken from the paper that the Thermo RAW method records contradict, an incomplete MaxQuant modification list, disease encoding that treats FLAG overexpression as not applicable while controls are normal, and DTT recorded as a reduction reagent from a wash buffer. SILAF here is lysine-6 SILAC in flies, not formaldehyde labelling; SILAC light/heavy and the meta.txt channel swaps match the claimed files. Verdict FAIL.",
+  "summary": "Independent review of the SILAF IP sibling SDRF (four AgaroseBeads RAWs, eight SILAC rows) found one important issue: search modification parameters are asserted without a deposited parameter file, while precursor and fragment tolerances were correctly left not available. Acquisition values, SILAF file mapping, label-swap design, and sample metadata otherwise match the RAW headers, meta.txt, and the paper. Verdict FAIL; no approval recorded.",
   "reviewer_context": {
     "independent": true,
-    "context": "fresh adversarial reviewer; producer transcript, producer reports, sibling reviews and producer validation.txt were not used as evidence"
+    "context": "fresh adversarial reviewer; producer transcript, producer reports, provenance, sibling reviews, and producer validation were not used as evidence"
   },
   "evidence_manifest": "annotations/PXD033394-fly-dmangel-silaf-ip.evidence.json",
   "checks": {
     "spec_compliance": {
       "status": "pass",
-      "evidence": "Active templates derived from the SDRF are ms-proteomics v2.0.0 and invertebrates v1.1.0. parse_sdrf validate-sdrf -s ... -t ms-proteomics -t invertebrates exited 0 with warnings only (missing recommended comment[technical replicate]; strain white Dahomey not in NCBITaxon). sdrf-tools structure exited 0: acquisition, template declaration and column order consistent. Eight data rows, two SILAC channels per RAW, required columns present, no empty cells."
+      "evidence": "Declared templates ms-proteomics v2.0.0 and invertebrates v1.1.0 match the fly SILAC IP design. parse_sdrf validate-sdrf -t ms-proteomics -t invertebrates exited 0 with warnings only (missing recommended comment[technical replicate]; white Dahomey not in NCBITaxon). sdrf-tools structure exited 0. Eight rows, 35 columns, no empty cells. SILAC light/heavy share an assay name per RAW, which is the multiplex layout. Extra characteristics[sample material] is allowed as a custom characteristics column."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "sdrf-tools check exited 0: 12 unique controlled values verified, 0 hallucinated, 0 label mismatches, 0 wrong ontology, 0 UNIMOD swaps. OLS exact matches: NCBITaxon:7227 Drosophila melanogaster; BTO:0000707/UBERON:0002548 larva; UBERON:0000069 larval stage; PATO:0000461 normal; PRIDE:0000627 Data-dependent acquisition; MS:1002523 Q Exactive HF; MS:1001309 Lys-C; PRIDE:0000326 SILAC light; PRIDE:0000325 SILAC heavy; MS:1000422 beam-type collision-induced dissociation; PRIDE:0000608 Dithiothreitol (DTT); PRIDE:0000599 Iodoacetamide (IAA); UNIMOD:4 Carbamidomethyl; UNIMOD:188 Label:13C(6); MS:1000484 orbitrap. Term labels and accessions agree; remaining issues are factual rather than ontological."
+      "evidence": "sdrf-tools check: 13 terms, 0 hallucinated, 0 label mismatches, 0 wrong ontology, 0 UNIMOD swaps, CLEAN. Independently resolved: NCBITaxon:7227 Drosophila melanogaster; UBERON:0002548 / BTO:0000707 larva; EFO:0002682 third instar larva stage; PATO:0000461 normal; MS:1002523 Q Exactive HF; MS:1001309 Lys-C; MS:1000422 beam-type collision-induced dissociation; MS:1000484 orbitrap; PRIDE:0000627 Data-dependent acquisition; PRIDE:0000599 Iodoacetamide (IAA); PRIDE:0000326/0000325 SILAC light/heavy; UNIMOD:4 Carbamidomethyl; UNIMOD:188 Label:13C(6); UNIMOD:35 Oxidation; UNIMOD:1 Acetyl. UNIMOD:188 is the Lys6 13C6 label named in the paper, not Lys8 UNIMOD:259."
     },
     "source_evidence": {
       "status": "fail",
-      "evidence": "Identity: pride.json accession PXD033394; files.json accession PXD033394 and all URLs under PXD033394; pride_files_all.json 27/27 files have projectAccessions ['PXD033394']; PMC9525292 / PMID 36180430 / DOI 10.1038/s41467-022-33368-9 title matches; BioStudies S-EPMC9525292 title matches; MOESM1/2/6 titles match. SILAF is stable-isotope labelling of amino acids in flies (paper; peer-review file; cited method PMC8050774 lysine-[13C6]), not formaldehyde dimethyl labelling. Per claimed field, joining 4 SILAF RAWs (8 SDRF rows): instrument 4/4 headers 'Q Exactive HF - Orbitrap MS' (paper Fusion rejected under acquisition order; conflict recorded); DDA 4/4 FULL MS/DD-MS; HCD 4/4 Fragmentation_HCD; MS2 orbitrap 4/4 resolution 30,000; collision energy 0 supported, 4/4 contradicted (header nce: 28 vs SDRF 30% NCE); ms1 scan range 0 supported, 4/4 contradicted (header 350 to 1600 m/z vs SDRF 375m/z-1500m/z); label reagent 4/4 Lys0/Lys6 / SILAC; cleavage Lys-C supported by SILAF protocol (project-level reconcile Trypsin hit comes from mixed TMT/LF methods); alkylation IAA supported; reduction DTT not supported as a SILAF reduction step; modifications Carbamidomethyl and Label:13C(6) partly supported, Oxidation and Acetyl omitted despite MaxQuant default settings; precursor/fragment tolerances unverified (no mqpar; SDRF not available). Europe PMC supplementaryFiles retry returned HTTP 200 then timed out; local supplements from BioStudies/PMC OA S3 were used after title/accession checks."
+      "evidence": "Identity: pride.json accession PXD033394; pride_files_all.json and live PRIDE files API all projectAccessions=['PXD033394']; files.json accession PXD033394; manuscript.txt title/PMC9525292/PMID 36180430/DOI 10.1038/s41467-022-33368-9; PMC9525292.1.txt PMCID PMC9525292; BioStudies S-EPMC9525292 title matches; MOESM and Source Data names carry 41467_2022_33368 / PMC9525292. Live Europe PMC search returned the same title. EPMC supplementaryFiles retry returned HTTP 200 then truncated; supplements already on disk from BioStudies/PMC OA S3 were used after identity checks. HTTPS PRIDE FTP retry succeeded (HTTP 200). Per-file acquisition join on all 4 SILAF RAWs (independent UTF-16 extract of 2 MB prefixes; live 64 KiB EXP1 range matched the local prefix): instrument supported 4/4 (Q Exactive HF - Orbitrap MS), contradicted 0, unverified 0; collision energy 28% NCE supported 4/4; MS1 scan range 350-1600 supported 4/4; DDA FULL MS/DD-MS supported 4/4; HCD supported 4/4; Orbitrap MS2 (Resolution 30000) supported 4/4. Paper/PRIDE SILAF Methods name Orbitrap Fusion, 30% NCE and m/z 375-1500; those disagreements are recorded as resolved acquisition conflicts and the header values are used. Sample fields: organism, larva, mitochondria, third instar, white Dahomey, DmAngel vs DmAngel-FLAG, sex not available, Lys-C, IAA, SILAC light/heavy with meta.txt swap: supported. Search modifications Oxidation (M) Variable, Acetyl (Protein N-term) Variable, and Carbamidomethyl (C) Fixed: unverified 4/4 files because no mqpar.xml, parameters.txt, summary.txt or .apar is deposited; paper only says MaxQuant v1.6.3.4 default settings. Tolerances correctly remain not available. Result tables (MOESM4 / Result_file DmAngel SILAF IP) are limma logFC summaries without search settings."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "This artifact claims only the four AgaroseBeads SILAF RAWs. Deposited names: 20191210_HF2_11_Paula_AgaroseBeads_8187_EXP1.raw, 20191210_HF2_12_...EXP2.raw, 20191210_HF2_13_...EXP3.raw, 20191213_HF2_14_...EXP4.raw. Each appears on two SDRF rows (light and heavy). All four names are in files.json and pride_files_all.json as RAW with projectAccessions PXD033394. Independent HTTP Range reads of EXP1 and EXP4 first 256 KB match scratchpad headers (SHA-256 f82c6971... and c15dcd8e...). Embedded RAW paths match those filenames, including EXP1 recovered from silaf.bin. Other project RAWs (TMT, CG13850 LF IP, mouse heart) are out of scope for this SDRF. meta.txt lists EXP4 as 20191210_HF2_11_...EXP4.raw; the deposited 20191213_HF2_14_...EXP4.raw name is the one used, which is correct."
+      "evidence": "SDRF comment[data file] values are exactly the four deposited SILAF RAWs: 20191210_HF2_11_Paula_AgaroseBeads_8187_EXP1.raw, 20191210_HF2_12_...EXP2.raw, 20191210_HF2_13_...EXP3.raw, 20191213_HF2_14_...EXP4.raw. Each file has two rows (SILAC light and heavy). No TMT, mouse, or CG13850 RAW is claimed. Embedded RAW paths match those deposited names. meta.txt lists EXP4 as 20191210_...EXP4.raw; the deposited and header name 20191213_...EXP4.raw is the one used. Sibling split scope: mouse TMT, fly mitochondria TMT, and CG13850 label-free IP runs are out of scope."
     },
     "design_consistency": {
-      "status": "fail",
-      "evidence": "Eight rows, four biological replicates per genotype, two source names per RAW. meta.txt channel map matches row-by-row: EXP1 CTRL L / FLAG H; EXP2 FLAG L / CTRL H; EXP3 CTRL L / FLAG H; EXP4 FLAG L / CTRL H. Source names are distinct per biological sample; light and heavy of one mixed IP are different samples. Factor genotype mirrors characteristics[genotype]. Paper Fig. 6a: DmANGEL-FLAG versus DmANGEL overexpressing larvae, n=4. Failure: characteristics[disease] is normal on the four CTRL rows and not applicable on the four FLAG rows, although both groups are healthy overexpression larvae and disease is not the compared variable. Sample identity otherwise holds."
+      "status": "pass",
+      "evidence": "Eight unique source names: four DmAngel (CTRL) and four DmAngel-FLAG biological replicates. Each SILAF RAW mixes one light and one heavy sample; light/heavy assignment follows meta.txt (EXP1/EXP3 CTRL light FLAG heavy; EXP2/EXP4 FLAG light CTRL heavy). characteristics[biological replicate] 1-4 matches meta.txt and Fig. 6a n=4. factor value[genotype] mirrors characteristics[genotype] on every row. Fraction identifier 1 matches meta.txt NA / unfractionated SILAF IPs. One source name per biological sample; channels of one mix keep distinct source names. Assay name is the RAW stem."
     },
     "omission_safety": {
       "status": "fail",
-      "evidence": "Unsupported additions: comment[collision energy] 30% NCE and comment[ms1 scan range] 375m/z-1500m/z copy SILAF Methods numbers that the RAW method records contradict; comment[reduction reagent] DTT is taken from a 1 mM DTT bead wash, while the SILAF protocol does not describe disulfide reduction (the fly TMT protocol does). Omitted search defaults: paper states MaxQuant v1.6.3.4 default settings with Lys0/Lys6; defaults include variable Oxidation (M) and Acetyl (Protein N-term), which are absent. Material specimen identity is kept: organism part larva, sample material mitochondria, developmental stage larval stage, strain white Dahomey. SILAC labels were not invented as formaldehyde channels."
+      "evidence": "Mitochondrial sample material is retained rather than dropped. Instrument, NCE and MS1 range follow RAW headers over paper Methods. Search tolerances were not filled from undocumented MaxQuant defaults. However comment[modification parameters] adds Oxidation, Acetyl and fixed Carbamidomethyl as specific search settings that no deposited parameter file or explicit Methods list supports; that is unsupported specificity. Optional isolation window is omitted; RAW records 1.4 m/z versus paper 1.6 Th, so leaving it out avoids writing the weaker paper value. comment[technical replicate] is omitted rather than filled with placeholder 1."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "parse_sdrf validate-sdrf -s annotations/PXD033394-fly-dmangel-silaf-ip.sdrf.tsv -t ms-proteomics -t invertebrates exit 0. PYTHONPATH=/tmp/sdrf-skills-main-wt python -m tools structure/check/score/rules exit 0 (rules --record scratchpad/PXD033394/evidence/pride.json --files scratchpad/PXD033394/evidence/files.json: no organism-part or label blocker). schema-check evidence-manifest exit 0 (conflicts: 1 resolved; unavailable: 2). manifest-coverage exit 0 (22 columns covered). manifest-scope exit 0 (no scoped claims). reconcile --record pride.json --accession PXD033394 exit 0 with MAJOR cleavage_agent_incomplete Trypsin; that hit is the mixed project protocol, not the SILAF-only Lys-C digest, so it is not treated as an SDRF error. digest frozen and rechecked: 96e4ac54a7cd5c44d17208a9cdfd6f3b53f5816022a09028cb0f23b488c8d568."
+      "evidence": "Frozen digest 625b83f8d3db6f38bc6a1e4bbc66ffa9e40ceaf7e12ecf22288e2f29c6b8a285 unchanged at report write. Commands: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD033394-fly-dmangel-silaf-ip.sdrf.tsv -t ms-proteomics -t invertebrates (exit 0); PYTHONPATH=/tmp/sdrf-skills-main-wt /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools structure (exit 0), check (exit 0, CLEAN), score (98/100), rules --record pride.json --files files.json (exit 0) and rules --offline (exit 0), reconcile --record pride.json --accession PXD033394 (exit 0; MAJOR Trypsin vs Lys-C is a whole-project protocol mix of TMT/mouse trypsin with SILAF Lys-C; SILAF Methods use Lys-C only), manifest-coverage (covers 21 columns), schema-check evidence-manifest (valid; conflicts: 3 resolved). Producer validation.txt was not used."
     }
   },
   "findings": [
     {
       "severity": "important",
-      "category": "acquisition",
-      "error_class": "weaker-source",
-      "location": "comment[collision energy] rows 1-8; files EXP1-EXP4",
-      "message": "Collision energy is 30% NCE from SILAF Methods, but every claimed RAW method records normalized HCD energy 28.",
-      "evidence": "Independent 2 MB HTTP Range reads of all four AgaroseBeads RAWs show '(N)CE / stepped (N)CE nce: 28' and '<Fragmentation_HCD ... EnergyType=\"normalized\">28</Fragmentation_HCD>'. Paper SILAF Methods say normalized collision energy 30%. Acquisition order is raw-file header > paper Methods. The 256 KB header prefixes do not contain the MS method block; the 2 MB prefixes do. Correction: write 28% NCE (or 28 NCE) on all eight rows, and record the paper/header disagreement as a conflict."
-    },
-    {
-      "severity": "important",
-      "category": "acquisition",
-      "error_class": "weaker-source",
-      "location": "comment[ms1 scan range] rows 1-8; files EXP1-EXP4",
-      "message": "MS1 scan range is 375m/z-1500m/z from Methods, but every claimed RAW Full MS method records 350 to 1600 m/z.",
-      "evidence": "The same four RAW method records show Full MS 'Scan range 350 to 1600 m/z' with resolution 120,000. Paper SILAF Methods say ranging from m/z 375 to 1500. Header wins for acquisition. Correction: 350m/z-1600m/z, with a recorded conflict."
-    },
-    {
-      "severity": "important",
       "category": "search_settings",
-      "error_class": "omission",
-      "location": "comment[modification parameters] rows 1-8",
-      "message": "The SDRF lists Carbamidomethyl (C) fixed and Label:13C(6) on K variable, and omits MaxQuant default variable modifications Oxidation (M) and Acetyl (Protein N-term).",
-      "evidence": "Paper Proteomics data analysis: 'SILAF proteomics data was mapped in MaxQuant v.1.6.3.4 at default settings with Lys0 or Lys6 as labels and LysC/P as protease'. MaxQuant 1.6.3 defaults include fixed Carbamidomethyl (C) and variable Oxidation (M) plus Acetyl (Protein N-term). No deposited mqpar.xml is present to show those defaults were turned off. Label:13C(6) UNIMOD:188 matches SILAF lysine-[13C6] / Lys6. Correction: add NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable and NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable unless a parameter file shows otherwise."
-    },
-    {
-      "severity": "important",
-      "category": "disease",
       "error_class": "unsupported-value",
-      "location": "characteristics[disease] FLAG rows 2,3,6,7",
-      "message": "FLAG overexpression samples are encoded as disease 'not applicable' while matched untagged overexpression controls are 'normal'.",
-      "evidence": "Paper and reporting summary describe healthy DmANGEL and DmANGEL-FLAG overexpression larvae used for IP; the compared factor is genotype, not disease. sample-metadata guidance uses 'normal' (PATO:0000461) for healthy samples. No source says FLAG disease is not applicable. Correction: use normal on all eight rows, or document a checked reason for the split."
-    },
-    {
-      "severity": "important",
-      "category": "sample_preparation",
-      "error_class": "source-misread",
-      "location": "comment[reduction reagent] rows 1-8",
-      "message": "DTT is recorded as the reduction reagent, but the SILAF IP protocol only mentions 1 mM DTT in a bead wash and never a disulfide-reduction step.",
-      "evidence": "Paper Sample preparation for SILAF-IPs: beads washed in 1 M urea, 50 mM Tris-HCl pH 7.5, 1 mM DTT; peptides later alkylated with iodoacetamide. The same paper's fly TMT mitochondria protocol separately says proteins were reduced with DTT and alkylated with IAA. PRIDE sampleProcessingProtocol copies both methods. Correction: set reduction reagent to not available or not applicable unless a SILAF-specific reduction step is found; keep IAA alkylation."
+      "location": "comment[modification parameters] rows 1-8 (Carbamidomethyl C Fixed; Oxidation M Variable; Acetyl Protein N-term Variable)",
+      "message": "Fixed Carbamidomethyl and variable Oxidation and Acetyl are written as MaxQuant search settings, but the deposit has no parameter file and the paper only says default settings. Software defaults cannot establish fixed or variable modification roles. Precursor and fragment tolerances were correctly left not available for the same reason. Correction: set these three modification columns to not available unless a deposited MaxQuant parameter export is found; keep Label:13C(6) only if it remains tied to the paper's Lys6 search label.",
+      "evidence": "PRIDE other_files are Result_file.zip and meta.txt only. Result_file.xlsx and MOESM4 sheet DmAngel SILAF IP are UNIPROT/logFC tables. Paper Proteomics data analysis: SILAF mapped in MaxQuant v1.6.3.4 at default settings with Lys0 or Lys6 as labels and LysC/P as protease. Review contract: deposited configuration decides search modifications; defaults cannot establish them. Manifest limitation admits Oxidation and Acetyl were added from default-settings wording."
     },
     {
       "severity": "minor",
       "category": "developmental_stage",
-      "error_class": "term-granularity",
-      "location": "characteristics[developmental stage] rows 1-8",
-      "message": "'larval stage' is valid but coarser than the paper's third-instar / 4-dael larvae.",
-      "evidence": "Methods: mitochondria isolated from third-instar larvae; IP figure legend: 4 dael larvae. Reporting summary: experiments on third instar larvae or one-day flies as indicated. EFO larval stage is acceptable; a more specific third-instar term would match the evidence if the template ontology allows it."
+      "error_class": "record",
+      "location": "characteristics[developmental stage] rows 1-8; evidence manifest",
+      "message": "The SDRF value third instar larva stage is compatible with larval mitochondria isolation and the reporting summary, but the paper gives two SILAF/IP ages that are not recorded as a conflict: Fig. 6a says 4 dael larvae, while Immunoprecipitation methods say mitochondria were purified after 7 days. Correction: record the paper-internal disagreement; keep third instar unless a per-sample age table settles 4 dael versus 7 days.",
+      "evidence": "PMC9525292 Fig. 6a: 4 dael larvae from DmANGEL-FLAG versus DmANGEL overexpressing larvae (n=4). Methods Immunoprecipitation: After 7 days, mitochondria were purified from larvae. Isolation of mitochondria: Third-instar larvae. Reporting summary MOESM6: experiments on third instar larvae or one-day flies as indicated."
     },
     {
       "severity": "minor",
-      "category": "search_settings",
+      "category": "reduction_reagent",
       "error_class": "omission",
-      "location": "comment[precursor mass tolerance] and comment[fragment mass tolerance] rows 1-8",
-      "message": "Both tolerances are 'not available' although the paper says MaxQuant default settings, which for FTMS are typically 4.5 ppm precursor and 20 ppm fragment.",
-      "evidence": "No deposited mqpar.xml or parameters.txt exists to prove the defaults were left unchanged. 'not available' is allowed. If defaults are accepted for modifications, the same source would support the default Orbitrap tolerances."
+      "location": "comment[reduction reagent] rows 1-8",
+      "message": "SILAF-IP beads were washed in 1 mM DTT, but the column is not available. There is no dedicated disulfide-reduction incubation, so DTT as the reduction reagent is not certain; the wash mention should be weighed explicitly rather than treated as silence. Correction: either keep not available with a limitations note that 1 mM DTT appears only in the bead wash, or write DTT if that wash is accepted as the reduction step.",
+      "evidence": "Paper Methods Sample preparation for SILAF-IPs and PRIDE sampleProcessingProtocol: beads washed in 1 M urea, 50 mM Tris-HCl pH 7.5, 1 mM DTT. Fly TMT mitochondria protocol separately reduces with DTT and is a different experiment."
+    },
+    {
+      "severity": "minor",
+      "category": "column_registry",
+      "error_class": "spec-format",
+      "location": "characteristics[sample material] rows 1-8",
+      "message": "The mitochondria value is supported, but characteristics[sample material] is absent from TERMS.tsv. The registered nearby column is characteristics[material type], whose allowed values do not include mitochondria. Correction: keep the mitochondria fact in a registered column if one fits, or document sample material as a study-specific extension.",
+      "evidence": "TERMS.tsv lists material type (tissue, cell, cell line, organism part, whole organism, synthetic) and has no sample material row. Paper and meta.txt: IP enrichment of DmAngel in mitochondria isolated from larvae. OLS: mitochondria is a GO/cellular-component concept, not an organism-part anatomy term used in organism part=larva."
     }
   ]
 }
