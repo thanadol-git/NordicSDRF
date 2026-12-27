@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD029144.sdrf.tsv",
+  "artifact_sha256": "066b462ce058978a5aefeff48d5df66f9b672986d5811d45953497e6ea9ab303",
+  "verdict": "FAIL",
+  "summary": "The claimed 3 h sample map for P15951/P15953/P15955/P15957/P15959/P15961/P15963/P15965 is supported by Tables S2/S3, MaxQuant experiment order and RAW dates. Omitting deposited 8 h runs P15967/P15969/P15971/P15973 is not justified: those files are study LFQ runs whose 8 h timing is agreed, and the SW versus LW disagreement only blocks worm-size assignment, not inclusion of the runs.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh adversarial reviewer context. Producer transcripts, producer validation, BLOCKED.md, annotation report and provenance were not used as evidence. Project files were identity-checked before use. Downloads and scratch were isolated under /tmp/nordic-promote-triage/reviews/PXD029144/."
+  },
+  "evidence_manifest": "annotations/PXD029144.evidence.json",
+  "coverage": {
+    "deposited_runs": 12,
+    "annotated_runs": 8,
+    "matched_runs": 8,
+    "fraction": 0.6667,
+    "missing": [
+      "P15967.raw",
+      "P15969.raw",
+      "P15971.raw",
+      "P15973.raw"
+    ],
+    "invented": []
+  },
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived from the SDRF are ms-proteomics v2.0.0 and invertebrates v1.1.0. parse_sdrf validate-sdrf -s annotations/PXD029144.sdrf.tsv -t ms-proteomics -t invertebrates exited 0 with only the recommended missing comment[technical replicate] warning. sdrf-tools structure exited 0. Required ms-proteomics and invertebrates columns are present; 8 rows have unique source name / assay name / data file; factor value[worm size] encodes the 3 h small-versus-large comparison."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check reported CLEAN: 13/13 terms verified, 0 hallucinated, 0 label mismatches, 0 wrong ontology, 0 UNIMOD swaps. Independent OLS lookups confirmed Anoplocephala perfoliata NCBITaxon:218192, multicellular organism UBERON:0000468, normal PATO:0000461, Platyhelminthes adult EFO:0007715, Q Exactive Plus MS:1002634, Trypsin MS:1001251, HCD MS:1002481, orbitrap MS:1000484, Data-dependent acquisition PRIDE:0000627, DTT PRIDE:0000608, IAA PRIDE:0000599, Carbamidomethyl UNIMOD:4, Oxidation UNIMOD:35, Acetyl UNIMOD:1, and label free sample MS:1002038. None of these terms is obsolete."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Identity: scratchpad and independent PRIDE file lists have projectAccessions PXD029144 only (12 RAW + mqpar.xml + txt.zip). Paper XML is PMC9709427 / PXD029144 with matching title. Local s3 supplements match paper suppdata MD5s (Table_2.xlsx 29ce7faae83ad26f4866fe0b355e96f5 and siblings). BioStudies S-EPMC9709427 links PXD029144, but BioStudies Table_1-5.xlsx contents are unrelated papers and were not used. Independent RAW prefixes hash-match scratch heads. Independent mqpar/summary/parameters/proteinGroups hash-match local copies. Per claimed field, 8/8 annotated files supported, 0 contradicted, 0 unverified: organism; organism part fallback; pooled; disease normal; sampling time 3 hour; developmental stage adult; strain not available; sample material E/S protein; worm size small/large; DDA; Q Exactive Plus; Trypsin digest; label-free; fraction 1; HCD; 25 NCE; precursor 4.5 ppm; fragment 20 ppm FTMS; DTT/IAA; Carbamidomethyl/Oxidation/Acetyl; orbitrap MS2; acquisition dates 2019-12-17 except P15963/P15965 on 2019-12-18; MS1 400-1200; MS2 200-2000. 3 h map: Table S2 Intensity 1-8 = SW_3h_1-4 then LW_3h_1-4; Table S3 agrees; MaxQuant experiments 1-8 = those RAW files; all 552 Table S2 Intensity 1-12 tuples match independent proteinGroups. Table S4 keeps the same 3 h SW (LFQ 1-4) and LW (LFQ 5-8) groups while reversing replicate order; that disagreement is recorded as a resolved design conflict. Methods/PRIDE describe one 3 h transport culture per size class, while Results and tables report four 3 h biological replicates; tables and Results outrank Methods for design, and the conflict is recorded. Instrument RAW Q Exactive Plus outranks PRIDE Q Exactive; conflict recorded. Search enzyme Trypsin/P is recorded as search, SDRF keeps digest Trypsin. BioSamples retry still HTTP 500; Europe PMC supplementaryFiles retry timed out; supplements were authenticated by paper MD5 instead. GitHub repository search and Zenodo returned 0 hits; Data availability cites only PXD029144."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every claimed comment[data file] is a deposited Thermo RAW file for PXD029144: P15951.raw, P15953.raw, P15955.raw, P15957.raw, P15959.raw, P15961.raw, P15963.raw, P15965.raw. No duplicates, no invented files, no peak lists. RAW sample names TW1-TW8 and MaxQuant experiments 1-8 match those files 1:1. Coverage of claimed files is complete: 8/8 matched. The four omitted deposited RAW files are assessed under omission_safety, not as mismatched claimed files."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Claimed rows encode 4 small-worm and 4 large-worm 3 h E/S samples, each with its own source name, biological replicate 1-4 within size class, sampling time 3 hour, and matching factor value[worm size]. One RAW file per source name; fraction 1; label-free; no documented technical reinjection. Bidirectional identity holds for the claimed 3 h set: SW_3h_1-4 map to P15951/53/55/57 and LW_3h_1-4 map to P15959/61/63/65. The 3 h comparison is explicit in characteristics[worm size] plus factor value[worm size]. Paper Results report four biological replica samples at 3 h, consistent with these eight files. The 8 h design (3 SW + 1 LW after viability loss) is a separate deposited comparison that this SDRF does not encode because those runs are omitted."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The deposit contains 12 LFQ RAW files. MaxQuant maps P15967/P15969/P15971/P15973 to experiments 9-12; RAW names are TW9-TW12; acquisition dates are 2019-12-18. Tables S2, S1 and S4 and the paper agree these are 8 h samples. Same-rank tables disagree only on which 8 h run is SW versus LW (S2: Intensity 9-11 SW_8h and Intensity 12 LSW_8h_4; S4: LFQ 9/10/12 SW and LFQ 11 LW; S1 Intensity headers SLW_8h_1-4). That disagreement justifies leaving characteristics[worm size] unresolved; it does not justify dropping the runs. The omitted files remain study samples with documented time, file identity and acquisition settings. audit-existing --runs reports missing_runs for these four files (8/12 annotated). BLOCKED.md is not evidence."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Digest frozen and rechecked: 066b462ce058978a5aefeff48d5df66f9b672986d5811d45953497e6ea9ab303. parse_sdrf validate-sdrf exit 0 (warning: missing technical replicate). structure exit 0. check exit 0 CLEAN 13/13. score exit 0, 98/100. rules --record scratchpad/PXD029144/evidence/pride.json --files scratchpad/PXD029144/evidence/files.json exit 0, no finding. evidence-manifest schema-check exit 0 (10 conflicts, 0 unresolved, 3 uncertainties, 4 unavailable). manifest-coverage exit 0, 27 columns. manifest-scope exit 0, no scoped claims, text_only. reconcile --record pride.json exit 0. audit-existing --accession PXD029144 --runs files.json --organism 'Anoplocephala perfoliata' --json exit 1 because of missing_runs; coverage copied into this report. Community datasets/PXD029144 is absent (HTTP 404)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "coverage",
+      "error_class": "omission",
+      "location": "comment[data file] omitted P15967.raw, P15969.raw, P15971.raw, P15973.raw",
+      "message": "The SDRF omits four deposited 8 h LFQ runs. Source disagreement on 8 h worm size does not justify leaving those runs out of an SDRF meant for sdrf-annotated-datasets.",
+      "evidence": "PRIDE file list for PXD029144 has 12 RAW files. Independent summary.txt maps P15967/P15969/P15971/P15973 to experiments 9-12. RAW headers name TW9-TW12 and date 2019-12-18. Paper Results and Tables S1/S2/S4 treat experiments 9-12 as 8 h samples. S2/S1 versus S4 disagree on which of those runs is the single LW sample, so worm size cannot be assigned without guessing. Sampling time 8 hour, data-file identity, and the shared acquisition/search settings are supported. Correction criterion: add the four runs with characteristics[sampling time] 8 hour and leave characteristics[worm size] / factor value[worm size] as not available, or supply a source that settles SW versus LW; do not invent size labels. audit-existing coverage: deposited_runs 12, annotated_runs 8, missing P15967.raw P15969.raw P15971.raw P15973.raw."
+    }
+  ]
+}
