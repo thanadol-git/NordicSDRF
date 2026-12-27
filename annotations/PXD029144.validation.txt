@@ -1,0 +1,99 @@
+===== COMMAND: /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools reconcile annotations/PXD029144.sdrf.tsv --record scratchpad/PXD029144/evidence/pride.json --accession PXD029144 =====
+PXD029144: every annotated value agrees with the deposit record.
+EXIT:0
+
+===== COMMAND: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD029144.sdrf.tsv -t ms-proteomics -t invertebrates =====
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+EXIT:0
+
+===== COMMAND: /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools structure annotations/PXD029144.sdrf.tsv =====
+Structure OK: acquisition, template declaration and column order are consistent.
+EXIT:0
+
+===== COMMAND: parse_sdrf convert-openms -s annotations/PXD029144.sdrf.tsv -t2 =====
+PROCESSING: ../../../annotations/PXD029144.sdrf.tsv
+Factor columns: ['factor value[worm size]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[sampling time]', 'characteristics[developmental stage]', 'characteristics[strain or breed]']
+Conditions (2): dict_keys(['small', 'large'])
+Files per condition: dict_values([4, 4])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 8 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 8 times.
+SUCCESS (WARNINGS=2): ../../../annotations/PXD029144.sdrf.tsv
+EXIT:0
+
+===== COMMAND: /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools rules annotations/PXD029144.sdrf.tsv --record scratchpad/PXD029144/evidence/pride.json --files scratchpad/PXD029144/evidence/files.json =====
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+EXIT:0
+
+
+===== ROUND 2 after dropping inaccurate material type whole organism and adding sample material =====
+===== COMMAND: /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools reconcile annotations/PXD029144.sdrf.tsv --record scratchpad/PXD029144/evidence/pride.json --accession PXD029144 =====
+PXD029144: every annotated value agrees with the deposit record.
+EXIT:0
+
+===== COMMAND: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD029144.sdrf.tsv -t ms-proteomics@2.0.0 -t invertebrates@1.1.0 =====
+Traceback (most recent call last):
+  File "/tmp/sdrf-pipelines-2/bin/parse_sdrf", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 885, in main
+    cli()
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1653, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1560, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 314, in validate_sdrf
+    validator.validate_templates(
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/sdrf/schemas/validator.py", line 425, in validate_templates
+    for schema in self.registry.effective_schemas(list(schema_names)).values():
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/sdrf/schemas/registry.py", line 593, in effective_schemas
+    raise ValueError(f"Schema '{missing[0]}' not found in registry")
+ValueError: Schema 'invertebrates@1.1.0' not found in registry
+EXIT:1
+
+===== COMMAND: /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools structure annotations/PXD029144.sdrf.tsv =====
+Structure OK: acquisition, template declaration and column order are consistent.
+EXIT:0
+
+===== COMMAND: parse_sdrf convert-openms -s annotations/PXD029144.sdrf.tsv -t2 =====
+PROCESSING: ../../../annotations/PXD029144.sdrf.tsv
+Factor columns: ['factor value[worm size]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[sampling time]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sample material]']
+Conditions (2): dict_keys(['small', 'large'])
+Files per condition: dict_values([4, 4])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 8 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 8 times.
+SUCCESS (WARNINGS=2): ../../../annotations/PXD029144.sdrf.tsv
+EXIT:0
+
+===== COMMAND: /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools rules annotations/PXD029144.sdrf.tsv --record scratchpad/PXD029144/evidence/pride.json --files scratchpad/PXD029144/evidence/files.json =====
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+EXIT:0
+
+
+===== ROUND 2b: parse_sdrf rejected template@version flags; re-ran with unversioned template names =====
+===== COMMAND: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD029144.sdrf.tsv -t ms-proteomics -t invertebrates =====
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+EXIT:0
+
