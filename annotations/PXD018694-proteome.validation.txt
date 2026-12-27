@@ -1,0 +1,72 @@
+# Validation log for annotations/PXD018694-proteome.sdrf.tsv (round 3: sample-metadata template declaration removed after external review; templates ms-proteomics, vertebrates, cell-lines)
+# Round 2: external review FAIL (internal sample-metadata template declared); column removed, nothing else changed.
+# Round 1: parse_sdrf reported ERROR duplicated (source name, assay name) for the two S/L channels sharing one source; fixed by assay name = <stem>_<label>.
+
+$ timeout 1500 /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD018694-proteome.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines
+WARNING: Term: serum/LIF in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: 2i in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: Cdk8/19 inhibitor in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: BL6 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: TNGA in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: TON in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: ZS in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD018694-proteome.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD018694-proteome.sdrf.tsv
+Hallucination Report: annotations/PXD018694-proteome.sdrf.tsv
+  Terms checked:     21
+  Verified:          20
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [all rows of that cell line]: 'TNGA' in characteristics[cell line]
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools score annotations/PXD018694-proteome.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD018694-proteome.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD018694/evidence/pride.json --accession PXD018694
+PXD018694: 2 value(s) disagree with the deposit record:
+
+  MAJOR    organism_part_from_cultured_material (characteristics[organism part]): cultured, engineered or purified material has an anatomical identity but no anatomical source  [embryonic stem cell]
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Q Exactive HF-X', the annotation says 'maXis impact'  [Q Exactive HF-X]
+exit code: 0
+
+$ cd /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD018694/openms2_proteome && /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261226_1231/annotations/PXD018694-proteome.sdrf.tsv -t2
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 93, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Label iTRAQ113 is not recognized
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD018694-proteome.evidence.json
+annotations/PXD018694-proteome.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD018694-proteome.sdrf.tsv annotations/PXD018694-proteome.evidence.json
+Manifest covers every column with a value (32 column(s)).
+exit code: 0
+
+NOTE: sdrf-tools check flags 'TNGA' (author cell-line name, no Cellosaurus entry) from its offline map: known tool false positive.
+NOTE: reconcile findings are explained in PXD018694.report.md (instrument and Lys-C belong to the other sibling arm; PRIDE puts the ES cell type in organismParts).
+NOTE: convert-openms fails on bare 'iTRAQ113' labels (case-sensitive 'ITRAQ' test in sdrf_pipelines openms converter); bare form prescribed by format-rules.md. Tool defect, as PXD010817.
+NOTE: validate-sdrf WARNINGs are ontology look-ups of author cell-line names, free-text treatment labels, C57BL/6 vs NCBITaxon, cell line 'pooled' (no reserved word allowed), and the SN= pooled-sample value (passes the template's own pattern validator).

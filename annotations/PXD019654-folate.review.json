@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD019654-folate.sdrf.tsv",
+  "artifact_sha256": "28f115b589290aec13b1b6b0ac927db3cae8370d43a61dda3e4ad4ae31146d17",
+  "verdict": "PASS",
+  "summary": "Independent round-2 review found no blocking or important issues. Light rows match the deposited SAM.Folate Light search; methionine-heavy rows carry UNIMOD:862 Fixed plus 329/330/1414 Variable and serine-heavy rows UNIMOD:510 Variable, consistent with the PRIDE data-processing text (Met+4 / Ser+7 set as fixed; heavy methyl masses). Inexpressible serine-derived shifts are documented as limitations.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh-context reviewer subagent (round 2); no producer transcript; prior reviews and producer report not read; evidence re-fetched into private scratch review2-PXD019654 (PRIDE v3 project + files/all with projectAccessions==PXD019654, meta.txt, MS-parameters.txt, all deposited MaxQuant zips, RAW header range reads)"
+  },
+  "evidence_manifest": "annotations/PXD019654-folate.evidence.json",
+  "confidence": 0.8,
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "46 columns, 45 rows; ms-proteomics v1.1.0 + invertebrates v1.1.0; unfractionated runs use fraction 1 without fractionation column; source name+assay name+label unique."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "MS:1002523, MS:1001251, MS:1000422, PRIDE:0000627, MS:1000484; UNIMOD 4/35/1/34/36/37/862/329/330/1414/510 verified in Unimod XML and OLS4 with exact labels and valid sites. OLS4 unimod and PSI-MOD searches found no term for Ser 13C3,15N,2H3 (+7.0259), 13CHD2 methyl (+17.0316) or 13C3D6 trimethyl (+51.0947)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "meta.txt Study 'Folate as methyldonor' 24 files: Labelling Met-0+Met-4 (Met1/Met2), Ser-0+Ser-7 (Ser1/Ser2), N/A (Back); Mitochondria -> mitochondrion; Trypsin; enrichments match; Replicate 1/2; MS_parameters O/M/N all NCE 27, 350-1500 m/z. SAM.Folate/Light summary.txt: Fixed Carbamidomethyl, Variable Oxidation/Acetyl/Dimethyl/Methyl/Trimethyl, multiplicity 1, all 24 files; Serine-7_enrichment summary: Labels1 7Ser on Ser Total runs. Heavy-methyl masses from PRIDE dataProcessingProtocol: Met-4 -> +18.03748/+36.07567/+54.11351 (329/330/1414); Ser-3 dimethyl +34.06312 (510). RAW header reads of Ser2_PKM and Back_Total: Q Exactive HF."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "24 unique files = meta.txt SAM.Folate rows, all in PRIDE RAW list, no overlap with methylome/qc; mixed runs have light+heavy rows, Back runs light only."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "42 source names; biological replicate 1/2 per meta Replicate; technical replicate 2 only for _02 re-injections (method M: Back_MMR_02, Met1_ADR_02); treatment factor separates FLYAA / Met-heavy / Ser-heavy / Back."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Back diet, reduction/alkylation and precursor tolerance written not available rather than inferred; Ser+7 label and serine-derived mono/trimethyl omitted only because no Unimod/PSI-MOD term exists, stated in manifest limitations; heavy-channel modifications disclosed as sourced from PRIDE text with no deposited search."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t invertebrates: exit 0, warnings only (free-text treatment/enrichment not in ncit/efo/pride). sdrf-tools structure: OK exit 0. sdrf-tools score: 100 on all axes. sdrf-tools check: exit 1 listing the heavy UNIMOD terms as 'Hallucinated'; refuted: tools.ols_client.OLSClient.resolve_accession returns None for every UNIMOD accession tested, including UNIMOD:4, so the flag is a tool resolution failure; direct OLS4 lookups confirm UNIMOD:862 Label:13C(1)2H(3), 329 Methyl:2H(3)13C(1), 330 Dimethyl:2H(6)13C(2), 1414 Trimethyl:13C(3)2H(9), 510 Dimethyl:2H(4)13C(2), none obsolete. run_nordic_batch.py --no-branch: exit 0; only finding for this SDRF is review_missing."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "sdrf-tools check (tools/ols_client.py resolve_accession)",
+      "message": "check reports valid UNIMOD heavy-label terms as hallucinated because OLSClient.resolve_accession returns None for all UNIMOD accessions.",
+      "evidence": "resolve_accession('UNIMOD:4') -> None; OLS4 /ontologies/unimod/terms?obo_id=UNIMOD:862 resolves label Label:13C(1)2H(3). Fix the tool, not the SDRF."
+    },
+    {
+      "severity": "minor",
+      "category": "modification",
+      "location": "comment[modification parameters], Ser1/Ser2 heavy rows",
+      "message": "Ser+7 fixed label and serine-derived heavy mono/trimethyl searched per PRIDE text are not encoded.",
+      "evidence": "No Unimod/PSI-MOD accession exists (OLS4 searches); documented limitation. Optionally add if a term is later registered."
+    },
+    {
+      "severity": "minor",
+      "category": "label",
+      "location": "comment[label], F_Back_* rows",
+      "message": "Unlabelled background runs (meta Labelling N/A) are written SILAC light; label free sample would also be defensible.",
+      "evidence": "meta.txt Labelling N/A for 200115_QE1_IA_FS_Back_*; acceptable as the unlabelled SILAC channel."
+    },
+    {
+      "severity": "minor",
+      "category": "sample-prep",
+      "location": "comment[reduction reagent]/comment[alkylation reagent], all rows",
+      "message": "Written not available while methylome sibling uses DTT/ClAA; conservative and acceptable given Carbamidomethyl Fixed in search.",
+      "evidence": "Folate prep not separately described in PRIDE text."
+    }
+  ]
+}

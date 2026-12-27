@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD016811-labelfree.sdrf.tsv",
+  "artifact_sha256": "2d59b828490567dbe078226fdd89e7a53b1be469da1e32cd404f871201c614ae",
+  "verdict": "PASS",
+  "summary": "Independent second-round review: the 6-row label-free SDRF (3 S. coelicolor strains x 2 replicates, one deposited MGF each) is valid against ms-proteomics 1.1.0, its controlled terms resolve, and the acquisition values now match the deposited spectra (paired ion-trap CID / Orbitrap HCD MS2, unlabelled). Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent without producer transcript; producer report and prior review not used; sources re-fetched into scratchpad/review2-PXD016811"
+  },
+  "evidence_manifest": "annotations/PXD016811-labelfree.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics exit 0; sdrf-tools structure OK. Only ms-proteomics applies (no bacterial organism template in templates.yaml; metaproteomics not applicable to a pure culture). sdrf version v2.0.0 with NT=ms-proteomics;VV=v1.1.0 matches the bundled spec (ms-proteomics only at 1.1.0) and campaign convention. Repeated comment[dissociation method]/comment[ms2 mass analyzer] columns accepted by validator; no duplicate rows."},
+    "ontology_integrity": {"status": "pass", "evidence": "OLS4: NCBITaxon:100226 Streptomyces coelicolor A3(2), BTO:0001436 mycelium, MS:1000449 LTQ Orbitrap, MS:1000133 CID, MS:1000422 beam-type CID, MS:1000264 ion trap, MS:1000484 orbitrap, MS:1001251 Trypsin; none obsolete. sdrf-tools check: 9/9 verified, CLEAN."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE v3 project: instrument LTQ Orbitrap MS:1000449, organism S. coelicolor, protocol (R2YE solid medium, mycelium harvest, FASP/trypsin). Paper (PMC7025569 BioC) describes only the TMT/Q Exactive run and the three strains (M145, deletion scr5239::KanR, overexpression scr5239p::SF14p). Own MGF analysis (WT1 head + mid-file range, plus1 head): every precursor fragmented twice, one spectrum with ion-trap low-mass cutoff and no y1 ions, the other starting ~m/z 100 with K/R y1 ions within 1 mDa (Orbitrap HCD) -> CID/ion trap + HCD/orbitrap supported; TMT126 reporter 0/288 mid-run spectra -> label free supported despite PRIDE TMT project label. Q Exactive values correctly not used. Collision energy / MS1 range not recoverable -> not available is correct."},
+    "file_mapping": {"status": "pass", "evidence": "PRIDE files/all (projectAccessions = PXD016811): 6 MGF ElenaO_20131025_Bacteria_{WT1,WT2,delta1,delta2,plus1,plus2}_1ul_4h.mgf map 1:1 to the 6 rows; 2 TMT RAW belong to the blocked sibling; xlsx is a PD export. No missing, duplicate or unmatched files."},
+    "design_consistency": {"status": "pass", "evidence": "3 genotypes x 2 samples; genotype encoded in characteristics[genotype] and matching factor value[genotype]; 6 distinct source names, biological replicate 1/2 per genotype, technical replicate 1, fraction 1, one run per sample."},
+    "omission_safety": {"status": "pass", "evidence": "No values borrowed from the TMT/Q Exactive paragraph; tolerances, modifications, reduction/alkylation, collision energy and MS1 range left 'not available' because the label-free runs are undocumented. Strain identity and growth material retained. Instrument model is PRIDE's declaration (noted below as minor)."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf exit 0; sdrf-tools structure exit 0; check CLEAN; score 100/100. scripts/run_nordic_batch.py nordic5_20261226_1231 --no-branch: only finding for PXD016811-labelfree is the missing review receipt. reconcile 'labelled_annotated_as_label_free' blocker rebutted by spectral evidence (no TMT reporters)."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "instrument specificity", "location": "comment[instrument] rows 1-6", "message": "MS:1000449 LTQ Orbitrap is PRIDE's project-level declaration; the exact model of the 2013 label-free runs cannot be confirmed (the 2014 TMT RAW header from this project reads Orbitrap Velos Pro).", "evidence": "R1.raw header: 'Orbitrap Velos Pro MS'; label-free .raw not deposited. Keep unless better evidence appears."},
+    {"severity": "minor", "category": "spec coverage", "location": "characteristics[genotype]", "message": "Genotype column is licensed by single-cell/invertebrates/clinical-metadata, not ms-proteomics; acceptable as an extra column for a bacterial strain comparison.", "evidence": "TERMS.tsv usage for genotype."},
+    {"severity": "minor", "category": "provenance", "location": "characteristics[biological replicate] rows 1-6", "message": "Whether WT1/WT2 etc. are independent cultures is not stated; replicate numbering is inferred from file names.", "evidence": "Paper and PRIDE describe only the TMT experiment."}
+  ]
+}

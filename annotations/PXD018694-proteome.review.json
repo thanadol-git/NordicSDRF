@@ -1,0 +1,66 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD018694-proteome.sdrf.tsv",
+ "artifact_sha256": "62989e3bcdcab98e37f2d9fe68e64bb09bcff00605929105694cd1453fe4e815",
+ "verdict": "PASS",
+ "summary": "Independent round-2 review of the iTRAQ8plex time-course proteome SDRF (163 Bruker runs, 1304 rows) found no blocker or important issue; only minor findings.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh-context reviewer subagent (round 2); no producer transcript; producer report not read; all sources re-fetched into review2-PXD018694 scratch (PRIDE v3 project + files/all asserted PXD018694, Europe PMC PMC7994667 full text + supplementary bundle, Thermo RAW headers via sdrf-tools raw-header, RAR4 member headers listed by HTTP range); producer-extracted MaxQuant txt files used only after their CRC32 and size matched the RAR headers this reviewer fetched"
+ },
+ "evidence_manifest": "annotations/PXD018694-proteome.evidence.json",
+ "confidence": 0.85,
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "Templates declared: ms-proteomics, vertebrates, cell-lines v1.1.0 only (sample-metadata no longer declared). Required columns present, column order passes structure check, (source name, assay name) unique, (data file, label) unique, fraction identifier integer 1-20, labels in spec form iTRAQ113..iTRAQ121."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "OLS: MS:1003462 maXis impact, MS:1001309 Lys-C, MS:1001251 Trypsin, MS:1000422 beam-type CID, MS:1000084 time-of-flight all current, labels match; CL:0002322 embryonic stem cell, UBERON:0000358 blastocyst resolve; UNIMOD:730 iTRAQ8plex, UNIMOD:4, UNIMOD:35, UNIMOD:1 correct; PRIDE:0000627, PRIDE:0000564, PRIDE:0000609 TCEP, PRIDE:0000599 IAA used with matching labels."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "SI Supplementary Fig. 1a (rendered p.10): 113/114 SL, 115-121 = 1,2,4,7,10,14 days, identical for +Cdk8/19i and +2i sets -> matches every set. Paper Methods: 4 lines TNGA/TON/ZS/BL6 each a biological replicate; BL6 from E3.5 C57BL6 blastocysts; control 220 ug (two SL channels of one lysate); DMEM S/L; -80 C storage; Lys-C then trypsin. SI: TCEP/iodoacetamide, hpHRP concatenated to 20 fractions, collision-cell CID on Q-q-TOF. CRC-verified MaxQuant parameters.txt (crc b2c30e25): Carbamidomethyl fixed, MS/MS tol (TOF) 0.075 Da (overrides paper's 40 ppm); precursor 7 ppm from SI/PRIDE protocol."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "163 distinct .d.rar files, all in PRIDE files/all (231 RAW total; the 68 Thermo .raw are in the phospho sibling; only the two MxQ rar search outputs are unannotated). CRC-verified summary.txt (crc 8136f59d): every SDRF file maps to the same MaxQuant Experiment as its comment[sample preparation batch] (after removing MaxQuant's inserted commas); set sizes 20/22/20/20/20/21/20/20 match; 5mESCs_A/B runs in the search are not deposited here."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "8 sets = 2 treatments x 4 lines; 56 source names = 8 x (6 time points + 1 shared SL pair); each source has one characteristics tuple; factor values equal characteristics; each set has fractions 1-20; F19R/F20R (2iTNGA) and F19R (8iTNGA) re-injections searched alongside originals -> technical replicate 2; lone R runs keep technical replicate 1. Biological replicate 1-4 = TNGA/TON/ZS/BL6 consistently."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "Strain, organism part only on BL6 rows where the paper states them; TNGA/TON/ZS background, sex, passage, Cellosaurus left not available (no source). Separate SL sources per set is the conservative choice (paper does not say the two sets share a control culture). No value asserts more than the cited sources."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates -t cell-lines exit 0 (warnings only: free-text treatments, author cell-line names, C57BL/6 vs NCBITaxon); sdrf-tools structure exit 0; sdrf-tools score 100/100; sdrf-tools check exit 1 solely for label-only 'TNGA' in characteristics[cell line] (author line name, no CLO/BTO/EFO/Cellosaurus entry; Cellosaurus API search returned 0 hits; adjudicated tool false positive, no accession claimed); scripts/run_nordic_batch.py nordic5_20261226_1231 --no-branch exit 0, only PXD018694 finding = review_missing. parse_sdrf convert-openms fails on 'iTRAQ113' because sdrf_pipelines tests the case-sensitive string 'ITRAQ' (converters/openms/openms.py:290); spec template examples use 'iTRAQ114', so this is a converter defect, not an SDRF error."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "omission",
+   "location": "characteristics[developmental stage], rows with cell line BL6",
+   "message": "Paper states BL6 was derived from E3.5 blastocysts; developmental stage is not available on all rows.",
+   "evidence": "Methods 'Mouse cells and culture conditions'. Optional fix: set BL6 rows to an embryonic day 3.5 term (e.g. EFO/UBERON E3.5 stage) to match the organism part already taken from the same sentence."
+  },
+  {
+   "severity": "minor",
+   "category": "tooling",
+   "location": "comment[label]",
+   "message": "sdrf_pipelines convert-openms rejects bare iTRAQ labels (case-sensitive 'ITRAQ' test).",
+   "evidence": "Spec form iTRAQ113 is correct; report upstream rather than change the SDRF."
+  },
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "comment[precursor mass tolerance]",
+   "message": "7 ppm comes from SI/PRIDE text; the proteome mqpar.xml is not in the deposit, so it cannot be confirmed from search output.",
+   "evidence": "MxQ_Results_PROTEOME.rar member listing has no mqpar.xml; parameters.txt has no precursor tolerance."
+  }
+ ]
+}

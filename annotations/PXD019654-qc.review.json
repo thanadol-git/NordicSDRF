@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD019654-qc.sdrf.tsv",
+  "artifact_sha256": "1f0261c0468091798b99d9c1ca0ae47736bcc9bdc2103316b050b568a6942ab7",
+  "verdict": "PASS",
+  "summary": "QC SDRF (28 Lumos FAIMS runs, heavy-only Met-4 incorporation check) matches meta.txt, MS-parameters.txt method H and the deposited methylSILAF_QC MaxQuant search; no blocker or important finding.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh-context reviewer subagent; producer transcript and PXD019654.report.md not read; PRIDE files/all, meta.txt, MS-parameters.txt, all six MaxQuant zips, Europe PMC full text and RAW header range reads re-fetched independently into review-PXD019654 scratch"
+  },
+  "evidence_manifest": "annotations/PXD019654-qc.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Templates ms-proteomics v1.1.0 + invertebrates v1.1.0 (independently derived: MS proteomics of Drosophila). parse_sdrf validate-sdrf exit 0, structure OK; 28 rows, 42 columns, no duplicate (assay, label) pairs."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "All unique accessions resolved in OLS4, none obsolete: UNIMOD:4/35/1/34/36/37/862/329/330/1414 (labels match exactly, incl. Label:13C(1)2H(3), Methyl:2H(3)13C(1), Dimethyl:2H(6)13C(2), Trimethyl:13C(3)2H(9)); MS:1002732 Orbitrap Fusion Lumos, MS:1002523 Q Exactive HF, MS:1001251 Trypsin, MS:1001306 Chymotrypsin, MS:1001303 Arg-C, MS:1001309 Lys-C, MS:1000422, MS:1000484; PRIDE:0000627, PRIDE:0000564, PRIDE:0000608, PRIDE:0000600; larval stage FBdv:00005336/UBERON:0000069, pupal stage FBdv:00005349, adult EFO:0001272, whole body BTO:0001489, mitochondrion GO:0005739. The online 'sdrf-tools check' flags the labelled UNIMOD names as 'hallucinated'; that is a checker false positive (OLS obo_id lookup returns the identical labels)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "meta.txt: 28 files Study 'methyl-SILAF QC', Labelling Met4, stages Fly female/male, larvae 2/4/6/7 dae, pupae, Replicate 1/2, method H, FAIMS neg 50V/70V. MS-parameters H = Orbitrap Fusion Lumos, NCE 27, 350-1500. methylSILAF_QC summary.txt: Trypsin/P, Fixed Carbamidomethyl (C), Variable Oxidation (M);Acetyl (Protein N-term), Multiplicity 2, Labels1 Met-4; Experiments Rep1_F..Rep2_L7 pair FS_50/FS_70 of each sample and match the SDRF source/biorep per file. parameters.txt MS/MS tol FTMS 20 ppm. RAW range reads of 191028_LU1_..._203_FS_50 and _215_FS_70 show only 'Maxquant-User' (no model string), so instrument rests on MS-parameters.txt method H, which is the authors' own per-method statement and agrees with PRIDE instrument list."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "28 comment[data file] values all present in PRIDE v3 files/all (projectAccessions == [PXD019654]); union with methylome (194) and folate (24) = 246 distinct RAW, no duplicates, no PRIDE RAW uncovered."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "14 sources = 7 stages x 2 replicates (meta Replicate, MaxQuant Rep1/Rep2); each source has two FAIMS CV runs (techrep 1 = -50 V, 2 = -70 V); one SILAC heavy row per file, consistent with all-heavy animals in an incorporation check (light channel is residual unlabelled protein, not a separate sample). Factors developmental stage / sampling time / sex encoded in matching characteristics."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every value traced to meta.txt, MS-parameters.txt, MaxQuant summary/parameters or paper/PRIDE protocol; strain, reduction/alkylation, adult/pupal age and precursor tolerance correctly 'not available' (not stated in sources). No sample identity discarded."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t invertebrates exit 0 (warnings only: free-text treatment/enrichment terms); sdrf-tools structure OK exit 0; sdrf-tools score 100/100; run_nordic_batch.py nordic5_20261226_1231 --no-branch exit 0, only finding for this SDRF is review_missing. sdrf-tools check online reported one false-positive 'hallucinated' term (UNIMOD:862, verified in OLS); producer's offline check CLEAN."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[technical replicate] rows 1-28",
+      "message": "FAIMS CV -50 V / -70 V runs are encoded as technical replicate 1/2; they are complementary gas-phase selections rather than true replicate injections, and the CV is recoverable only from the file name.",
+      "evidence": "meta.txt LC_gradients_per_fraction '1 + FAIMS (neg. 50V, neg. 70V)'; MS-parameters H FAIMS channels; TERMS.tsv defines no FAIMS compensation voltage column, so no defined column exists to record it. Acceptable; optionally state the techrep->CV map in the manifest (already done) or use fraction identifier 1/2."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "comment[modification parameters] (UNIMOD:862/329/330/1414)",
+      "message": "Online sdrf-tools check reports Label:13C(1)2H(3) (and heavy methyl names) as hallucinated; this is a checker false positive.",
+      "evidence": "OLS4 /ontologies/unimod/terms?obo_id=UNIMOD:862 returns label 'Label:13C(1)2H(3)', not obsolete; local sdrf-pipelines unimod.xml record 862 mono 4.022185."
+    }
+  ]
+}
