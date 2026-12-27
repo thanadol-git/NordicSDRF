@@ -1,0 +1,69 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD020548-library.sdrf.tsv",
+ "artifact_sha256": "c33395b67dc55b13bb16383ac45c75714ecd45b5794aab6ffe92dba90bddd9bd",
+ "verdict": "PASS",
+ "summary": "80-run DDA spectral-library SDRF (one 129-tumor pool, HiRIEF and high-pH aliquots) independently verified against PRIDE protocol, files/all and RAW headers; only minor findings.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh-context reviewer subagent; no producer transcript or report.md read; all sources re-fetched into private scratchpad review-PXD020548/ (PRIDE v3 project+files/all with projectAccessions=PXD020548, Europe PMC fullTextXML PMC7612062 title-checked, Supplementary_Tables.xlsx and Source Data from PMC open-data bucket PMC7612062.1, RAW headers by HTTP range)"
+ },
+ "evidence_manifest": "annotations/PXD020548-library.evidence.json",
+ "confidence": 0.85,
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "Templates ms-proteomics 1.1.0 + human 1.1.0 (DDA, so no dia-acquisition); required columns present; biological replicate 'pooled' allowed by sample-metadata pattern; parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0 'Everything seems to be fine'; structure OK."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "OLS4: PRIDE:0000566 High-resolution isoelectric focusing (HiRIEF), PRIDE:0000564 High-pH reversed-phase chromatography (hpHRP), PRIDE:0000627 Data-dependent acquisition, MONDO:0005233 non-small cell lung carcinoma; sdrf-tools check 14/14 verified, CLEAN."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "PRIDE sampleProcessingProtocol: pool of peptides from 129 tumor samples, 2 mg split into two aliquots, one HiRIEF (IPG pH 3-10, 72 wells consolidated to 40) and one high-pH RP (96 consolidated to 40), 80 fractions run DDA on Q Exactive HF, HCD 25% NCE. RAW headers (IPG3-10_fr01, HipH_fr40): 'Q Exactive HF - Orbitrap MS', FULL MS / DD-MS2 (TOPN), Full MS 400-1200 m/z, dd-MS2 scan range 200-2000 m/z, 30,000 resolution, nce: 25. Label-free per paper; PRIDE TMT fields come from companion PXD020191. Modifications = Pulsar defaults per 'All parameters were set as default' (acceptable, disclosed)."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "40 MPNGMLOYP_20191028_LC-LIBRARY_IPG3-10_frNN + 40 MPNGMLOYP_20191104_LC-LIBRARY_HipH_frNN, all in files/all, unique, none shared with latestage or discovery siblings. Fraction identifiers equal the frNN number in each file name (IPG: 1-19,27-31,36-42,50-53,64-66,71-72; HipH: 1-40); (technical replicate, fraction) pairs are unique."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "Single pooled source name NSCLC_tumor_pool_129 with pooled sample = pooled and biological replicate = pooled; the two fractionated aliquots are technical replicates 1 (HiRIEF) and 2 (hpHRP), matching the fractionation method column. No compared groups, so no factor is required."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "Pool members are not listed anywhere, so no SN= expansion is invented; demographics not available; reduction/alkylation reagents not named in PRIDE/paper and left not available; tolerances not stated and left not available."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf exit 0; sdrf-tools structure/check/score exit 0; scripts/run_nordic_batch.py nordic5_20261226_1231 --no-branch exit 0; check CLEAN 14/14; score 92/100 (missing optional cell type/developmental stage, no factor). Batch audit lists for this file only no_factors (minor) and review_missing (major, cleared by this review)."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "source-evidence",
+   "location": "characteristics[disease] all rows",
+   "message": "Which tumors went into the 129-sample pool is not stated; the discovery cohort includes 2 SCLC reference samples, so the pool may not be purely NSCLC.",
+   "evidence": "PRIDE protocol ('129 different tumor samples'); paper Results 1 (141 NSCLC + 2 SCLC).",
+   "correction": "Acceptable as the study/PRIDE disease; optionally note the uncertainty in the manifest or use lung carcinoma."
+  },
+  {
+   "severity": "minor",
+   "category": "completeness",
+   "location": "file",
+   "message": "No factor value column; recommended characteristics[cell type] and [developmental stage] absent (sdrf-tools score).",
+   "evidence": "Single pooled reference sample; batch audit no_factors is minor.",
+   "correction": "Optional: add the two recommended columns as not available."
+  },
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "evidence.json",
+   "message": "RAW TopN is 20 while PRIDE text says top 10; already recorded as a limitation, no column affected.",
+   "evidence": "IPG3-10_fr01 header 'TopN 20'.",
+   "correction": "None needed."
+  }
+ ]
+}

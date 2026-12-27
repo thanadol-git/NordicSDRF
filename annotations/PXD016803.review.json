@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD016803.sdrf.tsv",
+  "artifact_sha256": "456b73c1fd578a142d0bd62795b7ee6bdc3c39f1592e10ed5062eb8a21ab8ce1",
+  "verdict": "PASS",
+  "summary": "Independent review of TMT sets 1-2 (22 RAW, 132 rows) found no blocking or important issues. Table 1 channel map, P1=soluble/P2=microsomal assignment, instrument, NCE, tolerances and modifications were re-verified against PRIDE, the paper, the deposited .msf files and RAW headers.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent without producer transcript or report.md; all sources re-fetched into a private review scratchpad"
+  },
+  "evidence_manifest": "annotations/PXD016803.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines: only 6 free-text treatment warnings, no errors; sdrf-tools structure OK. Templates ms-proteomics/human/cell-lines v1.1.0 = latest in templates.yaml. 50 columns; every name is a TERMS.tsv term except characteristics/factor value[cellular component] (minor finding, the same extension accepted in earlier reviews); 132 unique rows = 22 files x 6 channels."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check CLEAN (18/18 verified). Cellosaurus API CVCL_0023 A-549: human, male, 58Y, lung (UBERON:0002048), lung adenocarcinoma. GO subcellular-fraction classes are obsolete (GO:0005625 soluble fraction, GO:0005792 microsome, both checked in OLS4), so free-text cellular component values are justified. UNIMOD 737/4/35/7/1 match the msf UnimodAccession attributes."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Paper (PMC7082395, title verified) Table 1: 126 Scramble, 127 dCUGBP1, 128 control mimic, 129 miR-574-5p oe, 130 control LNA, 131 dmiR-574-5p, the same layout for Soluble and Microsomal; matches the SDRF exactly. Methods: 5 ng/ml IL-1beta for 24 h after each transfection, DMEM, DTT/IAA, trypsin, hpH RP fractions concatenated into 12, HCD at 31% NCE, scan range 400-1200. RAW headers (P1 Fr01/Fr12, P2 Fr01/Fr12): Q Exactive, NCE 31, 400-1200 m/z, so the PRIDE value 'Q Exactive HF' is correctly overridden. Isabel_TMT_pool1/2.msf Workflows XML: precursor 10 ppm, fragment 0.03 Da, static Carbamidomethyl C, TMT6plex K and peptide N-term, dynamic Oxidation M, Deamidated N,Q, protein N-term modification set; TMT quan method. P1 vs P2 fraction (my own PeptidesProteins counts): pool1 GAPDH 614, ENO1 697, PKM 687, PGK1 398 vs CANX 21, VDAC1 14, RPN1 13, SEC61A1 2; pool2 CANX 96, VDAC1 96, RPN1 72, CKAP4 74, ATP5F1A 142, HSPA5 166 vs GAPDH 91, ENO1 78. P1 = soluble and P2 = microsomal is supported. Supplementary Table S2 (3975 proteins) contains CELF1 Q92879-5 (6 PSMs, 127/126 = 0.32, consistent with knockdown in channel 127) and calnexin with 52 PSMs. Table S1 (2453 proteins) has no CELF1, consistent with the paper's statement that CUGBP1 is mainly microsomal."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE v3 files/all (51 entries, projectAccessions = PXD016803): 46 RAW files. This SDRF holds 22 (P1 Fr01-12, P2 Fr01-03, 05-09, 11, 12) and the sets34 sibling holds 24 (P3/P4 Fr01-12). No overlap, and the union is all 46. msf WorkflowInputFiles list P2 Fr01-12, so Fr04/Fr10 were searched but not deposited; they are correctly left out. Fraction identifier equals FrNN."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "12 source names = 6 conditions x 2 subcellular fractions, each in 1 TMT channel per set; the label/treatment map is identical in both sets. Factors: cellular component + treatment, matching the paper's per-fraction comparisons (127/126, 129/128, 131/130). Table 1 shows one culture per condition and no replicates, so biological replicate 1 is correct. Technical replicate 1: one injection per fraction. Sample preparation batch is TMT set 1/2."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every value traces to the paper, PRIDE, RAW headers, msf or Cellosaurus. Age/sex are Cellosaurus donor values. Cell type, ancestry and individual are 'not available', not invented. The fraction assignment is inferred but independently corroborated by marker counts. The undocumented sets 3-4 are kept out of this file and not guessed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run by reviewer: parse_sdrf validate-sdrf (3 templates) passed with warnings only; sdrf-tools structure exit 0; check CLEAN exit 0; score 99/100 exit 0. scripts/run_nordic_batch.py nordic5_20261226_1231 --no-branch exit 0: for PXD016803.sdrf.tsv only review_missing (major, the receipt) and biolrep_all_ones (info)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "spec-extension",
+      "location": "characteristics[cellular component], factor value[cellular component]",
+      "message": "Column is not a TERMS.tsv term; accepted as a justified extension because no TERMS term encodes subcellular fraction and the GO fraction classes are obsolete.",
+      "evidence": "TERMS.tsv has no cellular component/subcellular term. OLS4: GO:0005625 and GO:0005792 are obsolete. The paper names the 'soluble' and 'microsomal' fractions."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[treatment], factor value[treatment]",
+      "message": "Treatment values are free text (6 validator warnings). Acceptable for named siRNA/mimic/LNA reagents combined with IL-1beta.",
+      "evidence": "parse_sdrf: values not found in ncit;efo."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file",
+      "message": "The recommended characteristics[developmental stage] column is absent; it could be added as 'adult' or 'not applicable' for a cell line.",
+      "evidence": "sdrf-tools score completeness 97/100."
+    }
+  ]
+}

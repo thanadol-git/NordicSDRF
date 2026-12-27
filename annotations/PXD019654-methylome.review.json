@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD019654-methylome.sdrf.tsv",
+  "artifact_sha256": "959e0c3851ae9bf204227ccd765341feff9459228328ee566a2d920a0cd85a54",
+  "verdict": "PASS",
+  "summary": "Independent round-2 review found no blocking or important issues. Heavy-label encoding now matches the deposited searches: Methylome_1 Heavy evidence.txt carries 'Met4' as a variable modification (UNIMOD:862 Variable), while Methylome_2/4 Heavy summary.txt use Labels0 Met-4 at multiplicity 1 and Methylome_3 Heavy evidence has no Met4 variable mod (UNIMOD:862 Fixed).",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh-context reviewer subagent (round 2); no producer transcript; prior reviews and producer report not read; evidence re-fetched into private scratch review2-PXD019654 (PRIDE v3 project + files/all with projectAccessions==PXD019654, meta.txt, MS-parameters.txt, all deposited MaxQuant zips, RAW header range reads)"
+  },
+  "evidence_manifest": "annotations/PXD019654-methylome.evidence.json",
+  "confidence": 0.85,
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "45 columns, 388 rows; templates ms-proteomics v1.1.0 + invertebrates v1.1.0 declared and appropriate (Drosophila, MS); repeated modification/cleavage columns use repeated headers; source name+assay name+label unique; key=value syntax NT first."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Instrument MS:1002523 Q Exactive HF; Trypsin MS:1001251, Chymotrypsin MS:1001306, Arg-C MS:1001303, Lys-C MS:1001309; HCD MS:1000422; DDA PRIDE:0000627; hpHRP PRIDE:0000564; DTT PRIDE:0000608, ClAA PRIDE:0000600; UNIMOD 4/35/1/34/36/37/329/330/1414/862 checked against Unimod XML and OLS4 (labels exact, sites K/R/M valid, not obsolete)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Per-file comparison with meta.txt: Tissue Total larvae -> cellular component not applicable (Methylome_1, 56 rows), Mitochondria -> mitochondrion (332 rows); Protease Trypsin/Trypsin+Arg-C/Trypsin+Lys-C/Chymotrypsin matches all 194 files; Enrichment mme-R/adme-R/sdme-R/panmethyl-K/N/A matches; Replicate 1-4 = biological replicate; MS_parameters letter -> NCE (G=25, others 27), 350-1500 m/z, 20 ppm FTMS MS/MS tol. Modifications per search: Light summary Variable Oxidation/Acetyl/Methyl/Dimethyl/Trimethyl, Fixed Carbamidomethyl; heavy searches Methyl/Dimethyl/Trimethyl heavy (+18.03748/+36.07567/+54.11351 per PRIDE text = UNIMOD 329/330/1414). RAW header range reads (Met_01, MRcy_08_sens, Totcy_fr08) show Q Exactive HF. DTT/ClAA rest on the paper's 'as above' protocol cited in the manifest."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "194 unique data files, all present in PRIDE RAW list; equals meta.txt Methylome rows (28+48+72+46); no overlap with folate/qc SDRFs; each file has exactly one light and one heavy row. Fraction identifiers match MaxQuant summary.txt Fraction for every file covered (Methylome_1, Methylome_2 Heavy)."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 30 source names (experiment x channel x enrichment), technical replicate 2 = method B/D/F/J re-injections (156 rows), 14/6/8/8 fractions per experiment, factor values enrichment+treatment mirror characteristics; light/heavy pooled 1:1 per protocol so both channels share each run."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value exceeds evidence: strain and precursor tolerance left not available (no mqpar.xml); Methylome_1 whole-larva identity kept; limitations (fraction order, missing summaries, replicate independence) are documented in the manifest."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t invertebrates: exit 0, warnings only (free-text treatment/enrichment not in ncit/efo/pride). sdrf-tools structure: OK exit 0. sdrf-tools score: 100 on all axes. sdrf-tools check: exit 1 listing the heavy UNIMOD terms as 'Hallucinated'; refuted: tools.ols_client.OLSClient.resolve_accession returns None for every UNIMOD accession tested, including UNIMOD:4, so the flag is a tool resolution failure; direct OLS4 lookups confirm UNIMOD:862 Label:13C(1)2H(3), 329 Methyl:2H(3)13C(1), 330 Dimethyl:2H(6)13C(2), 1414 Trimethyl:13C(3)2H(9), 510 Dimethyl:2H(4)13C(2), none obsolete. run_nordic_batch.py --no-branch: exit 0; only finding for this SDRF is review_missing."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "sdrf-tools check (tools/ols_client.py resolve_accession)",
+      "message": "check reports valid UNIMOD heavy-label terms as hallucinated because OLSClient.resolve_accession returns None for all UNIMOD accessions.",
+      "evidence": "resolve_accession('UNIMOD:4') -> None; OLS4 /ontologies/unimod/terms?obo_id=UNIMOD:862 resolves label Label:13C(1)2H(3). Fix the tool, not the SDRF."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[technical replicate], rows for 190903_QE_IA_FS_MRcy_07_sens.raw and MRcy_08_sens.raw",
+      "message": "Fractions 7/8 were acquired only once (method J) yet carry technical replicate 2.",
+      "evidence": "meta.txt LC_gradients_per_fraction=1 for these two files; acceptable as method-indexed, documented in manifest limitations."
+    }
+  ]
+}

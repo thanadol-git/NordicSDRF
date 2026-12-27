@@ -1,0 +1,73 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD018694-phospho.sdrf.tsv",
+ "artifact_sha256": "a5dc34068cb5b79bf2b36413abbf2d51cd3473185f073b18906084b97aa130c4",
+ "verdict": "PASS",
+ "summary": "Independent round-2 review of the TMT11plex phospho time-course SDRF (68 Thermo runs, 748 rows) found no blocker or important issue; only minor findings.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh-context reviewer subagent (round 2); no producer transcript; producer report not read; all sources re-fetched into review2-PXD018694 scratch (PRIDE v3 project + files/all asserted PXD018694, Europe PMC PMC7994667 full text + supplementary bundle, Thermo RAW headers via sdrf-tools raw-header, RAR4 member headers listed by HTTP range); producer-extracted MaxQuant txt files used only after their CRC32 and size matched the RAR headers this reviewer fetched"
+ },
+ "evidence_manifest": "annotations/PXD018694-phospho.evidence.json",
+ "confidence": 0.85,
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "Templates declared: ms-proteomics, vertebrates, cell-lines v1.1.0 only. Structure check OK; (source name, assay name) unique via assay name <stem>_<label>; (data file, label) unique; 11 labels TMT126..TMT131C; pooled sample uses SN= syntax that references existing source names; biological replicate 'pooled' only on pool rows."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "OLS: MS:1002877 Q Exactive HF-X, MS:1001251 Trypsin, MS:1000422 beam-type CID (HCD), MS:1000484 orbitrap current with matching labels; EFO:0010806 enrichment of phosphorylated protein; CL:0002322, UBERON:0000358; UNIMOD:737 TMT6plex (TMT11 mass), UNIMOD:21 Phospho, UNIMOD:4/35/1; PRIDE:0000609 TCEP, PRIDE:0000600 chloroacetamide, PRIDE:0000564 hpHRP."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "SI Supplementary Methods: '126 pool sample, 127N and 127C serum/LIF', 128N-129C 2i and 130N-131C Cdk8/19i at 30 min,1,2,6 h -> matches every plex; pool = serum/LIF of each line; two control aliquots digested separately (shared source name correct); TCEP + chloroacetamide; S-Trap trypsin only (Lys-C belongs to proteome arm); TiO2 first-binding eluate micro-hpHRP (FT + 4 elutions, last three pooled), second-binding eluate unfractionated. RAW headers (2 runs read; 3rd refused by FTP): Q Exactive HF-X, NCE 35, 1 m/z isolation, MS1 350-1500 m/z. CRC-verified MaxQuant 1.6.0.16 mqpar.xml/parameters.txt (crc 88d8a906/cc8e957d): main search 4.5 ppm, FTMS MS/MS 20 ppm, Trypsin/P, Carbamidomethyl fixed, Oxidation/Acetyl/Phospho(STY) variable, TMT11 reporter MS2."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "68 distinct .raw files = all 68 Thermo RAW in PRIDE files/all; none missing or invented. CRC-verified summary.txt (crc 78841120): 17 runs each for experiments TNGA/TON/ZS/BL6, identical to comment[sample preparation batch] per file."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "4 plexes x 11 channels = 44 conditions (paper: 'all 44 conditions'); 40 source names = 4 x (SL, 4x2i, 4xCdk8i) + 4 per-plex pool sources; factor values equal characteristics; technical replicate 1-3 = _01/_02/_03 injections ('Three replicates were run for each sample'); fractions 0 = FT, 1-4 = hpHRP elutions, 5 = combined FT_F4 injection (rep 3), 6 = second TiO2 binding (fractionation not applicable). Biological replicate numbering matches proteome sibling."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "Strain/organism part only on BL6 rows; unstated metadata left not available; Cellosaurus not available (API search 0 hits for TNGA). Nothing asserted beyond the cited sources."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates -t cell-lines exit 0 (warnings only: free-text treatments, author cell-line names, C57BL/6 vs NCBITaxon; SN= pooled-sample value flagged as not an allowed value but it is the spec's documented SN= form); sdrf-tools structure exit 0; sdrf-tools score 100/100; sdrf-tools check exit 1 solely for label-only 'TNGA' in characteristics[cell line] (author line name, no CLO/BTO/EFO/Cellosaurus entry; Cellosaurus API search returned 0 hits; adjudicated tool false positive, no accession claimed); scripts/run_nordic_batch.py nordic5_20261226_1231 --no-branch exit 0, only PXD018694 finding = review_missing. parse_sdrf convert-openms -t2 succeeded per the supplied validation log."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "design",
+   "location": "source name of TMT126 rows (SLpool_TNGAplex, SLpool_TONplex, SLpool_ZSplex, SLpool_BL6plex)",
+   "message": "SI says one pool sample was generated 'to include in each labeling experiment'; if a single pool was aliquoted into all four plexes, the four pool rows should share one source name.",
+   "evidence": "Supplementary Methods, Phosphoproteome sample preparation. Wording is ambiguous; current per-plex encoding is defensible."
+  },
+  {
+   "severity": "minor",
+   "category": "design",
+   "location": "comment[fraction identifier] values 0, 5, 6",
+   "message": "Non-standard fraction numbering (0 = flow-through, 5 = combined FT+F4 injection, 6 = unfractionated second TiO2 eluate) is valid integers but needs the encoding to be understood downstream.",
+   "evidence": "Spec: integer, 1 for non-fractionated. Optional: renumber 1..7 and keep fractionation method per row."
+  },
+  {
+   "severity": "minor",
+   "category": "omission",
+   "location": "characteristics[developmental stage], BL6 rows",
+   "message": "E3.5 blastocyst origin of BL6 stated in paper not encoded.",
+   "evidence": "Methods 'Mouse cells and culture conditions'."
+  },
+  {
+   "severity": "minor",
+   "category": "spec",
+   "location": "characteristics[cell line], TMT126 rows",
+   "message": "'pooled' is a placeholder in a column with no reserved word for pools.",
+   "evidence": "cell-lines template allows neither not available nor not applicable; acceptable given the constraint."
+  }
+ ]
+}

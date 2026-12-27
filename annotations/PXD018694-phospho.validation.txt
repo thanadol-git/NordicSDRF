@@ -1,0 +1,72 @@
+# Validation log for annotations/PXD018694-phospho.sdrf.tsv (round 3: sample-metadata template declaration removed after external review; templates ms-proteomics, vertebrates, cell-lines)
+# Round 2: external review FAIL (internal sample-metadata template declared); column removed, nothing else changed.
+# Round 1: parse_sdrf reported ERROR duplicated (source name, assay name) for the two S/L channels sharing one source; fixed by assay name = <stem>_<label>.
+
+$ timeout 1500 /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf -s annotations/PXD018694-phospho.sdrf.tsv -t ms-proteomics -t vertebrates -t cell-lines
+WARNING: Invalid value 'SN=TNGA_SL;SN=TON_SL;SN=ZS_SL;SN=BL6_SL' - must be one of the allowed values
+WARNING: Term: serum/LIF in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: 2i in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: Cdk8/19 inhibitor in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: pooled in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: TNGA in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: TON in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: ZS in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: BL6 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD018694-phospho.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD018694-phospho.sdrf.tsv
+Hallucination Report: annotations/PXD018694-phospho.sdrf.tsv
+  Terms checked:     22
+  Verified:          21
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [all rows of that cell line]: 'TNGA' in characteristics[cell line]
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools score annotations/PXD018694-phospho.sdrf.tsv
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD018694-phospho.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD018694/evidence/pride.json --accession PXD018694
+PXD018694: 1 value(s) disagree with the deposit record:
+
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin/Lys-C digest but only Trypsin is declared  [missing: Lys-C]
+exit code: 0
+
+$ cd /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD018694/openms2_phospho && /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261226_1231/annotations/PXD018694-phospho.sdrf.tsv -t2
+Files per condition: dict_values([204, 68, 68, 68, 68, 68, 68, 68, 68])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 1496 times.
+WARNING: "No sample number identifier" occurred 1496 times.
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261226_1231/annotations/PXD018694-phospho.sdrf.tsv
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check annotations/PXD018694-phospho.evidence.json
+annotations/PXD018694-phospho.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD018694-phospho.sdrf.tsv annotations/PXD018694-phospho.evidence.json
+Manifest covers every column with a value (35 column(s)).
+exit code: 0
+
+NOTE: sdrf-tools check flags 'TNGA' (author cell-line name, no Cellosaurus entry) from its offline map: known tool false positive.
+NOTE: reconcile findings are explained in PXD018694.report.md (instrument and Lys-C belong to the other sibling arm; PRIDE puts the ES cell type in organismParts).
+NOTE: validate-sdrf WARNINGs are ontology look-ups of author cell-line names, free-text treatment labels, C57BL/6 vs NCBITaxon, cell line 'pooled' (no reserved word allowed), and the SN= pooled-sample value (passes the template's own pattern validator).

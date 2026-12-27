@@ -1,0 +1,85 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD020548-latestage.sdrf.tsv",
+ "artifact_sha256": "8605812d0ce87d7b9cd01750d3201f594d1b1e8d7e932a8c5e5c5d57591a4163",
+ "verdict": "PASS",
+ "summary": "84-run late-stage DIA SDRF independently verified against PRIDE files/all, Supplementary Table 10 (Table10-LS-Cohort and -DIA), paper and RAW headers. File-to-sample map, histology, cTNM, specimen type, patient grouping and MS parameters all check out; only minor findings remain.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh-context reviewer subagent; no producer transcript or report.md read; all sources re-fetched into private scratchpad review-PXD020548/ (PRIDE v3 project+files/all with projectAccessions=PXD020548, Europe PMC fullTextXML PMC7612062 title-checked, Supplementary_Tables.xlsx and Source Data from PMC open-data bucket PMC7612062.1, RAW headers by HTTP range)"
+ },
+ "evidence_manifest": "annotations/PXD020548-latestage.evidence.json",
+ "confidence": 0.85,
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "Templates ms-proteomics 1.1.0, human 1.1.0, dia-acquisition 1.1.0, oncology-metadata 1.0.0 (extends clinical-metadata) derived independently from Table 10 / DIA design; all required columns present; parse_sdrf validate-sdrf with all four templates exit 0 (warnings only: TNM strings not NCIT terms, expected for characteristics[tumor stage]); sdrf-tools structure OK."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "OLS4 exact lookups: MONDO:0005061 lung adenocarcinoma, MONDO:0005097 squamous cell lung carcinoma, MONDO:0008433 small cell lung carcinoma, MONDO:0005233 non-small cell lung carcinoma, MONDO:0004973 adenosquamous lung carcinoma, NCIT:C27978 Stage IIIB, NCIT:C27971 Stage IV, PRIDE:0000450 DIA; none obsolete. sdrf-tools check: 20/20 terms verified, CLEAN."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "Table10-LS-Cohort (84 rows): Histology AC 39/SqCC 21/SCLC 15/NSCLC NOS 8/Adenosquamous 1 equals SDRF disease counts row by row; 'Sample type revision (210426)' Biopsy 47/FNA 35/BRUSH 2 equals clinical data; cTNM equals tumor stage except NA/'4'/'3B'/'M1a eller M1b' (not available, with 3B/4 moved to disease staging) and trimmed/typo-fixed T1cN3M0, T1bN2M0; LYMPHNODE SampleType = the 3 lymph node rows. RAW headers (P1_A01_2-1, P3_C10_80-2, P3_B06_63-1): 'Q Exactive HF - Orbitrap MS', 36 DIA windows, Full MS 400-1200 m/z, Fragmentation_HCD normalized 25, MS2 30,000 resolution. PRIDE protocol: LysC+trypsin, HCD 25% NCE. Paper Methods: 'label-free data-independent acquisition (DIA)'; PRIDE quantificationMethods TMT and TMT6plex PTM are from the companion TMT DDA dataset PXD020191 (listed in otherOmicsLinks), so label free sample is correct. Modifications: dataProcessingProtocol says Spectronaut 13.10/Pulsar 'All parameters were set as default'; the Pulsar factory default (Carbamidomethyl C fixed; Acetyl protein N-term, Oxidation M variable) is consistent with PRIDE identifiedPTMStrings (iodoacetamide derivatized residue, monohydroxylated residue) and is disclosed as a limitation, acceptable."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "files/all: 310 entries, projectAccessions all PXD020548, 308 RAW. All 84 SDRF data files exist; file suffix N-k maps bijectively to Table 10 SampleID LB00NN.k (9 Table 10 IDs written with 3 digits, e.g. LB002.1, are normalized to LB0002.1 consistently with their PatientID and with Table10-LS-Cohort-DIA column headers, which list exactly the 84 SDRF source names). No RAW file is shared with the library (80) or discovery (144) siblings; 84+80+144 = 308, no deposited RAW left unannotated."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "84 samples from 62 patients (characteristics[individual] = authors' PatientID); every patient has one biological replicate number shared by all its samples, numbered within histology group, with no (disease, replicate) collision across patients; distinct specimens (biopsy/FNA/brush) of one patient have distinct source names; one injection per sample (technical replicate 1, fraction 1). Compared variable (histology, Fig 8i/j, Ext Data Fig 10f) encoded as characteristics[disease] + factor value[disease]."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "No demographics exist for this cohort in Table 10 or Source Data (Ext Data Fig 10, Fig 8), so age/sex/ancestry not available is correct; organism part is asserted only where SampleType says LYMPHNODE; stage groups only where cTNM itself gives one; coded LB IDs only, no personal identifiers; DIA isolation width left not available because windows are variable (15-88 Th). No unsupported specificity found."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf exit 0; sdrf-tools structure/check/score exit 0; scripts/run_nordic_batch.py nordic5_20261226_1231 --no-branch exit 0; sdrf-tools check CLEAN 20/20; score 100/100. Batch audit lists for this file only review_missing (major, cleared by this review); no other fix/major finding."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "ontology-guidance",
+   "location": "characteristics[tumor stage] all TNM rows",
+   "message": "Source column is cTNM (clinical staging); oncology-metadata guidance says to prefix TNM with c for clinical staging.",
+   "evidence": "Table10-LS-Cohort header 'cTNM'; oncology-metadata.yaml documentation.",
+   "correction": "Optionally write e.g. cT4N2M1b."
+  },
+  {
+   "severity": "minor",
+   "category": "completeness",
+   "location": "characteristics[disease staging] rows with M1a/M1b/M1c or 'M1a eller M1b' (e.g. LB0068)",
+   "message": "Any M1 TNM is unambiguously Stage IV; disease staging is left not available for those rows.",
+   "evidence": "cTNM values with M1x in Table 10.",
+   "correction": "Optional: derive Stage IV for M1 rows and record the derivation in the manifest, or leave as is."
+  },
+  {
+   "severity": "minor",
+   "category": "completeness",
+   "location": "characteristics[clinical data]",
+   "message": "Fig 8h legend defines sampling procedures (Biopsy = bronchoscopic forceps biopsy, FNA = EBUS fine needle aspiration, Brush = bronchial brush); these could make the specimen text more informative. Specimen type is a compared variable in Fig 8h/Ext Data Fig 10g,j but is not a factor.",
+   "evidence": "Paper figure 8 legend.",
+   "correction": "Optional: expand text (e.g. 'specimen type: EBUS fine-needle aspiration') and/or add a factor for specimen type."
+  },
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "evidence.json limitations (row LB0063.1)",
+   "message": "Limitation says MPNLOLO_LC_Malmo_20200425_DIA_3hr_P3_B06_63-1.raw is only 4096 bytes on FTP; today the FTP returns Content-Range .../3723841240 and its header reads Q Exactive HF, NCE 25, 36 DIA windows.",
+   "evidence": "HTTP 206 range read 2026-12-27.",
+   "correction": "Update the limitation text; no SDRF change needed."
+  },
+  {
+   "severity": "minor",
+   "category": "consistency",
+   "location": "comment[proteomics data acquisition method]",
+   "message": "Plain 'Data-independent acquisition' is allowed, but the recommended form NT=Data-independent acquisition;AC=PRIDE:0000450 would match the library sibling's NT/AC style.",
+   "evidence": "dia-acquisition.yaml documentation.",
+   "correction": "Optional."
+  }
+ ]
+}
