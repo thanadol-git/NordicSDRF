@@ -1,0 +1,194 @@
+=== Step 9 validation log PXD021191 ===
+
+## Round 0 build
+$ cd /tmp/sdrf-skills-main-wt && /tmp/sdrf-pipelines-2/bin/python -m tools build --samples scratchpad/PXD021191/samples.tsv --technical scratchpad/PXD021191/technical.tsv --runs scratchpad/PXD021191/runs.tsv --files scratchpad/PXD021191/evidence/files.json -t ms-proteomics@2.0.0 -t human@1.1.0 -t cell-lines@1.1.0 -o annotations/PXD021191.sdrf.tsv
+wrote annotations/PXD021191.sdrf.tsv: 25 rows x 50 columns
+exit 0
+
+## Round 1
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD021191.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. ...
+WARNING: Term: HEK293T in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+ERROR: Term: NT=ProAlanase in column 'comment[cleavage agent details]', is not found in the given ontology list ms
+There were validation errors.
+exit 1
+Fix: characteristics[cell line] HEK293T -> 293T (EFO:0001082) in samples.tsv; rebuilt.
+
+## Round 2
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD021191.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+ERROR: Term: NT=ProAlanase in column 'comment[cleavage agent details]', is not found in the given ontology list ms
+There were validation errors.
+exit 1
+Stopped after two validation rounds. Remaining error listed verbatim above. No MS accession exists for ProAlanase; none was invented.
+
+## structure
+$ python -m tools structure annotations/PXD021191.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+## reconcile
+$ python -m tools reconcile annotations/PXD021191.sdrf.tsv --record scratchpad/PXD021191/evidence/pride.json --accession PXD021191
+PXD021191: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin, ProAlanase, glutamyl endopeptidase, Asp-N as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit 0
+
+## convert-openms
+$ parse_sdrf convert-openms -s annotations/PXD021191.sdrf.tsv -t2   # cwd scratchpad/PXD021191/openms
+Factor columns: cell line, digestion protocol, protease
+SUCCESS (WARNINGS=2)
+exit 0
+
+## rules
+$ python -m tools rules annotations/PXD021191.sdrf.tsv --record scratchpad/PXD021191/evidence/pride.json --files scratchpad/PXD021191/evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **WARNING** (organism-part, rows 11, 12, 13): `pleural effusion` differs from the tissue of origin of cell line K562, hemolymphoid system (Cellosaurus); keep it only if the paper gives a more precise site of the primary tissue. A metastatic site goes to characteristics[sampling site]. Suggested: `hemolymphoid system`.
+exit 0
+
+## schema-check evidence-manifest
+/home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD021191.evidence.json: valid evidence-manifest
+conflicts: 3 (0 unresolved); uncertainties: 2
+unavailable: 1 source(s); 0 transient, 0 permanent, 1 unknown
+exit 0
+
+## manifest-coverage
+Manifest covers every column with a value (36 column(s)).
+exit 0
+
+## manifest-scope
+Binding: ok, artifact_sha256 matches the SDRF.
+Cells: conflict 0, mismatch 0, claimed 125, inferred 0, context_only 0, text_only 804, unclaimed 0; sentinel 71.
+Per column:
+  characteristics[organism]: claimed 25
+  characteristics[organism part]: text_only 25
+  characteristics[cell type]: text_only 19, sentinel 6
+  characteristics[biological replicate]: text_only 25
+  characteristics[disease]: text_only 25
+  characteristics[material type]: text_only 25
+  characteristics[ancestry category]: text_only 22, sentinel 3
+  characteristics[age]: text_only 22, sentinel 3
+  characteristics[sex]: text_only 25
+  characteristics[developmental stage]: text_only 22, sentinel 3
+  characteristics[cell line]: text_only 25
+  characteristics[cellosaurus accession]: text_only 25
+  characteristics[cellosaurus name]: text_only 25
+  characteristics[sampling site]: text_only 25
+  characteristics[passage number]: sentinel 25
+  characteristics[biorepository]: text_only 25
+  characteristics[cell line authentication]: text_only 22, sentinel 3
+  characteristics[culture medium]: text_only 22, sentinel 3
+  characteristics[sample storage temperature]: sentinel 25
+  characteristics[digestion protocol]: text_only 25
+  characteristics[protease]: text_only 25
+  comment[proteomics data acquisition method]: claimed 25
+  comment[instrument]: claimed 25
+  comment[cleavage agent details]: text_only 25
+  comment[fraction identifier]: text_only 25
+  comment[dissociation method]: text_only 25
+  comment[collision energy]: claimed 25
+  comment[precursor mass tolerance]: claimed 25
+  comment[fragment mass tolerance]: text_only 25
+  comment[reduction reagent]: text_only 25
+  comment[alkylation reagent]: text_only 25
+  comment[modification parameters]: text_only 125
+  comment[ms2 mass analyzer]: text_only 25
+  factor value[cell line]: text_only 25
+  factor value[digestion protocol]: text_only 25
+  factor value[protease]: text_only 25
+Identity columns, checked by `sdrf-tools audit-existing --runs`: comment[data file], comment[label]
+No problem found. Whether the cited sources support each value is the reviewer's question.
+exit 0
+
+## Step 9.5 provenance append annotate
+exit 0
+## review-gate track
+annotations/PXD021191.sdrf.tsv
+exit 0
+## provenance check (no --require-review; external review pending)
+1 entry: OK
+exit 0
+
+===== REPAIR ROUND after independent FAIL 817ff90c =====
+===== reconcile =====
+CMD: sdrf-tools reconcile annotations/PXD021191.sdrf.tsv --record scratchpad/PXD021191/evidence/pride.json --accession PXD021191
+
+===== REPAIR after independent FAIL (copy 817ff90c -> scratchpad/PXD021191/repair/PXD021191.before.sdrf.tsv) =====
+## Repair build
+$ cd /tmp/sdrf-skills-main-wt && /tmp/sdrf-pipelines-2/bin/python -m tools build --samples scratchpad/PXD021191/samples.tsv --technical scratchpad/PXD021191/technical.tsv --runs scratchpad/PXD021191/runs.tsv --files scratchpad/PXD021191/evidence/files.json -t ms-proteomics@2.0.0 -t human@1.1.0 -t cell-lines@1.1.0 -o annotations/PXD021191.sdrf.tsv
+wrote annotations/PXD021191.sdrf.tsv: 25 rows x 53 columns
+exit 0
+
+## Repair reconcile
+$ /tmp/sdrf-pipelines-2/bin/python -m tools reconcile annotations/PXD021191.sdrf.tsv --record scratchpad/PXD021191/evidence/pride.json --accession PXD021191
+PXD021191: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names ProAlanase, glutamyl endopeptidase, Trypsin, Asp-N as a digest reagent; it describes a digest without naming the enzyme, so cite the paper or the search output
+exit 0
+
+## Repair structure
+$ /tmp/sdrf-pipelines-2/bin/python -m tools structure annotations/PXD021191.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+
+## Repair validation round 1
+$ parse_sdrf validate-sdrf -s annotations/PXD021191.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+parse_sdrf pipelines 2.0.0
+ERROR: Term: NT=ProAlanase in column 'comment[cleavage agent details]', is not found in the given ontology list ms
+There were validation errors.
+exit 1
+No legal MS encoding for ProAlanase; tables unchanged; unspecific cleavage not substituted.
+
+## Repair convert-openms round 1
+$ parse_sdrf convert-openms -s annotations/PXD021191.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD021191.sdrf.tsv
+Factor columns: ['factor value[cell line]', 'factor value[digestion protocol]', 'factor value[protease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[enrichment process]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[passage number]', 'characteristics[biorepository]', 'characteristics[cell line authentication]', 'characteristics[culture medium]', 'characteristics[sample storage temperature]', 'characteristics[sample material]']
+Conditions (7): dict_keys(['HeLa|in-solution|Asp-N', 'HeLa|in-solution|Glu-C', 'HeLa|in-solution|trypsin', 'K562|in-solution|ProAlanase', 'HeLa|in-solution|ProAlanase', 'HEK293T cell|in-gel|ProAlanase', 'HeLa|PAC|ProAlanase'])
+Files per condition: dict_values([3, 3, 4, 3, 6, 3, 3])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 25 times.
+SUCCESS (WARNINGS=1): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD021191.sdrf.tsv
+exit 0
+
+## Repair rules round 1
+$ /tmp/sdrf-pipelines-2/bin/python -m tools rules annotations/PXD021191.sdrf.tsv --record scratchpad/PXD021191/evidence/pride.json --files scratchpad/PXD021191/evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit 0
+
+## Repair check round 1
+$ /tmp/sdrf-pipelines-2/bin/python -m tools check annotations/PXD021191.sdrf.tsv
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD021191.sdrf.tsv
+  Terms checked:     37
+  Verified:          37
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    1
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+exit 1
+
+## Repair score round 1
+$ /tmp/sdrf-pipelines-2/bin/python -m tools score annotations/PXD021191.sdrf.tsv
+Quality Score: 99/100 (Excellent)
+
+  Completeness:  97/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[individual]
+exit 0
+
+## Repair validation round 2
+$ parse_sdrf validate-sdrf -s annotations/PXD021191.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+ERROR: Term: NT=ProAlanase in column 'comment[cleavage agent details]', is not found in the given ontology list ms
+There were validation errors.
+exit 1
+Stopped after two validation rounds. Remaining error: NT=ProAlanase is not in the MS ontology list.

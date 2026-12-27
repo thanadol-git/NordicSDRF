@@ -1,0 +1,1231 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD023300.sdrf.tsv",
+  "dataset": "PXD023300",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "evidence/pride.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "evidence/files.json"
+    },
+    {
+      "id": "pride_files_all",
+      "kind": "repository",
+      "location": "scratchpad/PXD023300/files_all.json"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "evidence/manuscript.txt"
+    },
+    {
+      "id": "paper_xml",
+      "kind": "publication",
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8826901/fullTextXML"
+    },
+    {
+      "id": "supp_s1",
+      "kind": "supplementary",
+      "location": "evidence/jvi.01568-21-s0001.xlsx"
+    },
+    {
+      "id": "supp_s2",
+      "kind": "supplementary",
+      "location": "evidence/jvi.01568-21-s0002.xlsx"
+    },
+    {
+      "id": "pd_export",
+      "kind": "search-output",
+      "location": "evidence/20200625_HF2_SA_CCHFV_fractions_masters_only.xlsx"
+    },
+    {
+      "id": "raw_f1",
+      "kind": "raw-file",
+      "location": "evidence/F1.raw.header.txt"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "sdrf-tools ols / OLS"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "SDRF_SKILLS_ROOT spec templates ms-proteomics@2.0.0 vertebrates@1.1.0"
+    }
+  ],
+  "unavailable": [
+    {
+      "location": "sdrf-tools curated PXD023300",
+      "reason": "other",
+      "note": "GitHub truncated the bigbio/sdrf-annotated-datasets listing; datasets/PXD023300 and sandbox/PXD023300 were confirmed absent by HTTP 404",
+      "columns": []
+    },
+    {
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8826901/supplementaryFiles",
+      "reason": "timeout",
+      "http_status": 200,
+      "attempts": 2,
+      "note": "first attempt truncated zip; retry HTTP 500. Supplements recovered from BioStudies/PMC OA S3",
+      "fallback": "supp_s1"
+    },
+    {
+      "location": "https://www.ebi.ac.uk/biostudies/files/S-EPMC8826901/jvi.01568-21-s0001.xlsx",
+      "reason": "other",
+      "note": "redirected to ftp.ebi.ac.uk which refused connection; S1 downloaded from PMC OA S3",
+      "fallback": "supp_s1"
+    },
+    {
+      "location": "sdrf-tools channel-evidence PXD023300",
+      "reason": "timeout",
+      "attempts": 2,
+      "note": "HTTPSConnectionPool read timed out; channel map taken from the deposited PD export and paper supplements instead"
+    },
+    {
+      "location": "PRIDE deposit PXD023300 search parameter file",
+      "reason": "not-found",
+      "note": "files/all lists 12 RAW files and one PD protein export; no mqpar.xml, parameters.txt, .msf or .pdResult",
+      "columns": [
+        "comment[modification parameters]",
+        "comment[precursor mass tolerance]",
+        "comment[fragment mass tolerance]"
+      ],
+      "fallback": "not available"
+    }
+  ],
+  "limitations": [
+    "No deposited search-parameter file; modification parameters and precursor/fragment tolerances are not available. convert-openms therefore fails on precursor tolerance.",
+    "PRIDE sample protocol names Orbitrap Fusion Lumos and a 120 min gradient; RAW header of 20200625_HF2_01_SA_TMT_F1.raw names Q Exactive HF and method 90min_TMT. Instrument follows the RAW header.",
+    "Collision energy is not available: the protocol 35% NCE sits in the same copied Lumos paragraph and was not confirmed in the RAW header bytes read.",
+    "Individual mouse IDs are not published; each TMT channel is one liver sample named by immunogen and channel.",
+    "Proteomics used 5 livers per immunogen while the challenge cohort was n=6; TMT132N is absent from the PD quantification columns and is treated as unused.",
+    "PD sample names are the generic label Sample; channel-to-immunogen assignment is reconstructed from PD group codes AR1/AR2/Ar4 plus correlation with Data Set S1 fold-changes.",
+    "Europe PMC supplementaryFiles zip could not be opened; tables were read from BioStudies listing and PMC OA S3.",
+    "sdrf-tools channel-evidence timed out twice.",
+    "comment[technical replicate] omitted because re-injection was not documented."
+  ],
+  "uncertainties": [
+    {
+      "column": "characteristics[immunogen]",
+      "reason": "Group codes AR1/AR2/Ar4 are mapped to GcGn/N/control by correlation of PD grouped abundances with Data Set S1 logFC (r~0.99), not by an author sample sheet.",
+      "candidate_sources": [
+        "pd_export",
+        "supp_s1",
+        "paper"
+      ]
+    },
+    {
+      "column": "comment[label]",
+      "reason": "TMT132N is treated as unused because it is missing from the 15 quantified PD channels of a TMTpro-16 reporter set.",
+      "candidate_sources": [
+        "pd_export",
+        "paper"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "organism",
+      "location": "characteristics[organism] rows 1-180",
+      "value": "Mus musculus",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE organisms Mus musculus; paper immunizes IFNAR-/- and 129S2 mice and analyses mouse liver."
+    },
+    {
+      "id": "organism-part",
+      "location": "characteristics[organism part] rows 1-180",
+      "value": "liver",
+      "source_ids": [
+        "paper",
+        "pride"
+      ],
+      "evidence": "Paper: proteomic analysis on liver samples; PRIDE protocol: parts of the liver from all infected IFNAR-/- mice. OLS UBERON:0002107 liver."
+    },
+    {
+      "id": "disease",
+      "location": "characteristics[disease] rows 1-180",
+      "value": "Crimean-Congo hemorrhagic fever",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "All proteomics livers were from CCHFV-challenged IFNAR-/- mice, including the PolyC control vaccine group. OLS MONDO:0020501."
+    },
+    {
+      "id": "material",
+      "location": "characteristics[material type] rows 1-180",
+      "value": "tissue",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Samples are crushed liver tissue, not cultured cells."
+    },
+    {
+      "id": "stage",
+      "location": "characteristics[developmental stage] rows 1-180",
+      "value": "adult",
+      "source_ids": [
+        "paper",
+        "ols"
+      ],
+      "evidence": "IFNAR-/- mice were challenged at 14 to 16 weeks of age. OLS EFO:0001272 adult."
+    },
+    {
+      "id": "strain",
+      "location": "characteristics[strain or breed] rows 1-180",
+      "value": "A129",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: female A129 IFNAR-/- mice (Marshall Bioresources). Proteomics used infected IFNAR-/- mice only."
+    },
+    {
+      "id": "sex",
+      "location": "characteristics[sex] rows 1-180",
+      "value": "female",
+      "source_ids": [
+        "paper"
+      ],
+      "evidence": "Methods: female A129 IFNAR-/- mice; Results: twenty-four female A129 IFNAR-/- mice."
+    },
+    {
+      "id": "biorep-gcgn",
+      "location": "characteristics[biological replicate] rows 1-60",
+      "value": "1-5",
+      "source_ids": [
+        "pd_export"
+      ],
+      "evidence": "Five GcGn channels, numbered 1-5 in PD channel order within the group; mouse IDs unpublished."
+    },
+    {
+      "id": "biorep-n",
+      "location": "characteristics[biological replicate] rows 61-120",
+      "value": "1-5",
+      "source_ids": [
+        "pd_export"
+      ],
+      "evidence": "Five N channels, numbered 1-5 in PD channel order within the group."
+    },
+    {
+      "id": "biorep-ctrl",
+      "location": "characteristics[biological replicate] rows 121-180",
+      "value": "1-5",
+      "source_ids": [
+        "pd_export"
+      ],
+      "evidence": "Five control channels, numbered 1-5 in PD channel order within the group."
+    },
+    {
+      "id": "immunogen-gcgn",
+      "location": "characteristics[immunogen] rows 1-60",
+      "value": "GcGn",
+      "source_ids": [
+        "pd_export",
+        "supp_s1",
+        "paper"
+      ],
+      "evidence": "PD columns assign 128C/129N/129C/131N/131C to AR1. Data Set S1 GcGn vs control logFC correlates with PD log2(AR1/Ar4) at r=0.988, better than the swapped mapping r=0.968. Paper proteomics compares GcGn, N and control.",
+      "scope": {
+        "column": "characteristics[immunogen]",
+        "basis": "inferred",
+        "runs": [
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT128C"
+          },
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT129N"
+          },
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT129C"
+          },
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT131N"
+          },
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT131C"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT128C"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT129N"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT129C"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT131N"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT131C"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT128C"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT129N"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT129C"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT131N"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT131C"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT128C"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT129N"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT129C"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT131N"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT131C"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT128C"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT129N"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT129C"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT131N"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT131C"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT128C"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT129N"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT129C"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT131N"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT131C"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT128C"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT129N"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT129C"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT131N"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT131C"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT128C"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT129N"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT129C"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT131N"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT131C"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT128C"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT129N"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT129C"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT131N"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT131C"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT128C"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT129N"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT129C"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT131N"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT131C"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT128C"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT129N"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT129C"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT131N"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT131C"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT128C"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT129N"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT129C"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT131N"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT131C"
+          }
+        ]
+      }
+    },
+    {
+      "id": "immunogen-n",
+      "location": "characteristics[immunogen] rows 61-120",
+      "value": "N",
+      "source_ids": [
+        "pd_export",
+        "supp_s1",
+        "paper"
+      ],
+      "evidence": "PD columns assign 127N/127C/128N/130C/133C to AR2. Data Set S1 N vs control logFC correlates with PD log2(AR2/Ar4) at r=0.988.",
+      "scope": {
+        "column": "characteristics[immunogen]",
+        "basis": "inferred",
+        "runs": [
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT127C"
+          },
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT128N"
+          },
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT130C"
+          },
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT133C"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT127C"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT128N"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT130C"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT133C"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT127C"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT128N"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT130C"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT133C"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT127C"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT128N"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT130C"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT133C"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT127C"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT128N"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT130C"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT133C"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT127C"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT128N"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT130C"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT133C"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT127C"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT128N"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT130C"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT133C"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT127C"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT128N"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT130C"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT133C"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT127C"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT128N"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT130C"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT133C"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT127C"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT128N"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT130C"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT133C"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT127C"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT128N"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT130C"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT133C"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT127N"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT127C"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT128N"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT130C"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT133C"
+          }
+        ]
+      }
+    },
+    {
+      "id": "immunogen-ctrl",
+      "location": "characteristics[immunogen] rows 121-180",
+      "value": "control",
+      "source_ids": [
+        "pd_export",
+        "supp_s1",
+        "paper"
+      ],
+      "evidence": "PD columns assign 126/130N/132C/133N/134N to Ar4. Best joint correlation with S1 fold-changes maps Ar4 to the control vaccine group.",
+      "scope": {
+        "column": "characteristics[immunogen]",
+        "basis": "inferred",
+        "runs": [
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT130N"
+          },
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT132C"
+          },
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT133N"
+          },
+          {
+            "data_file": "20200625_HF2_01_SA_TMT_F1.raw",
+            "label": "TMT134N"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT130N"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT132C"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT133N"
+          },
+          {
+            "data_file": "20200625_HF2_02_SA_TMT_F2.raw",
+            "label": "TMT134N"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT130N"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT132C"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT133N"
+          },
+          {
+            "data_file": "20200625_HF2_03_SA_TMT_F3.raw",
+            "label": "TMT134N"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT130N"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT132C"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT133N"
+          },
+          {
+            "data_file": "20200625_HF2_04_SA_TMT_F4.raw",
+            "label": "TMT134N"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT130N"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT132C"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT133N"
+          },
+          {
+            "data_file": "20200625_HF2_05_SA_TMT_F5.raw",
+            "label": "TMT134N"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT130N"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT132C"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT133N"
+          },
+          {
+            "data_file": "20200625_HF2_06_SA_TMT_F6.raw",
+            "label": "TMT134N"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT130N"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT132C"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT133N"
+          },
+          {
+            "data_file": "20200625_HF2_07_SA_TMT_F7.raw",
+            "label": "TMT134N"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT130N"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT132C"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT133N"
+          },
+          {
+            "data_file": "20200625_HF2_08_SA_TMT_F8.raw",
+            "label": "TMT134N"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT130N"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT132C"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT133N"
+          },
+          {
+            "data_file": "20200625_HF2_09_SA_TMT_F9.raw",
+            "label": "TMT134N"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT130N"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT132C"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT133N"
+          },
+          {
+            "data_file": "20200625_HF2_10_SA_TMT_F10.raw",
+            "label": "TMT134N"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT130N"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT132C"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT133N"
+          },
+          {
+            "data_file": "20200625_HF2_11_SA_TMT_F11.raw",
+            "label": "TMT134N"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT126"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT130N"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT132C"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT133N"
+          },
+          {
+            "data_file": "20200625_HF2_12_SA_TMT_F12.raw",
+            "label": "TMT134N"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fv-gcgn",
+      "location": "factor value[immunogen] rows 1-60",
+      "value": "GcGn",
+      "source_ids": [
+        "pd_export",
+        "supp_s1",
+        "paper"
+      ],
+      "evidence": "Factor mirrors characteristics[immunogen] for the GcGn arm."
+    },
+    {
+      "id": "fv-n",
+      "location": "factor value[immunogen] rows 61-120",
+      "value": "N",
+      "source_ids": [
+        "pd_export",
+        "supp_s1",
+        "paper"
+      ],
+      "evidence": "Factor mirrors characteristics[immunogen] for the N arm."
+    },
+    {
+      "id": "fv-ctrl",
+      "location": "factor value[immunogen] rows 121-180",
+      "value": "control",
+      "source_ids": [
+        "pd_export",
+        "supp_s1",
+        "paper"
+      ],
+      "evidence": "Factor mirrors characteristics[immunogen] for the PolyC control arm."
+    },
+    {
+      "id": "source-name",
+      "location": "source name rows 1-180",
+      "value": "PXD023300-{immunogen}-{channel}",
+      "source_ids": [
+        "pd_export"
+      ],
+      "evidence": "One source per quantified TMT channel; mouse IDs were not deposited. Pattern PXD023300-GcGn-TMT128C etc."
+    },
+    {
+      "id": "assay",
+      "location": "assay name rows 1-180",
+      "value": "RAW file stem",
+      "source_ids": [
+        "files",
+        "spec"
+      ],
+      "evidence": "build default: assay name is the data-file stem, shared by channels of one fraction."
+    },
+    {
+      "id": "tech",
+      "location": "technology type rows 1-180",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "ms-proteomics template technology type filled by build."
+    },
+    {
+      "id": "datafile",
+      "location": "comment[data file] rows 1-180",
+      "value": "12 vendor RAW fraction files",
+      "source_ids": [
+        "files",
+        "pride_files_all",
+        "paper",
+        "pride"
+      ],
+      "evidence": "PRIDE lists 12 RAW files F1-F12; protocol concatenated high-pH fractions into twelve samples. files.json accession PXD023300; every live file projectAccessions contains PXD023300."
+    },
+    {
+      "id": "sdrf-ver",
+      "location": "comment[sdrf version] rows 1-180",
+      "value": "v2.0.0",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "New SDRF declares specification v2.0.0."
+    },
+    {
+      "id": "sdrf-tmpl",
+      "location": "comment[sdrf template] rows 1-180",
+      "value": "NT=ms-proteomics;VV=v2.0.0 | NT=vertebrates;VV=v1.1.0",
+      "source_ids": [
+        "spec",
+        "paper",
+        "pride"
+      ],
+      "evidence": "MS proteomics of mouse liver; templates pinned to released latest versions."
+    },
+    {
+      "id": "annot-tool",
+      "location": "comment[sdrf annotation tool] rows 1-180",
+      "value": "manual curation",
+      "source_ids": [
+        "spec"
+      ],
+      "evidence": "Annotation written by the sdrf-annotate workflow as manual curation."
+    },
+    {
+      "id": "acq",
+      "location": "comment[proteomics data acquisition method] rows 1-180",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "paper"
+      ],
+      "evidence": "PRIDE sample protocol: data-dependent HCD fragmentations; experimentTypes Shotgun proteomics. OLS PRIDE:0000627."
+    },
+    {
+      "id": "instrument",
+      "location": "comment[instrument] rows 1-180",
+      "value": "NT=Q Exactive HF;AC=MS:1002523",
+      "source_ids": [
+        "raw_f1",
+        "pride",
+        "paper"
+      ],
+      "evidence": "RAW header instrument string Q Exactive HF - Orbitrap MS. PRIDE instruments field also Q Exactive HF. Protocol text names Orbitrap Fusion Lumos.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "raw_f1",
+            "locator": "F1.raw header instrument",
+            "value": "Q Exactive HF - Orbitrap MS"
+          },
+          {
+            "source_id": "pride",
+            "locator": "instruments",
+            "value": "Q Exactive HF"
+          },
+          {
+            "source_id": "paper",
+            "locator": "PRIDE sampleProcessingProtocol / paper Proteomics defers to ref 46",
+            "value": "Orbitrap Fusion Lumos"
+          }
+        ],
+        "chosen": "NT=Q Exactive HF;AC=MS:1002523",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Orbitrap Fusion Lumos"
+          }
+        ],
+        "rule": "acquisition",
+        "status": "resolved"
+      }
+    },
+    {
+      "id": "cleavage",
+      "location": "comment[cleavage agent details] rows 1-180",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE sample protocol: proteolytic digestion using 1.2 ug trypsin. OLS MS:1001251 Trypsin."
+    },
+    {
+      "id": "labels",
+      "location": "comment[label] rows 1-180",
+      "value": "TMTpro channels TMT126-TMT134N excluding unused TMT132N",
+      "source_ids": [
+        "pd_export",
+        "paper",
+        "pride"
+      ],
+      "evidence": "Paper and protocol: TMTpro labeling. PD export headers list 15 reporter channels; TMT132N is absent. Each SDRF row carries the channel of that sample."
+    },
+    {
+      "id": "fraction",
+      "location": "comment[fraction identifier] rows 1-180",
+      "value": "1-12",
+      "source_ids": [
+        "files",
+        "pride"
+      ],
+      "evidence": "Filenames F1-F12 match the protocol combining fractions into twelve samples; identifier is the F number."
+    },
+    {
+      "id": "dissoc",
+      "location": "comment[dissociation method] rows 1-180",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "PRIDE sample protocol: data-dependent HCD fragmentations. OLS synonym HCD of MS:1000422."
+    },
+    {
+      "id": "fracmethod",
+      "location": "comment[fractionation method] rows 1-180",
+      "value": "NT=High-pH reversed-phase chromatography (hpHRP);AC=PRIDE:0000564",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "Protocol: high-pH reversed-phase separation on XBridge Peptide BEH C18, twelve concatenated fractions."
+    },
+    {
+      "id": "reduction",
+      "location": "comment[reduction reagent] rows 1-180",
+      "value": "NT=Dithiothreitol (DTT);AC=PRIDE:0000608",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "Protocol: reduced with 0.5 M dithiothreitol."
+    },
+    {
+      "id": "alkylation",
+      "location": "comment[alkylation reagent] rows 1-180",
+      "value": "NT=Iodoacetamide (IAA);AC=PRIDE:0000599",
+      "source_ids": [
+        "pride",
+        "ols"
+      ],
+      "evidence": "Protocol: alkylated with 0.5 M iodoacetamide. PRIDE identifiedPTMStrings iodoacetamide derivatized residue."
+    },
+    {
+      "id": "ms2",
+      "location": "comment[ms2 mass analyzer] rows 1-180",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "raw_f1",
+        "pride"
+      ],
+      "evidence": "RAW header Q Exactive HF - Orbitrap MS; protocol tandem spectra acquired at R=50,000, an Orbitrap readout."
+    }
+  ],
+  "artifact_sha256": "7ad8e539b83c3a42e2fd0e82837b04a840ea0a4f592d5c7a215c45aba69aea58"
+}
