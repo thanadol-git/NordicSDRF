@@ -15,7 +15,7 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2005`. Next f
 | PXD029144 | REVIEW_FAILED | 2 | 12 | Norway; round-2 FAIL: missing factor value[sampling time] for 3 h vs 8 h; 8 h worm size still not available; unattended stop after two failed rounds |
 | PXD029885-intact | BLOCKED | 1 | 21 | Denmark; repair recorded Full MS only; parse fails; PRIDE:0000659 has no Full MS term and not available is forbidden; unattended stop |
 | PXD029885-bottomup | REVIEW_PENDING_EXTERNAL | 1 | 6 | Denmark; culture medium not available; sample material restored; independent re-review dispatched |
-| PXD029885-aosm | REVIEW_PENDING_EXTERNAL | 1 | 1 | Denmark; ETD+HCD encoded; independent re-review dispatched |
+| PXD029885-aosm | REVIEW_PASS | 2 | 1 | Denmark; independent PASS after ETD+HCD repair; held with sibling files until the PXD029885 set settles |
 | PXD029885 | BLOCKED | 0 | 0 | Six deposited RAWs unannotated: StcE/BT4244 have no PSI-MS cleavage term; HC12 identity unpublished |
 | PXD033394-mouse-heart-tmt | REVIEW_PASS | 1 | 6 | Sweden; independent PASS; held with sibling files until the PXD033394 set settles |
 | PXD033394-fly-mitochondria-tmt | REVIEW_PASS | 1 | 96 | Sweden; independent PASS; held with sibling files until the PXD033394 set settles |
