@@ -1,79 +1,142 @@
 {
- "schema_version": 1,
- "artifact": "annotations/PXD003700-mma-labelfree.sdrf.tsv",
- "artifact_sha256": "785374fbca222e8ac3131e198900d3ab1403912bd24216426933766b42741fe7",
- "verdict": "PASS",
- "summary": "Label-free MMA-IP arm (exp1/exp2 x GndCl/RIPA, 55 fractions) is consistent with PRIDE, the deposited MaxQuant search and RAW headers; no blocking or important issues.",
- "reviewer_context": {
-  "independent": true,
-  "context": "Fresh independent reviewer subagent; producer transcript and report.md not read; evidence re-derived from PRIDE v3 API, MaxQuant_output.zip, RAW headers and one full RAW spectrum file."
- },
- "evidence_manifest": "annotations/PXD003700-mma-labelfree.evidence.json",
- "checks": {
-  "spec_compliance": {
-   "status": "pass",
-   "evidence": "Every column resolves to a TERMS.tsv term whose usage includes a declared template (ms-proteomics, human, cell-lines v1.1.0; treatment/enrichment process via cell-lines extends sample-metadata). sdrf version v2.0.0, column order and row shape validated."
+  "schema_version": 1,
+  "artifact": "annotations/PXD003700-mma-labelfree.sdrf.tsv",
+  "artifact_sha256": "9cc38850e38b8de5634394f6ad611a6bad2ea6ebdbb4bba023b40e8a1c34602e",
+  "verdict": "FAIL",
+  "summary": "Independent review of the current 55-row MMA label-free sibling finds that the file cannot be contributed yet. File mapping and acquisition settings check out, and file-level MaxQuant plus two checksum-matched RAW spectra support unlabelled ARG_MET runs despite the project-level PRIDE SILAC field. Contribution is still blocked because sdrf-tools rules exits 1 on that project SILAC claim, biological replicate 1/2 is inferred rather than known, exp2 search settings are copied from the exp1 deposit, and exp2 label-free is not verified file by file.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh independent hook-agent review of the current rebuilt sibling. Producer transcripts, provenance.json, BLOCKED.md, campaign reports, prior review JSON, shared worktree evidence/, and other PXD scratchpads were not used. Isolated scratchpad/PXD003700/evidence was used only after asserting pride.json accession PXD003700 and files.json accession PXD003700; live PRIDE files/all then asserted projectAccessions=['PXD003700'] for all 141 files. Sibling SDRFs were read only for comment[data file]."
   },
-  "ontology_integrity": {
-   "status": "pass",
-   "evidence": "Instrument MS:1002523 Q Exactive HF, HCD MS:1000422, orbitrap MS:1000484, DDA PRIDE:0000627, hpHRP PRIDE:0000564, Trypsin MS:1001251, UNIMOD 4/35/1/34, CVCL_0045 HEK293 (female, kidney), PATO normal all resolve; sdrf-tools check CLEAN."
+  "evidence_manifest": "annotations/PXD003700-mma-labelfree.evidence.json",
+  "coverage": {
+    "deposited_runs": 140,
+    "annotated_runs": 55,
+    "matched_runs": 55,
+    "fraction": 0.392857,
+    "missing": [
+      "20150320_QE4_UPLC7_KBS_SCL_SA_ARG_MET_exp2_GndCl_14.raw"
+    ],
+    "invented": []
   },
-  "source_evidence": {
-   "status": "pass",
-   "evidence": "MaxQuant parameters.txt (v1.3.0.5): fixed Carbamidomethyl (C), variable Oxidation (M), Acetyl (Protein N-term), Methyl (KR), MS/MS tol FTMS 20 ppm; evidence.txt Experiment GndCl fractions 1-14 / RIPA 15-28 for 20150313 files. RAW headers: reviewer range-read all 140 RAW headers: 140/140 'Q Exactive HF - Orbitrap MS'; embedded acquisition name equals deposited name for 139/140, the exception being exp2_GndCl_14 (= 20150327_QE4_UPLC7_MVM_MNT_Hela_03.raw, HeLa maintenance method); methods: 54 label-free MMA ingel_sensitive_950bar, 56 SILAC-MMA 15cm_77min_sensitive_500MP, 28 proteome ingel_fast; scan range 300-1750 m/z, NCE 28. Paper (Larsen 2016 Sci Signal, closed access; Europe PMC/Unpaywall/OpenAlex report no OA copy) abstract only."
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived from the file: ms-proteomics v2.0.0 + human v1.1.0 + cell-lines v1.1.0. parse_sdrf validate-sdrf -s annotations/PXD003700-mma-labelfree.sdrf.tsv -t ms-proteomics -t human -t cell-lines exited 0 with free-text treatment warnings only. sdrf-tools structure exited 0. 55 rows, 42 columns, reserved label free sample, required human/cell-line columns present. Producer validation log dated 2026-12-25 was treated as untrusted and not used as proof."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check CLEAN 13/13. Independent OLS IRI lookups: MS:1002523 Q Exactive HF, MS:1000422 beam-type collision-induced dissociation (synonym HCD), MS:1000484 orbitrap, MS:1001251 Trypsin, PRIDE:0000627 Data-dependent acquisition, PRIDE:0000564 High-pH reversed-phase chromatography (hpHRP), PRIDE:0000954 antibody enrichment, UBERON:0002113 kidney, PATO:0000461 normal, UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation, UNIMOD:1 Acetyl, UNIMOD:34 Methyl; none obsolete. Cellosaurus CVCL_0045 HEK293 is Homo sapiens, Female, fetal kidney, no disease."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Joined 55 claimed RAW names to headers, MaxQuant, and two full RAW conversions. Counts by field (supported / contradicted / unverified of 55): instrument 55/0/0 (all headers Q Exactive HF); acquisition DDA 55/0/0 (TopN 7); dissociation HCD, 28 NCE, orbitrap MS2, MS1 300-1750 55/0/0 from headers, with mzML confirmation that every MS2 in 20150313_QE4_UPLC7_SCL_SA_ARG_MET_GndCl_01.raw (20831/20831) and 20150320_QE4_UPLC7_KBS_SCL_SA_ARG_MET_exp2_GndCl_05.raw (9018/9018) is FTMS @hcd28.00; cleavage/modifications/fragment tolerance 28/0/27 (MaxQuant 1.3.0.5 covers only 20150313 exp1 GndCl_01-14 and RIPA_01-14; exp2 files are not in summary.txt/parameters.txt); label 29/0/26 (MaxQuant Multiplicity 1 and empty Labels0 for 28 exp1 files; allPeptides Arg10 pair rate vs 7 Da background ~0.97 overall; y1_R dominant and y1_K8 rare in the two checksum-matched MMA RAWs; remaining 26 exp2 files unverified); treatment/factor 0/0/55 for the expanded chemical names (filenames and MaxQuant Experiments give only GndCl/RIPA); biological replicate 0/0/55 (exp2 as replicate 2 is inferred). Paper PMID 27577262 is closed: Europe PMC isOpenAccess N, fullTextXML 404, isolated manuscript.txt is abstract only. Manifest states supplementary files were unread because of the closed wall. PRIDE additionalAttributes empty; no linked author repository. Isolated pride.json accession PXD003700; live project JSON matches."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Live PRIDE files/all: 141 files, all projectAccessions=['PXD003700'] (140 RAW + MaxQuant_output.zip). Isolated files.json accession PXD003700 names match that set. This SDRF claims 55 unique deposited RAW names. Sibling comment[data file] overlap with this SDRF is empty (hela-qc 1, mma-silac 56 unique, proteome-silac 28 unique). Union of the four siblings covers all 140 RAW files. Unclaimed ARG_MET file 20150320_QE4_UPLC7_KBS_SCL_SA_ARG_MET_exp2_GndCl_14.raw is claimed only by hela-qc; its header internally names 20150327_QE4_UPLC7_MVM_MNT_Hela_03.raw with a HeLa maintenance method, so exclusion from this sibling is supported. The missing list in coverage is that QC file, not a mapping error in this sibling."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Recomputed: 4 source names; HEK293_MMA_exp1_GndCl 14 fractions 1-14 biorep 1; HEK293_MMA_exp1_RIPA 14 fractions 1-14 biorep 1; HEK293_MMA_exp2_GndCl 13 fractions 1-13 biorep 2; HEK293_MMA_exp2_RIPA 14 fractions 1-14 biorep 2. technical replicate is 1 throughout. treatment matches factor value[treatment] on every row. Fraction suffixes match comment[fraction identifier] except the excluded HeLa QC GndCl_14. The two lysis groups are encoded as characteristics[treatment] plus factor value[treatment]. Biological replicate 1 versus 2 is not established by PRIDE, abstract, MaxQuant, or RAW headers; the template says leave the column out when unknown."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "Unsupported specificity: characteristics[treatment] and factor value[treatment] expand filename/MaxQuant tokens GndCl and RIPA to 'guanidine hydrochloride lysis' and 'RIPA buffer lysis' with no readable source naming those reagents. Biological replicate values assert known replicate identity that the sources do not give. Search settings on 27 exp2 rows assert MaxQuant parameters that the deposited search does not cover. Acceptable omissions: precursor mass tolerance absent from parameters.txt; reduction/alkylation not in PRIDE protocol or abstract; age not available is allowed; Cellosaurus age Fetus belongs in optional developmental stage; cell type not available because Cellosaurus has no CL term."
+    },
+    "deterministic_validation": {
+      "status": "fail",
+      "evidence": "PYTHONPATH=/tmp/sdrf-skills-main-wt with the specified venv python -m tools. schema-check evidence-manifest: valid, conflicts 0, uncertainties 0. manifest-coverage: 27 columns covered. manifest-scope: no scoped claims. structure exit 0. check CLEAN. score 96/100 (fallback requirement lists; recommended missing precursor mass tolerance, ancestry category, individual). parse_sdrf exit 0 with treatment ontology warnings. rules --record scratchpad/PXD003700/evidence/pride.json --files scratchpad/PXD003700/evidence/files.json exit 1 BLOCKER label because the PRIDE record states SILAC. reconcile --record scratchpad/PXD003700/evidence/pride.json exit 1 with the same label blocker plus minor cleavage_agent_unsupported. This SDRF is meant for sdrf-annotated-datasets contribution, so the rules blocker fails the review even though file-level evidence supports label-free for the searched and spectra-checked runs."
+    }
   },
-  "file_mapping": {
-   "status": "pass",
-   "evidence": "PRIDE v3 files/all: 141 entries, all projectAccessions=PXD003700 (140 .raw + MaxQuant_output.zip). The four PXD003700 siblings list 55+56+28+1 = 140 distinct data files; sorted union equals the PRIDE RAW list exactly, no duplicates across or within siblings. assay name = file stem on every row; fraction identifier equals the _NN suffix on every row. This sibling: 14+14+13+14 files; exp2_GndCl_14 correctly excluded (HeLa QC)."
-  },
-  "design_consistency": {
-   "status": "pass",
-   "evidence": "4 source names = exp x lysis; BR 1 (exp1) / 2 (exp2) within each lysis group; lysis (GndCl vs RIPA) in characteristics[treatment] + factor value[treatment]; batch column mirrors groups. exp2 as BR2 is inferred from naming/date (documented limitation)."
-  },
-  "omission_safety": {
-   "status": "pass",
-   "evidence": "No unsupported specificity: reagents, age, cell type left not available; exp2 search parameters explicitly flagged as carried over from exp1."
-  },
-  "deterministic_validation": {
-   "status": "pass",
-   "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exit 0 (warnings only: free-text treatment values guanidine hydrochloride lysis, RIPA buffer lysis); sdrf-tools structure OK; sdrf-tools check CLEAN (0 hallucinated/unverified); sdrf-tools score 97/100. scripts/run_nordic_batch.py nordic5_20261225_0006 --no-branch exit 0: PXD003700 only finding is review_missing (expected)."
-  }
- },
- "findings": [
-  {
-   "severity": "minor",
-   "category": "provenance",
-   "location": "evidence manifest",
-   "message": "Manifest carries no artifact_sha256 field; reviewer froze the hash independently.",
-   "evidence": "Keys: schema_version, artifact, dataset, sources, claims, limitations (schema does not require it)."
-  },
-  {
-   "severity": "minor",
-   "category": "search_parameters",
-   "location": "comment[cleavage agent details]",
-   "message": "Deposited search used MaxQuant Trypsin/P (MS:1001313); SDRF gives Trypsin (MS:1001251). Acceptable as the digestion enzyme; consider Trypsin/P for searched files.",
-   "evidence": "summary.txt Protease column = Trypsin/P for all 28 exp1 files."
-  },
-  {
-   "severity": "minor",
-   "category": "semantics",
-   "location": "characteristics[treatment] / factor value[treatment]",
-   "message": "Lysis buffer is a sample-processing variable, not a biological perturbation; acceptable as free text since TERMS.tsv has no lysis-buffer column, but consider stating it in a protocol comment too.",
-   "evidence": "TERMS.tsv treatment = 'Treatment or perturbation applied to the sample'."
-  },
-  {
-   "severity": "minor",
-   "category": "ontology",
-   "location": "characteristics[enrichment process]",
-   "message": "'antibody enrichment' (PRIDE:0000954) is not a descendant of EFO:0009090 (it is the immunopeptidomics antibody-clone column term). No EFO/PRIDE child for methyl-peptide IP exists; acceptable, optionally use free text 'anti-monomethylarginine antibody enrichment'.",
-   "evidence": "OLS ancestors of PRIDE:0000954: PRIDE:0000017 only."
-  },
-  {
-   "severity": "minor",
-   "category": "search_parameters",
-   "location": "comment[fragment mass tolerance] exp2 rows",
-   "message": "20 ppm on exp2 rows is carried over from the exp1 search (exp2 not searched in deposit).",
-   "evidence": "summary.txt lists only 28 exp1 files."
-  }
- ]
+  "findings": [
+    {
+      "severity": "blocker",
+      "category": "label",
+      "error_class": "other",
+      "location": "comment[label] rows 1-55",
+      "message": "sdrf-tools rules reports a contribution blocker because every row is label free sample while the project PRIDE record registers SILAC. File-level evidence for the 28 exp1 searches and two checksum-matched MMA RAW files supports unlabelled runs, but a rules blocker still fails review for an SDRF meant for sdrf-annotated-datasets, and contribution requires rules to report no blocker.",
+      "evidence": "rules exit 1: BLOCKER label, record quantificationMethods SILAC PRIDE:0000315. reconcile exit 1 labelled_annotated_as_label_free. MaxQuant summary.txt Multiplicity 1 and empty Labels0 for all 28 searched 20150313 ARG_MET files. Exp1 RAW GndCl_01 SHA1 7a4a4da4ef2d4482453a342b63cff585afc966a6: y1_R 80.93% vs y1_R10 14.39%, y1_K8 0.47%. Exp2 RAW exp2_GndCl_05 SHA1 22991d1f4ebfa85934901790278c360f7507b1d3: y1_R 69.88% vs y1_R10 14.12%, y1_K8 0.19%. allPeptides unique-mass Arg10/background ratio 0.97 across 28 exp1 files."
+    },
+    {
+      "severity": "important",
+      "category": "biological_replicate",
+      "error_class": "unsupported-value",
+      "location": "characteristics[biological replicate] rows 1-55; source name rows 1-55",
+      "message": "Biological replicate 1 for 20150313 exp1 rows and 2 for 20150320 exp2 rows is inferred from the exp2 token and dates. The template says annotate biological replicate whenever known and leave the column out when unknown; do not fill 1 as a placeholder. No readable source states independent cultures.",
+      "evidence": "sample-metadata 2.0.0 biological replicate description. Manifest limitation: exp2 as replicate 2 is inferred from exp2, not stated. PRIDE protocol and Europe PMC abstract do not give replicate counts. Correction criterion: omit the column unless a methods or design source shows independent biological repeats, then keep distinct source names only for distinct samples."
+    },
+    {
+      "severity": "important",
+      "category": "search_settings",
+      "error_class": "unsupported-value",
+      "location": "comment[cleavage agent details], comment[fragment mass tolerance], comment[modification parameters] on the 27 HEK293_MMA_exp2_* rows",
+      "message": "Exp2 search settings are copied from the exp1 MaxQuant deposit. The deposited parameter file covers only the 28 20150313 files. Search settings must be checked against the deposited configuration of that search; 27 exp2 files have no such file.",
+      "evidence": "MaxQuant summary.txt lists only 20150313_QE4_UPLC7_SCL_SA_ARG_MET_GndCl_01-14 and _RIPA_01-14. parameters.txt: Fixed Carbamidomethyl (C); MS/MS tol. (FTMS) 20 ppm; no precursor tolerance field. Manifest limitation admits exp2 carry-over. Correction criterion: restrict those search claims to files covered by a deposited search, or obtain a deposited exp2 parameter file."
+    },
+    {
+      "severity": "important",
+      "category": "label",
+      "error_class": "unsupported-value",
+      "location": "comment[label] on 26 HEK293_MMA_exp2_* rows other than 20150320_QE4_UPLC7_KBS_SCL_SA_ARG_MET_exp2_GndCl_05.raw",
+      "message": "Label free sample on the remaining 26 exp2 files is not verified by a deposited search or by spectra of those files. One exp2 RAW supports unlabelled acquisition for that file only; filename series is not search-class evidence for label reagent.",
+      "evidence": "MaxQuant search has no 20150320 files. Spectra were converted only for exp2_GndCl_05 among exp2 claims. Header method text does not report SILAC vs label-free. Correction criterion: verify label file by file, or document a file-to-method mapping that covers each remaining exp2 RAW."
+    },
+    {
+      "severity": "important",
+      "category": "treatment",
+      "error_class": "unsupported-value",
+      "location": "characteristics[treatment] and factor value[treatment] rows 1-55",
+      "message": "The SDRF expands GndCl to guanidine hydrochloride lysis and RIPA to RIPA buffer lysis. Readable sources give only the tokens GndCl and RIPA. The two-group factor can stand on those tokens; the chemical expansions are unsupported specificity.",
+      "evidence": "RAW names and MaxQuant evidence.txt Experiment values are GndCl and RIPA. PRIDE sampleProcessingProtocol does not name lysis reagents. Isolated manuscript.txt and Europe PMC provide abstract only. parse_sdrf warns that both treatment strings are absent from NCIT/EFO. Correction criterion: use the source tokens, or cite a methods source that names the lysis reagents."
+    },
+    {
+      "severity": "minor",
+      "category": "instrument",
+      "error_class": "record",
+      "location": "comment[instrument] rows 1-55; annotations/PXD003700-mma-labelfree.evidence.json instrument claim",
+      "message": "The chosen Q Exactive HF value follows acquisition source order from the RAW headers, but the disagreement with PRIDE Q Exactive and MaxQuant generic Q Exactive is recorded only in claim prose, not as a conflict.",
+      "evidence": "All 55 headers: Q Exactive HF - Orbitrap MS. PRIDE instruments MS:1001911 Q Exactive. MaxQuant summary.txt Instrument Q Exactive. schema-check reports conflicts: 0."
+    },
+    {
+      "severity": "minor",
+      "category": "label",
+      "error_class": "record",
+      "location": "comment[label] rows 1-55; annotations/PXD003700-mma-labelfree.evidence.json label claim",
+      "message": "Label free sample follows the deposited search for exp1 and spectra for the checked RAW files, but the disagreement with project-level PRIDE SILAC is recorded only in prose, not as a conflict.",
+      "evidence": "PRIDE quantificationMethods SILAC. MaxQuant Multiplicity 1. schema-check conflicts: 0. Skill pass 3: value follows source order, disagreement only in prose, minor."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "error_class": "record",
+      "location": "source name, characteristics[treatment], comment[fraction identifier], comment[sample preparation batch] rows 1-55",
+      "message": "Design reconstruction from file names is last in the design source order and should be listed under uncertainties. The manifest records it only in limitations and has uncertainties: 0.",
+      "evidence": "gather-context design order: file names last; record under uncertainties. schema-check: uncertainties: 0. Manifest limitations mention filename-derived lysis, fractions, and exp2."
+    },
+    {
+      "severity": "minor",
+      "category": "organism_part",
+      "error_class": "term-granularity",
+      "location": "characteristics[organism part] rows 1-55",
+      "message": "kidney is right but coarser than Cellosaurus fetal kidney / embryonic kidney.",
+      "evidence": "Cellosaurus CVCL_0045: Derived from site Fetal kidney; UBERON=UBERON_0002113. Abstract: human embryonic kidney 293 cells. OLS UBERON:0002113 label kidney."
+    },
+    {
+      "severity": "minor",
+      "category": "cleavage_agent",
+      "error_class": "record",
+      "location": "comment[cleavage agent details] rows 1-55",
+      "message": "Trypsin is supported for the 28 searched exp1 files by MaxQuant Trypsin/P, but the PRIDE record never names the digest enzyme. Reconcile reports this as minor.",
+      "evidence": "reconcile exit 1 MINOR cleavage_agent_unsupported. MaxQuant summary.txt Protease Trypsin/P. PRIDE sampleProcessingProtocol names HpH fractionation, IP, and MS only."
+    },
+    {
+      "severity": "minor",
+      "category": "developmental_stage",
+      "error_class": "omission",
+      "location": "characteristics[developmental stage] absent; characteristics[age] rows 1-55",
+      "message": "Cellosaurus gives age Fetus for HEK293. Age not available is allowed, but optional developmental stage is omitted even though the cell-line record supplies fetal stage.",
+      "evidence": "Cellosaurus CVCL_0045 AG Fetus. human 1.1.0 developmental stage optional, example fetal stage."
+    }
+  ]
 }
