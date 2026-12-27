@@ -67,3 +67,66 @@ $ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-cove
 Manifest covers every column with a value (18 column(s)).
 exit code: 0
 
+
+===== validation round (2026-12-27T19:14:40Z) — nordic5_20261227_2005 PXD003700-hela-qc template-version repair =====
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD003700-hela-qc.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools structure annotations/PXD003700-hela-qc.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools check annotations/PXD003700-hela-qc.sdrf.tsv
+Hallucination Report: annotations/PXD003700-hela-qc.sdrf.tsv
+  Terms checked:     9
+  Verified:          9
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools score annotations/PXD003700-hela-qc.sdrf.tsv
+Quality Score: 86/100 (Good)
+
+  Completeness:  80/100 ████████░░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        50/100 █████░░░░░
+
+  Completeness issues:
+    - Missing recommended column: characteristics[ancestry category]
+    - Missing recommended column: characteristics[individual]
+    - Missing recommended column: characteristics[passage number]
+    - Missing recommended column: characteristics[culture medium]
+    - Missing recommended column: characteristics[sample storage temperature]
+    ... and 2 more
+
+  Design issues:
+    - No factor value columns defined
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools rules annotations/PXD003700-hela-qc.sdrf.tsv --record scratchpad/PXD003700/evidence/pride.json --files scratchpad/PXD003700/evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (label): Every row says label free, but a source names a labelling reagent. A multiplexed study needs one row per channel of each file, with the reagent in comment[label]. Check the study's methods: rebuild the label and channel rows if the samples were labelled; keep label free only if the methods show the labelling was not applied to these runs, and say so with the evidence. (record: the PRIDE record states SILAC labelling)
+exit code: 1
+
+===== manifest checks (2026-12-27T19:20:39Z) =====
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools schema-check --schema evidence-manifest annotations/PXD003700-hela-qc.evidence.json
+annotations/PXD003700-hela-qc.evidence.json: valid evidence-manifest
+conflicts: 0 (0 unresolved); uncertainties: 0
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools manifest-coverage annotations/PXD003700-hela-qc.sdrf.tsv annotations/PXD003700-hela-qc.evidence.json
+Manifest covers every column with a value (18 column(s)).
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools review-gate track --cwd /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005 annotations/PXD003700-hela-qc.sdrf.tsv
+tracked; exit code: 0
