@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD029885-bottomup.sdrf.tsv",
-  "artifact_sha256": "d3f248a84bbec018a185d2109e0578ec10aafcc848f4d1aa3c2c02843907bb85",
+  "artifact_sha256": "82f2c428f6185c011aeb7854f0d50f1f896be8c0079376286c4baaa56c07c6df",
   "dataset": "PXD029885",
   "sources": [
     {
@@ -83,6 +83,16 @@
       "id": "pd_muc20",
       "kind": "search-output",
       "location": "scratchpad/PXD029885/evidence/210115_Lumos__LC1200__Andy_MUC20_Tn_LysC_try_stagetip_BottomUp_1ug_20ul__2ul.pdResult"
+    },
+    {
+      "id": "header_ce",
+      "kind": "raw-file",
+      "location": "scratchpad/PXD029885/bottomup/header_collision_repair1.txt"
+    },
+    {
+      "id": "pmc_oa",
+      "kind": "publication",
+      "location": "scratchpad/PXD029885/evidence/pmc_oa.xml"
     }
   ],
   "claims": [
@@ -139,11 +149,12 @@
     {
       "id": "mat",
       "location": "characteristics[material type] rows 1-6",
-      "value": "cell line",
+      "value": "synthetic",
       "source_ids": [
-        "paper"
+        "paper",
+        "spec"
       ],
-      "evidence": "Secreted reporters from HEK293."
+      "evidence": "Methods: secreted mucin TR reporters were produced in glycoengineered HEK293 cells, purified by Ni-NTA, Lys-C O-glycodomains isolated, then digested for bottom-up MS. The assayed specimen is recombinant secreted reporter digest, not the producing cells. SAMPLE-GUIDELINES map recombinant proteins to material type synthetic. characteristics[sample material] records the isolated O-glycodomain digest identity."
     },
     {
       "id": "age",
@@ -152,7 +163,7 @@
       "source_ids": [
         "cellosaurus"
       ],
-      "evidence": "Cellosaurus age not available."
+      "evidence": "Cellosaurus CVCL_0045 age is Fetus, which is not a numeric SDRF age; age left not available."
     },
     {
       "id": "sex",
@@ -199,17 +210,50 @@
         "cellosaurus",
         "ols"
       ],
-      "evidence": "Fetal kidney did not resolve; kidney used from the Cellosaurus UBERON xref."
+      "evidence": "Cellosaurus CVCL_0045 derived-from-site is Fetal kidney with UBERON xref kidney UBERON:0002113. OLS found no UBERON or BTO term for Fetal kidney. Sampling site kidney is the Cellosaurus xref and may equal organism part. Finer Cellosaurus label was not written because it is not a valid sampling-site term."
     },
     {
       "id": "med",
       "location": "characteristics[culture medium] rows 1-6",
-      "value": "Dulbecco's Modified Eagle Medium",
+      "value": "not available",
       "source_ids": [
         "paper",
-        "ols"
+        "pmc_oa"
       ],
-      "evidence": "Paper Methods DMEM."
+      "evidence": "This paper Methods Cell culture names DMEM for adherent HEK293 and F17 for a suspension HEK293 line. Production seeded cells at 0.25e6 cells/ml for 5 days but does not name medium, orbital shaker, or suspension. No per-reporter medium table. Culture medium set not available. Cited Nason 2021 is a prior paper, not this dataset, and was not used to assign F17.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "paper",
+            "locator": "Methods, Cell culture, adherent HEK293",
+            "value": "Dulbecco's modified Eagle's medium"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, Cell culture, suspension HEK293",
+            "value": "F17 medium"
+          },
+          {
+            "source_id": "pmc_oa",
+            "locator": "Experimental procedures, Production and purification",
+            "value": "seeding cells at 0.25 x 10^6 cells/ml; medium not named"
+          }
+        ],
+        "chosen": "not available",
+        "rejected": [
+          {
+            "source_id": "paper",
+            "value": "Dulbecco's modified Eagle's medium"
+          },
+          {
+            "source_id": "paper",
+            "value": "F17 medium"
+          }
+        ],
+        "rule": "sample",
+        "status": "unresolved",
+        "note": "Same-rank Methods statements disagree. Production is not shown to be the F17 suspension protocol in this paper."
+      }
     },
     {
       "id": "assay",
@@ -1299,6 +1343,180 @@
         "paper"
       ],
       "evidence": "Search modifications from the matching complete pdResult. MappingL was unmapped and omitted. PD enzyme No-Enzyme is a search rule, not the preparation digest. Repeated modification columns are listed in the evidence text; scope is omitted because a repeated column cannot carry one joined value per cell."
+    },
+    {
+      "id": "smat-1",
+      "location": "characteristics[sample material] row 1",
+      "value": "isolated O-glycodomain digest of purified secreted MUC21 TR reporter",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Paper Methods: secreted reporters purified by Ni-NTA; purified reporters digested with Lys-C; O-glycodomains isolated by C4 HPLC; bottom-up analysis of those isolates. Glu-C digest of C4-purified MUC21 O-glycodomain."
+    },
+    {
+      "id": "smat-2",
+      "location": "characteristics[sample material] row 2",
+      "value": "isolated O-glycodomain digest of purified secreted PSGL-1 TR reporter",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Paper Methods: secreted reporters purified by Ni-NTA; purified reporters digested with Lys-C; O-glycodomains isolated by C4 HPLC; bottom-up analysis of those isolates. Glu-C digest of C4-purified PSGL-1 O-glycodomain."
+    },
+    {
+      "id": "smat-3",
+      "location": "characteristics[sample material] row 3",
+      "value": "isolated O-glycodomain digest of purified secreted SDC3 TR reporter",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Paper Methods: secreted reporters purified by Ni-NTA; purified reporters digested with Lys-C; O-glycodomains isolated by C4 HPLC; bottom-up analysis of those isolates. trypsin plus Glu-C digest of C4-purified SDC3 O-glycodomain."
+    },
+    {
+      "id": "smat-4",
+      "location": "characteristics[sample material] row 4",
+      "value": "desialylated isolated O-glycodomain digest of purified secreted MUC1 TR reporter",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Paper Methods: secreted reporters purified by Ni-NTA; purified reporters digested with Lys-C; O-glycodomains isolated by C4 HPLC; bottom-up analysis of those isolates. MUC1-core3 after C4 HPLC was desialylated with neuraminidase then Asp-N digested."
+    },
+    {
+      "id": "smat-5",
+      "location": "characteristics[sample material] row 5",
+      "value": "isolated O-glycodomain digest of purified secreted MUC1 TR reporter",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Paper Methods: secreted reporters purified by Ni-NTA; purified reporters digested with Lys-C; O-glycodomains isolated by C4 HPLC; bottom-up analysis of those isolates. Asp-N digest of C4-purified MUC1 T7/T10 O-glycodomain."
+    },
+    {
+      "id": "smat-6",
+      "location": "characteristics[sample material] row 6",
+      "value": "isolated O-glycodomain digest of purified secreted MUC20 TR reporter",
+      "source_ids": [
+        "paper",
+        "files"
+      ],
+      "evidence": "Paper Methods: secreted reporters purified by Ni-NTA; purified reporters digested with Lys-C; O-glycodomains isolated by C4 HPLC; bottom-up analysis of those isolates. trypsin digest of C4-purified MUC20 O-glycodomain."
+    },
+    {
+      "id": "ce-1",
+      "location": "comment[collision energy] row 1",
+      "value": "37% NCE",
+      "source_ids": [
+        "header_ce",
+        "files"
+      ],
+      "evidence": "Identity-checked PXD029885 RAW header for 200731_Lumos__LC2100__Andy_MUC21_SC_HEK293_GluC_BottomUp_1ug_20ul.raw: Collision Energy Mode = Fixed; ActivationType = HCD; Collision Energy (%) = 37. Thermo Collision Energy (%) written as NCE. ETD scans have no HCD collision energy.",
+      "scope": {
+        "column": "comment[collision energy]",
+        "runs": [
+          {
+            "data_file": "200731_Lumos__LC2100__Andy_MUC21_SC_HEK293_GluC_BottomUp_1ug_20ul.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "ce-2",
+      "location": "comment[collision energy] row 2",
+      "value": "30% NCE",
+      "source_ids": [
+        "header_ce",
+        "files"
+      ],
+      "evidence": "Identity-checked PXD029885 RAW header for 201117_Lumos__LC2100__Andy_PSGL1_1_Tn_LysC_C4_fr26_1ug_GluC_1_10_1ug_20ul__2ul.raw: Collision Energy Mode = Fixed; ActivationType = HCD; Collision Energy (%) = 30. Thermo Collision Energy (%) written as NCE. ETD scans have no HCD collision energy.",
+      "scope": {
+        "column": "comment[collision energy]",
+        "runs": [
+          {
+            "data_file": "201117_Lumos__LC2100__Andy_PSGL1_1_Tn_LysC_C4_fr26_1ug_GluC_1_10_1ug_20ul__2ul.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "ce-3",
+      "location": "comment[collision energy] row 3",
+      "value": "30% NCE",
+      "source_ids": [
+        "header_ce",
+        "files"
+      ],
+      "evidence": "Identity-checked PXD029885 RAW header for 201117_Lumos__LC2100__Andy_SDC3_Tn_LysC_C4_GluC_1_10_try_1ug_20ul.raw: Collision Energy Mode = Fixed; ActivationType = HCD; Collision Energy (%) = 30. Thermo Collision Energy (%) written as NCE. ETD scans have no HCD collision energy.",
+      "scope": {
+        "column": "comment[collision energy]",
+        "runs": [
+          {
+            "data_file": "201117_Lumos__LC2100__Andy_SDC3_Tn_LysC_C4_GluC_1_10_try_1ug_20ul.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "ce-4",
+      "location": "comment[collision energy] row 4",
+      "value": "27% NCE;32% NCE;39% NCE",
+      "source_ids": [
+        "header_ce",
+        "files"
+      ],
+      "evidence": "Identity-checked PXD029885 RAW header for 201124_Fusion__LC2__NewObj_Andy_MUC1_core3_LysC_1_35__C4_deSA_C18_AspN_BottomUp_1ug_20ul.raw: Collision Energy Mode = Stepped; ActivationType = HCD; Collision Energies (%) = 27,32,39. Thermo Collision Energy (%) written as NCE. ETD scans have no HCD collision energy.",
+      "scope": {
+        "column": "comment[collision energy]",
+        "runs": [
+          {
+            "data_file": "201124_Fusion__LC2__NewObj_Andy_MUC1_core3_LysC_1_35__C4_deSA_C18_AspN_BottomUp_1ug_20ul.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "ce-5",
+      "location": "comment[collision energy] row 5",
+      "value": "27% NCE;32% NCE;39% NCE",
+      "source_ids": [
+        "header_ce",
+        "files"
+      ],
+      "evidence": "Identity-checked PXD029885 RAW header for 201125_Fusion__LC2__NewObj_Andy_MUC1_Tn_T7_T10KO_LysC_1_35__C4_AspN_BottomUp_1ug_20ul.raw: Collision Energy Mode = Stepped; ActivationType = HCD; Collision Energies (%) = 27,32,39. Thermo Collision Energy (%) written as NCE. ETD scans have no HCD collision energy.",
+      "scope": {
+        "column": "comment[collision energy]",
+        "runs": [
+          {
+            "data_file": "201125_Fusion__LC2__NewObj_Andy_MUC1_Tn_T7_T10KO_LysC_1_35__C4_AspN_BottomUp_1ug_20ul.raw"
+          }
+        ],
+        "basis": "direct"
+      }
+    },
+    {
+      "id": "ce-6",
+      "location": "comment[collision energy] row 6",
+      "value": "37% NCE",
+      "source_ids": [
+        "header_ce",
+        "files"
+      ],
+      "evidence": "Identity-checked PXD029885 RAW header for 210115_Lumos__LC1200__Andy_MUC20_Tn_LysC_try_stagetip_BottomUp_1ug_20ul__2ul.raw: Collision Energy Mode = Fixed; ActivationType = HCD; Collision Energy (%) = 37. Thermo Collision Energy (%) written as NCE. ETD scans have no HCD collision energy.",
+      "scope": {
+        "column": "comment[collision energy]",
+        "runs": [
+          {
+            "data_file": "210115_Lumos__LC1200__Andy_MUC20_Tn_LysC_try_stagetip_BottomUp_1ug_20ul__2ul.raw"
+          }
+        ],
+        "basis": "direct"
+      }
     }
   ],
   "limitations": [
@@ -1306,10 +1524,12 @@
     "Bottom-up methods acquired both HCD and ETD. Only HCD is written in the single-valued dissociation column.",
     "Reconcile exits 1 because PRIDE sampleProcessingProtocol names only Lys-C while analysis digests used Asp-N, Glu-C or trypsin. Paper Methods outrank the archive protocol.",
     "OpenMS conversion fails because PSGL-1 and SDC3 precursor tolerance is not available.",
-    "Culture medium F17 versus DMEM is not resolved per reporter.",
     "Reduction and alkylation reagents are not named in the paper.",
     "HC12, StcE and BT4244 RAWs are not in this file. See annotations/PXD029885.BLOCKED.md.",
-    "PD searches used No-Enzyme and an unmapped MappingL modification; those search rules were not written as cleavage or modifications."
+    "PD searches used No-Enzyme and an unmapped MappingL modification; those search rules were not written as cleavage or modifications.",
+    "Culture medium is not available: this paper names DMEM and F17 and does not assign either medium to reporter production. The DMEM/F17 disagreement is an unresolved conflict on the culture-medium claim.",
+    "characteristics[developmental stage] omitted: Cellosaurus records Fetus, but OLS EFO has no fetal-stage term. HsapDv:0000037 is outside the column ontology.",
+    "characteristics[sampling site] remains kidney: Cellosaurus Fetal kidney did not resolve in UBERON or BTO; the Cellosaurus UBERON xref is kidney."
   ],
   "unavailable": [
     {
@@ -1349,7 +1569,7 @@
         "characteristics[developmental stage]"
       ],
       "fallback": "column omitted on HEK293 SDRFs",
-      "note": "Cellosaurus sampling site Fetal kidney did not resolve in UBERON/BTO; EFO had no fetal-stage term. Developmental stage was omitted rather than guessed."
+      "note": "Repair recheck: OLS UBERON/BTO had no Fetal kidney term; OLS EFO had no fetal-stage developmental term. HsapDv:0000037 fetal stage exists but is not EFO. Sampling site kept as kidney from the Cellosaurus UBERON xref. Developmental stage omitted."
     },
     {
       "location": "OLS StcE and BT4244 in PSI-MS",
@@ -1375,6 +1595,14 @@
       "reason": "PSGL-1 and SDC3 have no matching pdResult",
       "candidate_sources": [
         "files"
+      ]
+    },
+    {
+      "column": "characteristics[culture medium]",
+      "reason": "This paper names DMEM and F17 and does not assign either medium to reporter production",
+      "candidate_sources": [
+        "paper",
+        "pmc_oa"
       ]
     }
   ]
