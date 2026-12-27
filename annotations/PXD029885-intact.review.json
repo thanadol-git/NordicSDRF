@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD029885-intact.sdrf.tsv",
+  "artifact_sha256": "a7fef155dff7d88519c3c448187c2558b3f31ff12ee170ce4d67aafbf6f2ff13",
+  "verdict": "FAIL",
+  "summary": "Independent review failed: all 21 intact RAW headers are Full MS only, which contradicts Data-dependent acquisition; culture medium DMEM is not established for the secreted-reporter productions; and untreated MUC22 intact MS carries an annotated N-glycan that is absent from modification parameters. File mapping, templates, and ontology labels otherwise hold. Genotype COSMC versus C1GALT1 on five Tn rows is an unresolved, flagged conflict.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh adversarial reviewer; producer transcript, provenance, BLOCKED.md, annotation report and prior reviews were not used as evidence"
+  },
+  "evidence_manifest": "annotations/PXD029885-intact.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived from the SDRF: ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0, top-down v1.0.0. parse_sdrf validate-sdrf with one -t per template exited 0 with warnings only (missing recommended comment[technical replicate]; PNGase F and neuraminidase not exact NCIT/EFO treatment labels). sdrf-tools structure: OK. Required columns present; 21 rows, 41 columns; reserved words used where allowed."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 9/9 terms verified, CLEAN. Independent OLS/verify: Lys-C MS:1001309, HexNAc UNIMOD:43, Hex(1)HexNAc(2) UNIMOD:148, middle-down proteomics MS:1003354, Orbitrap Fusion Lumos MS:1002732, Data-dependent acquisition PRIDE:0000627, kidney UBERON:0002113, DMEM NCIT:C185409, HEK293 CVCL_0045. Labels match accessions. DDA is a real PRIDE descendant of PRIDE:0000659; the error is that the acquisition is not DDA, not a bad accession."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Identity asserted: pride.json accession PXD029885; files.json and pride_files_all.json projectAccessions PXD029885 (45 files, 34 RAW); manuscript/SI/OA XML title and PMC8980628 / PMID 35247390 / PXD029885 match this paper; Cellosaurus CVCL_0045 is HEK293. Ignored as wrong identity: pxd024851_*.json, mmc1.txt/mmc2.txt (unrelated papers), UNAVAILABLE_biostudies_*_WRONG_PAPER.*. Europe PMC supplementaryFiles retry timed out; on-disk pmc_mmc1.xlsx, pmc_mmc2.pdf and Supporting_File_1.xlsx match this paper. File-level acquisition: 21/21 RAW headers name Orbitrap Fusion Lumos, method Full MS only, no ActivationType; MS1 resolution 15K on four 2019 files and 7.5K on 17 later files (supported). DDA contradicted on 21/21 files. Dissociation not available is consistent with Full MS only (HCD tokens in dumps are binary noise). Culture medium DMEM: 0/21 files supported as the production medium; paper names DMEM for adherent HEK293 and F17 for suspension HEK293, and production used 0.25e6 cells/ml. N-glycan omitted on row 2 (1 contradicted file 190313 MUC22 intact without PNGaseF). Other sample fields (organism, cell line, sex female, disease normal, Lys-C from Methods, PNGase F / neuraminidase treatments, later-row C1GALT1 / T7T10 / core3 genotypes) match paper/SI. Unresolved flagged genotype conflict remains on rows 1-4 and 8."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 21 comment[data file] values are unique deposited .raw names in PXD029885 files.json. No duplicates, no non-raw files, no invented names. This sibling SDRF is not required to cover the other 13 deposited RAWs (bottom-up, StcE/BT4244, HC12, AOSM)."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "21 source names, each one RAW and one reporter/genotype/treatment combination. Factor columns mirror characteristics row by row. Biological replicate is 1 throughout; paper states intact analyses were in general performed once. Multi-group design is encoded as characteristics[genotype], characteristics[reporter] and characteristics[treatment] with matching factor values, not hidden only in source name. Fraction identifier 1 is used for one isolated HPLC fraction per file."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "Row 2 untreated MUC22 intact MS is annotated in Supporting File 1 Suppl. Fig. 2 with N-glycan NeuAc1-Gal5-GlcNAc4-Fuc1, but comment[modification parameters] lists only HexNAc. Culture medium asserts DMEM without a production-medium statement. Optional developmental stage and technical replicate omissions are noted as minor. No fabricated sample identities were found."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Frozen digest a7fef155dff7d88519c3c448187c2558b3f31ff12ee170ce4d67aafbf6f2ff13 unchanged at end of review. Commands: parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines -t top-down (exit 0); sdrf-tools structure (0); check (0); score 96/100 (0); rules --record pride.json --files files.json (0, no blocker); reconcile --record pride.json --accession PXD029885 without --files (0); schema-check evidence manifest (valid; 11 conflicts, 5 unresolved genotype); manifest-coverage (every valued column covered); manifest-scope (binding ok, 0 mismatch)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "acquisition",
+      "error_class": "source-misread",
+      "location": "comment[proteomics data acquisition method] rows 1-21",
+      "message": "Data-dependent acquisition is contradicted by every intact RAW header, which records Full MS only and no MS2 activation. The manifest infers DDA from untargeted Orbitrap acquisition.",
+      "evidence": "All 21 claimed RAW headers: Full MS only OT(15k) or OT(7500); no ActivationType. Paper Intact MS analysis: Orbitrap detection of intact masses, resolution 7500, microscans 20. PRIDE:0000627 means DDA/MS2 selection. OLS children of PRIDE:0000659 are DDA, DIA, PRM and SRM; none is Full MS. Correction: do not assert DDA; record the Full MS-only acquisition and the ontology gap."
+    },
+    {
+      "severity": "important",
+      "category": "culture_medium",
+      "error_class": "unsupported-value",
+      "location": "characteristics[culture medium] rows 1-21",
+      "message": "DMEM is written for every secreted mucin-reporter production, but the paper states DMEM for general HEK293 culture and F17 for a suspension HEK293 line, and production was seeded at 0.25e6 cells/ml without naming the medium.",
+      "evidence": "Paper Methods, Cell culture: HEK293 in DMEM; suspension HEK293 in F17. Production: seeding 0.25 x 10^6 cells/ml for 5 days. Manifest limitations already note F17 uncertainty. Correction: use F17 if production was the suspension protocol, otherwise not available, and keep the limitation."
+    },
+    {
+      "severity": "important",
+      "category": "modification",
+      "error_class": "omission",
+      "location": "comment[modification parameters] row 2; file 190313_Lumos__LC1200__nanoFlex_Andy_MUC22_Try_130319__IntactMass_HighC_1h_OT_15k__300nL_1.raw",
+      "message": "Untreated MUC22 intact MS carries an annotated N-glycan, but the SDRF lists only Tn HexNAc.",
+      "evidence": "Supporting File 1 Suppl. Fig. 2 right panel footnote: with N-glycan (NeuAc1-Gal5-GlcNAc4-Fuc1). Paper Results: MUC22 N-glycan sequon; PNGaseF shifts major glycoforms by ~2500 Da. Row 2 treatment is not applicable and the filename has no PNGaseF. Top-down template: list modifications known or expected in the sample. Correction: add Hex, HexNAc, dHex and NeuAc (or equivalent N-glycan composition) on row 2."
+    },
+    {
+      "severity": "minor",
+      "category": "acquisition",
+      "error_class": "record",
+      "location": "comment[ms1 resolution] rows 1-4",
+      "message": "Header 15K versus paper 7500 is described in claim prose but is not recorded as a conflict.",
+      "evidence": "RAW headers for the four 2019 files: Orbitrap Resolution = 15K. Paper Methods: 7500 at m/z 200. SDRF follows the headers. Skill: a disagreement recorded only in prose is minor."
+    },
+    {
+      "severity": "minor",
+      "category": "instrument",
+      "error_class": "record",
+      "location": "comment[instrument] rows 1-21",
+      "message": "PRIDE lists Orbitrap Fusion and Orbitrap Fusion Lumos; headers of these 21 files name Lumos. The instrument claim does not record that conflict.",
+      "evidence": "pride.json instruments: Orbitrap Fusion Lumos MS:1002732 and Orbitrap Fusion MS:1002416. All 21 claimed headers: Orbitrap Fusion Lumos. SDRF value follows the headers."
+    },
+    {
+      "severity": "minor",
+      "category": "sampling_site",
+      "error_class": "term-granularity",
+      "location": "characteristics[sampling site] rows 1-21",
+      "message": "Sampling site is kidney, coarser than Cellosaurus Fetal kidney.",
+      "evidence": "Cellosaurus CVCL_0045 derived-from-site Fetal kidney, xref UBERON kidney. Cell-lines template: sampling site preserves the original Cellosaurus source term. Manifest records a resolved conflict choosing kidney."
+    },
+    {
+      "severity": "minor",
+      "category": "modification",
+      "error_class": "omission",
+      "location": "comment[modification parameters] rows 1-21",
+      "message": "Supporting mass tables annotate oxidation and deamidation on several reporters; those sample modifications are not listed.",
+      "evidence": "Supporting File 1 footnotes: *-[Oxidation]x1 and #-[Deamidation] on Fig. 2/3 and Suppl. Fig. 2. Top-down template asks for modifications known or expected in the sample, at least the common ones."
+    },
+    {
+      "severity": "minor",
+      "category": "modification",
+      "error_class": "omission",
+      "location": "comment[modification parameters] row 21",
+      "message": "Desialylated core3 MUC1 is annotated only with Hex(1)HexNAc(2); the paper also reports residual Tn HexNAc and core1 HexHexNAc.",
+      "evidence": "Paper Results: residual core1 at PDTR/GSTA and glycoforms with a single HexNAc. Supporting File Fig. 4A includes HexNAc and Hex compositions besides HexHexNAc2."
+    },
+    {
+      "severity": "minor",
+      "category": "genotype",
+      "error_class": "record",
+      "location": "characteristics[genotype] rows 1-4 and 8",
+      "message": "Unresolved SimpleCell Tn is flagged, but the conflict observations are copied across reporters and omit reporter-specific SI/xlsx labels, including MUC22 Suppl. Fig. 2 COSMC versus C1GALT1.",
+      "evidence": "SI Fig. S2: untreated MUC22 HEK293KO COSMC, PNGaseF MUC22 HEK293KO C1GALT1. PMC mmc1 Suppl. Fig. 2: MUC22 dCOSMC; deposited Supporting File: MUC22 dC1GALT1. PMC Fig. 3: MUC5AC/MUC13 dCOSMC; Supporting File Fig. 3: dC1GALT1. PMC Suppl. Fig. 3: MUC2 TR1/TR2 dCOSMC; Supporting File: dC1GALT1. Table 1 title: HEK293KO C1GALT1. The unresolved flag and uncertainties entry keep this from being an important genotype error."
+    },
+    {
+      "severity": "minor",
+      "category": "technical_replicate",
+      "error_class": "omission",
+      "location": "comment[technical replicate] missing; rows 1-21",
+      "message": "Recommended technical replicate column is absent although the paper states intact MS analyses were in general performed once.",
+      "evidence": "Paper Results: intact MS analyses presented were in general performed once. parse_sdrf warns that comment[technical replicate] is missing. Do not use 1 as a placeholder unless replicate identity is known per run; here the paper supports a single acquisition."
+    }
+  ]
+}

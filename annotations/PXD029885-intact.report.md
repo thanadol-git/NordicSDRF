@@ -1,6 +1,6 @@
 # PXD029885-intact annotation report
 
-Status: REVIEW_PENDING_EXTERNAL
+Status: REVIEW_FAILED
 
 ## Size
 - Rows: 21
@@ -19,7 +19,7 @@ ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0, top-down v1.0.0. Middle-d
 validate-sdrf exit 0 with warnings (technical replicate missing; PNGase F and neuraminidase not in NCIT/EFO). structure OK. rules exit 0. reconcile exit 0. convert-openms exit 1: precursor tolerance not available.
 
 ## Review
-External reviewer hand-off. This producer did not dispatch, approve or self-review. Status REVIEW_PENDING_EXTERNAL.
+Independent review of digest `a7fef155dff7d88519c3c448187c2558b3f31ff12ee170ce4d67aafbf6f2ff13` is FAIL. Important findings: all 21 intact RAW headers are Full MS only, which contradicts Data-dependent acquisition; DMEM is not established for secreted-reporter production; untreated MUC22 intact MS omits the annotated N-glycan. Provenance `--step review` recorded this FAIL. This file is not contribute-ready.
 
 ## Open items
 - `not available`: age; dissociation method; precursor/fragment tolerance; ms2 resolution.
