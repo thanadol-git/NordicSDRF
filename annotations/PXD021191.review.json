@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD021191.sdrf.tsv",
+  "artifact_sha256": "022ec83b5a1c982259197248caff7982d17cb8b998e153c8eb68be39e7915413",
+  "verdict": "FAIL",
+  "summary": "Independent review of PXD021191 hash 022ec83b failed. parse_sdrf pipelines 2.0.0 exits 1 because comment[cleavage agent details] is NT=ProAlanase with no MS accession, and live OLS has no ProAlanase cleavage-agent term. HeLa characteristics[disease] is endocervical adenocarcinoma, while the paper and PRIDE both name cervix carcinoma (DOID:2893) and no structured conflict records that disagreement. File mapping, acquisition headers, search settings, and replicate structure otherwise match the isolated PXD021191 evidence.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh independent reviewer without producer transcript; isolated scratchpad/PXD021191 evidence only; shared worktree evidence/ belongs to PXD022368 and was not used"
+  },
+  "evidence_manifest": "annotations/PXD021191.evidence.json",
+  "coverage": {
+    "deposited_runs": 25,
+    "annotated_runs": 25,
+    "matched_runs": 25,
+    "fraction": 1.0,
+    "missing": [],
+    "invented": []
+  },
+  "checks": {
+    "spec_compliance": {
+      "status": "fail",
+      "evidence": "Active templates derived from the SDRF are NT=ms-proteomics;VV=v2.0.0, NT=human;VV=v1.1.0 and NT=cell-lines;VV=v1.1.0; comment[sdrf version] is v2.0.0 on all 25 rows. parse_sdrf pipelines 2.0.0 validate-sdrf -t ms-proteomics -t human -t cell-lines exited 1: ERROR Term NT=ProAlanase in comment[cleavage agent details] is not in ontology list ms. sdrf-tools structure exited 0. Column order, reserved words, and required columns otherwise match the template union."
+    },
+    "ontology_integrity": {
+      "status": "fail",
+      "evidence": "Live OLS resolved the other controlled values, including Asp-N MS:1001304, glutamyl endopeptidase MS:1001917, Trypsin MS:1001251, Q Exactive HF-X MS:1002877, Orbitrap Exploris 480 MS:1003028, HCD PRIDE:0000590, Data-dependent acquisition PRIDE:0000627, orbitrap MS:1000484, UNIMOD:4 and UNIMOD:21, HeLa EFO:0001185, K562 EFO:0002067, HEK293T cell CLO:0037372, uterine cervix UBERON:0000002, hemolymphoid system UBERON:0002193, kidney UBERON:0002113, DMEM NCIT:C185409, African American HANCESTRO:0568, European ancestry HANCESTRO:0005, cervix carcinoma DOID:2893, endocervical adenocarcinoma MONDO:0000554 / DOID:0050940, and blast phase CML MONDO:0006115. OLS MS search for ProAlanase, Pro/Ala-specific protease and ProAla-protease returned numFound 0. proline endopeptidase MS:1001916 and unspecific cleavage MS:1001956 are different enzymes. sdrf-tools check exited 1 because HCD PRIDE:0000590 is flagged as wrong ontology against an MS-only check list; TERMS.tsv allows MS and PRIDE for dissociation method. detect_hallucinations confirmed that single wrong_ontology entry and 0 hallucinated terms. audit-existing reported major cv_term_no_accession for NT=ProAlanase."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Identity: scratchpad pride.json, files.json, live project.json and files_all.json all assert PXD021191; PMC7710147 text mentions PXD021191. Per-field file counts: instrument 25/25 supported (20 Q Exactive HF-X, 5 Orbitrap Exploris 480 from RAW headers); collision energy 25/25 (QE nce 28, Exploris HCD Collision Energy (%) = 30); DDA/HCD/orbitrap MS2 25/25; precursor 4.5 ppm and fragment FTMS 20 ppm 25/25 from mqpar/search-params; human primary mods 22/22 and N3ICD mods 3/3 from mqpar; cleavage Asp-N/Glu-C/trypsin supported by paper Methods (ProAlanase supported as the enzyme name on 15 files, not as an MS term). HeLa disease is contradicted on 19/19 HeLa rows by paper Methods 'Human epithelial cervix carcinoma HeLa cells' and PRIDE DOID:2893 cervix carcinoma. Instrument Exploris vs paper Q Exactive HF-X and K562 DTT/IAA vs PRIDE TCEP/CAA are recorded resolved conflicts and follow acquisition/sample order. Supplementary xlsx files were opened; they are MaxQuant/PEAKS result tables and do not add a sample-assignment map that contradicts the SDRF. GitHub code-search unavailable entry is reason other/401, not transient."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "live/files_all.json projectAccessions is PXD021191 and lists 25 .raw files among 38 files. SDRF comment[data file] matches those 25 names exactly, with no duplicates, missing or invented files. evidence/files.json accession PXD021191 lists the same 25 RAW names. Search archives map onto those RAW files, including PAC_old_01 in the IS vs PAC mqpar."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Seven source names: HeLa_multienzyme 10 process replicates of one lysate (Asp-N 3, Glu-C 3, trypsin 4); HeLa_PA 4 optimal ProAlanase replicates; HeLa_IS_PAC 5 aliquots (2 IS + 3 PAC including PAC_old_01); K562 3 aliquots; three N3ICD biological replicates with distinct source names. Paper Experimental Design supports those counts. Factors cell line, digestion protocol and protease mirror the characteristics and encode the study comparisons. Biological replicate is 1 on process-replicate lysates and 1-3 on N3ICD. Technical-replicate integers run 1..n within each shared source name, which keeps the row coordinate unique."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "HeLa disease is written as endocervical adenocarcinoma, which is finer than the paper and PRIDE phrase cervix carcinoma. Culture medium is the NCIT DMEM label while the paper names DMEM high glucose with Glutamax; that coarser medium value is documented. No invented ProAlanase accession was added. N3ICD sample material records the FLAG-IP murine gel band rather than dropping it because demographics were not available."
+    },
+    "deterministic_validation": {
+      "status": "fail",
+      "evidence": "parse_sdrf 2.0.0 validate-sdrf exit 1 (ProAlanase ontology ERROR). structure exit 0. check exit 1. score exit 0 (99/100; missing recommended characteristics[individual]). rules --record scratchpad/PXD021191/evidence/pride.json --files scratchpad/PXD021191/evidence/files.json exit 0. schema-check evidence-manifest exit 0 (conflicts: 3, 0 unresolved; uncertainties: 4). manifest-coverage exit 0. manifest-scope exit 0, digest 022ec83b5a1c982259197248caff7982d17cb8b998e153c8eb68be39e7915413 unchanged. reconcile exit 0 with MINOR cleavage_agent_unsupported. contract -t ms-proteomics@2.0.0 -t human@1.1.0 -t cell-lines@1.1.0 exited 2 because the local template registry failed to load dia-acquisition; templates were read from spec YAML instead. Producer validation log also records parse_sdrf exit 1."
+    }
+  },
+  "findings": [
+    {
+      "severity": "blocker",
+      "category": "cleavage_agent",
+      "error_class": "spec-format",
+      "location": "comment[cleavage agent details] rows 11-25",
+      "message": "NT=ProAlanase has no AC= accession and is not an MS ontology term, so parse_sdrf 2.0.0 exits 1. Correction criterion: encode a live MS cleavage-agent term that names the preparation enzyme, or otherwise make the column pass parse_sdrf without inventing an accession or substituting a different enzyme such as proline endopeptidase MS:1001916 or unspecific cleavage. If no legal MS encoding exists, the SDRF remains blocked for contribution.",
+      "evidence": "Paper Methods and MaxQuant name ProAlanase / Pro/Ala-specific protease / ProAla-protease. Live OLS MS search for ProAlanase returned numFound 0. parse_sdrf: ERROR Term NT=ProAlanase in column comment[cleavage agent details] is not found in the given ontology list ms. TERMS.tsv requires MS terms and disallows not available for this column."
+    },
+    {
+      "severity": "important",
+      "category": "disease",
+      "error_class": "weaker-source",
+      "location": "characteristics[disease] rows 1-10,14-15,19-25",
+      "message": "HeLa disease is endocervical adenocarcinoma, which goes against sample-metadata source order. Correction criterion: use the paper/PRIDE disease cervix carcinoma (OLS DOID:2893), or record an unresolved conflict whose note gives a checkable dataset fact against the paper, with the column flagged in limitations or uncertainties.",
+      "evidence": "Paper Methods: 'Human epithelial cervix carcinoma HeLa cells'. Live PRIDE PXD021191 diseases include DOID:2893 cervix carcinoma. OLS cervix carcinoma label is DOID:2893. Cellosaurus CVCL_0030 lists HPV-related endocervical adenocarcinoma. The manifest cites the paper phrase in prose and records no conflict."
+    },
+    {
+      "severity": "minor",
+      "category": "culture_medium",
+      "error_class": "term-granularity",
+      "location": "characteristics[culture medium] HeLa and HEK293T rows",
+      "message": "Culture medium is Dulbecco's Modified Eagle Medium, coarser than the paper formulation. Correction criterion: keep the NCIT DMEM term only with the documented limitation, or use a legal term that preserves high glucose and Glutamax if one exists.",
+      "evidence": "Paper: DMEM high glucose with Glutamax (Invitrogen, 31966-021) with 10% FBS. OLS NCIT:C185409 label is Dulbecco's Modified Eagle Medium. Manifest limitations already note the missing high-glucose/Glutamax term."
+    },
+    {
+      "severity": "minor",
+      "category": "sampling_site",
+      "error_class": "term-granularity",
+      "location": "characteristics[sampling site] rows 16-18",
+      "message": "HEK293T sampling site is kidney, coarser than Cellosaurus fetal kidney. Correction criterion: preserve the Cellosaurus source wording fetal kidney if that value is intended for sampling site.",
+      "evidence": "Cellosaurus CVCL_0063 derived-from site is Fetal kidney, xref UBERON kidney. Live OLS UBERON search for fetal kidney returned numFound 0. SDRF characteristics[sampling site] is kidney."
+    },
+    {
+      "severity": "minor",
+      "category": "disease",
+      "error_class": "term-granularity",
+      "location": "characteristics[disease] rows 11-13",
+      "message": "K562 disease is finer than the PRIDE project disease myeloid leukemia. Correction criterion: if sample order is applied strictly after a silent paper, use myeloid leukemia; otherwise keep the Cellosaurus blast-phase term and record the PRIDE disagreement.",
+      "evidence": "Paper names commercial K562 lysate and does not name the donor disease. PRIDE diseases include DOID:8692 myeloid leukemia. Cellosaurus lookup lists Chronic myelogenous leukemia. OLS MONDO:0006115 label matches the SDRF value."
+    },
+    {
+      "severity": "minor",
+      "category": "individual",
+      "error_class": "omission",
+      "location": "characteristics[individual] missing on all rows",
+      "message": "The human template recommends characteristics[individual], and the column is absent. Correction criterion: add the recommended column with a reserved word or a documented donor identifier for each cell-line source.",
+      "evidence": "sdrf-tools score: Missing recommended column: characteristics[individual]. Human template 1.1.0 lists characteristics[individual] as recommended."
+    }
+  ]
+}
