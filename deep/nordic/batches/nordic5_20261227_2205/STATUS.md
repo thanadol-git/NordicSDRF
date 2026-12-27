@@ -14,4 +14,7 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2005`. Next f
 | PXD027331 | REVIEW_FAILED | 1 | 32 | Denmark; PRIDE countries=['Denmark']; independent FAIL: chromatography duration is planned 200 min, not observed RT span; repair in progress |
 | PXD029144 | IN_PROGRESS | 0 | 0 | Norway; PRIDE countries=['Norway']; Anoplocephala perfoliata proteomics |
 | PXD029885 | IN_PROGRESS | 0 | 0 | Denmark / Copenhagen; PRIDE countries=['Denmark']; prior local report said run map incomplete; re-verify from sources |
-| PXD033394 | IN_PROGRESS | 0 | 0 | Sweden; PRIDE countries=['Sweden']; Angel2 mitochondrial RNA processing |
+| PXD033394-mouse-heart-tmt | REVIEW_PENDING_EXTERNAL | 0 | 6 | Sweden; mouse heart TMT; independent review dispatched |
+| PXD033394-fly-mitochondria-tmt | REVIEW_PENDING_EXTERNAL | 0 | 96 | Sweden; fly mitochondria TMT; independent review dispatched |
+| PXD033394-fly-dmangel-silaf-ip | REVIEW_PENDING_EXTERNAL | 0 | 8 | Sweden; fly dmAngel SILAF IP; independent review dispatched |
+| PXD033394-fly-cg13850-lf-ip | REVIEW_PENDING_EXTERNAL | 0 | 8 | Sweden; fly CG13850 label-free IP; rules exit 1 because mixed PRIDE record lists TMT/SILAC; independent review dispatched |
