@@ -1,6 +1,6 @@
 # PXD029885-bottomup annotation report
 
-Status: REVIEW_PENDING_EXTERNAL
+Status: REVIEW_FAILED
 
 ## Size
 - Rows: 6
@@ -19,7 +19,7 @@ Six HEK293 sources: MUC21 Glu-C, PSGL-1 Glu-C, SDC3 trypsin+Glu-C, MUC1 core3 As
 validate-sdrf exit 0 with warnings after modification padding. structure OK. rules exit 0. reconcile exit 1 on analysis enzymes versus PRIDE Lys-C-only protocol. convert-openms exit 1 because PSGL-1/SDC3 precursor tolerance is not available.
 
 ## Review
-External reviewer hand-off. This producer did not dispatch, approve or self-review. Status REVIEW_PENDING_EXTERNAL.
+Independent review of digest `d3f248a84bbec018a185d2109e0578ec10aafcc848f4d1aa3c2c02843907bb85` is FAIL. Important findings: DMEM is not uniquely supported because Methods also name F17; material type `cell line` describes the producing cells rather than the purified secreted reporter. Provenance `--step review` recorded this FAIL. This file is not contribute-ready.
 
 ## Open items
 - `not available`: age; reduction; alkylation; PSGL-1 and SDC3 search settings.

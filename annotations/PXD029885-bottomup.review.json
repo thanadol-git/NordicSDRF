@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD029885-bottomup.sdrf.tsv",
+  "artifact_sha256": "d3f248a84bbec018a185d2109e0578ec10aafcc848f4d1aa3c2c02843907bb85",
+  "verdict": "FAIL",
+  "summary": "Independent review of the six claimed bottom-up rows found two important sample-metadata errors: culture medium is written as DMEM although Methods also name F17 and do not assign either medium to these productions, and material type is cell line although the assayed specimen is purified secreted mucin TR reporter / isolated O-glycodomain digest. File mapping, templates, and per-run instrument and search values for the claimed files otherwise hold. Verdict FAIL.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh adversarial reviewer; producer transcript, provenance, BLOCKED.md, annotation report and previous reviews not used as evidence"
+  },
+  "evidence_manifest": "annotations/PXD029885-bottomup.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Active templates derived from the SDRF comment[sdrf template] cells and independently checked against templates.yaml: ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0. parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exited 0 with warnings only (missing recommended comment[technical replicate]; neuraminidase not in ncit/efo). sdrf-tools structure: OK. Six data rows, reserved words used where allowed, no empty cells."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 22 terms, 0 hallucinated, 0 label mismatches, 0 wrong ontology, 0 UNIMOD swaps, CLEAN. OLS confirmed kidney UBERON:0002113, Dulbecco's Modified Eagle Medium NCIT:C185409. Cellosaurus lookup HEK293 CVCL_0045; sex Female; sampling site Fetal kidney. Treatment neuraminidase remains a parse_sdrf warning, not a hallucinated required term."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Identity asserted before use: files.json accession PXD029885; pride.json accession/title match this paper; pride_files_all.json n=45 all projectAccessions PXD029885; manuscript/OA PMC8980628 title matches and cites PXD029885; biostudies S-EPMC8980628 title matches; SI pmc_mmc2.pdf title matches; pmc_mmc1.xlsx and Supporting_File_1.xlsx sheets are this paper (PRIDE workbook has extra sheet Suppl. Figure 7 (replicates) about intact MUC1 core3 R1/R2). Quarantined wrong-paper files: mmc1.txt wolf serology; mmc2.txt CAR-T FOXP3; UNAVAILABLE_biostudies_*_WRONG_PAPER.*; PXD024851 files/pride; nason2021 is a cited prior paper, not this dataset. Europe PMC supplementaryFiles retry timed out; PMC mmc1.xlsx retry returned reCAPTCHA HTML; local identity-checked SI/xlsx were used. Per claimed field joined by filename: instrument 6/6 supported by independent raw-header strings (Lumos rows 1-3,6; Fusion rows 4-5); DDA 6/6 headers+Methods; dissociation HCD written on 6/6 files whose headers also show ActivationType ETD, recorded as unresolved plus limitations/uncertainties (open question, not a finding); cleavage 6/6 paper Methods/Results/SI plus filenames; precursor/fragment/modifications: 4/4 matching pdResults support 10 ppm, 0.02 Da and the written UNIMOD lists (MUC21, MUC1-core3, MUC1-T7T10KO, MUC20 WorkflowInputFiles match those RAWs); PSGL-1 and SDC3 2/2 search fields not available, no matching pdResult in the deposit. Genotype/reporter/treatment supported by paper, SI S4/S5/S6 and filenames, including neuraminidase for MUC1-core3 deSA. Culture medium DMEM 0/6 uniquely supported: Methods name both DMEM and F17, production seeded at 0.25e6 cells/ml, no per-reporter table, disagreement only in limitations. Material type cell line 0/6: paper states secreted reporters purified by Ni-NTA and bottom-up analysis of isolated O-glycodomains. Organism/sex/cell line/Cellosaurus 6/6 supported. Reduction/alkylation reagents not named; left not available."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 6 comment[data file] names are unique RAW files in PXD029885 files.json, pride_files_all.json and the PRIDE FTP URLs in files.json. No invented or duplicate files. Matching pdResults name the same RAW stems (PD parentheses vs deposit underscores). Review limited to files claimed in this artifact; other deposited PXD029885 runs were not required."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Six distinct source names for six distinct reporter/genotype/digest samples; one RAW per source; fraction identifier 1 matches one acquisition per isolate (filename fr26 is a purified isolate, not a multi-file fraction set). Factors genotype, reporter and treatment mirror characteristics row by row. MUC1 appears twice with different genotypes (COSMC/B3GNT6 vs C1GALT1/GALNT7/10). Paper used one representative clone; bottom-up runs are not a named replicate series. Supporting_File_1 sheet Suppl. Figure 7 (replicates) concerns intact MUC1-core3, not these bottom-up RAWs."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "Documented specimen identity was discarded: Methods produce secreted mucin TR reporters, purify them by Ni-NTA, then isolate Lys-C O-glycodomains for bottom-up MS, but every row writes characteristics[material type]=cell line and no characteristics[sample material] preserves secretome/reporter context. Culture medium is asserted as DMEM without resolving the Methods F17 alternative. Optional collision energy and developmental stage omissions are lesser gaps. MappingL and No-Enzyme search rules were correctly left out of modification/cleavage columns."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "PYTHONPATH=/tmp/sdrf-skills-main-wt; parse_sdrf=/tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf exit 0; python=/tmp/sdrf-pipelines-2/bin/python -m tools structure exit 0; check exit 0 CLEAN; score 95/100; rules --record pride.json --files files.json exit 0; schema-check evidence-manifest valid; manifest-coverage complete (27 columns); manifest-scope Binding ok, no problem found. reconcile --record pride.json --accession PXD029885 without --files exited 1 on cleavage_agent_contradicted vs PRIDE Lys-C-only protocol; paper Methods outrank that archive protocol and the SDRF records Lys-C plus the analysis enzymes. Artifact digest unchanged at end of review."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "culture_medium",
+      "error_class": "unsupported-value",
+      "location": "characteristics[culture medium] rows 1-6",
+      "message": "DMEM is written for every row, but Methods name two HEK293 media and do not assign either medium to these reporter productions. Same-rank paper statements disagree and no unresolved conflict records the culture-medium claim.",
+      "evidence": "Paper Cell culture: 'HEK293 cells were cultured in Dulbecco's modified Eagle's medium' and 'A suspension HEK293 cell line was cultured in an orbital shaker in F17 medium'. Production: 'seeding cells at 0.25 × 10^6 cells/ml and culturing for 5 days'. No per-sample medium table in Supporting_File_1 or SI. Manifest limitation notes F17 versus DMEM, but the culture-medium claim has no conflict with status unresolved."
+    },
+    {
+      "severity": "important",
+      "category": "material_type",
+      "error_class": "source-misread",
+      "location": "characteristics[material type] rows 1-6",
+      "message": "material type cell line describes the producing cells, not the assayed specimen, which is purified secreted mucin TR reporter / isolated O-glycodomain digest. Specimen identity is also absent from any sample-material column.",
+      "evidence": "Paper Methods: 'Glycoengineered HEK293 cell lines stably expressing secreted mucin reporters were used for production'; 'Secreted reporters were purified by nickel-nitrilotriacetic acid affinity chromatography'; bottom-up analysis used C4 HPLC-purified O-glycodomains. TERMS/sample-metadata: material type is 'Type of biological material being analyzed'. Manifest claim mat cites 'Secreted reporters from HEK293' yet the SDRF value is cell line."
+    },
+    {
+      "severity": "minor",
+      "category": "sampling_site",
+      "error_class": "term-granularity",
+      "location": "characteristics[sampling site] rows 1-6",
+      "message": "sampling site kidney is coarser than the Cellosaurus source label Fetal kidney.",
+      "evidence": "Cellosaurus CVCL_0045 derived-from-site: Fetal kidney, UBERON xref kidney UBERON:0002113. SDRF sampling site is kidney, matching organism part rather than the original Cellosaurus site string. Fetal kidney did not resolve in UBERON."
+    },
+    {
+      "severity": "minor",
+      "category": "developmental_stage",
+      "error_class": "omission",
+      "location": "characteristics[developmental stage] omitted; all rows",
+      "message": "Optional developmental stage is omitted although Cellosaurus records HEK293 donor age as Fetus.",
+      "evidence": "Cellosaurus CVCL_0045 age Fetus. Human template documentation lists fetal stage among EFO developmental-stage examples; cell-lines allows the optional column. Age is correctly not available because Fetus is not a numeric age. OLS EFO query for fetal stage did not return a single EFO fetal-stage hit; HsapDv:0000037 fetal stage exists."
+    },
+    {
+      "severity": "minor",
+      "category": "acquisition",
+      "error_class": "omission",
+      "location": "comment[collision energy] omitted; all 6 claimed raw files",
+      "message": "Optional collision energy is omitted although each claimed raw header records HCD activation and collision-energy settings.",
+      "evidence": "Independent header parse: MUC21 and MUC20 Lumos Collision Energy (%) = 37, method top5HCD_ETD; PSGL-1 and SDC3 Lumos Collision Energy (%) = 30, method top5HCD(30%)_5ETD; MUC1 Fusion methods NO_top5ETD(cal)_top5HCD(18) with Collision Energy Mode = Stepped. Column is optional in ms-proteomics 2.0.0."
+    }
+  ]
+}
