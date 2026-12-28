@@ -13,7 +13,7 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2205`. Next f
 | PXD039681-peptides | REVIEW_FAILED | 1 | 6 | Sweden; independent FAIL on search settings and deposited zip names; repair written but not revalidated; campaign stopped |
 | PXD039681-muc5b | REVIEW_FAILED | 1 | 2 | Sweden; independent FAIL on unsupported Oxidation (M) and Lys-C-only treated digest; repair written but not revalidated; campaign stopped |
 | PXD044934 | ANNOTATING | 0 | 0 | Denmark; annotation stopped before an SDRF was written |
-| PXD046954-etanercept-ctrl | REVIEW_PENDING | 1 | 1 | Sweden; round-1 FAIL: data file named a 0-byte zip member; repaired to `Etanercept_Ctrl.zip`; round-2 review running |
+| PXD046954-etanercept-ctrl | CONTRIBUTED | 2 | 1 | Sweden; round-1 FAIL on data file (0-byte zip member) → repaired to `Etanercept_Ctrl.zip`; round-2 PASS (nordic5-20261228-r2); [#11766](https://github.com/bigbio/sdrf-annotated-datasets/pull/11766) `datasets/` |
 | PXD046954 remaining RAW | BLOCKED | 0 | 8 | Sweden; MdpS has no PSI-MS cleavage term; autoproteolysis is MS1-only; localization RAW files not deposited |
 | PXD052553 | BLOCKED | 0 | 0 | Sweden; TMT-10plex F11/F12 channel map recovered from PD export, but no source links those plexes to Exp3_1/Exp3_2 RAW sets; no SDRF built |
 | PXD053083-dda-interactome | CONTRIBUTED | 1 | 16 | Denmark; `ambra1 genotype` column lowercased; independent PASS (nordic5-20261228-r1); [#11762](https://github.com/bigbio/sdrf-annotated-datasets/pull/11762) `datasets/` |
