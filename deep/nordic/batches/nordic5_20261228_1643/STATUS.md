@@ -10,8 +10,8 @@ Source: refreshed Nordic `annotate` queue (full audit 2026-12-28 vs BigBio `main
 
 | PXD / SDRF | Gate | Rounds | Rows | Notes |
 |-----|------|--------|------|-------|
-| PXD052232 | ANNOTATING | 0 | 0 | Denmark; recheck of earlier blocker |
-| PXD054352 | ANNOTATING | 0 | 0 | Denmark |
+| PXD052232 | REVIEW_PENDING | 0 | 16 | Denmark; earlier block lifted: run maps found in deposited .pdResult (yaim S1-S10) and sister deposit PXD045801 .msf (dn8); 2 TMT runs stay blocked (no channel map); review running |
+| PXD054352 | REVIEW_PENDING | 0 | 1076 | Denmark; 8 siblings (sections, qc-cell-lines, single-fibers, myoblast-differentiation, tissue-gpf, tissue-coip, c2c12-coip, shsy5y-coip) from Eapen, Schmidt et al. 2026 Commun Biol; 140 runs blocked (blanks, tests, contradicted/unpublished/ambiguous series); review running |
 | PXD057901 | CONTRIBUTED (3/4) | 1 | 512 | Denmark; chx, parkin, tak243 independent PASS → [#11974](https://github.com/bigbio/sdrf-annotated-datasets/pull/11974) `datasets/`; prm FAIL (heavy label mods, sample role column, per-run light standard) → repair running |
 | PXD069055 | CONTRIBUTED | 2 | 36 | Sweden; round-2 PASS (nordic5-20261228-r2) after RA pooling fix; [#11977](https://github.com/bigbio/sdrf-annotated-datasets/pull/11977) `datasets/` |
 
