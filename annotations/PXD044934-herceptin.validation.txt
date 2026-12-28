@@ -1,0 +1,92 @@
+# Validation log for annotations/PXD044934-herceptin.sdrf.tsv
+# sha256: 53db51094ce172ff3c08b16ca1a7284ba9fc7fdbc9a25fab43efa885045ba21b
+# date: 2026-12-28T15:16:53Z
+
+=== parse_sdrf validate-sdrf ===
+command: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-herceptin.sdrf.tsv -t ms-proteomics
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit_code: 0
+
+=== sdrf-tools structure ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools structure /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-herceptin.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit_code: 0
+
+=== sdrf-tools check ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-herceptin.sdrf.tsv
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-herceptin.sdrf.tsv
+  Terms checked:     17
+  Verified:          15
+  Hallucinated:      2
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5]: 'Met-loss' in comment[modification parameters]__4
+  Row(s) [1, 2, 3, 4, 5]: 'Met-loss+Acetyl' in comment[modification parameters]__5
+exit_code: 1
+
+=== sdrf-tools score ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools score /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-herceptin.sdrf.tsv
+Quality Score: 89/100 (Good)
+
+  Completeness:  95/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        33/100 ███░░░░░░░
+
+  Completeness issues:
+    - Missing required column: comment[technical replicate] (template: ms-proteomics)
+
+  Design issues:
+    - No factor value columns defined
+    - Missing comment[technical replicate]
+exit_code: 0
+
+=== sdrf-tools rules ===
+command: cd /tmp && env PYTHONPATH=/tmp/sdrf-skills-main-wt /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools rules /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-herceptin.sdrf.tsv --record /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD044934/evidence/pride.json --files /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD044934/evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit_code: 0
+
+=== sdrf-tools reconcile ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools reconcile /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-herceptin.sdrf.tsv --record /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD044934/evidence/pride.json --accession PXD044934
+PXD044934: 4 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'glutamyl endopeptidase' but the record's digest names Trypsin, Lys-C
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Lys-N' but the record's digest names Trypsin, Lys-C
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'Thermolysin' but the record's digest names Trypsin, Lys-C
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Orbitrap Fusion'  [Orbitrap Exploris 480]
+exit_code: 1
+
+=== sdrf-tools schema-check (manifest) ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools schema-check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-herceptin.evidence.json
+/home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-herceptin.evidence.json: valid evidence-manifest
+exit_code: 0
+
+=== sdrf-tools manifest-coverage ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-herceptin.sdrf.tsv /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-herceptin.evidence.json
+Manifest covers every column with a value (17 column(s)).
+exit_code: 0
+
+=== parse_sdrf convert-openms (scratch dir) ===
+command: cd /tmp/claude-1000/val44934.xHO3 && /tmp/sdrf-pipelines-2/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-herceptin.sdrf.tsv -t2 | tail -25
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-herceptin.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]']
+Conditions (1): dict_keys(['Homo sapiens|not applicable|1|not applicable|synthetic'])
+Files per condition: dict_values([5])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 5 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 5 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 5 times.
+SUCCESS (WARNINGS=3): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-herceptin.sdrf.tsv
+exit_code: 0
+

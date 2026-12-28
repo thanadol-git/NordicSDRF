@@ -1,0 +1,92 @@
+# Validation log for annotations/PXD044934-wound-fluids.sdrf.tsv
+# sha256: 3442c7fd68e6eaaae14608c6fbf56296f11b259ccd93c327343684fe76f3982b
+# date: 2026-12-28T15:16:57Z
+
+=== parse_sdrf validate-sdrf ===
+command: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-wound-fluids.sdrf.tsv -t ms-proteomics -t human
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit_code: 0
+
+=== sdrf-tools structure ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools structure /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-wound-fluids.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit_code: 0
+
+=== sdrf-tools check ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-wound-fluids.sdrf.tsv
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-wound-fluids.sdrf.tsv
+  Terms checked:     15
+  Verified:          13
+  Hallucinated:      2
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2]: 'Met-loss' in comment[modification parameters]__4
+  Row(s) [1, 2]: 'Met-loss+Acetyl' in comment[modification parameters]__5
+exit_code: 1
+
+=== sdrf-tools score ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools score /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-wound-fluids.sdrf.tsv
+Quality Score: 86/100 (Good)
+
+  Completeness:  86/100 ████████░░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        33/100 ███░░░░░░░
+
+  Completeness issues:
+    - Missing required column: comment[technical replicate] (template: ms-proteomics)
+    - Missing recommended column: characteristics[cell type]
+    - Missing recommended column: characteristics[developmental stage]
+
+  Design issues:
+    - No factor value columns defined
+    - Missing comment[technical replicate]
+exit_code: 0
+
+=== sdrf-tools rules ===
+command: cd /tmp && env PYTHONPATH=/tmp/sdrf-skills-main-wt /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools rules /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-wound-fluids.sdrf.tsv --record /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD044934/evidence/pride.json --files /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD044934/evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit_code: 0
+
+=== sdrf-tools reconcile ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools reconcile /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-wound-fluids.sdrf.tsv --record /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD044934/evidence/pride.json --accession PXD044934
+PXD044934: 2 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Orbitrap Exploris 480', the annotation says 'Q Exactive'  [Orbitrap Exploris 480]
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin/Lys-C digest but only Trypsin is declared  [missing: Lys-C]
+exit_code: 0
+
+=== sdrf-tools schema-check (manifest) ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools schema-check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-wound-fluids.evidence.json
+/home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-wound-fluids.evidence.json: valid evidence-manifest
+exit_code: 0
+
+=== sdrf-tools manifest-coverage ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-wound-fluids.sdrf.tsv /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-wound-fluids.evidence.json
+Manifest covers every column with a value (18 column(s)).
+exit_code: 0
+
+=== parse_sdrf convert-openms (scratch dir) ===
+command: cd /tmp/claude-1000/val44934.RWZH && /tmp/sdrf-pipelines-2/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-wound-fluids.sdrf.tsv -t2 | tail -25
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-wound-fluids.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
+Conditions (1): dict_keys(['Homo sapiens|wound fluid|1|varicose ulcer|not available|not available|not available|not available'])
+Files per condition: dict_values([2])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 2 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 2 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 2 times.
+SUCCESS (WARNINGS=3): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD044934-wound-fluids.sdrf.tsv
+exit_code: 0
+
