@@ -14,8 +14,8 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2005`. Next f
 | PXD027331 | CONTRIBUTED | 2 | 32 | Denmark; round-2 independent PASS (nordic5-20261228-r2) on observed RT spans; [#11759](https://github.com/bigbio/sdrf-annotated-datasets/pull/11759) `datasets/` |
 | PXD029144 | SKIP_PUBLISHED | 2 | 12 | Norway; local round-2 FAIL retained; BigBio datasets/PXD029144 now exists (pride-scp-sdrf v0.5.5); do not overwrite |
 | PXD029885-intact | BLOCKED | 1 | 21 | Denmark; repair recorded Full MS only; parse fails; PRIDE:0000659 has no Full MS term and not available is forbidden; unattended stop |
-| PXD029885-bottomup | REVIEW_PASS | 2 | 6 | Denmark; independent PASS after culture-medium and sample-material repair; held with sibling files until the PXD029885 set settles |
-| PXD029885-aosm | REVIEW_PASS | 2 | 1 | Denmark; independent PASS after ETD+HCD repair; held with sibling files until the PXD029885 set settles |
+| PXD029885-bottomup | REVIEW_FAILED | 3 | 6 | Denmark; fresh review FAIL: ETD missing from comment[dissociation method]; repair running |
+| PXD029885-aosm | REVIEW_FAILED | 3 | 1 | Denmark; fresh review FAIL: purified asialo OSM identity only in source name; repair running |
 | PXD029885 | BLOCKED | 0 | 0 | Six deposited RAWs unannotated: StcE/BT4244 have no PSI-MS cleavage term; HC12 identity unpublished |
 | PXD033394-mouse-heart-tmt | CONTRIBUTED | 1 | 6 | Sweden; fresh independent PASS (nordic5-20261228-r1); [#11763](https://github.com/bigbio/sdrf-annotated-datasets/pull/11763) `datasets/` with fly-mitochondria-tmt |
 | PXD033394-fly-mitochondria-tmt | CONTRIBUTED | 1 | 96 | Sweden; fresh independent PASS (nordic5-20261228-r1); [#11763](https://github.com/bigbio/sdrf-annotated-datasets/pull/11763) |

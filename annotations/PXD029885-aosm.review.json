@@ -1,92 +1,72 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD029885-aosm.sdrf.tsv",
-  "artifact_sha256": "2e02cb003f6bd20c4e6fa383fca3d4ffae3f6a8a39bfb8a2aa11e289ca3115ee",
+  "artifact_sha256": "214811b0ede469ff9adc05f09581c442e05edead7a4fc120d22247dba665b7f1",
   "verdict": "FAIL",
-  "summary": "Independent review of the AOSM trypsin sibling SDRF for PXD029885 found one important acquisition omission: comment[dissociation method] records only HCD, while the claimed RAW header, paper Methods, and matching pdResult all show ETD and HCD. Remaining biological and search claims match the identity-checked sources. Deterministic validation passed with warnings.",
+  "summary": "Organism, gland, trypsin, Fusion instrument, ETD+HCD, tolerances and modifications are supported by evidence (pdResult searched this exact RAW). One important omission: the sample is isolated, desialylated ovine submaxillary mucin (a purified protein), but no characteristics column records that, so the row reads as submandibular gland tissue treated with neuraminidase.",
   "reviewer_context": {
     "independent": true,
-    "context": "fresh adversarial-review subagent; producer transcripts, BLOCKED.md, annotation report, provenance, and previous review reports were not used as evidence"
+    "context": "fresh reviewer subagent (nordic5-20261228-r1); no producer transcript, producer report.md or earlier review.json read; evidence identity verified (pride.json, pride_files_all.json projectAccessions, PMC8980628 manuscript all PXD029885)"
   },
   "evidence_manifest": "annotations/PXD029885-aosm.evidence.json",
   "checks": {
     "spec_compliance": {
       "status": "pass",
-      "evidence": "Active templates derived independently as ms-proteomics v2.0.0 plus vertebrates v1.1.0 because the sample organism is Ovis aries, not a human cell line. parse_sdrf validate-sdrf --sdrf_file annotations/PXD029885-aosm.sdrf.tsv -t ms-proteomics -t vertebrates exited 0 with two warnings (missing recommended comment[technical replicate]; characteristics[treatment] neuraminidase not in ncit/efo). sdrf-tools structure: OK. Required columns present; reserved words used only where allowed; modification NT/AC/TA/MT syntax valid."
+      "evidence": "Columns and order valid for ms-proteomics v2.0.0 + vertebrates v1.1.0; vertebrates-required developmental stage and disease present with permitted reserved words; repeated comment[dissociation method] accepted by parse_sdrf; 1 row unique."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "sdrf-tools check CLEAN 10/10. Independent OLS/verify: Ovis aries NCBITaxon:9940; submandibular gland UBERON:0001736 (synonym submaxillary gland); normal PATO:0000461; Data-dependent acquisition PRIDE:0000627; Orbitrap Fusion MS:1002416; Trypsin MS:1001251; beam-type collision-induced dissociation MS:1000422 (synonym HCD); label free sample MS:1002038; Oxidation UNIMOD:35; Hex(1)HexNAc(1) UNIMOD:793; HexNAc UNIMOD:43; Carbamidomethyl UNIMOD:4. electron transfer dissociation MS:1000598 is the omitted ETD term. sdrf-tools rules: no organism-part or label finding."
+      "evidence": "OLS verify: NCBITaxon:9940 Ovis aries, UBERON:0001736 submandibular gland, PRIDE:0000627, MS:1002416, MS:1001251, MS:1000598, MS:1000422, MS:1002038. UNIMOD 35/793/43/4 verified in local unimod.obo (sdrf-tools check hallucination flags are false positives). 'neuraminidase' treatment has no NCIT/EFO term (warning, minor)."
     },
     "source_evidence": {
-      "status": "fail",
-      "evidence": "Identity asserted before use: pride.json accession PXD029885; files.json accession PXD029885; pride_files_all.json 45 records all projectAccessions PXD029885, including the claimed AOSM trypsin RAW and pdResult; manuscript/pmc_oa/pmc_oa.xml/s3_list/pmc_mmc1/pmc_mmc2/Supporting_File_1 match PMC8980628 / PMID 35247390 / DOI 10.1016/j.jbc.2022.101784 / paper title. Quarantined wrong-identity files were not used: nason2021_natcommun.txt and pxd024851_* (PXD024851); mmc1.txt wolf serology; mmc2.txt CAR T FOXP3; UNAVAILABLE_biostudies_mmc*_WRONG_PAPER; Cellosaurus CVCL_0045 HEK293 is not this AOSM row. Per-file counts for 210409_Fusion__LC2__NewObj_Andy_AOSM_Tn_trypsin_1_25_C18HPLC_fr23_24_25_BottomUP_20210412223049.raw: organism 1/1 supported (paper isolated ovine submaxillary mucin; archive Homo sapiens recorded as resolved sample conflict); organism part 1/1 supported at UBERON synonym granularity; cleavage 1/1 supported as Trypsin (paper Results trypsin digestion of AOSM; filename; supplement sheet Figure 8B aOSM trypsin; archive Lys-C is HEK reporter isolation and is recorded); instrument 1/1 supported (header Orbitrap Fusion, not Lumos); DDA 1/1 supported (header top5 dependent scans; paper DDA); dissociation 0/1 complete (HCD supported, ETD omitted); tolerances 1/1 supported (pdResult Sequest HT 10 ppm / 0.02 Da); modifications 4/4 supported (Oxidation M Variable; Hex(1)HexNAc(1) S,T,Y Variable UNIMOD:793; HexNAc S,T Variable UNIMOD:43; Carbamidomethyl C Fixed UNIMOD:4). Header method NO_top5ETD(cal)_top5HCD(18): ETD isolation 3, Orbitrap 60K, EThcD off; HCD isolation 2, stepped 27,32,39 NCE, Orbitrap 50K. pdResult TargetPsms 7002 ETD-branch + 7418 HCD-branch. Collision energy is optional and unclaimed. Europe PMC supplementaryFiles retry timed out again; PMC OA supplements already recovered and identity-checked. Reconcile exit 1 on archive Lys-C vs SDRF Trypsin is the recorded preparation conflict, not an SDRF error."
+      "status": "pass",
+      "evidence": "Paper Results/Discussion: AOSM = asialo ovine submaxillary mucin, OSM converted to AOSM by neuraminidase, trypsin digest of AOSM (Fig. 8B). RAW header: Orbitrap Fusion, ETD + HCD stepped 27/32/39. pdResult WorkflowInputFiles names this RAW; settings 10 ppm/0.02 Da, Oxidation, Hex(1)HexNAc(1) S,T,Y, HexNAc S,T, Carbamidomethyl fixed match the row."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "The only comment[data file] is 210409_Fusion__LC2__NewObj_Andy_AOSM_Tn_trypsin_1_25_C18HPLC_fr23_24_25_BottomUP_20210412223049.raw. It is present in files.json and pride_files_all.json under PXD029885. Header originalRawFileName and pdResult WorkflowInputFiles/SpectrumFileName name the same AOSM trypsin RAW. This sibling SDRF is not required to cover other deposited PXD029885 runs, including the aOSM StcE and BT4244 RAWs."
+      "evidence": "Single RAW 210409_..._AOSM_Tn_trypsin_..._BottomUP_20210412223049.raw exists in PXD029885 file list; not present in bottomup or intact SDRFs; blocked aOSM StcE/BT4244 RAWs correctly excluded."
     },
     "design_consistency": {
       "status": "pass",
-      "evidence": "One row, one source name PXD029885-AOSM-trypsin, one assay, one RAW. Fraction identifier 1 is appropriate for one pooled file named fr23_24_25. Label free sample matches the unlabeled digest. No multiplex channels or multi-group factor structure are claimed in this sibling file. Biological replicate 1 is a placeholder-style integer for a single deposited acquisition; that is recorded as a minor finding, not a row-identity error."
+      "evidence": "One sample, one RAW; pooled HPLC fractions 23-25 in a single file correctly fraction identifier 1; no comparison so no factor value columns needed."
     },
     "omission_safety": {
       "status": "fail",
-      "evidence": "ETD was acquired and searched for this RAW and stands nowhere in the SDRF. The manifest records the omission in limitations and uncertainties, which does not supply the missing acquisition value. Other documented gaps are acceptable: developmental stage, strain and sex are not available; reduction and alkylation reagents are unnamed so not available is allowed while Carbamidomethyl remains the searched fixed modification; technical replicate and cell type are recommended and unknown; collision energy and ms2 analyzer are optional and unclaimed."
+      "evidence": "Documented specimen identity (isolated asialo-OSM mucin, not gland tissue) is carried only in source name."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "Frozen digest 2e02cb003f6bd20c4e6fa383fca3d4ffae3f6a8a39bfb8a2aa11e289ca3115ee. parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates exit 0. structure exit 0. check exit 0 CLEAN. score 90. rules --record pride.json --files files.json --offline exit 0. evidence-manifest schema-check valid; conflicts 2 resolved; uncertainties 1; unavailable 5 (1 transient retried). manifest-coverage: 16 columns covered. manifest-scope: digest bound, claimed 3, mismatch 0. reconcile --record pride.json --accession PXD029885 exit 1 on archive Lys-C vs Trypsin only; --files was not passed."
+      "evidence": "parse_sdrf 2.0.0 validate-sdrf (declared templates) exit 0, warnings only (technical replicate recommended, biological replicate recommended); OLS ontology module not installed in parse_sdrf so ontology checked manually. sdrf-tools structure exit 0; sdrf-tools check exit 1 only for glycan UNIMOD terms, which are false positives (see ontology_integrity); sdrf-tools score 84/100."
     }
   },
   "findings": [
     {
       "severity": "important",
-      "category": "acquisition",
-      "error_class": "omission",
-      "location": "comment[dissociation method] row 1 / 210409_Fusion__LC2__NewObj_Andy_AOSM_Tn_trypsin_1_25_C18HPLC_fr23_24_25_BottomUP_20210412223049.raw",
-      "message": "The SDRF records only beam-type CID/HCD. The claimed RAW was acquired with both ETD and HCD, and the matching pdResult searched both branches. Encode electron transfer dissociation as well as HCD. Correction criterion: comment[dissociation method] must include NT=electron transfer dissociation;AC=MS:1000598 for this file, in addition to the supported HCD value.",
-      "evidence": "Independent utf-16 parse of scratchpad/PXD029885/evidence/raw_headers/210409_Fusion__LC2__NewObj_Andy_AOSM_Tn_trypsin_1_25_C18HPLC_fr23_24_25_BottomUP_20210412223049.raw.hdr.bin: method NO_top5ETD(cal)_top5HCD(18)_1h(w).meth; Scan Event 1 ActivationType = ETD, Isolation Window = 3, Orbitrap 60K, Is EThcD Active = False; following ddMSnScan ActivationType = HCD, Collision Energies (%) = 27,32,39, Orbitrap 50K. Paper Methods: Orbitrap HCD-MS2 and ETD-MS2 of the five most abundant precursors. Matching pdResult WorkflowID -33: Scan Event Filter Is Not HCD then Is HCD; TargetPsms ActivationTypes 16 (ETD) 7002 and 32 (HCD) 7418; MSnSpectrumInfo 3020 ETD and 3020 HCD spectra, all Orbitrap. Manifest claim diss and limitation/uncertainty acknowledge HCD and ETD were both used and only HCD is written."
+      "category": "omission",
+      "location": "row 1, characteristics (no sample material/specimen column)",
+      "message": "Specimen identity is omitted: the analyzed material is isolated (purified) asialo ovine submaxillary mucin, but the characteristics say only Ovis aries / submandibular gland / neuraminidase, which reads as gland tissue. Correction: add a characteristics column (e.g. characteristics[sample material], as used in the sibling bottom-up SDRF) stating the isolated asialo ovine submaxillary mucin tryptic digest (C18 HPLC fractions 23-25), without inventing vendor or lot.",
+      "evidence": "Paper: 'isolated ovine submaxillary mucin', 'OSM is a widely used isolated mucin ... after neuraminidase treatment is converted to asialo-OSM (AOSM)', 'We reproduced trypsin digestion of AOSM'; filename AOSM_Tn_trypsin_1_25_C18HPLC_fr23_24_25."
     },
     {
       "severity": "minor",
-      "category": "biological_replicate",
-      "error_class": "unsupported-value",
-      "location": "characteristics[biological replicate] row 1",
-      "message": "Value 1 is not stated by the paper, supplement, or archive for this isolated AOSM digest. The sample-metadata template says leave the column out when unknown and do not fill 1 as a placeholder. Correction criterion: omit the column unless a source numbers this biological sample as replicate 1.",
-      "evidence": "Paper Results describe trypsin digestion of AOSM and one bottom-up analysis; they do not number biological replicates. Manifest claim brep cites only that one AOSM trypsin acquisition is deposited, which is a file count, not a replicate identifier."
+      "category": "omission",
+      "location": "file (comment[collision energy] absent)",
+      "message": "HCD stepped collision energy is known from the RAW header but not recorded; optionally add comment[collision energy] '27% NCE;32% NCE;39% NCE' for consistency with the bottom-up SDRF.",
+      "evidence": "RAW header: Collision Energy Mode = Stepped; Collision Energies (%) = 27,32,39."
     },
     {
       "severity": "minor",
-      "category": "disease",
-      "error_class": "unsupported-value",
-      "location": "characteristics[disease] row 1",
-      "message": "normal is inferred because no disease is stated for the isolated commercial mucin. No source names a healthy animal or a normal disease state for this sample. Correction criterion: keep normal only with a cited source, otherwise use not available.",
-      "evidence": "Paper and SI call OSM a widely used isolated mucin and do not report animal health or disease. PRIDE organisms list Homo sapiens and do not give a disease term for OSM. Vertebrates template guidance to use normal for healthy animals is specification advice, not sample evidence."
+      "category": "spec",
+      "location": "file",
+      "message": "characteristics[biological replicate] and comment[technical replicate] (recommended in v2.0.0) are absent; acceptable, add if documented.",
+      "evidence": "parse_sdrf warnings."
     },
     {
       "severity": "minor",
-      "category": "material_type",
-      "error_class": "term-granularity",
-      "location": "characteristics[material type] row 1",
-      "message": "organism part describes the gland of origin, while the analyzed material is isolated ovine submaxillary mucin. The allowed vocabulary has no purified-protein value, so the column may be omitted or left only if a source supports organism part as the material analyzed. Correction criterion: do not assert that the analyzed material was gland tissue.",
-      "evidence": "Paper: OSM is a widely used isolated mucin; Results analyze trypsin-digested AOSM glycopeptides. Sample-metadata material type is the type of biological material being analyzed; examples are tissue, cell, cell line, organism part, whole organism, synthetic."
-    },
-    {
-      "severity": "minor",
-      "category": "treatment",
-      "error_class": "spec-format",
-      "location": "characteristics[treatment] row 1",
-      "message": "neuraminidase is the paper's name for the conversion of OSM to AOSM, but it is not an NCIT or EFO treatment term. Correction criterion: map to a valid treatment ontology term if one exists, or keep the paper wording only with the validator warning accepted.",
-      "evidence": "parse_sdrf warning: Term neuraminidase in characteristics[treatment] is not found in ncit;efo. OLS search returns Neuraminidase enzyme records, not a treatment term. Paper: OSM STn after neuraminidase treatment is converted to asialo-OSM (AOSM) with Tn O-glycans."
-    },
-    {
-      "severity": "minor",
-      "category": "evidence_manifest",
-      "error_class": "record",
-      "location": "annotations/PXD029885-aosm.evidence.json sources nason, cellosaurus, pxd024851; unavailable OLS fetal stage and OLS StcE/BT4244",
-      "message": "The manifest lists unused other-dataset sources and HEK293/StcE unavailable notes that do not describe this AOSM trypsin row. Those notes do not change the SDRF values, but the record should be scoped to this sibling artifact.",
-      "evidence": "nason2021_natcommun.txt and pxd024851_pride.json identify PXD024851 / Display of the human mucinome. cellosaurus_CVCL_0045.json is HEK293. unavailable notes say developmental stage was omitted on HEK293 SDRFs and StcE/BT4244 RAWs were left unannotated; neither column/file is claimed by this one-row AOSM SDRF."
+      "category": "ontology",
+      "location": "characteristics[treatment], row 1",
+      "message": "'neuraminidase' is not an NCIT/EFO term (validator warning); the paper does not say who desialylated the mucin.",
+      "evidence": "OLS NCIT/EFO search; paper wording is general."
     }
   ]
 }
