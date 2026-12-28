@@ -1,0 +1,66 @@
+=== round 1 ===
+
+## reconcile
+CMD: PYTHONPATH=/home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD046954/pydeps:/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools reconcile annotations/PXD046954-etanercept-ctrl.sdrf.tsv --record scratchpad/PXD046954/evidence/pride.json --accession PXD046954
+--: line 14: PYTHONPATH=/home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD046954/pydeps:/tmp/sdrf-skills-main-wt: No such file or directory
+EXIT:127
+
+## parse_sdrf validate-sdrf
+CMD: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD046954-etanercept-ctrl.sdrf.tsv -t ms-proteomics -t human
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+EXIT:0
+
+## structure
+CMD: PYTHONPATH=/home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD046954/pydeps:/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools structure annotations/PXD046954-etanercept-ctrl.sdrf.tsv
+--: line 24: PYTHONPATH=/home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD046954/pydeps:/tmp/sdrf-skills-main-wt: No such file or directory
+EXIT:127
+
+## convert-openms
+CMD: (cd scratchpad/PXD046954/openms && /tmp/sdrf-pipelines-2/bin/parse_sdrf convert-openms -s ../../annotations/PXD046954-etanercept-ctrl.sdrf.tsv -t2)
+PROCESSING: ../../../annotations/PXD046954-etanercept-ctrl.sdrf.tsv
+Factor columns: []
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]', 'characteristics[sample material]']
+Conditions (1): dict_keys(['Homo sapiens|not applicable|1|not applicable|synthetic|not applicable|not available|not applicable|not applicable|Etanercept'])
+Files per condition: dict_values([1])
+WARNING: "comment[technical replicate] is absent, so the technical replicate structure is unknown. Every run is written as technical replicate 1; add the column if runs of the same sample are repeated injections." occurred 1 times.
+WARNING: "No factors specified. Adding non-redundant characteristics as factor. Will be used as condition. " occurred 1 times.
+SUCCESS (WARNINGS=2): ../../../annotations/PXD046954-etanercept-ctrl.sdrf.tsv
+EXIT:0
+
+## rules
+CMD: PYTHONPATH=/home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD046954/pydeps:/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools rules annotations/PXD046954-etanercept-ctrl.sdrf.tsv --record scratchpad/PXD046954/evidence/pride.json --files scratchpad/PXD046954/evidence/files.json
+--: line 35: PYTHONPATH=/home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD046954/pydeps:/tmp/sdrf-skills-main-wt: No such file or directory
+EXIT:127
+
+=== round 1 continued: tools that failed because PYTHONPATH assignment ===
+
+## reconcile
+CMD: PYTHONPATH=... /tmp/sdrf-pipelines-2/bin/python -m tools reconcile annotations/PXD046954-etanercept-ctrl.sdrf.tsv --record scratchpad/PXD046954/evidence/pride.json --accession PXD046954
+PXD046954: 2 value(s) disagree with the deposit record:
+
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Q Exactive HF-X', the annotation says 'impact II'  [Q Exactive HF-X]
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Trypsin digest but only a reserved word is declared  [missing: Trypsin]
+EXIT:0
+
+## structure
+CMD: PYTHONPATH=... /tmp/sdrf-pipelines-2/bin/python -m tools structure annotations/PXD046954-etanercept-ctrl.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+EXIT:0
+
+## rules
+CMD: PYTHONPATH=... /tmp/sdrf-pipelines-2/bin/python -m tools rules annotations/PXD046954-etanercept-ctrl.sdrf.tsv --record scratchpad/PXD046954/evidence/pride.json --files scratchpad/PXD046954/evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+EXIT:0
+
+## parse_sdrf ontology extras check
+ontology missing
+
+## parse_sdrf validate-sdrf (full ontology, after installing rdflib/pooch/fastparquet into scratch pydeps)
+CMD: PYTHONPATH=scratchpad/PXD046954/pydeps /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD046954-etanercept-ctrl.sdrf.tsv -t ms-proteomics -t human
+WARNING: Recommended column 'comment[technical replicate]' is missing. ...
+Most seems to be fine. There were only warnings.
+EXIT:0
