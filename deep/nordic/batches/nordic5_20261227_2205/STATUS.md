@@ -11,8 +11,8 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2005`. Next f
 | PXD / SDRF | Gate | Rounds | Rows | Notes |
 |-----|------|--------|------|-------|
 | PXD025837 | BLOCKED | 0 | 0 | Sweden; PRIDE countries=['Sweden']; TMTpro channel-to-sample map unpublished; no SDRF built |
-| PXD027331 | REVIEW_FAILED | 1 | 32 | Denmark; PRIDE countries=['Denmark']; independent FAIL: chromatography duration is planned 200 min, not observed RT span; repair in progress |
-| PXD029144 | REVIEW_FAILED | 2 | 12 | Norway; round-2 FAIL: missing factor value[sampling time] for 3 h vs 8 h; 8 h worm size still not available; unattended stop after two failed rounds |
+| PXD027331 | REVIEW_FAILED | 1 | 32 | Denmark; PRIDE countries=['Denmark']; independent FAIL: chromatography duration is planned 200 min, not observed RT span; repair resumed after complete RAW download |
+| PXD029144 | SKIP_PUBLISHED | 2 | 12 | Norway; local round-2 FAIL retained; BigBio datasets/PXD029144 now exists (pride-scp-sdrf v0.5.5); do not overwrite |
 | PXD029885-intact | BLOCKED | 1 | 21 | Denmark; repair recorded Full MS only; parse fails; PRIDE:0000659 has no Full MS term and not available is forbidden; unattended stop |
 | PXD029885-bottomup | REVIEW_PASS | 2 | 6 | Denmark; independent PASS after culture-medium and sample-material repair; held with sibling files until the PXD029885 set settles |
 | PXD029885-aosm | REVIEW_PASS | 2 | 1 | Denmark; independent PASS after ETD+HCD repair; held with sibling files until the PXD029885 set settles |
