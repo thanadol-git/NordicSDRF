@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD044934-gluc-dda.sdrf.tsv",
+  "artifact_sha256": "577af243da11d6aa29acd29c7a82c8453c2cba74178c74ef1b9ee79b99839c35",
+  "verdict": "PASS",
+  "summary": "PASS. GluC degradome DDA (6 RAW, Orbitrap Eclipse) matches manuscript, RAW method headers (HCD NCE 30) and the deposited GluC_semitryptic_wctrls.pdResult search (Trypsin semi, 10 ppm/0.02 Da, mods). Only minor findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261228-r1); no producer transcript read; evidence re-opened from scratchpad/PXD044934/evidence only, accession identity asserted (pride_files_all.json 99/99 projectAccessions=PXD044934; pride.json accession PXD044934; manuscript = InstaNovo PMC7618892 cited by the PXD044934 record; PD results list the matching RAW names)."
+  },
+  "evidence_manifest": "annotations/PXD044934-gluc-dda.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Required ms-proteomics 2.0.0/human 1.1.0/cell-lines 1.1.0 columns present; NT-first key=value syntax; collision energy matches pattern '30 NCE'; reserved words lowercase; 6 unique rows; factor value[treatment] mirrors characteristics[treatment]."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4 resolved, label-exact, non-obsolete: UBERON:0000002 uterine cervix; CL:0000066 epithelial cell; MONDO:0000554 endocervical adenocarcinoma (Cellosaurus NCIt C27677 HPV-related endocervical adenocarcinoma); HANCESTRO:0568 African American (Cellosaurus Population comment); NCIT:C185409 Dulbecco's Modified Eagle Medium; PRIDE:0000609 TCEP; PRIDE:0000600 Chloroacetamide (ClAA); MS:1000422 beam-type CID; MS:1000484 orbitrap; UNIMOD:4 Carbamidomethyl; UNIMOD:35 Oxidation; UNIMOD:1 Acetyl; UNIMOD:766 Met-loss+Acetyl (sdrf-tools check 'hallucinated' flag is a false positive: OLS4 unimod returns UNIMOD_766 'Met-loss+Acetyl'); NCIT:C161884 Glutamyl Endopeptidase Protein Cleavage Reagent; EFO:0001461 control; PRIDE:0000627 Data-dependent acquisition; MS:1003029 Orbitrap Eclipse; MS:1001251 Trypsin. Cellosaurus CVCL_0030 HeLa, female, 30Y6M confirmed in cellosaurus_CVCL_0030.json. 'cell line' is an allowed material type value."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Manuscript Methods 'GluC degradome': six 20 ug aliquots of one HeLa lysate, GluC (Promega V1651) added to 3 of 6, all incubated 37 C 20 min, then reduced/alkylated/trypsin-digested, Evosep Whisper100 20SPD, Orbitrap Eclipse FAIMS. RAW headers Ctrl1 and GluC1: Orbitrap Eclipse, method DDMS2_58min_FAIMS_2CV_30k.meth, data-dependent cycle-time, HCD fixed Normalized 30 (manuscript text 'same settings as HeLa' would imply 28; RAW wins, producer correctly used 30). pdResult WorkflowXML (input files = the 6 RAW): Trypsin (Semi), precursor 10 ppm, fragment 0.02 Da, static Carbamidomethyl C, dynamic Oxidation M, protein N-term Acetyl and Met-loss+Acetyl only (no Met-loss), matching the 4 modification columns. TCEP/CAA from the shared nanobody protocol 'as described previously'. HeLa medium DMEM from manuscript."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "pride_files_all.json (PXD044934, 67 RAW): every comment[data file] present as RAW in PRIDE; none of the 6 files appears in any other PXD044934-*.sdrf.tsv sibling (no duplicate across the 9 siblings); the only unmapped RAW is Peng2021_Herceptin_elastase.raw (blocked)."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "2 conditions x 3 aliquots = 6 runs. One lysate -> biological replicate 1 everywhere (no biological independence claimed); per-condition source names (GluC-treated / mock-incubated control) with technical replicate 1-3 aligned to RAW suffix 1-3; treatment comparison encoded in characteristics[treatment] + factor value[treatment], not only in source name. Label free, fraction 1, single injection per RAW."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every value traced to manuscript, Cellosaurus, RAW header or pdResult. Unknowns (passage number, storage temperature) left 'not available'. No Met-loss added beyond the search; Lys-C not asserted for this experiment (Methods state trypsin only). Cell line identity, medium and treatment all retained."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf (sdrf-pipelines 2.0.0) validate-sdrf exit 0 with default and with each declared template (ms-proteomics, human, cell-lines): only template-declaration warnings; OLS extras not installed, so ontology validation was done manually via OLS4 API. sdrf-tools structure: OK. sdrf-tools score: Design 100/100 (missing recommended developmental stage). sdrf-tools check: 16/17 verified, 1 flagged ('Met-loss+Acetyl' UNIMOD:766) which is a known checker table gap; verified valid in OLS4."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[technical replicate] rows 1-6",
+      "message": "The 'technical replicates' are independently GluC-/mock-incubated and digested aliquots (process replicates), not repeat injections; tools collapsing technical replicates yield n=1 per condition, whereas the paper's statistics use n=3.",
+      "evidence": "Methods: 'Six aliquots ... GluC ... added to 3 out of the 6 samples'; Supplementary Fig. 8 'n=3'. Encoding is defensible (one lysate, no biological independence); optionally record the aliquot processing in the report or a comment column."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[treatment] / factor value[treatment] rows 1-3",
+      "message": "Mock-incubated rows use 'control' (EFO:0001461); sample-metadata 2.0.0 validator guidance says 'Use untreated for controls'.",
+      "evidence": "sample-metadata.yaml characteristics[treatment] description. 'control' is a valid EFO term; 'untreated' or 'mock treatment' would follow the guidance more closely."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[collision energy] rows 2-3,5-6",
+      "message": "Only Ctrl1 and GluC1 RAW headers were read; NCE 30 for Ctrl2/3 and GluC2/3 is inferred from the shared method.",
+      "evidence": "raw_headers/ contains only *_Ctrl1 and *_GluC1 for 20230802."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "characteristics[sampling site]",
+      "message": "Sampling site 'uterine cervix' duplicates organism part; Cellosaurus gives only 'Uterus, cervix' (UBERON:0000002), so no finer site exists. Harmless but redundant.",
+      "evidence": "cellosaurus_CVCL_0030.json derived-from-site-list."
+    }
+  ]
+}

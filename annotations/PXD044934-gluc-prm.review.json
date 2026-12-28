@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD044934-gluc-prm.sdrf.tsv",
+  "artifact_sha256": "01cb88081155b551915716b9942697dc13f6632b6a8eba1fd2ebe954cdb75539",
+  "verdict": "PASS",
+  "summary": "PASS. GluC degradome targeted PRM (6 RAW, Orbitrap Eclipse) matches manuscript, RAW method headers (targeted inclusion mass list, HCD NCE 28) and the deposited Skyline document (Carbamidomethyl C only). Only minor findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261228-r1); no producer transcript read; evidence re-opened from scratchpad/PXD044934/evidence only, accession identity asserted (pride_files_all.json 99/99 projectAccessions=PXD044934; pride.json accession PXD044934; manuscript = InstaNovo PMC7618892 cited by the PXD044934 record; PD results list the matching RAW names)."
+  },
+  "evidence_manifest": "annotations/PXD044934-gluc-prm.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Required columns for ms-proteomics 2.0.0/human/cell-lines present; key=value syntax valid; '28 NCE' matches pattern; precursor/fragment mass tolerance 'not available' allowed; 6 unique rows; factor value[treatment] present."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4 resolved, label-exact, non-obsolete: UBERON:0000002 uterine cervix; CL:0000066 epithelial cell; MONDO:0000554 endocervical adenocarcinoma (Cellosaurus NCIt C27677 HPV-related endocervical adenocarcinoma); HANCESTRO:0568 African American (Cellosaurus Population comment); NCIT:C185409 Dulbecco's Modified Eagle Medium; PRIDE:0000609 TCEP; PRIDE:0000600 Chloroacetamide (ClAA); MS:1000422 beam-type CID; MS:1000484 orbitrap; UNIMOD:4 Carbamidomethyl; NCIT:C161884 Glutamyl Endopeptidase Protein Cleavage Reagent; EFO:0001461 control; PRIDE:0000629 Parallel reaction monitoring; MS:1003029 Orbitrap Eclipse; MS:1001251 Trypsin. Cellosaurus CVCL_0030 HeLa, female, 30Y6M confirmed in cellosaurus_CVCL_0030.json. 'cell line' is an allowed material type value."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Manuscript: 'PRM assays ... inclusion list ... PRM monitoring method with a targeted mass inclusion filter', 60k MS1 / 15k MS2, same FAIMS CVs. RAW headers PRM Ctrl1/GluC1: Orbitrap Eclipse, PRM_58min_FAIMS_2CV_15k.meth, Filter TargetedInclusionMassList ('Do Data dependent if no targets are found = False'), HCD fixed Normalized 28, Orbitrap 15K MS2. Mass list peptides carry only C[+57.021464]; Skyline denovo_targeted_final.sky: one static_modification Carbamidomethyl (C) unimod 4, heavy_modifications empty, no variable mods; Skyline replicates Ctrl1-3/GluC1-3 point to the 6 PRM RAW names. Skyline has no search tolerances (resolving-power extraction), so 'not available' is honest."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "pride_files_all.json (PXD044934, 67 RAW): every comment[data file] present as RAW in PRIDE; none of the 6 files appears in any other PXD044934-*.sdrf.tsv sibling (no duplicate across the 9 siblings); the only unmapped RAW is Peng2021_Herceptin_elastase.raw (blocked)."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Same 6 aliquots as gluc-dda re-acquired by PRM ('We therefore revisited our samples'); source names identical to the DDA sibling with matching replicate numbering (aliquot 1-3), which is correct because these are the same physical samples. Biological replicate 1; treatment encoded in characteristics + factor value."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No variable modifications or tolerances invented; Skyline/raw-header evidence supports only Carbamidomethyl. Unknowns 'not available'. Cell line identity and treatment retained."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf (sdrf-pipelines 2.0.0) validate-sdrf exit 0 with default and with each declared template (ms-proteomics, human, cell-lines): only template-declaration warnings; OLS extras not installed, so ontology validation was done manually via OLS4 API. sdrf-tools structure: OK. sdrf-tools score: Design 100/100 (missing recommended developmental stage). sdrf-tools check: 14/14 verified, CLEAN."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[technical replicate] rows 1-6",
+      "message": "Same process-replicate caveat as gluc-dda: replicates are independently treated aliquots, not repeat injections.",
+      "evidence": "Methods 'Six aliquots ... added to 3 out of the 6 samples'; Supplementary Fig. 8d n=3."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[treatment] / factor value[treatment] rows 1-3",
+      "message": "'control' used for mock-incubated rows; template guidance prefers 'untreated'.",
+      "evidence": "sample-metadata 2.0.0 characteristics[treatment] description."
+    },
+    {
+      "severity": "minor",
+      "category": "technical",
+      "location": "comment[proteomics data acquisition method]",
+      "message": "Acquisition is MS2 triggered by a targeted inclusion mass list (ddMSnScan under TargetedInclusionMassList, unscheduled) rather than tMSn scans; PRIDE:0000629 PRM is consistent with the authors' description and acceptable.",
+      "evidence": "RAW header PRM GluC1 Experiment 1/2 scan definitions."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[collision energy] rows 2-3,5-6",
+      "message": "Only Ctrl1 and GluC1 PRM RAW headers were read; NCE 28 for the other four is inferred from the shared method.",
+      "evidence": "raw_headers/ contains only *_Ctrl1 and *_GluC1 for 20230815."
+    }
+  ]
+}
