@@ -354,10 +354,58 @@ def manifest_relpath(country: str, slug: str, city: dict | None = None) -> str |
 
 
 def manifest_ids(country: str, slug: str, city: dict | None = None) -> list[str]:
-    path = manifest_relpath(country, slug, city)
-    if not path:
-        return []
-    return [ln.strip() for ln in (ROOT / path).read_text().splitlines() if ACCESSION_RE.match(ln.strip())]
+    """Manifest accessions; chart-only `pxd_ids` / `extra_ids` come from the catalog city split."""
+    if city and "pxd_ids" in city:
+        ids = list(city["pxd_ids"])
+    else:
+        path = manifest_relpath(country, slug, city)
+        ids = ([ln.strip() for ln in (ROOT / path).read_text().splitlines()
+                if ACCESSION_RE.match(ln.strip())] if path else [])
+    extra = (city or {}).get("extra_ids")
+    if extra:
+        have = set(ids)
+        ids += [pxd for pxd in extra if pxd not in have]
+    return ids
+
+
+CITY_ASSIGNMENTS = ROOT / "results" / "pride_catalog" / "city_assignments.tsv"
+UNKNOWN_CITY = ("city_not_identified", "City not identified")
+
+
+def split_catalog_remainder(cfg: dict) -> None:
+    """Replace each country's `rest_of_country` bucket with one chart row per city.
+
+    Uses `results/pride_catalog/city_assignments.tsv` (scripts/assign_catalog_cities.py).
+    Accessions assigned to a curated city join that city's bar (`extra_ids`); others
+    get a chart-only city (`pxd_ids`); anything unassigned goes to "City not identified".
+    Rows are then ordered by size, "City not identified" last. Charts and tables/ only:
+    config.yml, the lists/ queues and status markdown numbers are untouched.
+    """
+    assigned: dict[str, dict[str, tuple[str, str]]] = {}
+    if CITY_ASSIGNMENTS.exists():
+        with CITY_ASSIGNMENTS.open(newline="") as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                assigned.setdefault(row["country"], {})[row["accession"]] = (row["city_slug"], row["city"])
+    for country, cdata in cfg["countries"].items():
+        cities = cdata.get("cities") or {}
+        rest = cities.get("rest_of_country")
+        if rest is None:
+            continue
+        groups: dict[str, tuple[str, list[str]]] = {}
+        for pxd in manifest_ids(country, "rest_of_country", rest):
+            slug, name = assigned.get(country, {}).get(pxd, UNKNOWN_CITY)
+            groups.setdefault(slug, (name, []))[1].append(pxd)
+        del cities["rest_of_country"]
+        for slug, (name, ids) in groups.items():
+            if slug in cities:
+                cities[slug]["extra_ids"] = ids
+            else:
+                cities[slug] = {"name": name, "pxd_ids": ids, "pride_search": False,
+                                "notes": "PRIDE catalog remainder, city from affiliations"}
+        size = {slug: len(manifest_ids(country, slug, c)) or int(c.get("pride_hits") or 0)
+                for slug, c in cities.items()}
+        cdata["cities"] = dict(sorted(cities.items(), key=lambda kv: (
+            kv[0] == UNKNOWN_CITY[0], -size[kv[0]], kv[1].get("name", kv[0]))))
 
 
 def screened_count(country: str, slug: str) -> int:
@@ -463,7 +511,7 @@ def city_categories(
     add up to the manifest length. *Blocked* is only blockers not already in
     sandbox/ or datasets/. None for a city without a curated manifest.
     """
-    if not manifest_relpath(country, slug, city):
+    if not manifest_relpath(country, slug, city) and "pxd_ids" not in city:
         return None
     screened = screened_ids(country, slug)
     tests = {
@@ -728,7 +776,11 @@ def render_status_block(cfg: dict) -> str:
              f"*Screened*, *To do*.\n"
              f"`lists/<country>/rest_of_country.txt` holds country-confirmed PRIDE catalog\n"
              f"accessions not already in a city keyword manifest (from "
-             f"`scripts/fetch_pride_catalog.py` + `scripts/sync_pride_catalog.py`). "
+             f"`scripts/fetch_pride_catalog.py` + `scripts/sync_pride_catalog.py`); the charts\n"
+             f"split it into one bar per city from PRIDE lab-PI/submitter affiliations\n"
+             f"(`scripts/assign_catalog_cities.py`, institution hints in "
+             f"`criteria/institution_cities.tsv`), joining a curated city's bar where they match,\n"
+             f"with *City not identified* last. "
              f"Unmapped leftovers are `lists/unmapped/`.\n"
              f"A city without a manifest shows a dashed outline sized by its country-confirmed\n"
              f"PRIDE hit count (`search_terms` keyword union, then the same country filter as\n"
@@ -999,6 +1051,7 @@ def main() -> None:
     CONFIG.write_text(new_text)
     update_readme(block, dry_run=False)
     write_status_pages(cfg, dry_run=False)
+    split_catalog_remainder(cfg)
     breakdowns = {(country, slug): city_categories(country, slug, city, blocked, corpus, sandbox)
                   for country, cdata in cfg["countries"].items()
                   for slug, city in (cdata.get("cities") or {}).items()}

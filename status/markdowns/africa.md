@@ -17,7 +17,7 @@ Per-country pages: [Country status pages](status/markdowns/)
 - [Uganda](uganda.md) — scoped
 - [Sudan](sudan.md) — not started
 - [Ghana](ghana.md) — not started
-- [Tunisia](tunisia.md) — scoped
+- [Tunisia](tunisia.md) — in progress
 - [Senegal](senegal.md) — not started
 - [Mozambique](mozambique.md) — not started
 - [Ethiopia](ethiopia.md) — not started

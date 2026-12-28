@@ -39,6 +39,8 @@ REST_SLUG = "rest_of_country"
 UNKNOWN = "City not identified"
 UNKNOWN_SLUG = "city_not_identified"
 MIN_POP = 1000
+BIG_CITY = 100_000
+INSTITUTIONS = ROOT / "criteria" / "institution_cities.tsv"
 
 # Campaign slug -> ISO-3166 alpha-2 where the config name doesn't match GeoNames.
 ISO_ALIASES = {
@@ -113,19 +115,19 @@ US_STATES = {
 }
 
 
-def build_gazetteer() -> tuple[dict[str, dict[str, tuple[str, int]]], dict[str, str]]:
-    """{ISO: {folded name: (display name, population)}}, {folded country name: ISO}."""
+def build_gazetteer() -> tuple[dict[str, dict[str, tuple[str, int, int]]], dict[str, str]]:
+    """{ISO: {folded name: (display name, population, geonameid)}}, {folded country name: ISO}."""
     import geonamescache
 
     gc = geonamescache.GeonamesCache(min_city_population=MIN_POP)
     by_name = {fold(c["name"]): iso for iso, c in gc.get_countries().items()}
     country_names = set(by_name) | {"usa", "uk", "england", "scotland", "wales", "korea",
                                     "czech republic", "russia", "vietnam", "the netherlands"}
-    gaz: dict[str, dict[str, tuple[str, int]]] = defaultdict(dict)
-    for city in gc.get_cities().values():
-        iso, pop, display = city["countrycode"], int(city.get("population") or 0), city["name"]
-        names = {display, *(city.get("alternatenames") or [])}
-        for nm in names:
+    cities = list(gc.get_cities().values())
+    gaz: dict[str, dict[str, tuple[str, int, int]]] = defaultdict(dict)
+    for city in cities:
+        iso, pop, gid = city["countrycode"], int(city.get("population") or 0), int(city["geonameid"])
+        for nm in {city["name"], *(city.get("alternatenames") or [])}:
             if not nm or not nm[0].isalpha() or not nm[0].isupper() or len(nm) < 3 or len(nm) > 40:
                 continue
             key = fold(nm)
@@ -133,38 +135,120 @@ def build_gazetteer() -> tuple[dict[str, dict[str, tuple[str, int]]], dict[str, 
                 continue
             if key in country_names and iso not in CITY_STATES:
                 continue
-            if iso == "US" and key in US_STATES and fold(display) != "washington":
+            if iso == "US" and key in US_STATES and fold(city["name"]) != "washington":
                 continue
             prev = gaz[iso].get(key)
             if prev is None or pop > prev[1]:
-                gaz[iso][key] = (display, pop)
+                gaz[iso][key] = (city["name"], pop, gid)
+    # Display name: GeoNames name, shortened to a contained alternate name that this
+    # same place owns ("Universitäts- und Hansestadt Greifswald" -> "Greifswald").
+    display: dict[int, str] = {}
+    for city in cities:
+        iso, gid, name = city["countrycode"], int(city["geonameid"]), city["name"]
+        best = name
+        for alt in city.get("alternatenames") or []:
+            if (len(alt) >= 3 and len(alt) < len(best) and alt[0].isupper()
+                    and re.search(rf"(?<!\w){re.escape(fold(alt))}(?!\w)", fold(name))
+                    and gaz[iso].get(fold(alt), ("", 0, -1))[2] == gid):
+                best = alt
+        display[gid] = best
+    for iso, table in gaz.items():
+        for key, (name, pop, gid) in table.items():
+            table[key] = (display.get(gid, name), pop, gid)
     return gaz, by_name
 
 
+def load_institutions() -> list[tuple[str, re.Pattern, str]]:
+    """(country slug, pattern, city) rows from criteria/institution_cities.tsv."""
+    rows = []
+    if not INSTITUTIONS.exists():
+        return rows
+    for i, ln in enumerate(INSTITUTIONS.read_text().splitlines()):
+        if i == 0 or not ln.strip() or ln.startswith("#"):
+            continue
+        country, pattern, city = (x.strip() for x in ln.split("\t")[:3])
+        rows.append((country, re.compile(rf"(?<!\w){re.escape(pattern)}(?!\w)", re.IGNORECASE), city))
+    return rows
+
+
 def ngrams(text: str, max_n: int = 4):
-    """(folded n-gram, end offset) for runs of words that start with a capital letter."""
-    words = [(m.group(0), m.end()) for m in _WORD.finditer(text)]
-    for i, (w, _) in enumerate(words):
+    """(folded n-gram, start, end) for runs of words that start with a capital letter."""
+    words = [(m.group(0), m.start(), m.end()) for m in _WORD.finditer(text)]
+    for i, (w, start, _) in enumerate(words):
         if not w[0].isupper():
             continue
         parts = []
         for j in range(i, min(i + max_n, len(words))):
             parts.append(words[j][0])
-            yield fold(" ".join(parts)), words[j][1]
+            yield fold(" ".join(parts)), start, words[j][2]
+
+
+_BEFORE_OK = re.compile(r"(?:^|[,;(/\-\d]|\b(?:in|at|of|de|di|du|d'|University|Universität|Universitat|Université|Universidad|Universidade|Università|Hospital|Klinikum|Clinic|Medicine|TU|Hochschule))\s*$")
+_AFTER_OK = re.compile(r"^\s*(?:$|[,;)/\d]|[A-Z]{2}\b|-)")
+
+
+def address_like(text: str, start: int, end: int) -> bool:
+    """True when the name stands as its own address part: ', Heidelberg,' / '69120 Heidelberg'."""
+    return bool(_BEFORE_OK.search(text[:start])) and bool(_AFTER_OK.match(text[end:]))
+
+
+COUNTRY_ALIASES = {
+    "usa": "US", "u.s.a": "US", "united states": "US", "united states of america": "US",
+    "uk": "GB", "u.k": "GB", "united kingdom": "GB", "england": "GB", "scotland": "GB",
+    "wales": "GB", "great britain": "GB", "the netherlands": "NL", "holland": "NL",
+    "korea": "KR", "south korea": "KR", "republic of korea": "KR", "czech republic": "CZ",
+    "russia": "RU", "russian federation": "RU", "p.r. china": "CN", "pr china": "CN",
+    "deutschland": "DE", "france": "FR", "italia": "IT", "espana": "ES", "schweiz": "CH",
+}
+
+
+_US_ZIP = re.compile(r"\b[A-Z]{2},?\s+\d{5}(?:-\d{4})?\b")
+_US_STATE_RX = re.compile(r"(?<!\w)(" + "|".join(sorted(
+    (s for s in US_STATES if s not in {"washington", "georgia", "new york state", "washington state"}),
+    key=len, reverse=True)) + r")(?!\w)", re.IGNORECASE)
+
+
+def mentioned_countries(aff: str, country_rx: re.Pattern, by_name: dict[str, str]) -> set[str]:
+    found = {by_name.get(m, COUNTRY_ALIASES.get(m)) for m in
+             (fold(x).rstrip(".") for x in country_rx.findall(aff))} - {None}
+    if _US_ZIP.search(aff) or _US_STATE_RX.search(aff):
+        found.add("US")
+    return found
 
 
 def match_city(affs: list[str], curated: list[tuple[str, str, re.Pattern]],
-               gaz: dict[str, tuple[str, int]]) -> tuple[str, str, str] | None:
-    """(display name, slug, source) for the first affiliation that names a city."""
+               institutions: list[tuple[re.Pattern, str]],
+               gaz: dict[str, tuple[str, int, int]],
+               iso: str | None = None, country_rx: re.Pattern | None = None,
+               by_name: dict[str, str] | None = None) -> tuple[str, str, str] | None:
+    """(display name, slug, source) for the first affiliation that names a city.
+
+    An affiliation that names some other country but not this one is skipped, so a
+    US lab on a multi-country project does not land in "Boston, UK".
+    """
     for aff in affs:
+        if iso and country_rx is not None:
+            seen = mentioned_countries(aff, country_rx, by_name or {})
+            if seen and iso not in seen:
+                continue
         hits = [(m.end(), slug, name) for slug, name, rx in curated for m in rx.finditer(aff)]
         if hits:
             _, slug, name = max(hits)
             return name, slug, f"curated:{slug}"
+        for rx, city in institutions:
+            if rx.search(aff):
+                city = gaz.get(fold(city), (city,))[0]
+                return city, slugify(city), "institution"
         best = None
-        for key, end in ngrams(aff):
+        for key, start, end in ngrams(aff):
             got = gaz.get(key)
-            if got and (best is None or (end, got[1]) > (best[0], best[2])):
+            if not got:
+                continue
+            # Small places must stand alone as an address part; big cities may sit
+            # inside a name ("University of Copenhagen").
+            if got[1] < BIG_CITY and not address_like(aff, start, end):
+                continue
+            if best is None or (end, got[1]) > (best[0], best[2]):
                 best = (end, got[0], got[1])
         if best:
             return best[1], slugify(best[1]), "gazetteer"
@@ -192,6 +276,10 @@ def main() -> None:
     cfg = yaml.safe_load(CONFIG.read_text())
     gaz, by_name = build_gazetteer()
     affs = load_affiliations()
+    all_inst = load_institutions()
+    names = sorted(set(by_name) | set(COUNTRY_ALIASES), key=len, reverse=True)
+    country_rx = re.compile(r"(?<![\w.])(" + "|".join(re.escape(n) for n in names) + r")\.?(?!\w)",
+                            re.IGNORECASE)
     rows: list[tuple[str, str, str, str, str]] = []
     summary: Counter = Counter()
     for country, cdata in (cfg.get("countries") or {}).items():
@@ -212,10 +300,20 @@ def main() -> None:
             for t in terms:
                 curated.append((slug, city.get("name") or slug,
                                 re.compile(rf"(?<!\w){re.escape(t)}(?!\w)", re.IGNORECASE)))
+        # curated city names win over the institution table's spelling
+        cur_names = {fold(c.get("name") or s): (s, c.get("name") or s)
+                     for s, c in (cdata.get("cities") or {}).items()}
+        inst = [(rx, city) for c, rx, city in all_inst if c == country]
+        cur_slugs = set(cdata.get("cities") or {})
         for acc in ids:
-            got = match_city(affs.get(acc, []), curated, cgaz)
+            got = match_city(affs.get(acc, []), curated, inst, cgaz, iso, country_rx, by_name)
+            if got and got[2] != "none" and fold(got[0]) in cur_names:
+                slug, name = cur_names[fold(got[0])]
+                got = (name, slug, got[2])
             name, slug, source = got if got else (UNKNOWN, UNKNOWN_SLUG, "none")
-            rows.append((country, acc, name, slug, source))
+            name = name.replace("’", "'")
+            rows.append((country, acc, name, slugify(name) if source != "none" and not
+                         source.startswith("curated") and slug not in cur_slugs else slug, source))
             summary[(country, source != "none")] += 1
         if not iso:
             print(f"warning: no ISO code for {country}; only curated terms used")

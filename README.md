@@ -74,10 +74,13 @@ blocker, including files awaiting review), *Sandbox* (an SDRF under `sandbox/` i
 [`bigbio/sdrf-annotated-datasets`](https://github.com/bigbio/sdrf-annotated-datasets)),
 *Blocked* (local or batch-tracker blocker **and** not already in `sandbox/` or
 `datasets/` — never published upstream as a draft), *In corpus* (already under
-`datasets/`, checked against GitHub bigbio/sdrf-annotated-datasets (2026-12-28)),
+`datasets/`, checked against local checkout (2026-12-28)),
 *Screened*, *To do*.
 `lists/<country>/rest_of_country.txt` holds country-confirmed PRIDE catalog
-accessions not already in a city keyword manifest (from `scripts/fetch_pride_catalog.py` + `scripts/sync_pride_catalog.py`). Unmapped leftovers are `lists/unmapped/`.
+accessions not already in a city keyword manifest (from `scripts/fetch_pride_catalog.py` + `scripts/sync_pride_catalog.py`); the charts
+split it into one bar per city from PRIDE lab-PI/submitter affiliations
+(`scripts/assign_catalog_cities.py`, institution hints in `criteria/institution_cities.tsv`), joining a curated city's bar where they match,
+with *City not identified* last. Unmapped leftovers are `lists/unmapped/`.
 A city without a manifest shows a dashed outline sized by its country-confirmed
 PRIDE hit count (`search_terms` keyword union, then the same country filter as
 `build_manifest.py`, queried 2026-12-28). *Affinity PAD*
