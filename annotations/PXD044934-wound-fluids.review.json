@@ -1,68 +1,65 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD044934-wound-fluids.sdrf.tsv",
-  "artifact_sha256": "3442c7fd68e6eaaae14608c6fbf56296f11b259ccd93c327343684fe76f3982b",
-  "verdict": "FAIL",
-  "summary": "Technical columns, ontology and file mapping are correct, but documented specimen identity is omitted: HYC/MEC are HydroClean and Medicomp dressings from the same patient, yet individual is 'not available' and dressing type is hidden in source-name codes.",
+  "artifact_sha256": "b2a8cfb49311e036590311943814547257fc9abd472222b641dd86d14b743897",
+  "verdict": "PASS",
+  "summary": "Round 2. Both round-1 important findings are fixed: the shared donor is encoded (characteristics[individual]=VLU_patient_1) and dressing type / sampling point are explicit in characteristics[sample collection method], factor value[sample collection method] and characteristics[sampling time]. The new values are supported by Mikosinski et al. 2022 and the InstaNovo SI. Re-review found only minor issues.",
   "reviewer_context": {
     "independent": true,
-    "context": "fresh reviewer agent (nordic5-20261228-r1); no producer transcript read; evidence restricted to scratchpad/PXD044934/ with accession identity checked (pride.json/pride_files_all.json projectAccessions=PXD044934; orig_PXD036161 accession/title; paper_wound PMC9811302 -> PXD025748; manuscript PMC7618892 -> PXD044934)"
+    "context": "fresh round-2 reviewer subagent (nordic5-20261228-r2); no producer transcript read; only SDRF, evidence manifest, round-1 findings, scratchpad/PXD044934 evidence and spec"
   },
   "evidence_manifest": "annotations/PXD044934-wound-fluids.evidence.json",
   "checks": {
     "spec_compliance": {
       "status": "pass",
-      "evidence": "33 columns, 2 rows, ms-proteomics v2.0.0 + human v1.1.0; required human columns present; reserved words valid."
+      "evidence": "Declares ms-proteomics v2.0.0 + human v1.1.0; validated against both. 2 rows x 35 columns, no empty cells, unique source/assay. characteristics[sampling time] uses valid 'number + unit' ('0 day') or 'not available' (allowed). characteristics[individual] is recommended in human 1.1.0 and allows local identifiers. factor value[sample collection method] has a matching characteristics column with identical values."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "BTO:0003114 wound fluid; EFO:1001923 varicose ulcer (closest EFO term for venous leg ulcer; MONDO has no better match found); MS:1001911 Q Exactive; MS:1001251; MS:1000422; MS:1000484; PRIDE:0000627/0000609/0000600; UNIMOD:4/35/1/765/766 resolved in OLS4."
+      "evidence": "OLS4: BTO:0003114 wound fluid; EFO:1001923 varicose ulcer; MS:1001911 Q Exactive; MS:1001251 Trypsin; MS:1000422; MS:1000484; PRIDE:0000600 Chloroacetamide, PRIDE:0000609 TCEP, PRIDE:0000627 DDA; UNIMOD:4, 35, 1, 765, 766 all with matching labels. Free-text columns (sample collection method) are free text in TERMS.tsv."
     },
     "source_evidence": {
       "status": "pass",
-      "evidence": "InstaNovo SI l.24-25: wound exudates from Mikosinski 2022 (PXD025748); SI l.434: 'wound fluid exudates from human venous leg ulcer patients' supports disease. Original paper: TCEP/chloroacetamide, trypsin 1:50, EASY-nLC 1200 + Q Exactive, NCE 25. RAW headers HYC/MEC: Q Exactive, nce 25. Deposited Wound_fluid_human.pdResult Sequest node: 10 ppm / 0.02 Da, Trypsin (Full), same 5 modifications. Age/sex only as cohort summaries, so 'not available' is correct."
+      "evidence": "paper_wound.txt (Mikosinski 2022, PMC9811302, title/DOI verified in epmc_wound.json): 'baseline exudate was sampled by the application of a sterile non-woven compress (Medicomp ...) for 2 h before any debridement'; 'For all other time-points, the polyacrylate-containing dressings (HydroClean) were removed at the visits'; 'global proteome extracted from either type of dressing from the same patient by shotgun proteomics'; Q Exactive DDA, NCE 25, TCEP + chloroacetamide, trypsin. InstaNovo SI: 'wound fluid exudates from human venous leg ulcer patients' and 'two runs corresponding to two different wound dressings applied to the wound at different timepoints'. RAW headers HYC/MEC: 'Q Exactive - Orbitrap MS', nce 25. Tolerances and mods match the deposited Wound_fluid_human.pdResult search. MEC=baseline -> '0 day' supported; HYC visit day not stated -> 'not available' correct."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "20190905_KMJ_JUT_Louise_HYC.raw and _MEC.raw are RAW entries in pride_files_all.json (PXD044934) and absent from all other siblings."
+      "evidence": "20190905_KMJ_JUT_Louise_HYC.raw and _MEC.raw both in files.json for PXD044934 (accession verified); not used by any other sibling SDRF."
     },
     "design_consistency": {
-      "status": "fail",
-      "evidence": "Mikosinski 2022 Results (paper_wound.txt l.78): global proteome 'extracted from either type of dressing from the same patient' (Medicomp vs HydroClean); Methods l.54: Medicomp compress = baseline sampling, HydroClean = later visits; SI l.449: 'two different wound dressings applied to the wound at different timepoints'. Rows therefore share one individual, but characteristics[individual] is 'not available' on both and the dressing/timepoint distinction exists only as codes in source name."
+      "status": "pass",
+      "evidence": "Two distinct specimens (different dressing, different visit) from one patient: 2 source names, one shared individual, biological replicate 1, one injection each. The dressing comparison of the original study is now encoded as characteristics + factor value rather than only in source-name codes."
     },
     "omission_safety": {
-      "status": "fail",
-      "evidence": "Documented specimen identity (same patient; dressing type Medicomp baseline vs HydroClean follow-up) discarded; manifest claims patient identity and timepoint are 'not stated', which the original paper contradicts."
+      "status": "pass",
+      "evidence": "Age, sex, ancestry left 'not available' (only cohort summaries exist). Individual identifier is a local label, not a fabricated patient ID ('Louise' in file names is an author's first name, not patient data). No HYC visit day invented. Disease taken from the reuse paper's explicit VLU statement."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human: exit 0 (warning: recommended comment[technical replicate] missing; OLS extras absent so structural only, ontology checked separately via sdrf-tools ols/OLS4). sdrf-tools structure OK. sdrf-tools check exit 1 only for UNIMOD:765 Met-loss / UNIMOD:766 Met-loss+Acetyl, both confirmed present in OLS4 unimod (checker table gap). sdrf-tools score 86/100."
+      "evidence": "parse_sdrf validate-sdrf (structural only; OLS extras not installed) --template ms-proteomics and --template human: exit 0, only warning = comment[technical replicate] recommended. sdrf-tools structure: OK. sdrf-tools check: flags Met-loss, Met-loss+Acetyl as hallucinated; each resolved in OLS4 unimod (UNIMOD:765, UNIMOD:766), so these are checker table gaps. sdrf-tools score: only technical-replicate/recommended-column notes. Ontology validation done manually with sdrf-tools ols / OLS4 API instead."
     }
   },
   "findings": [
     {
-      "severity": "important",
+      "severity": "minor",
       "category": "design",
-      "location": "rows 1-2 characteristics[individual]; source name",
-      "message": "Both runs come from the same patient (one wound, two dressing types), but characteristics[individual] is 'not available', so the shared donor is not encoded.",
-      "evidence": "paper_wound.txt l.78 'from either type of dressing from the same patient'; Supplementary_Material.txt l.449 'two different wound dressings applied to the wound at different timepoints'.",
-      "correction": "Set characteristics[individual] to one shared identifier on both rows (e.g. 'VLU patient 1'), cite paper_wound l.78 and SI l.449; keep the two distinct source names (different dressings/timepoints = different specimens)."
-    },
-    {
-      "severity": "important",
-      "category": "omission",
-      "location": "rows 1-2 (new column); source name codes HYC/MEC",
-      "message": "Dressing type / sampling point is hidden in source-name codes: MEC = Medicomp compress (baseline, applied 2 h before debridement), HYC = HydroClean dressing (later visit).",
-      "evidence": "paper_wound.txt l.54-55 (dressing protocol) and l.78 (Medicomp vs HydroClean proteomes, 1,150 vs 835 proteins).",
-      "correction": "Add an explicit column, e.g. characteristics[sampling time] = 'baseline' / 'not available' or a free-text characteristics column for wound dressing (Medicomp compress / HydroClean dressing), and correct the manifest claim that timepoint/patient are not stated."
+      "location": "factor value[sample collection method]; characteristics[sampling time]",
+      "message": "Dressing type and time point are fully confounded (MEC = baseline, HYC = later visit); only dressing is a factor. Acceptable because the original comparison was dressing-based, but users should not read dressing effects as separable from time.",
+      "evidence": "paper_wound.txt: differences 'related to distinct wound time-points, but not to the type of dressing'."
     },
     {
       "severity": "minor",
-      "category": "design",
-      "location": "column comment[technical replicate] (absent)",
-      "message": "One injection per specimen is known but comment[technical replicate] is omitted.",
-      "evidence": "parse_sdrf recommended-column warning.",
-      "correction": "Optionally add comment[technical replicate]=1."
+      "category": "spec",
+      "location": "characteristics[sample collection method]",
+      "message": "TERMS.tsv lists this term for environmental templates (description 'environmental sample'); its use here is outside the declared templates. It is an allowed extra characteristics column, and the value is literally the collection method.",
+      "evidence": "TERMS.tsv: sample collection method PRIDE:0000997, usage human-gut, metaproteomics, soil, water."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[technical replicate] (absent)",
+      "message": "One injection per specimen is known; the recommended column could be added with 1 (carried from round 1).",
+      "evidence": "base 2.0.0 marks the column recommended."
     }
   ]
 }

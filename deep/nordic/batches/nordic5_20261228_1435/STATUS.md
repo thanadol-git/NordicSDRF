@@ -12,7 +12,7 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2205`. Next f
 |-----|------|--------|------|-------|
 | PXD039681-peptides | CONTRIBUTED | 3 | 6 | Sweden; round-2 FAIL on Sigma insulin chain B labelled synthetic → not synthetic / not applicable; round-3 PASS (nordic5-20261228-r3); added to [#11773](https://github.com/bigbio/sdrf-annotated-datasets/pull/11773) |
 | PXD039681-muc5b | CONTRIBUTED | 2 | 2 | Sweden; round-2 PASS (nordic5-20261228-r2): Oxidation (M) → not available, MdpL row adds unspecific cleavage; [#11773](https://github.com/bigbio/sdrf-annotated-datasets/pull/11773) `datasets/` |
-| PXD044934 | REVIEW_PENDING | 0 | 66 | Denmark; 9 sibling SDRFs (gluc-dda, gluc-prm, hela-qc, herceptin, immunopeptidomics, nanobodies, sbrodae, snake-venoms, wound-fluids) cover 66/67 RAW; Herceptin elastase RAW blocked (enzyme unidentifiable); independent reviews running |
+| PXD044934 | CONTRIBUTED | 2 | 66 | Denmark; 9 siblings cover 66/67 RAW, all independent PASS (herceptin and wound-fluids after one repair round); [#11780](https://github.com/bigbio/sdrf-annotated-datasets/pull/11780) `datasets/`; Herceptin elastase RAW blocked |
 | PXD046954-etanercept-ctrl | CONTRIBUTED | 2 | 1 | Sweden; round-1 FAIL on data file (0-byte zip member) → repaired to `Etanercept_Ctrl.zip`; round-2 PASS (nordic5-20261228-r2); [#11766](https://github.com/bigbio/sdrf-annotated-datasets/pull/11766) `datasets/` |
 | PXD046954 remaining RAW | BLOCKED | 0 | 8 | Sweden; MdpS has no PSI-MS cleavage term; autoproteolysis is MS1-only; localization RAW files not deposited |
 | PXD052553 | BLOCKED | 0 | 0 | Sweden; TMT-10plex F11/F12 channel map recovered from PD export, but no source links those plexes to Exp3_1/Exp3_2 RAW sets; no SDRF built |
