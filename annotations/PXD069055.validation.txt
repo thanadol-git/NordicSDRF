@@ -1,0 +1,76 @@
+# Validation log for annotations/PXD069055.sdrf.tsv
+# sha256: 2f71882a26af372208af943a932be5f9f543bc727e501b7fa3633b53d9ecd278
+# date: 2026-12-28T19:13:51Z
+
+=== parse_sdrf validate-sdrf ===
+command: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/annotations/PXD069055.sdrf.tsv -t ms-proteomics -t human
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+Everything seems to be fine. Well done.
+exit_code: 0
+
+=== sdrf-tools structure ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools structure /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/annotations/PXD069055.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit_code: 0
+
+=== sdrf-tools check ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/annotations/PXD069055.sdrf.tsv
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/annotations/PXD069055.sdrf.tsv
+  Terms checked:     14
+  Verified:          13
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]: 'Methylthio' in comment[modification parameters]
+exit_code: 1
+
+=== sdrf-tools score ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools score /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/annotations/PXD069055.sdrf.tsv
+Quality Score: 98/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   83/100 ████████░░
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Consistency issues:
+    - Age 'pooled' not in standard format (e.g. 58Y)
+exit_code: 0
+
+=== sdrf-tools rules ===
+command: cd /tmp && env PYTHONPATH=/tmp/sdrf-skills-main-wt /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools rules /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/annotations/PXD069055.sdrf.tsv --record /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/scratchpad/PXD069055/evidence/pride.json --files /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/scratchpad/PXD069055/evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit_code: 0
+
+=== sdrf-tools reconcile ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools reconcile /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/annotations/PXD069055.sdrf.tsv --record /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/scratchpad/PXD069055/evidence/pride.json --accession PXD069055
+PXD069055: every annotated value agrees with the deposit record.
+exit_code: 0
+
+=== sdrf-tools schema-check (manifest) ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools schema-check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/annotations/PXD069055.evidence.json
+/home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/annotations/PXD069055.evidence.json: valid evidence-manifest
+exit_code: 0
+
+=== sdrf-tools manifest-coverage ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/annotations/PXD069055.sdrf.tsv /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/annotations/PXD069055.evidence.json
+Manifest covers every column with a value (29 column(s)).
+exit_code: 0
+
+=== parse_sdrf convert-openms (scratch dir) ===
+command: set -o pipefail; cd /tmp/claude-1000/val69055.Epie && /tmp/sdrf-pipelines-2/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261228_1643/annotations/PXD069055.sdrf.tsv -t2 2>&1 | tail -4
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit_code: 1
+
