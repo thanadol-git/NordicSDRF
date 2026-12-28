@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD057901-chx.sdrf.tsv",
+  "artifact_sha256": "846c8fcad2de6a7d6692c4e698a532d4767da926a3dd9c39c42dfc17ed05d43d",
+  "verdict": "PASS",
+  "summary": "CCCP / control / CCCP+cycloheximide triple-SILAC diGly sibling: channel map, replicates, search settings and RAW coverage verified; minor findings only.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh sdrf-adversarial-review subagent (reviewer nordic5-20261228-r1); no producer transcript read; producer reports/manifests treated as untrusted claims and re-checked against PRIDE record, deposited zip central directories, mqpar.xml, parameters.txt, Skyline CSV and RAW headers (two extra PRM headers fetched independently by HTTP range)."
+  },
+  "evidence_manifest": "annotations/PXD057901-chx.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics v2.0.0 + human v1.1.0 + cell-lines v1.1.0 (compatible: all extend sample-metadata>=2.0.0); every column is a TERMS.tsv term; 108 rows unique on (source, file, label)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Resolved: UBERON:0000002 uterine cervix; CL:0000066 epithelial cell; MONDO:0000554 endocervical adenocarcinoma (Cellosaurus NCIt C27677 HPV-related endocervical adenocarcinoma); HANCESTRO:0568 African American; CVCL_C2VN = 'HeLa S3 penta KO' (Cellosaurus API: SX Female, AG 30Y6M, population African American, parent HeLa S3); MS:1003028 Orbitrap Exploris 480; MS:1001251 Trypsin; MS:1000422 HCD; MS:1000484 orbitrap; PRIDE:0000608 DTT; PRIDE:0000606 NEM; PRIDE:0000326/0000327/0000325 SILAC light/medium/heavy; UNIMOD 108, 35, 1, 7, 21, 121 labels match. PRIDE:0000627 DDA; PRIDE:0000564 hpHRP; UNIMOD:188 Label:13C(6) R, 481 Label:2H(4) K, 267 Label:13C(6)15N(4) R, 259 Label:13C(6)15N(2) K = MaxQuant Arg6;Lys4 / Arg10;Lys8. Enrichment value is free text (no PRIDE/EFO diGly term exists; validator level warning)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Channel map from RAW names L-CCCP_M-Ctr_H-CCCP+CHX_3-5h for all three mixes, consistent with mqpar experiments Exp_1..Exp_3 (12 files each) and labelMods order. Search settings match deposited mqpar.xml (MaxQuant 1.5.3.30): fixed NEM (C); variable Oxidation (M), Acetyl (Protein N-term), Deamidation (NQ), Phospho (ST), GlyGly (K); labels light | Arg6;Lys4 | Arg10;Lys8; main tol 4.5 ppm, FTMS MS/MS 20 ppm. All RAW are GGIP diGly-enriched (no proteome runs deposited; GlyGly in every parameter group), so one modification set per file is correct - no proteome/diGly layer mixing. RAW headers: Orbitrap Exploris 480, HCD NCE 25, FLEX-SENSITIVE 75 min DDA method. hpH fractionation per PRIDE protocol; 12 fractions F01-F12 map to fraction identifier from file name. Cell line inferred from HELA5KOmChPrkn token -> CVCL_C2VN (only HeLa five-receptor KO in Cellosaurus); limitation documented."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "36 SDRF data files == 36 CCCP_CHX_RAWfiles.zip entries; 3 label rows each. Across the four siblings: 36+48+72+22 = 178 unique comment[data file] values, exactly the 178 .raw entries of CCCP_CHX/CCCP_Parkin/CCCP_TAK243_GGIP/PRM_RAWfiles.zip central directories (PRIDE files.json projectAccessions PXD057901); no file in two siblings, none missing, none invented. assay name = file stem on every row."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "9 sources (3 mixes x L/M/H); biological replicate 1-3 per treatment group = Exp1-3; sample preparation batch = SILAC mix; factor value[treatment] matches characteristics; fraction ids 1-12 from names."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value beyond evidence: culture medium/passage/storage not available; CCCP dose/duration left unencoded and documented; donor demographics from Cellosaurus parent."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf 2.0.0 validate-sdrf -t ms-proteomics -t human -t cell-lines: exit 0, warnings only (comment[technical replicate] recommended, OLS extras absent so ontology checked manually via OLS4/Cellosaurus API). sdrf-tools structure OK; sdrf-tools check flags only UNIMOD:108 Nethylmaleimide and UNIMOD:121 GG (known false positives; both valid UNIMOD) and Cellosaurus-only cell line; sdrf-tools score completeness 92 (technical replicate is recommended, not required, in base 2.0.0)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[enrichment process], all rows",
+      "message": "'enrichment of diglycine-lysine (ubiquitin remnant) peptides' is not an ontology term.",
+      "evidence": "OLS4 has no diGly/ubiquitin-remnant child of EFO:0009090; spec example 'enrichment of ubiquitinated proteins' is the closest listed value. Acceptable as free text (validator warning level); switch if a PRIDE term is added."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[cleavage agent details], all rows",
+      "message": "Search enzyme in mqpar is Trypsin/P (MS:1001313); SDRF writes Trypsin (MS:1001251).",
+      "evidence": "mqpar <enzymes>Trypsin/P; PRIDE protocol says 'trypsin'. Digestion enzyme is trypsin either way; optionally note search specificity Trypsin/P."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[precursor mass tolerance]",
+      "message": "4.5 ppm (mqpar mainSearchTol) differs from 6 ppm stated in the PRIDE data processing protocol.",
+      "evidence": "mqpar firstSearchTol 20, mainSearchTol 4.5 ppm; FTMS MS/MS 20 ppm in parameters.txt. Deposited search file is the stronger source; value accepted."
+    },
+    {
+      "severity": "minor",
+      "category": "file_mapping",
+      "location": "comment[fraction identifier], Exp2 F07-F12",
+      "message": "mqpar assigns Exp_2 F07-F12 fraction numbers 7,8,7,8,7,8; SDRF uses 7-12 from file names.",
+      "evidence": "mqpar <fractions> for 20230907 Exp2 F07..F12. Physical fraction from file name is the correct SDRF value; mqpar numbers are matching settings."
+    }
+  ]
+}
