@@ -3,66 +3,74 @@
   "artifact": "annotations/PXD033394-mouse-heart-tmt.sdrf.tsv",
   "artifact_sha256": "4f857368cfc73903cc4fa3ef6ff958dae06677157b66b419941516b27ff11a7b",
   "verdict": "PASS",
-  "summary": "Independent review of the mouse-heart TMT split of PXD033394 found no blocker or important error. The six rows match the single deposited heart RAW file, the TMT channel map in meta.txt, and the Q Exactive HF method. Only minor notes remain.",
+  "summary": "Mouse heart Angel2 KO vs WT TMT10 single-plex (6 channels, 1 RAW) is correctly encoded; channel map matches the author-deposited meta.txt exactly; only minor findings.",
   "reviewer_context": {
     "independent": true,
-    "context": "fresh adversarial reviewer; producer transcript, producer report, producer validation, sibling SDRF reviews and provenance were not used as evidence"
+    "context": "fresh nordic5-20261228-r1 reviewer subagent; no producer transcript, producer reports or earlier review verdicts read; evidence read only from scratchpad/PXD033394/ with PRIDE projectAccessions and PMC9525292/PMID 36180430 identity asserted"
   },
   "evidence_manifest": "annotations/PXD033394-mouse-heart-tmt.evidence.json",
   "checks": {
     "spec_compliance": {
       "status": "pass",
-      "evidence": "Declared templates ms-proteomics v2.0.0 and vertebrates v1.1.0 match mouse MS data. parse_sdrf validate-sdrf -s ... -t ms-proteomics -t vertebrates exited 0 with warnings only (missing recommended comment[technical replicate]; C57BL/6N not in NCBITAXON). sdrf-tools structure: OK. Six rows, 30 columns, no empty cells. Extra characteristics[genotype] is allowed and mirrored by factor value[genotype]."
+      "evidence": "Declares ms-proteomics v2.0.0 + vertebrates v1.1.0 (both exist in sdrf-skills main templates.yaml / sdrf-pipelines). All required columns present (source name, organism, organism part, disease, developmental stage, assay name, technology type, data file, acquisition method, instrument, cleavage agent, label, fraction identifier). No duplicate (source, assay, label) rows, no trailing whitespace, structured NT/AC/TA/PP/MT syntax valid, 375m/z-1500m/z and 33% NCE match pattern validators."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "sdrf-tools check: 10 terms, 0 hallucinated, CLEAN. OLS/verify confirmed Mus musculus NCBITaxon:10090, heart UBERON:0000948, adult EFO:0001272, normal PATO:0000461, Q Exactive HF MS:1002523, Trypsin MS:1001251, HCD/beam-type CID MS:1000422, orbitrap MS:1000484, Data-dependent acquisition PRIDE:0000627, TMT6plex UNIMOD:737, TMT126 PRIDE:0000516, TMT127C PRIDE:0000518, TMT128C PRIDE:0000521, TMT129C PRIDE:0000524, TMT130C PRIDE:0000527, TMT131 PRIDE:0000529. None obsolete. UNIMOD has no separate TMT10plex mass; 737 is the TMT6/10plex tag."
+      "evidence": "OLS4 exact matches: NCBITaxon:10090 Mus musculus; UBERON:0000948 heart; PATO:0000461 normal; EFO:0001272 adult; PRIDE:0000627 DDA; MS:1002523 Q Exactive HF; MS:1001251 Trypsin; MS:1000422 beam-type CID; MS:1000484 orbitrap; PRIDE:0000516/0000518/0000521/0000524/0000527/0000529 TMT126/127C/128C/129C/130C/131; UNIMOD:737 TMT6plex (not obsolete; correct mass for TMT10plex reagent). None obsolete."
     },
     "source_evidence": {
       "status": "pass",
-      "evidence": "Identity: live PRIDE PXD033394 title matches pride.json; live file list 27/27 projectAccessions PXD033394; scratchpad pride_files_all.json 27/27 PXD033394; PMC9525292 / PMID 36180430 title matches; independently downloaded meta.txt equals scratchpad; RAW first 256 KiB equals raw_headers/mouse_tmt.bin and names 20200831_HF2_03_Paula_200625_heart_TMT.raw. Europe PMC supplementaryFiles retry returned a zip whose members are 41467_2022_33368_MOESM*; local supplements opened. Per claimed file 20200831_HF2_03_Paula_200625_heart_TMT.raw (1 acquisition, 6 channels): instrument supported 1/1 (RAW 'Q Exactive HF - Orbitrap MS'); acquisition DDA supported 1/1 (FULL MS / DD-MS2 TOPN); dissociation HCD supported 1/1 (Fragmentation_HCD); collision energy supported 1/1 (nce: 33); MS1 range supported 1/1 (375 to 1500 m/z); MS2 analyzer orbitrap supported 1/1 (QE HF, MS2 R=60,000); cleavage Trypsin supported for this split (paper and PRIDE mouse-heart protocol); TMT-10plex / UNIMOD:737 supported; search tolerances not available documented (PD 2.5 default settings, no mqpar); reduction/alkylation not available for mouse heart (paper names DTT/IAA only for fly TMT). Sample fields: organism, heart total proteome, C57BL/6N, 16-week/adult, n=3 WT vs KO, sex unmapped. Channel map 6/6 from deposited meta.txt (design rank). Quantitative exports (MOESM4 / Result_file Mouse heart proteomics) are DE tables without sample or channel columns. Contradicted files: 0. Unverified acquisition files: 0. Lys-C reconcile hit is the mixed PRIDE protocol, recorded as a resolved preparation conflict."
+      "evidence": "PRIDE PXD033394 (organisms incl. NEWT:10090) and PMC9525292 Methods: heart homogenised in 8 M urea, 25 ug digested with trypsin, TMT-10plex, Q Exactive HF, m/z 375-1500, HCD NCE 33%, DDA top18. Strain C57BL/6N and 16-week-old mice from Methods/reporting summary; reporting summary says males or females per experiment with no per-proteomics mapping, so sex not available is honest. Fig.1g n=3 biologically independent. Reduction/alkylation not stated for heart (only for fly), so not available is correct, and no carbamidomethyl added. RAW header of the mouse file reads 'Q Exactive HF - Orbitrap MS'."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "This artifact claims only 20200831_HF2_03_Paula_200625_heart_TMT.raw. Live and scratchpad lists contain that RAW under PXD033394; it is the only Mus musculus heart TMT file. Sibling fly TMT fractions, SILAF and label-free IP runs are out of scope for this split and correctly absent. No duplicate, unmatched or non-raw claimed file. Assay name is the RAW stem; all six TMT rows share that assay."
+      "evidence": "Single data file 20200831_HF2_03_Paula_200625_heart_TMT.raw is in PRIDE file list (projectAccessions PXD033394, RAW, 1957396124 B); assay name = RAW stem; no overlap with SILAF (AgaroseBeads EXP1-4) or CG13850 LF (20200817_* IP1-8) sibling SDRFs or fly TMT F1-F12."
     },
     "design_consistency": {
       "status": "pass",
-      "evidence": "Six biological samples, one source name each: CTRL-1/2/3 and KO-1/2/3. Biological replicate 1-3 restarts per genotype, matching Fig. 1g / Supp. Fig. 2k n=3 and meta.txt. Labels TMT126, TMT127C, TMT128C, TMT129C, TMT130C, TMT131 map CTRL1, KO1, KO2, CTRL2, CTRL3, KO3 exactly as independently fetched meta.txt. Unused TMT10 channels 127N/128N/129N/130N are absent from the design sheet and correctly omitted. Factor value[genotype] equals characteristics[genotype] on every row. Fraction identifier 1: mouse heart TMT was not fractionated (one RAW; fly TMT was the 12-fraction experiment). No pooled reference channel is listed."
+      "evidence": "Channel-to-sample map recomputed against author-deposited meta.txt (Heart total proteome rows): 126 CTRL1, 127C KO1, 128C KO2, 129C CTRL2, 130C CTRL3, 131 KO3 -- 6/6 match on label, genotype and replicate; not a block pattern. Six distinct source names = six mice (3 WT, 3 KO, matches Fig.1g n=3); characteristics constant per source; genotype is in characteristics[genotype] + factor value[genotype]; fraction 1 for unfractionated run; no techrep column so nothing varies within the plex."
     },
     "omission_safety": {
       "status": "pass",
-      "evidence": "No invented reduction/alkylation, sex, or numeric search tolerances. Organism part is heart, matching heart-tissue homogenate / Heart total proteome, not isolated mitochondria. Genotype is encoded as characteristics plus factor rather than hidden in source names. Optional isolation width 1.4 m/z and MS2 scan range are documented in the RAW method but not claimed. TMT modifications use the specification TMT6plex encoding for the 10-plex reagent."
+      "evidence": "Every value traced to PRIDE, paper, reporting summary, meta.txt or RAW header; unknown tolerances, sex, reduction/alkylation left not available rather than guessed; unused TMT10 channels omitted rather than invented. Documented 16-week age not encoded (minor, optional column)."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "Digest 4f857368cfc73903cc4fa3ef6ff958dae06677157b66b419941516b27ff11a7b frozen and unchanged. parse_sdrf exit 0; structure exit 0; check exit 0 CLEAN; score 98/100; rules --record pride.json --files files.json exit 0 no finding; schema-check evidence-manifest valid (1 resolved conflict, 2 unavailable); manifest-coverage covers 19 valued columns; manifest-scope: no scoped claims; reconcile exit 0 with one MAJOR cleavage_agent_incomplete explained by mixed-project Lys-C text. Producer validation.txt was not used."
+      "evidence": "parse_sdrf validate-sdrf (declared templates and explicit -t, --skip-ontology because OLS deps absent) exit 0, only warning = recommended comment[technical replicate] missing; sdrf-tools structure OK; sdrf-tools check CLEAN; sdrf-tools score Spec/Cons/Std 100, Design 75 (techrep only). Ontology checked separately via OLS4. Template reference: sdrf-pipelines bundled ms-proteomics 2.0.0 (identical to sdrf-skills main spec); the SDRF_SKILLS_ROOT checkout (feature/audit-corpus) only ships ms-proteomics 1.1.0."
     }
   },
   "findings": [
     {
       "severity": "minor",
-      "category": "disease",
-      "error_class": "spec-format",
-      "location": "characteristics[disease] rows 2,3,6 (PXD033394-MmHeart-KO-1/2/3)",
-      "message": "Angel2 knockout rows use 'not applicable' while wild-type rows use 'normal'. Knockout mice are not a disease diagnosis; disease still applies, and 'normal' is the usual healthy-animal value.",
-      "evidence": "Paper: MmAngel2KO mice viable without obvious phenotype until 15 months; proteomics at 16 weeks. TERMS/vertebrates: use 'normal' for healthy samples. Genotype is already the factor."
+      "category": "spec",
+      "location": "file (column comment[technical replicate])",
+      "message": "Recommended comment[technical replicate] is absent.",
+      "evidence": "parse_sdrf warning; single injection of one plex.",
+      "correction": "Optionally add comment[technical replicate]=1 on all 6 rows (one injection), constant within the plex."
     },
     {
       "severity": "minor",
-      "category": "strain",
-      "error_class": "term-granularity",
-      "location": "characteristics[strain or breed] rows 1-6",
-      "message": "C57BL/6N is the substrain named by the paper and reporting summary; parse_sdrf warns it is not in NCBITAXON. EFO has C57BL/6 and C57BL/6NJ, not C57BL/6N.",
-      "evidence": "Methods and Nature reporting summary: backcrossed to C57BL/6N (Charles River). parse_sdrf warning only; TERMS allow free text for strain or breed."
+      "category": "design",
+      "location": "characteristics[disease] rows 1-6",
+      "message": "Disease is 'normal' on WT rows and 'not applicable' on KO rows, so the disease column co-varies with the factor.",
+      "evidence": "Paper reports complex I deficiency in KO hearts; value choice is a convention, not wrong.",
+      "correction": "Optionally use one consistent convention across genotypes (e.g. 'normal' for both, genotype carrying the contrast)."
     },
     {
       "severity": "minor",
-      "category": "evidence_manifest",
-      "error_class": "record",
-      "location": "annotations/PXD033394-mouse-heart-tmt.evidence.json claim comment[sdrf template]",
-      "message": "The SDRF declares NT=vertebrates;VV=v1.1.0, but the manifest evidence sentence says invertebrates v1.1.0. The artifact value is correct for mouse.",
-      "evidence": "SDRF comment[sdrf template] second column is NT=vertebrates;VV=v1.1.0. Manifest claim evidence text: 'MS proteomics core template at v2.0.0 plus invertebrates v1.1.0.'"
+      "category": "omission",
+      "location": "file",
+      "message": "Documented age (16 weeks) not recorded.",
+      "evidence": "Paper/reporting summary: 16-week-old mice; developmental stage 'adult' is correct.",
+      "correction": "Optionally add characteristics[age]=16W."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "PXD033394-mouse-heart-tmt.evidence.json claim comment[sdrf template]",
+      "message": "Manifest text says 'plus invertebrates v1.1.0' but the SDRF (correctly) declares vertebrates v1.1.0.",
+      "evidence": "SDRF column 14 = NT=vertebrates;VV=v1.1.0.",
+      "correction": "Fix the manifest wording to vertebrates."
     }
   ]
 }

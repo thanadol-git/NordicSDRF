@@ -11,13 +11,13 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2005`. Next f
 | PXD / SDRF | Gate | Rounds | Rows | Notes |
 |-----|------|--------|------|-------|
 | PXD025837 | BLOCKED | 0 | 0 | Sweden; PRIDE countries=['Sweden']; TMTpro channel-to-sample map unpublished; no SDRF built |
-| PXD027331 | REVIEW_PENDING | 1 | 32 | Denmark; repaired digest 79008b2a…; per-file observed RT spans replace planned 12000 s; campaign stopped during independent re-review |
+| PXD027331 | CONTRIBUTED | 2 | 32 | Denmark; round-2 independent PASS (nordic5-20261228-r2) on observed RT spans; [#11759](https://github.com/bigbio/sdrf-annotated-datasets/pull/11759) `datasets/` |
 | PXD029144 | SKIP_PUBLISHED | 2 | 12 | Norway; local round-2 FAIL retained; BigBio datasets/PXD029144 now exists (pride-scp-sdrf v0.5.5); do not overwrite |
 | PXD029885-intact | BLOCKED | 1 | 21 | Denmark; repair recorded Full MS only; parse fails; PRIDE:0000659 has no Full MS term and not available is forbidden; unattended stop |
 | PXD029885-bottomup | REVIEW_PASS | 2 | 6 | Denmark; independent PASS after culture-medium and sample-material repair; held with sibling files until the PXD029885 set settles |
 | PXD029885-aosm | REVIEW_PASS | 2 | 1 | Denmark; independent PASS after ETD+HCD repair; held with sibling files until the PXD029885 set settles |
 | PXD029885 | BLOCKED | 0 | 0 | Six deposited RAWs unannotated: StcE/BT4244 have no PSI-MS cleavage term; HC12 identity unpublished |
-| PXD033394-mouse-heart-tmt | REVIEW_PASS | 1 | 6 | Sweden; independent PASS; held with sibling files until the PXD033394 set settles |
-| PXD033394-fly-mitochondria-tmt | REVIEW_PASS | 1 | 96 | Sweden; independent PASS; held with sibling files until the PXD033394 set settles |
+| PXD033394-mouse-heart-tmt | CONTRIBUTED | 1 | 6 | Sweden; fresh independent PASS (nordic5-20261228-r1); [#11763](https://github.com/bigbio/sdrf-annotated-datasets/pull/11763) `datasets/` with fly-mitochondria-tmt |
+| PXD033394-fly-mitochondria-tmt | CONTRIBUTED | 1 | 96 | Sweden; fresh independent PASS (nordic5-20261228-r1); [#11763](https://github.com/bigbio/sdrf-annotated-datasets/pull/11763) |
 | PXD033394-fly-dmangel-silaf-ip | REVIEW_FAILED | 2 | 8 | Sweden; round-2 FAIL: search mods unsupported without MaxQuant parameter file; unattended stop after two failed rounds |
 | PXD033394-fly-cg13850-lf-ip | REVIEW_FAILED | 1 | 8 | Sweden; independent FAIL: mixed-record label BLOCKER; unsupported Carbamidomethyl; unattended stop, do not relabel these runs |

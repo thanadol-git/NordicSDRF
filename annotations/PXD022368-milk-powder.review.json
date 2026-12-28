@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD022368-milk-powder.sdrf.tsv",
+  "artifact_sha256": "d8c51964d7f9ef0e0c92aa569b46fd1c5afdf0470cb87f64bca5d324c8844e19",
+  "verdict": "PASS",
+  "summary": "One-row SDRF for the Copenhagen skim-milk-powder run; all values traced to paper/PRIDE/RAW header/MaxQuant output; no blocker or important findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent (nordic5-20261228-r1); did not read producer transcript, report.md, validation.txt, provenance, or prior reviewer verdicts (scratchpad/PXD022368/qc, reviewed/ skipped)."
+  },
+  "evidence_manifest": "annotations/PXD022368-milk-powder.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared templates ms-proteomics v2.0.0 + vertebrates v1.1.0 (both exist in sdrf-pipelines 2.0.0 manifest; ms-proteomics latest 2.0.0). All required columns present (organism, organism part, disease, developmental stage, acquisition, instrument, cleavage, label, fraction, data file). Reserved words only where allowed (vertebrates disease inherits allow not applicable). 39 columns, 1 row, no duplicates."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "NCBITaxon:9913 Bos taurus, UBERON:0001913 milk, PRIDE:0001013 study sample (child of PRIDE:0000895), MS:1002523 Q Exactive HF, MS:1001309 Lys-C, MS:1001251 Trypsin, PRIDE:0000609 TCEP, PRIDE:0000600 ClAA, MS:1000422, MS:1000484, PRIDE:0000627 verified in OLS4. UNIMOD:4 Carbamidomethyl, :35 Oxidation, :1 Acetyl, :7 Deamidated, :28 Gln->pyro-Glu, :27 Glu->pyro-Glu, :24 Propionamide labels confirmed in OLS4; Hydroxyproline correctly encoded as Oxidation TA=P."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Paper Methods 'Skim milk powder' and PRIDE SPP: Sigma 70166, guanidine buffer with 20 mM chloroacetamide and 10 mM TCEP, rLysC then trypsin, EASY-nLC 1200 + Q-Exactive HF Copenhagen. Yorlab 70166-500G spec: biological source bovine milk. RAW header fetched independently by range request: 'Q Exactive HF - Orbitrap MS', FULL MS/DD-MS TopN 10, NCE 28, MS2 orbitrap 60k. MilkPowder MaxQuant summary: fixed Carbamidomethyl (C); variable Oxidation (M), Acetyl (Protein N-term), Deamidation (NQ), Gln/Glu->pyro-Glu, Hydroxyproline; FTMS MS/MS tol 20 ppm."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "comment[data file] 20170327_QE7_nLC3_MEM_MILK_POWDER_01.raw is in PRIDE files_all.json (projectAccessions PXD022368, RAW category); appears in no other annotations/*.sdrf.tsv; FASP and dental calculus runs not included."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Single sample, single run, biological replicate 1; no comparison groups in this sub-experiment so no factor value needed."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported specificity: breed and sex left not available (commercial powder), developmental stage not applicable. Lys-C included per paper though search used Trypsin/P. Not-available precursor tolerance is conservative."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf (sdrf-pipelines 2.0.0) validate-sdrf exit 0, only warning: recommended comment[technical replicate] missing; its OLS ontology validation was unavailable (dependencies not installed) so ontology was verified manually against OLS4. sdrf-tools structure OK (exit 0). sdrf-tools check exit 1 flagging only Gln->pyro-Glu/Glu->pyro-Glu as hallucinated; OLS4 UNIMOD search returns exact UNIMOD:28 'Gln->pyro-Glu' and UNIMOD:27 'Glu->pyro-Glu', so these are known false positives. sdrf-tools score: only technical replicate / no factor columns noted."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "metadata",
+      "location": "characteristics[sex] row 1",
+      "message": "Sex 'not available' though milk is necessarily from female cattle.",
+      "evidence": "Milk is a female lactation product; spec allows not available.",
+      "correction": "Optionally set female."
+    },
+    {
+      "severity": "minor",
+      "category": "technical",
+      "location": "comment[precursor mass tolerance] row 1",
+      "message": "Precursor tolerance left 'not available' although the paper/PRIDE state all other MaxQuant parameters were defaults (MaxQuant 1.6 default main search 4.5 ppm).",
+      "evidence": "PRIDE dataProcessingProtocol: 'All other parameters were set to MaxQuant's defaults'. Column is recommended and 'not available' is permitted.",
+      "correction": "Optionally record 4.5 ppm with a manifest claim citing the defaults statement, or keep not available."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[technical replicate] (absent)",
+      "message": "Recommended technical replicate column absent; one RAW per sample.",
+      "evidence": "parse_sdrf warning.",
+      "correction": "Add only if a source states injection count."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD022368-limescale.sdrf.tsv",
+  "artifact_sha256": "8e0d613f6d5344c194bb007fc5bc044ddc84b03ef04bd2f060aea923c980b57e",
+  "verdict": "PASS",
+  "summary": "One-row SDRF for GASP limescale run 11287; sample ID mapping, mass and processing parameters supported; no blocker or important findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent (nordic5-20261228-r1); did not read producer transcript, report.md, validation.txt, provenance, or prior reviewer verdicts (scratchpad/PXD022368/qc, reviewed/ skipped)."
+  },
+  "evidence_manifest": "annotations/PXD022368-limescale.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared ms-proteomics v2.0.0 only; required columns present; organism/organism part 'not applicable' permitted; material type optional in v2.0.0. 36 columns, 1 row."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "PRIDE:0001013 study sample. MS:1001911 Q Exactive, MS:1001251 Trypsin, MS:1000422 beam-type CID, MS:1000484 orbitrap, PRIDE:0000627 DDA, PRIDE:0000603 Acrylamide (AA) resolved non-obsolete in OLS4. UNIMOD:4 Carbamidomethyl, :35 Oxidation, :1 Acetyl, :7 Deamidated, :28 Gln->pyro-Glu, :27 Glu->pyro-Glu, :24 Propionamide labels confirmed in OLS4; Hydroxyproline correctly encoded as Oxidation TA=P. No ontology term claimed for limescale (free text sample material only)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project.json (accession PXD022368 asserted) sample protocol and data-processing protocol; paper PMC8032661 (Ramsoe et al. 2021 Sci Rep, identity verified) Methods 'Contamination experiment', Table 1; MOESM8 (sample IDs ES001/11287/Blank); deposited ContamExp_GASP MaxQuant summary.txt/parameters.txt (Trypsin/P semispecific, fixed Propionamide C, variable Oxidation M, Acetyl Protein N-term, Deamidation NQ, Gln/Glu->pyro-Glu, Hydroxyproline, Propionamide N-term and K, MS/MS tol FTMS 20 ppm). GASP protocol: trypsin digest, acrylamide gel (propionamide alkylation), reductant not stated. RAW headers fetched independently via HTTPS range request for GASP_ES001 and GASP_Blank: 'Q Exactive - Orbitrap MS', TopN 15, NCE 28, MS1 70k/MS2 17.5k (orbitrap); PRIDE structured 'Q Exactive HF' is the milk run instrument only, paper says Q-Exactive at Oxford. Paper: limescale deposit from an historic sewer pipe / S Bend drain, Hungate York, 102.1 mg (Table 1); MOESM8 'Limescale (11287)' maps the RAW ID 11287 to limescale. GASP_11287 RAW header could not be re-fetched (PRIDE HTTPS connect failure); producer-extracted strings match the GASP_Blank header byte-for-byte in size and content (Q Exactive, TopN 15, NCE 28), same acquisition batch 280515."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "comment[data file] QE0420_CSpeller_280515_GASP_11287.raw present in PRIDE files_all.json; FASP_11287.raw not included; not in any other SDRF."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Single sample/run; biological replicate 1."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Organism left not applicable instead of asserting cow/horse from contaminant peptides; mass and description verbatim from paper."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf (sdrf-pipelines 2.0.0) validate-sdrf exit 0, only warning: recommended comment[technical replicate] missing; its OLS ontology validation was unavailable (dependencies not installed) so ontology was verified manually against OLS4. sdrf-tools structure OK (exit 0). sdrf-tools check exit 1 flagging only Gln->pyro-Glu/Glu->pyro-Glu as hallucinated; OLS4 UNIMOD search returns exact UNIMOD:28 'Gln->pyro-Glu' and UNIMOD:27 'Glu->pyro-Glu', so these are known false positives. sdrf-tools score: only technical replicate / no factor columns noted."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[instrument] row 1",
+      "message": "RAW header for GASP_11287 not independently re-fetched by this reviewer (network failure); relies on producer strings file consistent with sibling runs.",
+      "evidence": "curl to ftp.pride.ebi.ac.uk:443 failed; other three GASP/milk headers verified.",
+      "correction": "None required."
+    },
+    {
+      "severity": "minor",
+      "category": "technical",
+      "location": "comment[precursor mass tolerance] row 1",
+      "message": "Precursor tolerance left 'not available' although the paper/PRIDE state all other MaxQuant parameters were defaults (MaxQuant 1.6 default main search 4.5 ppm).",
+      "evidence": "PRIDE dataProcessingProtocol: 'All other parameters were set to MaxQuant's defaults'. Column is recommended and 'not available' is permitted.",
+      "correction": "Optionally record 4.5 ppm with a manifest claim citing the defaults statement, or keep not available."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[technical replicate] (absent)",
+      "message": "Recommended technical replicate column absent; one RAW per sample.",
+      "evidence": "parse_sdrf warning.",
+      "correction": "Add only if a source states injection count."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "file",
+      "message": "The GASP contamination experiment (dental calculus x3, eggshell, limescale, extraction blank) is split into per-material one-row SDRFs, so the extraction blank and study samples sharing one batch are not in one design table.",
+      "evidence": "Paper Table 1 lists them as one experiment; MaxQuant ContamExp_GASP searched them together.",
+      "correction": "Consider merging GASP siblings into one SDRF with characteristics[sample material]/sample type distinguishing rows once dental calculus is fixed."
+    }
+  ]
+}
