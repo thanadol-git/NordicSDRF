@@ -1,35 +1,46 @@
-=== parse_sdrf validate-sdrf muc5b (round 1) ===
+# PXD039681-muc5b validation, round 2 (2026-12-28T14:54:50Z)
+sha256: 7fa358c70b4c1d550945945945e8599367fa7deb0e53b496e0257ba02001ad5b
+tables: scratchpad/PXD039681/repair2/muc5b/{samples,technical,runs}.tsv + files.json; rebuild with tools build is byte-identical to annotations/PXD039681-muc5b.sdrf.tsv
+
+=== parse_sdrf validate-sdrf (template union) ===
 command: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD039681-muc5b.sdrf.tsv -t ms-proteomics -t human
 Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
-WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Everything seems to be fine. Well done.
+exit:0
+
+=== parse_sdrf validate-sdrf (ms-proteomics) ===
+command: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD039681-muc5b.sdrf.tsv -t ms-proteomics
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+WARNING: The file declares the templates ms-proteomics, human in comment[sdrf template], but it is validated against ms-proteomics
 Most seems to be fine. There were only warnings.
 exit:0
 
-=== sdrf-tools structure muc5b ===
+=== parse_sdrf validate-sdrf (human) ===
+command: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD039681-muc5b.sdrf.tsv -t human
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+WARNING: The file declares the templates ms-proteomics, human in comment[sdrf template], but it is validated against human
+Most seems to be fine. There were only warnings.
+exit:0
+
+=== parse_sdrf convert-openms (scratch dir /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/openms_muc5b.pyDB) ===
+command: parse_sdrf convert-openms -s annotations/PXD039681-muc5b.sdrf.tsv -t2
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit:1
+
+=== sdrf-tools structure ===
+command: env SDRF_SKILLS_ROOT=/home/thanadol/Documents/GitHub/sdrf-skills PYTHONPATH=/tmp/sdrf-skills-main-wt:/tmp/sdrf-pipelines-2/lib/python3.12/site-packages:/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages /tmp/sdrf-pipelines-2/bin/python -m tools structure annotations/PXD039681-muc5b.sdrf.tsv
 Structure OK: acquisition, template declaration and column order are consistent.
 exit:0
 
-=== parse_sdrf convert-openms muc5b ===
-command: parse_sdrf convert-openms -s annotations/PXD039681-muc5b.sdrf.tsv -t2
-ValueError: Cannot read precursor mass tolerance: not available
-No deposited MaxQuant mqpar.xml/parameters.txt/summary.txt was found.
-The sentinel is kept; the file cannot be converted as is.
-exit:1
-
-=== sdrf-tools reconcile muc5b ===
-PXD039681: every annotated value agrees with the deposit record.
-exit:0
-
-=== sdrf-tools rules muc5b ===
-## Curation rules (sdrf-tools rules)
-
-No finding: organism part and label follow the curation rules.
-exit:0
-
-=== sdrf-tools check muc5b ===
+=== sdrf-tools check ===
+command: env SDRF_SKILLS_ROOT=/home/thanadol/Documents/GitHub/sdrf-skills PYTHONPATH=/tmp/sdrf-skills-main-wt:/tmp/sdrf-pipelines-2/lib/python3.12/site-packages:/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages /tmp/sdrf-pipelines-2/bin/python -m tools check annotations/PXD039681-muc5b.sdrf.tsv
 Hallucination Report: annotations/PXD039681-muc5b.sdrf.tsv
-  Terms checked:     8
-  Verified:          8
+  Terms checked:     9
+  Verified:          9
   Hallucinated:      0
   Label mismatches:  0
   Wrong ontology:    0
@@ -39,26 +50,51 @@ Hallucination Report: annotations/PXD039681-muc5b.sdrf.tsv
   Status:            CLEAN
 exit:0
 
-=== sdrf-tools schema-check muc5b ===
+=== sdrf-tools score ===
+command: env SDRF_SKILLS_ROOT=/home/thanadol/Documents/GitHub/sdrf-skills PYTHONPATH=/tmp/sdrf-skills-main-wt:/tmp/sdrf-pipelines-2/lib/python3.12/site-packages:/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages /tmp/sdrf-pipelines-2/bin/python -m tools score annotations/PXD039681-muc5b.sdrf.tsv
+Quality Score: 96/100 (Excellent)
+
+  Completeness:  88/100 ████████░░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[cell type]
+    - Missing recommended column: characteristics[ancestry category]
+    - Missing recommended column: characteristics[individual]
+exit:0
+
+=== sdrf-tools rules ===
+command: env SDRF_SKILLS_ROOT=/home/thanadol/Documents/GitHub/sdrf-skills PYTHONPATH=/tmp/sdrf-skills-main-wt:/tmp/sdrf-pipelines-2/lib/python3.12/site-packages:/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages /tmp/sdrf-pipelines-2/bin/python -m tools rules annotations/PXD039681-muc5b.sdrf.tsv
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit:0
+
+=== sdrf-tools reconcile ===
+command: env SDRF_SKILLS_ROOT=/home/thanadol/Documents/GitHub/sdrf-skills PYTHONPATH=/tmp/sdrf-skills-main-wt:/tmp/sdrf-pipelines-2/lib/python3.12/site-packages:/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages /tmp/sdrf-pipelines-2/bin/python -m tools reconcile annotations/PXD039681-muc5b.sdrf.tsv --record scratchpad/PXD039681/evidence/pride.json --accession PXD039681
+PXD039681: 1 value(s) disagree with the deposit record:
+
+  BLOCKER  cleavage_agent_contradicted (comment[cleavage agent details]): the annotation says 'unspecific cleavage' but the record's digest names Lys-C
+exit:1
+
+=== sdrf-tools schema-check ===
+command: env SDRF_SKILLS_ROOT=/home/thanadol/Documents/GitHub/sdrf-skills PYTHONPATH=/tmp/sdrf-skills-main-wt:/tmp/sdrf-pipelines-2/lib/python3.12/site-packages:/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages /tmp/sdrf-pipelines-2/bin/python -m tools schema-check annotations/PXD039681-muc5b.evidence.json
 annotations/PXD039681-muc5b.evidence.json: valid evidence-manifest
-conflicts: 1 (0 unresolved); uncertainties: 0
+conflicts: 2 (0 unresolved); uncertainties: 0
 unavailable: 2 source(s); 0 transient, 1 permanent, 1 unknown
 exit:0
 
-=== sdrf-tools manifest-coverage muc5b ===
+=== sdrf-tools manifest-coverage ===
+command: env SDRF_SKILLS_ROOT=/home/thanadol/Documents/GitHub/sdrf-skills PYTHONPATH=/tmp/sdrf-skills-main-wt:/tmp/sdrf-pipelines-2/lib/python3.12/site-packages:/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages /tmp/sdrf-pipelines-2/bin/python -m tools manifest-coverage annotations/PXD039681-muc5b.sdrf.tsv annotations/PXD039681-muc5b.evidence.json
 Manifest covers every column with a value (17 column(s)).
 exit:0
 
-=== sdrf-tools qc muc5b ===
-completeness 0.7048; validation pass; evidence.coverage 1.0; ontology.valid structural 0.8571 (comment[label] 'label free sample' needs both NT= and AC= in structural mode)
+=== batch audit ===
+command: python3 scripts/run_nordic_batch.py nordic5_20261228_1435 --no-branch --root /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/bigbio-main
+PXD039681 action=review severity=major: info:biolrep_all_ones (peptides); major:review_missing (muc5b); major:review_missing (peptides). No fix/major finding besides review_missing.
 exit:0
 
-=== sdrf-tools provenance append/check muc5b ===
-entries[0] annotate by sdrf-annotate (producer), sha256 7376d73bdbda
-provenance check: 1 entry for annotations/PXD039681-muc5b.sdrf.tsv: OK
-exit:0
-
-=== sdrf-tools review-gate track muc5b ===
-annotations/PXD039681-muc5b.sdrf.tsv
-pending: missing-review-receipt 7376d73bdbdaf28def77e988553689940ffcc17d645e2b60d73f6fb047b5e493
-exit:0
+Notes: parse_sdrf 2.0.0 lacks OLS extras, so its ontology checks are structural; sdrf-tools check verified every term. sdrf-tools = /tmp/sdrf-skills-main-wt (0.3.0+g89b4662) on sdrf-pipelines 2.0.0.

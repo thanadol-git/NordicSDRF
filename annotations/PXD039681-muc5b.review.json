@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD039681-muc5b.sdrf.tsv",
+  "artifact_sha256": "7fa358c70b4c1d550945945945e8599367fa7deb0e53b496e0257ba02001ad5b",
+  "verdict": "PASS",
+  "summary": "Round-1 findings are resolved. The MdpL row now records the MdpL step as MS:1001956 unspecific cleavage plus Lys-C, and the unsupported Oxidation (M) assertion was withdrawn to 'not available'. Re-checking from scratch found no blocker or important issue. The deposited MaxQuant tables do support Oxidation (M) Variable, so recording it is recommended (minor).",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent reviewer (nordic5-20261228-r2); no producer transcript read; evidence re-opened from scratchpad/PXD039681 with accession identity checked (pride.json accession PXD039681; all 17 pride_files_live projectAccessions = PXD039681; manuscript PMC10011156 cites PXD039681)"
+  },
+  "evidence_manifest": "annotations/PXD039681-muc5b.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics 2.0.0 + human 1.1.0 declared (human usable with technology template); required columns incl. disease/age/sex present; parse_sdrf validate-sdrf exit 0; sdrf-tools structure OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS: MS:1002877 Q Exactive HF-X, MS:1001309 Lys-C, MS:1001956 unspecific cleavage, MS:1000422 beam-type CID, MS:1000484 orbitrap, PRIDE:0000627 DDA, UBERON:0001836 saliva; sdrf-tools check CLEAN (9/9)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Paper line 84: human MUC5B purified from whole saliva, MdpL 20 h, PNGase F column, Lys-C 18 h, Evosep/Q Exactive HF-X, MaxQuant 1.6. RAW headers: Q Exactive HF-X, TopN 20 DD-MS2, NCE 27, MS2 resolution 15,000 (Orbitrap). Original names 220826_p202207_Fredrik_1_10ul (control) and _2_10ul (MdpL)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "MUC5B_control.raw (1141228015 B) and MUC5B_and_MdpL.raw (844932324 B) are in the PRIDE list (PXD039681) and map 1:1 to rows 1-2. The other 15 PRIDE files are the peptide sibling's zips or SEARCH files."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Two distinct source names (control vs MdpL incubations), one run each. The factor mirrors the characteristic. The control gets Lys-C only, and the MdpL row gets MdpL (unspecific cleavage) + Lys-C, which matches the Figure 4B caption 'Lys-C-digested MUC5B control' / 'MdpL/LysC-digested MUC5B'."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value asserts more than the evidence. Tolerances and mods are 'not available' because there is no mqpar/parameters file. Age and sex are not available. The MdpL stand-in is documented in the manifest. Omitted-but-supported Oxidation (M) and the PNGase F step are logged as minor."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf exit 0 (structural; OLS extras absent, ontology checked with sdrf-tools verify/check); sdrf-tools structure exit 0; check exit 0 CLEAN; score 96/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "search_settings",
+      "location": "comment[modification parameters] rows 1-2",
+      "message": "'not available' is allowed and true, but the deposited tables support NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable. MaxQuant writes an 'Oxidation (M) site IDs' column only for a configured variable mod. Recording it would be an improvement. Do not add other mods (Carbamidomethyl, Acetyl N-term), which are not evidenced.",
+      "evidence": "All three peptidesMUC5B_*.xlsx have 'Oxidation (M) site IDs'. In smalldb_unspecific, 54 rows are populated, all M-containing: 12 with Intensity 1_10ul (control) and 28 with Intensity 2_10ul (MdpL)."
+    },
+    {
+      "severity": "minor",
+      "category": "cleavage",
+      "location": "comment[cleavage agent details] row 2",
+      "message": "MS:1001956 unspecific cleavage as a stand-in for MdpL is acceptable. MdpL has no PSI-MS term, the paper reports limited sequence preference, and two of the three deposited MaxQuant searches are unspecific. Make the peptide sibling use the same convention.",
+      "evidence": "Manifest cleavage claim row 2; xlsx file names; the peptides SDRF uses not applicable for MdpL rows."
+    },
+    {
+      "severity": "minor",
+      "category": "sample_metadata",
+      "location": "rows 1-2 (no column)",
+      "message": "The PNGase F deglycosylation step before Lys-C is not captured. Consider a comment or characteristics[treatment]. It also explains the Asn deamidation that a reanalysis should search for.",
+      "evidence": "manuscript line 84: 'running the sample over an PNGase F Immobilized column (Genovis AB)'."
+    },
+    {
+      "severity": "minor",
+      "category": "sample_metadata",
+      "location": "characteristics[disease] rows 1-2",
+      "message": "The donor material is human saliva with unreported donor health, so 'not available' would be more precise than 'not applicable'. Both are allowed.",
+      "evidence": "The paper cites an earlier purification method and gives no donor disease status."
+    }
+  ]
+}

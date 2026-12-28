@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD039681-peptides.sdrf.tsv",
+  "artifact_sha256": "d3cd3c1fbe9f75ff3ec509767935e9c5155a6031c08cd07201f586c601ebca26",
+  "verdict": "FAIL",
+  "summary": "Round-1 findings resolved (tolerances, modification parameters and deposited zip names now match the six BioPharma Compass reports and the PRIDE file list). One important finding remains: rows 5-6 (Insulin Chain B Oxidized, Sigma) are annotated as synthetic, but neither the paper nor any deposited file says so, and the manifest's own organism claim says Sigma lists it from bovine pancreas. That is a naturally derived chain from bovine insulin, not a synthetic peptide.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent reviewer (nordic5-20261228-r2); no producer transcript read; evidence re-opened from scratchpad/PXD039681 with accession identity checked (pride.json accession PXD039681; all 17 pride_files_live projectAccessions = PXD039681; manuscript PMC10011156 cites PXD039681)"
+  },
+  "evidence_manifest": "annotations/PXD039681-peptides.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics 2.0.0 (usable_alone) declared; all required columns present; parse_sdrf validate-sdrf exit 0 (structural); sdrf-tools structure OK; reserved words allowed per template (cleavage agent not applicable allowed; synthetic peptide/material type values in allowed lists)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS: MS:1002666 impact II, MS:1000133 collision-induced dissociation, MS:1000084 time-of-flight, PRIDE:0000627 Data-dependent acquisition. unimod.org: UNIMOD:4 Carbamidomethyl, 35 Oxidation, 425 Dioxidation, 7 Deamidated (sdrf-tools check 'Dioxidation hallucinated' is a known false positive). Organisms Sus scrofa/Homo sapiens/Bos taurus supported by sequences in the mapping PDFs (FKVDEEFQGPIV... porcine NMU-25; MEVGWYRPPF... human MOG35-55; ...TPKA bovine insulin B)."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Tolerances (10 ppm/0.5 Da; Neuromedin+ 5 ppm/0.05 Da) and mods (Fixed Carbamidomethyl C; Variable Oxidation M/W, Dioxidation M, Deamidated N; Enzyme None) re-read from each of the six PDFs. The synthetic-peptide and material-type claims for IOB rows 5-6 are not supported (see finding)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Six RAW zips in PRIDE list map 1:1 to rows 1-6; inner .d marker names in zip central directories match assay names and the PDF titles. The extra B_P1-B-3_01_7056.d inside Neuromedin_and_MdpL.zip has file dates of 2020-01-10 and LC file 'lcms 191112 seal wash'. Both predate the 2021-04-23 study runs, so it is not a study sample and correctly gets no row (minor)."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "3 peptides x {control, MdpL} = 6 distinct source names, one run each; factor value[experimental condition] mirrors characteristics; no fractions, label free."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "Rows 5-6 characteristics[synthetic peptide]=synthetic and characteristics[material type]=synthetic go beyond the evidence: the paper names only the vendor (IOB; Sigma), and 'purchased' was turned into 'synthetic'."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf exit 0 (no OLS extras, structural); sdrf-tools structure exit 0; sdrf-tools check exit 1 only for the Dioxidation UNIMOD:425 false positive (confirmed on unimod.org); sdrf-tools score 100/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "sample_metadata",
+      "location": "characteristics[synthetic peptide] and characteristics[material type], rows 5-6 (PXD039681-IOB-control, PXD039681-IOB-MdpL)",
+      "message": "Insulin Chain B Oxidized (Sigma) is annotated 'synthetic'. It is a performic-acid-oxidised B chain prepared from bovine insulin, not a synthetic peptide. Correction: set characteristics[synthetic peptide]=not synthetic for rows 5-6. Set characteristics[material type] to a value other than 'synthetic' (for example not applicable), or cite vendor evidence that this lot is synthetic. Split the evidence claim so Bachem NMU-25/MOG (synthetic) and Sigma IOB are argued separately. If vendor evidence is fetched, consider organism part pancreas.",
+      "evidence": "manuscript.txt line 82 says only 'Insulin Chain B Oxidized (IOB; Sigma, United States)'. The manifest's organism claim for rows 5-6 says 'Sigma lists Insulin Chain B Oxidized from bovine pancreas'. The mapping PDF names the protein 'Insulin oxidized beta chain.Cysteic acid'. The synthetic claim cites only 'paper', which does not say synthetic."
+    },
+    {
+      "severity": "minor",
+      "category": "cleavage",
+      "location": "comment[cleavage agent details] rows 2,4,6 versus PXD039681-muc5b row 2",
+      "message": "MdpL is encoded inconsistently between the two siblings: it is 'not applicable' here but MS:1001956 unspecific cleavage in the muc5b SDRF. Pick one convention for both. The search here used Enzyme None, so MS:1001956 on the MdpL rows is defensible. 'not applicable' is also allowed by the template.",
+      "evidence": "All six PDFs list 'Enzyme: None, Missed Cleavages 20'. The muc5b SDRF row 2 has NT=unspecific cleavage;AC=MS:1001956."
+    },
+    {
+      "severity": "minor",
+      "category": "file_mapping",
+      "location": "comment[data file] row 2 Neuromedin_and_MdpL.zip",
+      "message": "The archive holds a second, unrelated Bruker acquisition (B_P1-B-3_01_7056.d). Leaving it unannotated is correct. The disclosure in the report and manifest limitations is enough. No SDRF change is needed.",
+      "evidence": "zip central directory: B_P1-B-3_01_7056.d/analysis.baf and SampleInfo.xml dated 2020-01-10, against 2021-04-23 for Neuromedin +_P1-A-2_1_98.d; LC file 'lcms 191112 seal wash.hss'; no mapping report references it."
+    },
+    {
+      "severity": "minor",
+      "category": "search_settings",
+      "location": "comment[modification parameters] Carbamidomethyl rows 1-6",
+      "message": "Fixed Carbamidomethyl (C) is the configured BioPharma Compass search setting, so it is valid as a search parameter even though the samples were not alkylated. No comment[alkylation reagent] is asserted, so nothing contradicts it. Keep it.",
+      "evidence": "Every PDF Digest method block lists 'Fixed modifications: Carbamidomethyl (C)'."
+    },
+    {
+      "severity": "minor",
+      "category": "sample_metadata",
+      "location": "characteristics[experimental condition] / factor value[experimental condition]",
+      "message": "'experimental condition' is not a TERMS.tsv column. characteristics[treatment] (EFO:0000727) exists for this purpose. Consider using it for both siblings.",
+      "evidence": "TERMS.tsv has 'treatment' and no 'experimental condition'."
+    }
+  ]
+}

@@ -1,65 +1,68 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD029885-bottomup.sdrf.tsv",
-  "artifact_sha256": "82f2c428f6185c011aeb7854f0d50f1f896be8c0079376286c4baaa56c07c6df",
-  "verdict": "FAIL",
-  "summary": "Structure, ontology terms, genotypes, enzymes, instruments, collision energies, tolerances and modifications are supported by evidence and file mapping is complete (6 MS2 reporter RAWs, no overlap with aosm/intact, six blocked RAWs correctly excluded). One important omission: every run acquired ETD-MS2 alongside HCD-MS2, yet comment[dissociation method] records HCD only.",
+  "artifact_sha256": "0307aeb047c8e4832bc29410f4079678760f8c6f44a8ba3a574ebb45a43759f6",
+  "verdict": "PASS",
+  "summary": "Round-3 independent review: the prior important finding (ETD missing) is fixed; all six runs now carry HCD MS:1000422 and ETD MS:1000598. Full re-check found no blocker or important issues; minor findings only.",
   "reviewer_context": {
     "independent": true,
-    "context": "fresh reviewer subagent (nordic5-20261228-r1); no producer transcript, producer report.md or earlier review.json read; evidence identity verified (pride.json, pride_files_all.json projectAccessions, PMC8980628 manuscript all PXD029885)"
+    "context": "fresh nordic5-20261228-r3 reviewer subagent; no producer transcript read; prior review JSON read for findings only; evidence restricted to scratchpad/PXD029885/ with PXD029885 identity asserted (pride.json accession, all 45 pride_files_all.json entries projectAccessions=PXD029885, PMC8980628/PMID 35247390 matching the PRIDE reference)"
   },
   "evidence_manifest": "annotations/PXD029885-bottomup.evidence.json",
   "checks": {
     "spec_compliance": {
       "status": "pass",
-      "evidence": "Columns and order valid for ms-proteomics v2.0.0 + human v1.1.0 + cell-lines v1.1.0 (official v2.0.0 template set in sdrf-pipelines 2.0.0); required columns present; reserved words in permitted columns; 6 unique source/assay/label rows; collision energy stepped form matches TERMS pattern; custom characteristics[reporter]/[sample material] are user-defined."
+      "evidence": "47 columns, 6 rows, templates ms-proteomics v2.0.0 + human v1.1.0 + cell-lines v1.1.0 declared and consistent with a human cell-line-derived sample; repeated comment[dissociation method]/cleavage/modification columns are valid; parse_sdrf 2.0.0 exit 0; structure OK; material type 'synthetic' is in the fixed vocabulary and SAMPLE-GUIDELINES lists recombinant proteins under synthetic."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "OLS verify: PRIDE:0000627, MS:1002732, MS:1002416, MS:1001309, MS:1001917, MS:1001251, MS:1001304, MS:1000422, UBERON:0002113, NCBITaxon:9606, PATO normal, label free sample MS:1002038, HEK293 CLO:0001230/EFO:0001182, CVCL_0045 (Cellosaurus: HEK293, Female, Fetus, Fetal kidney xref UBERON:0002113). UNIMOD checked in local unimod.obo: 4 Carbamidomethyl, 7 Deamidated, 35 Oxidation, 43 HexNAc, 143 HexNAc(2), 148 Hex(1)HexNAc(2), 793 Hex(1)HexNAc(1); all labels match. characteristics[treatment] 'neuraminidase' has no NCIT/EFO term (warning-level, minor)."
+      "evidence": "PSI-MS: MS:1001309 Lys-C, MS:1001917 glutamyl endopeptidase, MS:1001251 Trypsin, MS:1001304 Asp-N, MS:1002732 Orbitrap Fusion Lumos, MS:1002416 Orbitrap Fusion, MS:1000422 beam-type CID, MS:1000598 ETD; PRIDE:0000627 DDA; Cellosaurus CVCL_0045 HEK293 (Female). UNIMOD verified in unimod.obo: 4 Carbamidomethyl, 7 Deamidated, 35 Oxidation, 43 HexNAc, 143 HexNAc(2), 148 Hex(1)HexNAc(2), 793 Hex(1)HexNAc(1). Only 'neuraminidase' lacks an NCIT/EFO term (warning)."
     },
     "source_evidence": {
       "status": "pass",
-      "evidence": "Genotypes match paper Results/Fig legends (MUC20/MUC21/PSGL-1/SDC3 in HEK293KO C1GALT1; MUC1 core3 in HEK293KO COSMC,KI B3GNT6; MUC1 in HEK293KO C1GALT1,GALNT7/10). Lys-C release + Glu-C/trypsin/Asp-N per Methods and filenames; neuraminidase on MUC1-core3 per Methods. Instruments and CE from RAW headers. Tolerances/mods match pdResult search settings, whose WorkflowInputFiles name the same RAWs; PSGL-1/SDC3 have no deposited pdResult so 'not available' is correct."
+      "evidence": "RAW headers (identity by filename) for all six runs show ActivationType HCD and ETD; CE fixed 37% (200731 MUC21, 210115 MUC20), fixed 30% (201117 PSGL-1, SDC3), stepped 27,32,39 (201124, 201125). PD 2.2 pdResult WorkflowXML read directly (input RAW names match): 10 ppm / 0.02 Da and dynamic/static mods match rows 1,4,5,6 exactly including TA sites (HexNAc S,T,Y for MUC21; Hex(1)HexNAc(1) S,T,Y). Paper Methods: Lys-C 1:35 release, C4 HPLC, Asp-N/Glu-C/trypsin digests, MUC1-core3 desialylated with C. perfringens neuraminidase, HCD-MS2 + ETD-MS2, PD 2.2; genotypes HEK293KO C1GALT1, KO COSMC/KI B3GNT6, KO C1GALT1 + GALNT7/10 match rows."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "34 deposited RAWs: 21 MS1-only (intact SDRF), 13 with MS2. This file holds 6 MS2 reporter runs; aosm holds 1; the remaining 6 (200806/201116 StcE, 200928/201222 HC12, 210417 StcE/BT4244 aOSM) are absent as blocked. No duplicates or non-RAW files."
+      "evidence": "6 unique RAWs all present in PRIDE file list (34 RAWs total). No overlap with PXD029885-intact (21 RAWs), the aosm sibling (1) or the six blocked StcE/BT4244/HC12 RAWs; 21+6+1+6 = 34 covers every deposited RAW."
     },
     "design_consistency": {
       "status": "pass",
-      "evidence": "6 distinct reporter/glycoengineering samples, one RAW each; distinct source names; factor values genotype/reporter/treatment mirror characteristics; no replicate series in evidence."
+      "evidence": "Six distinct source names = six distinct reporter/glycoengineering/digest samples; factor value[genotype], [reporter], [treatment] mirror characteristics; each sample measured once (biological replicate 1), no fractions."
     },
     "omission_safety": {
-      "status": "fail",
-      "evidence": "ETD-MS2 acquisition omitted from comment[dissociation method] although RAW headers and pdResults show ~50% of MS2 spectra are ETD."
+      "status": "pass",
+      "evidence": "PSGL-1/SDC3 search settings 'not available' (no matching pdResult in PRIDE); reduction/alkylation, age, culture medium not available with documented reasons; no vendor, lot or unsupported specificity added; specimen identity recorded in characteristics[sample material]; report and manifest list blocked RAWs without describing them as annotated."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "parse_sdrf 2.0.0 validate-sdrf (declared templates) exit 0, warnings only (technical replicate recommended); OLS ontology module not installed in parse_sdrf so ontology checked manually. sdrf-tools structure exit 0; sdrf-tools check exit 1 only for glycan UNIMOD terms, which are false positives (see ontology_integrity); sdrf-tools score 93/100."
+      "evidence": "Official sdrf-pipelines 2.0.0 parse_sdrf validate-sdrf (declared templates and explicit -t list) exit 0, warnings only (technical replicate recommended). sdrf_pipelines 0.1.6 (OLS-capable, older spec) ontology pass: only warning is 'neuraminidase' not in NCIT/EFO; its 'required' replicate errors reflect the superseded 1.x spec, not the declared v2.0.0. sdrf-tools structure (current spec) OK exit 0; score run. sdrf-tools check flags UNIMOD glycan terms as hallucinated (known false positive); these were independently verified against unimod.obo/unimod.xml."
     }
   },
   "findings": [
     {
-      "severity": "important",
-      "category": "omission",
-      "location": "comment[dissociation method], rows 1-6",
-      "message": "Only HCD (MS:1000422) is recorded; ETD was acquired in every run. Correction: add a second comment[dissociation method] column with NT=electron transfer dissociation;AC=MS:1000598 on rows 1-6 (the same repeated-column form the sibling PXD029885-aosm.sdrf.tsv uses and that parse_sdrf accepts), and drop the 'column is single-valued' limitation from the evidence manifest.",
-      "evidence": "RAW headers for all 6 files: ActivationType = ETD and ActivationType = HCD, methods top5HCD_ETD / NO_top5ETD(cal)_top5HCD(18); paper Methods 'HCD-MS2 and ETD-MS2'; pdResult MSnSpectrumInfo ETD/HCD counts equal (e.g. MUC21 5043/5043, MUC20 7348/7348) and TargetPsms ~45% ETD."
+      "severity": "minor",
+      "category": "sample_identity",
+      "location": "characteristics[sample material], row 3 (PXD029885-SDC3-Tn-trypsin-GluC)",
+      "message": "Calls the SDC3 construct a 'TR reporter'; the paper (Table 1 note d) states SDC3 does not contain TRs.",
+      "evidence": "pmc_oa.txt Table 1 footnote: 'SDC3 does not contain TRs'; Fig. 5 calls it an isolated O-glycodomain.",
+      "correction": "Optionally reword to 'isolated O-glycodomain digest of purified secreted SDC3 O-glycodomain reporter'."
     },
     {
       "severity": "minor",
       "category": "ontology",
       "location": "characteristics[treatment] / factor value[treatment], row 4",
-      "message": "'neuraminidase' is not an NCIT/EFO term (validator warning). Acceptable as-is; optionally map to an ontology treatment term if one becomes available.",
-      "evidence": "sdrf-tools ols neuraminidase --ontology ncit --ontology efo returns only antigens/assays."
+      "message": "'neuraminidase' is free text outside NCIT/EFO (validator warning).",
+      "evidence": "parse_sdrf 0.1.6 ontology warning.",
+      "correction": "Map to an ontology treatment term if one becomes available."
     },
     {
       "severity": "minor",
-      "category": "spec",
+      "category": "completeness",
       "location": "file",
-      "message": "comment[technical replicate] (recommended in ms-proteomics v2.0.0) is absent; add it if single-injection status is documented.",
-      "evidence": "parse_sdrf warning."
+      "message": "comment[technical replicate] (recommended in v2.0.0) is absent.",
+      "evidence": "parse_sdrf 2.0.0 warning.",
+      "correction": "Add only if single-injection status is documented."
     }
   ]
 }

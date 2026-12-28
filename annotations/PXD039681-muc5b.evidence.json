@@ -52,6 +52,26 @@
       "id": "supplement",
       "kind": "supplementary",
       "location": "scratchpad/PXD039681/evidence/supplement/Data_Sheet_1.PDF"
+    },
+    {
+      "id": "tables",
+      "kind": "curation-note",
+      "location": "scratchpad/PXD039681/repair2/muc5b/samples.tsv"
+    },
+    {
+      "id": "tables_tech",
+      "kind": "curation-note",
+      "location": "scratchpad/PXD039681/repair2/muc5b/technical.tsv"
+    },
+    {
+      "id": "tables_runs",
+      "kind": "curation-note",
+      "location": "scratchpad/PXD039681/repair2/muc5b/runs.tsv"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/home/thanadol/Documents/GitHub/sdrf-skills/spec (ms-proteomics v2.0.0 and human v1.1.0 via sdrf-pipelines 2.0.0)"
     }
   ],
   "unavailable": [
@@ -201,16 +221,58 @@
       "evidence": "RAW method is FULL MS / DD-MS2 (TOPN) TopN 20."
     },
     {
-      "id": "cleavage-muc",
-      "location": "comment[cleavage agent details] rows 1-2",
-      "value": "control Lys-C; treated unspecific cleavage then Lys-C",
+      "id": "cleavage-muc-ctrl",
+      "location": "comment[cleavage agent details] row 1 (both cleavage columns)",
+      "value": "NT=Lys-C;AC=MS:1001309 | not applicable",
       "source_ids": [
         "paper",
         "pride",
         "xlsx_lysc",
         "ols"
       ],
-      "evidence": "Paper Methods: control/treated MUC5B is Lys-C digested for LC-MS/MS. Treated sample is first incubated with MdpL, then Lys-C. MdpL has no PSI-MS accession; paper reports no specific amino acid preference, encoded as unspecific cleavage. Control has no second cleavage agent."
+      "evidence": "Paper Methods (LC-MS/MS analysis of MUC5B degradation): 'The sample was incubated with Lys-C (Thermo Scientific)'. Figure 4B caption: 'Lys-C-digested MUC5B control (upper)'. The control received no MdpL, so the second cleavage column is not applicable. MS:1001309 Lys-C verified with sdrf-tools check."
+    },
+    {
+      "id": "cleavage-muc-mdpl",
+      "location": "comment[cleavage agent details] row 2 (both cleavage columns)",
+      "value": "NT=unspecific cleavage;AC=MS:1001956 | NT=Lys-C;AC=MS:1001309",
+      "source_ids": [
+        "paper",
+        "pride",
+        "xlsx_unspec",
+        "xlsx_uniprot",
+        "xlsx_lysc",
+        "ols"
+      ],
+      "evidence": "Paper Methods: MUC5B 'was incubated with MdpL (20 h, 37°C)' before PNGase F and Lys-C; Figure 4B caption: 'MdpL/LysC-digested MUC5B (lower)'. Results: the three MdpL-derived peptides 'suggested no specific amino acid preference'. MdpL has no PSI-MS cleavage term, so it is written as MS:1001956 unspecific cleavage, which is also the enzyme mode of two of the three deposited MaxQuant tables (peptidesMUC5B_smalldb_unspecific.xlsx, peptidesMUC5B_Uniprot_unspecific.xlsx). Lys-C is kept in the second column (round-1 finding: treated digest was Lys-C only). sdrf-tools reconcile reports cleavage_agent_contradicted because the PRIDE record names only Lys-C; the paper adds the MdpL pre-incubation for this row and Lys-C is still declared, so the record's single-agent reading is rejected for row 2.",
+      "conflict": {
+        "observations": [
+          {
+            "source_id": "pride",
+            "locator": "sampleProcessingProtocol",
+            "value": "Lys-C"
+          },
+          {
+            "source_id": "paper",
+            "locator": "Methods, LC-MS/MS analysis of MUC5B degradation",
+            "value": "MdpL, then Lys-C"
+          },
+          {
+            "source_id": "xlsx_unspec",
+            "locator": "file name / search mode",
+            "value": "unspecific"
+          }
+        ],
+        "chosen": "NT=unspecific cleavage;AC=MS:1001956 | NT=Lys-C;AC=MS:1001309",
+        "rejected": [
+          {
+            "source_id": "pride",
+            "value": "Lys-C"
+          }
+        ],
+        "rule": "preparation",
+        "status": "resolved"
+      }
     },
     {
       "id": "label-muc",
@@ -255,16 +317,21 @@
       "location": "comment[modification parameters] rows 1-2",
       "value": "not available",
       "source_ids": [
-        "paper"
+        "paper",
+        "xlsx_lysc",
+        "xlsx_unspec",
+        "xlsx_uniprot",
+        "files"
       ],
-      "evidence": "No mqpar.xml, parameters.txt, summary.txt or .apar is deposited. MaxQuant Oxidation (M) site IDs show hits, not configured search roles. Paper Methods name MaxQuant 1.6 without listing modifications."
+      "evidence": "Round-1 review failed 'NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable' as unsupported; it is now 'not available'. No mqpar.xml, parameters.txt, summary.txt or .apar is deposited (files.json), and the paper names MaxQuant 1.6 without a modification list. Counter-evidence kept for the reviewer: all three deposited peptide tables carry an 'Oxidation (M) site IDs' column, populated for peptides with non-zero 'Intensity 1_10ul' (control RAW, header 220826_p202207_Fredrik_1_10ul) and 'Intensity 2_10ul' (MdpL RAW, header _2_10ul): 12 and 28 rows in the smalldb tables. That shows Oxidation (M) was a variable modification in those searches, but the fixed modifications, the other variable modifications and which of the three searches is the annotated one are not deposited, so the column stays 'not available' rather than a partial list."
     },
     {
       "id": "sdrf-ver-m",
       "location": "comment[sdrf version] rows 1-2",
       "value": "v2.0.0",
       "source_ids": [
-        "ols"
+        "spec",
+        "tables_tech"
       ],
       "evidence": "New SDRF files declare v2.0.0."
     },
@@ -282,7 +349,8 @@
       "location": "technology type rows 1-2",
       "value": "proteomic profiling by mass spectrometry",
       "source_ids": [
-        "ols"
+        "spec",
+        "tables_tech"
       ],
       "evidence": "Filled by build."
     },
@@ -291,7 +359,8 @@
       "location": "comment[sdrf template] rows 1-2",
       "value": "NT=ms-proteomics;VV=v2.0.0 and NT=human;VV=v1.1.0",
       "source_ids": [
-        "ols"
+        "spec",
+        "tables_tech"
       ],
       "evidence": "Human salivary MUC5B; templates ms-proteomics 2.0.0 and human 1.1.0."
     },
@@ -300,7 +369,8 @@
       "location": "comment[sdrf annotation tool] rows 1-2",
       "value": "NT=sdrf-annotate;VV=v0.1.0",
       "source_ids": [
-        "ols"
+        "spec",
+        "tables_tech"
       ],
       "evidence": "sdrf-annotate / sdrf-skills tools 0.1.0."
     },
@@ -398,8 +468,10 @@
     "MaxQuant tables list experiments 1_10ul through 5_10ul, but only two RAW files are deposited (PARTIAL submission). Those extra experiments are not annotated.",
     "The paper localization proteomics of L. fermentum is not in this deposit.",
     "pipelines parse_sdrf lacks OLS extras; ontology labels were checked with sdrf-tools check.",
-    "MaxQuant Oxidation (M) hits are recorded in the peptide tables, but search modification roles remain not available without a parameter export.",
-    "MdpL has no PSI-MS cleavage term; the treated row encodes the documented MdpL cut as unspecific cleavage and keeps Lys-C in a second cleavage column.",
-    "PMC S3 Data_Sheet_1.PDF is the MdpL supplement; BioStudies still serves a different PDF. The supplement adds no MUC5B donor table or MaxQuant parameter file."
+    "PMC S3 Data_Sheet_1.PDF is the MdpL supplement; BioStudies still serves a different PDF. The supplement adds no MUC5B donor table or MaxQuant parameter file.",
+    "comment[modification parameters] is 'not available' after the round-1 FAIL; the deposited MaxQuant tables do show an 'Oxidation (M) site IDs' column with hits in both runs, so Oxidation (M) Variable is evidenced as part of the search but the full modification set is not.",
+    "MdpL has no PSI-MS cleavage term; row 2 writes it as MS:1001956 unspecific cleavage and keeps Lys-C in a second cleavage column. sdrf-tools reconcile exits 1 (cleavage_agent_contradicted) because the PRIDE protocol names Lys-C only.",
+    "Three MaxQuant searches are deposited (UniProt unspecific, small-db unspecific, small-db Lys-C semi-specific) and each covers experiments 1_10ul to 5_10ul; the SDRF cannot say which one is canonical.",
+    "comment[technical replicate] is 1: one RAW per condition is deposited and the paper describes one LC-MS/MS run per condition."
   ]
 }
