@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD045141.BLOCKED.md",
+  "dataset": "PXD045141",
+  "outcome": "BLOCKED",
+  "sources": [
+    {"id": "pride", "kind": "repository", "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD045141"},
+    {"id": "files", "kind": "repository", "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/10/PXD045141/"},
+    {"id": "7z_header", "kind": "raw-file", "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/10/PXD045141/LC-MS_files.7z (bytes 0-31, HTTP range)"},
+    {"id": "mqpar", "kind": "search-output", "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/10/PXD045141/mqpar.xml"},
+    {"id": "mq_txt", "kind": "search-output", "location": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/10/PXD045141/txt.zip (txt/summary.txt, txt/parameters.txt, txt/proteinGroups.txt via HTTP range)"},
+    {"id": "paper", "kind": "publication", "location": "doi:10.1111/apha.14156 (PublishedVersion PDF via NVA https://api.nva.unit.no/publication/0198cc45223b-40581daa-e43a-4b6a-96af-7302e2e4d93d)"},
+    {"id": "supplement", "kind": "supplementary", "location": "unavailable: Wiley Supporting Information (Additional Table 1) returns HTTP 403 / Cloudflare bot check"}
+  ],
+  "claims": [
+    {"location": "comment[data file] (all rows)", "value": "blocked", "source_ids": ["files", "7z_header"], "evidence": "Only raw file is LC-MS_files.7z (547,789,304 bytes). Its CRC-valid 7z start header puts the end header at offset 67,291,839,251: archive truncated to ~0.8%; the 13 .d runs cannot be retrieved or header-checked."},
+    {"location": "run inventory", "value": "13 timsTOF .d runs", "source_ids": ["mqpar", "mq_txt"], "evidence": "mqpar.xml filePaths and summary.txt list 13 runs (Eli_1_Slot1-3_1_5671 ... 14_Slot1-17_1_5697), one fraction each; Experiment = run name."},
+    {"location": "source name / characteristics[individual] / factor value[sampling time]", "value": "blocked", "source_ids": ["paper", "mq_txt", "supplement"], "evidence": "Paper: five donors at 1 and 12 months post-SCI (10 samples), paired design. No deposited file maps runs to donor or time point (LFQ columns are run names); 13 runs vs 10 samples unexplained; supplement unreachable."},
+    {"location": "characteristics[organism], [cell type], [disease]", "value": "Homo sapiens; myotube (primary culture from vastus lateralis satellite cells); spinal cord injury", "source_ids": ["paper", "pride"], "evidence": "Methods 5.2.1-5.2.2 and PRIDE sample protocol."},
+    {"location": "comment[instrument] / acquisition", "value": "timsTOF fleX; DDA-PASEF; m/z 100-1700", "source_ids": ["paper", "pride", "mqpar"], "evidence": "Methods 'Proteomic analysis'; mqpar lcmsRunType TIMS-DDA."},
+    {"location": "comment[modification parameters] / tolerances / cleavage", "value": "Carbamidomethyl C fixed; Oxidation M, Acetyl Protein N-term variable; Trypsin/P, 2 missed; first 20 ppm, main 10 ppm, MS/MS TOF 40 ppm", "source_ids": ["mqpar"], "evidence": "mqpar.xml fixedModifications/variableModifications, enzymes, maxMissedCleavages, firstSearchTol 20, mainSearchTol 10, TOF MatchTolerance 40 ppm (paper text says main 6 ppm)."}
+  ],
+  "limitations": [
+    "Raw archive truncated at deposit; no per-run instrument or header verification possible.",
+    "Wiley supplement blocked by bot detection; not bypassed.",
+    "Per-donor age/sex only as cohort summary (6M/2F, 39.9 +/- 4.5 y, n=8), so would be 'not available'."
+  ]
+}
