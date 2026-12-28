@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD069055.sdrf.tsv",
+  "dataset": "PXD069055",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "scratchpad/PXD069055/evidence/pride.json (https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD069055)"
+    },
+    {
+      "id": "pride-url",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/archive/projects/PXD069055"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "scratchpad/PXD069055/evidence/files.json and scratchpad/PXD069055/files_api.json (PRIDE file list; every entry projectAccessions == [PXD069055])"
+    },
+    {
+      "id": "manuscript",
+      "kind": "publication",
+      "location": "scratchpad/PXD069055/evidence/manuscript.txt (iScience 2025 28(12):113979, PMC12677102, doi:10.1016/j.isci.2025.113979)"
+    },
+    {
+      "id": "oac2022",
+      "kind": "publication",
+      "location": "scratchpad/PXD069055/evidence/europepmc_35840018.json (Europe PMC abstract of von Mentzer et al., Osteoarthritis Cartilage 2022, PMID 35840018, doi:10.1016/j.joca.2022.07.002; the \"previous study\" the iScience paper cites for the NP corona proteomics)"
+    },
+    {
+      "id": "pd-xlsx",
+      "kind": "search-output",
+      "location": "scratchpad/PXD069055/dl/4149LFQnanoparthumanonlyFusion_210209_210404_210407.xlsx (deposited Proteome Discoverer PeptideGroups export; sha256 5bbeaa67fd2a1ec85d1611851ac567d6d39086b4c0ca575c3f78818b976eb4cb)"
+    },
+    {
+      "id": "pd-msfview",
+      "kind": "search-output",
+      "location": "scratchpad/PXD069055/dl/Fusion_210209_18.msfView (deposited PD view, sha256 e1ae123886d740a561b719e8f2603a9b58d71d46838aac537660e2b634ba0d2b; ReportInfo names Fusion_210209_18-(3).msf; three SpectrumFileId subsets 2207/2208/2209)"
+    },
+    {
+      "id": "raw-hdr",
+      "kind": "raw-file",
+      "location": "scratchpad/PXD069055/evidence/raw_headers.json (sdrf-tools raw-header, first 2 MB of all 36 RAW files via http://ftp.ebi.ac.uk/pride-archive/2025/10/PXD069055/)"
+    },
+    {
+      "id": "raw-names",
+      "kind": "raw-file",
+      "location": "scratchpad/PXD069055/evidence/raw_sample_names.tsv and scratchpad/PXD069055/evidence/raw_header_strings.txt (UTF-16 sample-name, column and instrument strings from the first 64 KB of each of the 36 RAW files; byte copies in scratchpad/PXD069055/rawhead_bytes/)"
+    },
+    {
+      "id": "ols",
+      "kind": "ontology",
+      "location": "https://www.ebi.ac.uk/ols4 (via sdrf-tools ols)"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/tmp/sdrf-skills-main-wt/spec/sdrf-proteomics (TERMS.tsv, templates.yaml)"
+    },
+    {
+      "id": "build",
+      "kind": "tool",
+      "location": "sdrf-tools build (scratchpad/PXD069055/build.sh; tables in scratchpad/PXD069055/tables/)"
+    }
+  ],
+  "claims": [
+    {
+      "location": "source name rows 1-36",
+      "value": "S01_RA_PEG0 ... S15_OA_ECM_PEG5000 (12 sources)",
+      "source_ids": [
+        "raw-names",
+        "pd-xlsx"
+      ],
+      "evidence": "Every RAW header carries a sample name \"4149 nanopart #<n><X|C>\" with n in {1-6,10-15}; the deposited PD export defines exactly these 12 groups as \"1 RA 0 PEG\" ... \"15 OA NP ECM 5000 PEG\". Source names encode group number, SF type, ECM label and PEG size from the PD group label of the same number."
+    },
+    {
+      "location": "assay name / comment[data file] rows 1-36",
+      "value": "36 RAW file names",
+      "source_ids": [
+        "files",
+        "raw-names"
+      ],
+      "evidence": "All 36 RAW files listed by PRIDE for PXD069055; each claimed by exactly one row (sdrf-tools build). Group membership per file: RAW header sample name, e.g. Fusion_210209_18 = #1X, Fusion_210404_04/05 = #1C."
+    },
+    {
+      "location": "comment[technical replicate] rows 1-36",
+      "value": "1 (X injection, Fusion_210209_*), 2 and 3 (C injections, Fusion_210404_*/210407_*)",
+      "source_ids": [
+        "raw-names",
+        "pd-msfview",
+        "pd-xlsx"
+      ],
+      "evidence": "Each group number has exactly one RAW with suffix X (Feb 2021) and two consecutive RAWs with suffix C (Apr 2021). The deposited msfView for Fusion_210209_18 is named \"Fusion_210209_18-(3).msf\" and holds three spectrum-file subsets, and the PD export reports one grouped abundance with CV per group, i.e. the three runs are replicate injections of one sample group. Numbering is chronological."
+    },
+    {
+      "location": "characteristics[biological replicate] rows 1-36",
+      "value": "1",
+      "source_ids": [
+        "pd-xlsx",
+        "manuscript"
+      ],
+      "evidence": "One NP-corona sample per group (PD reports one grouped abundance per group); no independent biological replicates are described for the corona proteomics."
+    },
+    {
+      "location": "characteristics[organism] rows 1-36",
+      "value": "Homo sapiens",
+      "source_ids": [
+        "manuscript",
+        "pd-xlsx",
+        "pride"
+      ],
+      "evidence": "\"SF samples were matched to human (Homo sapiens)\"; export file named \"humanonly\"; PRIDE organism Homo sapiens."
+    },
+    {
+      "location": "characteristics[organism part] rows 1-36",
+      "value": "synovial fluid (UBERON:0001090)",
+      "source_ids": [
+        "manuscript",
+        "oac2022",
+        "ols"
+      ],
+      "evidence": "\"Patient SF were pooled, diluted 1:20 in PBS, and mixed with 30 uM NP solution\"; OAC 2022: hard protein coronas derived from OA and RA patient synovial fluids. PRIDE organismPart \"cell culture\" is a submitter dropdown contradicted by the protocol (the corona proteomics used SF, not cells)."
+    },
+    {
+      "location": "characteristics[cell type] rows 1-36",
+      "value": "not applicable",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Proteins adsorbed from cell-free diluted synovial fluid onto nanoparticles; no cells are analysed."
+    },
+    {
+      "location": "characteristics[disease] rows 1-9, 19-27",
+      "value": "rheumatoid arthritis (MONDO:0008383)",
+      "source_ids": [
+        "pd-xlsx",
+        "oac2022",
+        "ols"
+      ],
+      "evidence": "PD group labels 1-3 and 10-12 contain \"RA\"; OAC 2022 abstract: \"incubated them with synovial fluid from either OA, RA patients\"."
+    },
+    {
+      "location": "characteristics[disease] rows 10-18, 28-36",
+      "value": "osteoarthritis (MONDO:0005178)",
+      "source_ids": [
+        "pd-xlsx",
+        "manuscript",
+        "oac2022",
+        "ols"
+      ],
+      "evidence": "PD group labels 4-6 and 13-15 contain \"OA\"; iScience: \"SF samples from 4 (2f/2m, 45-82 years old) late OA patients\"."
+    },
+    {
+      "location": "factor value[disease] rows 1-36",
+      "value": "rheumatoid arthritis / osteoarthritis",
+      "source_ids": [
+        "pd-xlsx",
+        "oac2022"
+      ],
+      "evidence": "Mirrors characteristics[disease]; RA vs OA SF is a compared dimension in the PD study groups (ratios computed against 1 RA 0 PEG)."
+    },
+    {
+      "location": "characteristics[pooled sample] rows 10-18, 28-36",
+      "value": "pooled",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "\"SF samples from 4 ... late OA patients were collected ... Patient SF were pooled\"."
+    },
+    {
+      "location": "characteristics[age] / characteristics[sex] / characteristics[individual] rows 10-18, 28-36",
+      "value": "pooled",
+      "source_ids": [
+        "manuscript",
+        "spec"
+      ],
+      "evidence": "OA SF was a pool of 4 patients (2f/2m, 45-82 y), so no single donor age, sex or identity applies; TERMS.tsv allows \"pooled\" for age, sex and individual."
+    },
+    {
+      "location": "characteristics[developmental stage] rows 10-18, 28-36",
+      "value": "adult (EFO:0001272)",
+      "source_ids": [
+        "manuscript",
+        "ols"
+      ],
+      "evidence": "All four pooled OA donors were 45-82 years old (cohort-level, unambiguously adult)."
+    },
+    {
+      "location": "characteristics[pooled sample] / age / sex / individual / developmental stage rows 1-9, 19-27",
+      "value": "not available",
+      "source_ids": [
+        "oac2022",
+        "manuscript"
+      ],
+      "evidence": "Neither the iScience paper nor the accessible OAC 2022 abstract states RA donor number, pooling or demographics; full text of OAC 2022 not accessible."
+    },
+    {
+      "location": "characteristics[ancestry category] rows 1-36",
+      "value": "not available",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "Not reported."
+    },
+    {
+      "location": "characteristics[sample material] rows 1-36",
+      "value": "nanoparticle hard protein corona from synovial fluid",
+      "source_ids": [
+        "manuscript"
+      ],
+      "evidence": "\"To preserve the proteins bound with high affinity known as the hard protein coronas, NPs were spun down at 15,000 x g ... washed three times ... submitted to the Proteomics Core Facility\"."
+    },
+    {
+      "location": "characteristics[nanoparticle] / factor value[nanoparticle] rows 1-36",
+      "value": "PAMAM G5 dendrimer unmodified (0 PEG) rows 1-3,10-12,19-21,28-30; PAMAM G5 dendrimer PEG350 2% rows 4-6,13-15,22-24,31-33; PAMAM G5 dendrimer PEG5000 2% rows 7-9,16-18,25-27,34-36",
+      "source_ids": [
+        "manuscript",
+        "pd-xlsx",
+        "oac2022"
+      ],
+      "evidence": "iScience: \"PAMAM (G5) were modified by PEGylation using PEG 350 MW, NP350 at 2%, or PEG 5000 MW, NP5000 at 2%\"; PD group labels \"0 PEG\", \"350 PEG\", \"5000 PEG\"; OAC 2022: \"NP panel with varying PEGylation\". 0 PEG read as unmodified PAMAM G5 from the label."
+    },
+    {
+      "location": "characteristics[extracellular matrix exposure] / factor value[extracellular matrix exposure] rows 1-36",
+      "value": "extracellular matrix exposure (NP ECM) rows 19-36; no extracellular matrix exposure rows 1-18",
+      "source_ids": [
+        "pd-xlsx"
+      ],
+      "evidence": "PD group labels 10-15 contain \"NP ECM\" (e.g. \"13 OA NP ECM 0 PEG\"); labels 1-6 do not. The ECM procedure is not described in the linked iScience paper; value restates the deposited label (see limitations)."
+    },
+    {
+      "location": "characteristics[sample group] rows 1-36",
+      "value": "PD group label, e.g. \"1 RA 0 PEG\"",
+      "source_ids": [
+        "pd-xlsx",
+        "raw-names"
+      ],
+      "evidence": "Verbatim PD study group name for the group number in the RAW sample name (double space in \"12 RA NP  ECM 5000 PEG\" normalised to one)."
+    },
+    {
+      "location": "technology type rows 1-36",
+      "value": "proteomic profiling by mass spectrometry",
+      "source_ids": [
+        "build",
+        "spec"
+      ],
+      "evidence": "Filled by sdrf-tools build from the ms-proteomics template."
+    },
+    {
+      "location": "comment[sdrf version] / comment[sdrf template] / comment[sdrf annotation tool] rows 1-36",
+      "value": "v2.0.0; NT=ms-proteomics;VV=v2.0.0; NT=human;VV=v1.1.0; sdrf-annotate v0.1.0",
+      "source_ids": [
+        "spec",
+        "build"
+      ],
+      "evidence": "Spec version 2.0.0; template versions as released in templates.yaml and stamped by build."
+    },
+    {
+      "location": "comment[instrument] rows 1-36",
+      "value": "NT=Orbitrap Fusion;AC=MS:1002416",
+      "source_ids": [
+        "raw-hdr",
+        "raw-names",
+        "pride",
+        "ols"
+      ],
+      "evidence": "All 36 RAW headers name \"Orbitrap Fusion\" (method summary); PRIDE instrument Orbitrap Fusion MS:1002416."
+    },
+    {
+      "location": "comment[proteomics data acquisition method] rows 1-36",
+      "value": "NT=Data-dependent acquisition;AC=PRIDE:0000627",
+      "source_ids": [
+        "pride",
+        "raw-hdr"
+      ],
+      "evidence": "PRIDE protocol: \"MS/MS analysis was performed in a data-dependent mode, with top speed cycle of 3 s\"; all RAWs use method \"Peptide ID IT CID 90min_200707.meth\"."
+    },
+    {
+      "location": "comment[cleavage agent details] rows 1-36",
+      "value": "NT=Trypsin;AC=MS:1001251",
+      "source_ids": [
+        "manuscript",
+        "pride",
+        "pd-xlsx"
+      ],
+      "evidence": "\"proteins were digested into peptides using MS-grade trypsin\"; PD peptides are tryptic with 0-1 missed cleavages."
+    },
+    {
+      "location": "comment[label] rows 1-36",
+      "value": "label free sample",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "\"Data were analyzed using a label-free quantification method\"."
+    },
+    {
+      "location": "comment[fraction identifier] rows 1-36",
+      "value": "1",
+      "source_ids": [
+        "raw-names",
+        "manuscript"
+      ],
+      "evidence": "No fractionation: one injection per RAW, replicates distinguished by technical replicate."
+    },
+    {
+      "location": "comment[dissociation method] rows 1-36",
+      "value": "NT=trap-type collision-induced dissociation;AC=MS:1002472",
+      "source_ids": [
+        "raw-hdr",
+        "pride",
+        "ols"
+      ],
+      "evidence": "Method file \"Peptide ID IT CID\"; PRIDE: \"subjected to collision induced dissociation (CID) at 35 collision energy ... detected in the ion trap\" (ion-trap CID = trap-type CID)."
+    },
+    {
+      "location": "comment[collision energy] rows 1-36",
+      "value": "35 NCE",
+      "source_ids": [
+        "raw-hdr",
+        "pride"
+      ],
+      "evidence": "RAW header collision energy 35 on all 36 runs; PRIDE \"CID at 35 collision energy\"."
+    },
+    {
+      "location": "comment[ms2 mass analyzer] rows 1-36",
+      "value": "NT=linear ion trap;AC=MS:1000291",
+      "source_ids": [
+        "pride",
+        "raw-hdr",
+        "ols"
+      ],
+      "evidence": "\"Produced MS2 fragment ions were detected in the ion trap\"; method \"Peptide ID IT CID\"."
+    },
+    {
+      "location": "comment[ms1 scan range] rows 1-36",
+      "value": "400m/z-1400m/z",
+      "source_ids": [
+        "raw-hdr"
+      ],
+      "evidence": "RAW header scan range 400-1400 on all 36 runs."
+    },
+    {
+      "location": "comment[lc batch] rows 1-36",
+      "value": "X: Fusion_210209 sequence, P44 PicoFrit 40 cm column (rows with technical replicate 1); C: Fusion_210404/210407 sequence, P55 PicoFrit 35 cm column (technical replicates 2-3)",
+      "source_ids": [
+        "raw-names"
+      ],
+      "evidence": "RAW header column strings: X runs \"P44 PicoFrit 40cmX75 um C18 3um 210115\", C runs \"P55 PicoFrit 35cmX75 um C18 3um 210115\"."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-36",
+      "value": "NT=Methylthio;AC=UNIMOD:39;TA=C;MT=Fixed",
+      "source_ids": [
+        "pd-xlsx",
+        "ols"
+      ],
+      "evidence": "Deposited PD PeptideGroups \"Modifications\": every one of the 22 Cys-containing peptides carries Methylthio on every Cys (e.g. \"2xMethylthio [C10; C12]\", theo. MH+ delta +45.9877 per Cys); no Carbamidomethyl anywhere. Uniform modification of every Cys is read as a static search modification (see limitations). PRIDE \"iodoacetamide derivatized residue\" is contradicted by the deposited result."
+    },
+    {
+      "location": "comment[modification parameters] rows 1-36",
+      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "source_ids": [
+        "pd-xlsx",
+        "pride",
+        "ols"
+      ],
+      "evidence": "PD export: 328 Met peptides with \"Oxidation [M]\" (+15.9949) and 1941 Met peptides without -> variable; PRIDE PTM \"monohydroxylated residue\"."
+    },
+    {
+      "location": "comment[precursor mass tolerance] / comment[fragment mass tolerance] rows 1-36",
+      "value": "not available",
+      "source_ids": [
+        "pd-msfview",
+        "pd-xlsx",
+        "pride"
+      ],
+      "evidence": "No search parameter file is deposited; the msfView has empty SettingsValues and no Workflows table; neither paper nor PRIDE gives tolerances."
+    },
+    {
+      "location": "comment[reduction reagent] / comment[alkylation reagent] rows 1-36",
+      "value": "not available",
+      "source_ids": [
+        "manuscript",
+        "pride"
+      ],
+      "evidence": "No reagent is named; the Methylthio Cys search implies an alkylation step (MMTS-type) but no source names the reagent, so \"not available\" (used, unspecified)."
+    }
+  ],
+  "limitations": [
+    "No deposited search-parameter file: msfView files are PD result views without the Workflows/processing-node XML; modifications are read from the PD PeptideGroups export. Methylthio (C) MT=Fixed is inferred from every Cys in all 22 Cys-peptides carrying it; it could have been a variable modification. Tolerances are not available, so parse_sdrf convert-openms stops on the tolerance sentinel.",
+    "PRIDE identifiedPTMStrings lists \"iodoacetamide derivatized residue\" (carbamidomethyl), contradicted by the deposited PD export (no Carbamidomethyl, Methylthio on all Cys). The deposit wins.",
+    "Run-to-group map comes from RAW header sample names \"4149 nanopart #<n>X/C\" matched to the PD group numbers <n>; the meaning of the X vs C suffix is not documented. X runs (Feb 2021, 40 cm column) and C runs (Apr 2021, 35 cm column) are treated as technical replicate injections of the same sample (PD groups all three per group; msfView Fusion_210209_18-(3).msf holds 3 spectrum files). If C was a separate preparation they would be distinct preparations rather than re-injections; comment[lc batch] records the split. Only one of the 12 msfViews (Fusion_210209_18) was downloaded and opened.",
+    "The ECM step (\"NP ECM\", groups 10-15) is not described in the linked iScience paper; the full text of the earlier OAC 2022 paper (and chemRxiv preprint, HTTP 403) was not accessible. characteristics[extracellular matrix exposure] restates the deposited group label; groups 1-6 are labelled without \"ECM\" and are recorded as no ECM exposure.",
+    "RA synovial fluid donors (number, pooling, demographics) are not described in any accessible source; pooled/age/sex/individual/developmental stage are not available on RA rows. OA pooling (4 patients, 2f/2m, 45-82 y) comes from the iScience corona methods.",
+    "The PD export compares all groups against \"1 RA 0 PEG\" and the iScience paper reports only OA350 vs OA5000; the deposit holds 12 groups, all annotated.",
+    "parse_sdrf validate-sdrf ran structurally only (installed sdrf-pipelines lacks the OLS extras); terms were checked with sdrf-tools ols against OLS4. sdrf-tools check flags UNIMOD:39 Methylthio as hallucinated; OLS4 unimod returns UNIMOD:39 Methylthio (checker table gap).",
+    "sdrf-tools score reports age \"pooled\" as non-standard; TERMS.tsv allows \"pooled\" for characteristics[age].",
+    "PRIDE organismPart \"cell culture\" (BTO:0000214) does not describe the deposited runs (SF protein coronas); the PRIDE sampleProcessingProtocol 0.7 m/z isolation differs from the RAW header isolation width 1.2 (not an SDRF column)."
+  ]
+}

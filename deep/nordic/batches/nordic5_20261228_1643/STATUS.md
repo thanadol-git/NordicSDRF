@@ -13,16 +13,15 @@ Source: refreshed Nordic `annotate` queue (full audit 2026-12-28 vs BigBio `main
 | PXD052232 | ANNOTATING | 0 | 0 | Denmark; recheck of earlier blocker |
 | PXD054352 | ANNOTATING | 0 | 0 | Denmark |
 | PXD057901 | ANNOTATING | 0 | 0 | Denmark |
-| PXD069055 | ANNOTATING | 0 | 0 | Sweden |
+| PXD069055 | REVIEW_PENDING | 0 | 36 | Sweden; nanoparticle protein coronas from RA/OA synovial fluid (12 groups × 3 injections); all 36 RAW mapped from header sample names + PD export; independent review running |
 
 ## Audit
 
-_Refreshed 2026-12-28 15:43 UTC_
+_Refreshed 2026-12-28 19:14 UTC_
 
 | PXD | action | severity | findings |
 |-----|--------|----------|----------|
 | PXD052232 | `annotate` | info | — |
 | PXD054352 | `annotate` | info | — |
-| PXD057901 | `annotate` | info | — |
-| PXD068580 | `annotate` | info | — |
-| PXD069055 | `annotate` | info | — |
+| PXD057901 | `review` | major | major:review_missing; major:review_missing; major:review_missing; major:review_missing |
+| PXD069055 | `review` | major | info:biolrep_all_ones; major:review_missing |
