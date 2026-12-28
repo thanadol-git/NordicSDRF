@@ -62,6 +62,11 @@
       "id": "build",
       "kind": "tool",
       "location": "sdrf-tools build (scratchpad/PXD069055/build.sh; tables in scratchpad/PXD069055/tables/)"
+    },
+    {
+      "id": "oac2022-full",
+      "kind": "publication",
+      "location": "scratchpad/PXD069055/evidence/oac2022_fulltext.pdf (von Mentzer et al. 2022, Osteoarthritis Cartilage 30:1356-1364, doi:10.1016/j.joca.2022.07.002; Chalmers repository full text https://research.chalmers.se/publication/531979/file/531979_Fulltext.pdf)"
     }
   ],
   "claims": [
@@ -187,13 +192,22 @@
       "evidence": "All four pooled OA donors were 45-82 years old (cohort-level, unambiguously adult)."
     },
     {
-      "location": "characteristics[pooled sample] / age / sex / individual / developmental stage rows 1-9, 19-27",
-      "value": "not available",
+      "location": "characteristics[pooled sample] / characteristics[age] / characteristics[sex] / characteristics[individual] rows 1-9, 19-27",
+      "value": "pooled",
       "source_ids": [
-        "oac2022",
-        "manuscript"
+        "oac2022-full",
+        "spec"
       ],
-      "evidence": "Neither the iScience paper nor the accessible OAC 2022 abstract states RA donor number, pooling or demographics; full text of OAC 2022 not accessible."
+      "evidence": "OAC 2022 Methods: \"SF samples from 5 (4f/1m, 65-80 years old) RA patients ... were collected\"; \"Patient SF and control FCS samples were pooled according to the disease profile\"; Fig. 2 legend: \"RA = pooled RA patient synovial fluid (4f/1m)\". No single donor age, sex or identity applies to the pool."
+    },
+    {
+      "location": "characteristics[developmental stage] rows 1-9, 19-27",
+      "value": "adult (EFO:0001272)",
+      "source_ids": [
+        "oac2022-full",
+        "ols"
+      ],
+      "evidence": "All five pooled RA donors were 65-80 years old (cohort-level, unambiguously adult)."
     },
     {
       "location": "characteristics[ancestry category] rows 1-36",
@@ -392,8 +406,7 @@
     "No deposited search-parameter file: msfView files are PD result views without the Workflows/processing-node XML; modifications are read from the PD PeptideGroups export. Methylthio (C) MT=Fixed is inferred from every Cys in all 22 Cys-peptides carrying it; it could have been a variable modification. Tolerances are not available, so parse_sdrf convert-openms stops on the tolerance sentinel.",
     "PRIDE identifiedPTMStrings lists \"iodoacetamide derivatized residue\" (carbamidomethyl), contradicted by the deposited PD export (no Carbamidomethyl, Methylthio on all Cys). The deposit wins.",
     "Run-to-group map comes from RAW header sample names \"4149 nanopart #<n>X/C\" matched to the PD group numbers <n>; the meaning of the X vs C suffix is not documented. X runs (Feb 2021, 40 cm column) and C runs (Apr 2021, 35 cm column) are treated as technical replicate injections of the same sample (PD groups all three per group; msfView Fusion_210209_18-(3).msf holds 3 spectrum files). If C was a separate preparation they would be distinct preparations rather than re-injections; comment[lc batch] records the split. Only one of the 12 msfViews (Fusion_210209_18) was downloaded and opened.",
-    "The ECM step (\"NP ECM\", groups 10-15) is not described in the linked iScience paper; the full text of the earlier OAC 2022 paper (and chemRxiv preprint, HTTP 403) was not accessible. characteristics[extracellular matrix exposure] restates the deposited group label; groups 1-6 are labelled without \"ECM\" and are recorded as no ECM exposure.",
-    "RA synovial fluid donors (number, pooling, demographics) are not described in any accessible source; pooled/age/sex/individual/developmental stage are not available on RA rows. OA pooling (4 patients, 2f/2m, 45-82 y) comes from the iScience corona methods.",
+    "The ECM step (\"NP ECM\", groups 10-15) is described in neither the iScience paper nor the OAC 2022 full text; characteristics[extracellular matrix exposure] restates the deposited group label. Groups 7-9 (fetal calf serum coronas) are absent from this human-only deposit.",
     "The PD export compares all groups against \"1 RA 0 PEG\" and the iScience paper reports only OA350 vs OA5000; the deposit holds 12 groups, all annotated.",
     "parse_sdrf validate-sdrf ran structurally only (installed sdrf-pipelines lacks the OLS extras); terms were checked with sdrf-tools ols against OLS4. sdrf-tools check flags UNIMOD:39 Methylthio as hallucinated; OLS4 unimod returns UNIMOD:39 Methylthio (checker table gap).",
     "sdrf-tools score reports age \"pooled\" as non-standard; TERMS.tsv allows \"pooled\" for characteristics[age].",
