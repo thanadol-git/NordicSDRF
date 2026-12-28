@@ -13,7 +13,8 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2205`. Next f
 | PXD039681-peptides | REVIEW_PENDING | 0 | 6 | Sweden; Bruker Impact II peptide maps; digest 1398923a…; independent review in progress |
 | PXD039681-muc5b | REVIEW_PENDING | 0 | 2 | Sweden; Q Exactive HF-X MUC5B RAWs; digest 7376d73b…; independent review in progress |
 | PXD044934 | ANNOTATING | 0 | 0 | Denmark; PRIDE countries=['Denmark']; InstaNovo de novo peptide identification |
-| PXD046954 | ANNOTATING | 0 | 0 | Sweden; PRIDE countries=['Sweden']; MdpS MUC5B-degrading protease |
+| PXD046954-etanercept-ctrl | REVIEW_PENDING | 0 | 1 | Sweden; Etanercept control .d; digest bc97501d…; independent review in progress |
+| PXD046954 remaining RAW | BLOCKED | 0 | 8 | Sweden; MdpS has no PSI-MS cleavage term; autoproteolysis is MS1-only; localization RAW files not deposited |
 | PXD052553 | BLOCKED | 0 | 0 | Sweden; TMT-10plex F11/F12 channel map recovered from PD export, but no source links those plexes to Exp3_1/Exp3_2 RAW sets; no SDRF built |
 | PXD053083-dda-interactome | REVIEW_PENDING | 0 | 16 | Denmark; Dec 2022 DDA interactome RAWs; digest d9f1f27a…; independent review in progress |
 | PXD053083-dda-ph | REVIEW_PENDING | 0 | 16 | Denmark; Dec 2022 DDA ph RAWs; digest 9b9bc76c…; independent review in progress |
