@@ -87,6 +87,26 @@
       "id": "ols",
       "kind": "ontology",
       "location": "OLS via sdrf-tools ols/verify"
+    },
+    {
+      "id": "tables",
+      "kind": "curation-note",
+      "location": "scratchpad/PXD039681/repair2/peptides/samples.tsv"
+    },
+    {
+      "id": "tables_tech",
+      "kind": "curation-note",
+      "location": "scratchpad/PXD039681/repair2/peptides/technical.tsv"
+    },
+    {
+      "id": "tables_runs",
+      "kind": "curation-note",
+      "location": "scratchpad/PXD039681/repair2/peptides/runs.tsv"
+    },
+    {
+      "id": "spec",
+      "kind": "specification",
+      "location": "/home/thanadol/Documents/GitHub/sdrf-skills/spec (ms-proteomics template v2.0.0 via sdrf-pipelines 2.0.0)"
     }
   ],
   "unavailable": [
@@ -181,21 +201,41 @@
     },
     {
       "id": "mat-peptides",
-      "location": "characteristics[material type] rows 1-6",
+      "location": "characteristics[material type] rows 1-4",
       "value": "synthetic",
       "source_ids": [
         "paper"
       ],
-      "evidence": "Methods purchase Neuromedin U-25 and MOG from Bachem and Insulin Chain B Oxidized from Sigma."
+      "evidence": "Methods purchase Neuromedin U-25 and MOG 35-55 from Bachem as synthetic peptides."
+    },
+    {
+      "id": "mat-iob",
+      "location": "characteristics[material type] rows 5-6",
+      "value": "not applicable",
+      "source_ids": [
+        "paper",
+        "pdf_iob_ctrl"
+      ],
+      "evidence": "Insulin Chain B Oxidized (Sigma) is the performic-acid-oxidized B chain of natural bovine insulin: the mapping report sequence ends ...TPKA (bovine; human is TPKT). It is a purified protein chain, not a synthetic peptide, and none of tissue/cell/cell line/organism part/whole organism fits, so the value is not applicable."
     },
     {
       "id": "syn-peptides",
-      "location": "characteristics[synthetic peptide] rows 1-6",
+      "location": "characteristics[synthetic peptide] rows 1-4",
       "value": "synthetic",
       "source_ids": [
         "paper"
       ],
-      "evidence": "The analysed materials are purchased synthetic peptides."
+      "evidence": "Neuromedin U-25 and MOG 35-55 are purchased synthetic peptides (Bachem)."
+    },
+    {
+      "id": "syn-iob",
+      "location": "characteristics[synthetic peptide] rows 5-6",
+      "value": "not synthetic",
+      "source_ids": [
+        "paper",
+        "pdf_iob_ctrl"
+      ],
+      "evidence": "The paper names Insulin Chain B Oxidized from Sigma without calling it synthetic; its sequence is the bovine insulin B chain (C-terminus TPKA), i.e. derived from natural bovine insulin."
     },
     {
       "id": "dis-peptides",
@@ -360,7 +400,8 @@
       "location": "comment[sdrf version] rows 1-6",
       "value": "v2.0.0",
       "source_ids": [
-        "ols"
+        "spec",
+        "tables_tech"
       ],
       "evidence": "New SDRF files declare specification version v2.0.0."
     },
@@ -378,7 +419,8 @@
       "location": "technology type rows 1-6",
       "value": "proteomic profiling by mass spectrometry",
       "source_ids": [
-        "ols"
+        "spec",
+        "tables_tech"
       ],
       "evidence": "Filled by build from the ms-proteomics template."
     },
@@ -387,7 +429,8 @@
       "location": "comment[sdrf template] rows 1-6",
       "value": "NT=ms-proteomics;VV=v2.0.0",
       "source_ids": [
-        "ols"
+        "spec",
+        "tables_tech"
       ],
       "evidence": "Filled by build from ms-proteomics@2.0.0."
     },
@@ -396,7 +439,8 @@
       "location": "comment[sdrf annotation tool] rows 1-6",
       "value": "NT=sdrf-annotate;VV=v0.1.0",
       "source_ids": [
-        "ols"
+        "spec",
+        "tables_tech"
       ],
       "evidence": "Annotation used the sdrf-annotate skill and sdrf-skills tools 0.1.0."
     },
@@ -409,16 +453,17 @@
         "zip_index",
         "run_map"
       ],
-      "evidence": "Deposited PRIDE RAW container for Neuromedin_P1-A-1_1_97.d. SKILL: keep the deposited filename and cite the inner vendor mapping."
+      "evidence": "Deposited PRIDE RAW container for Neuromedin_P1-A-1_1_97.d. comment[data file] names the deposited zip exactly as in the PRIDE file list (round-1 finding file_mapping); the inner vendor run name is kept in assay name."
     },
     {
       "id": "assay-pep-1",
       "location": "assay name row 1",
       "value": "Neuromedin_P1-A-1_1_97",
       "source_ids": [
-        "zip_index"
+        "zip_index",
+        "run_map"
       ],
-      "evidence": "Stem of the vendor .d name."
+      "evidence": "Stem of the vendor .d name. The zip holds a zero-byte marker entry with this .d name next to analysis.baf; the matching mapping PDF title names the same .d."
     },
     {
       "id": "factor-pep-1",
@@ -439,16 +484,17 @@
         "zip_index",
         "run_map"
       ],
-      "evidence": "Deposited PRIDE RAW container for Neuromedin +_P1-A-2_1_98.d. Inner leftover B_P1-B-3_01_7056.d is not this 2021 run."
+      "evidence": "Deposited PRIDE RAW container Neuromedin_and_MdpL.zip (files.json, 918104321 bytes). zip_contents.json lists the marker 'Neuromedin_and_MdpL/Neuromedin +_P1-A-2_1_98.d' with analysis.baf and method mgf_98.m, matching Results_Peptide_Mapping_Neuromedin_and_MdpL.pdf. The zip also holds a second full directory 'Neuromedin_and_MdpL/B_P1-B-3_01_7056.d/' (method 7056.m, LC file 'lcms 191112 seal wash.hss'); no mapping report, paper text or file name ties it to this experiment, so it is not annotated as a separate run."
     },
     {
       "id": "assay-pep-2",
       "location": "assay name row 2",
       "value": "Neuromedin +_P1-A-2_1_98",
       "source_ids": [
-        "zip_index"
+        "zip_index",
+        "run_map"
       ],
-      "evidence": "Stem of the vendor .d name."
+      "evidence": "Stem of the vendor .d name. The zip holds a zero-byte marker entry with this .d name next to analysis.baf; the matching mapping PDF title names the same .d."
     },
     {
       "id": "factor-pep-2",
@@ -469,16 +515,17 @@
         "zip_index",
         "run_map"
       ],
-      "evidence": "Deposited PRIDE RAW container for MOG_P1-B-2_1_112.d."
+      "evidence": "Deposited PRIDE RAW container for MOG_P1-B-2_1_112.d. comment[data file] names the deposited zip exactly as in the PRIDE file list (round-1 finding file_mapping); the inner vendor run name is kept in assay name."
     },
     {
       "id": "assay-pep-3",
       "location": "assay name row 3",
       "value": "MOG_P1-B-2_1_112",
       "source_ids": [
-        "zip_index"
+        "zip_index",
+        "run_map"
       ],
-      "evidence": "Stem of the vendor .d name."
+      "evidence": "Stem of the vendor .d name. The zip holds a zero-byte marker entry with this .d name next to analysis.baf; the matching mapping PDF title names the same .d."
     },
     {
       "id": "factor-pep-3",
@@ -499,16 +546,17 @@
         "zip_index",
         "run_map"
       ],
-      "evidence": "Deposited PRIDE RAW container for MOG +_P1-B-3_1_113.d."
+      "evidence": "Deposited PRIDE RAW container for MOG +_P1-B-3_1_113.d. comment[data file] names the deposited zip exactly as in the PRIDE file list (round-1 finding file_mapping); the inner vendor run name is kept in assay name."
     },
     {
       "id": "assay-pep-4",
       "location": "assay name row 4",
       "value": "MOG +_P1-B-3_1_113",
       "source_ids": [
-        "zip_index"
+        "zip_index",
+        "run_map"
       ],
-      "evidence": "Stem of the vendor .d name."
+      "evidence": "Stem of the vendor .d name. The zip holds a zero-byte marker entry with this .d name next to analysis.baf; the matching mapping PDF title names the same .d."
     },
     {
       "id": "factor-pep-4",
@@ -529,16 +577,17 @@
         "zip_index",
         "run_map"
       ],
-      "evidence": "Deposited PRIDE RAW container for IOB_P1-B-4_1_115.d."
+      "evidence": "Deposited PRIDE RAW container for IOB_P1-B-4_1_115.d. comment[data file] names the deposited zip exactly as in the PRIDE file list (round-1 finding file_mapping); the inner vendor run name is kept in assay name."
     },
     {
       "id": "assay-pep-5",
       "location": "assay name row 5",
       "value": "IOB_P1-B-4_1_115",
       "source_ids": [
-        "zip_index"
+        "zip_index",
+        "run_map"
       ],
-      "evidence": "Stem of the vendor .d name."
+      "evidence": "Stem of the vendor .d name. The zip holds a zero-byte marker entry with this .d name next to analysis.baf; the matching mapping PDF title names the same .d."
     },
     {
       "id": "factor-pep-5",
@@ -559,16 +608,17 @@
         "zip_index",
         "run_map"
       ],
-      "evidence": "Deposited PRIDE RAW container for IOB +_P1-B-5_1_116.d."
+      "evidence": "Deposited PRIDE RAW container for IOB +_P1-B-5_1_116.d. comment[data file] names the deposited zip exactly as in the PRIDE file list (round-1 finding file_mapping); the inner vendor run name is kept in assay name."
     },
     {
       "id": "assay-pep-6",
       "location": "assay name row 6",
       "value": "IOB +_P1-B-5_1_116",
       "source_ids": [
-        "zip_index"
+        "zip_index",
+        "run_map"
       ],
-      "evidence": "Stem of the vendor .d name."
+      "evidence": "Stem of the vendor .d name. The zip holds a zero-byte marker entry with this .d name next to analysis.baf; the matching mapping PDF title names the same .d."
     },
     {
       "id": "factor-pep-6",
@@ -633,7 +683,7 @@
         "pdf_iob_ctrl",
         "pdf_iob_mdpl"
       ],
-      "evidence": "All six BioPharma Compass Digest method blocks list Enzyme None, Fixed modifications Carbamidomethyl (C), Variable modifications Oxidation (M), Oxidation (W), Dioxidation (M), Deamidated (N)."
+      "evidence": "Each of the six BioPharma Compass reports (Digest method block, page 'Peptide Mapping Workflow method') lists Enzyme None, Missed Cleavages 20, Fixed modifications Carbamidomethyl (C) and Variable modifications Oxidation (M), Oxidation (W), Dioxidation (M), Deamidated (N); # Var. Mod. per Peptide 2. These are the configured search settings, written as UNIMOD:4, UNIMOD:35 (M and W), UNIMOD:425 and UNIMOD:7. The IOB 'Cys --> Cys(O3H)' is part of the database sequence 'Insulin oxidized beta chain.Cysteic acid', not a search modification, so it is not listed."
     }
   ],
   "limitations": [
@@ -643,7 +693,10 @@
     "BioStudies supplement was the wrong paper; Europe PMC supplement zip timed out. The S3 Data_Sheet_1.PDF matched this article and contains no sample table for these runs.",
     "pipelines parse_sdrf lacks OLS extras, so validation was structural; sdrf-tools check verified ontology labels.",
     "L. fermentum localization proteomics described in the paper is not in this deposit.",
-    "Peptide-mapping search settings come from the deposited BioPharma Compass reports, not a MaxQuant parameter export. convert-openms still cannot consume those PDF settings."
+    "Peptide-mapping search settings (tolerances, modifications) come from the six deposited BioPharma Compass PDF reports, not a machine-readable parameter export. Neuromedin_and_MdpL used 5.0 ppm / 0.05 Da (method version 1.1); the other five used 10.0 ppm / 0.5 Da.",
+    "Carbamidomethyl (C) is listed as Fixed because the search method declares it; the paper describes no alkylation of the synthetic peptides, and none of the three peptides is reported with a carbamidomethyl site.",
+    "The search used Enzyme None; comment[cleavage agent details] stays 'not applicable' because no protease digest was applied before LC-MS (MdpL is the studied hydrolysis and has no PSI-MS term). A reviewer could argue for MS:1001956 unspecific cleavage on the search side.",
+    "Neuromedin_and_MdpL.zip also contains a second acquisition directory B_P1-B-3_01_7056.d with no linked report; it is not annotated."
   ],
   "uncertainties": []
 }

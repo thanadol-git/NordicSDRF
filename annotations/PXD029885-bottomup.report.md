@@ -1,11 +1,11 @@
 # PXD029885-bottomup annotation report
 
-Status: REVIEW_PASS
+Status: REPAIRED_AWAITING_REVIEW
 
 ## Size
 - Rows: 6
-- Columns: 46
-- Digest: `82f2c428f6185c011aeb7854f0d50f1f896be8c0079376286c4baaa56c07c6df`
+- Columns: 47
+- Digest: `0307aeb047c8e4832bc29410f4079678760f8c6f44a8ba3a574ebb45a43759f6`
 
 ## Templates
 ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0. Bottom-up glycopeptide LC-MS/MS of isolated O-glycodomain digests from purified secreted HEK293 mucin TR reporters.
@@ -26,11 +26,18 @@ Minor findings:
 - `characteristics[developmental stage]`: deferred. Cellosaurus age is Fetus; no EFO fetal-stage term.
 - `comment[collision energy]`: fixed from identity-checked RAW headers.
 
+## Repair round 3 after independent FAIL
+Review `annotations/PXD029885-bottomup.review.json` (sha256 `c23d145014852665452f72a0b06116597ef646b9edcab1ad95c266aab7be60f3`) failed digest `82f2c428`; recorded as provenance entry 4.
+- Important finding 4:0 fixed: added a second `comment[dissociation method]` column `NT=electron transfer dissociation;AC=MS:1000598` on rows 1-6, beside HCD `MS:1000422`. RAW headers of all six runs record ActivationType ETD and HCD; paper Methods name HCD-MS2 and ETD-MS2; pdResults hold equal ETD/HCD spectra. The single-valued-column limitation, uncertainty and unresolved conflict were removed from the evidence manifest.
+- Minor findings left open: `neuraminidase` has no NCIT/EFO treatment term; `comment[technical replicate]` not documented.
+- Pre-repair copy: `scratchpad/PXD029885/before-repair-r3/PXD029885-bottomup.sdrf.tsv`. Provenance `revise` entry 5 addresses 4:0.
+
 ## Validation
-validate-sdrf exit 0 with warnings. structure OK. check CLEAN. rules exit 0. reconcile exit 1 on analysis enzymes versus PRIDE Lys-C-only protocol. convert-openms exit 1 because PSGL-1/SDC3 precursor tolerance is not available.
+Round 3: validate-sdrf `-t ms-proteomics -t human -t cell-lines` exit 0 with warnings (technical replicate recommended). structure OK. check CLEAN. score 95/100. schema-check, manifest-coverage, manifest-scope exit 0. convert-openms exit 1 unchanged (PSGL-1/SDC3 tolerance not available). provenance check OK.
+Earlier rounds: validate-sdrf exit 0 with warnings. structure OK. check CLEAN. rules exit 0. reconcile exit 1 on analysis enzymes versus PRIDE Lys-C-only protocol. convert-openms exit 1 because PSGL-1/SDC3 precursor tolerance is not available.
 
 ## Review
-Independent re-review PASS. Report `/tmp/nordic-promote-triage/reviews/PXD029885-bottomup.review.json` sha256 `a559fe8165d6ebca6acf7b82867d0382109c02526605356ba3d4c68c4825c5db`. Review-gate APPROVED for digest `82f2c428f6185c011aeb7854f0d50f1f896be8c0079376286c4baaa56c07c6df`. Provenance `--require-review` OK.
+Round 3 re-review pending. Earlier history: independent re-review PASS. Report `/tmp/nordic-promote-triage/reviews/PXD029885-bottomup.review.json` sha256 `a559fe8165d6ebca6acf7b82867d0382109c02526605356ba3d4c68c4825c5db`. Review-gate APPROVED for digest `82f2c428f6185c011aeb7854f0d50f1f896be8c0079376286c4baaa56c07c6df`. Provenance `--require-review` OK.
 
 Minor findings left open: custom MappingL search mod omitted on searched rows; `kidney` coarser than Cellosaurus Fetal kidney.
 
@@ -38,5 +45,5 @@ Held with sibling files: the PXD029885 set is not contribute-ready while intact 
 
 ## Open items
 - `not available`: age; culture medium; reduction; alkylation; PSGL-1 and SDC3 search settings.
-- Uncertain: HCD written while ETD was also acquired; culture medium DMEM versus F17 unresolved.
+- Uncertain: culture medium DMEM versus F17 unresolved.
 - Limitations are listed in PXD029885-bottomup.evidence.json.

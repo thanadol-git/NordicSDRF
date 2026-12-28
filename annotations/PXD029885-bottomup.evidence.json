@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD029885-bottomup.sdrf.tsv",
-  "artifact_sha256": "82f2c428f6185c011aeb7854f0d50f1f896be8c0079376286c4baaa56c07c6df",
+  "artifact_sha256": "0307aeb047c8e4832bc29410f4079678760f8c6f44a8ba3a574ebb45a43759f6",
   "dataset": "PXD029885",
   "sources": [
     {
@@ -342,30 +342,18 @@
     {
       "id": "diss",
       "location": "comment[dissociation method] rows 1-6",
-      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422 and NT=electron transfer dissociation;AC=MS:1000598",
       "source_ids": [
         "paper",
-        "raw_headers"
+        "raw_headers",
+        "header_ce",
+        "pd_muc21",
+        "pd_muc1_core3",
+        "pd_muc1_t7",
+        "pd_muc20",
+        "ols"
       ],
-      "evidence": "Paper Methods name HCD-MS2 and ETD-MS2. Headers show ActivationType ETD and HCD method names. The dissociation column is single-valued, so HCD is written and ETD is a recorded limitation.",
-      "conflict": {
-        "observations": [
-          {
-            "source_id": "paper",
-            "locator": "Methods, Bottom-up MS",
-            "value": "HCD-MS2 and ETD-MS2"
-          },
-          {
-            "source_id": "raw_headers",
-            "locator": "ActivationType / method name",
-            "value": "ETD and HCD"
-          }
-        ],
-        "chosen": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
-        "rule": "acquisition",
-        "status": "unresolved",
-        "note": "Both HCD and ETD were acquired. The contract column holds one value. HCD is written; ETD remains a limitation."
-      }
+      "evidence": "Paper Methods: Orbitrap higher-energy collisional dissociation-MS2 and electron-transfer dissociation-MS2 of the five most abundant precursors. Identity-checked RAW headers (header_ce) of all six claimed runs each record ActivationType = ETD and ActivationType = HCD; method names top5HCD_ETD (MUC21, MUC20), top5HCD(30%)_5ETD (PSGL-1, SDC3) and NO_top5ETD(cal)_top5HCD(18) (MUC1 core3, MUC1 T7/T10KO). Matching pdResults MSnSpectrumInfo ActivationTypes 16 (ETD) / 32 (HCD) counts are equal: MUC21 5043/5043, MUC1 core3 4517/4517, MUC1 T7/T10KO 5001/5001, MUC20 7348/7348. EThcD is not recorded. OLS labels MS:1000422 beam-type collision-induced dissociation and MS:1000598 electron transfer dissociation. Both methods are written as repeated comment[dissociation method] columns, the form parse_sdrf accepts in the sibling AOSM SDRF. Repair round 3 after independent FAIL finding 0."
     },
     {
       "id": "red",
@@ -1521,7 +1509,6 @@
   ],
   "limitations": [
     "PSGL-1 and SDC3 bottom-up runs have no matching complete pdResult; search tolerances and modifications are not available.",
-    "Bottom-up methods acquired both HCD and ETD. Only HCD is written in the single-valued dissociation column.",
     "Reconcile exits 1 because PRIDE sampleProcessingProtocol names only Lys-C while analysis digests used Asp-N, Glu-C or trypsin. Paper Methods outrank the archive protocol.",
     "OpenMS conversion fails because PSGL-1 and SDC3 precursor tolerance is not available.",
     "Reduction and alkylation reagents are not named in the paper.",
@@ -1582,14 +1569,6 @@
     }
   ],
   "uncertainties": [
-    {
-      "column": "comment[dissociation method]",
-      "reason": "HCD and ETD both acquired",
-      "candidate_sources": [
-        "paper",
-        "raw_headers"
-      ]
-    },
     {
       "column": "comment[precursor mass tolerance]",
       "reason": "PSGL-1 and SDC3 have no matching pdResult",

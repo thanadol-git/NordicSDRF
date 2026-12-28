@@ -10,8 +10,8 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2205`. Next f
 
 | PXD / SDRF | Gate | Rounds | Rows | Notes |
 |-----|------|--------|------|-------|
-| PXD039681-peptides | REVIEW_FAILED | 1 | 6 | Sweden; independent FAIL on search settings and deposited zip names; repair written but not revalidated; campaign stopped |
-| PXD039681-muc5b | REVIEW_FAILED | 1 | 2 | Sweden; independent FAIL on unsupported Oxidation (M) and Lys-C-only treated digest; repair written but not revalidated; campaign stopped |
+| PXD039681-peptides | REVIEW_PENDING | 2 | 6 | Sweden; round-2 FAIL: Sigma oxidized insulin chain B labelled synthetic → repaired to not synthetic / material type not applicable; round-3 review running |
+| PXD039681-muc5b | CONTRIBUTED | 2 | 2 | Sweden; round-2 PASS (nordic5-20261228-r2): Oxidation (M) → not available, MdpL row adds unspecific cleavage; [#11773](https://github.com/bigbio/sdrf-annotated-datasets/pull/11773) `datasets/` |
 | PXD044934 | ANNOTATING | 0 | 0 | Denmark; annotation stopped before an SDRF was written |
 | PXD046954-etanercept-ctrl | CONTRIBUTED | 2 | 1 | Sweden; round-1 FAIL on data file (0-byte zip member) → repaired to `Etanercept_Ctrl.zip`; round-2 PASS (nordic5-20261228-r2); [#11766](https://github.com/bigbio/sdrf-annotated-datasets/pull/11766) `datasets/` |
 | PXD046954 remaining RAW | BLOCKED | 0 | 8 | Sweden; MdpS has no PSI-MS cleavage term; autoproteolysis is MS1-only; localization RAW files not deposited |
@@ -22,12 +22,12 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2205`. Next f
 
 ## Audit
 
-_Refreshed 2026-12-28 14:50 UTC_
+_Refreshed 2026-12-28 15:14 UTC_
 
 | PXD | action | severity | findings |
 |-----|--------|----------|----------|
-| PXD039681 | `review` | major | info:biolrep_all_ones; major:review_missing; major:review_missing |
-| PXD044934 | `review` | major | major:review_missing; major:review_missing; major:review_missing; major:review_missing |
-| PXD046954 | `review` | major | major:review_missing |
+| PXD039681 | `review` | major | info:biolrep_all_ones; info:review_approved; major:review_missing |
+| PXD044934 | `review` | major | info:biolrep_all_ones; info:biolrep_all_ones; major:review_missing; major:review_missing |
+| PXD046954 | `promote` | info | info:review_approved |
 | PXD052553 | `inspect` | info | — |
 | PXD053083 | `promote` | info | info:review_approved; info:review_approved; info:review_approved |

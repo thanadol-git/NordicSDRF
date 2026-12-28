@@ -1,72 +1,68 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD029885-aosm.sdrf.tsv",
-  "artifact_sha256": "214811b0ede469ff9adc05f09581c442e05edead7a4fc120d22247dba665b7f1",
-  "verdict": "FAIL",
-  "summary": "Organism, gland, trypsin, Fusion instrument, ETD+HCD, tolerances and modifications are supported by evidence (pdResult searched this exact RAW). One important omission: the sample is isolated, desialylated ovine submaxillary mucin (a purified protein), but no characteristics column records that, so the row reads as submandibular gland tissue treated with neuraminidase.",
+  "artifact_sha256": "d3ba77b7d5a1da1854273c777a965d090b94450e497f86a7ed44dc602c81a971",
+  "verdict": "PASS",
+  "summary": "Round-3 independent review: the prior important finding is fixed; characteristics[sample material] now records the tryptic digest of isolated asialo ovine submaxillary mucin (C18 HPLC fractions 23-25). Full re-check found no blocker or important issues; minor findings only.",
   "reviewer_context": {
     "independent": true,
-    "context": "fresh reviewer subagent (nordic5-20261228-r1); no producer transcript, producer report.md or earlier review.json read; evidence identity verified (pride.json, pride_files_all.json projectAccessions, PMC8980628 manuscript all PXD029885)"
+    "context": "fresh nordic5-20261228-r3 reviewer subagent; no producer transcript read; prior review JSON read for findings only; evidence restricted to scratchpad/PXD029885/ with PXD029885 identity asserted (pride.json accession, all 45 pride_files_all.json entries projectAccessions=PXD029885, PMC8980628/PMID 35247390 matching the PRIDE reference)"
   },
   "evidence_manifest": "annotations/PXD029885-aosm.evidence.json",
   "checks": {
     "spec_compliance": {
       "status": "pass",
-      "evidence": "Columns and order valid for ms-proteomics v2.0.0 + vertebrates v1.1.0; vertebrates-required developmental stage and disease present with permitted reserved words; repeated comment[dissociation method] accepted by parse_sdrf; 1 row unique."
+      "evidence": "32 columns, 1 row; ms-proteomics v2.0.0 + vertebrates v1.1.0 appropriate for native Ovis aries mucin; parse_sdrf 2.0.0 exit 0 (warnings: technical/biological replicate recommended); structure OK."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "OLS verify: NCBITaxon:9940 Ovis aries, UBERON:0001736 submandibular gland, PRIDE:0000627, MS:1002416, MS:1001251, MS:1000598, MS:1000422, MS:1002038. UNIMOD 35/793/43/4 verified in local unimod.obo (sdrf-tools check hallucination flags are false positives). 'neuraminidase' treatment has no NCIT/EFO term (warning, minor)."
+      "evidence": "Ovis aries; UBERON submandibular gland (= submaxillary); MS:1001251 Trypsin, MS:1002416 Orbitrap Fusion, MS:1000598 ETD, MS:1000422 beam-type CID, PRIDE:0000627 DDA; UNIMOD 35, 793 Hex(1)HexNAc(1), 43 HexNAc, 4 verified in unimod.obo. 'neuraminidase' not in NCIT/EFO (warning)."
     },
     "source_evidence": {
       "status": "pass",
-      "evidence": "Paper Results/Discussion: AOSM = asialo ovine submaxillary mucin, OSM converted to AOSM by neuraminidase, trypsin digest of AOSM (Fig. 8B). RAW header: Orbitrap Fusion, ETD + HCD stepped 27/32/39. pdResult WorkflowInputFiles names this RAW; settings 10 ppm/0.02 Da, Oxidation, Hex(1)HexNAc(1) S,T,Y, HexNAc S,T, Carbamidomethyl fixed match the row."
+      "evidence": "Paper: OSM is an isolated mucin converted by neuraminidase to AOSM with Tn O-glycans; trypsin digest of AOSM (Fig. 8B); bottom-up of 'isolated ovine submaxillary mucin'. RAW header 210409: HCD stepped 27,32,39 and ETD, Orbitrap Fusion. pdResult 210409 (input RAW matches) WorkflowXML: 10 ppm, 0.02 Da, Oxidation M, Hex(1)HexNAc(1) S,T,Y, HexNAc S,T, Carbamidomethyl C fixed — matches the row. Trypsin only per filename (no Lys-C), C18 fractions 23-25 per filename. PRIDE organism lists only human; Ovis aries comes from the paper (documented)."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "Single RAW 210409_..._AOSM_Tn_trypsin_..._BottomUP_20210412223049.raw exists in PXD029885 file list; not present in bottomup or intact SDRFs; blocked aOSM StcE/BT4244 RAWs correctly excluded."
+      "evidence": "Single RAW present in PRIDE; not in bottomup, intact or blocked lists; StcE/BT4244 AOSM RAWs are excluded and described as blocked, not annotated."
     },
     "design_consistency": {
       "status": "pass",
-      "evidence": "One sample, one RAW; pooled HPLC fractions 23-25 in a single file correctly fraction identifier 1; no comparison so no factor value columns needed."
+      "evidence": "One sample, one run; no comparison within this file so no factor value required; biological replicate omission explained in manifest."
     },
     "omission_safety": {
-      "status": "fail",
-      "evidence": "Documented specimen identity (isolated asialo-OSM mucin, not gland tissue) is carried only in source name."
+      "status": "pass",
+      "evidence": "Specimen identity now explicit; disease, developmental stage, strain, sex, reduction, alkylation 'not available' rather than guessed; no vendor/lot invented; material type omitted because no fixed-vocabulary value fits a purified native mucin (acceptable)."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "parse_sdrf 2.0.0 validate-sdrf (declared templates) exit 0, warnings only (technical replicate recommended, biological replicate recommended); OLS ontology module not installed in parse_sdrf so ontology checked manually. sdrf-tools structure exit 0; sdrf-tools check exit 1 only for glycan UNIMOD terms, which are false positives (see ontology_integrity); sdrf-tools score 84/100."
+      "evidence": "Official sdrf-pipelines 2.0.0 parse_sdrf validate-sdrf (declared templates and explicit -t list) exit 0, warnings only (technical replicate recommended). sdrf_pipelines 0.1.6 (OLS-capable, older spec) ontology pass: only warning is 'neuraminidase' not in NCIT/EFO; its 'required' replicate errors reflect the superseded 1.x spec, not the declared v2.0.0. sdrf-tools structure (current spec) OK exit 0; score run. sdrf-tools check flags UNIMOD glycan terms as hallucinated (known false positive); these were independently verified against unimod.obo/unimod.xml."
     }
   },
   "findings": [
     {
-      "severity": "important",
-      "category": "omission",
-      "location": "row 1, characteristics (no sample material/specimen column)",
-      "message": "Specimen identity is omitted: the analyzed material is isolated (purified) asialo ovine submaxillary mucin, but the characteristics say only Ovis aries / submandibular gland / neuraminidase, which reads as gland tissue. Correction: add a characteristics column (e.g. characteristics[sample material], as used in the sibling bottom-up SDRF) stating the isolated asialo ovine submaxillary mucin tryptic digest (C18 HPLC fractions 23-25), without inventing vendor or lot.",
-      "evidence": "Paper: 'isolated ovine submaxillary mucin', 'OSM is a widely used isolated mucin ... after neuraminidase treatment is converted to asialo-OSM (AOSM)', 'We reproduced trypsin digestion of AOSM'; filename AOSM_Tn_trypsin_1_25_C18HPLC_fr23_24_25."
-    },
-    {
-      "severity": "minor",
-      "category": "omission",
-      "location": "file (comment[collision energy] absent)",
-      "message": "HCD stepped collision energy is known from the RAW header but not recorded; optionally add comment[collision energy] '27% NCE;32% NCE;39% NCE' for consistency with the bottom-up SDRF.",
-      "evidence": "RAW header: Collision Energy Mode = Stepped; Collision Energies (%) = 27,32,39."
-    },
-    {
-      "severity": "minor",
-      "category": "spec",
-      "location": "file",
-      "message": "characteristics[biological replicate] and comment[technical replicate] (recommended in v2.0.0) are absent; acceptable, add if documented.",
-      "evidence": "parse_sdrf warnings."
-    },
-    {
       "severity": "minor",
       "category": "ontology",
       "location": "characteristics[treatment], row 1",
-      "message": "'neuraminidase' is not an NCIT/EFO term (validator warning); the paper does not say who desialylated the mucin.",
-      "evidence": "OLS NCIT/EFO search; paper wording is general."
+      "message": "'neuraminidase' free text outside NCIT/EFO; paper does not state who desialylated the OSM.",
+      "evidence": "parse_sdrf 0.1.6 warning; paper describes AOSM as neuraminidase-treated OSM.",
+      "correction": "Map if a term appears."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file",
+      "message": "characteristics[biological replicate] and comment[technical replicate] (recommended in v2.0.0) absent.",
+      "evidence": "parse_sdrf 2.0.0 warnings.",
+      "correction": "Add if documented."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD029885-aosm.evidence.json limitations",
+      "message": "Limitation calls the mucin 'commercial'; the paper does not state a commercial source (SDRF itself makes no such claim).",
+      "evidence": "pmc_oa.txt names no vendor for OSM.",
+      "correction": "Drop 'commercial' from the limitation text."
     }
   ]
 }
