@@ -10,7 +10,7 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2205`. Next f
 
 | PXD / SDRF | Gate | Rounds | Rows | Notes |
 |-----|------|--------|------|-------|
-| PXD039681-peptides | REVIEW_PENDING | 2 | 6 | Sweden; round-2 FAIL: Sigma oxidized insulin chain B labelled synthetic → repaired to not synthetic / material type not applicable; round-3 review running |
+| PXD039681-peptides | CONTRIBUTED | 3 | 6 | Sweden; round-2 FAIL on Sigma insulin chain B labelled synthetic → not synthetic / not applicable; round-3 PASS (nordic5-20261228-r3); added to [#11773](https://github.com/bigbio/sdrf-annotated-datasets/pull/11773) |
 | PXD039681-muc5b | CONTRIBUTED | 2 | 2 | Sweden; round-2 PASS (nordic5-20261228-r2): Oxidation (M) → not available, MdpL row adds unspecific cleavage; [#11773](https://github.com/bigbio/sdrf-annotated-datasets/pull/11773) `datasets/` |
 | PXD044934 | REVIEW_PENDING | 0 | 66 | Denmark; 9 sibling SDRFs (gluc-dda, gluc-prm, hela-qc, herceptin, immunopeptidomics, nanobodies, sbrodae, snake-venoms, wound-fluids) cover 66/67 RAW; Herceptin elastase RAW blocked (enzyme unidentifiable); independent reviews running |
 | PXD046954-etanercept-ctrl | CONTRIBUTED | 2 | 1 | Sweden; round-1 FAIL on data file (0-byte zip member) → repaired to `Etanercept_Ctrl.zip`; round-2 PASS (nordic5-20261228-r2); [#11766](https://github.com/bigbio/sdrf-annotated-datasets/pull/11766) `datasets/` |
