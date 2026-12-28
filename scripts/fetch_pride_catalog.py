@@ -7,6 +7,10 @@ beyond city keyword searches.
 
     python scripts/fetch_pride_catalog.py
     python scripts/fetch_pride_catalog.py --resume --workers 12
+    python scripts/fetch_pride_catalog.py --affiliations-only   # refresh affiliations.tsv only
+
+Also writes `affiliations.tsv` (accession, lab-PI affiliations, submitter
+affiliations; ` | `-joined) for `assign_catalog_cities.py`.
 """
 from __future__ import annotations
 
@@ -24,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "results" / "pride_catalog"
 OUT_TSV = OUT_DIR / "projects.tsv"
+AFF_TSV = OUT_DIR / "affiliations.tsv"
 PRIDE = "https://www.ebi.ac.uk/pride/ws/archive/v2/projects"
 PAGE_SIZE = 100
 
@@ -71,11 +76,36 @@ def row_from_project(p: dict) -> tuple[str, str] | None:
     return acc, f"{acc}\t{';'.join(countries)}\t{title}"
 
 
+def _affs(people: list | None) -> str:
+    seen: list[str] = []
+    for person in people or []:
+        aff = " ".join(((person or {}).get("affiliation") or "").replace("|", "/").split())
+        if aff and aff not in seen:
+            seen.append(aff)
+    return " | ".join(seen)
+
+
+def aff_row_from_project(p: dict) -> tuple[str, str] | None:
+    acc = (p.get("accession") or "").strip()
+    if not acc:
+        return None
+    return acc, f"{acc}\t{_affs(p.get('labPIs'))}\t{_affs(p.get('submitters'))}"
+
+
+def write_aff_tsv(path: Path, rows: dict[str, str]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = ["accession\tlab_pi_affiliations\tsubmitter_affiliations"] + [rows[k] for k in sorted(rows)]
+    path.write_text("\n".join(lines) + "\n")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--resume", action="store_true", help="keep rows already in projects.tsv")
     ap.add_argument("--workers", type=int, default=10, help="parallel page fetches")
+    ap.add_argument("--affiliations-only", action="store_true",
+                    help="rewrite affiliations.tsv only; leave projects.tsv untouched")
     args = ap.parse_args()
+    affs: dict[str, str] = {}
 
     rows = load_existing(OUT_TSV) if args.resume else {}
     lock = threading.Lock()
@@ -92,10 +122,14 @@ def main() -> None:
                 got = row_from_project(p)
                 if got:
                     rows[got[0]] = got[1]
+                got = aff_row_from_project(p)
+                if got:
+                    affs[got[0]] = got[1]
 
     ingest(data0)
     done_pages = {0}
-    write_tsv(OUT_TSV, rows)
+    if not args.affiliations_only:
+        write_tsv(OUT_TSV, rows)
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = {pool.submit(fetch_page, page): page for page in range(1, n_pages)}
@@ -107,10 +141,15 @@ def main() -> None:
                 n_done = len(done_pages)
                 n_rows = len(rows)
                 if n_done % 20 == 0 or n_done == n_pages:
-                    write_tsv(OUT_TSV, rows)
+                    if not args.affiliations_only:
+                        write_tsv(OUT_TSV, rows)
                     print(f"pages {n_done}/{n_pages} rows={n_rows}", flush=True)
 
-    write_tsv(OUT_TSV, rows)
+    if not args.affiliations_only:
+        write_tsv(OUT_TSV, rows)
+    write_aff_tsv(AFF_TSV, affs)
+    print(f"affiliations: {sum(1 for v in affs.values() if v.split(chr(9), 1)[1].strip())} "
+          f"projects with any -> {AFF_TSV}", flush=True)
     print(f"done {datetime.now(timezone.utc).isoformat()} rows={len(rows)} -> {OUT_TSV}", flush=True)
     if total and abs(len(rows) - total) > 50:
         print(f"warning: row count {len(rows)} vs total_records {total}", file=sys.stderr)
