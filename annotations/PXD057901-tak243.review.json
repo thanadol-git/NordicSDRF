@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD057901-tak243.sdrf.tsv",
+  "artifact_sha256": "38a653d305c07c5defa2357803dc8720506cb30853c550cb6b40b8fe35a025f5",
+  "verdict": "PASS",
+  "summary": "TAK-243 chase triple-SILAC diGly sibling: 6 mixes x 12 fractions; 20230226 set correctly DMSO/1 h, unsearched F07 kept as fraction 7; minor findings only.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh sdrf-adversarial-review subagent (reviewer nordic5-20261228-r1); no producer transcript read; producer reports/manifests treated as untrusted claims and re-checked against PRIDE record, deposited zip central directories, mqpar.xml, parameters.txt, Skyline CSV and RAW headers (two extra PRM headers fetched independently by HTTP range)."
+  },
+  "evidence_manifest": "annotations/PXD057901-tak243.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Template set as siblings; all columns in TERMS.tsv; sampling time values match 'number + unit' pattern or 'not applicable'; 216 rows unique."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Resolved: UBERON:0000002 uterine cervix; CL:0000066 epithelial cell; MONDO:0000554 endocervical adenocarcinoma (Cellosaurus NCIt C27677 HPV-related endocervical adenocarcinoma); HANCESTRO:0568 African American; CVCL_C2VN = 'HeLa S3 penta KO' (Cellosaurus API: SX Female, AG 30Y6M, population African American, parent HeLa S3); MS:1003028 Orbitrap Exploris 480; MS:1001251 Trypsin; MS:1000422 HCD; MS:1000484 orbitrap; PRIDE:0000608 DTT; PRIDE:0000606 NEM; PRIDE:0000326/0000327/0000325 SILAC light/medium/heavy; UNIMOD 108, 35, 1, 7, 21, 121 labels match. PRIDE:0000627 DDA; PRIDE:0000564 hpHRP; UNIMOD:188 Label:13C(6) R, 481 Label:2H(4) K, 267 Label:13C(6)15N(4) R, 259 Label:13C(6)15N(2) K = MaxQuant Arg6;Lys4 / Arg10;Lys8. Enrichment value is free text (no PRIDE/EFO diGly term exists; validator level warning)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Channel maps from RAW names (0-60 mixes L-10uMCCCP_3-5h/M-DMSO/H-CCCP+TAK243_1h; 10-30 mixes L-CCCP/M-TAK243 10min/H-TAK243 30min) agree with mqpar experiment names E1-E4_0-60 / E3,E4_10-30. 20230226 set: mqpar filePaths say M-...10min_H-...30min, but deposited RAW name, RAW header original path (D:\\20230226_..._M-DMSO_H-CCCP+TAK243_1h_F01.raw, also F12) and experiment name E2_0-60 all say DMSO/1 h - SDRF follows the majority, correct. F07_20230307215252 (E3_10-30) absent from mqpar (11 files) but deposited; annotated as fraction 7, appropriate. Search settings match deposited mqpar.xml (MaxQuant 1.5.3.30): fixed NEM (C); variable Oxidation (M), Acetyl (Protein N-term), Deamidation (NQ), Phospho (ST), GlyGly (K); labels light | Arg6;Lys4 | Arg10;Lys8; main tol 4.5 ppm, FTMS MS/MS 20 ppm. All RAW are GGIP diGly-enriched (no proteome runs deposited; GlyGly in every parameter group), so one modification set per file is correct - no proteome/diGly layer mixing. RAW headers: Orbitrap Exploris 480, HCD NCE 25, FLEX-SENSITIVE 75 min DDA method. hpH fractionation per PRIDE protocol; 12 fractions F01-F12 map to fraction identifier from file name."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "72 data files == 72 CCCP_TAK243_GGIP_RAWfiles.zip entries incl. re-acquired F04_/F05_/F06_/F07_<timestamp> names (fractions taken from F-number). Across the four siblings: 36+48+72+22 = 178 unique comment[data file] values, exactly the 178 .raw entries of CCCP_CHX/CCCP_Parkin/CCCP_TAK243_GGIP/PRM_RAWfiles.zip central directories (PRIDE files.json projectAccessions PXD057901); no file in two siblings, none missing, none invented. assay name = file stem on every row."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "18 sources; sampling time encodes TAK-243 exposure (L CCCP = 0 minute, M DMSO = not applicable, 10/30/60 minute); biological replicate per factor group (CCCP 0 min 1-6, DMSO 1-4, 60 min 1-4, 10 and 30 min 1-2); sample preparation batch = MaxQuant experiment."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "CCCP dose/duration not encoded but documented; shared-light-culture question documented rather than asserted."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf 2.0.0 validate-sdrf -t ms-proteomics -t human -t cell-lines: exit 0, warnings only (comment[technical replicate] recommended, OLS extras absent so ontology checked manually via OLS4/Cellosaurus API). sdrf-tools structure OK; sdrf-tools check flags only UNIMOD:108 Nethylmaleimide and UNIMOD:121 GG (known false positives; both valid UNIMOD) and Cellosaurus-only cell line; sdrf-tools score completeness 92 (technical replicate is recommended, not required, in base 2.0.0)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[enrichment process], all rows",
+      "message": "'enrichment of diglycine-lysine (ubiquitin remnant) peptides' is not an ontology term.",
+      "evidence": "OLS4 has no diGly/ubiquitin-remnant child of EFO:0009090; spec example 'enrichment of ubiquitinated proteins' is the closest listed value. Acceptable as free text (validator warning level); switch if a PRIDE term is added."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[cleavage agent details], all rows",
+      "message": "Search enzyme in mqpar is Trypsin/P (MS:1001313); SDRF writes Trypsin (MS:1001251).",
+      "evidence": "mqpar <enzymes>Trypsin/P; PRIDE protocol says 'trypsin'. Digestion enzyme is trypsin either way; optionally note search specificity Trypsin/P."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[precursor mass tolerance]",
+      "message": "4.5 ppm (mqpar mainSearchTol) differs from 6 ppm stated in the PRIDE data processing protocol.",
+      "evidence": "mqpar firstSearchTol 20, mainSearchTol 4.5 ppm; FTMS MS/MS 20 ppm in parameters.txt. Deposited search file is the stronger source; value accepted."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name TAK243_E3_0-60_L / E3_10-30_L and E4 pair",
+      "message": "Light CCCP channels of the two mixes run on the same date (E3: 20230301, E4: 20230304) may be one culture split into both mixes; written as distinct sources with biological replicates 3/4 and 5/6.",
+      "evidence": "Not stated in deposit; producer documents it. If a paper shows a shared light reference, merge to one source per experiment and renumber."
+    }
+  ]
+}
