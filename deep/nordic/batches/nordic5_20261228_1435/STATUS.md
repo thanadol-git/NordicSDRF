@@ -2,7 +2,7 @@
 
 Accessions: `batches/nordic5_20261228_1435/accessions.txt`  
 Branch: `nordic5_20261227_continue` (worktree `.claude/worktrees/nordic5_20261227_2005`)  
-Previous batch: `nordic5_20261227_2205` has PXD027331 repaired and under independent re-review.
+Previous batch: `nordic5_20261227_2205` has PXD027331 repaired; campaign stopped during independent re-review.
 
 ## Status
 
@@ -10,12 +10,12 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2205`. Next f
 
 | PXD / SDRF | Gate | Rounds | Rows | Notes |
 |-----|------|--------|------|-------|
-| PXD039681-peptides | REVIEW_PENDING | 0 | 6 | Sweden; Bruker Impact II peptide maps; digest 1398923a…; independent review in progress |
-| PXD039681-muc5b | REVIEW_PENDING | 0 | 2 | Sweden; Q Exactive HF-X MUC5B RAWs; digest 7376d73b…; independent review in progress |
-| PXD044934 | ANNOTATING | 0 | 0 | Denmark; PRIDE countries=['Denmark']; InstaNovo de novo peptide identification |
-| PXD046954-etanercept-ctrl | REVIEW_PENDING | 0 | 1 | Sweden; Etanercept control .d; digest bc97501d…; independent review in progress |
+| PXD039681-peptides | REVIEW_FAILED | 1 | 6 | Sweden; independent FAIL on search settings and deposited zip names; repair written but not revalidated; campaign stopped |
+| PXD039681-muc5b | REVIEW_FAILED | 1 | 2 | Sweden; independent FAIL on unsupported Oxidation (M) and Lys-C-only treated digest; repair written but not revalidated; campaign stopped |
+| PXD044934 | ANNOTATING | 0 | 0 | Denmark; annotation stopped before an SDRF was written |
+| PXD046954-etanercept-ctrl | REVIEW_PENDING | 0 | 1 | Sweden; Etanercept control .d; digest bc97501d…; campaign stopped during independent review |
 | PXD046954 remaining RAW | BLOCKED | 0 | 8 | Sweden; MdpS has no PSI-MS cleavage term; autoproteolysis is MS1-only; localization RAW files not deposited |
 | PXD052553 | BLOCKED | 0 | 0 | Sweden; TMT-10plex F11/F12 channel map recovered from PD export, but no source links those plexes to Exp3_1/Exp3_2 RAW sets; no SDRF built |
-| PXD053083-dda-interactome | REVIEW_PENDING | 0 | 16 | Denmark; Dec 2022 DDA interactome RAWs; digest d9f1f27a…; independent review in progress |
-| PXD053083-dda-ph | REVIEW_PENDING | 0 | 16 | Denmark; Dec 2022 DDA ph RAWs; digest 9b9bc76c…; independent review in progress |
-| PXD053083-dia-ip | REVIEW_PENDING | 0 | 16 | Denmark; June 2023 DIA IP RAWs; digest c80cd2b1…; independent review in progress |
+| PXD053083-dda-interactome | REVIEW_PENDING | 0 | 16 | Denmark; Dec 2022 DDA interactome RAWs; digest d9f1f27a…; campaign stopped during independent review |
+| PXD053083-dda-ph | REVIEW_PENDING | 0 | 16 | Denmark; Dec 2022 DDA ph RAWs; digest 9b9bc76c…; campaign stopped during independent review |
+| PXD053083-dia-ip | REVIEW_PASS | 1 | 16 | Denmark; June 2023 DIA IP RAWs; digest c80cd2b1…; independent PASS held; campaign stopped before provenance append |
