@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "artifact": "annotations/PXD036832.sdrf.tsv",
- "artifact_sha256": "8e6e188d8dd23a70c4f435688e5a378b124a5c4158c49a227e7adbbf4ec9a407",
+ "artifact_sha256": "6af841dcdf74b423f078d4fd24535ea454bbe18aa4b3793e0b9162f404dcda05",
  "dataset": "PXD036832",
  "sources": [
   {
@@ -208,8 +208,8 @@
      }
     ],
     "rule": "sample",
-    "status": "resolved",
-    "note": "Sample-metadata class (organism part). The authors' run sheet dda-raw-files-info.txt would rank above the paper, but a fact about this dataset speaks against it here: it gives plasma180802-T0T6_HpH_1..8 to CK_P1911_013..020 and again to CK_P1911_023..030, so two different 8-fraction series carry one label, while no kidney T12T18 120-min series would exist. The instrument-recorded sample names written at acquisition (Kidney_T12T18_HpH_1..8 for CK_P1911_013..020; Plasma_T0T6_HpH_1..8 for CK_P1911_023..030) are coherent with the 96-fraction 120-min design of Supplementary Fig. 1 (6 sample types x 2 pools x 8 fractions), so kidney is kept."
+    "status": "unresolved",
+    "note": "Unresolved: the authors' run sheet dda-raw-files-info.txt ranks above the RAW-header sample name, so the lower-ranked value is written. Fact against the sheet: Sample-metadata class (organism part). The authors' run sheet dda-raw-files-info.txt would rank above the paper, but a fact about this dataset speaks against it here: it gives plasma180802-T0T6_HpH_1..8 to CK_P1911_013..020 and again to CK_P1911_023..030, so two different 8-fraction series carry one label, while no kidney T12T18 120-min series would exist. The instrument-recorded sample names written at acquisition (Kidney_T12T18_HpH_1..8 for CK_P1911_013..020; Plasma_T0T6_HpH_1..8 for CK_P1911_023..030) are coherent with the 96-fraction 120-min design of Supplementary Fig. 1 (6 sample types x 2 pools x 8 fractions), so kidney is kept."
    }
   },
   {
@@ -264,11 +264,14 @@
   },
   {
    "location": "characteristics[cell type] rows 1-143",
-   "value": "not available",
+   "value": "not applicable",
    "source_ids": [
     "paper"
    ],
-   "evidence": "Tissue homogenates and plasma are mixtures of cell types; the record does not provide a per-sample cell-type composition, so cell type is not available."
+   "evidence": "Rows 1-143 are organ homogenate supernatants and platelet-free plasma (Methods, Organ preparations), which are mixtures and have no single cell type, so cell type is not applicable (cell type allows not applicable in the sample-metadata template).",
+   "locators": {
+    "paper": "Methods: Organ preparations (homogenates centrifuged, supernatants aliquoted; platelet-free plasma)"
+   }
   },
   {
    "location": "characteristics[biological replicate] rows 1-159",
@@ -445,6 +448,28 @@
    }
   },
   {
+   "location": "characteristics[age] rows 1-143",
+   "value": "9W",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "Methods (E. coli infection in mice): nine-week-old female and male C57BL/6J mice were infected; the time-course cohort supplying the tissue/plasma pools is covered by this statement.",
+   "locators": {
+    "paper": "Methods: 'Nine-week-old female and male C57BL/6J mice'"
+   }
+  },
+  {
+   "location": "characteristics[age] rows 144-159",
+   "value": "not available",
+   "source_ids": [
+    "paper"
+   ],
+   "evidence": "The leukocyte pools come from an independent cohort that the record does not identify (Methods, Leukocyte preparation), so the study-wide nine-week statement is not tied to these donors; exact age is left not available. Developmental stage adult on these rows rests only on all study mice being adult C57BL/6J.",
+   "locators": {
+    "paper": "Methods: Leukocyte preparation"
+   }
+  },
+  {
    "location": "characteristics[strain or breed] rows 1-159",
    "value": "C57BL/6J",
    "source_ids": [
@@ -456,14 +481,31 @@
    }
   },
   {
-   "location": "characteristics[sex] rows 1-159",
+   "location": "characteristics[sex] rows 1-143",
+   "value": "female",
+   "source_ids": [
+    "paper",
+    "pxd036847_dia_info",
+    "dda_info"
+   ],
+   "evidence": "Methods (Spectral library generation): the pooled plasma/organ peptide samples come from the time-course experiment. Methods (Bioinformatics analysis): the time course is mouse experiment 180805 with 23 animals in 4 groups. The authors' companion per-mouse sheet PXD036847 dia-raw-files-info.txt lists 23 distinct MouseIDs (180805_1..23) in Experiment 180805, Gender F on every row (Heart, Kidney, Liver, Lungs, Spleen, Plasma; 0h Naive and 6h/12h/18h Inf). Every donor of the 12 tissue/plasma pools is therefore female. The DDA run sheet labels these pools 180802 (e.g. spleen180802-T0T6_HpH_1), not 180805; this is recorded under uncertainties.",
+   "locators": {
+    "paper": "Methods: Spectral library generation ('from the time-course experiment'); Methods: Bioinformatics analysis ('time course (180805, ..., 23 animals, 4 groups)')",
+    "pxd036847_dia_info": "PXD036847.dia-raw-files-info.txt columns Experiment=180805, MouseID, Gender (138 rows, 23 mice, all F)",
+    "dda_info": "dda-raw-files-info.txt Sample column: all 143 tissue/plasma rows carry the 180802 pool label"
+   }
+  },
+  {
+   "location": "characteristics[sex] rows 144-159",
    "value": "not available",
    "source_ids": [
-    "paper"
+    "paper",
+    "pxd036847_dia_info"
    ],
-   "evidence": "Methods reports both female and male mice were used but gives no per-pool or per-donor sex assignment; per-sample sex is therefore not available.",
+   "evidence": "Methods (Leukocyte preparation): leukocyte data in the time course come from an independent cohort, which the record does not identify. The leukocyte cohorts in PXD036847 dia-raw-files-info.txt (experiments 190910, 191210, 200319) are mixed female and male, and no per-pool donor list exists for Leuk_E1912NaivePool/InfectedPool, so the pool sex is not available.",
    "locators": {
-    "paper": "Methods: Nine-week-old female and male C57BL/6J mice"
+    "paper": "Methods: Leukocyte preparation ('added from an independent cohort')",
+    "pxd036847_dia_info": "Organ=Leukocytes rows: 190910 8F/9M, 191210 22F/19M, 200319 13F/17M"
    }
   },
   {
@@ -564,8 +606,8 @@
      }
     ],
     "rule": "design",
-    "status": "resolved",
-    "note": "Raw headers name CK_P1911_004..011 Kidney_T0T6_HpH_1..8; dda-raw-files-info.txt calls them kidney180802-T12T18_HpH_1..8. Raw headers complete the coherent 96-fraction 120-min set together with CK_P1911_013..020 and CK_P1911_023..030; the info file duplicates plasma T0T6 and shifts kidney labels."
+    "status": "unresolved",
+    "note": "Unresolved: the authors' run sheet dda-raw-files-info.txt ranks above the RAW-header sample name, so the lower-ranked value is written. Fact against the sheet: Raw headers name CK_P1911_004..011 Kidney_T0T6_HpH_1..8; dda-raw-files-info.txt calls them kidney180802-T12T18_HpH_1..8. Raw headers complete the coherent 96-fraction 120-min set together with CK_P1911_013..020 and CK_P1911_023..030; the info file duplicates plasma T0T6 and shifts kidney labels."
    }
   },
   {
@@ -598,8 +640,8 @@
      }
     ],
     "rule": "design",
-    "status": "resolved",
-    "note": "Raw headers name CK_P1911_013..020 Kidney_T12T18_HpH_1..8; dda-raw-files-info.txt calls them plasma180802-T0T6_HpH_1..8, duplicating the plasma T0T6 label already assigned to CK_P1911_023..030. Raw headers give coherent kidney T12T18 and plasma T0T6 sets."
+    "status": "unresolved",
+    "note": "Unresolved: the authors' run sheet dda-raw-files-info.txt ranks above the RAW-header sample name, so the lower-ranked value is written. Fact against the sheet: Raw headers name CK_P1911_013..020 Kidney_T12T18_HpH_1..8; dda-raw-files-info.txt calls them plasma180802-T0T6_HpH_1..8, duplicating the plasma T0T6 label already assigned to CK_P1911_023..030. Raw headers give coherent kidney T12T18 and plasma T0T6 sets."
    }
   },
   {
@@ -632,8 +674,8 @@
      }
     ],
     "rule": "design",
-    "status": "resolved",
-    "note": "Raw headers name CK_P1911_141..146 Spleen_T0T6_HpH_3..8; dda-raw-files-info.txt labels them spleen180802-T12T18_HpH_3..8. The next spleen retake files CK_P1911_148..152 are labelled Spleen_T0T6 in both raw headers and the info file, and the raw headers match the complete Spleen_T0T6 retake set; raw headers are therefore used."
+    "status": "unresolved",
+    "note": "Two author records disagree for CK_P1911_141..146 and no fact about this dataset speaks against the run sheet here: the instrument-recorded sample names typed at acquisition say Spleen_T0T6_HpH_3..8, while dda-raw-files-info.txt says spleen180802-T12T18_HpH_3..8 (no duplicate label in the sheet for these files, and the sheet's labels form a symmetric retake design). Header timestamps show 141-146 and 148-152 as one continuous 180-min sequence (18-21 Nov 2019), which does not settle the pool. The RAW header value was chosen by convention, matching how every other row is mapped; the column is listed under uncertainties."
    }
   },
   {
@@ -730,8 +772,8 @@
      }
     ],
     "rule": "design",
-    "status": "resolved",
-    "note": "Design class (factor value), mirrors characteristics[organism part] rows 73-80: raw header sample names Kidney_T12T18_HpH_1..8 for CK_P1911_013..020; dda-raw-files-info.txt repeats the plasma T0T6 label it also gives CK_P1911_023..030, so the run sheet is internally inconsistent for these files."
+    "status": "unresolved",
+    "note": "Unresolved: the authors' run sheet dda-raw-files-info.txt ranks above the RAW-header sample name, so the lower-ranked value is written. Fact against the sheet: Design class (factor value), mirrors characteristics[organism part] rows 73-80: raw header sample names Kidney_T12T18_HpH_1..8 for CK_P1911_013..020; dda-raw-files-info.txt repeats the plasma T0T6 label it also gives CK_P1911_023..030, so the run sheet is internally inconsistent for these files."
    }
   },
   {
@@ -838,8 +880,8 @@
      }
     ],
     "rule": "design",
-    "status": "resolved",
-    "note": "Raw headers Kidney_T0T6; info file kidney180802-T12T18."
+    "status": "unresolved",
+    "note": "Unresolved: the authors' run sheet dda-raw-files-info.txt ranks above the RAW-header sample name, so the lower-ranked value is written. Fact against the sheet: Raw headers Kidney_T0T6; info file kidney180802-T12T18."
    }
   },
   {
@@ -869,8 +911,8 @@
      }
     ],
     "rule": "design",
-    "status": "resolved",
-    "note": "Raw headers Kidney_T12T18; info file plasma180802-T0T6."
+    "status": "unresolved",
+    "note": "Unresolved: the authors' run sheet dda-raw-files-info.txt ranks above the RAW-header sample name, so the lower-ranked value is written. Fact against the sheet: Raw headers Kidney_T12T18; info file plasma180802-T0T6."
    }
   },
   {
@@ -900,8 +942,8 @@
      }
     ],
     "rule": "design",
-    "status": "resolved",
-    "note": "Raw headers Spleen_T0T6; info file spleen180802-T12T18."
+    "status": "unresolved",
+    "note": "Two author records disagree for CK_P1911_141..146 and no fact about this dataset speaks against the run sheet here: the instrument-recorded sample names typed at acquisition say Spleen_T0T6_HpH_3..8, while dda-raw-files-info.txt says spleen180802-T12T18_HpH_3..8 (no duplicate label in the sheet for these files, and the sheet's labels form a symmetric retake design). Header timestamps show 141-146 and 148-152 as one continuous 180-min sequence (18-21 Nov 2019), which does not settle the pool. The RAW header value was chosen by convention, matching how every other row is mapped; the column is listed under uncertainties."
    }
   },
   {
@@ -1170,8 +1212,8 @@
      }
     ],
     "rule": "design",
-    "status": "resolved",
-    "note": "Raw header sample name for CK_P1911_148_20191119223541.raw is Spleen_T0T6_HpH_4; dda-raw-files-info.txt assigns it Spleen_T0T6_HpH_3, duplicating CK_P1911_148.raw (Spleen_T0T6_HpH_3). Raw header fraction is used; the timestamped filename is the next injection, fraction 4."
+    "status": "unresolved",
+    "note": "Unresolved: the authors' run sheet dda-raw-files-info.txt ranks above the RAW-header sample name, so the lower-ranked value is written. Fact against the sheet: Raw header sample name for CK_P1911_148_20191119223541.raw is Spleen_T0T6_HpH_4; dda-raw-files-info.txt assigns it Spleen_T0T6_HpH_3, duplicating CK_P1911_148.raw (Spleen_T0T6_HpH_3). Raw header fraction is used; the timestamped filename is the next injection, fraction 4."
    }
   },
   {
@@ -1204,8 +1246,8 @@
      }
     ],
     "rule": "design",
-    "status": "resolved",
-    "note": "Raw header sample name for CK_P2001_185.raw is Liver_T12T18_HpH_5; dda-raw-files-info.txt assigns HpH_4 (making three files HpH_4). Raw header fraction 5 is used."
+    "status": "unresolved",
+    "note": "Unresolved: the authors' run sheet dda-raw-files-info.txt ranks above the RAW-header sample name, so the lower-ranked value is written. Fact against the sheet: Raw header sample name for CK_P2001_185.raw is Liver_T12T18_HpH_5; dda-raw-files-info.txt assigns HpH_4 (making three files HpH_4). Raw header fraction 5 is used."
    }
   },
   {
@@ -1238,8 +1280,8 @@
      }
     ],
     "rule": "design",
-    "status": "resolved",
-    "note": "Raw header sample name for CK_P2001_186.raw is Liver_T12T18_HpH_6; dda-raw-files-info.txt assigns HpH_4. Raw header fraction 6 is used."
+    "status": "unresolved",
+    "note": "Unresolved: the authors' run sheet dda-raw-files-info.txt ranks above the RAW-header sample name, so the lower-ranked value is written. Fact against the sheet: Raw header sample name for CK_P2001_186.raw is Liver_T12T18_HpH_6; dda-raw-files-info.txt assigns HpH_4. Raw header fraction 6 is used."
    }
   },
   {
@@ -1439,10 +1481,10 @@
   "Deposited PRIDE file samples.sdrf.tsv was not consulted, because any deposited or community SDRF is not evidence under the sdrf-annotate skill policy. The community repository SDRF for PXD036847 was inspected only as an external cross-reference for deposit accounting of CK_P1912_189.raw, not as evidence for any PXD036832 SDRF value.",
   "CK_P1912_189.raw is the only DIA raw file in PXD036832: its raw header method is DIA_Biog/Biognosys_DIA_120min_W44_V1_ES803.meth and its header sample name is K3_DDBS320862_Kidney_NM_Ecoli_191209_No3; it is absent from dda-raw-files-info.txt and from the FragPipe log, and is not part of the 14 DDA library pools. Excluding it keeps one acquisition method per SDRF: sdrf-tools structure forbids mixed DDA+DIA rows (mixed-acquisition-methods) and the dia-acquisition template would restrict every row to DIA, so it cannot be added truthfully to this DDA SDRF. Cross-reference confirms it is the same file deposited in companion PXD036847: the PXD036847 PRIDE file list contains CK_P1912_189.raw with identical MD5 checksum 82eeb9cd93e643f7efa71347fb1aa6db7fd6e497 and fileSizeBytes 4493764232 (submitted 2022-09-19, one day after PXD036832); PXD036847 is SWATH MS (DIA), and its deposited dia-raw-files-info.txt maps CK_P1912_189.raw to Kidney mouse 191210_3, 0h Naive, female, experiment 191210. The target community repository datasets/PXD036847/PXD036847.sdrf.tsv (fresh upstream main checkout, last commit touching datasets/PXD036847: a3d96870ea; re-checked 2026-12-28) includes CK_P1912_189.raw row 38 as Data-independent acquisition and covers all 570 PXD036847 raw files. The DIA run is therefore accounted for under PXD036847; sdrf-tools audit-existing still reports missing_runs for PXD036832 because it compares only the local deposit file list and cannot model a cross-deposit duplicate.",
   "PRIDE lists 160 raw files: 159 DDA library runs plus the 1 DIA outlier CK_P1912_189.raw. Supplementary Fig. 1 states 96 HpH peptide fractions and 156 DDA files, while the deposit contains 159 DDA files (112 expected fraction slots: 14 pools x 8 fractions, plus 47 re-injections). The FragPipe log lists 158 DDA files; CK_P2003_172.raw is a DDA raw file in files.json/dda-raw-files-info.txt but does not appear in the FragPipe log.",
-  "dda-raw-files-info.txt disagrees with instrument-recorded raw header sample names for CK_P1911_004..011 (kidney T0T6 vs kidney T12T18), CK_P1911_013..020 (kidney T12T18 vs plasma T0T6), CK_P1911_141..146 (spleen T0T6 vs spleen T12T18), CK_P1911_148_20191119223541.raw (fraction 4 vs fraction 3), and CK_P2001_185/186.raw (fractions 5/6 vs fraction 4). Raw headers were used because they form the complete coherent 96-fraction 120-min set across all 6 tissues/plasma and the raw-header spleen/liver retakes are coherent; conflicts are recorded in the manifest.",
+  "dda-raw-files-info.txt disagrees with instrument-recorded raw header sample names for CK_P1911_004..011 (kidney T0T6 vs kidney T12T18), CK_P1911_013..020 (kidney T12T18 vs plasma T0T6), CK_P1911_141..146 (spleen T0T6 vs spleen T12T18), CK_P1911_148_20191119223541.raw (fraction 4 vs fraction 3), and CK_P2001_185/186.raw (fractions 5/6 vs fraction 4). The RAW-header values are written, but because the run sheet ranks higher every one of these 11 conflicts is status unresolved (organism part, sample group, fraction identifier, characteristics and factor values); the columns are listed under uncertainties. For CK_P1911_141..146 no fact speaks against the sheet: two author records disagree and the RAW header was chosen by convention.",
   "Technical replicate numbers (comment[technical replicate]) are inferred from raw-header method durations (120-min method: 134.00 min total; 180-min method: 194.00 min; 60-min method: 75.00 min), file order and filenames; no author table explicitly labels re-injections as technical replicates. Timestamped raw files CK_P1911_148_20191119223541.raw and CK_P1911_149_20191120112209.raw are treated as re-injections of the fraction named in their raw headers.",
-  "T0T6 pools combine 0 h uninfected baseline and 6 h infected mice (Methods; Supplementary Fig. 1), so characteristics[disease] is not available for those 77 rows; T12T18 pools and the infected leukocyte pool are annotated bacterial sepsis, and the naive leukocyte pool is normal. Individual donor identities, ages, sexes per pool and exact pool mixing ratios are not provided.",
-  "characteristics[sex] is not available for all rows: Methods says both female and male nine-week-old C57BL/6J mice were used, but no per-pool sex composition is given. Developmental stage adult is inferred from nine-week-old age (EFO:0001272). C57BL/6J is not resolved in NCBITaxon by parse_sdrf (warning), but is the strain stated in the paper.",
+  "T0T6 pools combine 0 h uninfected baseline and 6 h infected mice (Methods; Supplementary Fig. 1), so characteristics[disease] is not available for those 77 rows; T12T18 pools and the infected leukocyte pool are annotated bacterial sepsis, and the naive leukocyte pool is normal. Exact pool mixing ratios are not provided; donor sex and age for the tissue/plasma pools follow from cohort 180805 (see the sex limitation).",
+  "characteristics[sex] is female on rows 1-143 (time-course cohort 180805, all 23 mice F in the PXD036847 per-mouse sheet) and not available on the leukocyte rows 144-159 (independent cohort; companion leukocyte cohorts are mixed F/M). The DDA run sheet's pool label 180802 differs from 180805 and is listed under uncertainties. characteristics[age] 9W (rows 1-143) and developmental stage adult (EFO:0001272) come from the Methods nine-week statement. C57BL/6J is not resolved in NCBITaxon by parse_sdrf (warning), but is the strain stated in the paper.",
   "Spiked compound PROCAL RT: Methods names PROCAL standard peptides and Supplementary Fig. 1 names retention time peptides (Procal RT), n=40; the exact spiked quantity and vendor are not stated, so characteristics[spiked compound] records CT=mixture;CN=PROCAL RT without QY/CV.",
   "comment[precursor mass tolerance] is 50 ppm from fragger.params precursor_mass_lower/upper = -50/+50 ppm (what sdrf-tools search-params reports); the same file also has precursor_true_tolerance = 20 ppm (true/calibration tolerance) and fragment_mass_tolerance = 20 ppm.",
   "Supplementary Information MOESM1 was downloaded from the PMC OA S3 bucket (PMC10276868.1) and read with pdftotext (Supplementary Fig. 1). The Peer Review File, Reporting Summary and the Nature source data workbook were not re-read in this revision and are not cited by any claim.",
@@ -1462,11 +1504,55 @@
   },
   {
    "column": "characteristics[sample group]",
-   "reason": "For CK_P1911_004..020, CK_P1911_141..146 and CK_P2001_185/186 the deposited dda-raw-files-info.txt conflicts with the raw-header sample names; raw headers were chosen and conflicts recorded. An author sample sheet would confirm the assignment.",
+   "reason": "Rows 65-80 (CK_P1911_004..020) and 113-118 (CK_P1911_141..146): dda-raw-files-info.txt (higher rank) conflicts with the instrument-recorded sample names; the RAW-header value is written and the conflicts are status unresolved. For 65-80 the sheet repeats the plasma T0T6 label on two 8-fraction series; for 113-118 two author records disagree with no fact against the sheet and the RAW header was chosen by convention.",
    "candidate_sources": [
     "submitter confirmation",
     "dda-raw-files-info.txt",
     "raw file headers"
+   ]
+  },
+  {
+   "column": "characteristics[organism part]",
+   "reason": "Rows 73-80 (CK_P1911_013..020): RAW headers say kidney (Kidney_T12T18_HpH_1..8), the higher-ranked run sheet says blood plasma (plasma180802-T0T6_HpH_1..8, a label it also gives CK_P1911_023..030). Kidney is written; conflict unresolved.",
+   "candidate_sources": [
+    "submitter confirmation",
+    "dda-raw-files-info.txt",
+    "raw file headers"
+   ]
+  },
+  {
+   "column": "factor value[organism part]",
+   "reason": "Mirrors characteristics[organism part] rows 73-80: kidney (RAW headers) written over blood plasma (run sheet); conflict unresolved.",
+   "candidate_sources": [
+    "submitter confirmation",
+    "dda-raw-files-info.txt",
+    "raw file headers"
+   ]
+  },
+  {
+   "column": "factor value[sample group]",
+   "reason": "Mirrors characteristics[sample group] rows 65-72, 73-80 and 113-118: RAW-header pool written over the run-sheet pool; for 113-118 (spleen CK_P1911_141..146) two author records disagree and the RAW header was chosen by convention. Conflicts unresolved.",
+   "candidate_sources": [
+    "submitter confirmation",
+    "dda-raw-files-info.txt",
+    "raw file headers"
+   ]
+  },
+  {
+   "column": "comment[fraction identifier]",
+   "reason": "Rows 120 (CK_P1911_148_20191119223541: header HpH_4, sheet HpH_3, duplicating CK_P1911_148), 138 and 139 (CK_P2001_185/186: header HpH_5/6, sheet HpH_4, making three HpH_4). RAW-header fraction written; conflicts unresolved.",
+   "candidate_sources": [
+    "submitter confirmation",
+    "dda-raw-files-info.txt",
+    "raw file headers"
+   ]
+  },
+  {
+   "column": "characteristics[sex]",
+   "reason": "Rows 1-143 female rests on the Methods linking the DDA pools to the time-course cohort 180805 and on the PXD036847 per-mouse sheet (all 23 mice F). The DDA run sheet labels the pools 180802, not 180805; no record explains the label. Rows 144-159 not available (independent, unidentified mixed-sex leukocyte cohort).",
+   "candidate_sources": [
+    "submitter confirmation",
+    "author pool composition sheet"
    ]
   }
  ]
