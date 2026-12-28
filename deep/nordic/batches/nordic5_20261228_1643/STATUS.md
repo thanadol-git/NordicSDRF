@@ -13,7 +13,7 @@ Source: refreshed Nordic `annotate` queue (full audit 2026-12-28 vs BigBio `main
 | PXD052232 | ANNOTATING | 0 | 0 | Denmark; recheck of earlier blocker |
 | PXD054352 | ANNOTATING | 0 | 0 | Denmark |
 | PXD057901 | REVIEW_PENDING | 0 | 512 | Denmark; 4 siblings (chx, parkin, tak243 SILAC × 12 fractions; prm) cover all 178 RAW; no paper — values from PRIDE protocols, mqpar, Skyline, RAW names/headers; independent review running |
-| PXD069055 | REVIEW_PENDING | 0 | 36 | Sweden; nanoparticle protein coronas from RA/OA synovial fluid (12 groups × 3 injections); all 36 RAW mapped from header sample names + PD export; independent review running |
+| PXD069055 | REVIEW_PENDING | 1 | 36 | Sweden; round-1 FAIL: RA donor info omitted → RA rows pooled/adult from OAC 2022 full text (5 RA patients 4f/1m, 65-80 y, pooled); round-2 review running |
 
 ## Audit
 

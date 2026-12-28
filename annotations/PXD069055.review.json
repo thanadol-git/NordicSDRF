@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD069055.sdrf.tsv",
+  "artifact_sha256": "2f71882a26af372208af943a932be5f9f543bc727e501b7fa3633b53d9ecd278",
+  "verdict": "FAIL",
+  "summary": "Run-to-group mapping, file coverage, instrument/acquisition metadata, ontology terms and OA annotation are supported. FAIL on one important omission: the RA synovial-fluid donor information (5 patients, 4f/1m, 65-80 y, pooled by disease profile) is stated in the open full text of von Mentzer et al. 2022 (Osteoarthritis Cartilage 30:1356-1364; Chalmers repository PDF), yet RA rows 1-9 and 19-27 carry 'not available' for pooled sample, age, sex, individual and developmental stage, and the manifest wrongly claims that full text is inaccessible.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent; producer transcript not read; producer claims in evidence/provenance treated as untrusted and re-derived from PRIDE API/FTP, RAW header bytes (5 re-fetched from PRIDE FTP and byte-identical to producer copies), heads of all 12 msfView files fetched from PRIDE FTP, the deposited PD xlsx, the iScience paper text and the OAC 2022 full text retrieved independently from research.chalmers.se."
+  },
+  "evidence_manifest": "annotations/PXD069055.evidence.json",
+  "confidence": 0.85,
+  "coverage": {"deposited_runs": 36, "annotated_runs": 36, "matched_runs": 36, "fraction": 1.0, "missing": [], "invented": []},
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human: exit 0 (structural; OLS extras absent); with declared templates: exit 0; sdrf-tools structure OK. 36 rows, no duplicate assay names/data files, reserved words used per TERMS.tsv (age/sex/individual allow 'pooled'). Templates: human v1.1.0 + ms-proteomics v2.0.0 are correct; clinical-metadata (clinical study treatment/demographics) does not apply to an in-vitro NP corona experiment on pooled SF."},
+    "ontology_integrity": {"status": "pass", "evidence": "OLS4 lookup by obo_id, all non-obsolete with matching labels: UNIMOD:39 Methylthio, UNIMOD:35 Oxidation, MONDO:0008383 rheumatoid arthritis, MONDO:0005178 osteoarthritis, UBERON:0001090 synovial fluid, EFO:0001272 adult, MS:1002472 trap-type CID, MS:1000291 linear ion trap, MS:1002416 Orbitrap Fusion, MS:1001251 Trypsin, PRIDE:0000627 DDA. sdrf-tools check flag on Methylthio is the known UNIMOD:39 table false positive."},
+    "source_evidence": {"status": "fail", "evidence": "Verified: organism Homo sapiens (papers, 'humanonly' export); synovial fluid as organism part (iScience and OAC 2022 corona methods: SF diluted and incubated with NPs; PRIDE 'Cell culture' reflects the iScience monocyte work, not these runs); OA pooled 4 donors (2f/2m, 45-82 y); PAMAM G5 NP0/NP350 2%/NP5000 2% (OAC 2022 'NP0 = 0% mPEG'); DDA, CID 35, ion-trap MS2, 400-1400 m/z from RAW headers. Failed: RA donor/pooling data present in OAC 2022 full text but annotated not available (see finding)."},
+    "file_mapping": {"status": "pass", "evidence": "PRIDE file list (all projectAccessions == PXD069055): 36 RAW, 12 msfView, 1 xlsx. All 36 RAW appear once in comment[data file]; no non-raw files. Group membership re-derived from RAW header sample names '4149 nanopart #<n><X|C>' (5 headers re-fetched from PRIDE FTP, byte-identical to producer copies; all 36 decoded independently): each group n in {1-6,10-15} has one X run (Fusion_210209) and two C runs (Fusion_210404/210407), matching rows."},
+    "design_consistency": {"status": "pass", "evidence": "12 source names = 12 PD study groups ('Abundances (Grouped)' columns 1-6, 10-15; groups 7-9 absent = FCS, not deposited). All 12 msfViews (heads fetched from PRIDE) name a '<X-run>-(3).msf' report, i.e. one PD search per group combining three spectrum files, and PD reports one grouped abundance with CV per group, supporting the three runs as replicate measurements of one sample. Whether C is a re-injection or re-preparation is undocumented, but either way it is the same corona sample, so one source name with technical replicates 1-3 is correct; the X/C column change is recorded in comment[lc batch]. Biological replicate 1 is correct (one corona per NP x SF pool x ECM condition). Factors disease, nanoparticle and ECM condition each encoded as characteristics + factor value; full 2x3x2 crossing."},
+    "omission_safety": {"status": "fail", "evidence": "RA donor/pooling information documented in the OAC 2022 full text was omitted (rows 1-9, 19-27). No unsupported additions found: Methylthio Fixed is consistent with the deposit (all 22 Cys peptides of 9100 carry Methylthio on every Cys; no Carbamidomethyl; no unmodified Cys peptide), tolerances/reagents correctly 'not available', ECM values transparently restate the deposited label."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (ms-proteomics+human) exit 0; sdrf-tools structure exit 0; sdrf-tools check exit 1 only for the UNIMOD:39 false positive (OLS4 confirms Methylthio); sdrf-tools score 98/100 (age 'pooled' flagged non-standard, allowed by TERMS.tsv). Ontology validation inside parse_sdrf unavailable (no OLS extras); terms resolved manually against OLS4."}
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "omission",
+      "location": "rows 1-9 and 19-27 (RA groups 1-3, 10-12): characteristics[pooled sample], characteristics[age], characteristics[sex], characteristics[individual], characteristics[developmental stage]",
+      "message": "RA synovial fluid was a pool of 5 patients, documented in an accessible source, but all RA donor columns are 'not available'.",
+      "evidence": "von Mentzer et al. 2022, Osteoarthritis Cartilage 30:1356-1364 (doi:10.1016/j.joca.2022.07.002), open full text at https://research.chalmers.se/publication/531979/file/531979_Fulltext.pdf, 'Protein corona isolation/formation': 'SF samples from 5 (4f/1m, 65-80 years old) RA patients and 4 (2f/2m, 45-82 years old) late OA patients ... Patient SF and control FCS samples were pooled according to the disease profile'; Fig. 2 legend: 'RA = pooled RA patient synovial fluid (4f/1m)'. Correction: set RA rows to pooled sample=pooled, age=pooled, sex=pooled, individual=pooled, developmental stage=adult (EFO:0001272); add OAC 2022 full text as a source and fix the manifest claim/limitation that it is inaccessible."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "evidence.json sources 'oac2022' and limitations",
+      "message": "OAC 2022 is cited only as an abstract; its full-text corona methods also corroborate OA pooling (4 donors, 2f/2m), PAMAM G5 NP0/NP350/NP5000 2% definitions, and that the human-only export excludes the FCS groups (7-9).",
+      "evidence": "Same Chalmers PDF; PD export lacks groups 7-9 and is named 'humanonly'. Cite it and note why groups 7-9 are absent."
+    },
+    {
+      "severity": "minor",
+      "category": "interpretation",
+      "location": "characteristics[extracellular matrix exposure] / factor value[extracellular matrix exposure], all rows",
+      "message": "The 'NP ECM' condition (groups 10-15) is not described in either paper; 'exposure' semantics and the negative value for groups 1-6 are inferred from the group label only.",
+      "evidence": "Neither iScience 2025 nor OAC 2022 full text describes an NP-ECM proteomics arm (OAC 2022 ECM text concerns porcine cartilage explant uptake). Acceptable as a label-restating factor given the limitation note; keep the limitation and the verbatim sample group column."
+    },
+    {
+      "severity": "minor",
+      "category": "modification",
+      "location": "comment[modification parameters] NT=Methylthio;AC=UNIMOD:39;TA=C;MT=Fixed",
+      "message": "Fixed Methylthio is inferred from results (no search-parameter file) and contradicts PRIDE's 'iodoacetamide derivatized residue'; only 22/9100 peptides contain Cys, an unusually low fraction that leaves the actual alkylation chemistry uncertain.",
+      "evidence": "PD PeptideGroups: Methylthio on every Cys of all 22 Cys peptides, no Carbamidomethyl, no unmodified Cys peptide. As a search-parameter description Fixed is the best-supported reading; keep alkylation reagent 'not available' and the limitation note."
+    }
+  ]
+}
