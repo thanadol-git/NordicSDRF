@@ -1,0 +1,29 @@
+# nordic5_20261228_1650 — status
+
+Accessions: `batches/nordic5_20261228_1650/accessions.txt`  
+Branch: `nordic5_20261228_1650` (worktree `.claude/worktrees/nordic5_20261228_1650`)  
+Re-audit: `python3 scripts/run_nordic_batch.py nordic5_20261228_1650`
+
+## Status
+
+Source: `promote` queue from the 2026-12-28 full audit (BigBio sandbox drafts with no local blocker), run in parallel with annotate batch `nordic5_20261228_1643`. Each worker rechecks the sandbox draft and its BLOCKED/BRIEF note against the evidence and recommends promote to `datasets/` or keep in sandbox. One worker per PXD.
+
+| PXD / SDRF | Gate | Rounds | Rows | Notes |
+|-----|------|--------|------|-------|
+| PXD020812 | CHECKING | 0 | 248 | Denmark; sandbox partial: 124/191 RAW (in vivo SILAC epiWAT) + IP sibling |
+| PXD036832 | CHECKING | 0 | — | Sweden; sandbox round-2 FAIL (manifest conflict classes, row range) |
+| PXD045141 | CHECKING | 0 | — | Norway; sandbox draft with placeholder source names |
+| PXD045452 | CHECKING | 0 | — | Denmark; specimens deposited as .mgf only (no vendor raw) |
+| PXD063928 | CHECKING | 0 | — | Denmark; 6 TAILS TMTpro runs lack a channel map |
+
+## Audit
+
+_Refreshed 2026-12-28 15:50 UTC_
+
+| PXD | action | severity | findings |
+|-----|--------|----------|----------|
+| PXD020812 | `promote` | minor | info:biolrep_all_ones; minor:multiplex_without_prep_batch; minor:multiplex_without_prep_batch; minor:possible_split_reference_sources |
+| PXD036832 | `promote` | info | — |
+| PXD045141 | `promote` | minor | minor:generic_source_names |
+| PXD045452 | `promote` | info | — |
+| PXD063928 | `promote` | info | — |
