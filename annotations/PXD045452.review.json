@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD045452.sdrf.tsv",
+  "artifact_sha256": "5137dd454af8e2551ec84d16857b76f4b9a27cd88c274770d97161d0d34c79b4",
+  "verdict": "PASS",
+  "summary": "Independent review of the 87-row PXD045452 SDRF (86 archaeological bovid specimen runs + 1 bicarbonate blank, Bruker maXis II). Every specimen row's organism, morphological identification, archaeological site and country matches the paper's Table 1 (with 'no result' mapped to Bovidae and 'Nanger sp.' to Nanger). A fresh range-read of the Archaeological_samples.zip central directory (4,623 entries, 101 run folders) confirms that none of the 86 annotated specimen folders holds analysis.baf, that each holds exactly one .mgf whose member path equals comment[data file], and that the 14 excluded folders are correctly excluded (MLK_160-162 hold no spectra; the other 11 are not in Table 1). Peak-list data files are advisory in BigBio's sdrf_review.py and have a datasets/ precedent (PXD047091). The fragment tolerance of 25 ppm comes from the deposited parameters.txt 'MS/MS tol. (TOF)'. That value applies because MaxQuant searched the raw .d data (evidence.txt has MULTI-MSMS rows) rather than the .mgf files. No blocker or important finding was found; seven minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent dispatched with only the task brief. It did not read or use the producer transcript, reasoning or report.md verdict. It re-derived the requirements from the spec, re-read the zip central directory and one .mgf header by its own HTTP range reads, and checked claims against pride.json, the PMC full text, Table 1/Table 2 and the MaxQuant parameters, summary and evidence outputs. Accession identity was asserted for each source: PRIDE accession PXD045452, file projectAccessions PXD045452, and a paper title/DOI 10.1098/rsos.231002 that cites PXD045452."
+  },
+  "evidence_manifest": "annotations/PXD045452.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Templates declared: ms-proteomics v2.0.0 and vertebrates v1.1.0. No archaeology template exists in the current spec (sdrf-templates/ listing checked). 'archaeological site' and 'morphological identification' are user-defined characteristics. sdrf-tools structure: OK. Rows: 87, none ragged, with 87 unique assay names. Reserved words are used correctly. Modification strings are well formed (NT/AC/TA/PP/MT). Data file paths are relative to the archive root, a style with datasets/ precedents (IPX0014842000, PXD026736). comment[file uri] names a multi-run archive, which the README's multi-file section ('trailing path segment MUST equal comment[data file]') does not strictly allow, but datasets/ precedents such as PXD034128, PXD040205 and PXD038192 do the same (see minor finding)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Checked against OLS4 live: MS:1003004 maXis II; UBERON:0004765 skeletal element (ancestor of both bone element and UBERON:0001091 calcareous tooth); NCBITaxon 9895 Bovidae, 9925 Capra hircus, 9940 Ovis aries, 457560 Nanger, 27591 Nanger granti, 9897 Aepyceros melampus, 66444 Oreotragus oreotragus, 59552 Pelea capreolus, 59556 Redunca redunca. Ammodorcas clarkei is an active NCBI Taxonomy species (taxid 3370981) that the OLS NCBITaxon build does not yet contain; parse_sdrf gives a warning, not an error. UNIMOD:4, 35, 7, 28 and 21 are correct. sdrf-tools check flags Gln->pyro-Glu UNIMOD:28, but that flag is a known tool false positive. MS:1001251 Trypsin, MS:1000133 CID, MS:1000084 TOF, PRIDE:0000627 DDA, PRIDE:0000608 DTT and PRIDE:0000599 IAA are standard terms."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "A per-row script compared Table 1 (ev/table_RSOS231002TB1.tsv, carrying site and country forward) with the SDRF. All 86 specimen rows match on organism (molecular ID, with the asterisk dropped), morphological identification, site and country. The only difference is the spelling Muweis vs Table 1's 'Mouweis'; the text and figure 2 spell it Muweis five times. The Table 1 footnote supports Pelea capreolus* and Redunca redunca* as the authors' range-based assignments. KUR_58 is Kurub Bahari Plain per Table 1 and Table 2. Sample prep (DTT, IAA, trypsin), Q-TOF, CID and DDA come from the PRIDE sampleProcessingProtocol and the paper Methods. Modifications match summary.txt and Methods. Precursor 10 ppm comes from Methods. Fragment 25 ppm comes from parameters.txt 'MS/MS tol. (TOF)', against Methods' 0.02 Da; the deposited setting is the right one because evidence.txt has MULTI-MSMS rows, so MaxQuant searched the raw .d data with the TOF settings. Technical replicates: SampleInfo.xml gives E_MLK_144 Volume=5 and E_MLK_144_10uL Volume=10, and summary.txt groups both under experiment MLK_144 (likewise MLK_146, 150 and 154)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "The reviewer range-read the EOCD64 and central directory of Archaeological_samples.zip (11,653,649,336 B; 757,206 B CD; 4,623 entries, 996 of them __MACOSX). All 86 specimen data file values exist as members. None of their folders holds analysis.baf, and each holds exactly one .mgf. The decompressed .mgf header of E_MLK_157 names its own run folder, its source analysis.baf and 'maxis II ETD'. Blanc_Bicar_GE1_01_7887.d holds analysis.baf and no .mgf, so it is mapped to its .d folder. Of the 14 unmapped folders, MLK_160-162 hold neither baf nor mgf, and the other 11 (CHA_140-143, Coll_CHA_140_b/141_b, GK_163, KT_164, KUM_84/88/89) have baf and mgf but no Table 1 identity. Excluding all 14 is correct. Full member paths are unique, although 68 rows share the basename ProteinAnalysisResults_0.50-13.00.mgf. The 54 D_-prefixed runs searched in summary.txt are not deposited. TOT_14 and LC_* (Table 1) are not in the archive."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "83 source names (82 specimens + blank) and 87 assays. Four specimens (MLK_144, 146, 150, 154) have technical replicate 1/2 (5 uL and 10 uL injections of the same extract), and the rest have one run each. fraction=1 and label free throughout. factor value[archaeological site] mirrors the characteristic, with 17 conditions including not applicable for the blank, and parse_sdrf convert-openms succeeds. The site factor is confounded with the 12uL_methodMS2 MS method series (all KER and WAK runs), which is documented in limitations. No multi-group comparison is hidden in source names."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value claims more than the evidence supports. 'no result' specimens carry the family Bovidae rather than their morphological species, and organism part uses the covering term skeletal element because Table S2 (bone or tooth per specimen) was unobtainable. Developmental stage, sex and disease are left at not available. The omissions are documented in BLOCKED.md and the evidence limitations: the 14 archaeological runs and the modern reference arm (Modern_bovidae_referentiel_XML.tar.gz, members like Louise_referentiel_XML/E_NUB_2955_5uL_methodMS2_BE5_01_2660.mzXML). Mapping the reference arm's run codes to species and specimens needs supplementary Table S1, which was not obtained."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf 2.0.0 from bigbio main, installed fresh with the [ontology] extra, ran validate-sdrf --use_ols_cache_only: exit 0, with warnings only (biological replicate missing; study sample/blank not in the PRIDE cache; Ammodorcas clarkei not in the NCBITaxon cache; one DDA parent check unverifiable offline). sdrf-tools structure: OK (exit 0). sdrf-tools check: 2 flags, both explained (Ammodorcas clarkei is a valid NCBI taxid 3370981; UNIMOD:28 is a false positive). sdrf-tools score: 92/100. Upstream .github/scripts/sdrf_review.py: [OK], with the advisory '86 peak_list_data_file'. The provenance check passes for 5 entries. The evidence manifest passes schema-check, and its artifact_sha256 matches."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "file_mapping",
+      "location": "row 87 (Blanc_Bicar) comment[data file]",
+      "message": "The blank's data file is the bare folder name 'Blanc_Bicar_GE1_01_7887.d', but the 86 specimen rows give the member path from the archive root ('Archaeological samples/...'). One rule cannot resolve every row.",
+      "evidence": "The zip central directory member is 'Archaeological samples/Blanc_Bicar_GE1_01_7887.d/'.",
+      "correction": "Use 'Archaeological samples/Blanc_Bicar_GE1_01_7887.d' so that every row resolves against the archive root.",
+      "error_class": "spec-format"
+    },
+    {
+      "severity": "minor",
+      "category": "file_mapping",
+      "location": "comment[file uri] rows 1-87",
+      "message": "The file URI is the whole multi-run archive, so its trailing segment is not the comment[data file] value. The README's multi-file section says that segment MUST equal the data file.",
+      "evidence": "spec README.adoc, multi-file formats table. datasets/ precedents point the URI at a multi-run archive in the same way (PXD034128, PXD040205, PXD038192).",
+      "correction": "Acceptable as is. Optionally, explain in the evidence manifest that the URI is the containing archive.",
+      "error_class": "spec-format"
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "PXD045452.evidence.json claim comment[data file]",
+      "message": "The claim says '77 of the .mgf share the basename ProteinAnalysisResults_0.50-13.00.mgf'. 77 is the count across the whole zip; in the SDRF it is 68 rows. Consumers that key outputs by basename (e.g. quantms) would collide on those 68 rows.",
+      "evidence": "Reviewer count over comment[data file]: 68 rows. The 9 unannotated folders (CHA_140-143, GK, KT, KUM x3) hold the other 9.",
+      "correction": "State 68 annotated rows (77 in the archive) and add a limitation about the basename collision.",
+      "error_class": "other"
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "PXD045452.BLOCKED.md 'Not deposited as raw anywhere'; evidence limitations",
+      "message": "The documents give 'mzXML peak lists' as the reason the modern reference arm is not annotated. The SDRF itself annotates peak lists, so that reason no longer holds. The real blocker is that no obtained source maps reference run codes such as E_NUB_2955 to a species or MNHN specimen (this is in Table S1), and that listing the 11.5 GB tar.gz requires streaming it.",
+      "evidence": "The first 30 MB of Modern_bovidae_referentiel_XML.tar.gz lists Louise_referentiel_XML/E_NUB_2955_5uL_methodMS2_BE5_01_2660.mzXML. The paper says the specimens are in electronic supplementary material Table S1.",
+      "correction": "Restate the blocker as no-sample-map (Table S1) in BLOCKED.md, with unblock 'Table S1 or the authors' run-code key'.",
+      "error_class": "omission"
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "row 58 (GrJi_168) characteristics[organism]",
+      "message": "Ammodorcas clarkei is not yet in the OLS NCBITaxon build, so the validators warn about it.",
+      "evidence": "NCBI esummary shows taxid 3370981 as an active species. OLS4 returns no hit.",
+      "correction": "None required. Keep the taxid in the evidence manifest (already noted).",
+      "error_class": "other"
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "rows 1-9 (KER) and 31-39 (WAK)",
+      "message": "The 12uL_methodMS2 acquisition series, which uses a different MS method, coincides exactly with the KER and WAK sites. It is documented only in limitations.",
+      "evidence": "Run names, and the acquisition method files of E_KER_105 versus E_LG_61, per the evidence manifest limitations.",
+      "correction": "Optional: add a comment column (e.g. injection volume or MS method) so that the confound is machine-readable.",
+      "error_class": "design-structure"
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "file",
+      "message": "The recommended column characteristics[biological replicate] is absent.",
+      "evidence": "parse_sdrf warning. Specimens may come from the same individual, so the omission is justified in limitations.",
+      "correction": "None required.",
+      "error_class": "design-structure"
+    }
+  ]
+}
