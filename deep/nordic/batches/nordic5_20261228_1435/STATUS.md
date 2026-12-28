@@ -15,4 +15,6 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2205`. Next f
 | PXD044934 | ANNOTATING | 0 | 0 | Denmark; PRIDE countries=['Denmark']; InstaNovo de novo peptide identification |
 | PXD046954 | ANNOTATING | 0 | 0 | Sweden; PRIDE countries=['Sweden']; MdpS MUC5B-degrading protease |
 | PXD052553 | BLOCKED | 0 | 0 | Sweden; TMT-10plex F11/F12 channel map recovered from PD export, but no source links those plexes to Exp3_1/Exp3_2 RAW sets; no SDRF built |
-| PXD053083 | ANNOTATING | 0 | 0 | Denmark; PRIDE countries=['Denmark']; AMBRA1 / p21 DNA replication stress |
+| PXD053083-dda-interactome | REVIEW_PENDING | 0 | 16 | Denmark; Dec 2022 DDA interactome RAWs; digest d9f1f27a…; independent review in progress |
+| PXD053083-dda-ph | REVIEW_PENDING | 0 | 16 | Denmark; Dec 2022 DDA ph RAWs; digest 9b9bc76c…; independent review in progress |
+| PXD053083-dia-ip | REVIEW_PENDING | 0 | 16 | Denmark; June 2023 DIA IP RAWs; digest c80cd2b1…; independent review in progress |

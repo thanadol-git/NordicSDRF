@@ -1,0 +1,211 @@
+=== parse_sdrf validate-sdrf round 1 ===
+command: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD053083-dda-ph.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit_code: 0
+
+=== sdrf-tools structure ===
+command: python -m tools structure /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD053083-dda-ph.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit_code: 0
+
+=== parse_sdrf convert-openms ===
+command: cd /tmp/tmp.4NtnznY7XS && /tmp/sdrf-pipelines-2/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD053083-dda-ph.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD053083-dda-ph.sdrf.tsv
+Factor columns: ['factor value[ambra1 genotype]', 'factor value[bait protein]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[passage number]', 'characteristics[biorepository]', 'characteristics[cell line authentication]', 'characteristics[culture medium]', 'characteristics[sample storage temperature]', 'characteristics[sample group]']
+Traceback (most recent call last):
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 92, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 138, in openms_convert
+    self._process_tolerances(row, f2c, raw)
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 197, in _process_tolerances
+    raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+ValueError: Cannot read precursor mass tolerance: not available
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/sdrf-pipelines-2/bin/parse_sdrf", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 885, in main
+    cli()
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1653, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1560, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit_code: 1
+
+=== sdrf-tools rules ===
+command: python -m tools rules /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD053083-dda-ph.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/sdrf-skills-main-wt/tools/__main__.py", line 48, in <module>
+    main()
+  File "/tmp/sdrf-skills-main-wt/tools/cli.py", line 1387, in main
+    sys.exit(commands[args.command](args))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-skills-main-wt/tools/cli.py", line 138, in cmd_rules
+    return rules_main(args.sdrf_file, record=args.record, files=args.files, offline=args.offline, as_json=args.json)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-skills-main-wt/tools/sample_rules.py", line 56, in main
+    findings = run_rules(sdrf, record=record, files=files, taxonomy=default_taxonomy(offline_only=offline), offline=offline)
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-skills-main-wt/tools/organism_part.py", line 138, in default_taxonomy
+    from tools.ols_client import OLSClient  # noqa: PLC0415 - requests only when used
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-skills-main-wt/tools/ols_client.py", line 16, in <module>
+    import requests
+ModuleNotFoundError: No module named 'requests'
+exit_code: 1
+
+=== sdrf-tools check ===
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/sdrf-skills-main-wt/tools/__main__.py", line 48, in <module>
+    main()
+  File "/tmp/sdrf-skills-main-wt/tools/cli.py", line 1387, in main
+    sys.exit(commands[args.command](args))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-skills-main-wt/tools/cli.py", line 43, in cmd_check
+    from tools.hallucination import detect_hallucinations
+  File "/tmp/sdrf-skills-main-wt/tools/hallucination.py", line 14, in <module>
+    import requests
+ModuleNotFoundError: No module named 'requests'
+exit_code: 1
+
+=== sdrf-tools rules (retry with requests-capable interpreter) ===
+command: PYTHONPATH=/tmp/sdrf-skills-main-wt /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools rules /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD053083-dda-ph.sdrf.tsv --record evidence/pride.json --files evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit_code: 0
+
+=== sdrf-tools check (retry) ===
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD053083-dda-ph.sdrf.tsv
+  Terms checked:     12
+  Verified:          12
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit_code: 0
+
+=== note ===
+parse_sdrf ontology extras were not installed; structural validation ran.
+convert-openms failed because precursor mass tolerance is not available; kept as honest sentinel.
+
+=== ROUND 2 after ancestry correction to African American (Cellosaurus Population) ===
+=== parse_sdrf validate-sdrf round 2 ===
+command: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD053083-dda-ph.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit_code: 0
+=== sdrf-tools structure ===
+command: PYTHONPATH=/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools structure annotations/PXD053083-dda-ph.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit_code: 0
+=== parse_sdrf convert-openms ===
+command: cd /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD053083/openms-PXD053083-dda-ph-d2HQ && /tmp/sdrf-pipelines-2/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD053083-dda-ph.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/annotations/PXD053083-dda-ph.sdrf.tsv
+Factor columns: ['factor value[ambra1 genotype]', 'factor value[bait protein]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[cell line]', 'characteristics[cellosaurus accession]', 'characteristics[cellosaurus name]', 'characteristics[sampling site]', 'characteristics[passage number]', 'characteristics[biorepository]', 'characteristics[cell line authentication]', 'characteristics[culture medium]', 'characteristics[sample storage temperature]', 'characteristics[sample group]']
+Traceback (most recent call last):
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 92, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 138, in openms_convert
+    self._process_tolerances(row, f2c, raw)
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 197, in _process_tolerances
+    raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+ValueError: Cannot read precursor mass tolerance: not available
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/sdrf-pipelines-2/bin/parse_sdrf", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 885, in main
+    cli()
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1653, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1560, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit_code: 1
+=== sdrf-tools rules (PXD053083 record and file list) ===
+command: PYTHONPATH=/tmp/sdrf-skills-main-wt /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools rules annotations/PXD053083-dda-ph.sdrf.tsv --record scratchpad/PXD053083/evidence/pride.json --files scratchpad/PXD053083/evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit_code: 0
+=== sdrf-tools check ===
+command: PYTHONPATH=/tmp/sdrf-skills-main-wt /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools check annotations/PXD053083-dda-ph.sdrf.tsv
+Hallucination Report: annotations/PXD053083-dda-ph.sdrf.tsv
+  Terms checked:     13
+  Verified:          13
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit_code: 0
+=== sdrf-tools reconcile ===
+command: PYTHONPATH=/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools reconcile annotations/PXD053083-dda-ph.sdrf.tsv --record scratchpad/PXD053083/evidence/pride.json --accession PXD053083
+PXD053083: 1 value(s) disagree with the deposit record:
+
+  MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Lys-C, Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit_code: 0
+
+=== sdrf-tools schema-check evidence-manifest ===
+annotations/PXD053083-dda-ph.evidence.json: valid evidence-manifest
+conflicts: 4 (0 unresolved); uncertainties: 2
+observations: 1 claim(s), 3 entries; 0 claim(s) with differing values and no conflict
+unavailable: 5 source(s); 1 transient, 3 permanent, 1 unknown
+exit_code: 0
+=== sdrf-tools manifest-coverage ===
+Manifest covers every column with a value (30 column(s)).
+exit_code: 0
