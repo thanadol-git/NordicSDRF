@@ -2,7 +2,7 @@
 
 Accessions: `batches/nordic5_20261228_1435/accessions.txt`  
 Branch: `nordic5_20261227_continue` (worktree `.claude/worktrees/nordic5_20261227_2005`)  
-Previous batch: `nordic5_20261227_2205` still has PXD027331 repair in progress.
+Previous batch: `nordic5_20261227_2205` has PXD027331 repaired and under independent re-review.
 
 ## Status
 
@@ -10,8 +10,9 @@ Source: refreshed Nordic unpublished queue after `nordic5_20261227_2205`. Next f
 
 | PXD / SDRF | Gate | Rounds | Rows | Notes |
 |-----|------|--------|------|-------|
-| PXD039681 | ANNOTATING | 0 | 0 | Sweden; PRIDE countries=['Sweden']; title Peptide and MUC5B hydrolysis by MdpL |
+| PXD039681-peptides | REVIEW_PENDING | 0 | 6 | Sweden; Bruker Impact II peptide maps; digest 1398923a…; independent review in progress |
+| PXD039681-muc5b | REVIEW_PENDING | 0 | 2 | Sweden; Q Exactive HF-X MUC5B RAWs; digest 7376d73b…; independent review in progress |
 | PXD044934 | ANNOTATING | 0 | 0 | Denmark; PRIDE countries=['Denmark']; InstaNovo de novo peptide identification |
 | PXD046954 | ANNOTATING | 0 | 0 | Sweden; PRIDE countries=['Sweden']; MdpS MUC5B-degrading protease |
-| PXD052553 | ANNOTATING | 0 | 0 | Sweden; PRIDE countries=['Sweden']; bacterial EVs and airway cells |
+| PXD052553 | BLOCKED | 0 | 0 | Sweden; TMT-10plex F11/F12 channel map recovered from PD export, but no source links those plexes to Exp3_1/Exp3_2 RAW sets; no SDRF built |
 | PXD053083 | ANNOTATING | 0 | 0 | Denmark; PRIDE countries=['Denmark']; AMBRA1 / p21 DNA replication stress |

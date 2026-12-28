@@ -66,38 +66,100 @@ EXIT:0
 $ python -m tools manifest-scope annotations/PXD027331.sdrf.tsv annotations/PXD027331.evidence.json
 Binding: ok, artifact_sha256 matches the SDRF.
 Cells: conflict 0, mismatch 0, claimed 576, inferred 0, context_only 0, text_only 448, unclaimed 0; sentinel 128.
-Per column:
-  characteristics[organism]: claimed 32
-  characteristics[organism part]: claimed 32
-  characteristics[cell type]: claimed 32
-  characteristics[biological replicate]: text_only 32
-  characteristics[pooled sample]: claimed 32
-  characteristics[disease]: claimed 32
-  characteristics[material type]: claimed 32
-  characteristics[ancestry category]: sentinel 32
-  characteristics[age]: claimed 32
-  characteristics[sex]: sentinel 32
-  characteristics[developmental stage]: claimed 32
-  characteristics[individual]: text_only 32
-  characteristics[phenotype]: text_only 32
-  comment[technical replicate]: text_only 32
-  comment[proteomics data acquisition method]: claimed 32
-  comment[instrument]: claimed 32
-  comment[cleavage agent details]: text_only 64
-  comment[fraction identifier]: text_only 32
-  comment[dissociation method]: claimed 32
-  comment[fractionation method]: claimed 32
-  comment[collision energy]: claimed 32
-  comment[precursor mass tolerance]: sentinel 32
-  comment[fragment mass tolerance]: sentinel 32
-  comment[reduction reagent]: claimed 32
-  comment[alkylation reagent]: claimed 32
-  comment[modification parameters]: text_only 160
-  comment[ms2 mass analyzer]: claimed 32
-  comment[acquisition date]: text_only 32
+EXIT:0
+
+=== round 2 (repair after independent FAIL): build ===
+$ PYTHONPATH=/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools build --samples scratchpad/PXD027331/samples.tsv --technical scratchpad/PXD027331/technical.tsv --runs scratchpad/PXD027331/runs.tsv --files scratchpad/PXD027331/evidence/files.json -t ms-proteomics@2.0.0 -t human@1.1.0 -o annotations/PXD027331.sdrf.tsv
+wrote annotations/PXD027331.sdrf.tsv: 32 rows x 45 columns
+EXIT:0
+
+=== round 2: reconcile ===
+$ PYTHONPATH=/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools reconcile annotations/PXD027331.sdrf.tsv --record scratchpad/PXD027331/evidence/pride.json --accession PXD027331
+=== reconcile ===
+PXD027331: every annotated value agrees with the deposit record.
+EXIT:0
+
+=== round 2: structure ===
+$ PYTHONPATH=/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools structure annotations/PXD027331.sdrf.tsv
+=== structure ===
+Structure OK: acquisition, template declaration and column order are consistent.
+EXIT:0
+
+=== round 2: parse_sdrf validate-sdrf ===
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD027331.sdrf.tsv -t ms-proteomics -t human
+=== parse_sdrf validate-sdrf ===
+Everything seems to be fine. Well done.
+EXIT:0
+
+=== round 2: convert-openms ===
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf convert-openms -s annotations/PXD027331.sdrf.tsv -t2
+=== convert-openms ===
+ValueError: Cannot read precursor mass tolerance: not available
+EXIT:1
+
+=== round 2: rules ===
+$ PYTHONPATH=/tmp/sdrf-skills-main-wt /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools rules annotations/PXD027331.sdrf.tsv --record scratchpad/PXD027331/evidence/pride.json --files scratchpad/PXD027331/evidence/files.json
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+EXIT:0
+Note: pipelines python lacks the requests module required by tools.rules; rules were run with the sdrf-skills venv interpreter.
+
+=== round 2: check ===
+$ PYTHONPATH=/tmp/sdrf-skills-main-wt /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools check annotations/PXD027331.sdrf.tsv
+Hallucination Report: annotations/PXD027331.sdrf.tsv
+  Terms checked:     18
+  Verified:          18
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+EXIT:0
+
+=== round 2: schema-check ===
+$ PYTHONPATH=/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools schema-check --schema evidence-manifest annotations/PXD027331.evidence.json
+annotations/PXD027331.evidence.json: valid evidence-manifest
+conflicts: 2 (0 unresolved); uncertainties: 2
+observations: 1 claim(s), 3 entries; 0 claim(s) with differing values and no conflict
+unavailable: 9 source(s); 2 transient, 3 permanent, 4 unknown
+EXIT:0
+
+=== round 2: manifest-coverage ===
+$ PYTHONPATH=/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools manifest-coverage annotations/PXD027331.sdrf.tsv annotations/PXD027331.evidence.json
+Manifest covers every column with a value (29 column(s)).
+EXIT:0
+
+=== round 2: manifest-scope ===
+$ PYTHONPATH=/tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools manifest-scope annotations/PXD027331.sdrf.tsv annotations/PXD027331.evidence.json
+Binding: ok, artifact_sha256 matches the SDRF.
+Cells: conflict 0, mismatch 0, claimed 576, inferred 0, context_only 0, text_only 448, unclaimed 0; sentinel 128.
   comment[chromatography duration]: claimed 32
-  comment[ms1 scan range]: claimed 32
-  factor value[phenotype]: text_only 32
-Identity columns, checked by `sdrf-tools audit-existing --runs`: comment[data file], comment[label]
+  comment[alkylation reagent]: claimed 32
 No problem found. Whether the cited sources support each value is the reviewer's question.
+EXIT:0
+
+=== round 2: qc ===
+$ PYTHONPATH=/tmp/sdrf-skills-main-wt:/tmp/sdrf-pipelines-2/lib/python3.12/site-packages:/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages /tmp/sdrf-pipelines-2/bin/python -m tools qc annotations/PXD027331.sdrf.tsv --manifest annotations/PXD027331.evidence.json --json -o scratchpad/PXD027331/qc.revise1.json
+artifact_sha256 79008b2a57b8c81bf01c187bd6b297fed1fa7b89ecd3c8ea75ec92e49e3b56f2
+validation true
+EXIT:0
+
+=== round 2: provenance append ===
+$ PYTHONPATH=... /tmp/sdrf-pipelines-2/bin/python -m tools provenance append annotations/PXD027331.sdrf.tsv --step revise --actor-kind agent --actor-name sdrf-annotate --role producer --model Auto --diff-from scratchpad/PXD027331/before-repair1.sdrf.tsv --addresses 1:0=fixed 1:1=fixed --reason 'comment[chromatography duration]=finding:1:0+claim:chrom' --qc scratchpad/PXD027331/qc.revise1.json --record annotations/PXD027331.provenance.json --evidence annotations/PXD027331.evidence.json --dataset PXD027331
+annotations/PXD027331.provenance.json: entries[2] revise by sdrf-annotate (producer), sha256 79008b2a57b8
+EXIT:0
+
+=== round 2: provenance check ===
+$ PYTHONPATH=... /tmp/sdrf-skills-main-wt /tmp/sdrf-pipelines-2/bin/python -m tools provenance check annotations/PXD027331.sdrf.tsv --require-review --require-reasons --evidence annotations/PXD027331.evidence.json --record annotations/PXD027331.provenance.json
+annotations/PXD027331.provenance.json: 3 entries for annotations/PXD027331.sdrf.tsv: 1 problem(s):
+  - no independent PASS review by a reviewer covers the final content (only stamp entries and manual-edit entries by a person may follow it)
+EXIT:1
+Note: expected while status is REVIEW_PENDING_EXTERNAL.
+
+$ ... provenance check annotations/PXD027331.sdrf.tsv --require-reasons --diff-from scratchpad/PXD027331/before-repair1.sdrf.tsv
+annotations/PXD027331.provenance.json: 3 entries for annotations/PXD027331.sdrf.tsv: OK
+  note: changed values match the diff for entries 2
 EXIT:0

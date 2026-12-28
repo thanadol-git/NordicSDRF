@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "dataset": "PXD052553",
+  "sources": [
+    {
+      "id": "pride",
+      "kind": "repository",
+      "location": "scratchpad/PXD052553/evidence/pride.json"
+    },
+    {
+      "id": "files",
+      "kind": "repository",
+      "location": "scratchpad/PXD052553/evidence/files.json"
+    },
+    {
+      "id": "files_live",
+      "kind": "repository",
+      "location": "scratchpad/PXD052553/files_live.json"
+    },
+    {
+      "id": "pxml",
+      "kind": "repository",
+      "location": "scratchpad/PXD052553/evidence/px.xml"
+    },
+    {
+      "id": "paper",
+      "kind": "publication",
+      "location": "scratchpad/PXD052553/evidence/manuscript.txt"
+    },
+    {
+      "id": "paper_pdf",
+      "kind": "publication",
+      "location": "scratchpad/PXD052553/evidence/supp/paper.txt"
+    },
+    {
+      "id": "supp",
+      "kind": "supplementary",
+      "location": "scratchpad/PXD052553/evidence/supp/s001.txt"
+    },
+    {
+      "id": "github",
+      "kind": "code-repository",
+      "location": "scratchpad/PXD052553/github/EV_paper_Code_Razimetal_Martens_Wisgrill.R"
+    },
+    {
+      "id": "pd_xlsx",
+      "kind": "search-output",
+      "location": "scratchpad/PXD052553/evidence/20200306_HF2_Wisgrill_Exp3_Probiotics_Fractions.xlsx",
+      "sha256": "b12085a87864acfb5b40cd2dbb2275b42cc57a20230376987d913279396b086c"
+    },
+    {
+      "id": "raw_headers",
+      "kind": "raw-file",
+      "location": "scratchpad/PXD052553/rawheaders/"
+    },
+    {
+      "id": "pxd042209",
+      "kind": "repository",
+      "location": "scratchpad/PXD052553/pxd042209.json"
+    }
+  ],
+  "claims": [],
+  "blockers": [
+    {
+      "reason": "no-sample-map",
+      "detail": "The deposited Proteome Discoverer Proteins export and the GitHub analysis code assign TMT10 channels to samples inside two plexes named F11 and F12, but no source links F11 or F12 to the deposited RAW sets Exp3_1 (20200302_*_Exp3_1_F1-F12.raw) and Exp3_2 (20200303_*_Exp3_2_F1-F12.raw). Assigning either plex by file-name or acquisition order would invent the run-to-sample map.",
+      "unblock": "A submitter table, PD spectrum-file list, or RAW/sequence record that states whether F11 is Exp3_1 or Exp3_2 (and the same for F12).",
+      "unblock_by": "submitter",
+      "source_ids": ["pride", "files", "files_live", "paper", "paper_pdf", "supp", "github", "pd_xlsx", "raw_headers", "pxml"],
+      "files": [
+        "20200302_HF2_01_Wisgrill_Exp3_1_F1.raw",
+        "20200302_HF2_02_Wisgrill_Exp3_1_F2.raw",
+        "20200302_HF2_03_Wisgrill_Exp3_1_F3.raw",
+        "20200302_HF2_04_Wisgrill_Exp3_1_F4.raw",
+        "20200302_HF2_05_Wisgrill_Exp3_1_F5.raw",
+        "20200302_HF2_06_Wisgrill_Exp3_1_F6.raw",
+        "20200302_HF2_07_Wisgrill_Exp3_1_F7.raw",
+        "20200302_HF2_08_Wisgrill_Exp3_1_F8.raw",
+        "20200302_HF2_09_Wisgrill_Exp3_1_F9.raw",
+        "20200302_HF2_10_Wisgrill_Exp3_1_F10.raw",
+        "20200302_HF2_11_Wisgrill_Exp3_1_F11.raw",
+        "20200302_HF2_12_Wisgrill_Exp3_1_F12.raw",
+        "20200303_HF2_13_Wisgrill_Exp3_2_F1.raw",
+        "20200303_HF2_14_Wisgrill_Exp3_2_F2.raw",
+        "20200303_HF2_15_Wisgrill_Exp3_2_F3.raw",
+        "20200303_HF2_16_Wisgrill_Exp3_2_F4.raw",
+        "20200303_HF2_17_Wisgrill_Exp3_2_F5.raw",
+        "20200303_HF2_18_Wisgrill_Exp3_2_F6.raw",
+        "20200303_HF2_19_Wisgrill_Exp3_2_F7.raw",
+        "20200303_HF2_20_Wisgrill_Exp3_2_F8.raw",
+        "20200303_HF2_21_Wisgrill_Exp3_2_F9.raw",
+        "20200303_HF2_22_Wisgrill_Exp3_2_F10.raw",
+        "20200303_HF2_23_Wisgrill_Exp3_2_F11.raw",
+        "20200303_HF2_24_Wisgrill_Exp3_2_F12.raw"
+      ]
+    }
+  ],
+  "limitations": [
+    "No SDRF was built: F11/F12 plex identity versus Exp3_1/Exp3_2 RAW files is undocumented after exhausting PRIDE, the paper, the supplement, GitHub, the deposited PD export, ProteomeXchange XML, and RAW headers.",
+    "channel-evidence gathered paper, record and the Word supplement only. The deposited Proteins xlsx is not a .txt/.tsv/.csv/.xml design file, so the tool did not ingest it. Paper/record/supplement quote-check returned an empty channel map. Channel-to-sample labels were then read from the xlsx and GitHub as required by the channel-map ladder.",
+    "GitHub reads matrix_prot_ec.csv, which is not in the repository (HTTP 404). F11/F12 column indices were interpreted against the R metadata group order and matched the PD group counts; that cross-check still does not name RAW files. Donor numbers were taken from the PD labels.",
+    "The paper Methods say NEC cultures were stimulated with EcO83-EVs or PBS, while GitHub and the PD export include MOCK, EV and PFA-fixed EcO83 (EC). Design sources outrank the paper for the sample map, but that conflict was not written into an SDRF because the run map is blocked.",
+    "The Razim paper defers TMT sample preparation to Wisgrill et al., Allergy 2024. The Wiley landing page returned HTTP 403 Cloudflare, Europe PMC has no PMCID for that paper, and the Helsinki portal returned 403. Search tolerances and modification roles for this deposit are therefore not taken from that paper. PXD042209 was read only as the cited method record.",
+    "This deposit has no mqpar.xml, Mascot .dat, or PD .pdResult; the only search output is a Proteins xlsx exported from 20200306_HF2_Wisgrill_Exp3_Probiotics_Fractions.pdResult. The xlsx has one sheet and no .raw or Exp3 strings.",
+    "RAW ASCII hits for F11/F12 are Xcalibur lookup names RF11/GF11/BF11, not plex IDs. UTF-16 F12 hits on fraction F12 files are the file name. First 8 MB of representative Exp3_1 and Exp3_2 files contain no F11:/F12: plex labels.",
+    "Exp3_2 RAW headers still point at a folder named Wisgrill_Exp3_1_Fractions; that leftover path is not a plex map.",
+    "GitHub plot titles still say F8/F9 while the code variables are F11/F12; leftover labels were not used as a map.",
+    "prideQC is not installed; unattended mode does not install it. Acquisition checks used bounded RAW header reads only.",
+    "Europe PMC supplementaryFiles timed out / returned a truncated zip; the supplement was read from PMC OA S3 and BioStudies instead.",
+    "Bacterial EV proteomics of this study are deposited as PXD052178, not in PXD052553. PXD052553 RAW files are human nasal epithelial cell TMT runs only.",
+    "sdrf-tools fetch, OLS, channel-evidence and local quote-check under the pipelines interpreter failed because requests is missing; those commands used /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python. contract used the pipelines interpreter.",
+    "parse_sdrf is not on PATH; validation of an SDRF was not applicable because no SDRF was written. The specified binary is /tmp/sdrf-pipelines-2/bin/parse_sdrf.",
+    "channel-evidence --answer re-fetch failed with Europe PMC HTTP 500 then 503. The earlier successful gather under scratchpad/PXD052553/channel_evidence/ was quote-checked locally."
+  ],
+  "unavailable": [
+    {
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11491762/supplementaryFiles",
+      "reason": "timeout",
+      "tried_at": "2026-12-28T13:45:00Z",
+      "attempts": 2,
+      "columns": [],
+      "fallback": "supp",
+      "note": "First attempt timed out with 0 bytes; retry returned a truncated zip. Supplement was obtained from PMC OA S3."
+    },
+    {
+      "location": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11491762",
+      "reason": "server-error",
+      "http_status": 500,
+      "tried_at": "2026-12-28T13:58:31Z",
+      "attempts": 3,
+      "columns": [],
+      "fallback": "paper",
+      "note": "channel-evidence --answer re-gather failed HTTP 500, then HTTP 503 on retry. Sources from the earlier successful gather were reused."
+    },
+    {
+      "location": "https://doi.org/10.1111/all.16196",
+      "reason": "captcha",
+      "http_status": 403,
+      "tried_at": "2026-12-28T13:49:15Z",
+      "attempts": 2,
+      "columns": [
+        "comment[precursor mass tolerance]",
+        "comment[fragment mass tolerance]",
+        "comment[modification parameters]"
+      ],
+      "fallback": "pxd042209",
+      "note": "Wiley Cloudflare challenge. Not bypassed. Unpaywall lists the DOI as OA with no PDF URL."
+    },
+    {
+      "location": "https://researchportal.helsinki.fi/en/publications/network-analysis-reveals-age-and-virus-specific-circuits-in-nasal/",
+      "reason": "captcha",
+      "http_status": 403,
+      "tried_at": "2026-12-28T13:50:00Z",
+      "attempts": 1,
+      "fallback": "pxd042209",
+      "note": "University of Helsinki publication page refused the fetch."
+    },
+    {
+      "location": "https://raw.githubusercontent.com/wisgrilllab/Razim-et-al-TMT-proteomics/d4475e9fe670aae9cca7848416880719ed66d0c9/matrix_prot_ec.csv",
+      "reason": "not-found",
+      "http_status": 404,
+      "tried_at": "2026-12-28T13:53:00Z",
+      "attempts": 1,
+      "columns": ["comment[data file]"],
+      "fallback": "pd_xlsx",
+      "note": "GitHub R code imports this matrix; the file is not in the repository."
+    }
+  ]
+}
