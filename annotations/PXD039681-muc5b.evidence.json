@@ -47,6 +47,11 @@
       "id": "ols",
       "kind": "ontology",
       "location": "OLS via sdrf-tools ols/verify"
+    },
+    {
+      "id": "supplement",
+      "kind": "supplementary",
+      "location": "scratchpad/PXD039681/evidence/supplement/Data_Sheet_1.PDF"
     }
   ],
   "unavailable": [
@@ -198,13 +203,14 @@
     {
       "id": "cleavage-muc",
       "location": "comment[cleavage agent details] rows 1-2",
-      "value": "NT=Lys-C;AC=MS:1001309",
+      "value": "control Lys-C; treated unspecific cleavage then Lys-C",
       "source_ids": [
         "paper",
         "pride",
-        "xlsx_lysc"
+        "xlsx_lysc",
+        "ols"
       ],
-      "evidence": "Paper and PRIDE sample protocol: after MdpL (or control) the sample was incubated with Lys-C. One search table is named LysC_semi."
+      "evidence": "Paper Methods: control/treated MUC5B is Lys-C digested for LC-MS/MS. Treated sample is first incubated with MdpL, then Lys-C. MdpL has no PSI-MS accession; paper reports no specific amino acid preference, encoded as unspecific cleavage. Control has no second cleavage agent."
     },
     {
       "id": "label-muc",
@@ -247,13 +253,11 @@
     {
       "id": "mod-muc",
       "location": "comment[modification parameters] rows 1-2",
-      "value": "NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable",
+      "value": "not available",
       "source_ids": [
-        "xlsx_lysc",
-        "xlsx_uniprot",
-        "xlsx_unspec"
+        "paper"
       ],
-      "evidence": "Deposited MaxQuant peptide tables include Oxidation (M) site IDs, showing methionine oxidation was in the search space. No carbamidomethyl column is present."
+      "evidence": "No mqpar.xml, parameters.txt, summary.txt or .apar is deposited. MaxQuant Oxidation (M) site IDs show hits, not configured search roles. Paper Methods name MaxQuant 1.6 without listing modifications."
     },
     {
       "id": "sdrf-ver-m",
@@ -377,6 +381,15 @@
         "files"
       ],
       "evidence": "Stem of MUC5B_and_MdpL.raw."
+    },
+    {
+      "id": "techrep-muc",
+      "location": "comment[technical replicate] rows 1-2",
+      "value": "1",
+      "source_ids": [
+        "files"
+      ],
+      "evidence": "One deposited RAW per MUC5B condition."
     }
   ],
   "limitations": [
@@ -384,6 +397,9 @@
     "No MaxQuant parameter file is deposited, so search tolerances are not available and convert-openms cannot run.",
     "MaxQuant tables list experiments 1_10ul through 5_10ul, but only two RAW files are deposited (PARTIAL submission). Those extra experiments are not annotated.",
     "The paper localization proteomics of L. fermentum is not in this deposit.",
-    "pipelines parse_sdrf lacks OLS extras; ontology labels were checked with sdrf-tools check."
+    "pipelines parse_sdrf lacks OLS extras; ontology labels were checked with sdrf-tools check.",
+    "MaxQuant Oxidation (M) hits are recorded in the peptide tables, but search modification roles remain not available without a parameter export.",
+    "MdpL has no PSI-MS cleavage term; the treated row encodes the documented MdpL cut as unspecific cleavage and keeps Lys-C in a second cleavage column.",
+    "PMC S3 Data_Sheet_1.PDF is the MdpL supplement; BioStudies still serves a different PDF. The supplement adds no MUC5B donor table or MaxQuant parameter file."
   ]
 }
