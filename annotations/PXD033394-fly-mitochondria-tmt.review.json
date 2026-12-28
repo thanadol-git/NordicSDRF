@@ -3,50 +3,66 @@
   "artifact": "annotations/PXD033394-fly-mitochondria-tmt.sdrf.tsv",
   "artifact_sha256": "c8c9b30bee4a174ca6548178f81c0c787b5440f15130a6ef54c19cc10298a9c1",
   "verdict": "PASS",
-  "summary": "Independent review of the fly mitochondrial TMT split found no blocker or important error. The 12 claimed RAW files, eight biological samples, TMT10 channels and acquisition settings match the deposit, meta.txt, paper and RAW headers. Only minor notes remain.",
+  "summary": "Fly larval mitochondria DmAngel KO vs wDah TMT10 plex (8 channels x 12 hpH fractions = 96 rows) is correctly encoded; channel map matches author meta.txt for all 96 rows; only minor findings.",
   "reviewer_context": {
     "independent": true,
-    "context": "fresh adversarial reviewer; producer transcript, producer report, provenance and sibling reviews were not used as evidence"
+    "context": "fresh nordic5-20261228-r1 reviewer subagent; no producer transcript, producer reports or earlier review verdicts read; evidence read only from scratchpad/PXD033394/ with PRIDE projectAccessions and PMC9525292/PMID 36180430 identity asserted"
   },
   "evidence_manifest": "annotations/PXD033394-fly-mitochondria-tmt.evidence.json",
   "checks": {
     "spec_compliance": {
       "status": "pass",
-      "evidence": "Active templates derived from the file: ms-proteomics v2.0.0 and invertebrates v1.1.0. 96 data rows, 35 columns, required ms-proteomics and invertebrates columns present, no empty cells. parse_sdrf 2.0.0 validate-sdrf -s ... -t ms-proteomics -t invertebrates exited 0 with two warnings only (recommended comment[technical replicate] absent; strain white Dahomey not in NCBITaxon). sdrf-tools structure exited 0."
+      "evidence": "Declares ms-proteomics v2.0.0 + invertebrates v1.1.0. Required columns present incl. invertebrates-required disease, developmental stage, strain or breed. No duplicate (source, assay, label), no trailing whitespace, structured values valid. characteristics[sample material] is a non-template free-text column accepted by the validator and used in 25 corpus SDRFs."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "sdrf-tools check: 14 terms verified, 0 hallucinated, 0 label mismatches, 0 wrong ontology, 0 UNIMOD swaps. OLS exact labels confirmed for Drosophila melanogaster (NCBITaxon:7227), larva (UBERON:0002548 / BTO:0000707), larval stage (UBERON:0000069 in EFO), normal (PATO:0000461), Q Exactive HF (MS:1002523), Data-dependent acquisition (PRIDE:0000627), Trypsin (MS:1001251), TMT126/127N/127C/128N/128C/129N/129C/130N, HCD synonym of MS:1000422, hpHRP (PRIDE:0000564), DTT (PRIDE:0000608), IAA (PRIDE:0000599), orbitrap (MS:1000484), Carbamidomethyl (UNIMOD:4), TMT6plex (UNIMOD:737; Unimod notes TMT10plex uses the same nominal mass)."
+      "evidence": "OLS4 exact: NCBITaxon:7227; BTO:0000707 / UBERON:0002548 larva; UBERON:0000069 larval stage (returned in EFO search; 'third instar larval stage' has no EFO term, so larval stage is the most specific EFO-valid value); PATO:0000461 normal; PRIDE:0000608 DTT; PRIDE:0000599 IAA; PRIDE:0000564 hpHRP; PRIDE:0000627 DDA; MS:1002523; MS:1001251; MS:1000422; MS:1000484; PRIDE TMT126/127N/127C/128N/128C/129N/129C/130N (0000516/0519/0518/0522/0521/0525/0524/0528); UNIMOD:4 Carbamidomethyl, UNIMOD:737 TMT6plex, not obsolete."
     },
     "source_evidence": {
       "status": "pass",
-      "evidence": "Identity: pride.json accession PXD033394, title Angel2 phosphatase activity...; files.json accession PXD033394 and every URL contains PXD033394; pride_files_all.json 27 files all projectAccessions [PXD033394]; manuscript/PMC9525292 and BioStudies S-EPMC9525292 title match. Europe PMC supplementaryFiles retry returned HTTP 200 zip. Counts by claimed field over 12 files / 96 rows: organism 12/12 supported; organism part larva 12/12; developmental stage larval stage 12/12 (paper third-instar/4-dael; coarser EFO term, see minor); strain white Dahomey 12/12; genotype/factor 12/12; sample material mitochondria 12/12; instrument 12/12 (RAW F1/F6/F12 Q Exactive HF - Orbitrap MS); DDA 12/12; HCD 12/12 (RAW MS2 Fragmentation_HCD 33); collision energy 33% NCE 12/12 (RAW nce: 33 on F1/F6/F12); MS1 scan range 375-1500 12/12 (RAW); orbitrap MS2 12/12; trypsin 12/12 (paper fly mito digest; Lys-C is SILAF/LF IP only); DTT/IAA 12/12; hpHRP 12 fractions 12/12; TMT10 labels 12/12; modifications Carbamidomethyl + TMT K/N-term 12/12 inferred from IAA and TMT-10plex, no deposited PD parameter file; precursor/fragment tolerance not available 12/12 documented gap (PD 2.5 default settings, no parameter export). DD_mass_tolerance_ppm 10 in the RAW method is acquisition lock-mass, not a search tolerance. Result_file.xlsx and MOESM4 hold DE tables without channel IDs. Reconcile MAJOR Lys-C is the mixed PRIDE protocol, not this split."
+      "evidence": "PMC9525292 Methods: third-instar larvae mitochondria (Fig.1f: 4-dael DmAngelKO larvae, n=4), lysed in urea/ProteaseMAX, reduced with DTT, alkylated with IAA, trypsin, TMT-10plex, XBridge C18 pH10 fractionation concatenated to 12 samples, Q Exactive HF, m/z 375-1500, HCD NCE 33%. All lines backcrossed into white Dahomey. RAW headers F1, F6, F12 read 'Q Exactive HF - Orbitrap MS'."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "SDRF comment[data file] is exactly the 12 deposited fly TMT RAW names 20200530_HF2_01..12_Paula_TMT_F1..F12.raw. Each file has 8 TMT rows. Sibling mouse heart TMT, SILAF IP and CG13850 LF IP RAW files are absent, as required for this split. Assay names are the RAW stems. RAW path strings in F1/F6/F12 headers match those filenames. No unmatched, duplicate or peak-list files."
+      "evidence": "12 data files 20200530_HF2_NN_Paula_TMT_F1..F12.raw all in PRIDE list (projectAccessions PXD033394); fraction identifier equals F suffix for each; assay = RAW stem; 8 rows per file. No overlap with SILAF-IP, CG13850 LF-IP or mouse TMT SDRFs."
     },
     "design_consistency": {
       "status": "pass",
-      "evidence": "8 source names, each 12 fractions, 96 unique (source, assay, label) rows. Biological replicates 1-4 per genotype; paper Fig. 1f n=4. meta.txt Mitochondrial enrichments: 126C KO1, 127N CTRL1, 127C KO2, 128N CTRL2, 128C KO3, 129N CTRL3, 129C KO4, 130N CTRL4. SDRF maps 126C to TMT126 (TMT10 has no TMT126C) and keeps the remaining N/C channels; mapping matched meta on every fraction after correcting meta.txt's F1 filename copy-paste. Unused TMT130C/TMT131 omitted. Factor genotype mirrors characteristics[genotype]. Fractions share source names."
+      "evidence": "All 96 (fraction, channel) rows match author meta.txt 'Mitochondrial enrichments' rows on genotype and replicate: 126(C) KO1, 127N CTRL1, 127C KO2, 128N CTRL2, 128C KO3, 129N CTRL3, 129C KO4, 130N CTRL4 -- sourced, not a block pattern. 8 source names (4 KO + 4 CTRL, matches n=4), each shared across its 12 fractions only (split fractions of one labelled preparation = same biological replicate), characteristics constant per source, genotype in characteristics + factor value; no techrep column so nothing varies within the multiplex."
     },
     "omission_safety": {
       "status": "pass",
-      "evidence": "Mitochondrial isolation is kept in characteristics[sample material] while organism part is larva. Sex is not available: larval sex is unreported; the male-only rule applies to adult flies. Search tolerances stay not available because no deposited search config gives numbers. Trypsin-only digest follows paper Methods for this split. No unsupported extra specificity found."
+      "evidence": "Values trace to paper/meta.txt/PRIDE/RAW; tolerances and sex left not available; unused 130C/131 channels omitted; documented mitochondrial specimen identity retained in sample material; meta.txt '126C' -> TMT126 and its copy-paste file names (all HF2_01) are disclosed in manifest limitations and resolved via the fraction column."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "Digest c8c9b30bee4a174ca6548178f81c0c787b5440f15130a6ef54c19cc10298a9c1 frozen and rechecked unchanged. parse_sdrf 2.0.0 exit 0. structure exit 0. check CLEAN exit 0. score 98/100 exit 0 (fallback requirement lists; missing recommended technical replicate). rules --record pride.json --files files.json: no finding, exit 0. schema-check evidence-manifest valid; conflicts 0; uncertainties 1. manifest-coverage: every valued column claimed. manifest-scope: no scoped claims. reconcile --record pride.json exit 0 with one MAJOR cleavage_agent_incomplete from the concatenated PRIDE protocol."
+      "evidence": "parse_sdrf validate-sdrf (declared templates and explicit -t, --skip-ontology because OLS deps absent) exit 0, only warning = recommended comment[technical replicate] missing; sdrf-tools structure OK; sdrf-tools check CLEAN; sdrf-tools score Spec/Cons/Std 100, Design 75 (techrep only). Ontology checked separately via OLS4. Template reference: sdrf-pipelines bundled ms-proteomics 2.0.0 (identical to sdrf-skills main spec); the SDRF_SKILLS_ROOT checkout (feature/audit-corpus) only ships ms-proteomics 1.1.0."
     }
   },
   "findings": [
     {
       "severity": "minor",
-      "category": "developmental_stage",
-      "error_class": "term-granularity",
-      "location": "characteristics[developmental stage] rows 1-96",
-      "message": "larval stage is correct but coarser than the paper's third-instar / 4-dael larvae.",
-      "evidence": "Methods: Isolation of mitochondria from larvae used third-instar larvae. Results/Fig. 1f: 4-dael DmAngelKO larvae. Reporting summary: third instar larvae. FBdv:00005339 third instar larval stage is available; invertebrates guidance prefers organism-specific stage ontologies."
+      "category": "spec",
+      "location": "file (column comment[technical replicate])",
+      "message": "Recommended comment[technical replicate] is absent.",
+      "evidence": "parse_sdrf warning; one injection per fraction.",
+      "correction": "Optionally add comment[technical replicate]=1 on all 96 rows, constant within the plex."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[disease] rows 1-96",
+      "message": "Disease is 'normal' on control rows and 'not applicable' on KO rows, co-varying with the factor.",
+      "evidence": "Convention choice; KO larvae are lethal/OXPHOS deficient.",
+      "correction": "Optionally use one consistent convention across genotypes."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[label] rows with TMT126",
+      "message": "Author meta.txt names the first channel '126C', which is not a TMT10 reporter; mapped to TMT126 by interpretation.",
+      "evidence": "meta.txt rows; disclosed in manifest limitations; only possible TMT10 reading.",
+      "correction": "None required; keep the limitation note."
     }
   ]
 }

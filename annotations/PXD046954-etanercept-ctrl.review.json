@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD046954-etanercept-ctrl.sdrf.tsv",
+  "artifact_sha256": "6579e394fa6d900ed7739c6f95aa02db8f7662f324374f68e55424a4ee3d581c",
+  "verdict": "PASS",
+  "summary": "Round 2 independent review. The round-1 important finding is resolved: comment[data file] now names the PRIDE-deposited RAW archive Etanercept_Ctrl.zip, and that is the only change from the pre-repair copy. A re-check from scratch found every value supported by the paper, the control search report or the raw-method headers. Validation passes. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent reviewer (nordic5-20261228-r2); no producer transcript read; round-1 findings read as permitted; only PXD046954-scoped scratchpad files used; accession identity checked on pride_files_all.json (projectAccessions PXD046954 on all 14 files), files.json (accession PXD046954), pride.json (PXD046954 title matches the MdpS paper) and the manuscript (PMC10830703 cites PXD046954)"
+  },
+  "evidence_manifest": "annotations/PXD046954-etanercept-ctrl.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "1 row x 29 columns. Declares ms-proteomics v2.0.0 + human v1.1.0, both in the current spec (/tmp/sdrf-skills-main-wt). In ms-proteomics 2.0.0, every required column (acquisition method, instrument, cleavage agent, label, fraction identifier) is present; technical replicate and modification parameters are recommended. Collision energy uses the eV pattern; ms1 scan range uses the {n}m/z-{n}m/z form; acquisition date is ISO. Top-down template was considered and rejected: the control was searched as peptides (non-specific DigestMatch, 6 peptide CID matches), and 'Intact' means non-deglycosylated, not intact-protein MS."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check CLEAN 4/4: PRIDE:0000627 Data-dependent acquisition, MS:1002666 impact II, MS:1000133 collision-induced dissociation, and Homo sapiens. No label mismatch or obsolete term. 'synthetic' and 'label free sample' are accepted values."},
+    "source_evidence": {"status": "pass", "evidence": "Paper (LC-MS/MS analysis of Etanercept hydrolysis) states Bruker Impact II, precursor range 150-3000 m/z, 23-65 eV, peptide tolerance 10 ppm and MS/MS tolerance 0.05 Da, with Pfizer Etanercept incubated with or without MdpS. Control acquisition method: config impact_II, Mode_ScanMode=4, Mode_ScanBegin 150 / Mode_ScanEnd 3000, MSMS_ListCollisionEnergy unique {23,25,27,33,40,45,50,55,65}. SampleInfo.xml (UTF-16): SampleID 'Intact Etanercept Ctrl', DataPath '...Intact Etanercept Ctrl_P1-C-1_1_10765.d', CreationDateTime 2023-03-08T18:59:05+01:00. Etanercept_Ctrl_Results.pdf: all 6 peptide matches are Type CID. Q Exactive HF-X and trypsin belong only to the cell-localization experiment, so rejecting the PRIDE-level values for this row is correct."},
+    "file_mapping": {"status": "pass", "evidence": "comment[data file] Etanercept_Ctrl.zip is in pride_files_all.json as a RAW file (1038900923 bytes, projectAccessions PXD046954) and in files.json. zip_members.json shows the archive holds the Bruker analysis.baf (805 MB) and the control method folder. Diff against before-repair1.etanercept-ctrl.sdrf.tsv shows only comment[data file] changed. Assay name keeps the original .d stem. The 8 other RAW zips are out of scope per PXD046954.BLOCKED.md."},
+    "design_consistency": {"status": "pass", "evidence": "One control run: one source name, biological replicate 1, fraction 1, label free. A single condition needs no factor value; the treated-vs-control comparison sits in the blocked sibling runs. Source name and assay name are unique."},
+    "omission_safety": {"status": "pass", "evidence": "The human-template donor fields (age, sex, ancestry, individual) are not available or not applicable for a recombinant pharmaceutical protein. That is correct, and the specimen identity is kept as sample material Etanercept. Cleavage agent 'not applicable' fits a control incubated without MdpS, and the control report search lists enzyme None. Tolerances come from the paper; nothing is asserted beyond the evidence. Modifications are omitted rather than guessed, and the manifest records this."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human (ontology extras via PYTHONPATH=scratchpad/PXD046954/pydeps): exit 0; its only warning is for the recommended comment[technical replicate]. sdrf-tools structure exit 0 (OK); check exit 0 (CLEAN); score exit 0 (Completeness 82, Standards 100). Its 'required' flags come from the older local spec checkout with ms-proteomics 1.1.0."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "evidence manifest uncertainties[comment[data file]]",
+      "message": "This uncertainty is stale: it still says the SDRF names the inner vendor .d file, but the data file is now Etanercept_Ctrl.zip. Claim file-1 was updated; this entry was not.",
+      "evidence": "annotations/PXD046954-etanercept-ctrl.evidence.json uncertainties[1].reason",
+      "correction": "Remove or reword the uncertainty to match the repaired value."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "comment[modification parameters]",
+      "message": "Column omitted. The paper states no search modifications, but the control report lists Acetyl hits.",
+      "evidence": "Etanercept_Ctrl_Results.pdf: Modification(s): Acetyl; the column is recommended in ms-proteomics 2.0.0.",
+      "correction": "Optionally add comment[modification parameters] = not available."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "file",
+      "message": "The local SDRF_SKILLS_ROOT spec checkout knows only ms-proteomics 1.1.0, so sdrf-tools score flags technical replicate and modification parameters as required.",
+      "evidence": "/home/thanadol/Documents/GitHub/sdrf-skills vs /tmp/sdrf-skills-main-wt ms-proteomics/2.0.0 (both recommended).",
+      "correction": "Update the sdrf-skills checkout."
+    }
+  ]
+}

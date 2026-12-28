@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD053083-dia-ip.sdrf.tsv",
+  "artifact_sha256": "070aedf3b41b780a868e06c4d5836bce46762046d90d51b6b4cf3c9656174787",
+  "verdict": "PASS",
+  "summary": "PASS with minor findings. 16 DIA Flag-IP runs (2023-06-05, AMBRA1 WT/KO x bait p27/p21 x 4) are correctly mapped and validated with the dia-acquisition template; method values match paper Methods and RAW headers.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; no producer transcript or report.md read; evidence limited to scratchpad/PXD053083 with projectAccessions verified"
+  },
+  "evidence_manifest": "annotations/PXD053083-dia-ip.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Templates ms-proteomics v2.0.0, human v1.1.0, cell-lines v1.1.0, dia-acquisition v1.1.0 are the correct active set; acquisition method plain 'Data-independent acquisition' is an allowed value. parse_sdrf validate-sdrf (declared and with explicit -t incl. dia-acquisition) exit 0, technical-replicate warning only."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Resolved in OLS4 (not obsolete, labels match): MONDO:0000554 endocervical adenocarcinoma; CL:0000066 epithelial cell; UBERON:0000002 uterine cervix; HANCESTRO:0568 African American; EFO:0001272 adult; NCIT:C185409 Dulbecco's Modified Eagle Medium; EFO:0005168 wild type genotype; MS:1002523 Q Exactive HF; MS:1001251 Trypsin; MS:1001309 Lys-C; MS:1002481 HCD; MS:1000484 orbitrap; CVCL_0030 HeLa (Cellosaurus JSON). UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation, UNIMOD:1 Acetyl confirmed via OLS4 unimod search (sdrf-tools check also reported CLEAN). PRIDE:0000450 Data-independent acquisition exists (plain label used, allowed)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Cell line facts checked in cellosaurus_hela.json (female, 30Y6M, Population African American, NCIt C27677 HPV-related endocervical adenocarcinoma, uterine cervix); ATCC and DMEM GlutaMAX from paper Cell culture section; Q Exactive HF from all 48 RAW headers and PRIDE; trypsin/Lys-C from paper (iST kit per PRIDE); genotype WT/KO from paper and filenames. All 16 RAW headers: DIA60min_60kMS_32SsegNatalieLike2.meth, stepped nce 25, 27.5, 30, Q Exactive HF. Paper DIA Methods: Spectronaut 18, fixed Carbamidomethyl (C), variable Oxidation and Acetyl (N-term), Trypsin/Lys-C, default tolerances (so 'not available')."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "16 comment[data file] values = the 16 2023-06-05_MS_PG_GM_IP_*.raw in PRIDE, each once. PRIDE files_all.json (projectAccessions=[PXD053083]) lists 48 RAW + 2 SEARCH archives (txt.zip MaxQuant, 20230614_132729_Miletti.zip Spectronaut .sne). The three siblings together carry 48 data files, 48 unique, set-equal to the 48 RAW files; no RAW is duplicated across siblings and no source name is shared across siblings; the 2 search archives are processed outputs, correctly excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "2 genotypes x 2 baits x 4 replicates = 16 distinct source names; factors encoded. Separate source names from the 2022 DDA sets are justified by a separate experiment six months later. Bait p27 for files without P21 is inferred by complement (minor)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Tolerances and reagents 'not available' rather than guessed. Paper-documented scan range 300-1650 m/z was not written into the recommended scan window columns (minor omission, not an overclaim)."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run by reviewer: parse_sdrf validate-sdrf exit 0 incl. dia-acquisition (ontology checked manually in OLS4); sdrf-tools structure exit 0; sdrf-tools check exit 0 15/15 CLEAN; sdrf-tools score Standards 100, Design 80."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[age] rows 1-16",
+      "message": "Age written as 30Y although Cellosaurus CVCL_0030 gives 30Y6M; the manifest's justification that the SDRF age pattern rejects 30Y6M is false (human 1.1.0 pattern lists 30Y6M as an example and matches it).",
+      "evidence": "scratchpad/PXD053083/evidence/cellosaurus_hela.json age=30Y6M; sdrf-templates/human/1.1.0 age pattern examples include 30Y6M.",
+      "correction": "Write 30Y6M and drop the false limitation note."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "comment[technical replicate] (absent)",
+      "message": "Recommended column comment[technical replicate] is omitted; parse_sdrf warns. Each RAW is a single injection of a distinct sample, so 1 per row would be supportable if the producer accepts single-injection evidence.",
+      "evidence": "parse_sdrf validate-sdrf WARNING; ms-proteomics 2.0.0 marks it recommended, not required.",
+      "correction": "Optional: add comment[technical replicate]=1 if single injection per sample is accepted as evidenced."
+    },
+    {
+      "severity": "minor",
+      "category": "design_consistency",
+      "location": "characteristics[bait protein]/factor value[bait protein]",
+      "message": "Bait p27 for 2023-06-05_MS_PG_GM_IP_WT_0n/KO_0n (no bait token) is inferred by complement to the explicit P21 files; naming convention is the reverse of the DDA sets.",
+      "evidence": "Paper Methods: HeLa wt and AMBRA1-KO overexpressing Flag-p21 (Addgene #16240) or FLAG-2xSTREP-CDKN1B (Addgene #172611), Flag IP; supplement has exactly two interactome sheets (p21, p27). No deposited sample map names the bait for the unsuffixed files.",
+      "correction": "Keep the limitation note; replace with direct evidence (e.g., Spectronaut/MaxQuant experiment names or bait abundance per run) if obtained."
+    },
+    {
+      "severity": "minor",
+      "category": "omission_safety",
+      "location": "comment[scan window lower limit]/comment[scan window upper limit] (absent)",
+      "message": "Paper states 32 variable windows covering 300-1650 m/z; the recommended dia-acquisition scan window columns are omitted.",
+      "evidence": "manuscript.txt MS Methods paragraph; dia-acquisition 1.1.0 marks these recommended.",
+      "correction": "Add comment[scan window lower limit]=300 and comment[scan window upper limit]=1650 (isolation window width: not applicable, variable windows)."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "evidence manifest limitations",
+      "message": "Manifest says 'PRIDE:0000450 is recorded here' and that the template 'requires bare' DIA, but the SDRF carries the plain label and the template allows either form.",
+      "evidence": "SDRF value 'Data-independent acquisition'; dia-acquisition 1.1.0 values list.",
+      "correction": "Align the manifest note with the SDRF."
+    },
+    {
+      "severity": "minor",
+      "category": "omission_safety",
+      "location": "characteristics[enrichment process] (absent)",
+      "message": "Flag-tag affinity purification (anti-DYKDDDDK magnetic agarose, 3xFLAG peptide elution) is documented but not encoded; the optional enrichment process column or a tag note could record it.",
+      "evidence": "manuscript.txt Materials and methods MS paragraph.",
+      "correction": "Optional: add an enrichment/affinity-purification annotation with a valid EFO child of EFO:0009090 if one fits."
+    }
+  ]
+}

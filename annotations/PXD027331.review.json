@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD027331.sdrf.tsv",
-  "artifact_sha256": "cc7a347e64e745ec545aa96e663a19e30f71fb798cf81296ee1d0e6cb7ca112b",
-  "verdict": "FAIL",
-  "summary": "Independent review failed contribution: comment[chromatography duration] is the planned 200 min method length (12000 s) on all 32 runs, but ms-proteomics v2.0.0 and TERMS.tsv define that column as the observed retention-time span. File mapping, sample design, ontology terms and remaining acquisition claims otherwise match PRIDE, the paper, Table S2/proteinGroups and RAW headers.",
+  "artifact_sha256": "79008b2a57b8c81bf01c187bd6b297fed1fa7b89ecd3c8ea75ec92e49e3b56f2",
+  "verdict": "PASS",
+  "summary": "Round-2 independent review: the round-1 important finding is resolved. comment[chromatography duration] now holds per-file observed RT spans (11999.44-12000.00 s), independently re-derived from all 32 Thermo run headers, confirmed against a full-RAW spectrum scan and TRFP metadata on one file, and against a live PRIDE range read on a second file. The diff against the pre-repair SDRF changes only that column. All other specification, ontology, evidence, file-mapping and design checks pass; only minor findings remain.",
   "reviewer_context": {
     "independent": true,
-    "context": "fresh adversarial reviewer; producer transcript unread; artifact hash frozen with sdrf-tools digest before checks"
+    "context": "fresh adversarial reviewer (round 2); producer transcript unread; round-1 report read for findings only; artifact hash frozen with sha256sum before checks and unchanged at the end"
   },
   "evidence_manifest": "annotations/PXD027331.evidence.json",
   "coverage": {
@@ -19,50 +19,55 @@
   },
   "checks": {
     "spec_compliance": {
-      "status": "fail",
-      "evidence": "Active templates independently derived as ms-proteomics v2.0.0 + human v1.1.0 from Homo sapiens shotgun LFQ MS. parse_sdrf validate-sdrf -s ... -t ms-proteomics -t human EXIT:0; sdrf-tools structure EXIT:0. Column order, reserved words, NT=/AC= syntax, 32 unique data files and unique assay names pass. spec_compliance fails because comment[chromatography duration] rows 1-32 hold 12000 s, which TERMS.tsv and the ms-proteomics 2.0.0 YAML define as observed max-min spectrum RT, not the programmed 200 min gradient."
+      "status": "pass",
+      "evidence": "Active templates derived independently as ms-proteomics v2.0.0 + human v1.1.0 (Homo sapiens, label-free shotgun DDA). parse_sdrf validate-sdrf -t ms-proteomics -t human EXIT 0. sdrf-tools structure EXIT 0. Current-main TERMS.tsv and the ms-proteomics 2.0.0 YAML define comment[chromatography duration] (MS:4000053) as max minus min finite spectrum RT in seconds with ' s' suffix, not the programmed gradient. All 32 values follow that pattern and are per-file measurements. Column order, NT=/AC= syntax, 32 unique assay names and data files pass."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "sdrf-tools check EXIT:0 (18/18 terms verified). Independent OLS/verify: Homo sapiens NCBITaxon:9606; umbilical cord blood UBERON:0012168; hematopoietic precursor cell CL:0008001; neonate EFO:0001372; normal PATO:0000461; Orbitrap Fusion MS:1002416; Data-dependent acquisition PRIDE:0000627; Lys-C MS:1001309; Trypsin MS:1001251; HCD MS:1002481; SCX PRIDE:0000561; TCEP PRIDE:0000609; ClAA PRIDE:0000600; ion trap MS:1000264; Carbamidomethyl UNIMOD:4; Oxidation UNIMOD:35; Acetyl UNIMOD:1; Gln->pyro-Glu UNIMOD:28; Glu->pyro-Glu UNIMOD:27; label free sample MS:1002038. Labels match accessions; none obsolete."
+      "evidence": "Current-main sdrf-tools check CLEAN (18 terms). The older worktree sdrf-tools flags UNIMOD:27/28 as hallucinated, which is the known false positive. OLS4 unimod lookup resolves UNIMOD:27 Glu->pyro-Glu, UNIMOD:28 Gln->pyro-Glu, UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation and UNIMOD:1 Acetyl, none obsolete. The other controlled values are unchanged from round 1 and re-verified clean by check: NCBITaxon:9606, UBERON:0012168, CL:0008001, EFO:0001372, PATO:0000461, MS:1002416, PRIDE:0000627, MS:1001309, MS:1001251, MS:1002481, PRIDE:0000561, PRIDE:0000609, PRIDE:0000600, MS:1000264."
     },
     "source_evidence": {
-      "status": "fail",
-      "evidence": "Identity: pride.json/pride_rest/live PRIDE REST accession PXD027331; files.json accession PXD027331; files_rest.json and live file list 33/33 projectAccessions [PXD027331]; efetch.xml title matches Krivdova 2022, PMC11185845, PMID 35263585, PXD027331 present. Europe PMC fullTextXML retried once and still HTTP 500; NCBI eutils XML used after the same title/accession assertion. File-level acquisition from independent UTF-16 reads of all 32 RAW 64KiB headers (same method 50cm_200min_HCDIT_35ms_precolumn.meth): instrument 32 supported / 0 contradicted / 0 unverified; DDA/ddMSnScan 32/0/0; HCD 32/0/0; collision energy 30 NCE 32/0/0 with Stepped Collision Energy On = False on 32/32; MS2 ion trap 32/0/0; MS1 scan 400-1500 32/0/0; acquisition date from FILETIME offset 40 32/0/0 (filename prefixes 20160217/19/21 are not used as dates). Sample claims: organism 32/0/0; organism part umbilical cord blood 32/0/0 (paper/PRIDE protocol cord blood; PRIDE organismParts Bone marrow rejected under recorded sample-rule conflict); cell type 32/0/0; disease normal 32/0/0 (MS samples are Lin- CB CD34+mO+; Table S5 AML patients are not the deposited MS); label free 32/0/0; Lys-C+trypsin, TCEP, CAA 32/0/0; MaxQuant mods 32/0/0 from paper and PRIDE dataProcessingProtocol (no mqpar.xml). Tolerances 32 sentinel not available: zip has proteinGroups and R scripts only. chromatography duration 0 supported / 32 contradicted / 0 unverified: SDRF 12000 s equals Method Duration 200 min; TERMS/ms-proteomics require observed RT span; RAW header start/end FILETIME elapsed times are ~13305-13342 s, not 12000 s. GEO GSE181140 is sequencing SuperSeries, not a proteomics sample map. EGA EGAD00001008412 controlled access, not opened, not needed for these MS rows."
+      "status": "pass",
+      "evidence": "Identity: pride.json accession PXD027331 with a matching title. files_rest.json has 33/33 entries with projectAccessions [PXD027331]. Manuscript text contains PXD027331. Duration: I parsed the 32 saved run-header blocks myself (low/high mass 120/2000 and start/end time doubles at offset 56). (end-start)*60 equals the SDRF value on 32/32 rows (|diff|<1e-6), range 11999.4379-12000.0008 s. Each block's pointer is present in that file's own saved 64 KiB RAW header. Full RAW 20160221_FS_ES_mIR130_OE_CB2_1_2_II.raw is 3126554416 bytes, which matches the PRIDE fileSizeBytes, and its first 64 KiB are byte-identical to the saved header. TRFP metadata RT range 0.0015049-199.998047 min gives 11999.79254528 s, which equals the SDRF value and the producer's 118489-spectrum scan (0 nonfinite). I fetched the 64 KiB head of 20160217_FS_ES_mIR130_OE_CB1_5_6_II.raw live from PRIDE (byte-identical to the saved head) and its run header at the pointer: span 12000.000216576 s, equal to the SDRF value. Paper Methods: Orbitrap Fusion, ddMS2-IT-HCD, 400-1500 m/z, TCEP/CAA, LysC+trypsin, SCX StageTip fractions, MaxQuant 1.5.2.8 mods as encoded. RAW method text: ActivationType HCD, Collision Energy (%) = 30, Detector Orbitrap/IonTrap, Scan Range 400-1500. Acquisition dates equal the FILETIME at header offset 40 on 32/32 rows."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "PRIDE RAW list has 32 vendor .raw files, all projectAccessions PXD027331. SDRF comment[data file] matches that set exactly (0 missing, 0 invented, 0 duplicates). audit-existing --runs files.json: deposited_runs 32, matched_runs 32, fraction 1.0. CB2 Ctrl/OE lack II injections for 3_4 and 5_6; those names are absent from PRIDE and were not invented. mIR130_results.zip is a search archive, not mapped as a data file."
+      "evidence": "PRIDE lists 32 .raw files plus mIR130_results.zip. SDRF comment[data file] equals the .raw set exactly: 0 missing, 0 invented, 0 duplicates. audit-existing --runs: deposited 32, matched 32, fraction 1.0. The zip is a search-result archive and is correctly not mapped."
     },
     "design_consistency": {
       "status": "pass",
-      "evidence": "Six source names Ctrl/OE x CB1/CB2/CB3 match MaxQuant LFQ columns and Table S2. Paper: 3 independent cord blood pools, each transduced with control and miR-130a OE; paired limma. Individual CB1-CB3 and biological replicate 1/2/3 encode the pools; phenotype and factor value[phenotype] encode control vs miR-130a overexpression on every row. Pooled sample = pooled. Fractions 1/2/3 map from RAW tokens 1_2/3_4/5_6 plus paper three SCX elutions and proteinGroups Fraction 1-3; I/II are sequential same-fraction reinjections by RAW FILETIME (~3.7 h apart). CB1/CB3: 6 rows each; CB2: 4 rows each because two II files were not deposited. Ctrl_CBn and OE_CBn correctly remain distinct source names."
+      "evidence": "Recomputed from filenames for all 32 rows with 0 mismatches. Source name = {Ctrl|OE}_{CBn}; individual = CBn; biological replicate = n; phenotype and factor value = control or miR-130a overexpression; fraction 1_2/3_4/5_6 -> 1/2/3; technical replicate I/II -> 1/2; assay name = file stem. Six source names, with 6 rows each for CB1 and CB3 and 4 rows each for CB2 (II injections of 3_4 and 5_6 are not deposited). Paired design (3 cord-blood pools x Ctrl/OE) is encoded explicitly in characteristics and factor columns. Label-free, so the per-file technical replicate rule is not violated. No 'time point' column."
     },
     "omission_safety": {
       "status": "pass",
-      "evidence": "MS sample identity retained: human cord-blood CD34+ HSPC, not AML blasts or xenograft bone marrow. Search tolerances left not available because no parameter file exists; MaxQuant 'standard settings' without numbers were not invented. Sex/ancestry not available with limitations. Optional isolation window 1.6 m/z and MS1 Orbitrap analyzer are not required columns. No fabricated extra runs."
+      "evidence": "Diff against before-repair1.sdrf.tsv: only column 43 (chromatography duration) changed, with no other additions. Duration values are measured, not planned (none equal 12000 exactly; two slightly exceed 12000 by <1 ms, consistent with measurement). Tolerances are left not available because no parameter file was deposited. Sex and ancestry are not available with recorded limitations. Sample identity (cord-blood CD34+ HSPC, not AML or bone marrow) is retained."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "Independent rerun: digest cc7a347e64e745ec545aa96e663a19e30f71fb798cf81296ee1d0e6cb7ca112b (unchanged through review); parse_sdrf validate-sdrf -s annotations/PXD027331.sdrf.tsv -t ms-proteomics -t human EXIT:0; structure EXIT:0; check EXIT:0; score 98/100 EXIT:0 (age pooled allowed by human template); rules --record pride.json --files files.json EXIT:0 and --offline EXIT:0; schema-check evidence-manifest EXIT:0; manifest-coverage EXIT:0; manifest-scope EXIT:0 (artifact_sha256 matches); reconcile EXIT:0. Producer validation.txt agrees on these commands. convert-openms EXIT:1 on precursor tolerance not available is outside the required review command set."
+      "evidence": "Independent rerun against sha256 79008b2a...56f2: parse_sdrf validate-sdrf -t ms-proteomics -t human EXIT 0. Current-main (/tmp/sdrf-skills-main-wt) structure EXIT 0, check CLEAN EXIT 0, score EXIT 0 (consistency note: age 'pooled', allowed), rules --record/--files EXIT 0 and --offline EXIT 0 (no findings), manifest-scope EXIT 0. Worktree sdrf-tools reconcile EXIT 0 (agrees with the deposit record), schema-check evidence manifest valid, manifest-coverage EXIT 0 (29 columns), audit-existing coverage 1.0."
     }
   },
   "findings": [
     {
-      "severity": "important",
-      "category": "acquisition",
-      "error_class": "spec-format",
-      "location": "comment[chromatography duration] rows 1-32",
-      "message": "12000 s records the planned 200 min LC method, but this column must be the observed retention-time span of each raw run. Correction: compute max minus min finite spectrum RT per comment[data file] and write that value in seconds, or use not available if RT cannot be measured.",
-      "evidence": "TERMS.tsv chromatography duration: 'Observed raw-run retention-time span in seconds: maximum minus minimum finite spectrum retention time across all MS levels; not the planned gradient length.' ms-proteomics 2.0.0 YAML repeats that this is not the programmed gradient. Paper and RAW Method Duration (min)= 200 support a 200 min method, which is a different quantity. Independent FILETIME start/end on all 32 headers span ~13305-13342 s, also not 12000 s. Manifest claim chrom cites paper 200 min gradient and RAW Method Duration."
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[chromatography duration] rows 1-32 (31 of 32 files)",
+      "message": "31 of the 32 spans come from Thermo run-header start/end times, not a full spectrum scan. The equivalence is shown on one complete file and one live range read. Optional: a full spectrum-RT scan of more files would remove residual doubt.",
+      "evidence": "evidence.json limitation and claim 'chrom'. Run-header values equal the spectrum extrema on OE_CB2_1_2_II (11999.79254528 s)."
     },
     {
       "severity": "minor",
       "category": "alkylation",
-      "error_class": "record",
-      "location": "comment[alkylation reagent] rows 1-32; PRIDE identifiedPTMStrings",
-      "message": "SDRF chloroacetamide matches the paper and PRIDE sample protocol, but PRIDE identifiedPTMStrings lists iodoacetamide-derivatized residue and that disagreement is not recorded as a conflict.",
-      "evidence": "Paper LF-MS prep and pride.json sampleProcessingProtocol: 40 mM CAA. pride.json identifiedPTMStrings: MOD:00397 iodoacetamide derivatized residue. Sample/preparation order keeps CAA; the structured PTM disagreement is absent from the manifest conflict list."
+      "location": "comment[alkylation reagent] rows 1-32; evidence manifest conflicts",
+      "message": "Carried over from round 1 and still unrecorded: PRIDE identifiedPTMStrings lists an iodoacetamide-derivatized residue (MOD:00397), while the SDRF uses chloroacetamide per the paper. Correction: record the disagreement as a manifest conflict; the SDRF value can stay.",
+      "evidence": "Paper and PRIDE sampleProcessingProtocol: 40 mM CAA. No iodoacetamide/MOD:00397 mention in the evidence manifest."
+    },
+    {
+      "severity": "minor",
+      "category": "modification",
+      "location": "comment[modification parameters] Gln->pyro-Glu / Glu->pyro-Glu rows 1-32",
+      "message": "MaxQuant applies pyro-Glu to peptide N-terminal Q/E. Adding PP=Any N-term would make the search-parameter encoding exact.",
+      "evidence": "Paper/PRIDE: variable Gln->pyro-Glu and Glu->pyro-Glu (MaxQuant standard). The SDRF has TA=Q / TA=E without PP."
     }
   ]
 }
