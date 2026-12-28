@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD044934-sbrodae.sdrf.tsv",
+  "artifact_sha256": "9d98631a63eb0bcdce14654fdf3c96bdcde8567c77b6857d2a86195c4b113fd8",
+  "verdict": "PASS",
+  "summary": "Single S. brodae enrichment co-culture run is correctly annotated with metaproteomics + ms-proteomics templates and the deposited Sbrodae.pdResult search parameters; only minor ontology/specificity notes.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261228-r1); no producer transcript read; evidence restricted to scratchpad/PXD044934/ with accession identity checked (pride.json/pride_files_all.json projectAccessions=PXD044934; orig_PXD036161 accession/title; paper_wound PMC9811302 -> PXD025748; manuscript PMC7618892 -> PXD044934)"
+  },
+  "evidence_manifest": "annotations/PXD044934-sbrodae.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "33 columns, 1 row; templates ms-proteomics v2.0.0 + metaproteomics v1.0.0 (metaproteomics requires a technology layer, satisfied; mutually exclusive with human/vertebrates, not combined). Required metaproteomics columns sample name (identifier charset ok) and environmental medium present; recommended geographic location present."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "NCBITaxon:237368 Candidatus Scalindua brodae; ENVO:00002123 bioreactor (valid ENVO term); MS:1003029 Orbitrap Eclipse; MS:1001251 Trypsin; MS:1000422; MS:1000484; PRIDE:0000627/0000609/0000600; UNIMOD:4/35/1/765/766 all resolved in OLS4."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Manuscript Methods ('Candidatus Scalindua brodae' proteome): native lysis, 'standard proteomics sample preparation ... reduced, alkylated and digested as described above', EvoSep/Orbitrap Eclipse/FAIMS, DDA, NCE 30%. Base protocol (nanobodies) is TCEP/CAA + trypsin; the extra Lys-C step is stated only for HeLa, and the full deposited Sbrodae.pdResult (311,787,520 bytes = PRIDE size) has a single Sequest node with Enzyme 'Trypsin (Full)', precursor 10 ppm, fragment 0.6 Da, Carbamidomethyl C fixed, Oxidation M, protein N-term Acetyl/Met-loss/Met-loss+Acetyl. Trypsin-only and 0.6 Da are faithful to the deposited search. RAW header: Orbitrap Eclipse, CE 30 Normalized, method DDMS2_44min_HCDOT_2CV (Orbitrap MS2). Results text frames the sample as metaproteomics of 'a co-culture of an enrichment reactor', supporting the metaproteomics template."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "20230608_EV_EVO_KK_FAIMS_2CV_Endurance_30SPD_1475_Sbrodae.raw is in pride_files_all.json (PXD044934) and appears in no other sibling SDRF; assay name = RAW stem."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "One culture, one RAW: biological replicate 1, technical replicate 1 (genuine single injection), fraction 1. No comparison groups, so no factor value needed."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Geographic location left 'not available' rather than inferred from the Radboud provider; no additional organisms invented as characteristics; source name states 'enrichment co-culture' so the single-taxon organism value does not misrepresent the community."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t metaproteomics: exit 0 (no warnings; OLS extras absent so structural only, ontology checked separately via sdrf-tools ols/OLS4). sdrf-tools structure OK. sdrf-tools check exit 1 only for UNIMOD:765 Met-loss / UNIMOD:766 Met-loss+Acetyl, both confirmed present in OLS4 unimod (checker table gap). sdrf-tools score 88/100 (consistency flag on 'Candidatus' non-binomial name is a scorer heuristic; the NCBITaxon label is exact)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "row 1 characteristics[environmental medium]",
+      "message": "ENVO:00002123 bioreactor is a 'biomaterial containment unit' (manufactured product), not an environmental material as the template description asks.",
+      "evidence": "OLS4 hierarchicalAncestors of ENVO:00002123: material entity > manufactured product > biomaterial containment unit.",
+      "correction": "Optional: use an ENVO material term if a suitable one exists for anammox reactor biomass; otherwise keep."
+    },
+    {
+      "severity": "minor",
+      "category": "specificity",
+      "location": "row 1 characteristics[organism]",
+      "message": "Sample is a multi-organism enrichment co-culture (paper reports additional taxa) annotated with the single target taxon.",
+      "evidence": "Manuscript Results: 'potential additional species present in our samples'.",
+      "correction": "Optional: consider documenting co-occurring taxa (e.g. comment[expected organism list] is mock-community only, so a free-text comment) ; current value is acceptable."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "row 1 comment[cleavage agent details]",
+      "message": "'digested as described above' is ambiguous regarding the HeLa-only Lys-C pre-digestion.",
+      "evidence": "Manuscript Methods; deposited search Trypsin (Full).",
+      "correction": "None required; keep limitation note."
+    }
+  ]
+}

@@ -135,14 +135,6 @@
       "evidence": "Only cohort summaries; no per-sample value."
     },
     {
-      "location": "characteristics[individual] rows 1-2",
-      "value": "not available",
-      "source_ids": [
-        "supp"
-      ],
-      "evidence": "Patient identity of HYC/MEC not given; the SI suggests one wound at two timepoints but does not name the patient."
-    },
-    {
       "location": "assay name rows 1-2",
       "value": "20190905_KMJ_JUT_Louise_HYC; 20190905_KMJ_JUT_Louise_MEC",
       "source_ids": [
@@ -301,13 +293,50 @@
         "manuscript"
       ],
       "evidence": "MS2 acquired in the Orbitrap (method names '..._30k...', '..._HCDOT_...', 'Orbitrap resolution of 30,000'; Skyline product_mass_analyzer='orbitrap')."
+    },
+    {
+      "id": "indiv",
+      "location": "characteristics[individual] rows 1-2",
+      "value": "VLU_patient_1",
+      "source_ids": [
+        "paper-wound"
+      ],
+      "evidence": "Mikosinski 2022: 'we first determined the global proteome extracted from either type of dressing from the same patient'. Both runs are from one venous leg ulcer patient; the patient is not otherwise identified, so a local identifier is used."
+    },
+    {
+      "id": "coll-mec",
+      "location": "characteristics[sample collection method] / factor value[sample collection method] row MEC",
+      "value": "Medicomp sterile non-woven compress applied for 2 h at baseline before debridement",
+      "source_ids": [
+        "paper-wound"
+      ],
+      "evidence": "Paper: 'baseline exudate was sampled by the application of a sterile non-woven compress (Medicomp ...) for 2 h before any debridement'. Run code MEC = Medicomp compress."
+    },
+    {
+      "id": "coll-hyc",
+      "location": "characteristics[sample collection method] / factor value[sample collection method] row HYC",
+      "value": "HydroClean polyacrylate dressing removed at a later visit",
+      "source_ids": [
+        "paper-wound"
+      ],
+      "evidence": "Paper: 'For all other time-points, the polyacrylate-containing dressings (HydroClean) were removed at the visits'. Run code HYC = HydroClean. Supplementary text: the two runs are 'two different wound dressings applied to the wound at different timepoints'."
+    },
+    {
+      "id": "stime",
+      "location": "characteristics[sampling time] rows 1-2",
+      "value": "0 day (MEC); not available (HYC)",
+      "source_ids": [
+        "paper-wound"
+      ],
+      "evidence": "The Medicomp compress is the baseline (study start) sample; the HydroClean visit is not stated."
     }
   ],
   "limitations": [
     "PXD044934 is a multi-study deposit (InstaNovo): nine sibling SDRFs split the 67 RAW files by experiment; the PRIDE record-level instrument and digest (Exploris 480 / Eclipse; Trypsin + Lys-C) describe only part of it, so sdrf-tools reconcile record-level contradictions on other siblings are expected and answered per sibling.",
     "parse_sdrf validate-sdrf ran structurally only: the installed sdrf-pipelines lacks the OLS extras; ontology terms were checked one by one with sdrf-tools ols against OLS4 instead.",
     "sdrf-tools check reports UNIMOD:765 Met-loss and UNIMOD:766 Met-loss+Acetyl as 'hallucinated'; both exist in OLS4 unimod (sdrf-tools ols 'Met-loss' --ontology unimod returns UNIMOD:765 Met-loss and UNIMOD:766 Met-loss+Acetyl), so this is a checker table gap, not a wrong term.",
-    "Which patient, wound type and timepoint HYC and MEC correspond to is not stated in PanoramaWeb PXD025748, the original paper or the InstaNovo SI; individual, age, sex, ancestry and sampling time are left 'not available'.",
-    "Wound_fluid_human.pdResult (1.8 GB) was read only in its first 16 MB; the WorkflowXML is complete in that range."
-  ]
+    "Wound_fluid_human.pdResult (1.8 GB) was read only in its first 16 MB; the WorkflowXML is complete in that range.",
+    "The HydroClean sample visit (time after baseline) is not stated; sampling time is not available for that run."
+  ],
+  "artifact_sha256": "b2a8cfb49311e036590311943814547257fc9abd472222b641dd86d14b743897"
 }

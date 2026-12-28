@@ -1,0 +1,72 @@
+{
+  "artifact_sha256": "d0d1f528884764bdd0e1d61eee51360e4d5e0df71f0655834b59b6f89a2dbdd2",
+  "verdict": "PASS",
+  "summary": "13 nanobody RAWs are mapped one-to-one to the AB1-AB13 nanobodies. Protocol values (TCEP/CAA, trypsin, Exploris 480, HCD 30 NCE) and the deposited TPL_AB PD search parameters are recorded faithfully. Only minor findings remain.",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics v2.0.0 only; structure OK; material type 'synthetic' is in the fixed value list; reserved words used correctly."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4: NCBITaxon:9835 Camelidae, MS:1003028 Orbitrap Exploris 480, MS:1001251 Trypsin, MS:1000422, MS:1000484, PRIDE:0000609 TCEP, PRIDE:0000600 Chloroacetamide (ClAA), UNIMOD:4/35/1/765/766 resolve; sdrf-tools check flags on UNIMOD:765/766 are false positives."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "manuscript.txt Nanobodies Methods give SP3 digestion, 10 mM TCEP + 40 mM CAA, trypsin, Exploris 480 + FAIMS, DDA, HCD 30%, Orbitrap MS2 at 30k. Supplementary_Material.txt SI Note 9: camelid immunisation, phage display, expression in E. coli BL21(DE3). The TPL_AB.pdResult WorkflowXML gives Trypsin (Full), 10 ppm and 0.02 Da, Carbamidomethyl C static, and Oxidation M, Acetyl, Met-loss and Met-loss+Acetyl at the protein N-terminus. RAW header AB1: Orbitrap Exploris 480, CV -50/-70."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "13 RAWs (denovo_AB1..AB13) all present in PXD044934 files.json/pride_files_all.json, unique, not used by any other PXD044934 sibling."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "13 distinct recombinant proteins, one digest and one RAW each, so 13 source names, biological replicate 1, fraction 1. No comparison, so no factor value is needed. nanobody_library.fasta headers name AB1..AB13 (TPL clone IDs)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Organism is kept at family level (Camelidae) because the immunised species is not stated. No per-sample values are invented. The E. coli expression host is documented in the evidence. Omissions noted below are optional columns or provenance only."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf 2.0.0 validate-sdrf exit 0 (warnings only: missing recommended comment[technical replicate]; OLS extras absent so structural only); sdrf-tools structure OK; sdrf-tools check ISSUES FOUND only for UNIMOD:765/766 (false positives, verified in OLS4 unimod); ontology terms then resolved individually via sdrf-tools ols (OLS4)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "source name, rows 1-13",
+      "message": "Source names 'nanobody ABn' do not carry the clone IDs (for example TPL0431_01_A07 for AB1). Adding them, in a free-text characteristic or in the evidence, would link the rows to SI Table 2.",
+      "evidence": "nanobody_library.fasta headers '>sp|TPL0431|TPL0431_01_A07 AB1 ...'."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "file",
+      "message": "The FAIMS compensation voltages (-50 and -70 V) are not recorded. The comment[faims compensation voltage] column is defined only for top-down, so this is optional here.",
+      "evidence": "RAW header AB1 'CV-50', 'CV-70'; manuscript 'two different compensation voltages of -50 and -70 V'; TERMS.tsv faims compensation voltage usage: top-down."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[reduction reagent], rows 1-13",
+      "message": "The manuscript writes '10 mM TCEP' but expands it as 'tris(3-hydroxypropyl triazolyl methyl)amine; 762342 Sigma-Aldrich', which is the name of THPTA. TCEP, the reductant the abbreviation names, is the sensible reading. The evidence could note this author inconsistency.",
+      "evidence": "manuscript.txt Nanobodies Methods."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "evidence limitations",
+      "message": "TPL_AB.pdResult also processed denovo_AB14.raw, which is not deposited in PXD044934. Worth noting so that the 13-of-14 coverage is explicit.",
+      "evidence": "TPL_AB.pdResult log: 'Reading from file 14 of 14 ... denovo_AB14.raw'; files.json has only AB1..AB13."
+    }
+  ],
+  "schema_version": 1,
+  "artifact": "annotations/PXD044934-nanobodies.sdrf.tsv",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261228-r1); no producer transcript read; only SDRF, evidence manifest, scratchpad/PXD044934/ evidence and spec consulted"
+  },
+  "evidence_manifest": "annotations/PXD044934-nanobodies.evidence.json"
+}

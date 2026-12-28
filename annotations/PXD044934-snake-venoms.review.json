@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD044934-snake-venoms.sdrf.tsv",
+  "artifact_sha256": "27974b687c81c3ec8aa20c9015601632346841d310cecba91d0b899ab2b9ed55",
+  "verdict": "PASS",
+  "summary": "26 snake-venom runs (InstaNovo reanalysis of PXD036161 RAWs) are correctly mapped to species, protocol and the deposited PXD044934 PD 2.4 search; only minor provenance/replicate issues remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261228-r1); no producer transcript read; evidence restricted to scratchpad/PXD044934/ with accession identity checked (pride.json/pride_files_all.json projectAccessions=PXD044934; orig_PXD036161 accession/title; paper_wound PMC9811302 -> PXD025748; manuscript PMC7618892 -> PXD044934)"
+  },
+  "evidence_manifest": "annotations/PXD044934-snake-venoms.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "32 columns, 26 rows, templates ms-proteomics v2.0.0 + vertebrates v1.1.0 independently confirmed appropriate (single-species venom samples, vertebrate organisms); reserved words lowercase; key=value syntax valid; no duplicate rows or data files."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "All 26 organism names resolved exactly in NCBITaxon via OLS4 (e.g. Bitis rhinoceros NCBITaxon:715877, Naja nubiae NCBITaxon:186441); venom UBERON:0007113; MS:1001911 Q Exactive, MS:1001309 Lys-C, MS:1001251 Trypsin, MS:1000422, MS:1000484; PRIDE:0000627/0000609/0000600; UNIMOD:4/35/1/765/766 labels match OLS4."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "SI (Supplementary_Material.txt l.22-24) states the snake venom dataset was downloaded from PXD036161; every one of the 26 RAW names and byte sizes in PXD044934 equals PXD036161's file list, so these are re-deposited PXD036161 RAWs and PXD036161/Nguyen 2022 is correct provenance for sample/protocol. snake_names.csv is itself a PXD036161-deposited file (542 bytes, size identical). PXD036161 protocol: LysC 1:50 then trypsin 1:100, TCEP/CAA, Q Exactive, NCE 25, MS2 at 17,500 res (Orbitrap). RAW headers (1Hh, Bg) give 'Q Exactive', nce 25 (PRIDE PXD036161 instrument 'Q Exactive HF' is contradicted by RAW header; SDRF follows header). Deposited serpentes .pdResult Sequest node: 10 ppm / 0.02 Da, Trypsin (Full), Carbamidomethyl C fixed; Oxidation M; protein N-term Acetyl, Met-loss, Met-loss+Acetyl; no deamidation (the 20 ppm/0.5 Da pair is the Spectrum Files RC node). Modifications therefore correctly reflect the PXD044934 search rather than PXD036161's (which added Deamidated N,Q)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 26 comment[data file] values are RAW entries in pride_files_all.json (projectAccessions PXD044934); union of all nine PXD044934-*.sdrf.tsv data files = 66 unique, none duplicated across siblings; the only unannotated RAW is Peng2021_Herceptin_elastase.raw (documented in PXD044934.BLOCKED.md). Assay names equal RAW stems."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: species code suffix of each RAW resolved with snake_names.csv gives 26 distinct species, one RAW each, zero mismatches against characteristics[organism], factor value[organism] and source name; identical file->species pairs in the BigBio PXD036161 community SDRF. One source per species, biological replicate 1, fraction 1; the species comparison is encoded in factor value[organism]."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported specificity: developmental stage 'not available', disease 'not applicable' (venom composition study). Instrument kept at Q Exactive per RAW header instead of PRIDE's HF. No material omission found beyond the minor items listed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates: exit 0 (warning: recommended comment[technical replicate] missing; OLS extras absent so structural only, ontology checked separately via sdrf-tools ols/OLS4). sdrf-tools structure OK. sdrf-tools check exit 1 only for UNIMOD:765 Met-loss / UNIMOD:766 Met-loss+Acetyl, both confirmed present in OLS4 unimod (checker table gap). sdrf-tools score 95/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD044934-snake-venoms.evidence.json limitations / source snake-map",
+      "message": "Manifest says snake_names.csv has no recorded origin; it is a file deposited in PXD036161 (orig_PXD036161_files.json lists snake_names.csv, 542 bytes = local file size).",
+      "evidence": "orig_PXD036161_files.json; stat of scratchpad/PXD044934/evidence/snake_names.csv = 542 bytes.",
+      "correction": "Cite PXD036161 file listing as the origin of snake_names.csv."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "column comment[technical replicate] (absent)",
+      "message": "Replicate structure is known (one injection per venom) but comment[technical replicate] is omitted; validator warns it is recommended and the sbrodae sibling includes it.",
+      "evidence": "parse_sdrf warning; one RAW per species in PXD036161/PXD044934 file lists.",
+      "correction": "Optionally add comment[technical replicate]=1 on all rows."
+    }
+  ]
+}

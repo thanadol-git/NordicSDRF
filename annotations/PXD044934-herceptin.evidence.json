@@ -207,12 +207,12 @@
     },
     {
       "location": "comment[dissociation method] rows 1-5",
-      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422; NT=electron-transfer/higher-energy collision dissociation;AC=MS:1002631",
       "source_ids": [
         "paper-peng",
         "raw-hdr"
       ],
-      "evidence": "'fragmented by stepped high-energy collision dissociation (HCD) as well as electron-transfer high-energy collision dissociation (EThcD)'; method 'stepHCD-EThcD_OT_denovo'. The column takes one value: HCD (beam-type CID) is recorded."
+      "evidence": "'fragmented by stepped high-energy collision dissociation (HCD) as well as electron-transfer high-energy collision dissociation (EThcD)'; RAW method 'stepHCD-EThcD_OT_denovo'. Both are recorded in two comment[dissociation method] columns."
     },
     {
       "location": "comment[collision energy] rows 1-5",
@@ -257,11 +257,12 @@
     },
     {
       "location": "comment[modification parameters] rows 1-5",
-      "value": "NT=Carbamidomethyl;AC=UNIMOD:4;TA=C;MT=Fixed; NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable; NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable; NT=Met-loss;AC=UNIMOD:765;PP=Protein N-term;TA=M;MT=Variable; NT=Met-loss+Acetyl;AC=UNIMOD:766;PP=Protein N-term;TA=M;MT=Variable",
+      "value": "NT=Carboxymethyl;AC=UNIMOD:6;TA=C;MT=Fixed; NT=Oxidation;AC=UNIMOD:35;TA=M;MT=Variable; NT=Acetyl;AC=UNIMOD:1;PP=Protein N-term;MT=Variable; NT=Met-loss;AC=UNIMOD:765;PP=Protein N-term;TA=M;MT=Variable; NT=Met-loss+Acetyl;AC=UNIMOD:766;PP=Protein N-term;TA=M;MT=Variable",
       "source_ids": [
+        "paper-peng",
         "pd-her"
       ],
-      "evidence": "WorkflowXML of the deposited Proteome Discoverer 2.4 Sequest HT search: StaticModification1 'Carbamidomethyl / +57.021 Da (C)'; DynamicModification1 'Oxidation / +15.995 Da (M)'; DynamicModificationNProtein 'Acetyl / +42.011 Da (N-Terminus)'; DynamicModificationNProtein2 'Met-loss / -131.040 Da (M)'; DynamicModificationNProtein3 'Met-loss+Acetyl / -89.030 Da (M)'. All three N-terminal entries are protein N-terminal (NProtein) parameters, hence PP=Protein N-term. Note: the InstaNovo search set Carbamidomethyl although the sample was alkylated with iodoacetic acid (carboxymethyl, +58 Da); the SDRF records the deposited search."
+      "evidence": "Cysteines were alkylated with iodoacetic acid (40 mM), which gives carboxymethyl (+58.005); the authors' original search set 'carboxymethylation (+58.005479) on cysteine' as fixed (paper_peng). Remaining variable modifications (Oxidation M, protein N-term Acetyl, Met-loss, Met-loss+Acetyl) are from the WorkflowXML of the deposited Proteome Discoverer 2.4 search, which used Carbamidomethyl (+57.021) on C; that search setting is recorded here as a conflict, not as sample chemistry."
     },
     {
       "location": "comment[ms2 mass analyzer] rows 1-5",
@@ -278,8 +279,7 @@
     "parse_sdrf validate-sdrf ran structurally only: the installed sdrf-pipelines lacks the OLS extras; ontology terms were checked one by one with sdrf-tools ols against OLS4 instead.",
     "sdrf-tools check reports UNIMOD:765 Met-loss and UNIMOD:766 Met-loss+Acetyl as 'hallucinated'; both exist in OLS4 unimod (sdrf-tools ols 'Met-loss' --ontology unimod returns UNIMOD:765 Met-loss and UNIMOD:766 Met-loss+Acetyl), so this is a checker table gap, not a wrong term.",
     "Peng2021_Herceptin_elastase.raw is not in this SDRF: see annotations/PXD044934.BLOCKED.md (no PSI-MS term for the unspecified elastase).",
-    "EThcD spectra are present in every RAW (dual fragmentation on each precursor) but comment[dissociation method] holds a single value; HCD is recorded.",
-    "The deposited search uses Carbamidomethyl (C) while the protocol alkylated with iodoacetic acid; kept as deposited.",
-    "Herceptin is not a human-donor sample, so the human template was not applied; organism Homo sapiens reflects the humanized antibody sequence."
+    "Herceptin is not a human-donor sample, so the human template was not applied; organism Homo sapiens reflects the humanized antibody sequence.",
+    "The deposited PXD044934 Proteome Discoverer search used Carbamidomethyl (C) fixed; the SDRF records Carboxymethyl (C) because the sample was alkylated with iodoacetic acid and the original study searched carboxymethylation."
   ]
 }

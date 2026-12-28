@@ -1,0 +1,72 @@
+{
+  "artifact_sha256": "057f44936eebd9673dc9c19e4e0659236ac88c60c6eae52b32c164c10cace065",
+  "verdict": "PASS",
+  "summary": "Six UWB1.289 HLA-I runs are mapped correctly (IFNg 1, 2 and 4; ctrl 2, 3 and 4). The cell-line, HLA, enrichment, treatment and search values are supported by Chong et al. 2018, Cellosaurus CVCL_B079 and the deposited FragPipe peptide table. Only minor findings remain.",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0 and immunopeptidomics 1.0.0 are declared. 'immunoaffinity purification (iodoacetamide)' is a permitted value of characteristics[immunopeptidome enrichment method]. mhc typing uses the allowed semicolon multi-allele form. factor value[treatment] matches characteristics[treatment]."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4: UBERON:0000992 ovary, MONDO:0005140 ovarian carcinoma, NCIT:C20496 Interferon Gamma, HANCESTRO:0005 European ancestry, GO:0042612 MHC class I protein complex, MS:1002523 Q Exactive HF, MS:1001956 unspecific cleavage, MS:1000422, MS:1000484, PRIDE:0000599 Iodoacetamide (IAA), UNIMOD:35/4/1 resolve; Cellosaurus CVCL_B079 = UWB1.289; sdrf-tools check CLEAN."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "paper_immuno.txt (Chong 2018, PMC5836376): UWB.1 289 ovarian carcinoma cells, IFNγ 100 IU/ml for 24 h, quadruplicate cultures, pellets at −20 °C, lysis with 0.2 mM IAA, W6/32 for HLA-I, no reduction of HLAp, DDA top10, HCD 27% NCE. HLA alleles from the text (A*03:01, A*68:01, B*07:02, C*07:02, C*03:32) are the same unique set as the BigBio PXD006939 SDRF. Cellosaurus: 56Y, Female, Caucasian. FragPipe peptide table: only M+15.9949, C+57.0214 and N-term+42.0106. RAW header: Q Exactive HF, nce 27."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "6 RAWs all present in PXD044934 files.json/pride_files_all.json, unique, not in any other PXD044934 sibling."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Each independently grown and treated culture has its own source name, and biological replicates keep the culture numbers from the file names. Treatment (IFNγ or control) is encoded in characteristics[treatment] and factor value[treatment]. That gives 3 + 3 runs, 1 RAW per source."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "'not available' is used where the source is silent: typing method (lab named, technique not), passage, mixed culture medium with no single NCIT term, cell type absent from Cellosaurus, and FragPipe tolerances not deposited. No value asserts more than its source supports."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf 2.0.0 validate-sdrf exit 0 (warnings only: missing recommended comment[technical replicate]; OLS extras absent so structural only); sdrf-tools structure OK; sdrf-tools check CLEAN; ontology terms then resolved individually via sdrf-tools ols (OLS4)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[technical replicate] (absent)",
+      "message": "Every RAW is the '_R2' injection of its culture, and the BigBio PXD006939 SDRF records technical replicate 2. Adding comment[technical replicate] = 2 would preserve this. It is known information, not a placeholder.",
+      "evidence": "File names *_R2.raw; PXD006939-celllines.sdrf.tsv comment[technical replicate] = 2; parse_sdrf warning."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "comment[precursor mass tolerance] / comment[fragment mass tolerance], rows 1-6",
+      "message": "'not available' is acceptable because the FragPipe workflow file was not deposited. The original PXD006939 MaxQuant search used 6 ppm and 20 ppm, and the BigBio SDRF has these values. They could be cited as an alternative only if the original search is chosen as the reference.",
+      "evidence": "BigBio PXD006939 SDRF tolerances 6 ppm / 20 ppm; manuscript says FragPipe v21.1 non-specific HLA workflow with default settings."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[developmental stage] (absent)",
+      "message": "sdrf-tools reports that the recommended human/cell-lines column is missing. 'adult' would follow from the donor age of 56Y, or 'not available' could be used.",
+      "evidence": "sdrf-tools check: 'Missing recommended column: characteristics[developmental stage]'."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[mhc typing method], rows 1-6",
+      "message": "'not available' is conservative because the paper names only the typing lab. The BigBio PXD006939 SDRF uses 'sequence-based typing'. Keep 'not available' unless supplemental Table S1 confirms the method.",
+      "evidence": "paper_immuno.txt: 'High resolution 4-digit HLA-I and HLA-II typing was performed ... at the Laboratory of Diagnostics'."
+    }
+  ],
+  "schema_version": 1,
+  "artifact": "annotations/PXD044934-immunopeptidomics.sdrf.tsv",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261228-r1); no producer transcript read; only SDRF, evidence manifest, scratchpad/PXD044934/ evidence and spec consulted"
+  },
+  "evidence_manifest": "annotations/PXD044934-immunopeptidomics.evidence.json"
+}

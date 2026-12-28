@@ -1,0 +1,79 @@
+{
+  "artifact_sha256": "53db51094ce172ff3c08b16ca1a7284ba9fc7fdbc9a25fab43efa885045ba21b",
+  "verdict": "FAIL",
+  "summary": "Five Herceptin protease digests are mapped correctly and the terms resolve. Two important problems remain. EThcD spectra, documented in the paper and the RAW method, are not recorded. Carbamidomethyl (+57) is set as a fixed Cys modification although the protocol alkylated with iodoacetic acid (+58, carboxymethyl), so the SDRF contradicts itself.",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Columns and ordering pass structure; ms-proteomics v2.0.0 only (human template correctly not applied to a purified antibody); stepped CE '25 NCE;35 NCE;50 NCE' is the allowed single-setting multi-part form."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4: MS:1002416 Orbitrap Fusion, MS:1001251/1001917/1001309/1003093/1003979 proteases, MS:1000422, MS:1000484, PRIDE:0000609 TCEP, PRIDE:0000601 Iodoacetic acid (IAC), UNIMOD:4/35/1/765/766 all resolve with matching labels; sdrf-tools check 'hallucinated' flags on UNIMOD:765/766 are false positives."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "Peng et al. 2021 (PMC8256418) Methods and the RAW method name 'stepHCD-EThcD_OT_denovo' show dual stepped-HCD + EThcD on every precursor; only HCD recorded. Paper alkylates with 40 mM iodoacetic acid and the original Supernovo search used carboxymethylation (+58.005479) fixed on C; SDRF records Carbamidomethyl fixed from the PXD044934 PD 2.4 search (verified in all five pdResult WorkflowXML)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "5 RAWs, each present in files.json/pride_files_all.json (projectAccessions PXD044934 only), none duplicated in the other 8 PXD044934 siblings; the only unassigned PXD044934 RAW is Peng2021_Herceptin_elastase.raw, documented in PXD044934.BLOCKED.md."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "One parallel digest per protease of one stock: 5 distinct source names, 1 RAW each, no fractionation, no comparison (de novo sequencing), so no factor value is acceptable."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "EThcD fragmentation (1722 of 4408 peptide reads were best by EThcD per paper) omitted; evidence claim 'The column takes one value' is wrong: repeated comment[dissociation method] columns are used in this corpus (e.g. PXD000978, PXD009955, PXD016532)."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf 2.0.0 validate-sdrf exit 0 (warnings only: missing recommended comment[technical replicate]; OLS extras absent so structural only); sdrf-tools structure OK; sdrf-tools check ISSUES FOUND only for UNIMOD:765/766 (false positives, verified in OLS4 unimod); ontology terms then resolved individually via sdrf-tools ols (OLS4)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "omission",
+      "location": "comment[dissociation method], rows 1-5",
+      "message": "Each RAW holds both stepped-HCD and EThcD MS2 scans, but only beam-type CID (HCD) is recorded. Correction: add a second comment[dissociation method] column with NT=electron-transfer/higher-energy collision dissociation;AC=MS:1002631 on all 5 rows, keep the HCD column, and fix the evidence claim.",
+      "evidence": "paper_peng.txt Methods: 'fragmented by stepped high-energy collision dissociation (HCD) as well as electron-transfer high-energy collision dissociation (EThcD)', with 27% NCE supplemental activation. RAW header method is 191106_3117030_Ag5_stepHCD-EThcD_OT_denovo_90min.meth. The OLS4 term MS:1002631 exists."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "comment[modification parameters] (Carbamidomethyl), rows 1-5",
+      "message": "The fixed Cys modification is Carbamidomethyl (+57.021), but the sample was alkylated with iodoacetic acid, which gives carboxymethyl (+58.005), and comment[alkylation reagent] says Iodoacetic acid. A reanalysis driven by this SDRF would mis-assign every Cys peptide. Correction: replace it with NT=Carboxymethyl;AC=UNIMOD:6;TA=C;MT=Fixed. This matches the chemistry and the authors' own search of these RAWs. Record in the evidence and report that the PXD044934 PD search used Carbamidomethyl.",
+      "evidence": "paper_peng.txt: alkylation with 'iodoacetic acid to a final concentration of 40 mM'. The text notes that iodoacetic acid gives +58 Da, unlike the +57 Da of iodo- or chloroacetamide. The Supernovo search set 'carboxymethylation (+58.005479) on cysteine' as fixed. All five Peng2021_Herceptin_*.pdResult files have StaticModification1 = 'Carbamidomethyl / +57.021 Da (C)'. OLS4 has UNIMOD:6 Carboxymethyl."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "comment[instrument], rows 1-5",
+      "message": "EThcD requires the ETD option. NT=Orbitrap Fusion ETD;AC=MS:1002417 is the more specific term and could be used. Orbitrap Fusion (from the RAW header and the paper) is not wrong.",
+      "evidence": "OLS4 MS:1002417 'Orbitrap Fusion ETD'; RAW header model string 'Orbitrap Fusion'."
+    },
+    {
+      "severity": "minor",
+      "category": "file_mapping",
+      "location": "Peng2021_Herceptin_elastase.raw (PXD044934.BLOCKED.md)",
+      "message": "The block is defensible because the elastase type is not stated. Still, the deposited PD search used Enzyme 'Elastase', CleavageSites AILV, not before P, specific at both ends, which is exactly the PSI-MS rule of MS:1001915 (regex MS:1001957). Annotating with MS:1001915 would reproduce the deposited search. The BLOCKED note could say so, so the curator can decide.",
+      "evidence": "Peng2021_Herceptin_elastase.pdResult WorkflowXML Enzyme element; OLS4 MS:1001915 leukocyte elastase / MS:1001957 (?<=[ALIV])(?!P)."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[organism] / characteristics[material type], rows 1-5",
+      "message": "Homo sapiens with synthetic follows corpus precedent for recombinant therapeutic proteins (PXD046954 etanercept, PXD029885). Trastuzumab is a humanized antibody with murine CDRs, made in CHO cells; the evidence could say this.",
+      "evidence": "Corpus annotations/PXD046954-etanercept-ctrl.sdrf.tsv uses (Homo sapiens, synthetic)."
+    }
+  ],
+  "schema_version": 1,
+  "artifact": "annotations/PXD044934-herceptin.sdrf.tsv",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261228-r1); no producer transcript read; only SDRF, evidence manifest, scratchpad/PXD044934/ evidence and spec consulted"
+  },
+  "evidence_manifest": "annotations/PXD044934-herceptin.evidence.json"
+}

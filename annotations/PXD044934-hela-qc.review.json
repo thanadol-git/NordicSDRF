@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD044934-hela-qc.sdrf.tsv",
+  "artifact_sha256": "7be1bbe6639aef9f9e2f03508d7da843aae61708fa8481919aa418162c8832a5",
+  "verdict": "PASS",
+  "summary": "PASS. Single HeLa proteome QC DDA run (Orbitrap Exploris 480) matches manuscript HeLa proteome Methods, RAW method header (top-20, HCD NCE 28) and Hela_QC .pdResult search (Trypsin full, 10 ppm/0.02 Da, mods incl. Met-loss and Met-loss+Acetyl). Only minor findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261228-r1); no producer transcript read; evidence re-opened from scratchpad/PXD044934/evidence only, accession identity asserted (pride_files_all.json 99/99 projectAccessions=PXD044934; pride.json accession PXD044934; manuscript = InstaNovo PMC7618892 cited by the PXD044934 record; PD results list the matching RAW names)."
+  },
+  "evidence_manifest": "annotations/PXD044934-hela-qc.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Required ms-proteomics 2.0.0/human/cell-lines columns present; two cleavage-agent columns allowed (multiple cardinality); key=value syntax valid; '28 NCE' valid; one row; no factor value needed for a single-condition QC run; technical replicate (recommended) omitted, which the spec permits."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4 resolved, label-exact, non-obsolete: UBERON:0000002 uterine cervix; CL:0000066 epithelial cell; MONDO:0000554 endocervical adenocarcinoma (Cellosaurus NCIt C27677 HPV-related endocervical adenocarcinoma); HANCESTRO:0568 African American (Cellosaurus Population comment); NCIT:C185409 Dulbecco's Modified Eagle Medium; PRIDE:0000609 TCEP; PRIDE:0000600 Chloroacetamide (ClAA); MS:1000422 beam-type CID; MS:1000484 orbitrap; UNIMOD:4 Carbamidomethyl; UNIMOD:35 Oxidation; UNIMOD:1 Acetyl; UNIMOD:765 Met-loss; UNIMOD:766 Met-loss+Acetyl (sdrf-tools check flags are false positives; OLS4 unimod returns both); PRIDE:0000627 Data-dependent acquisition; MS:1003028 Orbitrap Exploris 480; MS:1001309 Lys-C; MS:1001251 Trypsin. Cellosaurus CVCL_0030 HeLa, female, 30Y6M confirmed in cellosaurus_CVCL_0030.json. 'cell line' is an allowed material type value."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Manuscript 'HeLa proteome': DMEM culture, GuHCl lysis, additional LysC 1 h 1:100 before trypsin, 200 ng on nLC E1200 + Orbitrap Exploris 480 FAIMS, top-20 DDA, normalized HCD 28%. RAW header: Orbitrap Exploris 480, DDMS2_FAIMS_2CV__precolumn_70 min_200ng.meth, Number of Dependent Scans 20, HCD Collision Energy (%) 28. Hela_QC pdResult WorkflowXML (input = this RAW): Trypsin (Full), 10 ppm, 0.02 Da, static Carbamidomethyl, dynamic Oxidation, N-term Acetyl, Met-loss, Met-loss+Acetyl. Supplementary text confirms 200 ng HeLa on Exploris 480."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "pride_files_all.json (PXD044934, 67 RAW): every comment[data file] present as RAW in PRIDE; none of the 1 files appears in any other PXD044934-*.sdrf.tsv sibling (no duplicate across the 9 siblings); the only unmapped RAW is Peng2021_Herceptin_elastase.raw (blocked)."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "One source, one RAW, biological replicate 1; source name 'HeLa proteome' distinct from the GluC lysate source names (different preparation/instrument/date). No comparison in this sub-study, so no factor needed."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "All values traced to manuscript, Cellosaurus, RAW header or pdResult; Lys-C listed because sample prep used it (Methods), not inferred from search. Unknowns 'not available'."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf (sdrf-pipelines 2.0.0) validate-sdrf exit 0 with default and with each declared template (ms-proteomics, human, cell-lines): only template-declaration warnings plus warning that recommended comment[technical replicate] is absent; OLS extras not installed, so ontology validation was done manually via OLS4 API. sdrf-tools structure: OK. sdrf-tools score: Design 100/100 (missing recommended developmental stage). sdrf-tools check: 17/19 verified, 2 flagged (UNIMOD:765 Met-loss, UNIMOD:766 Met-loss+Acetyl), both verified valid in OLS4 (checker table gap)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "comment[technical replicate]",
+      "message": "Column absent although the run structure is known (single injection); adding technical replicate 1 would be a genuine value and silence the validator warning.",
+      "evidence": "parse_sdrf warning; base 2.0.0 marks it recommended."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "characteristics[sampling site]",
+      "message": "Sampling site duplicates organism part (uterine cervix); no finer Cellosaurus site exists. Redundant but correct.",
+      "evidence": "cellosaurus_CVCL_0030.json derived-from-site-list 'Uterus, cervix' UBERON_0000002."
+    }
+  ]
+}
