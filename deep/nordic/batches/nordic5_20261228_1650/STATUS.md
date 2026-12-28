@@ -13,8 +13,8 @@ Source: `promote` queue from the 2026-12-28 full audit (BigBio sandbox drafts wi
 | PXD020812 | REVIEW_PENDING | 0 | 338 | Denmark; main file 248 rows (in vivo SILAC epiWAT; digits 1-8 are high-pH fractions, not mice: one source per genotype) + IP file 90 rows (anti-MDM2 vs IgG, 3 antibody experiments); 22 MORC2 IP runs blocked (no deposited search); review running |
 | PXD036832 | REVIEW_PENDING | 3 | 159 | Sweden; round-3 FAIL → rows 1-143 female + age 9W (time-course cohort 180805, all female), 11 run-sheet conflicts set unresolved; round-4 review running |
 | PXD045141 | BLOCKED | 0 | 0 | Norway; keep in sandbox: LC-MS_files.7z is truncated (548 MB of ~67.3 GB per its 7z header), and no run-to-donor/time-point map explains the 13 runs (paper: 5 donors × 2 time points); see annotations/PXD045141.BLOCKED.md |
-| PXD045452 | REVIEW_PENDING | 0 | 87 | Denmark; specimen rows now name the deposited .mgf (specimen .d folders hold no analysis.baf); BigBio CI treats peak lists as advisory (precedent PXD047091); 14 runs blocked; independent review running |
-| PXD063928 | REVIEW_PENDING | 0 | 9 | Denmark; 9 DIA co-IP runs (modifications decoded from deposited Spectronaut .sne); 6 TAILS TMTpro runs stay blocked (no cited channel map); review running |
+| PXD045452 | REVIEW_PASS | 1 | 87 | Denmark; independent PASS (nordic5-20261228-r1); .mgf peak-list data files accepted (BigBio CI advisory; precedent PXD047091); 14 runs blocked; PR held pending the claim/partial-file decision |
+| PXD063928 | REVIEW_PENDING | 1 | 9 | Denmark; round-1 FAIL: co-IP not encoded → characteristics[enrichment process] = sample enrichment; round-2 review running; 6 TAILS runs blocked |
 
 ## Audit
 
