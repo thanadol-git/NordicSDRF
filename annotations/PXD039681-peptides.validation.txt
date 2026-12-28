@@ -1,0 +1,70 @@
+=== parse_sdrf validate-sdrf peptides (round 1) ===
+command: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD039681-peptides.sdrf.tsv -t ms-proteomics
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit:0
+
+=== sdrf-tools structure peptides ===
+Structure OK: acquisition, template declaration and column order are consistent.
+exit:0
+
+=== parse_sdrf convert-openms peptides ===
+command: parse_sdrf convert-openms -s annotations/PXD039681-peptides.sdrf.tsv -t2
+ValueError: Cannot read precursor mass tolerance: not available
+The deposited record has no MaxQuant/BioPharma search-parameter file with tolerances.
+The sentinel is kept; the file cannot be converted as is.
+exit:1
+
+=== sdrf-tools reconcile peptides ===
+PXD039681: 3 value(s) disagree with the deposit record:
+
+  BLOCKER  organism_contradicted (characteristics[organism]): the record names only Homo sapiens and never Sus scrofa  [declared 'Sus scrofa']
+  MAJOR    instrument_contradicted (comment[instrument]): the protocol names 'Q Exactive HF-X', the annotation says 'impact II'  [Q Exactive HF-X]
+  MAJOR    cleavage_agent_incomplete (comment[cleavage agent details]): the record names a Lys-C digest but only a reserved word is declared  [missing: Lys-C]
+exit:1
+
+=== sdrf-tools rules peptides ===
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit:0
+
+=== sdrf-tools check peptides ===
+Hallucination Report: annotations/PXD039681-peptides.sdrf.tsv
+  Terms checked:     7
+  Verified:          7
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit:0
+
+Note: pipelines parse_sdrf reported OLS dependencies missing, so ontology validation was structural only. Older venv parse_sdrf requires comment[technical replicate], which SDRF 2.0.0 does not.
+
+=== sdrf-tools schema-check peptides ===
+annotations/PXD039681-peptides.evidence.json: valid evidence-manifest
+conflicts: 3 (0 unresolved); uncertainties: 1
+unavailable: 4 source(s); 1 transient, 0 permanent, 3 unknown
+exit:0
+
+=== sdrf-tools manifest-coverage peptides ===
+Manifest covers every column with a value (13 column(s)).
+exit:0
+
+=== sdrf-tools qc peptides ===
+completeness 0.8148; validation pass; evidence.coverage 1.0; ontology.valid structural 0.8 (comment[label] 'label free sample' needs both NT= and AC= in structural mode)
+exit:0
+
+=== sdrf-tools provenance append/check peptides ===
+entries[0] annotate by sdrf-annotate (producer), sha256 1398923aa8b5
+provenance check: 1 entry for annotations/PXD039681-peptides.sdrf.tsv: OK
+exit:0
+
+=== sdrf-tools review-gate track peptides ===
+annotations/PXD039681-peptides.sdrf.tsv
+pending: missing-review-receipt 1398923aa8b5488ef4e702856d57e0cfe201497789b3b97d49195fbac22ccf58
+exit:0
