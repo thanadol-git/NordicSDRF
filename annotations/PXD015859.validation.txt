@@ -1,0 +1,50 @@
+# PXD015859 validation (sdrf-pipelines 2.0.0 parse_sdrf; sdrf-tools) — SDRF sha256 1539d5374b02003dd21dacac87fa32337cea15566520dc2236de5641d4f8f58a
+# parse_sdrf run with --use_ols_cache_only; exit status: only warnings (no errors)
+## parse_sdrf validate-sdrf ms-proteomics+vertebrates
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: C57BL/6N in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+WARNING: Term: CAnN.Cg-Foxn1nu/Crl in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+## sdrf-tools check
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1700/annotations/PXD015859.sdrf.tsv
+  Terms checked:     10
+  Verified:          9
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1-660]: 'Methylthio' in comment[modification parameters]
+## sdrf-tools score
+Quality Score: 92/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        50/100 █████░░░░░
+
+  Design issues:
+    - Factor value 'factor value[absorbed dose]' has no matching characteristics or comment column
+    - Factor value 'factor value[age group]' has no matching characteristics or comment column
+    - Factor value 'factor value[irradiation status]' has no matching characteristics or comment column
+  (pre-existing: same single 'Methylthio' (UNIMOD:39) finding on the published file; the UNIMOD name is Methylthio, so this is a checker false positive)
+## parse_sdrf convert-openms -t2
+SUCCESS (WARNINGS=2): No dissociation method provided, assuming HCD (660); no TA= on N-term TMT mod (660)
+experimental_design.tsv: 4 fraction groups (one per TMT plex), 33 samples; reference = distinct sample per plex (1, 8, 15, 24)
+## sdrf-tools audit-corpus (repaired file as dataset root)
+minor fractionation_unspecified PXD015859.sdrf.tsv: 20 distinct fraction identifiers but comment[fractionation method] is missing
+minor multiplex_without_prep_batch PXD015859.sdrf.tsv: multiplex study spans 80 data files without comment[sample preparation batch]; identify plexes/batches explicitly
+minor possible_aliquot_split_sources PXD015859.sdrf.tsv: 1 multiplex factor group(s) have source pairs that look like aliquots of one pool (e.g. stem 'pxd015859 global pooled reference set ' with 1/2); use one source per pool and distinguish aliquots via label/assay
+minor factor_without_matching_column PXD015859.sdrf.tsv: factor value[absorbed dose] has no mirroring characteristics/comment column (absorbed dose, age group, irradiation status); factors must mirror the sample/run property they compare
+(techrep_varies_within_file cleared; the remaining minor findings are pre-existing except possible_aliquot_split_sources, which flags the intended one-reference-source-per-plex encoding)
+## provenance check --diff-from published: OK (changed values match the diff)
+## evidence schema-check: valid evidence-manifest
