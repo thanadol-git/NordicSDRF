@@ -1,0 +1,47 @@
+# Validation for annotations/PXD025882.sdrf.tsv
+# sha256 2f37c2c5c313f8a99a83c094fb8640b6bd5411227f9601c2c75f88d6527fa5a2
+# 2026-12-29T14:20:58Z; sdrf-pipelines 2.0.0
+
+## parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Term: synovial membrane in column 'characteristics[organism part]', is not found in the given ontology list uberon;bto; it is a related, broad or narrow synonym of 'synovial membrane of synovial joint' (UBERON:0002018), not an exact one: use that label if it is the term you mean
+WARNING: Term 'subchondral bone' in column 'characteristics[organism part]' is an exact synonym of 'subchondral region of epiphysis' (UBERON:0035878); use the label
+Most seems to be fine. There were only warnings.
+exit=0
+
+## sdrf-tools structure
+2 structural problem(s):
+  mixed-acquisition-methods [comment[proteomics data acquisition method]]: file mixes DDA AND DIA runs; annotate each acquisition method in its own SDRF
+  reserved-word-not-allowed [comment[cleavage agent details]]: 'not available' is not an allowed value for this column; omit the column instead
+exit=1
+
+## sdrf-tools check --offline
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1514/annotations/PXD025882.sdrf.tsv
+  Terms checked:     11
+  Verified:          2
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit=0
+
+## sdrf-tools score
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit=0
+
+## Pre-existing (unchanged by this update): sdrf-tools structure on the published BigBio file (sha256 35472edd4c631b3bdf413845fa32054c038e4f031ee0dff5d7aaf94e641c829f)
+2 structural problem(s): mixed-acquisition-methods; reserved-word-not-allowed [comment[cleavage agent details]] — identical to the repaired file; not introduced here.
+
+## sdrf-tools audit-corpus (sdrf-skills corrected rules)
+before (published): inspect / major — biolrep_collapsed_within_factor (major), biolrep_all_ones (info)
+after (repaired):   keep — no findings

@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD006291.sdrf.tsv",
+  "dataset": "PXD006291",
+  "sources": [
+    {
+      "id": "sdrf-templates-ms-proteomics-2.0.0",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/sdrf-templates/tree/main/ms-proteomics/2.0.0"
+    },
+    {
+      "id": "pride-project",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD006291",
+      "sha256": "f65677769f83a9521610e6c19fd68ddf37fa99658fcd0d18a16bcdd9c27ceb5f"
+    },
+    {
+      "id": "pride-files",
+      "kind": "repository",
+      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD006291/files/all",
+      "sha256": "0897b29d5f78f88a1aededa0f0aa08e363311b63ca6141cce16b300c39cf5b72"
+    },
+    {
+      "id": "psm-tissue",
+      "kind": "search-output",
+      "location": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2018/01/PXD006291/UUtissues_HiRIEFII_PSM_table.txt (bytes 0-30000 and 1000000000-1000030000, HTTP range)"
+    },
+    {
+      "id": "psm-a431",
+      "kind": "search-output",
+      "location": "http://ftp.pride.ebi.ac.uk/pride/data/archive/2018/01/PXD006291/A431_HiRIEFII_PSM_table_part_a.txt (bytes 0-30000 and 500000000-500030000, HTTP range)"
+    },
+    {
+      "id": "published-sdrf",
+      "kind": "data-repository",
+      "location": "https://github.com/bigbio/sdrf-annotated-datasets/blob/main/datasets/PXD006291/PXD006291.sdrf.tsv",
+      "sha256": "48aa7e5cd9ce15ed59c745a6c212e868e0623856459f32f12ca2bdcda329a579"
+    },
+    {
+      "id": "sdrf-spec-format-rules",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc (sections 'Encoding sample technical and biological replicates' and comment[fraction identifier]); sdrf-skills skills/sdrf-annotate/references/format-rules.md (de-duplication coordinate)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "template-2.0.0",
+      "location": "comment[sdrf version], comment[sdrf template]",
+      "value": "v2.0.0",
+      "source_ids": [
+        "sdrf-templates-ms-proteomics-2.0.0"
+      ],
+      "evidence": "The current add-on templates extend sample-metadata and ms-proteomics 2.0.0; the SDRF declares spec version v2.0.0 and ms-proteomics v2.0.0. Other templates keep their declared versions."
+    },
+    {
+      "id": "techrep-was-row-counter",
+      "location": "comment[technical replicate] (published values 1/2/3)",
+      "value": "published technical replicate = order of first appearance of the data file among rows sharing (source name, fraction identifier, label)",
+      "source_ids": [
+        "published-sdrf",
+        "pride-files"
+      ],
+      "evidence": "Recomputing that counter over the published 815 rows reproduces all 815 technical replicate values exactly. Values 2/3 occur only where the same native fraction number recurs for one source in another HiRIEF strip (A431: IPG3-10, IPG37-49, IPG6-9, IPG11-6) or another TMT set (pooled internal standard, channel 131, in set1 and set2). PRIDE lists 618 RAW files, each a unique (set, strip, fraction) name with no re-injection or rerun suffix, so no file is a repeated injection.",
+      "locators": {
+        "pride-files": "fileName of the 618 RAW entries; per strip fr01-fr72 (IPG11-6: fr01-fr60), each once"
+      }
+    },
+    {
+      "id": "techrep-one",
+      "location": "comment[technical replicate] all rows",
+      "value": "1",
+      "source_ids": [
+        "pride-files",
+        "pride-project",
+        "sdrf-spec-format-rules"
+      ],
+      "evidence": "Every data file is one injection of one TMT10 plex (PRIDE description gives one channel map per plex); no RAW file is a repeated injection of a fraction. The spec defines technical replicate as repeated measurement of the same sample (e.g. multiple injections), and every channel of one multiplexed RAW shares its injection.",
+      "locators": {
+        "pride-project": "projectDescription",
+        "sdrf-spec-format-rules": "README.adoc, sample-technical-biological-replicates"
+      }
+    },
+    {
+      "id": "strips-are-fractions-of-one-set",
+      "location": "comment[fraction identifier] A431 and tissue rows",
+      "value": "all HiRIEF strips of one TMT set are fractions of that set",
+      "source_ids": [
+        "psm-a431",
+        "psm-tissue",
+        "pride-project"
+      ],
+      "evidence": "The authors' PSM tables assign spectra from different strips of one plex to the same 'Biological set': A431 IPG3-10 fr01 and IPG6-9 fr18 are both Set1; tissue set1 IEF_3-10 fr01 is Set1 and set2 IEF_37-49 fr60 is Set2. The strips are therefore complementary fractionations of one labelled pool, not replicate measurements.",
+      "locators": {
+        "psm-a431": "column 'Biological set', rows for task_0 (IPG3-10_fr01) and task_161 (IPG6-9_fr18)",
+        "psm-tissue": "column 'Biological set', rows for task_0 (set1 3-10 fr01) and task_275 (set2 37-49 fr60)"
+      }
+    },
+    {
+      "id": "fraction-offset",
+      "location": "comment[fraction identifier] A431 and tissue rows (synthetic validation rows unchanged)",
+      "value": "72*k + native fraction number; A431 k: IPG3-10=0, IPG37-49 (3.7-4.9)=1, IPG6-9=2, IPG11-6 (6-11)=3; tissue k: set1 IEF_3-10=0, set1 IEF_37-49=1, set2 IEF_3-10=2, set2 IEF_37-49=3",
+      "source_ids": [
+        "pride-files",
+        "sdrf-spec-format-rules"
+      ],
+      "evidence": "Each strip has at most 72 fractions (fr01-fr72; IPG11-6 fr01-fr60) in the PRIDE file list, so the offset 72 per strip (and per TMT set for the tissue experiment, whose pooled internal standard is in both sets) gives every (source, biological replicate, technical replicate, fraction, label) coordinate a unique value without a row counter. The native fraction number is the value minus 72*k and stays in the data file name; the strip stays in factor value[hirief ph range] and the set in factor value[tmt set]. It is a bijective re-encoding of the file name, not a new fraction.",
+      "locators": {
+        "pride-files": "RAW fileName suffix _frNN and strip token (IPG3-10/IPG37-49/IPG6-9/IPG11-6; set1/set2 and IEF_3-10/IEF_37-49)"
+      }
+    },
+    {
+      "id": "lowercase-factor-names",
+      "location": "factor value[tmt set], factor value[hirief ph range] (header only)",
+      "value": "column names lowercased; values unchanged",
+      "source_ids": [
+        "sdrf-spec-format-rules"
+      ],
+      "evidence": "SDRF column names are lowercase; the published headers factor value[TMT set] and factor value[HiRIEF pH range] are renamed without changing any cell."
+    },
+    {
+      "id": "channel-map-carried",
+      "location": "source name, characteristics[biological replicate], comment[label], factor value[sample class], factor value[gefitinib exposure] (unchanged from the published SDRF)",
+      "value": "A431: 126/127N/127C control, 128N/128C 2 h, 129N/129C 6 h, 130N/130C/131 24 h; tissue set1: 126/127N/127C placenta, 128N/128C liver, 129N/129C kidney, 130N/130C tonsil, 131 pool; set2: 126 tonsil, 127C/128N liver, 128C/129N kidney, 129C/130N/130C testis, 131 pool",
+      "source_ids": [
+        "pride-project",
+        "published-sdrf"
+      ],
+      "evidence": "The PRIDE project description states these channel maps; the published rows follow them and this revision does not change them. The pooled internal standard is one preparation (equal aliquots of the 17 tissue digests) labelled 131 in both sets, so it stays one source; its set1 and set2 rows now differ by fraction identifier, not by technical replicate.",
+      "locators": {
+        "pride-project": "projectDescription"
+      }
+    }
+  ],
+  "artifact_sha256": "67de17d953e3a2a78797400cb0e54b392b2865171650eafe5ace6b61524724a3"
+}
