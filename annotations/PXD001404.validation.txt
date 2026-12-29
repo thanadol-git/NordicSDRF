@@ -1,0 +1,55 @@
+# PXD001404 validation 2026-12-29T16:16:18Z
+# sha256 078f405beddad279d2ca558a93893c1e50bd82cd491db0d6339c04889c7b1c45
+
+## parse_sdrf validate-sdrf --template ms-proteomics (sdrf-pipelines 2.0.0)
+WARNING: Value 'AC=MS:1002038;NT=label free sample' in column 'comment[label]': keys must start with NT, followed by AC, then any other keys
+WARNING: Value 'AC=MS:1001911;NT=Q Exactive' in column 'comment[instrument]': keys must start with NT, followed by AC, then any other keys
+WARNING: Value 'AC=MS:1000422;NT=HCD' in column 'comment[dissociation method]': keys must start with NT, followed by AC, then any other keys
+WARNING: Value 'AC=MS:1001251;NT=Trypsin' in column 'comment[cleavage agent details]': keys must start with NT, followed by AC, then any other keys
+WARNING: Value 'NT=Gln->pyro-Glu; MT=variable;TA=Q;AC=UNIMOD:28;PP=Any N-term' in column 'comment[modification parameters]': keys must start with NT, followed by AC, then any other keys
+WARNING: Value 'NT=Oxidation;MT=variable;TA=M;AC=UNIMOD:35' in column 'comment[modification parameters]': keys must start with NT, followed by AC, then any other keys
+WARNING: Value 'NT=Phospho;MT=variable;TA=S,T,Y;AC=UNIMOD:21' in column 'comment[modification parameters]': keys must start with NT, followed by AC, then any other keys
+WARNING: Term: NT=Strong cation-exchange chromatography;AC=PRIDE:0000561 in column 'comment[fractionation method]', is not found in the given ontology list pride
+Most seems to be fine. There were only warnings.
+exit=0
+
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+## sdrf-tools check
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1700/annotations/PXD001404.sdrf.tsv
+  Terms checked:     16
+  Verified:          14
+  Hallucinated:      1
+  Label mismatches:  1
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154]: 'Gln->pyro-Glu' in comment[modification parameters]
+
+Mismatched:
+  Row(s) [99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154]: expected 'Strong cation-exchange chromatography', got 'Strong cation-exchange chromatography (SCX)'
+exit=1
+
+## sdrf-tools score
+Quality Score: 95/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        67/100 ██████░░░░
+
+  Design issues:
+    - No factor value columns defined
+exit=0
+
+## row-coordinate uniqueness (source, biological replicate, technical replicate, fraction, label)
+rows 154 duplicate coordinates 0
+
+## convert-openms: not run (label-free, not multiplexed)
