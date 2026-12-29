@@ -45,3 +45,7 @@ Precedent: maintainer PR #10652 ("Remove sandbox/PXD065565, now published in dat
 ## Draft message for the maintainers (not posted)
 
 > The Nordic audit finds 108 sandbox folders whose drafts are fully covered by `datasets/` (list attached). Would you prefer one bulk PR that removes them, split by who authored the sandbox entry, or should we leave sandbox cleanup to you? 12 more sandbox entries annotate runs that `datasets/` lacks; we would leave those or promote the missing runs case by case.
+
+## Posted
+
+Asked the maintainers on BigBio #8722 (2026-12-29): https://github.com/bigbio/sdrf-annotated-datasets/issues/8722#issuecomment-8191514655
