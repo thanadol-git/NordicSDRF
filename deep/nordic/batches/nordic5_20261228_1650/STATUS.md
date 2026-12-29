@@ -10,7 +10,7 @@ Source: `promote` queue from the 2026-12-28 full audit (BigBio sandbox drafts wi
 
 | PXD / SDRF | Gate | Rounds | Rows | Notes |
 |-----|------|--------|------|-------|
-| PXD020812 | REVIEW_PENDING | 0 | 338 | Denmark; main file 248 rows (in vivo SILAC epiWAT; digits 1-8 are high-pH fractions, not mice: one source per genotype) + IP file 90 rows (anti-MDM2 vs IgG, 3 antibody experiments); 22 MORC2 IP runs blocked (no deposited search); review running |
+| PXD020812 | REVIEW_PASS | 1 | 338 | Denmark; both files independent PASS (nordic5-20261228-r1); 22 MORC2 runs blocked; PR held pending the BigBio claim decision |
 | PXD036832 | REVIEW_PENDING | 3 | 159 | Sweden; round-3 FAIL → rows 1-143 female + age 9W (time-course cohort 180805, all female), 11 run-sheet conflicts set unresolved; round-4 review running |
 | PXD045141 | BLOCKED | 0 | 0 | Norway; keep in sandbox: LC-MS_files.7z is truncated (548 MB of ~67.3 GB per its 7z header), and no run-to-donor/time-point map explains the 13 runs (paper: 5 donors × 2 time points); see annotations/PXD045141.BLOCKED.md |
 | PXD045452 | REVIEW_PASS | 1 | 87 | Denmark; independent PASS (nordic5-20261228-r1); .mgf peak-list data files accepted (BigBio CI advisory; precedent PXD047091); 14 runs blocked; PR held pending the claim/partial-file decision |

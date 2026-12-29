@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD020812-ip.sdrf.tsv",
+  "artifact_sha256": "63137e225b0b8889ec2903d1c8803e08b3097dccdbe2815f4d2bded6fd3c6fe2",
+  "verdict": "PASS",
+  "summary": "MDM2 co-IP in SILAC 3T3-L1 adipocytes (45 RAW, 90 rows) independently verified: heavy (Arg10/Lys8) = anti-MDM2, medium (Arg6/Lys4) = IgG from channel mass offsets and Mdm2 bait H/L ratios; 3 antibody experiments x 15 gel bands map one-to-one to MDM2_evidence.txt; Cellosaurus CVCL_0123 attributes correct. Only minor issues.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; no producer transcript read; producer manifest/report treated as untrusted; all key claims re-derived from scratchpad/PXD020812 evidence (files.json and pride.json accession PXD020812 verified), RAW headers and MaxQuant outputs"
+  },
+  "evidence_manifest": "annotations/PXD020812-ip.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared ms-proteomics v2.0.0 + vertebrates v1.1.0 + cell-lines v1.1.0 are the correct active templates. parse_sdrf validate-sdrf exit 0 with one warning (recommended comment[technical replicate] absent; v2.0.0 base marks it recommended and forbids a placeholder 1). sdrf-tools structure OK; assay name = file stem; two channels per run."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check 17/17 verified. OLS: adipocyte CL:0000136, SDS PAGE PRIDE:0000568, Trypsin MS:1001251, Q Exactive HF MS:1002523, HCD MS:1000422; UNIMOD:188 Label:13C(6) R (Arg6), UNIMOD:481 Label:2H(4) K (Lys4), UNIMOD:267 Label:13C(6)15N(4) R (Arg10), UNIMOD:259 Label:13C(6)15N(2) K (Lys8) all correct. Cellosaurus CVCL_0123: ID 3T3-L1, SX Male, AG Embryo, derived from whole embryo UBERON:0000922, breed Swiss albino."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "MDM2_evidence.txt 'Max intensity m/z 0/1' vs theoretical unlabelled mass: 1-R peptides ch0 +6, ch1 +10 Da; 1-K peptides ch0 +4, ch1 +8 Da -> MaxQuant L = Arg6/Lys4 (SILAC medium), H = Arg10/Lys8 (SILAC heavy). MDM2_proteinGroups Mdm2 Ratio H/L normalized 4B2 1419, 2A10 269, SMP14 28 vs global median ~1 -> heavy = anti-MDM2, medium = IgG. 55% R / 44% K C-termini -> trypsin. RAW headers: all 45 Q Exactive HF, NCE 28. Antibodies and 'three different MDM2 antibodies in separate experiments' from paper/PRIDE protocol."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "45 data files, all in files.json (PXD020812); MDM2_evidence.txt Raw file/Experiment pairs: IP_Cyt_1-15 -> 4B2, 2A10_1-15 -> 2A10, SMP14_1-15 -> SMP14, matching SDRF antibody/batch columns; fraction identifier equals run suffix for all 45. MORC2 exclusion verified: MORC2_evidence.txt Raw files are 20170705_PH_MORC2IP_1-15 (Reg) and 20180130/20180202 RIME_1st* (RIME), none deposited, so the deposited 2018 MORC2 runs have no evidenced label/search link; blocking is justified."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "3 experiments x 2 channels = 6 source names, 15 gel-band fractions each; biological replicate 1-3 per experiment shared by both channels; factor value[immunoprecipitation antibody] anti-MDM2 vs nonspecific IgG matches characteristics; IgG channel sample type 'negative control'. convert-openms exit 0."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No unsupported subcellular fraction from 'IP_Cyt' run names; SILAC medium/passage/differentiation day left out as unstated; 2A10/SMP14 shared-lysate uncertainty recorded. All cell-line attributes trace to Cellosaurus; channel map traced to deposited search outputs rather than assumed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (declared templates, cache-only; ontology deps absent so structural only) exit 0, warnings only for recommended technical replicate column; sdrf-tools structure exit 0; check CLEAN 17/17; score 95/100 (old-spec flag on technical replicate); convert-openms -t2 exit 0. Ontology resolved separately via OLS4."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "comment[technical replicate] (column absent)",
+      "message": "Recommended column omitted. Each gel band was injected once, so a true value of 1 per run could be stated (it is not a placeholder when single injection is established from the deposited file list).",
+      "evidence": "parse_sdrf warning; convert-openms writes technical replicate 1 for every run anyway."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[enrichment process] = immunoprecipitation",
+      "message": "'immunoprecipitation' resolves in PRIDE/CHMO (CHMO:0001691) and OBI (OBI:0000690) but is not a descendant of EFO:0009090 as the sample-metadata validator expects (warning level).",
+      "evidence": "OLS4 EFO:0009090 hierarchicalDescendants contains no immunoprecipitation term."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[strain or breed] = Swiss albino",
+      "message": "Cellosaurus breed text; no NCBITaxon/OLS exact term (template validator warning level only).",
+      "evidence": "Cellosaurus CVCL_0123 'Breed/subspecies: Swiss albino'; OLS exact search returns nothing."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[biological replicate] 2 (2A10) and 3 (SMP14)",
+      "message": "2A10 and SMP14 runs share acquisition date and sample tag '0808a20'; they may be IPs from one split SILAC lysate, so 2 vs 3 may not be independent biological material. Distinct source names are still correct (different IPs); limitation recorded.",
+      "evidence": "Run names 20170901PH_qe1g_0808a20_{2A10,SMP14}_n; paper says 'separate experiments'."
+    }
+  ]
+}
