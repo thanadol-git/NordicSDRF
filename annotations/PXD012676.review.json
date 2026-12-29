@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD012676.sdrf.tsv",
+  "artifact_sha256": "a353b6eb4499913ca8489f9b64d4812f9ce19156ef4d795437095dac3a685ce2",
+  "verdict": "PASS",
+  "summary": "Independent review of the post-publication update. The only change from the published BigBio file (sha 95c1269e, identical to upstream main and to PRIDE's PXD012676_community_annotated.sdrf.tsv) is 168 cells: the TMT131 reference was split into reference_pool_REFR (56 R-plex rows) and reference_pool_REFG (56 G-plex rows), and comment[technical replicate] went from 2 to 1 on the 56 G-plex reference rows. The deposited PD protein table confirms two separately labelled reference samples (F1 131 REFR, F2 131 REFG), and F1 is the R plex. Technical replicate is now constant within every RAW. Validators pass. No blocker or important findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; producer transcript not read; producer defect-audit and manifest treated as untrusted claims and re-verified against PRIDE API and the deposited Fingolimod_TMT_Proteins.xlsx re-downloaded into a reviewer-only directory"
+  },
+  "evidence_manifest": "annotations/PXD012676.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Header identical to the published file (38 columns, same order); 1120 rows; templates ms-proteomics v1.1.0 + vertebrates v1.1.0 are correct for a Mus musculus TMT DDA dataset (templates.yaml); sdrf-tools structure OK (the published file failed technical-replicate-varies-within-file on 56 G files); coordinate (source, biorep, techrep, fraction, label) unique; (data file, label) unique."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled values changed. sdrf-tools check: 15 verified, 0 hallucinated/mismatched, CLEAN. The parse_sdrf ontology warnings (MS:1003586 not in the PRIDE list, C57BL/6 free text, PRIDE:0000627 parent unverified offline) match the published file exactly."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE project PXD012676 sampleProcessingProtocol (accession checked) says 'two identical reference samples' in a TMT10plex set split in two. The xlsx re-downloaded from PRIDE (sheet SORTED, row 3) has 'F1: 131, Sample, REFR' and 'F2: 131, Sample, REFG'. The F1 codes C6C,C9C,C7C,F6C,F6B,F7C,F7B,F9C,F9B match the SDRF R-plex channels 126-130C (fingolimod 6DM/3RM/1RM poolC; placebo ...), and the F2 codes match the G-plex channels, so REFR=R plex and REFG=G plex. The source suffixes are the depositors' own codes, and no map was invented."},
+    "file_mapping": {"status": "pass", "evidence": "PRIDE files API (2 pages, every projectAccessions contains PXD012676) lists 115 files: 112 .raw, pdResult, xlsx and the community SDRF. The 112 SDRF data files match the 112 RAW files exactly (0 missing, 0 extra). Data-file and label cells are unchanged from the published file."},
+    "design_consistency": {"status": "pass", "evidence": "112 RAW = 2 plexes x 56 fractions, 10 TMT channels each. There are 20 sources, and no source spans both plexes. Each reference source is one physical, separately labelled aliquot measured in one plex only. convert-openms -t2: SUCCESS, 2 fraction groups x 560 rows, 0 duplicate (group, fraction, label), 20 samples (reference samples 10 and 20 in mixtures 1 and 2). REFR and REFG rows carry identical characteristics (pooled, not applicable treatment/time)."},
+    "omission_safety": {"status": "pass", "evidence": "The cell diff vs published is exactly 3 change types totalling 168 cells, all in source name / comment[technical replicate] of TMT131 rows, and all supported by PRIDE + xlsx. No characteristic, factor or comment value was added or altered. Material evidence not omitted: the reference remains annotated as pooled material from all arms."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only (sdrf-pipelines 2.0.0): exit 0, warnings only, identical to the published file's warnings; parse_sdrf convert-openms -t2: exit 0 SUCCESS; sdrf-tools structure exit 0 OK; sdrf-tools check exit 0 CLEAN; sdrf-tools score exit 0 100/100 on all axes; python -m tools provenance check <sdrf> --diff-from <published>: exit 0, 2 entries OK, changed values match the diff; sdrf-tools schema-check evidence.json valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD012676.evidence.json sources[pride_files]",
+      "message": "The manifest records 114 PRIDE files, but the API now lists 115. The extra file is PXD012676_community_annotated.sdrf.tsv, which is byte-identical to the published BigBio file.",
+      "evidence": "The PRIDE files API pages 0-1 return 115 entries. sha256 of the community SDRF = 95c1269e..."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "file",
+      "message": "No comment[reference channel] or comment[sample preparation batch] column. The plex is recoverable from the file series and the convert-openms fraction groups. Adding these columns is optional and outside this minimal update.",
+      "evidence": "The active templates do not require these columns."
+    }
+  ]
+}

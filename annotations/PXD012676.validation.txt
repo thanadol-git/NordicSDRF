@@ -1,0 +1,65 @@
+# PXD012676 validation — annotations/PXD012676.sdrf.tsv
+sha256 a353b6eb4499913ca8489f9b64d4812f9ce19156ef4d795437095dac3a685ce2  (published BigBio version: 95c1269eaa2c2614c520dc1b5b26df2e64045954fafc6d113fea990869338ebd)
+date 2026-12-29; tools: sdrf-pipelines 2.0.0 (/home/thanadol/Documents/GitHub/sdrf-skills/.venv)
+
+## parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates (sdrf-pipelines Version: 2.0.0)
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: NT=mixed mode chromatography;AC=MS:1003586 in column 'comment[fractionation method]', is not found in the given ontology list pride
+WARNING: Term: C57BL/6 in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+## sdrf-tools check --offline
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1952/annotations/PXD012676.sdrf.tsv
+  Terms checked:     11
+  Verified:          4
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit=0
+
+## sdrf-tools score
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit=0
+
+## parse_sdrf convert-openms -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1952/annotations/PXD012676.sdrf.tsv
+Factor columns: ['factor value[sampling time]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (7): dict_keys(['6 week|fingolimod', '9 week|fingolimod', '7 week|fingolimod', '6 week|placebo', '7 week|placebo', '9 week|placebo', 'not applicable|not applicable'])
+Files per condition: dict_values([168, 168, 168, 168, 168, 168, 112])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 1120 times.
+SUCCESS (WARNINGS=1): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1952/annotations/PXD012676.sdrf.tsv
+exit=0
+experimental_design.tsv: 2 fraction groups (R plex = 1, G plex = 2; 560 rows each), 20 samples (10 per mixture; reference = sample 10 in mixture 1 and sample 20 in mixture 2), 0 duplicate (fraction group, fraction, label)
+
+## technical replicate per data file
+data files: 112  files with >1 technical replicate value: 0
+duplicate (source,file,label,fraction,techrep): 0
+
+## sdrf-tools audit-corpus on the repaired file (temporary root datasets/PXD012676/)
+techrep_varies_within_file: gone; remaining finding: multiplex_without_prep_batch (minor, pre-existing, not addressed)
+published file: techrep_varies_within_file (major, 56 files, e.g. 20151105_G11.raw) + multiplex_without_prep_batch (minor)
+
+## evidence manifest
+sdrf-tools schema-check: valid evidence-manifest
+manifest-coverage: 1 pre-existing gap (characteristics[material type] = tissue has no claim; unchanged from published)
+
+## provenance
+entries[0] import (published sha 95c1269e...), entries[1] revise (sha a353b6eb...; 168 cells; columns source name, comment[technical replicate]); provenance check --diff-from published: OK
