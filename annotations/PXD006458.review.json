@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD006458.sdrf.tsv",
+  "artifact_sha256": "1bd8454c7af637722b00a9c4cd69a7daf2b1701ca3ca699da0545338c3d71f0d",
+  "verdict": "PASS",
+  "summary": "Independent review of the techrep_varies_within_file update to the published BigBio PXD006458 SDRF. The cell-level diff against the published file (sha256 93158244..., identical to fresh upstream main) touches only the 207 SILAC heavy rows: source name (207), characteristics[biological replicate] (207 -> pooled) and comment[technical replicate] (204). Technical replicate is now constant in every RAW, heavy sources map 1:1 to the light (source, biological replicate) spiked samples, no duplicate coordinates, and all validator outputs equal the published file's except the removed techrep problem. Pre-existing issues remain and are recorded as minor; none blocks an update scoped to this defect.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261229-1955-r1) without producer transcript; producer defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD006458.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Header identical to the published file (37 columns, 414 rows). Declared templates ms-proteomics v2.0.0 + human v1.1.0. biological replicate 'pooled' is allowed by sample-metadata 2.0.0 (bundled in sdrf-pipelines 2.0.0: 'Use pooled for pooled reference samples only'). (source name, biological replicate, technical replicate, fraction, label) unique across all 414 rows."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No ontology-bearing cell changed. sdrf-tools check gives the same result on published and updated files (34 terms, 29 verified, 4 Cellosaurus-only, 1 pre-existing 'RPMI-8226-LR5' flag whose row carries CVCL_J434)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Paper PMC11162064 (J Transl Med 2024;22:548, cites PXD006458): Methods state 25 ug of each patient sample mixed 1:1 with the super-SILAC library before precipitation/digestion, and all samples analysed in at least three technical replicates, so both channels of one RAW share one injection and technical replicate. The deposited txt207 Class.txt (PXD006458 FTP) assigns each run one Sample and a Tech index; no heavy source covers runs of two different light (source, biorep) samples, and no Class.txt sample is split across heavy sources. Precedent BigBio super-SILAC datasets (PXD000438, PXD000690, PXD009868, PXD012000, PXD021428 in fresh upstream main) all encode heavy biological replicate 'pooled' and one heavy source per spiked sample."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE file list (all entries projectAccessions == PXD006458) has 207 .raw files; the SDRF data-file set is identical (207), each with exactly one SILAC light and one SILAC heavy row. Data file and label columns unchanged row by row versus the published file."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 0 of 207 RAWs carry more than one technical replicate (published: 204). Every heavy source equals 'super-SILAC_standard_' + light sample + '_' + light biological replicate of the same RAW; 66 heavy sources, each mapping to exactly one light (source, biorep). Heavy technical replicates equal the light ones in the same file. Light rows unchanged."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Diff limited to three columns on heavy rows; no new run map, mixture count or batch structure invented (grouping reuses existing light source/biorep). Heavy pooled-sample, individual=pooled and other columns untouched. No removed information other than the meaningless 1..207 counter and the biorep '1' on a pool."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --template ms-proteomics --template human --use_ols_cache_only): exit 0, warnings only, output identical to the published file. sdrf-tools structure: 3 problems, all pre-existing (published: 4, the removed one is technical-replicate-varies-within-file). sdrf-tools check: identical to published. sdrf-tools score: 99/100 both. python -m tools provenance check <sdrf> --diff-from <published>: OK, entry 7 values match the diff, exit 0. Evidence manifest schema-check valid; its sha256 matches provenance evidence_sha256."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name / comment[technical replicate], patients 20288, 35610, 55577, 57632, 64064, 64749, 82429, 84760, 99155 (runs 4-6)",
+      "message": "One light and one heavy source span two acquisition batches (e.g. 150925_SS_20288MM_run1-3 and 20288MM2015_20170620_run1-3, technical replicates 1-6). Whether the later batch re-injected the same spiked digest or a new mix is undocumented.",
+      "evidence": "Class.txt Batch column (150925 vs 20170620; 20170516 vs 20170620); paper says some samples were 'rerun in different batches'. The grouping is inherited from the light rows (pre-existing), so this is not a regression. Optional follow-up: encode comment[technical replicate]/batch explicitly if a source confirms a re-preparation."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "source name, 9 cell-line light sources (e.g. INA-6_SILAC_light biorep 1/2/3)",
+      "message": "source-spans-biological-replicates remains, as in the published file.",
+      "evidence": "sdrf-tools structure on published and updated files. Out of scope for this techrep update."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "characteristics[cell line], characteristics[cellosaurus accession], light patient rows",
+      "message": "'not applicable' reserved word in cell-line columns remains, as in the published file.",
+      "evidence": "sdrf-tools structure reserved-word-not-allowed on both files."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "characteristics[disease], patient_35178_MM and patient_37569_MM",
+      "message": "Author tables disagree: Class.txt Status = MGUS, GroupsSample.txt and file names = MM; SDRF says plasma cell myeloma. Unchanged by this update.",
+      "evidence": "txt207 Class.txt vs GroupsSample.txt. Resolve against paper Supplementary Table 1 in a separate update."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "comment[precursor mass tolerance]",
+      "message": "'not available' makes convert-openms fail; unchanged from the published file.",
+      "evidence": "Producer-reported and consistent with the unchanged cell; no regression."
+    }
+  ]
+}
