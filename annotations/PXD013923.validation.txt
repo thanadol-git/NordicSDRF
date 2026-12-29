@@ -1,0 +1,71 @@
+# Validation: annotations/PXD013923.sdrf.tsv
+sha256 f790af41a8b20e55a5fbcbb2d20e7011e564461802dcfec7df9143df7e67339a
+date 2026-12-29; sdrf-pipelines sdrf_pipelines 2.0.0
+
+## parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0; declared template ms-proteomics v1.1.0)
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Value 'NT=Carbamidomethyl;TA=C;MT=fixed;AC=UNIMOD:4' in column 'comment[modification parameters]': keys must start with NT, followed by AC, then any other keys
+WARNING: Value 'NT=Oxidation;MT=variable;TA=M;AC=UNIMOD:35' in column 'comment[modification parameters]': keys must start with NT, followed by AC, then any other keys
+WARNING: Value 'NT=Phospho;MT=variable;TA=S,T,Y;AC=UNIMOD:21' in column 'comment[modification parameters]': keys must start with NT, followed by AC, then any other keys
+WARNING: Term: malignant melanoma in column 'characteristics[disease]', is not found in the given ontology list mondo;efo;doid;ncit;pato
+WARNING: Term: no enrichment in column 'characteristics[enrichment process]', is not found in the given ontology list pride;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+(Identical warning set to the published file, minus the 21 'source name, assay name duplicated' warnings the published file raised; all remaining warnings pre-exist.)
+
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+## sdrf-tools check
+Hallucination Report: annotations/PXD013923.sdrf.tsv
+  Terms checked:     14
+  Verified:          14
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+## sdrf-tools score
+Quality Score: 98/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   88/100 ████████░░
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Consistency issues:
+    - 'none' in characteristics[treatment] — use 'not available'
+(Published file also scores 98/100; the 'none' treatment note is pre-existing.)
+
+## parse_sdrf convert-openms -t2
+ValueError: Error: Cannot read precursor mass tolerance: not available
+Pre-existing failure, identical on the published file: comment[precursor mass tolerance] is 'not available' (deposited MaxQuant parameters.txt gives only MS/MS tol. FTMS 20 ppm; no precursor tolerance is deposited, so none was invented).
+Probe (temporary copy with placeholder tolerances 20 ppm / 4.5 ppm, NOT shipped): SUCCESS (WARNINGS=2: no dissociation method -> HCD assumed; no TA= on Acetyl). experimental_design.tsv: 54 samples (9 SILAC experiments x 3 labels x 2 enrichment layers), no duplicate errors.
+
+## sdrf-tools audit-existing (--runs = 124 PRIDE .raw, organism Homo sapiens)
+PXD013923 is already annotated (372 rows), but the audit found 1 issue(s):
+
+  MINOR    source_name_convention: source name does not follow <ACCESSION>-Sample-<n>  [ERK1_heavy_phospho]
+
+suggested action: fix
+
+## row-coordinate check (source, biorep, techrep, fraction, label)
+duplicates: 0
+sources: 54
+('enrichment of phosphorylated Protein', 'control', 'BRAF inhibitor dabrafenib') sources 3 biorep [1, 2, 3]
+('enrichment of phosphorylated Protein', 'control', 'ERK inhibitor SCH772984') sources 3 biorep [1, 2, 3]
+('enrichment of phosphorylated Protein', 'control', 'MEK inhibitor trametinib') sources 3 biorep [1, 2, 3]
+('enrichment of phosphorylated Protein', 'none', 'BRAF inhibitor dabrafenib') sources 3 biorep [1, 2, 3]
+('enrichment of phosphorylated Protein', 'none', 'ERK inhibitor SCH772984') sources 3 biorep [1, 2, 3]
+('enrichment of phosphorylated Protein', 'none', 'MEK inhibitor trametinib') sources 3 biorep [1, 2, 3]
+('enrichment of phosphorylated Protein', 'none', 'control') sources 9 biorep [1, 2, 3, 4, 5, 6, 7, 8, 9]
+('no enrichment', 'control', 'BRAF inhibitor dabrafenib') sources 3 biorep [1, 2, 3]
+('no enrichment', 'control', 'ERK inhibitor SCH772984') sources 3 biorep [1, 2, 3]
+('no enrichment', 'control', 'MEK inhibitor trametinib') sources 3 biorep [1, 2, 3]
+('no enrichment', 'none', 'BRAF inhibitor dabrafenib') sources 3 biorep [1, 2, 3]
+('no enrichment', 'none', 'ERK inhibitor SCH772984') sources 3 biorep [1, 2, 3]
+('no enrichment', 'none', 'MEK inhibitor trametinib') sources 3 biorep [1, 2, 3]
+('no enrichment', 'none', 'control') sources 9 biorep [1, 2, 3, 4, 5, 6, 7, 8, 9]
