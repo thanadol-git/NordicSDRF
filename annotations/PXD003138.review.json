@@ -1,0 +1,72 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD003138.sdrf.tsv",
+ "artifact_sha256": "d37a30f1b4d566bb53d700c96ff15c6cd859c136b957e7169862780ad11ed674",
+ "verdict": "PASS",
+ "summary": "Round-2 independent review of the PXD003138 techrep update against upstream bigbio main (sha256 6749183c...): only source name (159 heavy cells), comment[technical replicate] (156 heavy cells) and characteristics[biological replicate] (159 heavy cells, 1 -> pooled) differ; technical replicate is constant in all 159 RAWs, no duplicate coordinates, heavy encoding and 'pooled' supported by PRIDE protocol, MaxQuant ExperimentalDesign, spec README and BigBio precedents. Remaining issues are pre-existing, unchanged and minor for an update scoped to this defect.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "fresh round-2 reviewer agent without producer transcript; producer notes treated as untrusted claims and re-verified"
+ },
+ "evidence_manifest": "annotations/PXD003138.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "Header (35 cols) and 318 rows identical in shape to the published file; parse_sdrf 2.0.0 validate-sdrf ms-proteomics and human both exit 0 with warnings only (pooled-sample SN= list warning and an offline OLS parent-term warning, both present in the published file). Reserved word 'pooled' is allowed for characteristics[biological replicate] (TERMS.tsv 'integer or pooled'; README lines 125, 333, 365)."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "No controlled-vocabulary cell changed versus the published file (column-wise diff: only source name, biological replicate, technical replicate). sdrf-tools check: 27/32 verified, 0 wrong ontology, 0 UNIMOD swaps, 0 label mismatches; the single flag (RPMI-8226-LR5 name, CVCL_J434) and 4 Cellosaurus-only names are identical in the published file."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "Re-read scratchpad/PXD003138/dl/project.json (accession PXD003138 asserted): protocol states equal heavy lysates of 8 lines were mixed into the Super-SILAC mix and that the mix (25 ug) was combined with an equal amount of each unlabeled lysate, supporting one heavy aliquot per light lysate and 'pooled' biological replicate. txt.zip ExperimentalDesign.txt lists one MaxQuant experiment per RAW (SS+<sample>_run<n>), so each RAW is one injection whose two channels share a technical replicate. Paper XML is PMID 38849800 (matches PRIDE reference). Precedents PXD000438 ('super-SILAC standard in <sample>', pooled) and PXD013311 ('super-SILAC reference in <sample>', pooled) confirmed in fresh upstream main."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "159 unique comment[data file] values equal the 159 .raw files in PRIDE files.json (all projectAccessions == PXD003138); each RAW carries exactly one SILAC light and one SILAC heavy row with one shared assay name; file column unchanged from published."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "Recomputed: 0 RAWs with >1 technical replicate (published: 156); light technical replicates unchanged; every heavy source equals super-SILAC_standard_in_<light sample>_biorep<light biorep> (0 mismatches, 59 heavy sources = 59 light sample/biorep lysates); 0 duplicate (source, biorep, fraction, techrep, label) or (source, file, label, fraction, techrep) coordinates; all 159 heavy rows biological replicate 'pooled'. convert-openms -t2 SUCCESS, 5 disease conditions, 2 labels per file."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "No invented maps: heavy names are derived solely from existing light source/biorep values in the same RAW; no new columns, values or batch information added; no light row changed; nothing regressed relative to upstream main (other 32 columns byte-identical)."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "Reviewer re-ran: parse_sdrf validate-sdrf --template ms-proteomics / human --use_ols_cache_only exit 0 (warnings only); parse_sdrf convert-openms -t2 SUCCESS; sdrf-tools structure exit 1 with 3 problems identical to published (published has the extra techrep problem, now gone); sdrf-tools check exit 1 with findings identical to published; sdrf-tools score 99/100; provenance check --diff-from published: chain OK but only verifies entries reachable (tool notes no entry spans published->current directly); --diff-from before-repair-r1 (sha f716973e) OK, entry 9 values match diff; r1 record --diff-from published OK, entry 7 values match diff; entries 0-7 identical to r1 record and entries 0-6 identical to published record."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "pre-existing",
+   "location": "source name, 9 SILAC light cell-line sources (IH-1, INA-6, KJON, Karpas-422, OH-2, Ramos, RPMI-8226-LR5, U-266, VOLIN)",
+   "message": "Light cell-line sources span biological replicates 1/2(/3) (sdrf-tools structure source-spans-biological-replicates).",
+   "evidence": "Identical in published upstream file; not touched by this update. Correction criterion for a later PR: distinct source names per independent lysate, with evidence they are independent cultures."
+  },
+  {
+   "severity": "minor",
+   "category": "pre-existing",
+   "location": "characteristics[cell line], characteristics[cellosaurus accession] on patient rows; characteristics[pooled sample] SN= list on heavy rows",
+   "message": "'not applicable' in cell-line columns and SN= names (IH-1, ...) that are not source names in the file.",
+   "evidence": "Identical in published file; validate-sdrf warns only. Not blocking for this techrep-scoped update."
+  },
+  {
+   "severity": "minor",
+   "category": "pre-existing",
+   "location": "characteristics[cell line] rows 45-51",
+   "message": "'RPMI-8226-LR5' is not the Cellosaurus name for CVCL_J434.",
+   "evidence": "sdrf-tools check flags it identically on the published file; accession unchanged."
+  },
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "annotations/PXD003138.provenance.json",
+   "message": "provenance check --diff-from <published> exits 1 because no single entry spans published->current; the two revise entries verify individually only with the round-1 intermediate (before-repair-r1, sha f716973e).",
+   "evidence": "Chain 6749183c -> f716973e -> d37a30f1 is continuous; both entries verified against their own before-files. Keep the intermediate available or note it in the PR if CI runs --diff-from against upstream."
+  }
+ ]
+}
