@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD018116.sdrf.tsv",
+  "artifact_sha256": "d667c7c9f7787dc09ffaca175b5273bd970aa6629c05843f25094ba1418f7641",
+  "verdict": "PASS",
+  "summary": "Update of published BigBio PXD018116 SDRF (sha 8864...a0, identical to upstream main and PRIDE community SDRF). Only 100 cells changed: TMT126 reference rows get one source per TMT set and technical replicate 1. PRIDE protocol shows each set received its own 30 ug aliquot of the unlabelled CEN.PK 113-7D lysate pool, which was digested and TMT-labelled within that set's preparation (not one labelled digest bridged across sets), so one source per set with biological replicate 'pooled' is correct and the published tech-rep 1/2/3 encoding was a real defect.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; no producer transcript read; producer defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD018116.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Header identical to published (31 cols, ms-proteomics v1.1.0 declared, only template). 300 rows; no duplicate (data file,label) or assay name; technical replicate constant (=1) in all 60 RAWs; fraction identifier constant per RAW."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled-term column changed vs published. parse_sdrf 2.0.0 live OLS validation passed (warnings only). Terms: PRIDE:0000627, MS:1002416, MS:1001251, MS:1002481, UNIMOD:39 Methylthio (MMTS alkylation per protocol), UNIMOD:35, UNIMOD:737. sdrf-tools check flags Methylthio as hallucinated: false positive (UNIMOD:39 label is Methylthio; also present in published file)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "pride.json (accession PXD018116, sha 0eabbb..., matches manifest) sampleProcessingProtocol: 'Aliquots containing 30 ug of total protein from each sample and 30 ug from the reference pool were used for the TMT sample preparation', followed by reduction, FASP digestion, TMT labelling, then 'labelled samples were combined into TMT sets'. Reference pool is a lysate pool. Sets acquired July 2018 vs Nov 2018. sampleinfo.docx (sha 5cc05f..., PXD018116 FTP) 'same reference sample as a control' per set, 126 for all raw files: same material, per-set aliquot. Every sample/label/set assignment in the SDRF matches the sampleinfo table (12 samples + reference)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json all projectAccessions=PXD018116; 60 .raw files in repository, all 60 present in SDRF, no extras; 7/3/5 channels per RAW for sets 180705/180709/181127 as in sampleinfo."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Each source confined to one TMT set; reference sources 'reference-pool aliquot in TMT set <set>' each cover one physical aliquot; biological replicate pooled, pooled sample pooled unchanged. convert-openms -t2 SUCCESS: 15 samples, 3 mixtures, one reference per mixture, 7 conditions. Precedents PXD000690, PXD009868, PXD012000, PXD021428 opened in bigbio main: all encode a pooled reference as one source per mix, biological replicate pooled, technical replicate 1 (SILAC super-SILAC analogues)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell-level diff vs published: only source name (60 TMT126 cells) and comment[technical replicate] (40 cells: 2/3 -> 1) changed; no study-sample row, factor, label, fraction or term altered. No value added beyond cited evidence. Pre-existing gaps (fractionation method column) not regressed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics (sdrf-pipelines 2.0.0): exit 0, warnings only (v1.1.0 version notices). parse_sdrf convert-openms -t2: SUCCESS exit 0. sdrf-tools structure OK; score 100/100; check exit 1 (Methylthio false positive only). provenance check --diff-from published: OK, changed values match diff. schema-check evidence: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "comment[dissociation method], all rows",
+      "message": "Protocol describes SPS-MS3 (reporter ions in MS3 HCD) with 0.6 Da MS/MS tolerance, suggesting ion-trap CID MS2 for identification; HCD-only annotation is unchanged from published and not regressed.",
+      "evidence": "PRIDE dataProcessingProtocol: 'TMT reporter ions were identified in the MS3 higher energy collisional dissociation (HCD) spectra'; fragment tolerance 600 mmu."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "file",
+      "message": "No comment[fractionation method] column despite documented bRP-LC 40->20 concatenated fractions; and sdrf version v1.1.0 triggers upgrade warnings. Both unchanged from published.",
+      "evidence": "PRIDE sampleProcessingProtocol; parse_sdrf warnings."
+    }
+  ]
+}
