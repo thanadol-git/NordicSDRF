@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD060347-dda-pool-phospho.sdrf.tsv",
+  "artifact_sha256": "3d5790c081b540641e46f74e82b8c35155484f255c28a7ecd5a5532fb54b52ba",
+  "verdict": "PASS",
+  "summary": "Independent review of 12 DDA-PASEF runs of one pooled SCAN-B tumour AllPrep-flowthrough library sample found no blocking or important issues; only minor findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261229-r1) without the producer transcript; re-derived evidence from PRIDE record, ZIP central directories, raw headers, LIBRARY.metafile.xlsx, deposited SDRF_FILE.txt and a full streamed read of the deposited spectral library"
+  },
+  "evidence_manifest": "annotations/PXD060347-dda-pool-phospho.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Templates ms-proteomics 2.0.0 + human 1.1.0 re-derived (human tumour pool, no cell line, no clinical columns). Reserved word 'pooled' used only in age/sex/individual (allow_pooled true in human 1.1.0) and pooled sample (allowed value). No factor value column: acceptable for a single pooled library sample with no compared variable (factor values not required by base/ms-proteomics 2.0.0). comment[technical replicate] is recommended (not required) in base 2.0.0; each fraction acquired once."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4 resolved, none obsolete: MS:1003404 timsTOF HT, MS:1001251 Trypsin, MS:1001309 Lys-C, PRIDE:0000627 DDA, PRIDE:0000564 hpHRP, PRIDE:0000609 TCEP, PRIDE:0000599 IAA, MONDO:0007254 breast cancer (exact label), UBERON breast, EFO:0010806 enrichment of phosphorylated protein (child of EFO:0009090 enrichment process, as the sample-metadata 2.0.0 validator requires); UNIMOD 1/4/35/21. sdrf-tools check CLEAN."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE record identity PXD060347 verified (title matches; all 11 files have projectAccessions [PXD060347]). Protocol: library pool = pooled AllPrep flowthroughs, TCEP reduction, IAA alkylation, Trypsin/Lys-C, high-pH RP (XBridge, ammonium formate), Evosep/timsTOF HT DDA-PASEF for library generation; Fe(III)-NTA AssayMAP phosphopeptide enrichment applied to library fractions (\"Samples for spectral library preparation (cell line and Allprep flowthrough fractions)\"), 12 phospho fractions concatenated. Modifications: I streamed the ENTIRE deposited BC_PHOSPHOPROTEOME_LIBRARY.zip entry 20240419.BC.PHOSPHO.library.tsv (1,524,975 transitions) and tallied ModifiedPeptideSequence: S(UniMod:21) 999,448; T(UniMod:21) 205,114; Y(UniMod:21) 40,181; C(UniMod:4) 363,288; M(UniMod:35) 284,216; N-terminal (UniMod:1) 56,367; no other modification; matches the SDRF modification columns exactly. Tolerances 'not available' honest (no FragPipe params deposited)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "12/12 data files map 1:1 to <stem>_d/ folders in the PHOSPHOPROTEOME_LIBRARY_FILES.zip central directory and to LIBRARY.metafile.xlsx File.name; .d naming per spec Bruker rule. Run numbers 474-485, plate S2-D1..D12, all present. No overlap: 510 data files across the six PXD060347-* siblings, 510 unique, equal to the 270 DIA + 240 DDA deposited runs."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "One source name BCpool for all 12 fraction runs (fractions of one pooled sample share source name; same BCpool name used in the sibling pool file, consistent). Fraction identifiers 1..12 equal metafile F01..F12 per run; assay name = file stem; raw headers: 12/12 ACQUISITION_TYPE DDA_PASEF, INSTRUMENT_NAME timsTOF_HT, method 'DDA PASEF-short_gradient_0.5sec_cycletime.m'."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value asserts more than evidence supports: pooled sample left as 'pooled' (members undocumented), age 'pooled' (cohort ages 35-90), tolerances not available. Omissions checked against depositor SDRF_FILE.txt (sex Female, developmental stage adult, phenotype carcinoma) - recorded as minor, not blocking. Enrichment process is supported by the protocol, not added."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Re-run by reviewer: parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0 (warnings only: technical replicate recommended; OLS deps absent); sdrf-tools structure exit 0 (also with current spec /tmp/sdrf-skills-main-wt); sdrf-tools check CLEAN (all terms verified); sdrf-tools score 82/100."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[sex] all rows; characteristics[developmental stage] (absent)",
+      "message": "Sex is 'pooled' and developmental stage is omitted, although the depositor SDRF_FILE.txt gives Female and adult for every BCpool row, and the cohort is women (manuscript: cases 'female'; patient metafile has menopausal status for 134/135; age at diagnosis 35-90).",
+      "evidence": "ftp .../PXD060347/SDRF_FILE.txt BCpool rows: sex Female, developmental stage adult; the producer's manifest says SDRF_FILE.txt was not consulted. 'pooled' is allowed for sex by human 1.1.0, so not blocking.",
+      "correction": "Optionally set characteristics[sex]=female and add characteristics[developmental stage]=adult (matching the DIA siblings), or keep 'pooled' with a manifest note that the pool's members are undocumented."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "characteristics[biological replicate] all rows",
+      "message": "Biological replicate is '1' for a sample flagged characteristics[pooled sample]=pooled; the spec suggests 'pooled' for pooled samples and says not to use 1 as a placeholder.",
+      "evidence": "sample-metadata 2.0.0 biological replicate description; README reserved words table (biological replicate = pooled).",
+      "correction": "Use 'pooled' or drop the recommended column."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[fraction identifier]",
+      "message": "Methods say proteome peptides were concatenated into 24 fractions and phospho into 12, but the deposit holds 48 BCpool proteome fraction runs (F01-F48). The SDRF follows the depositor's LIBRARY.metafile.xlsx and run headers, which is correct; the discrepancy is not recorded in the manifest.",
+      "evidence": "PRIDE sampleProcessingProtocol / manuscript High-pH fractionation; LIBRARY.metafile.xlsx BCpool F01-F48; 48 distinct DDA_PASEF raw runs.",
+      "correction": "Add a manifest limitation noting the 24-vs-48 discrepancy."
+    }
+  ]
+}
