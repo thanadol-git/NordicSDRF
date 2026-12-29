@@ -14,7 +14,7 @@ Step 4: judgement-call inspect findings on published BigBio files (corrected aud
 | PXD025882 | UPDATE, PASS | [#13177](https://github.com/bigbio/sdrf-annotated-datasets/pull/13177) | biological replicate per horse (DIA H1–H3, library A–I); adds evidence + provenance |
 | PXD004163 | UPDATE, PASS | [#13179](https://github.com/bigbio/sdrf-annotated-datasets/pull/13179) | strip-2 fractions +72; 110 missing runs added (34 → 144); TMT126…131 labels; TMT6plex mods |
 | PXD000282 | LEAVE AS PUBLISHED | — | false positive: crude/depleted plasma summed per mouse, never compared; released |
-| PXD006291 | REVIEW FAILED, repairing | — | fraction offset chained two separate tissue TMT sets; set-2 reuses set-1 source names for different individuals |
+| PXD006291 | UPDATE, PASS (round 2) | [#13180](https://github.com/bigbio/sdrf-annotated-datasets/pull/13180) | techrep counter removed; fractions 72·k + well within each plex only; set-2 tissue sources from the PRIDE per-channel description; pool per set; TMT126…131 labels; convert-openms now gives four separate plexes |
 
 ## Audit
 
