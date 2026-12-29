@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD005300.sdrf.tsv",
+  "artifact_sha256": "3999bd5172ccce4a5cd1c80dc09dfd3eea35de72e7810c81cc34e24359bb8b33",
+  "verdict": "PASS",
+  "summary": "Independent review of the PXD005300 update. Exactly 3 columns changed relative to published BigBio (identical to fresh upstream main): technical replicate (64 cells), biological replicate (88), source name (4). Each change is supported by explicit sources. No duplicate coordinates remain and nothing else regressed.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent nordic5-20261229-1952-r1; no producer transcript read; producer defect-audit.md treated as claims and each one re-verified"
+  },
+  "evidence_manifest": "annotations/PXD005300.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Header identical to published (31 columns). Declared templates ms-proteomics v2.0.0 and vertebrates v1.1.0, sdrf version v2.0.0. parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0) exits 0 with declared templates, with explicit -t ms-proteomics -t vertebrates, and in live-OLS mode. Its only warnings are NT/AC key-order warnings, which the published file already has. 128 rows of uniform shape."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled-vocabulary value changed from published. sdrf-tools check: 19/19 terms verified, CLEAN. Live-OLS validate-sdrf: no ontology errors."},
+    "source_evidence": {"status": "pass", "evidence": "The PMC5766163 XML is the cited paper: the title matches and the text cites PXD005300. Methods 'Statistical analysis' gives 4 biological replicates at 3/5/10 months, 2 at 18/24 months, and two LC-MS/MS technical replicates for each biological sample. The PRIDE file names <tissue>_<age>mo_<n>_<m> have n in 1..4 at 3/5/10 months and 1..2 at 18/24 months for every tissue, and m in {1,2} for every n. This matches the paper's age-dependent biological count and constant technical count one to one, so the n=biological / m=technical reading is fixed by the paper and not inferred from file order alone. For the source shift, the PRIDE sdrf.tsv (sampleAccession column) and live BioSamples SAMEA7715884 (heart, 5M) and SAMEA7715885 (kidney, 10M) are both named 'PXD005300-Sample 33'. That confirms the pre-fix source name spanned two tissues and ages, so the published rows were wrong."},
+    "file_mapping": {"status": "pass", "evidence": "PRIDE v3 files/all (projectAccessions={PXD005300}, 258 files) has 128 .raw files, which equal the 128 unique comment[data file] values exactly. Tissue and age in each file name agree with organism part, age and factor values in every row."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed: 64 source names. Each covers exactly one (tissue, age, n) and exactly its two runs m=1,2. Counts per group are 4 tissues x {3,5,10 mo: 4; 18,24 mo: 2} = 64. Sample k maps to Runs 2k-1 and 2k for all rows. In every row biological replicate = n and technical replicate = m. Coordinates (source, biological replicate, technical replicate, fraction, label) are all unique; there were 63 duplicates before the fix. The factors organism part and age match the characteristics."},
+    "omission_safety": {"status": "pass", "evidence": "The diff against published touches only the 3 declared columns (156 cells). No new characteristics were added, and characteristics[individual] is correctly not asserted because cross-tissue animal identity is unstated. No values claim more than the sources show. Known omissions: male sex and C57BL/6J strain are in the paper but not encoded. Both were absent from the published file too, so this is not a regression (minor)."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf: exit 0 for the declared templates (cache), explicit templates (cache) and live OLS. sdrf-tools structure exit 0 (OK); check exit 0 (CLEAN); score 100 on all axes. provenance check --diff-from published: OK, entry 3 changed values match the diff, and sha256_after and evidence_sha256 match the files on disk. sdrf-tools schema-check on evidence.json: valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[sex], characteristics[strain/breed] (absent)",
+      "message": "The paper Methods state male C57BL/6J mice, but neither sex nor strain is encoded. Both were already missing from the published file.",
+      "evidence": "PMC5766163, Materials and Methods 'Animals and tissue collection'."
+    },
+    {
+      "severity": "minor",
+      "category": "upstream",
+      "location": "PRIDE sdrf.tsv / BioSamples SAMEA7715881-86",
+      "message": "The upstream PRIDE SDRF and BioSamples records keep the shifted sample names, so SAMEA7715884 and SAMEA7715885 are both named 'Sample 33'. This could be reported to PRIDE. The BigBio SDRF has no BioSample column, so it is not affected.",
+      "evidence": "BioSamples JSON fetched during review."
+    }
+  ]
+}
