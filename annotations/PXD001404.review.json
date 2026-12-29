@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD001404.sdrf.tsv",
+  "artifact_sha256": "078f405beddad279d2ca558a93893c1e50bd82cd491db0d6339c04889c7b1c45",
+  "verdict": "PASS",
+  "summary": "Proposed update of the published BigBio SDRF changes exactly 98 cells: SCX1-4 technical replicate 1-4 -> 8-11 (removes all 56 duplicate row coordinates) and HpH_Opt1/HpH_Opt2/HpH_Opt_DoubleTiO2 instrument -> Q Exactive Plus (MS:1002634), confirmed from RAW headers. Both changes are correct, evidenced and an improvement; only pre-existing minor issues remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent; no producer transcript read; producer audit treated as untrusted claims and re-derived from the published file, PRIDE records, RAW headers (two re-fetched directly from PRIDE FTP) and validators."
+  },
+  "evidence_manifest": "annotations/PXD001404.evidence.json",
+  "confidence": 0.9,
+  "coverage": {"deposited_runs": 154, "annotated_runs": 154, "matched_runs": 154, "fraction": 1.0, "missing": [], "invented": []},
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Header identical to published (31 columns, 154 rows, trailing LF). sdrf-tools structure OK. comment[sdrf template] NT=ms-proteomics;VV=v2.0.0 on all rows. comment[technical replicate] remains integer >=1 as required (README: integer starting from 1). Row coordinate (source, biological replicate, technical replicate, fraction, label) duplicates: published 56 -> proposed 0."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Only new controlled value is AC=MS:1002634;NT=Q Exactive Plus; OLS4 ms ontology returns MS:1002634 'Q Exactive Plus', is_obsolete=false. All other controlled values unchanged from published; sdrf-tools check reports the same two flags (Gln->pyro-Glu name, SCX label variant) on both versions, i.e. pre-existing."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Instrument: all 154 RAW 16 KiB header extracts (scratchpad/PXD001404/dl/raw16) parsed by reviewer: HpH1-4 and SCX1-4 (112) 'Q Exactive - Orbitrap MS'; HpH_Opt1, HpH_Opt2, HpH_Opt_DoubleTiO2 (42) 'Q Exactive Plus - Orbitrap MS'. Reviewer independently re-fetched HpH_Opt2_07.raw (Q Exactive Plus) and SCX3_11.raw (Q Exactive, byte-identical to producer extract) from ftp.pride.ebi.ac.uk PXD001404. PRIDE sample protocol names 'Q-Exactive Orbitrap or Q-Exactive Orbitrap Plus'. Identity: project.json accession PXD001404 and title match; files.json projectAccessions = {PXD001404}. Design: PRIDE protocol says one NIH/3T3 lysate digest fractionated by SCX and by high-pH RP, 14 fractions each; submitter sdrf.tsv has one source (PXD001404-sample 1) and itself numbers HpH_Opt 5-7, SCX 1-4."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "154 comment[data file] values, unique, equal to the 154 .raw files in the PRIDE file list; every comment[file uri] ends with its data file. Non-raw deposits (2 xlsx, 2 sdrf) correctly not listed. No file mapping changed."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "11 series x 14 fractions recomputed. Each series is an independent fractionation+TiO2 enrichment of the same digest, so a series is a distinct fractionated technical replicate of the single source; HpH k fraction f and SCX k fraction f are different LC-MS runs of different fractions and must not share a coordinate. Distinct indices 1-11 (one per series) are the truthful minimal encoding and follow the pattern the submitter already used for HpH_Opt (5-7). Splitting source names would assert separate biological samples, which the single BioSample (SAMEA7711842) and protocol do not support; sibling files per method are possible but not required since comment[fractionation method] already labels the arm. Technical replicate is constant within each series and fraction identifiers 1-14 unchanged."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell-level diff against published (sha256 603d2e61...e9c6): exactly 98 cells changed (42 instrument, 56 technical replicate), no other cell, column or row altered. No values added beyond RAW-header and PRIDE evidence; source name and biological replicate left as published since separate digests are not documented. provenance check with --diff-from published: OK, entry 3 changed values match the diff."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): proposed exit 0, published exit 0, identical warning sets (key order, 3 unverifiable cache-only lookups, SCX term not in pride list). sdrf-tools structure exit 0; check: same 2 pre-existing flags as published; score 95/100 (design 67: no factor value). python -m tools provenance check --record PXD001404.provenance.json --diff-from published: OK, exit 0."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "file (no factor value column)",
+      "message": "Pre-existing: the compared variable (fractionation method SCX vs hpHRP, and the Opt/DoubleTiO2 protocol) is not encoded as a factor value column.",
+      "evidence": "sdrf-tools score design 67/100 'No factor value columns defined'; same in published. Could add factor value[fractionation method] in a later revision."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "comment[fractionation method], rows 99-154 (SCX)",
+      "message": "Pre-existing: label 'Strong cation-exchange chromatography' differs from the PRIDE:0000561 OLS label 'Strong cation-exchange chromatography (SCX)'; parse_sdrf also warns it is not found in the pride list.",
+      "evidence": "sdrf-tools check label mismatch and parse_sdrf warning present identically in published."
+    },
+    {
+      "severity": "minor",
+      "category": "syntax",
+      "location": "comment[label], comment[instrument], comment[dissociation method], comment[cleavage agent details], comment[modification parameters]",
+      "message": "Pre-existing: key=value pairs written AC-first (and 'Gln->pyro-Glu; MT=' has a stray space); the new Q Exactive Plus value follows the file's existing AC-first order.",
+      "evidence": "parse_sdrf warning 'keys must start with NT, followed by AC' on both versions. sdrf-tools 'hallucinated Gln->pyro-Glu' is a tool false positive: it is the Unimod name of UNIMOD:28."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[technical replicate], SCX rows",
+      "message": "The renumbering 8-11 loses the visible SCX k / HpH k pairing in the submitter's numbering; no source states that these are paired, so this is acceptable.",
+      "evidence": "phosphopeptides.xlsx and PRIDE file list treat each series separately; publication full text not available to confirm pairing."
+    }
+  ]
+}
