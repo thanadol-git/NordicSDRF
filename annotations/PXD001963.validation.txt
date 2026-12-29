@@ -1,0 +1,46 @@
+# PXD001963 validation, round 2 (2026-12-29T19:09:33Z)
+SDRF sha256: aaf2d41f4c848bfa28b7ffb1b9df436e2d4f8477e63c5bca0bd60e06e1447d30
+Declared templates: ms-proteomics v2.0.0, human v1.1.0
+Round-2 change: SILAC heavy rows characteristics[biological replicate] 1 -> pooled; heavy source names super-SILAC_standard_<stem> -> super-SILAC_standard_in_<stem>.
+
+## parse_sdrf validate-sdrf, live OLS
+WARNING: Invalid value 'SN=OH-2;SN=IH-1;SN=KJON;SN=INA-6;SN=LR5;SN=VOLIN;SN=RAMOS;SN=KARPAS-466' - must be one of the allowed values
+Most seems to be fine. There were only warnings.
+(exit 0)
+
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+
+## sdrf-tools check
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1952/annotations/PXD001963.sdrf.tsv
+  Terms checked:     17
+  Verified:          17
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+
+## sdrf-tools score
+Quality Score: 99/100 (Excellent)
+
+  Completeness:  96/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[developmental stage]
+
+## parse_sdrf convert-openms -t2
+On the SDRF as is: ValueError 'Cannot read precursor mass tolerance: not available' (unchanged from the published file; the deposit states no precursor tolerance).
+Diagnostic run on a scratch copy with a placeholder 20 ppm precursor tolerance (not part of the SDRF): SUCCESS (WARNINGS=1). 24 fraction groups (one per RAW), label 1 = light / 2 = heavy, 16 samples.
+
+## sdrf-tools audit-corpus (repaired file as datasets copy)
+action keep, severity minor: no techrep_varies_within_file, no duplicate_row_coordinate; biolrep_all_ones info gone. Remaining minor: multiplex_without_prep_batch (no batches named in deposit); possible_aliquot_split_sources (aliquot1/2 are separately isolated CD138+ aliquots per the paper).
+
+## Published file for comparison
+sdrf-tools structure: technical-replicate-varies-within-file on 22 data files.
