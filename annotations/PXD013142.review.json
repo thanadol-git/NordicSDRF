@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD013142.sdrf.tsv",
+  "artifact_sha256": "8d2783ae022e34b23f5cca5f9a36711cffe770e95cddeff6440b62cf40066b1d",
+  "verdict": "PASS",
+  "summary": "Update of the published BigBio SDRF (sha256 67575a44..., identical to upstream main). All three producer changes were verified against PXD013142 deposited files: the LysC/Try MED-FASP digests of each sample are fractions 1/2 of one MaxQuant Experiment, the instrument is Q Exactive HF in every RAW header, and the two added variable modifications match summary.txt. No duplicate coordinates remain and no other cell changed. Pre-existing design weaknesses (biological replicate numbering, per-sample factor, constant sample-material factor, human template not declared) are not regressions and are listed as minor follow-ups.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent (nordic5-20261229-1952-r1) with no producer transcript; producer notes read only as claims and re-checked against PRIDE API, deposited MaxQuant files and RAW headers re-fetched by HTTP range."
+  },
+  "evidence_manifest": "annotations/PXD013142.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "37 lines (header + 36 runs), 23 columns; declared template ms-proteomics v1.1.0 (only template in comment[sdrf template]); sdrf-pipelines 2.0.0 validate-sdrf exit 0, warnings only (v1.1.0 version/template, identical to published). Modification columns use NT/AC/TA|PP/MT syntax; Acetyl uses PP=Protein N-term without TA, accepted by validator and convert-openms. 36 unique (source name, biological replicate, technical replicate, fraction identifier, label) coordinates; 36 unique assay names and data files."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 12/12 terms verified, CLEAN. MS:1002523 resolved in OLS4 as 'Q Exactive HF', not obsolete. UNIMOD:1 Acetyl, UNIMOD:7 Deamidated, UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation, MS:1001309 Lys-C, MS:1001251 Trypsin, PRIDE:0000627 DDA, MS:1002038 label free sample all verified."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE v3 project PXD013142 (title 'Liver zonation patterns and cell size variability in isolated human hepatocytes'): sampleProcessingProtocol says MED-FASP with Lys-C and trypsin and 'coupled to a Q Exactive HF'. PRIDE file list (43 files, projectAccessions={PXD013142}) gives sizes matching the local summary.txt (12719), parameters.txt (3587), experimentaldesigntemplate.txt (2051) and community SDRF (16974). summary.txt: every _LysC_ file Enzyme=LysC, every _Try_ file Trypsin/P, both files of each pair share an Experiment number, Variable modifications='Oxidation (M);Acetyl (Protein N-term);Deamidation (N)' on all 36 files; parameters.txt Fixed modifications='Carbamidomethyl (C)', MaxQuant 1.6.0.16. RAW headers: all 36 local 64 KiB header reads contain 'Q Exactive HF - Orbitrap MS'; LysC_C3 and Try_F5 re-fetched by me from ftp.pride.ebi.ac.uk are byte-identical to the local copies. The PRIDE project-level instrument cvParam (MS:1001911 Q Exactive) is contradicted by both the protocol text and the RAW headers, so the change to HF is correct."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE lists 36 .raw files; the SDRF lists the same 36 (no missing, extra or duplicated data files). The run-to-sample map equals experimentaldesigntemplate.txt File_name -> Sample_ID for all 36 files and is unchanged from the published file."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "18 source names x 2 digests. MaxQuant puts the LysC and Try files of each Sample_ID in one Experiment (no separate experiment per digest), so encoding them as fractions of one sample (not technical replicates, not separate assays) matches how the authors combined them; convert-openms produces 18 fraction groups, each with Fraction 1 = LysC file and Fraction 2 = Try file, one Sample per group. The 1/2 order is not stated in the deposited files (PRIDE names both enzymes but not their order); it follows the published MED-FASP procedure (Lys-C then trypsin), and the FASTA path in parameters.txt names the MED-FASP authoring lab's processing. Because fraction identifier is a within-sample label bound to the cleavage-agent cell of the same row, the encoding is truthful either way and the manifest states the limitation; not blocking. Only comment[instrument], comment[fraction identifier] (Try rows) and two new modification columns differ from the published file (126 cells, matches provenance entry 1)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every changed value traces to a deposited PXD013142 file (RAW headers, summary.txt) or PRIDE protocol text; no invented maps, no new biological claims. Omissions checked: tolerances and missed cleavages (recommended, not added), human template fields, size-fraction factor; all pre-existing and listed as minor findings. Manifest limitations disclose the unread paywalled paper (Europe PMC/Unpaywall show no OA copy) and the order-of-digest convention."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf 2.0.0 validate-sdrf (live OLS) exit 0, warnings only; -t ms-proteomics --use_ols_cache_only warnings only. parse_sdrf convert-openms -l: SUCCESS (4 default-value warnings), output in reviewer scratch only. sdrf-tools structure: 1 problem, constant-factor-value on factor value[sample material], pre-existing (published had this plus duplicate-row-coordinate, which is now gone). sdrf-tools check CLEAN; score 82/100. tools provenance check <sdrf> --diff-from <published>: OK, changed values match the diff for entry 1. sdrf-tools schema-check evidence.json: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[biological replicate], factor value[experimental condition] rows 1-36",
+      "message": "Pre-existing, not introduced by this change: biological replicate is numbered 1-19 (one per source name) and the factor repeats the source name, so the 18 samples read as 18 independent replicates of 18 conditions. The Sample_IDs show 3 hepatocyte isolation batches (029, 051, 085) x elutriation size fractions (F1-F6, unfractionated).",
+      "evidence": "experimentaldesigntemplate.txt Sample_ID; Europe PMC abstract (counterflow centrifugal elutriation into size fractions). Follow-up: biological replicate per isolation batch and a size-fraction characteristic + matching factor value, once batch=donor is confirmed from the paper."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[sample material]",
+      "message": "Pre-existing: constant factor ('isolated hepatocyte') with no matching characteristics column; sdrf-tools structure reports constant-factor-value.",
+      "evidence": "sdrf-tools structure; same value on all 36 rows in published and updated file."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "comment[sdrf template]",
+      "message": "Pre-existing: human samples but the human template is not declared (validating against it needs characteristics[age] and characteristics[sex]); spec/template declared v1.1.0.",
+      "evidence": "parse_sdrf validate-sdrf -t human: missing age, sex; default validation warns about v1.1.0."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file",
+      "message": "Recommended precursor/fragment mass tolerance and missed-cleavage columns are absent although MaxQuant parameters are deposited.",
+      "evidence": "sdrf-tools score completeness issues; summary.txt Max. missed cleavages column and parameters.txt."
+    }
+  ]
+}
