@@ -22,19 +22,19 @@ deep/nordic/
 
 ## Corpus action status
 
-From [`audits/full.tsv`](audits/full.tsv) (2623 Nordic accessions), audited 2026-12-25 against `bigbio/sdrf-annotated-datasets` upstream `main` (`825b18448`). Always audit against a fresh upstream `main`, not the fork checkout: bulk upstream PRs (#7445, #7816, #7909) add many Nordic PXDs. Live copy: [`audits/STATUS.md`](audits/STATUS.md).
+From [`audits/full.tsv`](audits/full.tsv) (2623 Nordic accessions), audited 2026-12-29 against `bigbio/sdrf-annotated-datasets` upstream `main` (`54b35542f0`), with local annotations from batches through `nordic5_20261229_0957`. Always audit against a fresh upstream `main`, not the fork checkout: bulk upstream PRs (#7445, #7816, #7909) add many Nordic PXDs. Live copy: [`audits/STATUS.md`](audits/STATUS.md).
 
 | Action | Count | Meaning | Queue |
 |--------|------:|---------|-------|
-| `promote` | 7 | Local/sandbox SDRF looks ready; local ones have a current PASS review receipt | [`by_action/promote.txt`](accessions/by_action/promote.txt) |
-| `review` | 1 | Local SDRF without a current PASS review receipt (missing / stale / failed) | [`by_action/review.txt`](accessions/by_action/review.txt) |
-| `fix` | 3 | Major findings; repair before promote | [`by_action/fix.txt`](accessions/by_action/fix.txt) |
-| `annotate` | 106 | Missing locally and in BigBio | [`by_action/annotate.txt`](accessions/by_action/annotate.txt) |
-| `inspect` | 1034 | Needs human judgment (blocked notes, return criteria, BigBio datasets with row-coordinate defects, …) | [`by_action/inspect.txt`](accessions/by_action/inspect.txt) |
-| `keep` | 1362 | Already in `datasets/` without major findings | [`by_action/keep.txt`](accessions/by_action/keep.txt) |
-| `delete_sandbox` | 110 | Leftover / empty sandbox (cleanup) | [`by_action/delete_sandbox.txt`](accessions/by_action/delete_sandbox.txt) |
+| `promote` | 19 | Local/sandbox SDRF looks ready; local ones have a current PASS review receipt | [`by_action/promote.txt`](accessions/by_action/promote.txt) |
+| `review` | 0 | Local SDRF without a current PASS review receipt (missing / stale / failed) | [`by_action/review.txt`](accessions/by_action/review.txt) |
+| `fix` | 4 | Major findings; repair before promote | [`by_action/fix.txt`](accessions/by_action/fix.txt) |
+| `annotate` | 0 | Missing locally and in BigBio | [`by_action/annotate.txt`](accessions/by_action/annotate.txt) |
+| `inspect` | 347 | Needs human judgment (blocked notes, return criteria, BigBio datasets with row-coordinate defects, …) | [`by_action/inspect.txt`](accessions/by_action/inspect.txt) |
+| `keep` | 2067 | Already in `datasets/` without major findings | [`by_action/keep.txt`](accessions/by_action/keep.txt) |
+| `delete_sandbox` | 186 | Leftover / empty sandbox (cleanup) | [`by_action/delete_sandbox.txt`](accessions/by_action/delete_sandbox.txt) |
 
-Since sdrf-skills `22da6c6`, audit-corpus reads the review gate (read-only) and flags `techrep_varies_within_file`, `duplicate_row_coordinate` and miscased standard column names; the 80 BigBio `keep` → `inspect` moves come from those row-coordinate / technical-replicate defects. Refresh counts with a full audit:
+Since sdrf-skills `22da6c6`, audit-corpus reads the review gate (read-only) and flags `techrep_varies_within_file`, `duplicate_row_coordinate` and miscased standard column names. Since `86358f2` (2026-12-29), three heuristics no longer count as major, because neither the spec nor the BigBio CI review treats them as defects: `dia_nt_ac_with_dia_template` is info (the dia-acquisition template recommends `NT=Data-independent acquisition;AC=PRIDE:0000450`; only sdrf-pipelines 0.1.x rejected it), and `fractionation_unspecified` and `factor_without_matching_column` are minor. That moved about 600 published datasets from `inspect` to `keep`. The remaining inspect majors are spec-backed: clinical-only columns without the clinical-metadata template, characteristics that vary without a factor, duplicate row coordinates and technical replicates varying within a file. Refresh counts with a full audit:
 
 ```bash
 python3 scripts/audit_nordic_corpus.py
