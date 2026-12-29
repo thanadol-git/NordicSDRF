@@ -15,7 +15,7 @@ Pilot of update PRs to published BigBio files, after the audit fix in sdrf-skill
 | PXD003165 | CONTRIBUTED | 1 | — | maintainer import; compound; independent PASS; update PR [#13084](https://github.com/bigbio/sdrf-annotated-datasets/pull/13084) |
 | PXD005454 | CONTRIBUTED | 1 | 288 | maintainer import; dose; independent PASS; update PR [#13086](https://github.com/bigbio/sdrf-annotated-datasets/pull/13086) |
 | PXD008648 | CONTRIBUTED | 1 | — | maintainer import; genetic modification; independent PASS; update PR [#13087](https://github.com/bigbio/sdrf-annotated-datasets/pull/13087) |
-| PXD057901-prm | REVIEW_PENDING | 2 | 44 | Denmark; repaired after round-1 FAIL; round-2 review running |
+| PXD057901-prm | CONTRIBUTED | 4 | 36 | Denmark; round-4 PASS (nordic5-20261229-r4) after fixes for labels/sample type, ambiguous E3 runs (4 blocked: PXD057901-prm-e3.BLOCKED.md) and collision energy 30 NCE; [#13131](https://github.com/bigbio/sdrf-annotated-datasets/pull/13131) `datasets/` |
 
 ## Audit
 
