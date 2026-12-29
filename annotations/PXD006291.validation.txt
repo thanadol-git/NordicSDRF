@@ -1,22 +1,12 @@
-# PXD006291 validation (2026-12-29T14:25:44Z)
-# sdrf sha256 (LF-normalised): 67de17d953e3a2a78797400cb0e54b392b2865171650eafe5ace6b61524724a3
+# PXD006291 validation (2026-12-29T15:39:03Z)
+# sdrf sha256 (LF-normalised): 96f1fac3d907598a1d9a84b5f93483bfa9ed983fea35651eea032d4045e41907
 # declared templates: NT=ms-proteomics;VV=v2.0.0 
 
 $ parse_sdrf validate-sdrf -s PXD006291.sdrf.tsv -t ms-proteomics --use_ols_cache_only   (sdrf-pipelines 2.0.0)
 WARNING: Term: placenta, liver, kidney, tonsil, and testis pooled standard in column 'characteristics[organism part]', is not found in the given ontology list uberon;bto
 WARNING: Term: synthetic peptide standard in column 'characteristics[organism part]', is not found in the given ontology list uberon;bto
 WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
-WARNING: Term: NT=TMT 10-plex;AC=MS:1002010;CN=126 in column 'comment[label]', is not found in the given ontology list pride
-WARNING: Term: NT=TMT 10-plex;AC=MS:1002010;CN=127N in column 'comment[label]', is not found in the given ontology list pride
-WARNING: Term: NT=TMT 10-plex;AC=MS:1002010;CN=127C in column 'comment[label]', is not found in the given ontology list pride
-WARNING: Term: NT=TMT 10-plex;AC=MS:1002010;CN=128N in column 'comment[label]', is not found in the given ontology list pride
-WARNING: Term: NT=TMT 10-plex;AC=MS:1002010;CN=128C in column 'comment[label]', is not found in the given ontology list pride
-WARNING: Term: NT=TMT 10-plex;AC=MS:1002010;CN=129N in column 'comment[label]', is not found in the given ontology list pride
-WARNING: Term: NT=TMT 10-plex;AC=MS:1002010;CN=129C in column 'comment[label]', is not found in the given ontology list pride
-WARNING: Term: NT=TMT 10-plex;AC=MS:1002010;CN=130N in column 'comment[label]', is not found in the given ontology list pride
-WARNING: Term: NT=TMT 10-plex;AC=MS:1002010;CN=130C in column 'comment[label]', is not found in the given ontology list pride
-WARNING: Term: NT=TMT 10-plex;AC=MS:1002010;CN=131 in column 'comment[label]', is not found in the given ontology list pride
-There were only warnings, but 13 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
 exit=0
 
 $ sdrf-tools structure PXD006291.sdrf.tsv
@@ -26,7 +16,7 @@ exit=1
 
 $ sdrf-tools check PXD006291.sdrf.tsv --offline
 Hallucination Report: PXD006291.sdrf.tsv
-  Terms checked:     15
+  Terms checked:     5
   Verified:          2
   Hallucinated:      0
   Label mismatches:  0
@@ -59,7 +49,24 @@ Quality Score: 79/100 (Good)
 $ sdrf-tools schema-check PXD006291.evidence.json
 PXD006291.evidence.json: valid evidence-manifest
 
+$ sdrf-tools manifest-coverage PXD006291.sdrf.tsv PXD006291.evidence.json
+Manifest covers every column with a value (17 column(s)).
+
+$ parse_sdrf convert-openms -s PXD006291.sdrf.tsv -t2
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 815 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 815 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 815 times.
+WARNING: "The sdrf with TMT label doesn't contain TMT modification. Adding default variable modifications." occurred 89 times.
+SUCCESS (WARNINGS=4): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1514/annotations/PXD006291.sdrf.tsv
+# experimental_design.tsv: rows per Fraction_Group by plex (from data file name)
+    180   Fraction_Group 1: tissue set1
+    189   Fraction_Group 2: tissue set2
+    440   Fraction_Group 3: A431
+      6   Fraction_Group 4: synthetic
+# MSstats_Mixture count: 4; no label maps to two samples within a fraction group
+# before this revision (labels normalised to TMTnnn in a scratch copy): tissue set1 and set2 both in Fraction_Group 1
+
 $ sdrf-tools audit-corpus (repaired file as datasets/PXD006291)
 action keep severity minor
-  minor fractionation_unspecified PXD006291.sdrf.tsv: 82 distinct fraction identifiers but comment[fractionation method] is missing
+  minor fractionation_unspecified PXD006291.sdrf.tsv: 79 distinct fraction identifiers but comment[fractionation method] is missing
   minor factor_without_matching_column PXD006291.sdrf.tsv: factor value[sample class] has no mirroring characteristics/comment column (sample class, gefitinib exposure, hirief ph range); factors must mirror the sample/run property they compare
