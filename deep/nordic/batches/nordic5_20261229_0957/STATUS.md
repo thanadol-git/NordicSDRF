@@ -11,16 +11,16 @@ Source: 2026-12-29 full audit `fix` queue, minus PXD020157 and PXD016005 (claime
 | PXD / SDRF | Gate | Rounds | Rows | Notes |
 |-----|------|--------|------|-------|
 | PXD003700 | BLOCKED | — | — | Denmark; only change since PASS was the ms-proteomics v2.0.0 bump, but all 4 siblings already FAILED a fresh review at their current digests (Trypsin unsourced; inferred heavy channel / replicates / search mods); paper closed, supplements behind Cloudflare; RELEASED on #8722 |
-| PXD020548-latestage | REVIEW_PENDING | — | 84 | Sweden; organism part per specimen type (Suppl. Table 10); PRIDE TMT flag recorded as resolved conflict (BigBio CI does not run rules --record); review running |
-| PXD020548-library | REVIEW_PENDING | — | 80 | Sweden; fractionation restored (HiRIEF / hpHRP); pooled reference, no factor by design; review running |
+| PXD020548-latestage | CONTRIBUTED | — | 84 | Sweden; organism part per specimen type (Suppl. Table 10); PRIDE TMT flag recorded as resolved conflict (BigBio CI does not run rules --record); independent PASS (nordic5-20261229-r1); [#12659](https://github.com/bigbio/sdrf-annotated-datasets/pull/12659) `datasets/` |
+| PXD020548-library | CONTRIBUTED | — | 80 | Sweden; fractionation restored (HiRIEF / hpHRP); pooled reference, no factor by design; independent PASS (nordic5-20261229-r1); [#12659](https://github.com/bigbio/sdrf-annotated-datasets/pull/12659) `datasets/` |
 | PXD020548-discovery | BLOCKED | — | 144 | Sweden; no well-to-patient map; a data-driven candidate map contradicts sex (EIF1AY) and histology markers, so not used |
 | PXD047707 | BLOCKED | — | — | Sweden; no TMTpro channel map (pdResult has no factors; samples named only by channel; supplement tables per-protein only); sandbox 12-channel map is a regression fit, not used; fractionation method (hpHRP) found and recorded in the blocker note; RELEASED on #8722 |
 | PXD060347 | CHECKING | — | — | Sweden; mixed DDA/DIA needs split; clinical column without template |
-| PXD070680 | REVIEW_PENDING | — | 163 | Denmark; proteome diaPASEF re-verified against authors' Rename.xlsx (Zenodo); DIA bare label, CID, biological replicate = participant; 244 runs stay blocked (sample sheets never deposited); review running |
+| PXD070680 | CONTRIBUTED | — | 163 | Denmark; proteome diaPASEF re-verified against authors' Rename.xlsx (Zenodo); DIA bare label, CID, biological replicate = participant; 244 runs stay blocked (sample sheets never deposited); independent PASS (nordic5-20261229-r1); [#12657](https://github.com/bigbio/sdrf-annotated-datasets/pull/12657) `datasets/` |
 
 ## Audit
 
-_Refreshed 2026-12-29 10:00 UTC_
+_Refreshed 2026-12-29 10:08 UTC_
 
 | PXD | action | severity | findings |
 |-----|--------|----------|----------|

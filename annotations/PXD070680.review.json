@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD070680.sdrf.tsv",
+  "artifact_sha256": "b212257df0bf9f3a6efc0405617cdf343cca80aabb11659ac6ed14826e296204",
+  "verdict": "PASS",
+  "summary": "Independent review of the 163-run skeletal-muscle proteome SDRF found no blocker or important issues. All 163 rows match the authors' Rename.xlsx (Zenodo 10.5281/zenodo.21977686): participant, group, time point, clamp condition, BeatBox batch and MS batch, with 0 mismatches. Technical values were re-derived from raw analysis.tdf headers and the proteome .sne settings. Excluding the 244 runs (phospho, interactome, Post-IP, myotubes, outlier S38) is justified, because no deposited run-to-sample map exists for them. Five minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; no producer transcript read; producer report/manifest treated as untrusted and every key claim re-checked against scratchpad/PXD070680 evidence (accession/identity verified)"
+  },
+  "evidence_manifest": "annotations/PXD070680.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "The file has 163 rows and 48 columns. It declares ms-proteomics v2.0.0, human v1.1.0, dia-acquisition v1.1.0 and clinical-metadata v1.0.0, and all four exist in the current spec (/tmp/sdrf-skills-main-wt). The required columns for each are present. Age is 'not available', which the human template allows. Structured values are well formed. The bare 'label free sample' and the bare 'Data-independent acquisition' match the spec examples and the dia-acquisition template. Source names, assay names and data files are each unique (163). sdrf-tools structure reports OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check verified 17 of 17 accessioned terms: MS:1003005, MS:1001251, MS:1001309, MS:1000133, MS:1000084, PRIDE:0000609, PRIDE:0000600 and UNIMOD:4/1/35 with the correct targets. The bare labels were resolved via OLS: skeletal muscle (BTO:0001103), vastus lateralis (UBERON:0001379/BTO), obesity (EFO/DOID), type 2 diabetes mellitus (MONDO:0005148), normal (PATO:0000461), adult, High-Intensity Interval Training (NCIT:C185297) and label free sample (MS:1002038). Phenotype values are free text, which TERMS.tsv allows. treatment status uses the fixed clinical-template values."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Every source's identity was checked: PRIDE PXD070680 (title matches; DOI 10.1126/sciadv.aeg8071), Zenodo record 21977686 (title HIIT_Muscle_Phosphoproteomics_FLS, which links the article), and the paper PMC13819131. Rename.xlsx (sha256 fad4f091…, 31785 bytes, the same size as the zip entry data-raw/Rename.xlsx) maps S01–S37 and S39–S164. For all 163 rows, participant, Group to disease, Timepoint to treatment status, Condition to phenotype, BeatBoxBatch to sample preparation batch and MSBatch to lc batch match with 0 mismatches. Each participant has a single group. Methods confirm vastus lateralis biopsies, basal and insulin clamp biopsies, TCEP/CAA, and trypsin + LysC. Raw analysis.tdf headers (7 runs, all 4 dates) give InstrumentName timsTOF Pro, MS1 100–1700, 32×26 m/z windows covering 400–1201, CE 20–57.25 eV and FragmentationMode 0 = CID. The proteome .sne (R1051) gives fixed Carbamidomethyl (C) and variable Acetyl (Protein N-term) and Oxidation (M), with DynamicTolerance, so 'not available' tolerances are correct. No per-participant value is derived from the Table S1 group means: age is 'not available'."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "The PRIDE file list (accession PXD070680, 407 runs) has 164 R1051 proteome .d.zip files. The SDRF references 163 of them, all present, with no duplicates. The only proteome file not referenced is S38_B-D2_1_8479.d.zip. The R code and the Methods exclude it as the outlier, and Rename.xlsx omits it. The phospho (164), DDA interactome (48), Post-IP (24) and myotube (7) runs are left out and recorded in PXD070680.BLOCKED.md."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 44 participants (lean 16, obese 14, T2D 14 before HIIT; 15, 14 and 12 after), matching the paper's Methods n. There are 12 cells of group × pre/post × basal/insulin, with 11–15 runs each. The 163 (individual, time point, condition) combinations are unique, so each biopsy has its own source name. The three comparisons (disease, treatment status, phenotype) are each encoded as characteristics plus a matching factor value. characteristics[biological replicate] holds the participant number. It is distinct within every factor-value group and shared across one man's biopsies, consistent with characteristics[individual]. This is acceptable for a paired design, and no participant is split across groups. The BeatBox lysis batches (7) and MS batches (4, one-to-one with the acquisition dates) are recorded as batch comments, and the paper confirms 7 lysis batches."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value asserts more than its evidence. Age, ancestry and BMI are not filled from cohort means. The 244 excluded runs have no evidenced map. The phospho R code reads a separate Info.xlsx with different columns (Current_Column_Title, ID, label), which is absent from Zenodo and GitHub. The paper says only that the proteome and phospho samples come from the same digests, not that phospho S## equals proteome S##. Applying Rename.xlsx to phospho runs would therefore be unsupported inference, and S38's identity cannot be deduced uniquely: about 7 other biopsies are also missing relative to the paper's n. Specimen identity is kept: tissue, vastus lateralis, male, adult, clinical group."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf 2.0.0 validate-sdrf passed (exit 0, warnings only: comment[technical replicate] missing) in three ways: with the declared templates, with each of the four templates alone, and with --strict-ontology. Its OLS extras are not installed, so its ontology checks did not run. sdrf-tools check covered those terms (CLEAN 17/17), and I checked the bare labels with sdrf-tools ols. sdrf-tools structure OK (exit 0); score 93/100 (exit 0)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "technical-value-semantics",
+      "location": "comment[collision energy] rows 1-163",
+      "message": "'20 eV;57.25 eV' is written in the stepped-CE syntax, but diaPASEF applies a linear CE ramp across ion mobility, not stepped CE. A reader may parse it as two stepped energies.",
+      "evidence": "In the S01 analysis.tdf, CE varies per window from 20.0 to 57.2 eV. The paper says CE 'decreased linearly from 59 eV … to 20 eV'. TERMS.tsv defines the ';' form as stepped. Correction: keep the value with the ramp documented in the report, or use 'not available' and record the ramp in the report or manifest if downstream tools treat ';' as stepped."
+    },
+    {
+      "severity": "minor",
+      "category": "source-conflict",
+      "location": "comment[instrument] rows 1-163",
+      "message": "The raw headers say timsTOF Pro (MS:1003005), while the paper Methods and PRIDE say timsTOF Pro 2. The SDRF follows the headers, and the manifest documents the conflict. Only 7 of 163 headers were read.",
+      "evidence": "In all 7 headers, GlobalMetadata InstrumentName = timsTOF Pro, InstrumentRevision 1 and serial 1854399.10434 (one instrument). Correction (optional): read more headers or ask the submitters. Change to MS:1003230 only if a run-level source says Pro 2."
+    },
+    {
+      "severity": "minor",
+      "category": "modelling",
+      "location": "characteristics[phenotype] / factor value[phenotype]",
+      "message": "Basal vs insulin-stimulated is an in-vivo hyperinsulinemic-euglycemic clamp, which is an applied perturbation. It is encoded as phenotype. The encoding is machine-readable and correct per row, but a treatment or compound plus sampling-time encoding would be more conventional.",
+      "evidence": "Methods: biopsies were taken after the 2-hour basal equilibration and after the 3-hour insulin-stimulated clamp period. Phenotype accepts free text, which TERMS.tsv allows. No change required."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "comment[technical replicate] (absent)",
+      "message": "The replicate structure is known (one injection per biopsy), but the recommended column is absent.",
+      "evidence": "parse_sdrf warning. There is one data file per source name, and the producer report states one injection per biopsy. Correction (optional): add comment[technical replicate] = 1 as a genuine value."
+    },
+    {
+      "severity": "minor",
+      "category": "specificity",
+      "location": "characteristics[disease] T2D rows (49)",
+      "message": "The paper describes the T2D group as 'men with obesity and T2D' (weight-matched to the obese group). Only type 2 diabetes mellitus is recorded, so the obesity comorbidity is not shown.",
+      "evidence": "Methods/Results: 'glucose-tolerant men with obesity (obese, n = 14) and men with obesity and T2D'. Correction (optional): record the comorbidity, e.g. in characteristics[pre-existing condition] = obesity on T2D rows. The disease factor stays as it is."
+    }
+  ]
+}

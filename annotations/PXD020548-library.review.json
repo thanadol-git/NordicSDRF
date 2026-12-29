@@ -1,69 +1,65 @@
 {
- "schema_version": 1,
- "artifact": "annotations/PXD020548-library.sdrf.tsv",
- "artifact_sha256": "c33395b67dc55b13bb16383ac45c75714ecd45b5794aab6ffe92dba90bddd9bd",
- "verdict": "PASS",
- "summary": "80-run DDA spectral-library SDRF (one 129-tumor pool, HiRIEF and high-pH aliquots) independently verified against PRIDE protocol, files/all and RAW headers; only minor findings.",
- "reviewer_context": {
-  "independent": true,
-  "context": "fresh-context reviewer subagent; no producer transcript or report.md read; all sources re-fetched into private scratchpad review-PXD020548/ (PRIDE v3 project+files/all with projectAccessions=PXD020548, Europe PMC fullTextXML PMC7612062 title-checked, Supplementary_Tables.xlsx and Source Data from PMC open-data bucket PMC7612062.1, RAW headers by HTTP range)"
- },
- "evidence_manifest": "annotations/PXD020548-library.evidence.json",
- "confidence": 0.85,
- "checks": {
-  "spec_compliance": {
-   "status": "pass",
-   "evidence": "Templates ms-proteomics 1.1.0 + human 1.1.0 (DDA, so no dia-acquisition); required columns present; biological replicate 'pooled' allowed by sample-metadata pattern; parse_sdrf validate-sdrf -t ms-proteomics -t human exit 0 'Everything seems to be fine'; structure OK."
+  "schema_version": 1,
+  "artifact": "annotations/PXD020548-library.sdrf.tsv",
+  "artifact_sha256": "9bee4e410d6401b87778cfceeb2457d9cc63a700afafcfad5b783dca8859b728",
+  "verdict": "PASS",
+  "summary": "80-run DDA spectral-library SDRF for one pooled NSCLC peptide reference split into a HiRIEF (IPG 3-10) and a high-pH RP aliquot; fractionation terms, fraction identifiers, acquisition and file mapping verified. No factor column is correct for a single pooled reference. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261229-r1); no producer transcript read; evidence re-opened from scratchpad/PXD020548/dl (PRIDE v3 record + files/all with 310/310 projectAccessions=PXD020548, PMC7612062.1 text with PMID 34870237, Supplementary Tables xlsx Table10-LS-Cohort re-exported) plus fresh FTP range reads"
   },
-  "ontology_integrity": {
-   "status": "pass",
-   "evidence": "OLS4: PRIDE:0000566 High-resolution isoelectric focusing (HiRIEF), PRIDE:0000564 High-pH reversed-phase chromatography (hpHRP), PRIDE:0000627 Data-dependent acquisition, MONDO:0005233 non-small cell lung carcinoma; sdrf-tools check 14/14 verified, CLEAN."
+  "evidence_manifest": "annotations/PXD020548-library.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared ms-proteomics 2.0.0, human 1.1.0, oncology-metadata 1.0.0; parse_sdrf validate-sdrf exit 0 declared and per template; sdrf-tools structure OK; 80x39; dedup coordinate (source, biorep, techrep, fraction, label) unique. No factor column is permitted for a genuinely single-condition dataset (format-rules: advisory no_factor_value, never invent a constant factor)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check 14/14 CLEAN; OLS4: PRIDE:0000566 'High-resolution isoelectric focusing (HiRIEF)', PRIDE:0000564 'High-pH reversed-phase chromatography (hpHRP)', PRIDE:0000627 'Data-dependent acquisition', none obsolete; MONDO:0005233 NSCLC."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE sampleProcessingProtocol: pooled peptides from 129 tumour samples, 2 mg split in two, one by HiRIEF (IPG-IEF pH 3-10, 72 wells consolidated to 40) and one by basic-pH RP HPLC (96 -> 40); each of 80 fractions analysed by DDA on Q Exactive HF, HCD 25% NCE, survey 400-1200 m/z. Range-read RAW header of LC-LIBRARY_HipH_fr10: Q Exactive HF, TopN 20, isolation 2.0 m/z, MS1 400-1200, MS2 200-2000, NCE 25. PRIDE disease NSCLC (DOID:3908), organism part Lung (BTO:0000763)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "80 unique RAW files, all present in PRIDE files/all: 40 MPNGMLOYP_20191028_LC-LIBRARY_IPG3-10_frNN -> HiRIEF and 40 MPNGMLOYP_20191104_LC-LIBRARY_HipH_frNN -> hpHRP with no cross-assignment; comment[fraction identifier] equals frNN for all 80 rows."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "One source name (pooled reference), biological replicate/individual/pooled sample = pooled. The two independently fractionated aliquots are distinguished by technical replicate 1 (HiRIEF) / 2 (hpHRP), which is semantically an aliquot split, not a row counter, and keeps overlapping fraction numbers unique. No compared groups exist, so no factor column."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Pool members are not listed anywhere, so no SN= expansion or member demographics are invented; age/sex/ancestry not available. TMT flag rejected as for the latestage sibling (label-free DDA of unlabelled peptides). TopN 10 (PRIDE) vs 20 (RAW) noted, not encoded. Modifications disclosed as inferred Spectronaut/Pulsar defaults."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, structural) exit 0; sdrf-tools structure exit 0, check exit 0 CLEAN 14/14, score 92/100 (missing recommended cell type/developmental stage; no factor columns); schema-check evidence manifest valid."
+    }
   },
-  "source_evidence": {
-   "status": "pass",
-   "evidence": "PRIDE sampleProcessingProtocol: pool of peptides from 129 tumor samples, 2 mg split into two aliquots, one HiRIEF (IPG pH 3-10, 72 wells consolidated to 40) and one high-pH RP (96 consolidated to 40), 80 fractions run DDA on Q Exactive HF, HCD 25% NCE. RAW headers (IPG3-10_fr01, HipH_fr40): 'Q Exactive HF - Orbitrap MS', FULL MS / DD-MS2 (TOPN), Full MS 400-1200 m/z, dd-MS2 scan range 200-2000 m/z, 30,000 resolution, nce: 25. Label-free per paper; PRIDE TMT fields come from companion PXD020191. Modifications = Pulsar defaults per 'All parameters were set as default' (acceptable, disclosed)."
-  },
-  "file_mapping": {
-   "status": "pass",
-   "evidence": "40 MPNGMLOYP_20191028_LC-LIBRARY_IPG3-10_frNN + 40 MPNGMLOYP_20191104_LC-LIBRARY_HipH_frNN, all in files/all, unique, none shared with latestage or discovery siblings. Fraction identifiers equal the frNN number in each file name (IPG: 1-19,27-31,36-42,50-53,64-66,71-72; HipH: 1-40); (technical replicate, fraction) pairs are unique."
-  },
-  "design_consistency": {
-   "status": "pass",
-   "evidence": "Single pooled source name NSCLC_tumor_pool_129 with pooled sample = pooled and biological replicate = pooled; the two fractionated aliquots are technical replicates 1 (HiRIEF) and 2 (hpHRP), matching the fractionation method column. No compared groups, so no factor is required."
-  },
-  "omission_safety": {
-   "status": "pass",
-   "evidence": "Pool members are not listed anywhere, so no SN= expansion is invented; demographics not available; reduction/alkylation reagents not named in PRIDE/paper and left not available; tolerances not stated and left not available."
-  },
-  "deterministic_validation": {
-   "status": "pass",
-   "evidence": "parse_sdrf validate-sdrf exit 0; sdrf-tools structure/check/score exit 0; scripts/run_nordic_batch.py nordic5_20261226_1231 --no-branch exit 0; check CLEAN 14/14; score 92/100 (missing optional cell type/developmental stage, no factor). Batch audit lists for this file only no_factors (minor) and review_missing (major, cleared by this review)."
-  }
- },
- "findings": [
-  {
-   "severity": "minor",
-   "category": "source-evidence",
-   "location": "characteristics[disease] all rows",
-   "message": "Which tumors went into the 129-sample pool is not stated; the discovery cohort includes 2 SCLC reference samples, so the pool may not be purely NSCLC.",
-   "evidence": "PRIDE protocol ('129 different tumor samples'); paper Results 1 (141 NSCLC + 2 SCLC).",
-   "correction": "Acceptable as the study/PRIDE disease; optionally note the uncertainty in the manifest or use lung carcinoma."
-  },
-  {
-   "severity": "minor",
-   "category": "completeness",
-   "location": "file",
-   "message": "No factor value column; recommended characteristics[cell type] and [developmental stage] absent (sdrf-tools score).",
-   "evidence": "Single pooled reference sample; batch audit no_factors is minor.",
-   "correction": "Optional: add the two recommended columns as not available."
-  },
-  {
-   "severity": "minor",
-   "category": "provenance",
-   "location": "evidence.json",
-   "message": "RAW TopN is 20 while PRIDE text says top 10; already recorded as a limitation, no column affected.",
-   "evidence": "IPG3-10_fr01 header 'TopN 20'.",
-   "correction": "None needed."
-  }
- ]
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD020548.report.md Validation section",
+      "message": "Report states score 100 for the library; sdrf-tools score returns 92/100 (Completeness 91, Design 67).",
+      "evidence": "sdrf-tools score annotations/PXD020548-library.sdrf.tsv. Correct the report text."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file",
+      "message": "DDA isolation width (2.0 m/z per RAW header) could be recorded in comment[isolation window width]; oncology-metadata is declared but no oncology column is used.",
+      "evidence": "RAW header HipH_fr10 'Isolation window 2.0 m/z'. Optional."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[modification parameters]",
+      "message": "Modifications are inferred Spectronaut defaults; keep disclosed.",
+      "evidence": "PRIDE dataProcessingProtocol: 'All parameters were set as default'."
+    }
+  ]
 }
