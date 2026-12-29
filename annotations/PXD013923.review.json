@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD013923.sdrf.tsv",
+  "artifact_sha256": "f790af41a8b20e55a5fbcbb2d20e7011e564461802dcfec7df9143df7e67339a",
+  "verdict": "FAIL",
+  "summary": "Three of the four claimed changes hold up against the evidence. (1) ERK1b is a re-injection of ERK1 and is now technical replicate 2. (2) Heavy and light sources are now per experiment and label, numbered 1-3 and 1-9. (3) The ERK3 P02-P06 treatment fix is correct. The fourth does not: the super-SILAC medium channel now carries biological replicates 1-3 within each inhibitor. The paper describes the medium channel as one pooled reference made from cells of all treatment conditions, not a drug-specific condition run in triplicate, so this numbering asserts a design the evidence contradicts. The spec allows 'pooled' for characteristics[biological replicate]. Everything else is valid, and the diff touches only the 5 claimed columns (680 cells).",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent. Did not read the producer transcript. Re-fetched PRIDE project, file list and summary.txt (hash matches the evidence manifest), the PMC6659682 full text (BioC) and RAW file headers (first 64 KiB) on its own."
+  },
+  "evidence_manifest": "annotations/PXD013923.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Same 39 columns and the same row order (data file + label) as the published file. 124 unique assay names. No duplicate (source, biological replicate, technical replicate, fraction, label) coordinate; the published file had 21. parse_sdrf validate-sdrf exits 0 with warnings only, and all of them pre-exist."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No new controlled terms were introduced: 'control' already existed in both treatment columns. sdrf-tools check verified 14/14 terms, CLEAN. The OLS-cache warnings (malignant melanoma, no enrichment, pride:0000627) are identical in the published file."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "ERK1b: summary.txt (sha256 f20d4906...) places the 7 timestamp-suffixed ERKi S files in experiment ERK1b with the same fractions 7-13 as ERK1. Their RAW headers show the same sample file stem, the same method and the same autosampler vial (S01 = D10 in both; S015 = E4 in both). That is an Xcalibur re-run of the same vials, so technical replicate 2 is supported. Light: the paper says 'Each treatment condition was repeated in triplicate with an associated DMSO control', which supports 9 independent DMSO cultures numbered 1-9. Heavy: three experiments per inhibitor in summary.txt support 1-3. ERK3 fix: published P02-P06 gave all three labels none/ERK inhibitor, unlike ERK3 P01, the ERK3 S files and every other experiment, so restoring light none/control and medium control/drug is correct. Medium channel: the paper calls it 'a super-SILAC mix of cells from all treatment conditions', and PRIDE says it 'was not utilized for further analysis'. The new medium biological replicates 1-3 per inhibitor are therefore unsupported."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "The 124 comment[data file] values equal the 124 .raw files in the PRIDE file list (projectAccessions = PXD013923); each file has 3 label rows. Every row agrees with summary.txt: experiment = source prefix (ERK1b -> ERK1 with technical replicate 2), proteome for fractions 1-6, phospho for 7-13, and fraction identifier = fraction, minus 6 for phospho (0 mismatches)."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "54 sources = 9 experiments x 3 labels x 2 layers. Heavy is numbered 1-3 within each drug and light 1-9 within DMSO, which is consistent. Medium is numbered 1-3 per drug, yet every medium channel is the same kind of pooled all-condition reference. The pooled reference is thus split into three drug-specific 'triplicates', and the light and medium groups follow incompatible numbering logic. Phospho and proteome sources of one experiment carry the same replicate numbers, which is consistent."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "The medium-channel replicate numbering adds a claim that neither the paper nor summary.txt supports: that the super-SILAC reference is a drug-specific condition with three independent cultures. The source-name strings do not hide anything else; treatment differences remain in characteristics[treatment] and the factor value columns."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf --use_ols_cache_only (sdrf-pipelines 2.0.0) exits 0 on the proposed file: 8 pre-existing warnings plus the cache note. The published file gives the same warnings plus 124 duplicate 'source name, assay name' warnings. sdrf-tools structure: OK. check: CLEAN 14/14. score: 98/100, same as published. provenance check --diff-from published: OK, and entry 4's changed values match the diff."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design",
+      "location": "characteristics[biological replicate], all 124 'SILAC medium' rows (sources *_medium_phospho / *_medium_proteome)",
+      "message": "The super-SILAC medium channel is numbered as biological replicates 1-3 within each inhibitor, which implies a drug-specific condition in triplicate. It is a pooled reference made from cells of all treatment conditions. Correction criterion: set characteristics[biological replicate] to 'pooled' on all medium rows (TERMS.tsv lists allow_pooled = true for this column). Keep one medium source per experiment only if per-experiment preparation can be justified; otherwise use one shared source. Do not use numbering that ties the reference to one inhibitor.",
+      "evidence": "PMC6659682 Results: medium-labelled cells are 'a super-SILAC mix of cells from all treatment conditions'. PRIDE data processing protocol: the medium super-SILAC control 'was not utilized for further analysis'. summary.txt shows no drug-specific medium material."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "characteristics[treatment] / factor value[treatment] on all SILAC medium rows ('control' + '<this experiment's drug>')",
+      "message": "Pre-existing: the medium reference is encoded as control plus the drug of its own experiment. The material is a mix of every treatment condition, and as a factor it forms a spurious third condition group per drug. Consider a neutral reference encoding (for example characteristics[pooled sample] = pooled with treatment 'not applicable') together with the replicate fix.",
+      "evidence": "Paper super-SILAC description, as above. The same encoding appears in the published file."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "source name, *_phospho vs *_proteome pairs",
+      "message": "Pre-existing: the proteome and phospho layers of one experiment come from the same 1:1:1 SILAC mix (one digest, SCX-fractionated, then TiO2 for phospho), yet they keep separate sources. This is acceptable as inherited, because the replicate numbers agree across the pair and the layers differ in characteristics[enrichment process]. Sharing a source per experiment and label would be more faithful.",
+      "evidence": "PRIDE and paper Methods: one mixed 8+8+8 mg sample per experiment, SCX fractions, 7 TiO2-enriched and 6 proteome fractions. summary.txt gives one Experiment name for both P and S files."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "file-level",
+      "message": "Pre-existing validator warnings, unchanged from the published file: sdrf version and template v1.1.0; modification parameter key order (NT/AC first); 'malignant melanoma' and 'no enrichment' not found in the OLS cache; 'none' in the first characteristics[treatment] column (score note). comment[precursor mass tolerance] is 'not available', so convert-openms fails as it does on the published file.",
+      "evidence": "parse_sdrf and sdrf-tools score output on both versions."
+    }
+  ]
+}
