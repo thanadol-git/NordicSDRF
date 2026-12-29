@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD004163.sdrf.tsv",
+  "artifact_sha256": "d5a413f5c62814bb4db44e446fce70eb1cc22aaf6e26810eea29ee675c2ebfb0",
+  "verdict": "PASS",
+  "summary": "The proposed update of the published BigBio PXD004163 SDRF (sha256 4c7bd4ba...1b193, 34 runs) is correct, has evidence behind it, and is clearly better than the published file. It now covers all 144 deposited RAW files (72 per HiRIEF strip) x 10 TMT channels. The 30 duplicate coordinates are gone because pH 3.7-4.9 wells are offset by +72, which matches the BigBio PXD061758 convention for the same lab. The channel map matches PRIDE's published map on all 1440 rows. Labels, TMT modifications, HCD, 30% NCE and 10 ppm are all supported by PRIDE, the paper and the RAW header. The diff against the published file shows only the claimed changes. Only minor findings remain, most of them pre-existing.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent. I did not read the producer transcript. Every claim was re-derived from the published SDRF, PRIDE project and file records (projectAccessions checked = PXD004163), Zhou 2016 Oncogene full text (PMC5311252, PMID 27477696, which names PXD004163), the RAW header of IPG3-10 fr01, Cellosaurus CVCL_D054, OLS and the spec TERMS.tsv."
+  },
+  "evidence_manifest": "annotations/PXD004163.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "28 columns on all 1440 rows. Factor column last, lowercase factor value[treatment] mirrored by characteristics[treatment]. sdrf-tools structure OK. All required ms-proteomics columns are present. Labels follow the TMT10plex convention (TMT126..TMT131). Collision energy uses the spec pattern '30% NCE'. comment[fractionation ph range] is a custom comment column that is not in TERMS.tsv (minor finding)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check verified 12 of 13 terms. The one flag is U1810: Cellosaurus CVCL_D054 lists U1810 as a synonym of U-1810, and the value is pre-existing. OLS resolves PRIDE:0000566 to 'High-resolution isoelectric focusing (HiRIEF)'. It is not obsolete, and its parent PRIDE:0000553 Isoelectric focusing sits under fractionation method. MS:1000422 is beam-type CID (HCD), as the spec requires. UNIMOD:737 TMT6plex is the correct mass for TMT10plex reagents (format-rules). The published MS:1002010 'TMT quantitation analysis' was wrongly used as a label, and it is removed."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE sample protocol gives the channel map 126 siCtrl A, 127N miR191 B, 127C miR372 A, 128N miR519c A, 128C siCtrl B, 129N miR372 B, 129C miR519c B, 130N siCtrl C, 130C miR191 A, 131 miR372 C. I recomputed every row's (label -> treatment, biological replicate, source name) against it: 0 mismatches. The map applies to every run because PRIDE and the paper say there is one TMT10 pool, with two aliquots focused on IPG 3-10 and 3.7-4.9 strips. This is a single cited pool, not an inferred block pattern. The paper says 'a well-former with 72 wells was applied onto each strip'. Fixed TMT-10plex on K and N-termini, carbamidomethyl C and variable oxidation M come from both PRIDE and the paper. HCD at 30% NCE comes from PRIDE, the paper, and the RAW header (collision energy 30). Precursor tolerance 10 ppm is the MSGF+ setting in PRIDE and the paper. Q Exactive is confirmed by PRIDE, the paper and the RAW header."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "The 144 distinct comment[data file] values equal the 144 .raw files in PRIDE files/all (projectAccessions PXD004163) exactly. Each file has 10 rows, and (file, label) is unique. assay name equals the file stem on every row."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "There are 10 source names, 4 treatment groups, and biological replicates 1-3 per group (siCtrl 3, miR-372 3, miR-191 2, miR-519c 2), consistent with A/B/C in the PRIDE map. Technical replicate is 1 everywhere (one injection per fraction). On IPG3-10 the fraction identifier equals the well (1-72), and on IPG37-49 it equals 72 + well (73-144). This held on all rows, with 0 duplicate (source, biorep, techrep, fraction, label) coordinates (the published file had 30). PXD061758 in bigbio main (same lab, IPG3-10 / IPG37-49) uses the same +72 offset. The strip is correctly not a factor, because both strips hold the same pool."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Added values (HiRIEF method, pH range, mods, HCD, NCE, precursor tolerance) each trace to PRIDE or the paper. No fragment tolerance was invented, because none is stated. Per-sample biology was not changed. The only limitation is that the narrow-strip RAW header could not be read, and the deposit says Q Exactive for the whole project. Possible omissions of Cellosaurus-documented identity (sex male, age 33Y, pleural-effusion origin, lung large cell carcinoma) are pre-existing and listed as minor."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf --template ms-proteomics --use_ols_cache_only (sdrf-pipelines 2.0.0), proposed file: exit 0, warnings only (4 free-text treatment values not in NCIT/EFO, and PRIDE:0000627 parent unverifiable offline). Published file: exit 0 with 10 label warnings, which the update removes. sdrf-tools structure: OK. sdrf-tools score: 94/100 (missing fragment mass tolerance only). sdrf-tools check: exit 1 on U1810 alone (pre-existing synonym). sdrf-tools audit-existing: no defects, action leave. Provenance check (--diff-from published): OK, and changed values match the diff. Evidence manifest schema-check: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "comment[fractionation ph range] (column 27, all rows)",
+      "message": "This is a custom column name with no TERMS.tsv entry and no matching ontology term (an OLS search for 'pH range' gives only METPO:1000332, a microbial growth trait). The values are accurate and the information is recoverable from the file names and the +72 offset, so it does no harm. Consider proposing the term upstream or dropping it if BigBio curators object.",
+      "evidence": "README.adoc 'Extending Templates': custom column names MUST be valid ontology terms. PXD061758 encodes the strip only through the fraction offset."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology_integrity",
+      "location": "characteristics[treatment] / factor value[treatment], all rows",
+      "message": "The treatment values are free text (siCtrl, miR-*-3p/5p mimic), and parse_sdrf warns that they are not NCIT/EFO terms. The values match the paper and PRIDE, and no precise ontology term exists for a specific miRNA mimic. Acceptable as is.",
+      "evidence": "parse_sdrf warnings, 4 values."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "characteristics[cell line] 'U1810', all rows",
+      "message": "Pre-existing. The Cellosaurus identifier is 'U-1810' (CVCL_D054). 'U1810' is a synonym, so sdrf-tools check flags it as unverified. Consider the canonical name and a characteristics[cellosaurus accession] column (cell-lines template).",
+      "evidence": "Cellosaurus CVCL_D054 name-list; sdrf-tools check exit 1."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "characteristics[organism part], characteristics[disease]; missing sex/age",
+      "message": "Pre-existing. Cellosaurus gives lung large cell carcinoma (NCIT:C4450), a pleural-effusion metastatic origin, male sex and age 33Y. The file keeps 'lung' and the broader 'non-small cell lung carcinoma' (which the paper also uses) and has no sex/age columns. Only ms-proteomics is declared, not the human or cell-lines templates.",
+      "evidence": "scratchpad/PXD004163/src/cvcl.json; parse_sdrf --template human / cell-lines report the missing columns."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[instrument], IPG37-49 runs",
+      "message": "Only the IPG3-10 fr01 RAW header was read. The narrow-strip instrument rests on PRIDE and the paper (Q Exactive for the whole project). Low risk.",
+      "evidence": "scratchpad/PXD004163/src/raw_header.err (connection refused)."
+    }
+  ]
+}
