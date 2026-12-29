@@ -1,0 +1,53 @@
+# PXD018116 validation (repaired SDRF sha256 d667c7c9f7787dc09ffaca175b5273bd970aa6629c05843f25094ba1418f7641)
+# date 2026-12-29; sdrf-pipelines 2.0.0
+## parse_sdrf validate-sdrf -t ms-proteomics
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+## sdrf-tools check
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_2015/annotations/PXD018116.sdrf.tsv
+  Terms checked:     9
+  Verified:          8
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) 1-300 (all rows, unchanged column): 'Methylthio' in comment[modification parameters]
+## sdrf-tools score
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+NOTE: the check 'Hallucinated' flag is a checker false positive and pre-exists identically on the published file: live OLS lookup of UNIMOD:39 returns label 'Methylthio' (MMTS alkylation, stated in the PRIDE sample-processing protocol).
+
+## parse_sdrf validate-sdrf -t ms-proteomics (live OLS)
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0.
+Most seems to be fine. There were only warnings.
+
+## parse_sdrf convert-openms -t2
+Conditions (7); Files per condition: [60, 40, 40, 40, 40, 40, 40]
+SUCCESS (WARNINGS=1: 'no TA= specified' for the N-term TMT6plex, 300x)
+experimental_design.tsv: 15 samples; MSstats_Mixture 1/2/3 = Fusion_180705/180709/181127; one reference sample (1, 8, 11) per mixture; no duplicate (file,label) pairs.
+
+## sdrf-tools audit-corpus (corrected audit, repaired file under a scratch datasets/ root)
+techrep_varies_within_file: cleared (published file: major, 40 data files with >1 technical replicate value)
+remaining (pre-existing, minor, unchanged): fractionation_unspecified; multiplex_without_prep_batch
+
+## tools provenance check --diff-from published
+2 entries (import, revise): OK; changed values match the diff (source name 60 cells, comment[technical replicate] 40 cells)
+
+## tools schema-check / manifest-coverage (evidence)
+valid evidence-manifest; manifest covers every column with a value (19 columns)
