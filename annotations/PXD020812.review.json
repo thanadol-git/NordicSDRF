@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD020812.sdrf.tsv",
+  "artifact_sha256": "e2c7de3af9273d0ca9b04ee72651839fa4470ab3d407d2a893da413190d06a32",
+  "verdict": "PASS",
+  "summary": "In vivo SILAC epiWAT proteome (124 RAW, 248 rows) independently verified: 1-8 run digits are high-pH fractions of one WT and one HET sample (not mice), technical replicates map to the deposited MaxQuant run groups, labels/instruments/enzyme confirmed from evidence and RAW headers. Only minor issues remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; no producer transcript read; producer manifest/report treated as untrusted; all key claims re-derived from scratchpad/PXD020812 evidence (files.json and pride.json accession PXD020812 verified), RAW headers and MaxQuant outputs"
+  },
+  "evidence_manifest": "annotations/PXD020812.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared ms-proteomics v2.0.0 + vertebrates v1.1.0 are the correct active templates (mouse tissue, MS). parse_sdrf validate-sdrf exit 0 'Everything seems to be fine'; sdrf-tools structure OK; no trailing whitespace; assay name = data file stem for all 124 runs; one light + one heavy row per run."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check 16/16 verified. OLS checked: epididymal fat pad UBERON:0010412, C57BL/6J EFO:0000606, high fat diet EFO:0002757, hpHRP PRIDE:0000564; Lys-C MS:1001309, Q Exactive HF-X MS:1002877, Q Exactive HF MS:1002523, HCD MS:1000422, DTT PRIDE:0000608, ClAA PRIDE:0000600, UNIMOD 4/35/1/188 correct for Carbamidomethyl/Oxidation/Acetyl/Lys6."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Independent co-occurrence test on Sens/Slow evidence.txt: WT peptides seen in exactly two of files 1-8 sit at index gap 1 (4574/5810 Sens; 7867/9532 Slow) with wrap-around gaps 6-7, i.e. adjacent/concatenated high-pH fractions; every search has Experiment only WT/HET; proteinGroups only 'Ratio H/L WT/HET'. So 8 fractions of one sample per genotype, not 8 mice. Sens=unsuffixed, Fast=_2, SuperFast=_3, Slow=_4, Opt=all 20171013 runs (confirmed from Raw file columns); PRIDE protocol 'ratio in at least 2 out of 5 replicates runs' = these five groups. Channel offsets from 'Max intensity m/z 0/1' on 1-K peptides: ch0 +0 Da, ch1 +6 Da -> light = epiWAT lysate, heavy = Lys6 reference. 98% K C-termini -> Lys-C. RAW headers: all 64 20170920 runs Q Exactive HF-X, all 60 20171013 runs Q Exactive HF, NCE 28. Fig. 2 legend '(a, c, d, g, h) Male wildtype (N = 8) and Mdm2Adi+/- (N = 7) mice after 15 weeks on high-fat diet' with (d) = epiWAT proteomics -> male, high fat diet; 6 wk onset + 15 wk -> adult; C57BL/6J background stated."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json (accession PXD020812) lists 191 RAW; this SDRF has 124 unique data files, all deposited; together with the -ip sibling (45) 169 annotated; the 22 unannotated are exactly the MORC2 IP/RIME runs listed in PXD020812.BLOCKED.md. 20171013_SSR_20HET13.raw is not deposited (consistent with SDRF). No non-RAW files."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "2 genotype sources x (8 fractions x 4 injection series + 15 + 15 files) - missing 20HET13 + re-injection 20HET3_171016181238 (tech rep 7, fraction 3) = 124 runs. Technical replicate constant within each file; coordinates unique (structure check). Genotype is encoded in characteristics[genotype] + factor value[genotype]. Lys6 reference split into two per-mixture source names follows the sdrf-annotate rule that a shared reference measured in several runs gets one source name per run/mixture and is needed for unique row coordinates. convert-openms exit 0."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Unknowns kept as 'not available': pooled status of the genotype lysates (Fig. 2d N=8/7 but pool vs single mouse unstated), reference mouse sex/age/strain/diet, disease. No individual-mouse identities invented; sandbox's unsupported '8 WT + 8 HET mice' correctly withdrawn. Male/HFD/adult supported at the panel level that names the proteomics. Paper's 'CID' and 'Q-Exactive HF' justifiably overridden by RAW headers."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (declared templates, --use_ols_cache_only; OLS deps absent so structural only) exit 0, no warnings; sdrf-tools structure exit 0; sdrf-tools check CLEAN 16/16; sdrf-tools score 100/100; parse_sdrf convert-openms -t2 exit 0 (only the generic 'no TA=' warning for protein N-term acetyl). Ontology resolved separately via OLS4."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[sample preparation batch], rows with technical replicate 5 and 6",
+      "message": "'high-pH fractionation series 20' / 'series 80' asserts two separate fractionations; the meaning of the 20/80 prefixes is not stated. Opt evidence shows the 80 set has ~1.8x higher median precursor intensity (3.0e7 vs 1.7e7), consistent with a load difference (separate fractionation of more material, or larger injection of the same fractions).",
+      "evidence": "Opt_evidence.txt (partial read) Intensity medians: 20WT 1.66e7, 20HET 1.74e7, 80WT 3.03e7, 80HET 2.91e7. Correction (optional): word the batch as '20171013 series 20' / 'series 80' unless a fractionation-level difference is documented."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name, rows from 20171013_SSR_* (technical replicate 5-7)",
+      "message": "Identity of the 2017-10-13 material with the 2017-09-20 lysates is inferred (same WT/HET Experiment naming and the paper's 'five replicates'), not stated; the limitation is recorded in the manifest.",
+      "evidence": "Different fractionation scheme (14 + flow-through vs 8) and instrument; no statement linking lysates. Acceptable as one source per genotype; revisit if authors indicate a different cohort."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[fraction identifier] = 15",
+      "message": "Flow-through files numbered 15 is a curator convention, not from the paper; documented in limitations.",
+      "evidence": "Run names '...flowthrough.raw'."
+    },
+    {
+      "severity": "minor",
+      "category": "evidence",
+      "location": "evidence manifest limitations",
+      "message": "Opt_evidence.txt read to 70.6/196.6 MB; all 60 Opt Raw files and their WT/HET Experiment appear in the read portion (file sorted by sequence), so mapping conclusions hold, but fraction-level tests use a partial file.",
+      "evidence": "Independent Raw file x Experiment tally on the read portion lists all 60 20171013 runs."
+    }
+  ]
+}
