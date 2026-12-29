@@ -1,0 +1,47 @@
+# PXD004163 validation (2026-12-29T14:29:13Z); sdrf sha256 d5a413f5c62814bb4db44e446fce70eb1cc22aaf6e26810eea29ee675c2ebfb0
+## parse_sdrf validate-sdrf --template ms-proteomics (sdrf-pipelines 2.0.0)
+WARNING: Term: siCtrl in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: miR-191-5p mimic in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: miR-372-3p mimic in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: miR-519c-3p mimic in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+Most seems to be fine. There were only warnings.
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+## sdrf-tools check
+Hallucination Report: PXD004163.sdrf.tsv
+  Terms checked:     13
+  Verified:          12
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1-1440]: 'U1810' in characteristics[cell line]
+NOTE: the single 'hallucinated' value is U1810 in characteristics[cell line]: absent from the bundled curated table only; Cellosaurus CVCL_D054 U-1810 lists U1810 as a synonym.
+## sdrf-tools score
+Quality Score: 94/100 (Excellent)
+
+  Completeness:  80/100 ████████░░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: comment[fragment mass tolerance]
+## sdrf-tools reconcile
+PXD004163: every annotated value agrees with the deposit record.
+## sdrf-tools audit-existing (runs = PRIDE files/all)
+PXD004163 is already annotated (1440 rows), but the audit found 1 issue(s):
+
+  MINOR    source_name_convention: source name does not follow <ACCESSION>-Sample-<n>  [U1810 miR-191-5p mimic replicate 1]
+
+suggested action: fix
+## row coordinate uniqueness / ragged rows
+rows 1440 duplicate coordinates 0 row widths [28]
+## sdrf-tools audit-corpus (repaired file as datasets/PXD004163)
+action keep findings [{'code': 'multiplex_without_prep_batch', 'severity': 'minor', 'summary': 'PXD004163.sdrf.tsv: multiplex study spans 144 data files without comment[sample preparation batch]; identify plexes/batches explicitly'}]

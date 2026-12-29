@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD003710-tmt.sdrf.tsv",
+  "artifact_sha256": "bff47457dc78d8844790e27ebeacef663ef3ceb84e16552900ee0f5555a0b644",
+  "verdict": "PASS",
+  "summary": "Proposed update of the published BigBio PXD003710-tmt SDRF changes exactly the claimed cells: 56 techrep 2->1 (TMT131, TMT10_B*), 112 reference source names split per plex, and one new comment[sample preparation batch] column (plex 1 = TMT10_Y*, plex 2 = TMT10_B*). The Supplementary Methods confirm two separately labelled reference samples (one TMT131 per plex) and 56 fraction files per plex each injected once. No channel-to-sample assignment changed. The fix removes the technical-replicate-varies-within-file structural error and makes the file no worse.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261229-r1) without producer transcript; producer claims re-derived from the published file, the PMC5061044 supplement, RAW headers and the PRIDE file listing"
+  },
+  "evidence_manifest": "annotations/PXD003710-tmt.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Declared templates ms-proteomics v2.0.0 + vertebrates v1.1.0 (sdrf version v2.0.0), unchanged from the published file. comment[sample preparation batch] is a TERMS.tsv comment term (ms-proteomics, free text) placed before the factor values. sdrf-tools structure: OK on the proposed file; the published file fails with technical-replicate-varies-within-file (56 files)."},
+    "ontology_integrity": {"status": "pass", "evidence": "No ontology-bearing cell changed. sdrf-tools check: 14 terms verified, 0 hallucinated/mismatched, CLEAN on both files. Only the pre-existing strain free-text warning remains."},
+    "source_evidence": {"status": "pass", "evidence": "Supplement PDF (sha256 6e8a32c2..., matches manifest; title Lereim et al. Supplementary Methods, Peli1 KO/WT) states one TMT10 kit split in two to tag 18 pools and two reference samples (1 reference per 10-plex), each vial labelled one sample in each experiment, Table 1 TMT131 = reference of 38 samples in both experiments, references identical in content, each plex fractionated to 60 fractions with 1-3 and 58-60 pooled giving 56 samples per plex. RAW headers (TMT10_B4, B58-60, Y1-3, Y4) show acquisition folders 2014-03-17_...mousebrain-blue for B and 2014-03-23_...mousebrain-yellow for Y, one acquisition per file; no re-injection is described."},
+    "file_mapping": {"status": "pass", "evidence": "PRIDE v3 file listing (projectAccessions = PXD003710) has 112 TMT10_*.raw files, identical to the 112 comment[data file] values; each file has 10 rows (one per channel). Data file column unchanged."},
+    "design_consistency": {"status": "pass", "evidence": "Cell-by-cell diff (published column set vs proposed minus the new column, same row order, data file and label equal on every row): only source name (112 TMT131 cells) and comment[technical replicate] (56 cells, 2->1) changed. Per-plex channel map (source, biological replicate, pooled sample, genotype, sampling time) is identical to the published one. Technical replicate is now 1 on all 1120 rows, one value per file. Two reference sources, one per plex, match the two physically separate TMT131-labelled reference samples; their characteristics are identical, and the shared rule 'a shared reference measured in several runs gets one source name per run, not a replicate counter' supports per-plex naming. Batch column: Y=plex 1 (560 rows), B=plex 2 (560 rows), consistent with the renamed sources."},
+    "omission_safety": {"status": "pass", "evidence": "No new biological claims added; the batch labels are identifiers of the two physically separate plexes evidenced by RAW acquisition folders. The plex 1/plex 2 numbering versus the paper's experiment 1/2 rests on the deposited workbook (declared as a limitation); it changes no sample assignment."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf (sdrf-pipelines 2.0.0) validate-sdrf -t ms-proteomics -t vertebrates: proposed file exit 0 live (warnings only: strain not in NCBITaxon); cached run on proposed and published both exit 0 with warnings only. sdrf-tools structure: proposed OK exit 0, published exit 1 (technical-replicate-varies-within-file). sdrf-tools check CLEAN and score 100/100 on both. provenance check --diff-from published: 4 entries OK, changed values match the diff for the appended entry. Evidence manifest schema-check valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[sample preparation batch]; evidence claim plex-by-file-prefix",
+      "message": "The Y=plex 1 / B=plex 2 numbering (versus the paper's experiment 1 white / experiment 2 grey) is inferred from the workbook block names and was not independently re-verified by this reviewer (workbook not in the evidence folder). Labels are arbitrary plex identifiers and the channel map is unchanged, so this does not affect correctness.",
+      "evidence": "RAW headers confirm B=mousebrain-blue and Y=mousebrain-yellow folders; Y4 header records an internal name TMT10_G4.raw (G plausibly Norwegian 'gul' = yellow), consistent with the yellow folder."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "characteristics[strain or breed], all rows",
+      "message": "Pre-existing: 'C57BL/6 x 129/Sv' is free text not found in the column ontology (validator warning).",
+      "evidence": "parse_sdrf warning on both published and proposed files."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "TMT131 rows",
+      "message": "Pre-existing/optional: the reference role is expressed only through source name and 'pooled' values; characteristics[sample type] = reference (PRIDE:0000895 child) could make it machine-readable if the sample-metadata template is adopted.",
+      "evidence": "TERMS.tsv lists sample type with value 'reference'; not required by the declared templates."
+    }
+  ]
+}
