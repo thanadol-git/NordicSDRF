@@ -11,19 +11,21 @@ Source: 2026-12-29 full audit `fix` queue, minus PXD020157 and PXD016005 (claime
 | PXD / SDRF | Gate | Rounds | Rows | Notes |
 |-----|------|--------|------|-------|
 | PXD003700 | BLOCKED | — | — | Denmark; only change since PASS was the ms-proteomics v2.0.0 bump, but all 4 siblings already FAILED a fresh review at their current digests (Trypsin unsourced; inferred heavy channel / replicates / search mods); paper closed, supplements behind Cloudflare; RELEASED on #8722 |
-| PXD020548 | CHECKING | — | — | Sweden; discovery sibling unreviewed, no factor columns; latestage/library in sandbox (PRIDE TMT flag) |
+| PXD020548-latestage | REVIEW_PENDING | — | 84 | Sweden; organism part per specimen type (Suppl. Table 10); PRIDE TMT flag recorded as resolved conflict (BigBio CI does not run rules --record); review running |
+| PXD020548-library | REVIEW_PENDING | — | 80 | Sweden; fractionation restored (HiRIEF / hpHRP); pooled reference, no factor by design; review running |
+| PXD020548-discovery | BLOCKED | — | 144 | Sweden; no well-to-patient map; a data-driven candidate map contradicts sex (EIF1AY) and histology markers, so not used |
 | PXD047707 | BLOCKED | — | — | Sweden; no TMTpro channel map (pdResult has no factors; samples named only by channel; supplement tables per-protein only); sandbox 12-channel map is a regression fit, not used; fractionation method (hpHRP) found and recorded in the blocker note; RELEASED on #8722 |
 | PXD060347 | CHECKING | — | — | Sweden; mixed DDA/DIA needs split; clinical column without template |
 | PXD070680 | CHECKING | — | — | Denmark; 244/407 runs unmapped; DIA label form |
 
 ## Audit
 
-_Refreshed 2026-12-29 09:34 UTC_
+_Refreshed 2026-12-29 09:58 UTC_
 
 | PXD | action | severity | findings |
 |-----|--------|----------|----------|
 | PXD003700 | `fix` | major | major:review_stale; major:review_stale; major:review_stale; major:review_stale |
-| PXD020548 | `fix` | major | minor:no_factors; minor:no_factors; major:review_missing; info:review_approved |
+| PXD020548 | `fix` | major | minor:no_factors; minor:no_factors; major:review_missing; major:review_stale |
 | PXD047707 | `fix` | major | major:fractionation_unspecified; minor:multiplex_without_prep_batch |
-| PXD060347 | `fix` | major | major:clinical_columns_without_template |
-| PXD070680 | `fix` | major | major:dia_nt_ac_with_dia_template |
+| PXD060347 | `fix` | major | info:biolrep_all_ones; info:biolrep_all_ones; minor:no_factors; major:review_missing |
+| PXD070680 | `fix` | major | major:review_missing |
