@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD015859.sdrf.tsv",
+  "artifact_sha256": "1539d5374b02003dd21dacac87fa32337cea15566520dc2236de5641d4f8f58a",
+  "verdict": "PASS",
+  "summary": "The proposed update of the published BigBio SDRF changes exactly 120 cells on the 80 TMT126 rows: per-plex reference source names (global pooled reference set 1/2; A-AK-B-BK pooled reference set 5/6) and technical replicate 2 -> 1 on the set-2 and set-6 reference rows. Nothing else changed. Plex membership, the 126 = reference assignment and the full channel-to-sample map were re-derived from the deposited labeling-scheme PDF and the MSF input-file tables and match. The published file had 40 RAW files with two technical-replicate values and merged plexes 1+2 and 5+6 into two 40-file fraction groups in convert-openms. The update gives four 20-file fraction groups and four mixtures. It is correct, evidenced and better than the published file. Only minor and pre-existing findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent dispatched by the batch orchestrator; did not read producer transcripts; recomputed the diff, plex structure and validations independently from the published file and the deposited PRIDE sources."
+  },
+  "evidence_manifest": "annotations/PXD015859.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Header identical to published (35 columns; templates ms-proteomics v1.1.0 + vertebrates v1.1.0 declared on all 660 rows). parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only) exit 0 with warnings only, the same warning set as the published file. sdrf-tools structure: OK (published fails technical-replicate-varies-within-file on 40 files). Coordinate (source, biorep, techrep, fraction, label) unique; (source name, assay name, label) unique."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled value changed. The only edited columns are source name (free text) and comment[technical replicate] (integer). sdrf-tools check flags 'Methylthio' (NT=Methylthio;AC=UNIMOD:39); UNIMOD:39 is named Methylthio, so this is a checker false positive and it is identical on the published file. The 3 OLS-cache-unverifiable warnings (PRIDE:0000627 parent, strain names vs ncbitaxon) are pre-existing."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Verified identity of the sources: project.json accession PXD015859 with the matching title; files.json projectAccessions all ['PXD015859'], 80 RAW + 4 MSF + labeling PDF + community SDRF; published file sha256 c543ef28... equals the PRIDE community SDRF and the BigBio copy. Labeling-scheme PDF: Set 1 Ref/126, AK/127C, A/127N, B/128C, BK/129C, C/130C, CK/131 (128N, 129N, 130N empty); Set 2 Ref/126, D/127C, DK/128C, E/129C, EK/130C, F/130N, FK/131; Set 5 Ref 1/126 with 127C empty; Set 6 Ref 2/126 with all 10 channels. All match the SDRF. 'R1 and R2 are the reference pool of the A, AK, B and BK samples' supports the A-AK-B-BK reference sources. SET1 MSF header lists exactly Fusion_160307_19-38 and SET2 lists exactly _72-91. The Set5/Set6 MSF file names give 190503_08_27 and _33_52."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "80 distinct comment[data file] values equal the 80 RAW files in the PRIDE file list exactly. Each RAW is in exactly one plex (channel-signature grouping gives 4 groups of 20). Every row of a RAW has technical replicate 1, so each RAW is one injection. Fraction identifiers 1-20 follow RAW order within each plex."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Channel->sample map is unchanged versus published apart from the per-set renaming of the reference. 4 plexes: 7 + 7 + 9 + 10 used channels x 20 fractions = 660 rows. Reference rows are biological replicate 'pooled' and pooled sample 'pooled'. convert-openms -t2 on the update: 4 Fraction_Groups (1 = 160307_19-38, 2 = _72-91, 3 = 190503_08-27, 4 = _33-52), 20 fractions each, 33 samples, MSstats_Mixture 1-4, a distinct reference sample per mixture. On the published file: 2 Fraction_Groups of 40 files (plexes merged) and 31 samples. Per-plex reference source names follow the sdrf-annotate validation rule that a shared reference measured in several runs gets one source name per run, not a replicate counter."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Only 120 cells changed (cell-by-cell diff against the published file, rows in the same order). No new values were added beyond the set suffix, and the suffix is supported by the PDF set numbering and the MSF headers. The limitation that the PDF does not say whether the set-1/2 (or Ref 1/Ref 2) aliquots come from one physical pool is disclosed in the evidence manifest. The renamed sources keep the pool identity in the name and claim nothing beyond the per-plex aliquot."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf --use_ols_cache_only: update exit 0 (warnings only), published exit 0 (same warnings). sdrf-tools structure: update exit 0, published exit 1 (technical-replicate-varies-within-file, 40 files). sdrf-tools check: one pre-existing Methylthio false positive on both. sdrf-tools score: 92/100 on both. parse_sdrf convert-openms -t2: SUCCESS on both, with the update correctly splitting the 4 plexes. provenance check --diff-from the published file: OK; the changed values match the diff for entry 1. Evidence manifest schema-check: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name, TMT126 rows of sets 1 and 2",
+      "message": "The set-1 and set-2 'global pooled reference' rows are now two source names. The deposited scheme calls both 'Ref' (one global reference pool), and nothing in the SDRF except the shared name prefix records that they are aliquots of one pool.",
+      "evidence": "labeling.pdf; the evidence manifest limitations disclose this. Per-plex sources are the convention the conversion requires. Optional: add a comment or characteristics column linking the aliquots to one pool."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "comment[sdrf version], comment[sdrf template]",
+      "message": "Pre-existing: v1.1.0 spec and template versions are declared; the validator recommends v2.0.0.",
+      "evidence": "parse_sdrf warnings, identical on the published file."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "factor value[absorbed dose], factor value[age group], factor value[irradiation status]",
+      "message": "Pre-existing: the factor values have no matching characteristics or comment columns (sdrf-tools score Design 50/100).",
+      "evidence": "sdrf-tools score design issues, identical on the published file."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "comment[modification parameters] (NT=Methylthio;AC=UNIMOD:39)",
+      "message": "Pre-existing: sdrf-tools check reports Methylthio as hallucinated, but UNIMOD:39 is Methylthio, so this is a checker false positive. No change is needed.",
+      "evidence": "sdrf-tools check on both versions."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "characteristics[strain or breed]",
+      "message": "Pre-existing: C57BL/6N and CAnN.Cg-Foxn1nu/Crl (4 sources) cannot be checked against ncbitaxon. The CAnN.Cg-Foxn1nu/Crl (nude) assignment was not re-verified in this review because it is out of scope for the change.",
+      "evidence": "parse_sdrf warnings, identical on the published file."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "comment[fractionation method] (absent)",
+      "message": "Pre-existing: the high-pH reversed-phase (AKTA) fractionation shown in the MSF names is not annotated.",
+      "evidence": "MSF file names '..._HighpH-AKTA-All-frs_...'. Out of scope for this update."
+    }
+  ]
+}
