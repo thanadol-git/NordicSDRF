@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD060347-dia-proteome.sdrf.tsv",
+  "artifact_sha256": "c6ad8e1e5def9224d8ebedb525df9894a3bd22ee1510c070935dbd8a4bd91c33",
+  "verdict": "PASS",
+  "summary": "Round-2 independent review. The round-1 important finding is fixed: the 11 ESR1 wild-type rows (TDM_002, 006, 014, 023, 066, 086, 101, 103, 109, 114, 119) now carry sex 'female', and the submitters' PRIDE SDRF_FILE.txt gives Female for them (joined on source-name stem; the S### of all 270 DIA runs equals the TDM number). The only change from the pre-repair copy is those 11 sex cells, and provenance --diff-from confirms it. All 135 rows were re-derived against the SCAN-B metafile, Supplementary Data 1, the authors' SDRF and the DIA-NN logs and matrices, and no blocker or important issue remains. Minor findings only.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent (nordic5-20261229-r2) with no producer transcript. It used only the SDRF, the evidence and scratchpad files for PXD060347 (accession identity checked: pride.json and files.json name PXD060347, Supplementary Data 1 is titled 'Patient information' with TDM IDs), the round-1 review findings and the spec."
+  },
+  "evidence_manifest": "annotations/PXD060347-dia-proteome.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declares ms-proteomics v2.0.0, human v1.1.0, clinical-metadata v1.0.0, oncology-metadata v1.0.0 and dia-acquisition v1.1.0. Against the current spec (/tmp/sdrf-skills-main-wt), every required column of base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0, human, clinical, oncology and DIA is present. sex is in {male,female,intersex}, age matches the NNY pattern, menopausal status uses the allowed values or 'not available', and the scan window is numeric. 135 rows, no duplicate assay names or files. Missing recommended columns: sample type, technical replicate, dissociation method, ancestry category, cell type (see minor findings)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check gives 0 label mismatches, 0 wrong-ontology, 0 UNIMOD swaps and 0 unverified. Its only hit is UNIMOD:765 Met-loss, a known false positive (OLS4 serves UNIMOD:765 'Met-loss'). Checked terms: timsTOF HT MS:1003404, Trypsin MS:1001251, Lys-C MS:1001309, DTT PRIDE:0000608, IAA PRIDE:0000599, time-of-flight MS:1000084, and UNIMOD 4/1/35. Tumour grading 'Grade 1/2/3' is NCIT-labelled."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Each row was compared per patient with SCANB.patient.data.metafile.xlsx (135 rows): 0 mismatches in individual (PatientName), age (Age.diagnosis + 'Y'), menopausal status (Postmenopausal/Premenopausal mapped, unsure/MISSING INFORMATION written as not available), tumour grade and genotype (ESR1.wt = 108, ESR1.mutant = 27). Supplementary Data 1 (106 used patients) agrees on PatientName, age, grade and group; it differs only in the wording of the 10 unclear menopausal rows. The authors' SDRF_FILE.txt gives Female and the same age for all 135 TDM. Methods state 27 mutant samples are 'female'. Reduction is DTT and alkylation IAA (the AssayMAP Bravo protocol for SCAN-B; TCEP applied only to the library samples), and the enzyme is Trypsin/Lys-C. The DIA-NN 1.9 log (PROTEOME_DIANN_report.log.txt) logs 'Optimised mass accuracy: 9.9814 ppm', which is MS2 and becomes comment[fragment mass tolerance]. MS1 was only 'Recommended' per run, so precursor = not available is correct. Modifications: Carbamidomethyl C fixed (--unimod4), Met-loss (--met-excision), Acetyl protein N-term (2334 (UniMod:1) precursors in pr_matrix), Oxidation M (10888 (UniMod:35)); no UniMod:21 present and none declared. Raw headers: all 135 runs are DIA_PASEF on a timsTOF HT, m/z 100-1700."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "The 135 comment[data file] values are unique and equal assay name + '.d'. Each maps 1:1 to a ESR1_prot_*_d/ entry in the SCANB_ESR1_DATASET.zip central directory and to the DIA-NN --f list (135/135, symmetric difference empty), and the source-name TDM number equals the file S### on every row. Across the six PXD060347 siblings, 510 data files are unique and cover all 510 deposited .d runs in the three raw ZIPs, with none missing or extra."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "135 distinct tumours (135 distinct individuals), one run each. Source names TDM_001-TDM_135 are shared with the sibling layer, which is correct because the proteome and phospho aliquots come from one C18 eluate of the same tumour. The study comparison ESR1 mutant (27) vs wild type (108) is encoded as characteristics[genotype] with a matching factor value[genotype]. Label free, fraction 1, not pooled, consistent DIA acquisition. No characteristics[enrichment process] (correct: ~10% of the C18 eluate went unenriched to proteome MS)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value claims more than its source. The 11 menopausal 'not available' rows are correct (source says unsure/missing). Precursor tolerance and isolation width (variable py_diAID windows) are correctly 'not available'. Sex for the 11 repaired rows comes from a row-level submitter source, not a cohort summary. Optional clinical fields (TNM, receptor status, therapy, survival) are omitted, not invented. Material identity (tumour tissue AllPrep flowthrough, breast, breast cancer) is retained."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf with --template ms-proteomics, human, clinical-metadata, oncology-metadata, dia-acquisition and with no template: all exit 0, warnings only (missing recommended technical replicate; OLS extras not installed). sdrf-tools structure: OK. sdrf-tools check: only the UNIMOD:765 false positive. sdrf-tools score: flags technical replicate as 'required' under its older 1.1.0 bundle; it is recommended in the declared base/ms-proteomics 2.0.0. evidence.json passes schema-check. provenance check --diff-from the repair1 copy: OK, changed values match the diff."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD060347-dia-proteome.evidence.json limitations[1]; annotations/PXD060347-dia-proteome.report.md lines 35, 41, 44",
+      "message": "Companion documents are stale after the sex repair. The manifest still lists the limitation 'The PRIDE-deposited SDRF_FILE.txt was not consulted', which contradicts its own authors-sdrf claim. The per-artifact report.md still says sex is not available for 11 wild-type rows.",
+      "evidence": "The SDRF has female on all 135 rows, and the manifest cites source 'authors-sdrf' for rows 2, 6, 14, 23, 66, 86, 101, 103, 109, 114, 119. Correction: drop the limitation and update report.md."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "annotations/PXD060347-dia-proteome.sdrf.tsv columns comment[dissociation method], characteristics[sample type], comment[technical replicate] (absent)",
+      "message": "Recommended columns are absent. Possible values: dissociation method CID (timsTOF HT fragments by CID only), sample type 'study sample', and technical replicate 1 (each tumour was acquired once per layer, so this is known, not a placeholder).",
+      "evidence": "base 2.0.0 and ms-proteomics 2.0.0 mark these recommended. The parse_sdrf warning covers technical replicate."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "annotations/PXD060347-dia-proteome.sdrf.tsv rows of the 29 USED.IN.STUDY = NO patients",
+      "message": "The 29 runs the authors excluded for poor MS data quality are not marked in the SDRF. Reusers cannot recover the 106-sample analysis set without the metafile. Consider a comment column, such as one recording that the run was excluded from the published analysis.",
+      "evidence": "In the metafile, USED.IN.STUDY = NO for 22 wild-type and 7 mutant patients, and Supplementary Data 1 lists only 106. The Results say '29 samples were excluded after proteomics and phosphoproteomics analysis'."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "annotations/PXD060347-dia-proteome.sdrf.tsv optional clinical/oncology columns",
+      "message": "Optional per-patient fields deposited in the metafile and Supplementary Data 1 are not annotated: TNM_T/TNM_N, ER/PgR/ERBB2/Ki-67 status, adjuvant endocrine therapy and radiotherapy, and OS/RFS. Tumour grade could use the Nottingham grade terms, since Methods state Nottingham scoring.",
+      "evidence": "These columns are optional in clinical-metadata and oncology-metadata 1.0.0, so their absence does not block approval."
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+# Validation log for annotations/PXD070680.sdrf.tsv (revise of the BigBio sandbox draft, fix batch nordic5_20261229_0957; proteome arm only, 163 of 407 runs; 244 runs blocked)
+# sha256: b212257df0bf9f3a6efc0405617cdf343cca80aabb11659ac6ed14826e296204
+# date: 2026-12-29T09:54:08Z
+# build: cd /tmp/sdrf-skills-main-wt && /tmp/sdrf-pipelines-2/bin/python -m tools build --samples scratchpad/PXD070680/samples.tsv --technical scratchpad/PXD070680/technical.tsv --runs scratchpad/PXD070680/runs.tsv --files scratchpad/PXD070680/files_proteome.json -t ms-proteomics@2.0.0 -t human@1.1.0 -t dia-acquisition@1.1.0 -t clinical-metadata@1.0.0 -o annotations/PXD070680.sdrf.tsv
+
+=== parse_sdrf validate-sdrf ===
+command: /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.sdrf.tsv -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+WARNING: Recommended column 'comment[technical replicate]' is missing. Without explicit replicate annotation, statistical comparison and reuse of this dataset are harder or less meaningful, and tools will not infer replicates. Add the column if the information is known; do not use '1' as a placeholder. See https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/README.adoc#sample-technical-biological-replicates
+Most seems to be fine. There were only warnings.
+exit code: 0
+
+=== sdrf-tools structure ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools structure /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+=== sdrf-tools check ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.sdrf.tsv
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.sdrf.tsv
+  Terms checked:     17
+  Verified:          17
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+=== parse_sdrf convert-openms (scratch dir) ===
+command: cd /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/scratchpad/PXD070680/openms && /tmp/sdrf-pipelines-2/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.sdrf.tsv
+Factor columns: ['factor value[disease]', 'factor value[phenotype]', 'factor value[treatment status]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[material type]', 'characteristics[treatment]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[individual]', 'characteristics[sampling site]']
+Traceback (most recent call last):
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 92, in openms_from_sdrf
+    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 138, in openms_convert
+    self._process_tolerances(row, f2c, raw)
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 197, in _process_tolerances
+    raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
+ValueError: Cannot read precursor mass tolerance: not available
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/sdrf-pipelines-2/bin/parse_sdrf", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 885, in main
+    cli()
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1653, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1560, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 2054, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sdrf-pipelines-2/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 95, in openms_from_sdrf
+    raise ValueError(msg) from ex
+ValueError: Error: Cannot read precursor mass tolerance: not available
+exit code: 1
+
+=== sdrf-tools rules (ms-proteomics 2.0.0 spec checkout) ===
+command: cd /tmp/sdrf-skills-main-wt && /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/python -m tools rules /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.sdrf.tsv
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit code: 0
+
+=== sdrf-tools reconcile ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools reconcile /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.sdrf.tsv --record /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/scratchpad/PXD070680/evidence/pride.json --accession PXD070680
+PXD070680: every annotated value agrees with the deposit record.
+exit code: 0
+
+=== sdrf-tools score ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools score /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.sdrf.tsv
+Quality Score: 93/100 (Excellent)
+
+  Completeness:  86/100 ████████░░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        83/100 ████████░░
+
+  Completeness issues:
+    - Missing required column: comment[technical replicate] (template: ms-proteomics)
+    - Missing recommended column: characteristics[cell type]
+    - Missing recommended column: characteristics[ancestry category]
+
+  Design issues:
+    - Missing comment[technical replicate]
+exit code: 0
+
+=== sdrf-tools schema-check (manifest) ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools schema-check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.evidence.json
+/home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.evidence.json: valid evidence-manifest
+exit code: 0
+
+=== sdrf-tools schema-check (manifest, 2.0.0 spec checkout) ===
+command: cd /tmp/sdrf-skills-main-wt && /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/python -m tools schema-check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.evidence.json
+/home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.evidence.json: valid evidence-manifest
+conflicts: 4 (0 unresolved); uncertainties: 4
+blockers: 1 (no-sample-map)
+exit code: 0
+
+=== sdrf-tools manifest-coverage ===
+command: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.sdrf.tsv /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.evidence.json
+Manifest covers every column with a value (33 column(s)).
+exit code: 0
+
+=== sdrf-tools provenance check (2.0.0 spec checkout) ===
+command: cd /tmp/sdrf-skills-main-wt && /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/python -m tools provenance check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.sdrf.tsv --diff-from /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/scratchpad/PXD070680/sandbox.PXD070680.sdrf.tsv
+/home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.provenance.json: 2 entries for /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD070680.sdrf.tsv: OK
+  note: changed values match the diff for entries 1
+exit code: 0
+
+# Notes
+# - parse_sdrf ran structural checks only (OLS extras not installed); sdrf-tools check verified all 17 ontology terms online.
+# - parse_sdrf warns that comment[technical replicate] is missing: one injection per biopsy, no placeholder written.
+# - convert-openms exit 1 is expected if it reports 'Cannot read precursor mass tolerance: not available': Spectronaut used DynamicTolerance, so no fixed tolerance exists (manifest limitation).

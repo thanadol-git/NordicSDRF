@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD060347-dda-celllines-proteome.sdrf.tsv",
+  "artifact_sha256": "96d7fb9d1906917936bd6256a675c1009392a119418973acbb15354e30923bb6",
+  "verdict": "PASS",
+  "summary": "An independent review found no blocker or important issue. 144 DDA-PASEF library runs: 3 human breast cancer cell lines x 48 high-pH fractions. Cell line, fraction, instrument, acquisition and modifications were re-derived from the deposit. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261229-r1); no producer transcript read; all claims re-derived from PRIDE record, LIBRARY.metafile.xlsx, per-run dataset.properties/metadata.json, the paper (PMC13645737), Cellosaurus API, OLS4, and a direct HTTP read of the deposited spectral libraries"
+  },
+  "evidence_manifest": "annotations/PXD060347-dda-celllines-proteome.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Templates declared: ms-proteomics 2.0.0, human 1.1.0 and cell-lines 1.1.0. These are the right leaf templates for human cell-line DDA, and cell-lines needs one technology layer and one sample layer. Required columns are present: cell line, cellosaurus accession (not available is allowed), disease, age, sex, fraction identifier and label. No duplicate rows: assay name and data file are unique. material type 'cell line' is in the fixed value list."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Resolved in OLS4, none obsolete: CLO:0007606 MCF7 cell, CLO:0007641 MDA-MB-468 cell, CLO:0009034 SK-BR-3 cell, MONDO:0006256 invasive breast carcinoma, MONDO:0004988 breast adenocarcinoma, UBERON:0000310 breast, NCIT:C178973 RPMI 1640. sdrf-tools check: CLEAN, all 21 terms verified. The MS/PRIDE/UNIMOD accessions match their labels (MS:1003404 timsTOF HT, MS:1001251/MS:1001309, PRIDE:0000627/0000564/0000609/0000599, UNIMOD:4/1/35). Cellosaurus records were re-fetched: CVCL_0031 MCF-7 (69Y, F, NCIt C4194 IBC-NST), CVCL_0419 MDA-MB-468 (51Y, F, C5214), CVCL_0033 SK-BR-3 (43Y, F, C5214). Age, sex and disease match per line."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE PXD060347 (identity asserted): TCEP/IAA for the library samples, Trypsin/Lys-C, high-pH XBridge fractionation, timsTOF HT, DDA-PASEF for the libraries. Paper PMC13645737 Methods: the three cell lines are named with RRIDs and grown in RPMI GlutaMAX. Modifications were read independently from the deposited spectral library by HTTP: the first 60 MB compressed (2.82 M transitions) of 20240423.BC.proteome.library.tsv contain only C(UniMod:4), M(UniMod:35) and N-terminal (UniMod:1). Carbamidomethyl fixed, Acetyl protein N-term and Oxidation M are therefore supported. The read is partial, which the manifest notes."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Every one of the 144 data files maps to a <stem>_d/<stem>.zip in PROTEOME_LIBRARY_FILES.zip (central directory). Per-run dataset.properties and metadata.json are DDA_PASEF on timsTOF HT SN 1802817.00013 for 144/144 runs, and each SampleName matches its cell line. Across all six PXD060347-* siblings the 510 deposited runs are covered exactly once: no duplicates, none missing, none invented. The cell-line files hold no BCpool runs."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "LIBRARY.metafile.xlsx SAMPLE/Fraction/File.name was checked row by row: source name, assay name and fraction identifier (F index) agree for 144/144 rows, with 0 mismatches. There is one lysate/digest per cell line, so biological replicate 1 is right, and the fractions share a source name. factor value[cell line] equals characteristics[cell line]; the cell line is the only variable. comment[fractionation method] is present and the fraction ids vary."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value claims more than the evidence supports. Tolerances are 'not available', because no FragPipe params file is deposited. The SK-BR-3 accession is withheld rather than set to the conflicting RRID. No treatment, genotype or ESR1 status is asserted for the cell lines; the paper reports none for the library cultures. Culture medium, reduction/alkylation and fractionation are recorded."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Rerun by the reviewer: parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines exited 0 with warnings only (technical replicate recommended; OLS extra not installed). sdrf-tools structure exited 0 (OK); check exited 0 (CLEAN); score 92/100; audit-existing found no defects. The evidence manifest passes schema-check."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[cellosaurus accession], characteristics[cellosaurus name] (all SK-BR-3 rows)",
+      "message": "`not available` is acceptable and is the conservative choice; do not use CVCL_A2FE. CVCL_0033 (parental SK-BR-3) would also be defensible.",
+      "evidence": "Methods: 'SKBr-3 (RRID: CVCL_A2FE)' from the Martens lab, with no mention of IGF2R or engineering. Cellosaurus CVCL_A2FE = SKBR-3-OE, a CRISPR/Cas9 IGF2R knock-in derivative of CVCL_0033 from another group (PubMed 33123265). The name and the RRID disagree. The cell line value 'SK-BR-3 cell' (CLO:0009034), age 43Y, female and breast adenocarcinoma (NCIt C5214) are the same for CVCL_0033 and CVCL_A2FE, so no other value depends on the choice. Optional: switch to CVCL_0033 / SK-BR-3 only if the authors confirm the parental line."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "comment[technical replicate] (absent)",
+      "message": "This recommended column is missing (base 2.0.0). It could be added as 1 for every row, because each fraction was injected once.",
+      "evidence": "parse_sdrf warning. In ms-proteomics/base 2.0.0 the column is recommended, not required (sdrf-tools score uses an older rule and calls it required)."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "characteristics[developmental stage] (absent)",
+      "message": "The sandbox draft carried 'adult'. That value is optional and was dropped. It can be restored from the Cellosaurus donor ages (43-69Y).",
+      "evidence": "human 1.1.0 lists developmental stage as optional."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "comment[fraction identifier] / evidence manifest",
+      "message": "The paper says the proteome aliquot was 'concatenated into 24 fractions', but the deposit has F01-F48 per cell line. The SDRF correctly follows the deposited files and metafile. The manifest should record this discrepancy.",
+      "evidence": "Paper Methods (high-pH fractionation) versus LIBRARY.metafile.xlsx and the PROTEOME_LIBRARY_FILES.zip listing (48 runs per cell line)."
+    }
+  ]
+}

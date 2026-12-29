@@ -14,5 +14,5 @@ Readable Methods or a deposited search/parameter file that covers these 28 prote
 
 ## Review
 
-Report: `/tmp/nordic-promote-triage/reviews/PXD003700-proteome-silac.review.json`  
+Report: `/tmp/nordic-promote-triage/reviews/PXD003700-proteome-silac.review.json` (no longer on disk as of 2026-12-29; only its digest `a47b8f87…` and findings in provenance entries[4] remain. `annotations/PXD003700-proteome-silac.review.json` is still the old PASS for `36e00706…`, not this FAIL.)  
 Provenance: FAIL review recorded as entries[4]. No approval receipt.
