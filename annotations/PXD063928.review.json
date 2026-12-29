@@ -1,80 +1,26 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD063928.sdrf.tsv",
-  "artifact_sha256": "af36e72f148be6c5508856b12c352c13f16ea3fb5a6fd55d0a3f6f03ac08e490",
-  "verdict": "FAIL",
-  "summary": "Independent review of the 9-run HEK293T DIA co-IP SDRF. The technical values, modifications, file mapping, design and Cellosaurus values all check out against the sources. One important omission remains. Every run is an anti-FLAG (M2) co-immunoprecipitate digested on the beads, but the SDRF does not encode the enrichment, so it reads like a whole-cell HEK293T proteome. The producer's reason for leaving it out (that no valid child of EFO:0009090 exists) is wrong.",
+  "artifact_sha256": "c82fc0354dfc0a769b5defb18c49bff141f32129062efc44ff6430252e741933",
+  "verdict": "PASS",
+  "summary": "Round-2 independent review. The round-1 important finding is fixed. characteristics[enrichment process] = 'sample enrichment' (EFO:0009106, a non-obsolete child of EFO:0009090) now encodes the anti-FLAG co-IP on rows 1-9. It is the only change from the pre-repair copy (scratchpad/PXD063928/repair1). Every other value was re-checked from scratch against the .sne, the RAW headers, the paper, PRIDE and Cellosaurus, and all of them hold. Minor findings only.",
   "reviewer_context": {
     "independent": true,
-    "context": "Fresh reviewer subagent with no access to the producer transcript or reasoning. It used only the SDRF, the evidence manifest, the spec (TERMS.tsv and template YAMLs in the older bundle and in the current /tmp/sdrf-skills-main-wt), the PXD063928-scoped scratchpad sources (accession identity checked), its own decode of the deposited .sne, its own OLS and Cellosaurus lookups, and deterministic tool output."
+    "context": "fresh reviewer subagent (nordic5-20261228-r2); no producer transcript read; only round-1 review findings, the artifact, manifest, spec and accession-scoped scratchpad/PXD063928 evidence used"
   },
   "evidence_manifest": "annotations/PXD063928.evidence.json",
-  "confidence": 0.85,
-  "coverage": {
-    "deposited_runs": 15,
-    "annotated_runs": 9,
-    "matched_runs": 9,
-    "missing": [
-      "20230525_EV_EVO_KK_FAIMS_2CV_Endurance_15SPD_DDMS2_TMTpro_1711_Kiel_TAILS_1_PO.raw",
-      "20230525_EV_EVO_KK_FAIMS_2CV_Endurance_15SPD_DDMS2_TMTpro_1711_Kiel_TAILS_1_NPO.raw",
-      "20230525_EV_EVO_KK_FAIMS_2CV_Endurance_15SPD_DDMS2_TMTpro_1711_Kiel_TAILS_2_PO.raw",
-      "20230525_EV_EVO_KK_FAIMS_2CV_Endurance_15SPD_DDMS2_TMTpro_1711_Kiel_TAILS_2_NPO.raw",
-      "20230525_EV_EVO_KK_FAIMS_2CV_Endurance_15SPD_DDMS2_TMTpro_1711_Kiel_TAILS_3_PO.raw",
-      "20230525_EV_EVO_KK_FAIMS_2CV_Endurance_15SPD_DDMS2_TMTpro_1711_Kiel_TAILS_3_NPO.raw"
-    ],
-    "invented": []
-  },
   "checks": {
-    "spec_compliance": {
-      "status": "pass",
-      "evidence": "52 columns and 9 rows of equal width. The file declares ms-proteomics v2.0.0, human v1.1.0, clinical-metadata v1.0.0, cell-lines v1.1.0 and dia-acquisition v1.1.0. ms-proteomics 2.0.0 exists only in the current spec, and the reviewer checked against it. The human template doc says 'Add clinical-metadata for treatment studies ... cell-lines for cultured human cell lines'. Within the declared set, only clinical-metadata defines genotype and genetic modification. The repo audit (nordic5_20261217_1049) flags genetic modification that appears without a clinical-metadata declaration. So declaring clinical-metadata is required, not forbidden. No mutually_exclusive conflict exists (human excludes only vertebrates, invertebrates and plants). dia-acquisition 1.1.0 allows the plain label 'Data-independent acquisition'. Precursor and fragment tolerance allow 'not available'. Omitting technical replicate follows the base 2.0.0 guidance ('Leave the column out when unknown')."
-    },
-    "ontology_integrity": {
-      "status": "pass",
-      "evidence": "sdrf-tools check: 13/13 terms verified, CLEAN. The reviewer independently confirmed several terms in OLS. EFO:0000726 transfection is not obsolete, and the clinical-metadata genetic-modification validator needs any EFO term (no parent constraint). Cellosaurus API CVCL_0063 gives ID HEK293T, OX 9606, SX Female, AG Fetus. MS:1003029 Orbitrap Eclipse, MS:1000422, MS:1000484, MS:1001251, MS:1001309, UNIMOD:4, UNIMOD:1 and UNIMOD:35 are standard. PRIDE:0000609 TCEP and PRIDE:0000600 ClAA passed the check. Genotype is free text by spec."
-    },
-    "source_evidence": {
-      "status": "pass",
-      "evidence": "Paper text (scratchpad/PXD063928/dl/jid.txt, J Invest Dermatol, cites PXD063928) and the PRIDE DIA protocol were checked. On-bead digestion of Dynabeads from co-IP, TCEP 5 mM, CAA 20 mM, LysC then trypsin, Evosep and Eclipse, 31 min, MS1 400-1000, MS2 200-1200, 8 m/z windows with 1 m/z overlap and NCE 33% all match. Raw headers for all nine DIA files name the Orbitrap Eclipse, 40SPD_HRMS1_DIA_120k_60k_8mz.meth, HCD 33% NCE and isolation window 8. The reviewer decoded the .sne independently: 566 gzip members, and exactly one SelectFixedAndVariableModificationsSettingsProperty block. It sits in member @1594, the same member that lists exactly the nine DIA runs: Fixed 'Carbamidomethyl (C)', Variable 'Acetyl (Protein N-term)' and 'Oxidation (M)'. Precursor annotations in the .sne carry only those three mods (no TMTpro or deamidation), so the block is the search actually run for these runs. Tolerance strategy is VendorSystemDefault/Dynamic, so 'not available' is justified. Homo sapiens is correct for HEK293T samples. The PRIDE Mus musculus describes the mouse TAILS arm, and the mouse FASTA and murine constructs do not change the sample organism."
-    },
-    "file_mapping": {
-      "status": "pass",
-      "evidence": "PRIDE files_all.json has 16 entries, all with projectAccessions=[PXD063928]: 15 RAW and 1 .sne. The 9 SDRF data files match the 9 20250417_*_DIA_* RAW files one-to-one, with no duplicates and none invented. The 6 TAILS TMTpro RAWs are absent and covered by PXD063928.BLOCKED.md. The reviewer re-searched the paper, the bioRxiv JATS, the PRIDE record and the channel-evidence bundle and found no TMTpro channel-to-sample map. The .sne covers only the DIA runs, and no PD result file was deposited. The block is justified."
-    },
-    "design_consistency": {
-      "status": "pass",
-      "evidence": "Three conditions with n=3 each: Dmkn, DmknMeprin and DmknMeprinE155A, from file tokens _1-_3. These match the Fig. 6f-g legend: IP of dermokine from HEK293T transfected with Myc-FLAG Dmkn alone versus co-transfected with Mep1a WT or E155A, n = 3 vs 3. Table 3 confirms that pCMV6 Mep1a, Mep1a E155A and Dmkn/Myc-DDK are murine. There are 9 distinct source names (one per independent transfection and IP), biological replicate 1-3 within each group, and a single fraction. characteristics[genotype] is mirrored in factor value[genotype]. genetic modification=transfection is constant and correctly not a factor. No condition is hidden in source name alone."
-    },
-    "omission_safety": {
-      "status": "fail",
-      "evidence": "Values were traced to sources with no unsupported additions. However, documented sample material identity is omitted: every run is an anti-FLAG M2 immunoprecipitate (Table S1: FLAG-Tag [M2], 1 ug/800 ug protein (IP); Methods: '(Co)immunoprecipitation ... Dynabeads Protein G'; Cleavage site identification: 'Dynabeads magnetic beads from coimmunoprecipitation'; PRIDE DIA protocol: 'Dynabeads from co-IP'), yet no characteristics[enrichment process] (or other column) records it. See finding 1."
-    },
-    "deterministic_validation": {
-      "status": "pass",
-      "evidence": "/tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf was run against each of ms-proteomics, human, clinical-metadata, cell-lines and dia-acquisition, plus once with no template: exit 0 each time, warnings only (technical replicate recommended). OLS extras are not installed, so this was structural only; ontology terms were covered by sdrf-tools check online. sdrf-tools structure: OK. sdrf-tools check: 13/13 verified, CLEAN. sdrf-tools score: 94/100 (missing technical replicate and developmental stage)."
-    }
+    "spec_compliance": {"status": "pass", "evidence": "The declared templates are ms-proteomics v2.0.0, human v1.1.0, clinical-metadata v1.0.0, cell-lines v1.1.0 and dia-acquisition v1.1.0. That set is justified. Cell lines need human (HEK293T is human). The genotype and genetic-modification columns are defined only in clinical-metadata, oncology-metadata or invertebrates (TERMS.tsv lines 34 and 49). The _DIA_ runs need dia-acquisition. No template is mutually exclusive with another. characteristics[enrichment process] is in sample-metadata 2.0.0, which every declared template inherits; it is optional, and structure reports the column order as consistent. The 9 rows have no empty cells, and the source name + assay name pairs are unique. comment[technical replicate] is recommended (base 2.0.0) and is correctly left out instead of being filled with 1 as a placeholder."},
+    "ontology_integrity": {"status": "pass", "evidence": "OLS4: EFO:0009106 'sample enrichment' is not obsolete, and its ancestors include EFO:0009090 enrichment process. EFO:0000726 transfection is a valid EFO planned process (that validator only asks for an EFO term, at warning level). sdrf-tools check: 13/13 verified, 0 hallucinated, 0 label mismatches. UNIMOD:4/1/35 and the MS:1003029, MS:1001309, MS:1001251, MS:1000422, MS:1000484, PRIDE:0000609 and PRIDE:0000600 terms are correct. Cellosaurus API CVCL_0063 gives ID HEK293T, Homo sapiens, SX Female, derived from fetal kidney (UBERON:0002113), CA Transformed cell line."},
+    "source_evidence": {"status": "pass", "evidence": "pride.json accession is PXD063928. files_all.json has 16 entries, each with projectAccessions = PXD063928. jid.txt is the JID 2026 paper by Köhling et al. and cites PXD063928. The co-IP is supported: Methods '(Co)immunoprecipitation' (Dynabeads Protein G kit), Table S1 'FLAG-Tag [M2] ... 1 μg/800 μg protein (IP)', on-bead digestion in 'Cleavage site identification', and the PRIDE DIA protocol 'Dynabeads from co-IP'. Re-extracting the .sne independently gives Fixed 'Carbamidomethyl (C)' and Variable 'Acetyl (Protein N-term)' and 'Oxidation (M)'. The MS1 and MS2 Mass Tolerance Strategy is DynamicTolerance, so both tolerances are correctly 'not available'. Digestion is Trypsin/P plus LysC (semi-specific). All nine RAW headers give Orbitrap Eclipse, method 40SPD_HRMS1_DIA_120k_60k_8mz.meth, MS1 400-1000, MS2 200-1200, an 8 m/z isolation window with 1 m/z overlap, HCD at 33% NCE and FAIMS. The Methods give TCEP, CAA, LysC then trypsin, a 31 min run (1860 s) and culture in DMEM + GlutaMAX. HEK293T was transiently transfected with PEI. The constructs are murine Dmkn-Myc-FLAG, Mep1a WT and Mep1a E155A, in 3 groups with n=3."},
+    "file_mapping": {"status": "pass", "evidence": "The nine comment[data file] values are exactly the nine 20250417_*_DIA_*.raw files in files_all.json, with no duplicates. Each assay name is its file stem. The six 20230525 TAILS TMTpro RAW files are deliberately excluded and listed in PXD063928.BLOCKED.md, because no channel map is deposited. The .sne covers only the nine DIA runs."},
+    "design_consistency": {"status": "pass", "evidence": "There are 3 genotype groups (Dmkn-Myc-FLAG, + Mep1a WT, + Mep1a E155A) of 3 rows each. biological replicate is 1-3 within each group, and each group has 3 distinct source names. Each genotype file token (Dmkn, DmknMeprin, DmknMeprinE155A) matches its characteristics[genotype] and factor value[genotype] on every row. The only factor is genotype, which matches the Fig. 6f-g comparisons. Every row is label free, fraction 1, one file per sample. Enrichment is constant across rows, so it does not confound the factor."},
+    "omission_safety": {"status": "pass", "evidence": "The co-IP is now encoded, which removes the round-1 omission. Mouse-only PRIDE fields (organism Mus musculus, disease psoriasis, skin, TMT16, Exploris 480) were correctly kept off the HEK293T DIA rows. The manifest limitation that wrongly claimed the co-IP could not be encoded has been removed. Age, cell type, ancestry and passage are 'not available', and Cellosaurus gives none of them. Nothing is asserted beyond the sources."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines-2, structural only, no OLS extras) was run with each declared template (ms-proteomics, human, clinical-metadata, cell-lines, dia-acquisition) and with no template. Every run exited 0 with warnings only (technical replicate recommended). sdrf-tools structure: OK. sdrf-tools check: CLEAN, 13/13. sdrf-tools score: 94/100. Ontology terms were also resolved online through OLS4 and the Cellosaurus API. sdrf-tools schema-check on the evidence manifest: valid."}
   },
   "findings": [
-    {
-      "severity": "important",
-      "category": "omission",
-      "location": "file (all rows 1-9): no characteristics[enrichment process] column",
-      "message": "The anti-FLAG co-immunoprecipitation that defines what each sample is (an IP eluate digested on the beads, not a whole-cell lysate) is not encoded. The manifest says no valid encoding exists ('immunoprecipitation (OBI:0000690) is not one'). That is wrong: EFO:0009106 'sample enrichment' is a non-obsolete descendant of EFO:0009090 (OLS hierarchicalDescendants). The column's ontology validator is warning-level, and approved repo SDRFs already encode IPs this way (annotations/PXD006361.sdrf.tsv uses 'sample enrichment'; PXD007577 uses 'anti-FLAG immunoprecipitation'). Correction: add characteristics[enrichment process] to rows 1-9. The column is in the sample-metadata base inherited by the declared templates. Use the EFO child 'sample enrichment' or a precise free-text value such as 'anti-FLAG (M2) co-immunoprecipitation'. Cite Table S1, the (Co)immunoprecipitation Methods and the PRIDE DIA protocol in the manifest, and drop the incorrect limitation.",
-      "evidence": "jid.txt Table S1: 'FLAG-Tag [M2] Mouse [IgG1] ... 1 ug/800 ug protein (IP) Merck (F3165)'. Fig. 6f-g: 'Dermokine peptides detected by MS after IP of dermokine'. PRIDE sampleProcessingProtocol: 'Dynabeads from co-IP were resuspended in 4 M GuHCl'. OLS: EFO:0009106 sample enrichment is a descendant of EFO:0009090."
-    },
-    {
-      "severity": "minor",
-      "category": "specificity",
-      "location": "characteristics[developmental stage] (absent); characteristics[age] rows 1-9 = not available",
-      "message": "Cellosaurus CVCL_0063 records AG Fetus. You could add characteristics[developmental stage] with a verified EFO fetal-stage term. The human template recommends this column, and sdrf-tools score flags it.",
-      "evidence": "Cellosaurus API CVCL_0063: 'AG   Fetus'."
-    },
-    {
-      "severity": "minor",
-      "category": "format",
-      "location": "comment[proteomics data acquisition method] rows 1-9",
-      "message": "dia-acquisition 1.1.0 allows the plain label, but it prefers 'NT=Data-independent acquisition;AC=PRIDE:0000450'.",
-      "evidence": "dia-acquisition.yaml: 'Prefer NT=Data-independent acquisition;AC=PRIDE:0000450; plain free-text labels are allowed.'"
-    }
+    {"severity": "minor", "category": "specificity", "location": "characteristics[enrichment process] rows 1-9", "message": "'sample enrichment' is valid but generic. A precise value such as 'anti-FLAG immunoprecipitation', as used in the repo precedent PXD007577, would say more.", "evidence": "Table S1 lists the FLAG M2 antibody for IP. The column validator is warning-level."},
+    {"severity": "minor", "category": "completeness", "location": "characteristics[developmental stage] (absent)", "message": "Cellosaurus records AG Fetus for CVCL_0063. You could add a verified EFO fetal-stage term.", "evidence": "Cellosaurus API CVCL_0063 'AG Fetus'. sdrf-tools score lists the column as recommended."},
+    {"severity": "minor", "category": "ontology", "location": "comment[proteomics data acquisition method] rows 1-9", "message": "dia-acquisition 1.1.0 prefers 'NT=Data-independent acquisition;AC=PRIDE:0000450'. The plain label is allowed.", "evidence": "dia-acquisition.yaml guidance."}
   ]
 }

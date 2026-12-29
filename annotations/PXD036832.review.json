@@ -1,51 +1,58 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD036832.sdrf.tsv",
-  "artifact_sha256": "8e6e188d8dd23a70c4f435688e5a378b124a5c4158c49a227e7adbbf4ec9a407",
-  "verdict": "FAIL",
-  "summary": "The SDRF is structurally valid, and its run mapping matches the RAW headers on all 159 rows. It fails on two important findings. First, rows 1-143 give sex as not available, yet the companion deposit's per-mouse table shows that every time-course mouse was female. Second, the 15 evidence-manifest conflicts are marked resolved, although each one rejects the highest-ranked source, the authors' run sheet. For the spleen CK_P1911_141..146 conflict, no dataset fact speaks against that sheet.",
+  "artifact_sha256": "6af841dcdf74b423f078d4fd24535ea454bbe18aa4b3793e0b9162f404dcda05",
+  "verdict": "PASS",
+  "summary": "Independent round-3 review found no blocker or important issue. Both earlier important findings are fixed. Rows 1-143 now give sex as female, citing time-course cohort 180805 (all 23 mice F in the PXD036847 per-mouse sheet). The 11 conflicts that reject the authors' run sheet are now status unresolved, and each affected column is listed under uncertainties. Organ, pool and fraction on all 159 rows match an independent re-parse of the RAW headers, and all validators pass.",
   "reviewer_context": {
     "independent": true,
-    "context": "Fresh reviewer subagent dispatched by the batch caller; producer transcript not read; all values re-derived from scratchpad/PXD036832/evidence (accession identity asserted on pride.json, PXD036832/PXD036847 file lists, PXD036847 pride.json) and an independent re-parse of the 160 RAW header prefixes."
+    "context": "Fresh reviewer subagent (nordic5-20261228-r2) dispatched by the batch caller. No producer transcript was read. RAW headers were re-parsed with a reviewer-written strings-based parser, not the producer's raw_headers_extract.tsv. Accession identity was asserted on pride.json (PXD036832), PXD036847.pride.json, and the projectAccessions of the PXD036832 and PXD036847 file lists."
   },
   "evidence_manifest": "annotations/PXD036832.evidence.json",
   "checks": {
-    "spec_compliance": {"status": "pass", "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates exit 0 (structural; OLS extras absent). sdrf-tools structure OK. Templates ms-proteomics 2.0.0 and vertebrates 1.1.0 are the latest in /tmp/sdrf-skills-main-wt templates.yaml. 159 rows, 40 columns; no duplicate (source, fraction, technical replicate) keys; each source name has constant characteristics/factors."},
-    "ontology_integrity": {"status": "pass", "evidence": "OLS4 exact lookups: spleen UBERON:0002106, liver UBERON:0002107, heart UBERON:0000948, lung UBERON:0002048, kidney UBERON:0002113, blood plasma UBERON:0001969, blood UBERON:0000178, leukocyte CL:0000738, bacterial sepsis DOID:0040085, normal PATO:0000461, adult EFO:0001272, C57BL/6J EFO:0000606; PRIDE:0000564/0000609/0000599/0000627 labels match; MS:1002877, MS:1000422, MS:1000484, MS:1001251, UNIMOD:4/35/1 correct. None obsolete."},
-    "source_evidence": {"status": "fail", "evidence": "Instrument (QE HF-X), DDA Top20, NCE 27, MS1 350-1650 and MS2 200-2000 m/z were re-extracted from all 159 DDA RAW headers. Tolerances (precursor -50/+50 ppm, fragment 20 ppm) and mods (C+57.021464 fixed; M+15.9949 and protein N-term +42.0106 variable) match fragger.params. TCEP, IAA, trypsin, hpH RP fractionation and PROCAL match the Methods. Lung appears in Supp. Fig. 1a, the RAW headers and the run sheet. Leukocytes are sampled only at 0 h and 18 h (Supp. Fig. 1a). Failing item: sex on rows 1-143 (finding 1)."},
-    "file_mapping": {"status": "pass", "evidence": "The 159 data files equal the PRIDE PXD036832 raw list minus CK_P1912_189.raw. That file's header is a DIA run (Biognosys_DIA_120min_W44 method; sample K3_DDBS320862_Kidney_NM_Ecoli). It is in the PXD036847 file list and its dia-raw-files-info.txt (Kidney 191210_3, 0h Naive), and it is row 38 of BigBio datasets/PXD036847. Every header records the same raw name as its file, except CK_P1911_039 and CK_P2003_160, which carry internal acquisition renames; their sample names match their rows. The FragPipe log has 158 of the 159 files, missing CK_P2003_172. Supp. Fig. 1b gives 156 files. Both gaps are documented."},
-    "design_consistency": {"status": "pass", "evidence": "Organ, pool and fraction were checked row by row against an independent parse of the RAW header sample names: all 159 rows agree. Header FILETIME ordering confirms continuous acquisition sequences: kidney T0T6 then T12T18 at 120 min (2-4 Nov 2019); 180-min retakes 15-21 Nov 2019; liver retakes 17-19 Dec 2019 and 23-24 Jan 2020. The technical replicate 1-4 assignment is consistent with method length and acquisition order, and is recorded under uncertainties. There are 14 sources, and organism part and sample group are encoded as characteristics plus factor values. The manifest-level conflict-status defect is reported separately as finding 2."},
-    "omission_safety": {"status": "fail", "evidence": "The manifest claims no per-pool sex composition exists. That is contradicted by evidence/PXD036847.dia-raw-files-info.txt: experiment 180805, which the Methods identify as the time course with 23 animals, has 23 mice, all with Gender F. The Methods also state that the DDA pools came from the time-course experiment. No other unsupported additions were found. Disease is not available on the 0 h+6 h pools, which is justified because 180805 0h mice are Naive and 6h mice are Inf. Cell type is not available on tissue rows, which is acceptable."},
-    "deterministic_validation": {"status": "pass", "evidence": "Re-run this review: parse_sdrf exit 0; sdrf-tools structure exit 0; sdrf-tools check CLEAN 29/29; score 100; rules (main spec) no finding; manifest-coverage 30/30 columns; schema-check evidence valid (15 conflicts, 0 unresolved)."}
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates exits 0 (structural; the OLS extras are not installed). sdrf-tools structure OK. The declared templates ms-proteomics v2.0.0 and vertebrates v1.1.0 are the latest in /tmp/sdrf-skills-main-wt templates.yaml. The file has 159 rows and 41 columns, with characteristics[age] newly added. There is no duplicate (source name, fraction, technical replicate) key. Each of the 14 source names has constant characteristics and factor values. cell type 'not applicable' is allowed: sample-metadata 2.0.0 sets allow_not_applicable true. biological replicate 'pooled' is allowed for pooled samples. Age '9W' follows the age pattern."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4 lookups resolved each term to its expected label, none obsolete: spleen UBERON:0002106, liver UBERON:0002107, heart UBERON:0000948, lung UBERON:0002048, kidney UBERON:0002113, blood plasma UBERON:0001969, blood UBERON:0000178, leukocyte CL:0000738, bacterial sepsis DOID:0040085, normal PATO:0000461, adult EFO:0001272, Q Exactive HF-X MS:1002877, beam-type CID MS:1000422, orbitrap MS:1000484, Trypsin MS:1001251, PRIDE:0000564/0000609/0000599/0000627. sdrf-tools check reports CLEAN (29 verified, 0 mismatches). UNIMOD:4/35/1 match the fragger.params masses 57.021464, 15.9949 and 42.0106."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Every RAW header gives instrument Q Exactive HF-X, a DDA Top20 method, NCE 27, MS1 350-1650 m/z and MS2 200-2000 m/z (on 159 of 159 rows). fragger.params gives precursor -50/+50 ppm, fragment 20 ppm, trypsin KR/not P, fixed C +57.021464, and variable M +15.9949 and protein N-term +42.0106. Methods confirm TCEP, IAA, high-pH RP and PROCAL spiking. On sex: Methods say the DDA pools come 'from the time-course experiment' and that the time course is 180805 with 23 animals. PXD036847 dia-raw-files-info.txt lists 23 MouseIDs in 180805, all Gender F, so female on rows 1-143 is supported. The 180802 versus 180805 label gap is recorded under uncertainties. The leukocytes come 'from an independent cohort' (Methods). The PXD036847 leukocyte cohorts 190910, 191210 and 200319 are mixed F/M, so sex 'not available' on rows 144-159 is correct. Age 9W comes from the Methods phrase 'Nine-week-old female and male C57BL/6J mice'."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "The PRIDE PXD036832 file list has 160 .raw files. The SDRF holds 159 unique data files, exactly that list minus CK_P1912_189.raw, with no extra or duplicate file. CK_P1912_189's header shows a DIA run (Biognosys_DIA_120min_W44 method, sample K3_DDBS320862_Kidney_NM_Ecoli). The file is in the PXD036847 file list and in its dia-raw-files-info (Kidney 191210_3, 0h Naive), so excluding it from this DDA SDRF is justified and documented. Each header's raw name equals its file name, except CK_P1911_039 and CK_P2003_160, which carry internal renames; their header sample names match their rows. Every data file appears in dda-raw-files-info.txt."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Organ, pool and fraction were checked row by row against the reviewer's own parse of the header sample names, and all 159 agree. The 14 pooled sources are 6 sample types x 2 pools plus 2 leukocyte pools, each with 8 fractions (112 slots). There are 47 re-injections, with technical replicate 1 = 120-min (or leukocyte) run and 2-4 = 180-min retakes and duplicates. The grouping is consistent: Spleen_T0T6 fractions 3-8 run up to 3 times (fraction 5 up to 4), Liver_T12T18 fractions 5-6 three times. organism part and sample group are encoded as characteristics plus matching factor values. The run sheet disagrees with the headers on rows 65-80, 113-118, 120, 138 and 139. The header value is written in each case, every conflict is status unresolved, and every affected column is in uncertainties. For 73-80, 120, 138 and 139 a stated sheet-internal duplicate argues against the sheet. For 113-118 the note says plainly that the header was chosen by convention."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "The repair changed only three things, all verified by diff against before-repair-r3: sex not available -> female and cell type not available -> not applicable on rows 1-143, and an added age column. The 4 conflicts that stay resolved reject only project-level PRIDE fields: disease on the mixed 0h+6h pools, disease on the naive leukocyte pool, and 'primary cell' as organism part on rows 144-159. Rejecting those is justified. disease 'not available' on the mixed 0h naive + 6h infected pools does not over-assert. The deposited samples.sdrf.tsv was excluded by policy, and the limitations say so. No unsupported specificity was found."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Commands run by this reviewer: parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates exit 0; with --skip-ontology also exit 0. sdrf-tools structure exit 0. sdrf-tools check exit 0 (CLEAN). sdrf-tools score 100 in every dimension. sdrf-tools schema-check on the evidence manifest reports it valid (exit 0)."
+    }
   },
   "findings": [
     {
-      "severity": "important",
+      "severity": "minor",
       "category": "omission",
-      "location": "characteristics[sex] rows 1-143 (all tissue and plasma pools); evidence.json claim 'characteristics[sex] rows 1-159' and limitation on sex",
-      "message": "Rows 1-143 give sex as not available, but per-mouse author evidence shows that all time-course mice were female. Correction: set characteristics[sex]=female on rows 1-143 and split the manifest claim. Cite paper Methods (DDA pools are from the time-course experiment; time course = 180805, 23 animals) and pxd036847_dia_info (all 23 mice of experiment 180805 have Gender F). Record under uncertainties that the run sheet labels the pools 180802, not 180805. Keep the leukocyte rows 144-159 as not available, since that cohort is independent and mixed F/M in PXD036847. Alternatively, keep not available only with a recorded reason why the 180805 table does not apply. Remove the claim that no per-pool sex composition is given.",
-      "evidence": "manuscript.txt Methods (Bioinformatics analysis): 'time course (180805, ... 23 animals, 4 groups)'. Methods (Spectral library generation): pooled samples came 'from the time-course experiment'. evidence/PXD036847.dia-raw-files-info.txt has 23 distinct MouseIDs in Experiment 180805, Gender F on every row (0h Naive, 6h/12h/18h Inf). This file is already a cited source of the manifest."
-    },
-    {
-      "severity": "important",
-      "category": "conflict_status",
-      "location": "annotations/PXD036832.evidence.json: all 15 conflicts rejecting dda_info (characteristics/factor value[organism part] rows 73-80; characteristics/factor value[sample group] rows 65-72, 73-80, 113-118; comment[fraction identifier] rows 120, 138, 139)",
-      "message": "Each of these conflicts writes the value of a source that ranks below the rejected one, yet is marked status=resolved. Correction: set status=unresolved on these conflicts, keep each dataset fact in the note, and make sure the affected columns appear in uncertainties or limitations. That means adding characteristics[organism part], factor value[organism part], factor value[sample group] and comment[fraction identifier] alongside the existing characteristics[sample group] entry. For the spleen CK_P1911_141..146 conflict (rows 113-118), the note must either state a real fact against the run sheet or say that two author records disagree and the RAW header was chosen by convention.",
-      "evidence": "gather-context.md section 1.6 says to write the lower-ranked value only when a fact speaks against the higher one, and 'Then set status: unresolved ... and list the column in limitations or uncertainties'. If the instrument sample name is treated as an equal-rank author record, the guide's 'two sources of the same rank disagree' case also requires unresolved. The producer's own 73-80 note concedes that dda-raw-files-info.txt 'would rank above'. The 73-80, 120 and 138/139 overrides rest on internal duplicates in the sheet: plasma T0T6 is given twice, HpH_3 twice and HpH_4 three times. The 141-146 sheet labels (spleen T12T18 fractions 3-8) contain no such duplicate and form a symmetric retake design. The only reason given is preference ('raw headers match the complete Spleen_T0T6 retake set'). Header timestamps show 141-146 and 148-152 as one continuous 180-min sequence on 18-21 Nov 2019, which does not settle which pool 141-146 came from."
+      "location": "characteristics[age] rows 144-159",
+      "message": "The Methods' study-wide statement about nine-week-old mice covers the infection cohorts too, so 9W could arguably apply to the leukocyte pools. 'not available' is a conservative choice and is acceptable.",
+      "evidence": "Methods (E. coli infection in mice) describe the time-course, treatment-window and treatment cohorts together under 'Nine-week-old female and male C57BL/6J mice'."
     },
     {
       "severity": "minor",
-      "category": "omission",
-      "location": "characteristics[age] (absent)",
-      "message": "The paper states the mice were nine weeks old. An optional characteristics[age]=9W on rows 1-143 would preserve this. The template does not require it.",
-      "evidence": "Methods: 'Nine-week-old female and male C57BL/6J mice'."
-    },
-    {
-      "severity": "minor",
-      "category": "specificity",
-      "location": "characteristics[cell type] rows 1-143",
-      "message": "Organ homogenate supernatants and plasma have no single cell type, so 'not applicable' would describe them more accurately than 'not available'. This is optional.",
-      "evidence": "Methods, Organ preparations: homogenates centrifuged and supernatants aliquoted; plasma is platelet-free."
+      "category": "provenance",
+      "location": "evidence.json conflict note characteristics[organism part] rows 73-80",
+      "message": "The note opens with a generic sentence ('lower-ranked value is written. Fact against the sheet: Sample-metadata class ...') before it gives the actual duplicate-label fact. That opening could be tightened.",
+      "evidence": "Conflict note text in annotations/PXD036832.evidence.json."
     }
   ]
 }
