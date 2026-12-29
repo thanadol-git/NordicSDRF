@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD003165.sdrf.tsv",
+  "artifact_sha256": "5a8efed5f273d75c7f2e9411984afd60e0b638a30c793214a1d071dfdf531f20",
+  "verdict": "PASS",
+  "summary": "Proposed modification adds one comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 column on all 24 data rows; every other cell is identical to the published original. Declaration is required because characteristics[compound] is licensed in TERMS.tsv only under clinical-metadata/oncology-metadata, and it adds no required column the file lacks (clinical-metadata requires only characteristics[disease], present). File is no worse; remaining issues are pre-existing.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261229-r1) without producer transcript; diffed against published upstream copy in scratchpad/pilot/upstream/"
+  },
+  "evidence_manifest": "annotations/PXD003165.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Header 37->38 columns; new column is the third comment[sdrf template] (index 34), after the existing template columns and before comment[sdrf annotation tool]; value constant on all rows. Existing declarations: ms-proteomics v2.0.0, vertebrates v1.1.0. TERMS.tsv (spec at 89b4662): characteristics[compound] usage = clinical-metadata, oncology-metadata only, so the original was under-declared. templates.yaml: clinical-metadata layer=sample, extends sample-metadata>=2.0.0, no mutual exclusions; clinical-metadata.yaml requires only characteristics[disease] (present), all other columns optional. oncology-metadata would over-claim; clinical-metadata is the minimal correct declaration."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled value added or changed. OLS-cache run with clinical-metadata newly emits a warning for compound \"3-methylsulfonyl-DDE\" (not resolved in the ChEBI/NCIT/EFO cache); warning level only. No new ERROR-level ontology result."
+    },
+    "source_evidence": {
+      "status": "not_applicable",
+      "evidence": "Change is a spec-derived template declaration; no biological or technical claim was added. Evidence manifest is byte-identical to the published one (sha256 matches the provenance evidence_sha256)."
+    },
+    "file_mapping": {
+      "status": "not_applicable",
+      "evidence": "comment[data file] and all other cells identical to the published original (cell-by-cell diff after dropping the new column); file mapping unchanged by this modification."
+    },
+    "design_consistency": {
+      "status": "not_applicable",
+      "evidence": "No sample, factor, replicate or fraction cell changed; row count identical."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell-by-cell diff shows the only difference is the added template column; no values asserted beyond the spec requirement; nothing removed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Current sdrf-pipelines (/tmp/sdrf-pipelines-2, structural; OLS deps absent) validate-sdrf: original and modified both exit 0 with declared templates and with explicit templates + clinical-metadata (original only adds the 'declared vs validated' mismatch warning, which the modification removes). sdrf-pipelines 0.1.6 --use_ols_cache_only: identical output for original and modified with declared templates; explicit clinical-metadata adds only warnings. sdrf-tools structure/check/score outputs identical for original and modified. tools provenance check --diff-from upstream: 4 entries OK; revise entry (index 3) values match the diff."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "characteristics[age] all rows",
+      "message": "Pre-existing, not introduced by this change: TERMS.tsv licenses characteristics[age] only under the human template, which is mutually exclusive with the declared vertebrates template (Sus scrofa domesticus). All values are \"not available\"; the column could be dropped. Not fixable by a template declaration.",
+      "evidence": "Observed during independent review; pre-existing in the published original."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "characteristics[stimulation]",
+      "message": "Pre-existing, not introduced by this change: characteristics[stimulation] is not a TERMS.tsv term (luteinizing hormone stimulation could be expressed via characteristics[treatment]).",
+      "evidence": "Observed during independent review; pre-existing in the published original."
+    },
+    {
+      "severity": "minor",
+      "category": "evidence",
+      "location": "annotations/PXD003165.evidence.json",
+      "message": "Pre-existing: thin manifest (1 spec source, 1 template claim); no biological claim is backed by PRIDE/paper evidence.",
+      "evidence": "Observed during independent review; pre-existing in the published original."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "comment[modification parameters] Gln->pyro-Glu / Glu->pyro-Glu",
+      "message": "Pre-existing: sdrf-tools check flags these as hallucinated, but UNIMOD:28/UNIMOD:27 names are correct; likely a checker false positive.",
+      "evidence": "Observed during independent review; pre-existing in the published original."
+    }
+  ]
+}
