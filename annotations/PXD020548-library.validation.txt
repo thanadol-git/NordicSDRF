@@ -1,13 +1,40 @@
-$ parse_sdrf validate-sdrf -s annotations/PXD020548-library.sdrf.tsv -t ms-proteomics -t human
+# PXD020548-library validation, 2026-12-29T09:45:01Z, sha256 9bee4e410d6401b87778cfceeb2457d9cc63a700afafcfad5b783dca8859b728
+# parse_sdrf = sdrf-pipelines 2.0.0 without the [ontology] extra: ontology terms are checked by sdrf-tools check (OLS4) instead.
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv -t ms-proteomics -t human -t oncology-metadata
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
 Everything seems to be fine. Well done.
-exit code: 0
+exit: 0
 
-$ sdrf-tools structure annotations/PXD020548-library.sdrf.tsv
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+Everything seems to be fine. Well done.
+exit: 0
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv -t ms-proteomics
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+WARNING: The file declares the templates ms-proteomics, human, oncology-metadata in comment[sdrf template], but it is validated against ms-proteomics
+Most seems to be fine. There were only warnings.
+exit: 0
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv -t human
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+WARNING: The file declares the templates ms-proteomics, human, oncology-metadata in comment[sdrf template], but it is validated against human
+Most seems to be fine. There were only warnings.
+exit: 0
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv -t oncology-metadata
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+WARNING: The file declares the templates ms-proteomics, human, oncology-metadata in comment[sdrf template], but it is validated against oncology-metadata
+Most seems to be fine. There were only warnings.
+exit: 0
+
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools structure /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv
 Structure OK: acquisition, template declaration and column order are consistent.
-exit code: 0
+exit: 0
 
-$ sdrf-tools check annotations/PXD020548-library.sdrf.tsv
-Hallucination Report: annotations/PXD020548-library.sdrf.tsv
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools check /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv
+Hallucination Report: /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv
   Terms checked:     14
   Verified:          14
   Hallucinated:      0
@@ -17,9 +44,9 @@ Hallucination Report: annotations/PXD020548-library.sdrf.tsv
   Cellosaurus only:  0
   Unverified:        0
   Status:            CLEAN
-exit code: 0
+exit: 0
 
-$ sdrf-tools score annotations/PXD020548-library.sdrf.tsv
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools score /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv
 Quality Score: 92/100 (Excellent)
 
   Completeness:  91/100 █████████░
@@ -34,63 +61,37 @@ Quality Score: 92/100 (Excellent)
 
   Design issues:
     - No factor value columns defined
-exit code: 0
+exit: 0
 
-$ sdrf-tools reconcile annotations/PXD020548-library.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD020548/pride.json --accession PXD020548
-PXD020548: 1 value(s) disagree with the deposit record:
+$ cd /tmp/sdrf-skills-main-wt && /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/python -m tools rules /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv
+## Curation rules (sdrf-tools rules)
+
+No finding: organism part and label follow the curation rules.
+exit: 0
+
+$ cd /tmp/sdrf-skills-main-wt && /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/python -m tools rules /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/dl/pride.json
+## Curation rules (sdrf-tools rules)
+
+- **BLOCKER** (label): Every row says label free, but a source names a labelling reagent. A multiplexed study needs one row per channel of each file, with the reagent in comment[label]. Check the study's methods: rebuild the label and channel rows if the samples were labelled; keep label free only if the methods show the labelling was not applied to these runs, and say so with the evidence. (record: the PRIDE record states TMT labelling)
+exit: 1
+
+$ cd /tmp/sdrf-skills-main-wt && /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/python -m tools reconcile /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv --record /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/dl/pride.json
+SDRF: 1 value(s) disagree with the deposit record:
 
   BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000314', 'name': 'TMT'}]
-exit code: 1
+exit: 1
 
-$ (cd /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/48007feb-1136-4508-87d7-9bd8fb14f835/scratchpad/PXD020548/openms) parse_sdrf convert-openms -s <abs>/annotations/PXD020548-library.sdrf.tsv -t2
-PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261226_1231/annotations/PXD020548-library.sdrf.tsv
-Factor columns: []
-Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[enrichment process]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[individual]']
-Traceback (most recent call last):
-  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 90, in openms_from_sdrf
-    OpenMS().openms_convert(sdrf, onetable, legacy, verbose, conditionsfromcolumns, extension_convert)
-  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 135, in openms_convert
-    self._process_tolerances(row, f2c, raw)
-  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/converters/openms/openms.py", line 191, in _process_tolerances
-    raise ValueError(f"Cannot read precursor mass tolerance: {pc_tol_str}")
-ValueError: Cannot read precursor mass tolerance: not available
+$ sdrf-tools schema-check /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.evidence.json
+/tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.evidence.json: valid evidence-manifest
+conflicts: 1 (0 unresolved); uncertainties: 0
+exit: 0
 
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf", line 6, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 790, in main
-    cli()
-  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1631, in __call__
-    return self.main(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1552, in main
-    rv = self.invoke(ctx)
-         ^^^^^^^^^^^^^^^^
-  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 2032, in invoke
-    return _process_result(sub_ctx.command.invoke(sub_ctx))
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 1415, in invoke
-    return ctx.invoke(self.callback, **ctx.params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/core.py", line 910, in invoke
-    return callback(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/click/decorators.py", line 34, in new_func
-    return f(get_current_context(), *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/thanadol/Documents/GitHub/sdrf-skills/.venv/lib/python3.12/site-packages/sdrf_pipelines/parse_sdrf.py", line 93, in openms_from_sdrf
-    raise ValueError(msg) from ex
-ValueError: Error: Cannot read precursor mass tolerance: not available
-exit code: 1
-
-$ sdrf-tools schema-check annotations/PXD020548-library.evidence.json
-annotations/PXD020548-library.evidence.json: valid evidence-manifest
-exit code: 0
-
-$ sdrf-tools manifest-coverage annotations/PXD020548-library.sdrf.tsv annotations/PXD020548-library.evidence.json
+$ sdrf-tools manifest-coverage /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.evidence.json
 Manifest covers every column with a value (20 column(s)).
-exit code: 0
+exit: 0
+
+$ sdrf-tools provenance check /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv --diff-from /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/prior/PXD020548-library.sdrf.tsv
+/tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.provenance.json: 2 entries for /tmp/claude-1000/-home-thanadol-Documents-GitHub-NordicSDRF/db12602b-399f-4744-b656-f404ac3ef8ed/scratchpad/PXD020548/work/PXD020548-library.sdrf.tsv: OK
+  note: changed values match the diff for entries 1
+exit: 0
 
