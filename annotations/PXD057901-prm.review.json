@@ -1,79 +1,45 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD057901-prm.sdrf.tsv",
-  "artifact_sha256": "74f3b3a2aece4e7fc43ae5f9b686c1e17896915a5abd8b2d8ed691fdf03576e0",
+  "artifact_sha256": "f5aee433cbb80d724bf76d0cf10868e8f826d07a360af641554a5c78ccaff6ec",
   "verdict": "FAIL",
-  "summary": "PRM L/H SILAC sibling: RAW coverage, PRM acquisition and Skyline-vs-RAW time labels verified, but the heavy SILAC label modifications are omitted although the RAW method mass list proves Lys8/Arg10, a non-spec 'sample role' column is used, and the light internal standard is split into per-run sources for tooling reasons.",
+  "summary": "Round-2 review. Round-1 findings 1 and 2 are fixed: heavy Lys8/Arg10 labels are verified from the RAW tMS2 mass lists, and characteristics[sample type] uses reference / study sample. The rejection of finding 3 (one light source per run) is accepted, because the sdrf-annotate validation guidance says a shared reference measured in several runs gets one source name per run. The 0-minute encoding now matches the tak243 sibling. One important finding remains. In experiment E3, the RAW files named 45min and 60min are the authors' Skyline replicates 3_5_ and 3_10_. The authors' own ratio-to-standard kinetics show these are 5- and 10-minute samples, but the SDRF records them as 45 and 60 minute.",
   "reviewer_context": {
     "independent": true,
-    "context": "Fresh sdrf-adversarial-review subagent (reviewer nordic5-20261228-r1); no producer transcript read; producer reports/manifests treated as untrusted claims and re-checked against PRIDE record, deposited zip central directories, mqpar.xml, parameters.txt, Skyline CSV and RAW headers (two extra PRM headers fetched independently by HTTP range)."
+    "context": "Fresh reviewer subagent. Read only the artifact, its manifest/report/validation, the round-1 findings, the spec, the merged BigBio sibling SDRFs and the PXD057901 scratchpad evidence. No producer transcript."
   },
   "evidence_manifest": "annotations/PXD057901-prm.evidence.json",
   "checks": {
-    "spec_compliance": {
-      "status": "fail",
-      "evidence": "characteristics[sample role] is not in TERMS.tsv (current or bundled spec); the spec term is characteristics[sample type] (PRIDE:0000895). Otherwise template set and row uniqueness fine (44 rows)."
-    },
-    "ontology_integrity": {
-      "status": "fail",
-      "evidence": "Resolved: UBERON:0000002 uterine cervix; CL:0000066 epithelial cell; MONDO:0000554 endocervical adenocarcinoma (Cellosaurus NCIt C27677 HPV-related endocervical adenocarcinoma); HANCESTRO:0568 African American; CVCL_C2VN = 'HeLa S3 penta KO' (Cellosaurus API: SX Female, AG 30Y6M, population African American, parent HeLa S3); MS:1003028 Orbitrap Exploris 480; MS:1001251 Trypsin; MS:1000422 HCD; MS:1000484 orbitrap; PRIDE:0000608 DTT; PRIDE:0000606 NEM; PRIDE:0000326/0000327/0000325 SILAC light/medium/heavy; UNIMOD 108, 35, 1, 7, 21, 121 labels match. PRIDE:0000629 Parallel reaction monitoring. 'internal standard' is not a PRIDE child of PRIDE:0000895 (children: study sample PRIDE:0001013, control sample PRIDE:0001014, ...)."
-    },
-    "source_evidence": {
-      "status": "fail",
-      "evidence": "RAW method 'PRM-pS65Ub_VDAC_LandH(_v2)' mass list table (header of E1 0min and independently fetched E3 45min) lists light/heavy m/z pairs: shift 8.014 Da per K and 10.008 Da per R (e.g. MQIFVK(GG)TLTGK 460.5954 -> 465.9382, z3 = +16.028; IQDK(GG)EGIPPDQQR +18.023) = Lys8/Arg10. Producer limitation 'label masses are not in the deposit' is false. E3 time labels: Skyline replicates 3_0/5/10/15/30/90 disagree with RAW names 0/15/30/45/60/90; acquisition-time original paths of E3_45min and E3_60min (fetched by reviewer) match the RAW names, so SDRF sampling times are supported."
-    },
-    "file_mapping": {
-      "status": "pass",
-      "evidence": "22 data files == 22 PRM_RAWfiles.zip entries, 2 label rows each, fraction 1, no fractionation (protocol: PRM samples not fractionated). Across the four siblings: 36+48+72+22 = 178 unique comment[data file] values, exactly the 178 .raw entries of CCCP_CHX/CCCP_Parkin/CCCP_TAK243_GGIP/PRM_RAWfiles.zip central directories (PRIDE files.json projectAccessions PXD057901); no file in two siblings, none missing, none invented. assay name = file stem on every row."
-    },
-    "design_consistency": {
-      "status": "fail",
-      "evidence": "22 light 'internal standard' sources (one per run) share identical characteristics and the same biological replicate within each experiment, i.e. they are encoded as the same biological unit under different source names; producer states this was forced by the build tool, not by evidence. PRIDE protocol describes the light channel as 'internal standard', supporting one shared standard per experiment."
-    },
-    "omission_safety": {
-      "status": "fail",
-      "evidence": "Material evidence (heavy label masses in RAW method) omitted; tolerances 'not available' acceptable (Skyline, no search)."
-    },
-    "deterministic_validation": {
-      "status": "pass",
-      "evidence": "parse_sdrf 2.0.0 validate-sdrf -t ms-proteomics -t human -t cell-lines: exit 0, warnings only (comment[technical replicate] recommended, OLS extras absent so ontology checked manually via OLS4/Cellosaurus API). sdrf-tools structure OK; sdrf-tools check flags only UNIMOD:108 Nethylmaleimide and UNIMOD:121 GG (known false positives; both valid UNIMOD) and Cellosaurus-only cell line; sdrf-tools score completeness 92 (technical replicate is recommended, not required, in base 2.0.0)."
-    }
+    "spec_compliance": {"status": "pass", "evidence": "44 rows x 50 columns. Templates: ms-proteomics 2.0.0, human 1.1.0 and cell-lines 1.1.0. targeted-proteomics 1.0.0 is not applicable: it covers spiked labelled standard panels, and here the internal standard is a light SILAC lysate. characteristics[sample type] is a TERMS.tsv term (PRIDE:0000895). comment[technical replicate] is recommended only in v2.0.0 and is also absent from the merged siblings. The row key source+assay+label is unique."},
+    "ontology_integrity": {"status": "pass", "evidence": "OLS4 checks: PRIDE:0000629 Parallel reaction monitoring (not obsolete), PRIDE:0000899 reference, PRIDE:0001013 study sample. sdrf-tools check verified 15 of 18 terms, including MS:1003028, MS:1000422, MS:1000484, MS:1001251, PRIDE:0000608/0000606 and UNIMOD:21/267/259. Its UNIMOD:108/121 flags are the known false positive. CVCL_C2VN matches the merged siblings."},
+    "source_evidence": {"status": "fail", "evidence": "Accession identity verified: the PXD057901 scratchpad pride.json and files.json carry accession PXD057901. The protocol supports NEM alkylation, DTT reduction, trypsin, diGly IAP, non-fractionated PRM tMS2, NCE 25, Orbitrap 30k and Skyline ratio to the light internal standard. The RAW method text (E1 0min) supports pS65-Ub (Phospho on S) and the heavy shifts: AK[GG]IQDK +16.028/2 (2x K8) and IQDK[GG]EGIPPDQQR +18.02/3 (K8+R10). The E3 45/60-minute time points conflict with the authors' Skyline results (finding 1)."},
+    "file_mapping": {"status": "pass", "evidence": "All 22 entries of the PRM_RAWfiles.zip central directory match the 22 distinct comment[data file] values exactly, with 2 rows (L+H) per file. No extras and no peak lists."},
+    "design_consistency": {"status": "fail", "evidence": "Three experiments with 8+8+6 runs, light reference plus heavy time course, factors sampling time and treatment. The E3 time points for 2 runs are wrong per the authors' analysis (finding 1). The per-run light source names follow the documented shared-reference convention and share biological replicate = experiment."},
+    "omission_safety": {"status": "pass", "evidence": "No unsupported additions found. The not available tolerances are justified: Skyline PRM has no search, and the convert-openms limitation is documented. CCCP dose and duration are not encoded, which matches the siblings. Fractionation method is correctly omitted for the non-fractionated PRM runs."},
+    "deterministic_validation": {"status": "pass", "evidence": "sdrf-tools structure exit 0. parse_sdrf validate-sdrf exit 0 (warnings only) for ms-proteomics, human, cell-lines and no template. sdrf-tools score 95/100. sdrf-tools check exit 1, only for the known UNIMOD:108/121 false positive. OLS ontology validation in parse_sdrf is unavailable; terms were checked separately against OLS4."}
   },
   "findings": [
     {
       "severity": "important",
-      "category": "omission",
-      "location": "comment[modification parameters], all rows",
-      "message": "Heavy SILAC label modifications are missing although comment[label] declares SILAC heavy.",
-      "evidence": "RAW tMS2 mass list: heavy-light = +8.014 per K, +10.008 per R in E1 (method LandH) and E2/E3 (LandH_v2). Correction: add NT=Label:13C(6)15N(2);AC=UNIMOD:259;TA=K and NT=Label:13C(6)15N(4);AC=UNIMOD:267;TA=R (same MT convention as the DDA siblings) and remove the 'not in the deposit' limitation; cite the RAW method mass list in the manifest."
-    },
-    {
-      "severity": "important",
-      "category": "spec_compliance",
-      "location": "characteristics[sample role], all rows",
-      "message": "Column is not a spec term and its value 'internal standard' is not a PRIDE term.",
-      "evidence": "TERMS.tsv defines characteristics[sample type] (PRIDE:0000895). Correction: rename to characteristics[sample type] with PRIDE children (e.g. 'study sample' for heavy; 'control sample' or the reference term for the light standard), or drop the column; comment[label] + source names already distinguish standard and samples."
-    },
-    {
-      "severity": "important",
       "category": "design",
-      "location": "source name PRM_E*_L_standard_in_*min_run (22 rows)",
-      "message": "Light internal standard split into one source per run while all runs of an experiment share biological replicate and characteristics; representation chosen to satisfy a build tool, not evidence.",
-      "evidence": "PRIDE data processing: 'relative ratio to internal standard (Light channel)'; producer report: 'build refuses one source over several single-shot runs'. Correction: one source per experiment (PRM_E1_L_standard, PRM_E2_L_standard, PRM_E3_L_standard) reused across that experiment's runs (valid SDRF: one source, many files), or, if per-run light cultures are evidenced, give them distinct biological identity and say so in the manifest."
+      "location": "rows PRM_E3_H_45min, PRM_E3_H_60min (characteristics[sampling time], factor value[sampling time]) and PRM_E3_L_standard_in_45min_run / _60min_run source names",
+      "message": "The E3 runs named 45min and 60min are annotated as 45 minute and 60 minute, but the authors' Skyline analysis treats them as the 5- and 10-minute time points. The time-course kinetics confirm this.",
+      "evidence": "The Skyline replicates in PRM_SkylineResults/20240724_Peptide Results.csv for E3 are 3_0_, 3_5_, 3_10_, 3_15_, 3_30_ and 3_90_. There is no 45 or 60. The RAW names for E3 are 0, 15, 30, 45, 60 and 90. The ratios normalized to 0 min fall between the 0- and 15-minute values for 3_5_/3_10_. For example, LIFAGK[GG]QLEDGR is 0.58/0.38, against 15 min = 0.25 and E1/E2 45 min = 0.12/0.15, 60 min = 0.11/0.13. TLTGK[GG]TITLEVEPSDTIENVK is 0.74/0.54, against 15 min = 0.45 and E1/E2 45 min = 0.25/0.23. These values match 5 and 10 min, not 45 and 60. The producer noted the name mismatch but chose the RAW names without testing it.",
+      "correction": "Establish which RAW file is Skyline 3_5_ and which is 3_10_. Options: the RAW header or acquisition order of E3_45min and E3_60min, or matching Skyline retention times or areas to the RAW data. Encode those rows as 5 minute and 10 minute (with source names to match), and record the RAW-name discrepancy as a limitation. If the mapping truly cannot be determined, document the evidence and justify the choice explicitly. Do not silently keep the RAW-name time points."
     },
     {
       "severity": "minor",
-      "category": "design",
-      "location": "characteristics[treatment]/[sampling time], PRM_E*_H_0min",
-      "message": "0-minute heavy samples are 'CCCP + TAK-243' at 0 minute here, whereas the tak243 sibling encodes the 0-minute state as 'CCCP'.",
-      "evidence": "Harmonise the 0-minute encoding across siblings (either is defensible)."
+      "category": "consistency",
+      "location": "characteristics[sampling time], PRM_E*_L_standard_in_*_run rows",
+      "message": "The light CCCP reference has sampling time 'not applicable'. The tak243 sibling encodes its light CCCP-only channel, which is the same pre-TAK-243 state, as '0 minute'.",
+      "evidence": "In the merged BigBio PXD057901-tak243.sdrf.tsv, the *_L rows read 0 minute | CCCP. Both encodings are defensible; aligning them would make cross-file comparison easier."
     },
     {
       "severity": "minor",
       "category": "ontology",
       "location": "characteristics[enrichment process], all rows",
-      "message": "'enrichment of diglycine-lysine (ubiquitin remnant) peptides' is not an ontology term.",
-      "evidence": "OLS4 has no diGly/ubiquitin-remnant child of EFO:0009090; spec example 'enrichment of ubiquitinated proteins' is the closest listed value. Acceptable as free text (validator warning level); switch if a PRIDE term is added."
+      "message": "The free-text diGly enrichment value is carried over from the merged siblings. No ontology term exists for it.",
+      "evidence": "Same value in the merged chx/parkin/tak243 SDRFs."
     }
   ]
 }
