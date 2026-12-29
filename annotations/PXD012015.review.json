@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD012015.sdrf.tsv",
+  "artifact_sha256": "7ecbe2eb3f0a7bc90d625d3ef77de72f3e0b105d5d0c1515dd79571788d19030",
+  "verdict": "PASS",
+  "summary": "Independent review of the UPDATE to the published BigBio PXD012015 SDRF. The only change is comment[technical replicate] 1..6 (5 cells), which resolves duplicate_row_coordinate truthfully: PMC6924291 describes one E. coli peptide preparation injected repeatedly (2 QE HF-X methods, 4 Lumos fragmentation modes, 'plenty of sample left'). No other cell changed; validators pass with warnings identical to the published baseline.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261229-1955-r1) without producer transcript; producer defect-audit treated as untrusted claims and re-verified against PXD012015-scoped sources"
+  },
+  "evidence_manifest": "annotations/PXD012015.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Header identical to published file (38 columns); 6 data rows; ms-proteomics template declared. TERMS.tsv/README define comment[technical replicate] as an integer for repeated measurements of the same sample (e.g. multiple injections), starting at 1. Values 1..6 are integers; (source name, biological replicate, fraction identifier, technical replicate, label) is now unique on every row; data files unique."},
+    "ontology_integrity": {"status": "pass", "evidence": "No ontology value changed versus published. sdrf-tools check: 18/18 terms verified, 0 hallucinated, 0 label mismatches, CLEAN. parse_sdrf: only parent-check for PRIDE:0000627 unverifiable offline, same as baseline."},
+    "source_evidence": {"status": "pass", "evidence": "Paper XML (scratchpad/PXD012015/paper/pmc.xml) verified as PMC6924291 'Quick and clean: Cracking sentences encoded in E. coli...' citing PXD012015. Methods: single digest (trypsin+LysC), Stage Tip clean-up, ~500 ng injected per run, 50 cm column, QE HF-X with IT 25 or 50 ms, four Lumos methods (CID, HCD, ETD, EThcD), Lumos runs added 'since we had plenty of sample left'. Supports one sample, six injections. PRIDE v3 file list (projectAccessions=PXD012015) checked."},
+    "file_mapping": {"status": "pass", "evidence": "comment[data file] unchanged from published file (6 unique .raw names). PRIDE v3 file list for PXD012015 contains YPIC_fun.rar (RAW), YPIC_search.rar, and the community SDRF; raw names are inside the archive and were not re-extracted, but mapping is untouched by this update."},
+    "design_consistency": {"status": "pass", "evidence": "One source name / biological replicate 1 for one prep is correct (no independent biological replicates). Six runs are repeat injections of that prep, distinguished by method columns (instrument, dissociation method, factor value[dissociation method]) and now by technical replicate 1..6 ordered by comment[acquisition date] (monotonic 2018-11-26 to 2018-12-07). Global 1..6 numbering is needed: even with factor value included, rows 1 and 6 (both QE HF-X, HCD) would otherwise still collide. No invented grouping."},
+    "omission_safety": {"status": "pass", "evidence": "Diff vs published (byte-identical to fresh upstream main and PRIDE community SDRF) shows exactly 5 cells changed, all comment[technical replicate]. No new claims added. Pre-existing gaps (precursor tolerance not available, IT 25 vs 50 ms not encoded) noted as minor, not regressions."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf --template ms-proteomics --use_ols_cache_only (sdrf-pipelines 2.0.0): exit 0, warnings only (v1.1.0 version/template, PRIDE:0000627 parent unverifiable) identical to published baseline. sdrf-tools structure OK exit 0; check CLEAN exit 0; score 100/100 exit 0. provenance check --diff-from published: OK, changed values match diff, exit 0; evidence_sha256 c881fe9e... matches evidence file. evidence manifest schema-check valid."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "source_evidence", "location": "row 6 comment[elution conditions] / comment[data file] 20181207_QE8_nLC0_LiNi_SA_FUN_45cm_IT50_2.raw", "message": "File name indicates a 45 cm column while elution conditions state 50 cm (pre-existing, unchanged).", "evidence": "Paper states 50 cm columns for all runs; filename says 45cm. Correction criterion: only change if raw-file metadata confirms column length."},
+    {"severity": "minor", "category": "omission", "location": "rows 1 and 6", "message": "The two Q Exactive HF-X methods differ by MS/MS max injection time (25 vs 50 ms per paper/filename), not encoded in any column (pre-existing).", "evidence": "Paper Methods: 'an IT of 25 ms or 50 ms'. Optional; not required by template."},
+    {"severity": "minor", "category": "spec_compliance", "location": "comment[sdrf version], comment[sdrf template]", "message": "Declares v1.1.0; sdrf-pipelines 2.0.0 warns only. Pre-existing; generic source name PXD012015-Sample-1 also pre-existing.", "evidence": "Same warnings on published baseline."}
+  ]
+}
