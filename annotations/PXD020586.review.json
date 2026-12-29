@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD020586.sdrf.tsv",
+  "artifact_sha256": "68c5861b2038081906fd09f7d0419255ff45a7c27e46c9d6eb1f3fd86010aa95",
+  "verdict": "PASS",
+  "summary": "Independent review of the PXD020586 update: exactly 540 cells differ from the published BigBio file (480 carrier/reference source names made per-plex, 60 MS3 technical replicates set to 1). Both changes are source-backed, clear the two audit flags, and introduce no regression; only pre-existing minor issues remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261229-1952-r1); no producer transcript read; producer defect-audit and evidence claims re-verified against PXD020586-scoped PRIDE record, file list and PMC8185083 full text"
+  },
+  "evidence_manifest": "annotations/PXD020586.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Header identical to published (46 columns, 4050 rows, all rows full width). Templates declared ms-proteomics v1.1.0, human v1.1.0, single-cell v1.0.0, clinical-metadata v1.0.0. sdrf-tools structure: OK (published file fails: technical-replicate-varies-within-file x10 MS3 files, technical-replicate-not-contiguous x6, duplicate-row-coordinate 460 rows). Recomputed: 0 duplicate (source, biological replicate, technical replicate, fraction, label) coordinates; 0 duplicate (file, label); 1 assay name per file and 1 file per assay name."},
+    "ontology_integrity": {"status": "pass", "evidence": "Changed columns (source name, comment[technical replicate]) carry no ontology terms. sdrf-tools check: 27/27 terms verified, 0 hallucinated, 0 label mismatches; 16 wrong-ontology flags identical on the published file (pre-existing, not regressions). parse_sdrf warning set identical to published file."},
+    "source_evidence": {"status": "pass", "evidence": "project.json accession PXD020586 (title matches); files.json: 298 entries all projectAccessions=[PXD020586], one RAW per MS3 fraction (8227lib_MS3_frac1..frac10); paper.xml PMC8185083 / doi 10.1038/s41467-021-23667-y. Methods 'MS3 bulk data': nine channels (3 per stage) pooled into one aliquot, high-pH fractionated, 20->10 final fractions each analysed individually -> all channels of a fraction are one injection, technical replicate 1 is correct. PRIDE protocol: booster/reference pools per stage, 'Final TMT samples were then mixed from 14 or 13 single cells plus the equivalent of 200 booster channel cells' (+10-cell reference) and each mix analysed individually -> each plex holds its own pool aliquot, supporting one carrier/reference source per plex."},
+    "file_mapping": {"status": "pass", "evidence": "274 distinct data files, all unchanged from published; all present in PRIDE RAW list (289 RAW). 15 PRIDE RAWs not mapped (12 CVcheck IT-comparison, 3 celltype_booster) were also absent in the published file - pre-existing omission, not a regression."},
+    "design_consistency": {"status": "pass", "evidence": "Every single-cell plex RAW has exactly 1 carrier row (264) and 0 or 1 reference row (216 + 48 without reference); renamed sources = <published source>_run<N> with N equal to the row's own assay name in all 480 rows (0 mismatches); every renamed source occurs in exactly one file and does not collide with any other source name; characteristics unchanged and consistent per source. MS3: 9 sources x 10 fractions, technical replicate 1, fraction 1-10, biological replicate 'pooled' unchanged from published. No row added/removed."},
+    "omission_safety": {"status": "pass", "evidence": "Row-by-row diff vs published (sha256 38f9b1ab...5d19810, byte-identical to fresh bigbio main) shows only the 540 cells in 2 columns; no new values beyond renaming and replicate reset; provenance check --diff-from published: OK, changed values match the diff."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf (sdrf-pipelines 2.0.0) validate-sdrf --use_ols_cache_only on declared templates: exit 0, warnings only, identical to published. sdrf-tools structure exit 0 (published exit 1); check exit 1 with identical counts on published; score 99/100 both; schema-check evidence.json valid; python -m tools provenance check <sdrf> --diff-from <published>: exit 0."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "completeness", "location": "MS3 rows (files *8227lib_MS3_frac1..10.raw)", "message": "No comment[fractionation method] for the high-pH RP fractionated MS3 library (pre-existing).", "evidence": "Paper Methods MS3 bulk data: offline high-pH fractionation, 20 fractions pooled to 10."},
+    {"severity": "minor", "category": "file_mapping", "location": "file", "message": "15 PRIDE RAWs (CVcheck_*ms_1-3, celltype_booster*) are not annotated (pre-existing, also absent in published).", "evidence": "files.json RAW list vs comment[data file]."},
+    {"severity": "minor", "category": "tooling", "location": "comment[precursor mass tolerance]", "message": "'not available' makes convert-openms fail; same on published file (not a regression).", "evidence": "Producer note and published file content."}
+  ]
+}
