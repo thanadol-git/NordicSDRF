@@ -1,0 +1,29 @@
+# nordic5_20261229_0957 — status
+
+Accessions: `batches/nordic5_20261229_0957/accessions.txt`  
+Branch: `nordic5_20261229_0957` (worktree `.claude/worktrees/nordic5_20261229_0957`)  
+Re-audit: `python3 scripts/run_nordic_batch.py nordic5_20261229_0957`
+
+## Status
+
+Source: 2026-12-29 full audit `fix` queue, minus PXD020157 and PXD016005 (claimed by another annotator) and PXD052232 (their sandbox entry). Claimed on #8722. One worker per PXD.
+
+| PXD / SDRF | Gate | Rounds | Rows | Notes |
+|-----|------|--------|------|-------|
+| PXD003700 | CHECKING | — | — | Denmark; 4 local siblings review_stale; sandbox held |
+| PXD020548 | CHECKING | — | — | Sweden; discovery sibling unreviewed, no factor columns; latestage/library in sandbox (PRIDE TMT flag) |
+| PXD047707 | CHECKING | — | — | Sweden; fractionation method missing; sandbox blocked |
+| PXD060347 | CHECKING | — | — | Sweden; mixed DDA/DIA needs split; clinical column without template |
+| PXD070680 | CHECKING | — | — | Denmark; 244/407 runs unmapped; DIA label form |
+
+## Audit
+
+_Refreshed 2026-12-29 08:57 UTC_
+
+| PXD | action | severity | findings |
+|-----|--------|----------|----------|
+| PXD003700 | `fix` | major | major:review_stale; major:review_stale; major:review_stale; major:review_stale |
+| PXD020548 | `fix` | major | minor:no_factors; minor:no_factors; major:review_missing; info:review_approved |
+| PXD047707 | `fix` | major | major:fractionation_unspecified; minor:multiplex_without_prep_batch |
+| PXD060347 | `fix` | major | major:clinical_columns_without_template |
+| PXD070680 | `fix` | major | major:dia_nt_ac_with_dia_template |
