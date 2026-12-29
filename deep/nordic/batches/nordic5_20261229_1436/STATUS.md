@@ -29,3 +29,19 @@ _Refreshed 2026-12-29 13:36 UTC_
 | PXD005454 | `inspect` | major | minor:multiplex_without_prep_batch; major:clinical_columns_without_template |
 | PXD008648 | `inspect` | major | minor:generic_source_names; major:clinical_columns_without_template |
 | PXD057901 | `keep` | info | — |
+
+## Sandbox cleanup after promotion (2026-12-29)
+
+Precedent: maintainer PR #10652 ("Remove sandbox/PXD065565, now published in datasets/"). Deletions scoped to `sandbox/<PXD>/` only; `datasets/` untouched.
+
+| PXD | Promoted in | Cleanup PR | Change |
+|-----|-------------|------------|--------|
+| PXD036832 | #12552 | [#13067](https://github.com/bigbio/sdrf-annotated-datasets/pull/13067) | remove sandbox folder (4 files) |
+| PXD020812 | #12549 | [#13069](https://github.com/bigbio/sdrf-annotated-datasets/pull/13069) | remove sandbox folder (3 files) |
+| PXD045452 | #12550 | [#13070](https://github.com/bigbio/sdrf-annotated-datasets/pull/13070) | remove sandbox folder (5 files) |
+| PXD063928 | #12551 | [#13071](https://github.com/bigbio/sdrf-annotated-datasets/pull/13071) | remove sandbox folder (4 files) |
+| PXD060347 | #12748 | [#13072](https://github.com/bigbio/sdrf-annotated-datasets/pull/13072) | remove sandbox folder (4 files) |
+| PXD070680 | #12657 | [#13073](https://github.com/bigbio/sdrf-annotated-datasets/pull/13073) | remove sandbox folder (4 files) |
+| PXD020548 | #12659 | [#13074](https://github.com/bigbio/sdrf-annotated-datasets/pull/13074) | delete latestage/library copies; BLOCKED.md now discovery-only |
+
+Not touched: `sandbox/PXD069055` (another annotator's entry; still covers the 18 blocked NP ECM runs).
