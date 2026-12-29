@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD025882.sdrf.tsv",
+  "artifact_sha256": "2f37c2c5c313f8a99a83c094fb8640b6bd5411227f9601c2c75f88d6527fa5a2",
+  "verdict": "PASS",
+  "summary": "Proposed update to published BigBio PXD025882 (sha256 35472edd...). Cell-by-cell diff: only characteristics[biological replicate] changed (43 cells, 1 -> 2..9); headers, row count (62) and all other cells identical. Index_MSdata.xlsx (in the PXD025882 deposit) gives Horse ID per RAW file: DIA H1/H2/H3 each in every tissue x processing group; DDA library horses A-I. The new numbering (H1-H3 = 1-3; A-I = 1-9, one number per horse) gives distinct numbers to independent horses within each factor group, keeps one value per source name, and agrees with characteristics[individual] on all 62 rows. The change is correct, evidenced and does not make the file worse.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent dispatched by the coordinator; producer transcripts not read; claims re-derived from the PRIDE record, file list, deposited Index_MSdata.xlsx / PSM tables and the published BigBio file"
+  },
+  "evidence_manifest": "annotations/PXD025882.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only; declared templates ms-proteomics + vertebrates v1.1.0) exit 0, warnings only, identical for published and updated files. Biological replicate values are integers (spec: integer or pooled). Header and column order unchanged."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled-vocabulary cell changed; sdrf-tools check --offline CLEAN on both versions (0 hallucinated, 0 label mismatches). Synonym warnings for synovial membrane / subchondral bone are pre-existing."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project.json (accession PXD025882 asserted) sample protocol: library from nine horses; DIA from three biological replicates each in three technical replicates by PCT and US. Index_MSdata.xlsx read directly: Horse ID column maps every one of the 62 RAW files to A-I (DDA) or H1-H3 (DIA); every SDRF row's new biological replicate equals the horse index and characteristics[individual] = horse_<ID>."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "62 distinct comment[data file] values == the 62 .raw files in the PRIDE file list (files.json, projectAccessions all PXD025882); none missing, none extra. Unchanged by this update."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: each DIA organism part x sample processing group now holds biological replicates 1,2,3 (H1-H3), 3 runs each; library groups hold distinct numbers per distinct horse (e.g. synovial fluid x US = 1,2,6; cartilage x US = 1,3,4,5,8,9). One source name -> one biological replicate value everywhere (horse I cartilage/bone sources span PCT and US with a single value 9). Same horse A in Healthy control and Exp. OA sources keeps 1, which is correct (same animal). No (source, biorep, techrep, fraction, label) duplicates."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "The change asserts only within-sub-experiment horse distinctness, which the index states explicitly; it does not claim identity or distinctness between DIA horses H1-H3 and library horses A-I (both blocks start at 1, scoped by comment[data use]). No other value added."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf exit 0 (both versions); sdrf-tools structure: same 2 pre-existing problems on both versions; sdrf-tools check --offline CLEAN; sdrf-tools score 100/100 both; provenance check (sdrf-skills main wt, --diff-from published) OK, 'changed values match the diff'; evidence manifest passes schema-check."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[biological replicate], DDA spectral library rows",
+      "message": "Library numbers are horse indices, not restarted per factor group (spec README: numbering restarts per factor value group), so groups read e.g. 1,2,6.",
+      "evidence": "Restarting per group would give horse I's cartilage source two different values (PCT group vs US group); horse-global indices are the consistent choice. Acceptable as is."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "comment[proteomics data acquisition method]",
+      "message": "Pre-existing: file mixes DDA (library) and DIA runs; sdrf-tools structure recommends one SDRF per acquisition method.",
+      "evidence": "Identical structure output on the published file; not touched by this update."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "comment[cleavage agent details], library rows",
+      "message": "Pre-existing: 'not available' in a column that does not allow it (sdrf-tools reserved-word-not-allowed).",
+      "evidence": "Same on published file."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "comment[technical replicate], DIA rows",
+      "message": "Pre-existing: technical replicate counts 1-6 across both processing methods per source (PCT = 1,3,5; US = 2,4,6) instead of 1-3 within each method; PRIDE says three technical replicates per method.",
+      "evidence": "Index_MSdata.xlsx alternates PCT/US per horse; uniqueness is still preserved."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "characteristics[organism part]; comment[sample processing] vs factor value[sample processing]; sdrf version",
+      "message": "Pre-existing: 'synovial membrane' and 'subchondral bone' are synonyms rather than UBERON labels; factor value[sample processing] mirrors a comment[] column; file declares v1.1.0 templates.",
+      "evidence": "parse_sdrf warnings identical on both versions."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "factor value columns, DDA library rows",
+      "message": "Pre-existing: disease (normal vs osteoarthritis; Exp. OA vs Healthy control in horse A) varies in the library but is not a factor value.",
+      "evidence": "Index_MSdata.xlsx Condition column."
+    }
+  ]
+}
