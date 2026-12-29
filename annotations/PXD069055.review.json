@@ -1,65 +1,65 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD069055.sdrf.tsv",
-  "artifact_sha256": "a0aba46951bce4b177d6c79179d6b05ad17eedb26e72044106a54bcd15cb743b",
+  "artifact_sha256": "46553436113cd11053cdd3d135a00220ce3eb3944cb0f2ab4ee7be4ab762a277",
   "verdict": "PASS",
-  "summary": "Round-2 independent review: the round-1 important finding (RA donor info omitted) is fixed exactly as required (only rows 1-9 and 19-27 changed: pooled sample/age/sex/individual -> pooled, developmental stage -> adult), supported by the OAC 2022 full text. Run-to-group map, technical replicates, factors, ontology terms and file mapping re-verified from scratch; only minor findings remain.",
+  "summary": "Fresh independent review of the narrowed 18-row PXD069055 SDRF (PD groups 1-6 x 3 injections). The run-to-group map was re-derived from freshly range-read RAW headers of all 18 retained files. The 18 kept rows are identical to the previous reviewed version apart from the two dropped ECM columns. No group 10-15 file or ECM value remains, and the BLOCKED.md exclusion of the undescribed NP ECM runs is justified. For the X/C question raised upstream: one shared core-facility sample number per group, one PD search over three spectrum files per group, and one grouped abundance per group support three injections of one source. Only minor findings remain.",
   "reviewer_context": {
     "independent": true,
-    "context": "fresh reviewer subagent (nordic5-20261228-r2); no producer transcript read; round-1 review findings read as allowed"
+    "context": "fresh reviewer subagent (nordic5-20261229-r1); no producer transcript or reasoning read; previous review used only for diffing the artifact"
   },
   "evidence_manifest": "annotations/PXD069055.evidence.json",
   "checks": {
     "spec_compliance": {
       "status": "pass",
-      "evidence": "43 columns, 36 rows; templates ms-proteomics v2.0.0 + human v1.1.0 match latest in templates.yaml and are the right active set (human tissue fluid, MS proteomics; clinical-metadata optional). TERMS.tsv: pooled allowed for age/sex/individual, pooled sample fixed 'pooled', collision energy '35 NCE' and ms1 scan range '400m/z-1400m/z' match patterns. sdrf-tools structure OK."
+      "evidence": "41 columns, 18 data rows, no duplicate assay names or data files. Templates ms-proteomics v2.0.0 + human v1.1.0 match the latest versions in /tmp/sdrf-skills-main-wt templates.yaml. That is the correct active set: human sample layer + MS proteomics technology layer, and clinical-metadata is optional. TERMS.tsv allows 'pooled' for characteristics[age]/[sex]/[individual] and fixed 'pooled' for [pooled sample]. Custom characteristics nanoparticle, sample group and sample material are free-text. sdrf-tools structure OK. The header matches the earlier reviewed 43-column file minus characteristics/factor value[extracellular matrix exposure]."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "OLS4 exact matches: NCBITaxon:9606 Homo sapiens, UBERON:0001090 synovial fluid, MONDO:0008383 rheumatoid arthritis, MONDO:0005178 osteoarthritis, EFO:0001272 adult, PRIDE:0000627 DDA, MS:1002416 Orbitrap Fusion, MS:1001251 Trypsin, MS:1002472 trap-type CID, MS:1000291 linear ion trap, UNIMOD:39 Methylthio, UNIMOD:35 Oxidation. sdrf-tools check 'hallucinated Methylthio' is a known false positive (UNIMOD:39 resolves in OLS4)."
+      "evidence": "OLS4 exact search (run this review): UBERON:0001090 synovial fluid, MONDO:0008383 rheumatoid arthritis, MONDO:0005178 osteoarthritis, EFO:0001272 adult, UNIMOD:39 Methylthio, MS:1002472 trap-type collision-induced dissociation, MS:1000291 linear ion trap, MS:1002038 label free sample. None are obsolete. sdrf-tools check verified the other 13 of 14 terms: NCBITaxon:9606, PRIDE:0000627, MS:1002416, MS:1001251, UNIMOD:35, etc. Its 'hallucinated Methylthio' is the known false positive; UNIMOD:39 resolves to Methylthio in OLS4."
     },
     "source_evidence": {
       "status": "pass",
-      "evidence": "PRIDE project/file list projectAccessions all PXD069055. iScience 2025 (cites PXD069055) Methods: PAMAM G5, NP350/NP5000 at 2% PEG, OA SF from 4 patients (2f/2m, 45-82 y) pooled, hard coronas, trypsin, Mascot/PD, label-free. OAC 2022 full text Methods: SF from 5 RA patients (4f/1m, 65-80 y) and 4 OA (2f/2m, 45-82 y), 'pooled according to the disease profile'; Fig. 2 legend 'RA = pooled RA patient synovial fluid (4f/1m)'. PD export: 12 groups, every Cys peptide (22/22) carries Methylthio, no Carbamidomethyl; 328 Oxidation(M) peptides vs many unmodified Met (variable). RAW headers: Orbitrap Fusion, CID 35, scan range 400-1400, column strings P44 (X) / P55 (C)."
+      "evidence": "PRIDE record and file list: accession PXD069055, iScience 2025 reference (PMID 41358156). The iScience Methods cite PXD069055 and describe PAMAM G5 NP0/NP350/NP5000 (2% PEG) hard coronas from pooled, diluted patient SF. OAC 2022 full text: SF from 5 RA patients (4f/1m, 65-80 y) and 4 OA patients (2f/2m, 45-82 y), 'pooled according to the disease profile'. That supports pooled sample/age/sex/individual = pooled and developmental stage = adult on all 18 rows. The OAC 2022 proteomics section covers trypsin, Mascot/PD and label-free quantification. PD export (PeptideGroups, parsed this review): the only mods are Methylthio and Oxidation, and every Cys in all 22 Cys-containing peptides carries Methylthio (0 mismatches). RAW headers (fresh range reads of all 18 kept files): Orbitrap Fusion; ActivationType CID with collision energy 35%; MS1 scan range 400-1400; MS2 detector IonTrap. Column strings are 'P44 PicoFrit 40cmX75 um' on the six Fusion_210209 files and 'P55 PicoFrit 35cmX75 um' on the twelve Fusion_210404 files, matching comment[lc batch]."
     },
     "file_mapping": {
       "status": "pass",
-      "evidence": "PRIDE lists 36 RAW (+12 msfView, 1 xlsx); all 36 RAW appear exactly once in comment[data file]; assay name = file stem for all rows; no non-raw files referenced."
+      "evidence": "PRIDE lists 36 RAW files. This SDRF claims 18 of them, each exactly once, with assay name = file stem: Fusion_210209_18/21/24/27/30/33 and Fusion_210404_04/05/08/09/12/13/16/17/20/21/24/25. Fresh RAW-header sample names give #1X-#6X and #1C-#6C (two C files per group), exactly as encoded. The other 18 RAW files are the #10-#15 NP ECM groups. They are deliberately excluded and listed file by file in annotations/PXD069055.BLOCKED.md. No non-RAW files are referenced."
     },
     "design_consistency": {
       "status": "pass",
-      "evidence": "Script cross-check of all 36 rows: RAW header sample '#<n><X|C>' number equals sample-group number; X runs = technical replicate 1 and lc batch X, C runs (2 per group) = replicates 2-3 and lc batch C; disease, ECM and nanoparticle characteristics equal factor values and agree with PD group labels. 12 source names = 12 PD groups (one pooled corona sample each, biological replicate 1); full 2x2x3 factorial (disease x ECM x PEG), LC batch balanced within every sample, so no factor/batch confounding. Comparisons encoded in characteristics + factor value columns, not hidden in source names."
+      "evidence": "6 source names = 6 PD groups (2 diseases x 3 PEG states). Each source has 3 rows with technical replicate 1 (X, Feb 2021, P44 column) and 2-3 (C, Apr 2021, P55 column). comment[lc batch] makes the X/C confound explicit. Biological replicate 1 is correct for one pooled sample per condition. Factors disease and nanoparticle are fully crossed (3 rows per cell) and match characteristics. The source name matches characteristics[sample group] 1:1. On the X/C question raised upstream, both C injections share the X file's core-facility sample number (#N). The group's msfView ReportFileName is a single 'Fusion_210209_<NN>-(3).msf' with three SpectrumFileId PSM subsets. The PD export holds only 'Abundances (Grouped)' per group and no per-file abundance, so the facility treated the three files as one sample. OAC 2022 describes one snap-frozen pellet per condition submitted to the core facility."
     },
     "omission_safety": {
       "status": "pass",
-      "evidence": "Diff vs scratchpad/PXD069055/repair1 shows only the 5 RA donor columns changed on 18 RA rows, all now backed by OAC 2022 full text. Reagents and tolerances left 'not available' rather than asserting MMTS/IAA; ancestry not available; ECM value restates the deposited label with a documented limitation; PRIDE organismPart 'cell culture' and 'iodoacetamide derivatized residue' correctly overridden by the protocol/deposit and documented. No unsupported specificity found."
+      "evidence": "A column-by-column diff against the earlier PASS version shows zero value changes on the 18 kept rows; only the two ECM columns were dropped. No value asserts more than the sources. Sample material 'nanoparticle hard protein corona from synovial fluid' and organism part synovial fluid follow the OAC 2022 and iScience corona methods. Tolerances and reduction/alkylation are 'not available' because no search-parameter file is deposited. Excluding groups 10-15 is the conservative choice: no source (iScience 2025, OAC 2022 full text, PRIDE protocol) describes the 'NP ECM' material, so organism and organism part for those rows would be guesses. The BigBio sandbox entry blocks on the same gap. Material evidence kept: the disease, PEG state and pooled-donor facts. PRIDE's 'iodoacetamide derivatized residue' and organismPart 'cell culture' are contradicted by the deposited data and disclosed as limitations."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "parse_sdrf validate-sdrf (declared templates) exit 0 'Everything seems to be fine' (structural only; OLS extras missing, ontology checked via sdrf-tools ols instead); sdrf-tools structure OK; sdrf-tools check 13/14 verified, 1 known false positive (UNIMOD:39); sdrf-tools score 98/100 (age 'pooled' flagged as non-standard but allowed by TERMS.tsv); evidence manifest schema-check valid."
+      "evidence": "Run this review on sha256 46553436...a277: parse_sdrf validate-sdrf (declared templates) exit 0 'Everything seems to be fine'. -t ms-proteomics exit 0 and -t human exit 0 (warnings only: validated against a single template). --use_ols_cache_only exit 0. OLS extras are not installed, so ontology validation was done via OLS4 directly (see ontology_integrity). sdrf-tools structure exit 0. sdrf-tools check exit 1, but only for the UNIMOD:39 false positive. sdrf-tools score 98/100; it flags age 'pooled', which TERMS.tsv allows. sdrf-tools schema-check on the evidence manifest: valid."
     }
   },
   "findings": [
     {
       "severity": "minor",
-      "category": "source_evidence",
-      "location": "characteristics[extracellular matrix exposure] / factor value[extracellular matrix exposure], all rows",
-      "message": "Meaning of the 'NP ECM' condition (groups 10-15) is not described in either paper; column semantics and the negative value for groups 1-6 are inferred from the PD group label.",
-      "evidence": "Neither the iScience 2025 nor OAC 2022 full text describes an ECM step for proteomics; limitation documented in the manifest."
-    },
-    {
-      "severity": "minor",
-      "category": "source_evidence",
-      "location": "comment[modification parameters] NT=Methylthio;AC=UNIMOD:39;TA=C;MT=Fixed",
-      "message": "Fixed Methylthio is inferred from the PD export (22/22 Cys peptides modified), not from a search-parameter file, and contradicts PRIDE's iodoacetamide PTM.",
-      "evidence": "msfView SettingsValues empty; PD PeptideGroups show Methylthio on every Cys and no Carbamidomethyl. Inference is sound and documented."
-    },
-    {
-      "severity": "minor",
       "category": "design",
-      "location": "comment[technical replicate] 2-3 (C runs, Fusion_210404/210407)",
-      "message": "X vs C suffix meaning is undocumented; C runs (two months later, different column) are treated as re-injections of the same corona sample.",
-      "evidence": "RAW sample names share the group number; PD groups all three runs per group (msf '-(3)'); lc batch records the split. Acceptable but unconfirmed."
+      "location": "comment[technical replicate] / comment[lc batch], rows 1-18",
+      "message": "The X/C relation is well supported but not stated in any source. X and C might be separate digests of one submitted corona pellet rather than pure re-injections. The msfView does not store RAW names, so which SpectrumFileId is which RAW is inferred from the ID numbering.",
+      "evidence": "Sample names '4149 nanopart #NX' and '#NC'. One '-(3).msf' search per group. Only grouped abundances in the PD export. The upstream sandbox keeps X under a separate source name for this reason. comment[lc batch] already isolates the X/C split, and the manifest limitation discloses it. Correction criterion: none required; revisit if the submitter documents X vs C."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "comment[lc batch], rows 2-3, 5-6, 8-9, 11-12, 14-15, 17-18",
+      "message": "The C batch label 'C: Fusion_210404/210407 sequence ...' still names 210407, but no Fusion_210407 run remains in the narrowed file (those were group 15 only).",
+      "evidence": "All 12 C rows are Fusion_210404_*. The manifest notes the label was kept from the full dataset. Cosmetic: the label remains a consistent batch identifier."
+    },
+    {
+      "severity": "minor",
+      "category": "source-evidence",
+      "location": "comment[modification parameters] Methylthio, rows 1-18",
+      "message": "MT=Fixed is inferred from the PD export: 22/22 Cys peptides are Methylthio-modified and there is no Carbamidomethyl. Variable Methylthio cannot be ruled out without the search workflow. PRIDE identifiedPTMStrings (iodoacetamide derivatized residue) contradicts the deposit.",
+      "evidence": "PeptideGroups parse: 9100 peptides, mods {Methylthio, Oxidation}. No Workflows table in the msfView. The manifest limitation discloses this."
     }
   ]
 }
