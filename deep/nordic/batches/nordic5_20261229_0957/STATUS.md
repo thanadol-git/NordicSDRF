@@ -15,7 +15,7 @@ Source: 2026-12-29 full audit `fix` queue, minus PXD020157 and PXD016005 (claime
 | PXD020548-library | CONTRIBUTED | — | 80 | Sweden; fractionation restored (HiRIEF / hpHRP); pooled reference, no factor by design; independent PASS (nordic5-20261229-r1); [#12659](https://github.com/bigbio/sdrf-annotated-datasets/pull/12659) `datasets/` |
 | PXD020548-discovery | BLOCKED | — | 144 | Sweden; no well-to-patient map; a data-driven candidate map contradicts sex (EIF1AY) and histology markers, so not used |
 | PXD047707 | BLOCKED | — | — | Sweden; no TMTpro channel map (pdResult has no factors; samples named only by channel; supplement tables per-protein only); sandbox 12-channel map is a regression fit, not used; fractionation method (hpHRP) found and recorded in the blocker note; RELEASED on #8722 |
-| PXD060347 | REVIEW_PENDING | 0 | 510 | Sweden; split into 6 siblings (dia-proteome/phospho, dda-pool-proteome/phospho, dda-celllines-proteome/phospho); all 510 runs covered; clinical/oncology templates on tumour files; reviews running |
+| PXD060347 | CONTRIBUTED | 2 | 510 | Sweden; six siblings (dia-proteome/phospho after one repair round: sex from the submitters' SDRF_FILE.txt; four DDA siblings PASS first round); [#12748](https://github.com/bigbio/sdrf-annotated-datasets/pull/12748) `datasets/` |
 | PXD070680 | CONTRIBUTED | — | 163 | Denmark; proteome diaPASEF re-verified against authors' Rename.xlsx (Zenodo); DIA bare label, CID, biological replicate = participant; 244 runs stay blocked (sample sheets never deposited); independent PASS (nordic5-20261229-r1); [#12657](https://github.com/bigbio/sdrf-annotated-datasets/pull/12657) `datasets/` |
 
 ## Audit
