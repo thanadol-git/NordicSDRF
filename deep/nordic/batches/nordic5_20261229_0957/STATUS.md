@@ -16,11 +16,11 @@ Source: 2026-12-29 full audit `fix` queue, minus PXD020157 and PXD016005 (claime
 | PXD020548-discovery | BLOCKED | — | 144 | Sweden; no well-to-patient map; a data-driven candidate map contradicts sex (EIF1AY) and histology markers, so not used |
 | PXD047707 | BLOCKED | — | — | Sweden; no TMTpro channel map (pdResult has no factors; samples named only by channel; supplement tables per-protein only); sandbox 12-channel map is a regression fit, not used; fractionation method (hpHRP) found and recorded in the blocker note; RELEASED on #8722 |
 | PXD060347 | CHECKING | — | — | Sweden; mixed DDA/DIA needs split; clinical column without template |
-| PXD070680 | CHECKING | — | — | Denmark; 244/407 runs unmapped; DIA label form |
+| PXD070680 | REVIEW_PENDING | — | 163 | Denmark; proteome diaPASEF re-verified against authors' Rename.xlsx (Zenodo); DIA bare label, CID, biological replicate = participant; 244 runs stay blocked (sample sheets never deposited); review running |
 
 ## Audit
 
-_Refreshed 2026-12-29 09:58 UTC_
+_Refreshed 2026-12-29 10:00 UTC_
 
 | PXD | action | severity | findings |
 |-----|--------|----------|----------|
