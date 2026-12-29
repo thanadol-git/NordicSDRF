@@ -10,11 +10,11 @@ Pilot of update PRs to published BigBio files, after the audit fix in sdrf-skill
 
 | PXD / SDRF | Gate | Rounds | Rows | Notes |
 |-----|------|--------|------|-------|
-| PXD027331 | REVIEW_PENDING | — | 32 | ours (merged #11759); phenotype |
-| PXD001479 | REVIEW_PENDING | — | 24 | maintainer import; phenotype |
-| PXD003165 | REVIEW_PENDING | — | — | maintainer import; compound |
-| PXD005454 | REVIEW_PENDING | — | 288 | maintainer import; dose |
-| PXD008648 | REVIEW_PENDING | — | — | maintainer import; genetic modification |
+| PXD027331 | CONTRIBUTED | 1 | 32 | ours (merged #11759); phenotype; independent PASS; update PR [#13081](https://github.com/bigbio/sdrf-annotated-datasets/pull/13081) |
+| PXD001479 | CONTRIBUTED | 1 | 24 | maintainer import; phenotype; independent PASS; update PR [#13083](https://github.com/bigbio/sdrf-annotated-datasets/pull/13083) |
+| PXD003165 | CONTRIBUTED | 1 | — | maintainer import; compound; independent PASS; update PR [#13084](https://github.com/bigbio/sdrf-annotated-datasets/pull/13084) |
+| PXD005454 | CONTRIBUTED | 1 | 288 | maintainer import; dose; independent PASS; update PR [#13086](https://github.com/bigbio/sdrf-annotated-datasets/pull/13086) |
+| PXD008648 | CONTRIBUTED | 1 | — | maintainer import; genetic modification; independent PASS; update PR [#13087](https://github.com/bigbio/sdrf-annotated-datasets/pull/13087) |
 | PXD057901-prm | REVIEW_PENDING | 2 | 44 | Denmark; repaired after round-1 FAIL; round-2 review running |
 
 ## Audit

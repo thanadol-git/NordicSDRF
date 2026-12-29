@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD001479.sdrf.tsv",
+  "artifact_sha256": "9e97f70a9d122c3356c9b1a5884bb065ba64e59253e895526572e72b9c874117",
+  "verdict": "PASS",
+  "summary": "Proposed modification adds one comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 column on all 24 data rows; every other cell is identical to the published original. Declaration is required because characteristics[phenotype] is licensed in TERMS.tsv only under clinical-metadata/oncology-metadata, and it adds no required column the file lacks (clinical-metadata requires only characteristics[disease], present). File is no worse; remaining issues are pre-existing.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261229-r1) without producer transcript; diffed against published upstream copy in scratchpad/pilot/upstream/"
+  },
+  "evidence_manifest": "annotations/PXD001479.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Header 34->35 columns; new column is the third comment[sdrf template] (index 19), after the existing template columns and before comment[sdrf annotation tool]; value constant on all rows. Existing declarations: ms-proteomics v2.0.0, vertebrates v1.1.0. TERMS.tsv (spec at 89b4662): characteristics[phenotype] usage = clinical-metadata, oncology-metadata only, so the original was under-declared. templates.yaml: clinical-metadata layer=sample, extends sample-metadata>=2.0.0, no mutual exclusions; clinical-metadata.yaml requires only characteristics[disease] (present), all other columns optional. oncology-metadata would over-claim; clinical-metadata is the minimal correct declaration."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled value added or changed. OLS-cache run with clinical-metadata newly emits warnings for phenotype values \"Room 1/2 colony microbiota\" (free text, not PATO/EFO); warning level only. No new ERROR-level ontology result."
+    },
+    "source_evidence": {
+      "status": "not_applicable",
+      "evidence": "Change is a spec-derived template declaration; no biological or technical claim was added. Evidence manifest is byte-identical to the published one (sha256 matches the provenance evidence_sha256)."
+    },
+    "file_mapping": {
+      "status": "not_applicable",
+      "evidence": "comment[data file] and all other cells identical to the published original (cell-by-cell diff after dropping the new column); file mapping unchanged by this modification."
+    },
+    "design_consistency": {
+      "status": "not_applicable",
+      "evidence": "No sample, factor, replicate or fraction cell changed; row count identical."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell-by-cell diff shows the only difference is the added template column; no values asserted beyond the spec requirement; nothing removed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Current sdrf-pipelines (/tmp/sdrf-pipelines-2, structural; OLS deps absent) validate-sdrf: original and modified both exit 0 with declared templates and with explicit templates + clinical-metadata (original only adds the 'declared vs validated' mismatch warning, which the modification removes). sdrf-pipelines 0.1.6 --use_ols_cache_only: identical output for original and modified with declared templates; explicit clinical-metadata adds only warnings. sdrf-tools structure/check/score outputs identical for original and modified. tools provenance check --diff-from upstream: 4 entries OK; revise entry (index 3) values match the diff."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "evidence",
+      "location": "annotations/PXD001479.evidence.json",
+      "message": "Pre-existing, not introduced by this change: thin manifest (1 source = ms-proteomics template spec, 1 claim about the template/version columns); no biological claim is backed by PRIDE/paper evidence.",
+      "evidence": "Observed during independent review; pre-existing in the published original."
+    },
+    {
+      "severity": "minor",
+      "category": "annotation",
+      "location": "characteristics[phenotype] / factor value[phenotype]",
+      "message": "Pre-existing, not introduced by this change: \"Room 1/2 colony microbiota\" is housing/microbiota-origin information encoded as free-text phenotype; consider whether a different characteristic fits better.",
+      "evidence": "Observed during independent review; pre-existing in the published original."
+    },
+    {
+      "severity": "minor",
+      "category": "annotation",
+      "location": "characteristics[treatment]",
+      "message": "Pre-existing: diet values \"standard chow diet (Food A)\" / \"autoclaved chow diet (Food B)\" are not NCIT/EFO terms (warning).",
+      "evidence": "Observed during independent review; pre-existing in the published original."
+    }
+  ]
+}

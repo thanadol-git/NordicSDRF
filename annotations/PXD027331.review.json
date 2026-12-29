@@ -1,73 +1,65 @@
 {
   "schema_version": 1,
   "artifact": "annotations/PXD027331.sdrf.tsv",
-  "artifact_sha256": "79008b2a57b8c81bf01c187bd6b297fed1fa7b89ecd3c8ea75ec92e49e3b56f2",
+  "artifact_sha256": "3d58ad22ea5779e29a5a20d8d1132284a63982982218df9a00d80b5146f94c47",
   "verdict": "PASS",
-  "summary": "Round-2 independent review: the round-1 important finding is resolved. comment[chromatography duration] now holds per-file observed RT spans (11999.44-12000.00 s), independently re-derived from all 32 Thermo run headers, confirmed against a full-RAW spectrum scan and TRFP metadata on one file, and against a live PRIDE range read on a second file. The diff against the pre-repair SDRF changes only that column. All other specification, ontology, evidence, file-mapping and design checks pass; only minor findings remain.",
+  "summary": "Proposed modification adds one comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 column on all 32 data rows; every other cell is identical to the published original. Declaration is required because characteristics[phenotype] is licensed in TERMS.tsv only under clinical-metadata/oncology-metadata, and it adds no required column the file lacks (clinical-metadata requires only characteristics[disease], present). File is no worse; remaining issues are pre-existing.",
   "reviewer_context": {
     "independent": true,
-    "context": "fresh adversarial reviewer (round 2); producer transcript unread; round-1 report read for findings only; artifact hash frozen with sha256sum before checks and unchanged at the end"
+    "context": "fresh reviewer subagent (nordic5-20261229-r1) without producer transcript; diffed against published upstream copy in scratchpad/pilot/upstream/"
   },
   "evidence_manifest": "annotations/PXD027331.evidence.json",
-  "coverage": {
-    "deposited_runs": 32,
-    "annotated_runs": 32,
-    "matched_runs": 32,
-    "fraction": 1.0,
-    "missing": [],
-    "invented": []
-  },
   "checks": {
     "spec_compliance": {
       "status": "pass",
-      "evidence": "Active templates derived independently as ms-proteomics v2.0.0 + human v1.1.0 (Homo sapiens, label-free shotgun DDA). parse_sdrf validate-sdrf -t ms-proteomics -t human EXIT 0. sdrf-tools structure EXIT 0. Current-main TERMS.tsv and the ms-proteomics 2.0.0 YAML define comment[chromatography duration] (MS:4000053) as max minus min finite spectrum RT in seconds with ' s' suffix, not the programmed gradient. All 32 values follow that pattern and are per-file measurements. Column order, NT=/AC= syntax, 32 unique assay names and data files pass."
+      "evidence": "Header 45->46 columns; new column is the third comment[sdrf template] (index 21), directly after the two existing template columns and before comment[sdrf annotation tool]; value constant on all rows. Existing declarations: ms-proteomics v2.0.0, human v1.1.0. TERMS.tsv (spec at 89b4662): characteristics[phenotype] usage = clinical-metadata, oncology-metadata only, so the original was under-declared. templates.yaml: clinical-metadata layer=sample, extends sample-metadata>=2.0.0, no mutual exclusions; clinical-metadata.yaml requires only characteristics[disease] (present), all other columns optional. oncology-metadata would over-claim; clinical-metadata is the minimal correct declaration."
     },
     "ontology_integrity": {
       "status": "pass",
-      "evidence": "Current-main sdrf-tools check CLEAN (18 terms). The older worktree sdrf-tools flags UNIMOD:27/28 as hallucinated, which is the known false positive. OLS4 unimod lookup resolves UNIMOD:27 Glu->pyro-Glu, UNIMOD:28 Gln->pyro-Glu, UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation and UNIMOD:1 Acetyl, none obsolete. The other controlled values are unchanged from round 1 and re-verified clean by check: NCBITaxon:9606, UBERON:0012168, CL:0008001, EFO:0001372, PATO:0000461, MS:1002416, PRIDE:0000627, MS:1001309, MS:1001251, MS:1002481, PRIDE:0000561, PRIDE:0000609, PRIDE:0000600, MS:1000264."
+      "evidence": "No controlled value added or changed. OLS-cache run (sdrf-pipelines 0.1.6) with clinical-metadata newly checks characteristics[phenotype] and emits a warning for \"miR-130a overexpression\" (not a PATO/EFO term); warning level only, value unchanged. No new ERROR-level ontology result."
     },
     "source_evidence": {
-      "status": "pass",
-      "evidence": "Identity: pride.json accession PXD027331 with a matching title. files_rest.json has 33/33 entries with projectAccessions [PXD027331]. Manuscript text contains PXD027331. Duration: I parsed the 32 saved run-header blocks myself (low/high mass 120/2000 and start/end time doubles at offset 56). (end-start)*60 equals the SDRF value on 32/32 rows (|diff|<1e-6), range 11999.4379-12000.0008 s. Each block's pointer is present in that file's own saved 64 KiB RAW header. Full RAW 20160221_FS_ES_mIR130_OE_CB2_1_2_II.raw is 3126554416 bytes, which matches the PRIDE fileSizeBytes, and its first 64 KiB are byte-identical to the saved header. TRFP metadata RT range 0.0015049-199.998047 min gives 11999.79254528 s, which equals the SDRF value and the producer's 118489-spectrum scan (0 nonfinite). I fetched the 64 KiB head of 20160217_FS_ES_mIR130_OE_CB1_5_6_II.raw live from PRIDE (byte-identical to the saved head) and its run header at the pointer: span 12000.000216576 s, equal to the SDRF value. Paper Methods: Orbitrap Fusion, ddMS2-IT-HCD, 400-1500 m/z, TCEP/CAA, LysC+trypsin, SCX StageTip fractions, MaxQuant 1.5.2.8 mods as encoded. RAW method text: ActivationType HCD, Collision Energy (%) = 30, Detector Orbitrap/IonTrap, Scan Range 400-1500. Acquisition dates equal the FILETIME at header offset 40 on 32/32 rows."
+      "status": "not_applicable",
+      "evidence": "Change is a spec-derived template declaration; no biological or technical claim was added. Evidence manifest is byte-identical to the published one (sha256 matches the provenance evidence_sha256)."
     },
     "file_mapping": {
-      "status": "pass",
-      "evidence": "PRIDE lists 32 .raw files plus mIR130_results.zip. SDRF comment[data file] equals the .raw set exactly: 0 missing, 0 invented, 0 duplicates. audit-existing --runs: deposited 32, matched 32, fraction 1.0. The zip is a search-result archive and is correctly not mapped."
+      "status": "not_applicable",
+      "evidence": "comment[data file] and all other cells identical to the published original (cell-by-cell diff after dropping the new column); file mapping unchanged by this modification."
     },
     "design_consistency": {
-      "status": "pass",
-      "evidence": "Recomputed from filenames for all 32 rows with 0 mismatches. Source name = {Ctrl|OE}_{CBn}; individual = CBn; biological replicate = n; phenotype and factor value = control or miR-130a overexpression; fraction 1_2/3_4/5_6 -> 1/2/3; technical replicate I/II -> 1/2; assay name = file stem. Six source names, with 6 rows each for CB1 and CB3 and 4 rows each for CB2 (II injections of 3_4 and 5_6 are not deposited). Paired design (3 cord-blood pools x Ctrl/OE) is encoded explicitly in characteristics and factor columns. Label-free, so the per-file technical replicate rule is not violated. No 'time point' column."
+      "status": "not_applicable",
+      "evidence": "No sample, factor, replicate or fraction cell changed; row count identical."
     },
     "omission_safety": {
       "status": "pass",
-      "evidence": "Diff against before-repair1.sdrf.tsv: only column 43 (chromatography duration) changed, with no other additions. Duration values are measured, not planned (none equal 12000 exactly; two slightly exceed 12000 by <1 ms, consistent with measurement). Tolerances are left not available because no parameter file was deposited. Sex and ancestry are not available with recorded limitations. Sample identity (cord-blood CD34+ HSPC, not AML or bone marrow) is retained."
+      "evidence": "Cell-by-cell diff shows the only difference is the added template column; no values asserted beyond the spec requirement; nothing removed."
     },
     "deterministic_validation": {
       "status": "pass",
-      "evidence": "Independent rerun against sha256 79008b2a...56f2: parse_sdrf validate-sdrf -t ms-proteomics -t human EXIT 0. Current-main (/tmp/sdrf-skills-main-wt) structure EXIT 0, check CLEAN EXIT 0, score EXIT 0 (consistency note: age 'pooled', allowed), rules --record/--files EXIT 0 and --offline EXIT 0 (no findings), manifest-scope EXIT 0. Worktree sdrf-tools reconcile EXIT 0 (agrees with the deposit record), schema-check evidence manifest valid, manifest-coverage EXIT 0 (29 columns), audit-existing coverage 1.0."
+      "evidence": "Current sdrf-pipelines (/tmp/sdrf-pipelines-2, structural; OLS deps absent) validate-sdrf: original and modified both exit 0 with declared templates and with explicit templates + clinical-metadata (original only adds the 'declared vs validated' mismatch warning, which the modification removes). sdrf-pipelines 0.1.6 --use_ols_cache_only: identical output for original and modified with declared templates; explicit clinical-metadata adds only warnings. sdrf-tools structure/check/score outputs identical for original and modified. tools provenance check --diff-from upstream: 5 entries OK; revise entry (index 4) values match the diff."
     }
   },
   "findings": [
     {
       "severity": "minor",
-      "category": "provenance",
-      "location": "comment[chromatography duration] rows 1-32 (31 of 32 files)",
-      "message": "31 of the 32 spans come from Thermo run-header start/end times, not a full spectrum scan. The equivalence is shown on one complete file and one live range read. Optional: a full spectrum-RT scan of more files would remove residual doubt.",
-      "evidence": "evidence.json limitation and claim 'chrom'. Run-header values equal the spectrum extrema on OE_CB2_1_2_II (11999.79254528 s)."
+      "category": "spec",
+      "location": "characteristics[age] all rows",
+      "message": "Pre-existing, not introduced by this change: age = \"pooled\" fails the human template age pattern in the older sdrf-pipelines 0.1.6 (identical ERROR on original and modified, with or without clinical-metadata); the current validator and TERMS.tsv (age allow_pooled=true) accept it.",
+      "evidence": "Observed during independent review; pre-existing in the published original."
     },
     {
       "severity": "minor",
-      "category": "alkylation",
-      "location": "comment[alkylation reagent] rows 1-32; evidence manifest conflicts",
-      "message": "Carried over from round 1 and still unrecorded: PRIDE identifiedPTMStrings lists an iodoacetamide-derivatized residue (MOD:00397), while the SDRF uses chloroacetamide per the paper. Correction: record the disagreement as a manifest conflict; the SDRF value can stay.",
-      "evidence": "Paper and PRIDE sampleProcessingProtocol: 40 mM CAA. No iodoacetamide/MOD:00397 mention in the evidence manifest."
+      "category": "evidence",
+      "location": "annotations/PXD027331.evidence.json claim for comment[sdrf template] rows 1-32",
+      "message": "The evidence manifest is byte-identical to the published one; its template claim still lists only ms-proteomics and human. The clinical-metadata declaration is justified in the provenance revise entry, but the manifest claim is now incomplete. Suggest adding clinical-metadata to that claim (not blocking: no sample value changed).",
+      "evidence": "Observed during independent review; manifest unchanged by the revise step."
     },
     {
       "severity": "minor",
-      "category": "modification",
-      "location": "comment[modification parameters] Gln->pyro-Glu / Glu->pyro-Glu rows 1-32",
-      "message": "MaxQuant applies pyro-Glu to peptide N-terminal Q/E. Adding PP=Any N-term would make the search-parameter encoding exact.",
-      "evidence": "Paper/PRIDE: variable Gln->pyro-Glu and Glu->pyro-Glu (MaxQuant standard). The SDRF has TA=Q / TA=E without PP."
+      "category": "tooling",
+      "location": "comment[modification parameters] Gln->pyro-Glu / Glu->pyro-Glu",
+      "message": "Pre-existing, not introduced by this change: sdrf-tools check flags these as hallucinated, but NT=Gln->pyro-Glu;AC=UNIMOD:28 and NT=Glu->pyro-Glu;AC=UNIMOD:27 are the correct UNIMOD names; likely a checker false positive.",
+      "evidence": "Observed during independent review; pre-existing in the published original."
     }
   ]
 }
