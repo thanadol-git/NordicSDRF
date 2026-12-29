@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD006291.sdrf.tsv",
+  "artifact_sha256": "67de17d953e3a2a78797400cb0e54b392b2865171650eafe5ace6b61524724a3",
+  "verdict": "FAIL",
+  "summary": "Proposed update to published BigBio PXD006291 (sha256 48aa7e5c...). Diff: 2 header case fixes, comment[technical replicate] 2/3 -> 1 (123 cells), comment[fraction identifier] re-encoded 72*k + native well (619 cells). The techrep fix is correct (no re-injections; A431 is one plex). The fraction re-encoding is acceptable within a plex (strips of one labelled pool are complementary fractions; matches BigBio PXD061758 precedent, which offsets only within one TMT set). But for the tissue data it also offsets TMT set 2 (k=2,3), so a source that appears in both tissue sets now reads as one measurement fractionated into wells 1-288 across two independent TMT10 plexes. That encodes the plex boundary inside the fraction identifier and asserts something false; it also hides, rather than fixes, the pre-existing reuse of set 1 source names in set 2 (PRIDE: set 2 samples are from different individuals; 17 tissue samples in all). FAIL; correct alternative given in the findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent dispatched by the coordinator; producer transcripts not read; claims re-derived from the PRIDE record, file list, deposited Index_MSdata.xlsx / PSM tables and the published BigBio file"
+  },
+  "evidence_manifest": "annotations/PXD006291.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (2.0.0, cache-only, declared ms-proteomics v2.0.0) exit 0, warnings only, same as published. Lowercased factor headers are correct. Fraction identifiers are integers."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled-vocabulary cell changed; sdrf-tools check --offline CLEAN on both versions."
+    },
+    "source_evidence": {
+      "status": "fail",
+      "evidence": "PRIDE PXD006291 description: A431 = one TMT10 set split into 4 IPG strips; tissues = 'two separate TMT10plex sets', set 1 nine samples and set 2 eight samples 'all from different individuals', pool made from 'each of the 17 tissue samples'. The re-encoding treats set 2 wells as further fractions (145-288) of the same set-1 sources, which the description contradicts."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "89 distinct data files, all present among the 618 PRIDE .raw files (files.json, projectAccessions = PXD006291). Coverage 89/618 is pre-existing."
+    },
+    "design_consistency": {
+      "status": "fail",
+      "evidence": "Probe: labels normalised to TMTnnn in a scratch copy and run through parse_sdrf convert-openms -t2. New file: A431 = one fraction group (correct); tissue set 1 and set 2 runs all land in Fraction_Group 1 with fractions 1-288, and labels map to different samples within that group (e.g. label 1 -> samples 1 and 8), i.e. two plexes merged into one. Published file merged them too, plus spurious split groups from the techrep counter; the new encoding makes the merge explicit rather than fixing it."
+    },
+    "omission_safety": {
+      "status": "fail",
+      "evidence": "Fraction identifiers 145-288 for tissue set 2 are synthetic numbers that stand for 'TMT set 2', not for an electrophoretic fraction of the set-1 sample; they assert that set 1 and set 2 runs are fractions of one sample measurement."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf exit 0 on both versions; sdrf-tools structure: published 2 problems (techrep-varies-within-file, cell line reserved word), new 1 (cell line only); check --offline CLEAN; score 79/100 both; provenance check --diff-from published OK (4 entries, latest matches diff)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "important",
+      "category": "design",
+      "location": "comment[fraction identifier], tissue TMT set 2 rows (HJ_UU-tissue_TMT10_set2_*; k=2,3 -> 145-288)",
+      "message": "Re-encoding across TMT sets misrepresents the data: with techrep 1 everywhere, sources shared by set 1 and set 2 (liver/kidney sample 1-2, tonsil sample 1, pooled standard) become one fractionated measurement spread over two independent plexes.",
+      "evidence": "PRIDE: 'two separate TMT10plex sets'; OpenMS-design probe puts all tissue runs of both sets in one fraction group with inconsistent label->sample mapping. PXD061758 precedent only offsets the second strip within one set; each set there has its own sources.",
+      "correction": "Keep 72*k + well only within a plex: tissue k = 0 (IEF 3-10) and 1 (IEF 3.7-4.9) in each set; A431 k = 0..3 is fine. Distinguish the two tissue plexes by sample identity, not by the fraction number: (a) give the set-2 tissue samples their own source names (PRIDE says they are different individuals; e.g. liver sample 3/4, kidney sample 3/4, tonsil sample 3) and re-derive biological replicate within each factor group; (b) the pooled internal standard is the one real shared sample: either comment[technical replicate] 1 (set 1) / 2 (set 2), or one pooled-standard source per set. Optionally add comment[sample preparation batch] = TMT set. Alternatively split the tissue sets into sibling SDRFs, one per TMT set. Then (source, biorep, techrep, fraction, label) is unique without encoding the set in the fraction number."
+    },
+    {
+      "severity": "important",
+      "category": "source_evidence",
+      "location": "source name, tissue TMT set 2 rows",
+      "message": "Pre-existing, but the re-encoding depends on it, so it has to be fixed with it: set 2 reuses the set 1 source names 'liver sample 1/2', 'kidney sample 1/2', 'tonsil sample 1' although PRIDE says set 2 is 8 samples from different individuals (17 tissue samples in total).",
+      "evidence": "PRIDE projectDescription channel maps for set 1 and set 2; the SDRF has 24 source names, but the deposit describes 17 tissue samples + pool + 10 A431 + synthetic standard.",
+      "correction": "Use distinct source names for the set 2 individuals (see the previous finding)."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[technical replicate]",
+      "message": "The techrep 2/3 -> 1 change is correct for A431 (one plex, four strip aliquots, no re-injection) and for set-1-only tissue sources; keep it.",
+      "evidence": "Every RAW name is unique (set, strip, frNN) with no rerun suffix; PSM tables group strips of one plex in one Biological set."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "comment[label]",
+      "message": "Pre-existing: labels written as 'NT=TMT 10-plex;AC=MS:1002010;CN=126' instead of TMT126 etc.; parse_sdrf warns, and convert-openms fails ('Cannot infer TMT plex') on both versions.",
+      "evidence": "parse_sdrf warnings and convert-openms error identical on both versions."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "characteristics[cell line], tissue rows",
+      "message": "Pre-existing: 'not applicable' not allowed (sdrf-tools reserved-word-not-allowed).",
+      "evidence": "Same on published."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "file",
+      "message": "Pre-existing: only 89 of 618 RAW files annotated; no comment[fractionation method]; factor values without matching characteristics; non-UBERON organism part for pool and synthetic standard; synthetic-peptide fraction ids are batch numbers.",
+      "evidence": "files.json; sdrf-tools check design issues; parse_sdrf warnings."
+    }
+  ]
+}
