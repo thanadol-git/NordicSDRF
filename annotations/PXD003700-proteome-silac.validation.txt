@@ -199,3 +199,95 @@ exit code: 0
 
 $ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/python -m tools review-gate track --cwd /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005 annotations/PXD003700-proteome-silac.sdrf.tsv
 tracked; exit code: 0
+
+===== validation round (2026-12-29T09:18:15Z) — nordic5_20261229_0957 PXD003700-proteome-silac stale-review triage =====
+digest 9e2e89ba009e80471bbf90ef8d2ad950e0be65f1dac3ca1ad1d2bbd453febed2
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD003700-proteome-silac.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+  Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+  Everything seems to be fine. Well done.
+exit code: 0
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD003700-proteome-silac.sdrf.tsv -t ms-proteomics
+  Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+  WARNING: The file declares the templates ms-proteomics, human, cell-lines in comment[sdrf template], but it is validated against ms-proteomics
+  Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD003700-proteome-silac.sdrf.tsv -t human
+  Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+  WARNING: The file declares the templates ms-proteomics, human, cell-lines in comment[sdrf template], but it is validated against human
+  Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD003700-proteome-silac.sdrf.tsv -t cell-lines
+  Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+  WARNING: The file declares the templates ms-proteomics, human, cell-lines in comment[sdrf template], but it is validated against cell-lines
+  Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD003700-proteome-silac.sdrf.tsv
+  Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+  Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD003700-proteome-silac.sdrf.tsv
+  Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD003700-proteome-silac.sdrf.tsv
+  Hallucination Report: annotations/PXD003700-proteome-silac.sdrf.tsv
+    Terms checked:     14
+    Verified:          14
+    Hallucinated:      0
+    Label mismatches:  0
+    Wrong ontology:    0
+    UNIMOD swaps:      0
+    Cellosaurus only:  0
+    Unverified:        0
+    Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools score annotations/PXD003700-proteome-silac.sdrf.tsv
+  Quality Score: 96/100 (Excellent)
+    Completeness:  87/100 ████████░░
+    Specificity:   100/100 ██████████
+    Consistency:   100/100 ██████████
+    Standards:     100/100 ██████████
+    Design:        100/100 ██████████
+    Completeness issues:
+      - Missing recommended column: comment[precursor mass tolerance]
+      - Missing recommended column: comment[fragment mass tolerance]
+      - Missing recommended column: characteristics[ancestry category]
+      - Missing recommended column: characteristics[developmental stage]
+exit code: 0
+
+$ NEW rules /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD003700-proteome-silac.sdrf.tsv --record /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD003700/evidence/pride.json --files /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD003700/evidence/files.json --offline
+  ## Curation rules (sdrf-tools rules)
+  No finding: organism part and label follow the curation rules.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD003700-proteome-silac.sdrf.tsv --record /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD003700/evidence/pride.json --accession PXD003700
+  PXD003700: 1 value(s) disagree with the deposit record:
+    MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools schema-check --schema evidence-manifest annotations/PXD003700-proteome-silac.evidence.json
+  annotations/PXD003700-proteome-silac.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD003700-proteome-silac.sdrf.tsv annotations/PXD003700-proteome-silac.evidence.json
+  Manifest covers every column with a value (25 column(s)).
+exit code: 0
+
+$ NEW provenance check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD003700-proteome-silac.sdrf.tsv --require-reasons
+  /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD003700-proteome-silac.provenance.json: 5 entries for /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD003700-proteome-silac.sdrf.tsv: OK
+    note: values of 1 entry not verified (entries 2): no intermediate version (check --diff-from <the SDRF before the entry> verifies the last one)
+exit code: 0
+
+Summary: SDRF bytes unchanged since the 2026-12-27 v2.0.0 template revise (provenance entries[2], diff verified against the PASS-reviewed copy: only comment[sdrf template] ms-proteomics v1.1.0 -> v2.0.0). Open FAIL review (provenance entries[4]) at this digest remains unresolved.
+
+$ provenance check annotations/PXD003700-proteome-silac.sdrf.tsv --require-reasons --diff-from <PASS-reviewed copy sha 36e00706c45b6edd, = BigBio sandbox copy>
+  /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD003700-proteome-silac.provenance.json: 5 entries for /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD003700-proteome-silac.sdrf.tsv: OK
+    note: changed values match the diff for entries 2
+exit code: 0

@@ -146,3 +146,98 @@ provenance append --step review: entries[4] FAIL
 provenance check --require-reasons: OK
 unattended stop: Trypsin unsupported for this unsearched HeLa QC run; cleavage agent cannot be not available
 SDRF bytes unchanged
+
+===== validation round (2026-12-29T09:17:44Z) — nordic5_20261229_0957 PXD003700-hela-qc stale-review triage =====
+digest 0f88ef23884b4bbefc8f364865fdcb40b2fdcf042212819a9dd6842934b3c192
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD003700-hela-qc.sdrf.tsv -t ms-proteomics -t human -t cell-lines
+  Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+  Everything seems to be fine. Well done.
+exit code: 0
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD003700-hela-qc.sdrf.tsv -t ms-proteomics
+  Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+  WARNING: The file declares the templates ms-proteomics, human, cell-lines in comment[sdrf template], but it is validated against ms-proteomics
+  Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD003700-hela-qc.sdrf.tsv -t human
+  Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+  WARNING: The file declares the templates ms-proteomics, human, cell-lines in comment[sdrf template], but it is validated against human
+  Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD003700-hela-qc.sdrf.tsv -t cell-lines
+  Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+  WARNING: The file declares the templates ms-proteomics, human, cell-lines in comment[sdrf template], but it is validated against cell-lines
+  Most seems to be fine. There were only warnings.
+exit code: 0
+
+$ /tmp/sdrf-pipelines-2/bin/parse_sdrf validate-sdrf -s annotations/PXD003700-hela-qc.sdrf.tsv
+  Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+  Everything seems to be fine. Well done.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools structure annotations/PXD003700-hela-qc.sdrf.tsv
+  Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools check annotations/PXD003700-hela-qc.sdrf.tsv
+  Hallucination Report: annotations/PXD003700-hela-qc.sdrf.tsv
+    Terms checked:     9
+    Verified:          9
+    Hallucinated:      0
+    Label mismatches:  0
+    Wrong ontology:    0
+    UNIMOD swaps:      0
+    Cellosaurus only:  0
+    Unverified:        0
+    Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools score annotations/PXD003700-hela-qc.sdrf.tsv
+  Quality Score: 91/100 (Excellent)
+    Completeness:  87/100 ████████░░
+    Specificity:   100/100 ██████████
+    Consistency:   100/100 ██████████
+    Standards:     100/100 ██████████
+    Design:        67/100 ██████░░░░
+    Completeness issues:
+      - Missing recommended column: comment[precursor mass tolerance]
+      - Missing recommended column: comment[fragment mass tolerance]
+      - Missing recommended column: characteristics[ancestry category]
+      - Missing recommended column: characteristics[developmental stage]
+    Design issues:
+      - No factor value columns defined
+exit code: 0
+
+$ NEW rules /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD003700-hela-qc.sdrf.tsv --record /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD003700/evidence/pride.json --files /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD003700/evidence/files.json --offline
+  ## Curation rules (sdrf-tools rules)
+  - **BLOCKER** (label): Every row says label free, but a source names a labelling reagent. A multiplexed study needs one row per channel of each file, with the reagent in comment[label]. Check the study's methods: rebuild the label and channel rows if the samples were labelled; keep label free only if the methods show the labelling was not applied to these runs, and say so with the evidence. (record: the PRIDE record states SILAC labelling)
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools reconcile annotations/PXD003700-hela-qc.sdrf.tsv --record /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261227_2005/scratchpad/PXD003700/evidence/pride.json --accession PXD003700
+  PXD003700: 2 value(s) disagree with the deposit record:
+    BLOCKER  labelled_annotated_as_label_free (comment[label]): the record registers a labelled quantification method  [quantificationMethods = {'@type': 'CvParam', 'cvLabel': 'PRIDE', 'accession': 'PRIDE:0000315', 'name': 'SILAC'}]
+    MINOR    cleavage_agent_unsupported (comment[cleavage agent details]): the record never names Trypsin as a digest reagent; it does not describe the digest at all, so cite the paper or the search output
+exit code: 1
+
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools schema-check --schema evidence-manifest annotations/PXD003700-hela-qc.evidence.json
+  annotations/PXD003700-hela-qc.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage annotations/PXD003700-hela-qc.sdrf.tsv annotations/PXD003700-hela-qc.evidence.json
+  Manifest covers every column with a value (18 column(s)).
+exit code: 0
+
+$ NEW provenance check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD003700-hela-qc.sdrf.tsv --require-reasons
+  /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD003700-hela-qc.provenance.json: 5 entries for /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD003700-hela-qc.sdrf.tsv: OK
+    note: values of 1 entry not verified (entries 2): no intermediate version (check --diff-from <the SDRF before the entry> verifies the last one)
+exit code: 0
+
+Summary: SDRF bytes unchanged since the 2026-12-27 v2.0.0 template revise (provenance entries[2], diff verified against the PASS-reviewed copy: only comment[sdrf template] ms-proteomics v1.1.0 -> v2.0.0). Open FAIL review (provenance entries[4]) at this digest remains unresolved.
+
+$ provenance check annotations/PXD003700-hela-qc.sdrf.tsv --require-reasons --diff-from <PASS-reviewed copy sha 221ed33397bf6953, = BigBio sandbox copy>
+  /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD003700-hela-qc.provenance.json: 5 entries for /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_0957/annotations/PXD003700-hela-qc.sdrf.tsv: OK
+    note: changed values match the diff for entries 2
+exit code: 0

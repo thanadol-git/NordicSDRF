@@ -10,7 +10,7 @@ Source: 2026-12-29 full audit `fix` queue, minus PXD020157 and PXD016005 (claime
 
 | PXD / SDRF | Gate | Rounds | Rows | Notes |
 |-----|------|--------|------|-------|
-| PXD003700 | CHECKING | — | — | Denmark; 4 local siblings review_stale; sandbox held |
+| PXD003700 | BLOCKED | — | — | Denmark; only change since PASS was the ms-proteomics v2.0.0 bump, but all 4 siblings already FAILED a fresh review at their current digests (Trypsin unsourced; inferred heavy channel / replicates / search mods); paper closed, supplements behind Cloudflare; RELEASED on #8722 |
 | PXD020548 | CHECKING | — | — | Sweden; discovery sibling unreviewed, no factor columns; latestage/library in sandbox (PRIDE TMT flag) |
 | PXD047707 | CHECKING | — | — | Sweden; fractionation method missing; sandbox blocked |
 | PXD060347 | CHECKING | — | — | Sweden; mixed DDA/DIA needs split; clinical column without template |
@@ -18,7 +18,7 @@ Source: 2026-12-29 full audit `fix` queue, minus PXD020157 and PXD016005 (claime
 
 ## Audit
 
-_Refreshed 2026-12-29 08:57 UTC_
+_Refreshed 2026-12-29 09:19 UTC_
 
 | PXD | action | severity | findings |
 |-----|--------|----------|----------|
