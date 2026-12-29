@@ -1,0 +1,23 @@
+# nordic5_20261229_0940 — status
+
+Accessions: `batches/nordic5_20261229_0940/accessions.txt`  
+Branch: `nordic5_20261229_0940` (worktree `.claude/worktrees/nordic5_20261229_0940`)  
+Re-audit: `python3 scripts/run_nordic_batch.py nordic5_20261229_0940`
+
+## Status
+
+Source: 2026-12-29 full audit `promote` queue, filtered by BigBio issue #8722 claims (7 of 13 candidates actively claimed by another annotator, 2 expired-but-his, 2 released after a failed channel-map search). Claimed PXD009554 and PXD042834.
+
+| PXD / SDRF | Gate | Rounds | Rows | Notes |
+|-----|------|--------|------|-------|
+| PXD009554 | BLOCKED | 0 | 0 | Denmark; animals per group for the 12-week TMT experiment only in the paywalled JPR 2018 Methods; all open sources checked (see PXD009554.recheck.md); RELEASED on #8722 |
+| PXD042834 | CHECKING | 0 | — | Denmark; S1–S12 genotype/treatment map missing |
+
+## Audit
+
+_Refreshed 2026-12-29 08:40 UTC_
+
+| PXD | action | severity | findings |
+|-----|--------|----------|----------|
+| PXD009554 | `promote` | minor | minor:multiplex_without_prep_batch |
+| PXD042834 | `promote` | minor | minor:no_factors; minor:generic_source_names |
