@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD012332.sdrf.tsv",
+  "artifact_sha256": "b9fe124fc6990d9282baaae250525ee73a02f8b733bc54635644b9a183f0a49b",
+  "verdict": "PASS",
+  "summary": "Update of the published BigBio SDRF (sha256 7609f1f6..., identical to fresh upstream main) adds exactly one column, a second comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 on all 18 rows after the existing ms-proteomics template column; cutting column 17 gives a byte-identical copy of the published file. characteristics[phenotype] (growth phase) is licensed only by clinical-metadata in TERMS.tsv, the only declared template (ms-proteomics) does not extend it, and oncology-metadata is not declared, so the flag is real and the fix is correct. parse_sdrf 2.0.0 passes (warnings only) before and after, sdrf-tools structure/check/score are unchanged (OK / CLEAN 9/9 / 100), and the provenance check passes. The 3 new phenotype ontology warnings do not count as getting worse: the values are unchanged and TERMS.tsv allows free text.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent following CLINICAL_REVIEW.md; did not read the producer transcript; defect-audit.md claims re-derived from spec, files and tool runs"
+  },
+  "evidence_manifest": "annotations/PXD012332.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv row 'phenotype' has usage=clinical-metadata only. Declared template ms-proteomics v1.1.0 does not extend clinical-metadata (templates.yaml: clinical-metadata extends sample-metadata; oncology-metadata extends clinical-metadata and is not declared), so the flag is not a false positive. clinical-metadata (layer sample, 'Applicable to any organism') is the right choice over oncology-metadata, because the file has no oncology columns and the study is a Rhodotorula toruloides CBS 14 bioreactor time course. Required columns are present: characteristics[disease] (clinical-metadata) and organism, organism part, biological replicate (sample-metadata). No column was added beyond the declaration. 18 rows x 33 columns, rectangular, LF line endings. sdrf-tools structure: OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "The only new value is a template-declaration string, not an ontology term. sdrf-tools check: CLEAN 9/9 before and after. The phenotype values (early exponential phase / late exponential phase / lipid production phase) are unchanged from the published file. TERMS.tsv allows 'PATO, EFO, free text' for them, and the clinical-metadata validator has error_level warning ('or free text')."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The change is spec-derived. Evidence sources spec-terms and spec-clinical-template sha256 match the local TERMS.tsv (ab19d9f1...) and clinical-metadata.yaml (d61ec061...). The pilot fix bigbio/sdrf-annotated-datasets PR #13083 is MERGED (2026-12-29T18:36:59Z) and uses the same added-column pattern. No biological values changed, so no new source claims need checking."
+    },
+    "file_mapping": {
+      "status": "not_applicable",
+      "evidence": "comment[data file] is byte-identical to the published BigBio file (the whole file minus column 17 is byte-identical); the update does not touch file mapping."
+    },
+    "design_consistency": {
+      "status": "not_applicable",
+      "evidence": "No sample, factor, replicate or label values changed (2 carbon sources x 3 growth phases x 3 bioreactor replicates = 18 runs, label free, unchanged from published). convert-openms -t2 not needed because the file is not multiplexed."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell-by-cell diff against the published file: only the added comment[sdrf template] column (18 cells = NT=clinical-metadata;VV=v1.0.0). No value added, removed or made more specific. Provenance revise entry lists exactly that column and 18 cells."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0): published file, declared templates, rc 0 (3 warnings: sdrf/template version v1.1.0 < v2.0.0, PRIDE parent check needs a live lookup). Published file with -t ms-proteomics -t clinical-metadata: rc 0 with 7 warnings, including 'declared vs validated templates' mismatch and the 3 phenotype free-text warnings. Artifact, declared templates: rc 0, the same 3 warnings plus the 3 phenotype warnings. Artifact with -t ms-proteomics -t clinical-metadata: rc 0, 6 warnings, mismatch gone. Live OLS run on artifact: rc 0, warnings only. sdrf-tools structure/check/score rc 0 before and after (OK / CLEAN 9/9 / 100/100, unchanged). provenance check --record --diff-from published: OK (2 entries, changed values match the diff). sdrf-tools schema-check evidence.json: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "deterministic_validation",
+      "location": "characteristics[phenotype] (column 9), all 18 rows",
+      "message": "Declaring clinical-metadata turns on its warning-level PATO/EFO check, which raises 3 'not found' warnings for the free-text growth-phase values under the declared templates. This is not a regression. The values are unchanged and TERMS.tsv allows free text. The published file validated against its required templates already gives the same 3 warnings plus a declared-vs-validated mismatch warning, which this fix removes. CI rc stays 0.",
+      "evidence": "Warning counts: B -t ms+clinical = 7, A -t ms+clinical = 6; error_level warning in clinical-metadata.yaml. Optional follow-up: map the values to ontology terms if suitable PATO/EFO growth-phase terms exist."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD012332.evidence.json sources[id=bigbio-pr-13083].location",
+      "message": "The URL points to bigbio/proteomics-metadata-standard/pull/13083, which does not exist. The merged pilot PR is bigbio/sdrf-annotated-datasets/pull/13083.",
+      "evidence": "gh pr view 13083 -R bigbio/proteomics-metadata-standard: not found. In bigbio/sdrf-annotated-datasets it is MERGED, titled 'Update SDRF annotation for PXD001479: declare clinical-metadata template'. Correction: change the URL to https://github.com/bigbio/sdrf-annotated-datasets/pull/13083."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "characteristics[growth condition] (col 8), characteristics[strain or breed] (col 10)",
+      "message": "These columns are licensed only by the plants and vertebrates/invertebrates/plants templates, not by the declared ones. They were already in the published file, the audit does not flag them, and this change is out of scope for them.",
+      "evidence": "TERMS.tsv usage columns; sdrf-tools structure OK; parse_sdrf raises no error."
+    }
+  ]
+}
