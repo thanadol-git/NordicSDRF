@@ -1,0 +1,76 @@
+{
+ "schema_version": 1,
+ "artifact": "annotations/PXD034623.sdrf.tsv",
+ "artifact_sha256": "71d9a5b13baa12edb3bf9fbd457b24ca4de9909e22460386ea740373e39881a7",
+ "verdict": "PASS",
+ "summary": "Round-2 independent review of the whole update against the published BigBio file passes. The round-1 important finding is resolved: individuals and source names now use the submitter set names IDO2/IDO3/IDO4 and claim no donor numbers. I re-checked every other change myself: the IDO2_23-26 PBS 12 h relabel (from a fresh range read of the Spectronaut report), the no-phospho DIA proteome, the fraction fix, the treatment/time characteristics, the cell line column removal and the per-set replicate structure. Only minor findings remain.",
+ "reviewer_context": {
+  "independent": true,
+  "context": "Fresh round-2 reviewer subagent without the producer transcript. defect-audit.md was treated as untrusted claims. I re-verified against PXD034623-scoped PRIDE metadata (projectAccessions = {PXD034623}), PMC10391608 text and the PRIDE protocol, and my own 400-offset HTTP range read of 20200330_IDO_DIA_Report.xls."
+ },
+ "evidence_manifest": "annotations/PXD034623.evidence.json",
+ "checks": {
+  "spec_compliance": {
+   "status": "pass",
+   "evidence": "The file has 63 rows and 32 columns, the same header as round 1, and declares ms-proteomics, human and dia-acquisition v1.1.0. Those are the templates I derived myself: human primary cells, label-free DIA, not a cell line. parse_sdrf 2.0.0 validate-sdrf exits 0 with warnings only for each template and for the declared set, both cache-only and live. sdrf-tools structure is OK. Each (source, biological replicate, technical replicate, fraction, label) coordinate occurs once, and characteristics and factors are constant within each of the 24 sources."
+  },
+  "ontology_integrity": {
+   "status": "pass",
+   "evidence": "sdrf-tools check verified all 9 terms with 0 hallucinated, 0 label mismatches and 0 UNIMOD swaps: Exploris 480 MS:1003028, label free MS:1002038, Trypsin MS:1001251, UNIMOD:4/35/1, plus blood, macrophage and normal. The Phospho UNIMOD:21 column is gone. 'not applicable' for enrichment process is accepted by the validator. The only ontology warning is 'PBS control' for treatment, which was already in the published factor value."
+  },
+  "source_evidence": {
+   "status": "pass",
+   "evidence": "Spectronaut report (my own range read: 35,036 rows covering all 63 runs) gives R.Condition 12hp and R.Label ..._IDO2_23..26_12hp1..4 for the four rows relabelled PBS control 12 hours. IDO2_19-22 are 12hg. Every other run's condition matches its file token and the SDRF's treatment and time. EG.ModifiedSequence shows only Carbamidomethyl (C), Oxidation (M) and Acetyl (Protein N-term), with no phospho. The PRIDE protocol and the paper say Ti-IMAC enrichment was done only on the donor-1 TMT pool, and donors 2-4 were label-free DIA with 'at least two technical replicates'. IDO2/IDO3/IDO4 are taken from the file names and claim no donor number."
+  },
+  "file_mapping": {
+   "status": "pass",
+   "evidence": "All 63 comment[data file] values are distinct and all are PRIDE PXD034623 RAW files. They match the full DIA set (63 of 63). Each comment[file uri] equals the PRIDE FTP location of its file. The 70 TMTpro donor-1 RAWs were also absent from the published file, so their absence here is not a regression."
+  },
+  "design_consistency": {
+   "status": "pass",
+   "evidence": "There are 24 sources = 3 sets x 2 treatments x 4 times. Each set keeps one biological replicate number (IDO2=1, IDO3=2, IDO4=3). Technical replicates 1..n follow the trailing digit of the condition token within set and condition. convert-openms -t2 succeeds with 24 samples, 3 per each of the 8 treatment|time conditions. The published file's cross-set source merging (D1..D4) is corrected. Factors are mirrored in characteristics[treatment] and characteristics[time]."
+  },
+  "omission_safety": {
+   "status": "pass",
+   "evidence": "No value asserts more than its sources: individual equals the submitter set token, and age and sex stay 'not available'. Primary monocyte-derived macrophages are kept as blood / macrophage / primary cell, as published. The removed cell line column held only 'not available'. The Q Exactive HF in PRIDE versus Exploris 480 in the paper, protocol and RAW headers is handled conservatively and documented."
+  },
+  "deterministic_validation": {
+   "status": "pass",
+   "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0) gives exit 0 for ms-proteomics, human, dia-acquisition and the declared set, with warnings only. convert-openms -t2 gives SUCCESS (WARNINGS=4), exit 0. sdrf-tools structure is OK, check is CLEAN 9/9, and score is 82/100/100/100/100. tools provenance check --diff-from before-repair-r1 is OK with 4 entries; the entry-3 changed values match the diff, and the evidence sha256 200e3523 matches the manifest on disk."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "provenance",
+   "location": "PXD034623.evidence.json claim ido2-12h-pbs",
+   "message": "The claim value still says 'source PXD034623-donor2-PBS-12h', but the SDRF now uses PXD034623-IDO2-PBS-12h.",
+   "evidence": "The round-2 rename of source names was not carried into this claim text.",
+   "correction": "Change the claim value to PXD034623-IDO2-PBS-12h."
+  },
+  {
+   "severity": "minor",
+   "category": "ontology",
+   "location": "characteristics[treatment] / factor value[treatment] = 'PBS control' (31 rows)",
+   "message": "Free-text treatment is not found in NCIt/EFO (validator warning).",
+   "evidence": "parse_sdrf warning; the value was already in the published factor value.",
+   "correction": "Optionally use an ontology term for the vehicle control (e.g. NCIT 'Phosphate-Buffered Saline' or 'control')."
+  },
+  {
+   "severity": "minor",
+   "category": "spec",
+   "location": "comment[sdrf version], comment[sdrf template]",
+   "message": "Declares v1.1.0; validator suggests v2.0.0.",
+   "evidence": "parse_sdrf live warning only; unchanged from published.",
+   "correction": "Optional version bump when BigBio migrates."
+  },
+  {
+   "severity": "minor",
+   "category": "file_mapping",
+   "location": "file",
+   "message": "70 TMTpro donor-1 RAWs (46 proteome + 24 phospho high-pH fractions) in PXD034623 are not described.",
+   "evidence": "PRIDE lists 133 RAWs; published and current SDRF cover the 63 DIA runs only.",
+   "correction": "Future work: add the TMT runs with a channel map from the pdResult study factors."
+  }
+ ]
+}
