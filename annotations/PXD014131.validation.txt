@@ -1,0 +1,64 @@
+# Round 2 validation (SDRF sha256 8f86777076180b7456aaf0c95cd2866c3d5daf8479692a5ea88030910decde01)
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf validate-sdrf --sdrf_file /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1955/annotations/PXD014131.sdrf.tsv --template ms-proteomics --use_ols_cache_only
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/parse_sdrf convert-openms -s /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1955/annotations/PXD014131.sdrf.tsv -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1955/annotations/PXD014131.sdrf.tsv
+Factor columns: ['factor value[sample material]', 'factor value[experimental condition]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[disease]', 'characteristics[biological replicate]']
+Conditions (50): dict_keys(['Hepatocytes|donor 11', 'Hepatocytes|donor 12', 'Hepatocytes|donor 1', 'Hepatocytes|donor 7', 'Hepatocytes|donor 15', 'Hepatocytes|donor 13', 'Hepatocytes|donor 6', 'Hepatocytes|donor 5', 'Hepatocytes|donor 3', 'Hepatocytes|donor 2', 'Hepatocytes|donor 10', 'Hepatocytes|donor 4', 'Hepatocytes|donor 9', 'Hepatocytes|donor 8', 'Hepatocytes|donor 14', 'Pellet|donor 11', 'Pellet|donor 12', 'Pellet|donor 1', 'Pellet|donor 7', 'Pellet|donor 15', 'Microsomes|donor 11', 'Microsomes|donor 12', 'Microsomes|donor 1', 'Microsomes|donor 7', 'Microsomes|donor 15', 'Microsomes|donor 13', 'Microsomes|donor 6', 'Microsomes|donor 5', 'Microsomes|donor 3', 'Microsomes|donor 2', 'Microsomes|donor 10', 'Microsomes|donor 4', 'Microsomes|donor 9', 'Microsomes|donor 8', 'Microsomes|donor 14', 'Homogenate|donor 11', 'Homogenate|donor 12', 'Homogenate|donor 1', 'Homogenate|donor 7', 'Homogenate|donor 15', 'Homogenate|donor 13', 'Homogenate|donor 6', 'Homogenate|donor 5', 'Homogenate|donor 3', 'Homogenate|donor 2', 'Homogenate|donor 10', 'Homogenate|donor 4', 'Homogenate|donor 9', 'Homogenate|donor 8', 'Homogenate|donor 14'])
+Files per condition: dict_values([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 100 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 100 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 100 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 100 times.
+SUCCESS (WARNINGS=4): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1955/annotations/PXD014131.sdrf.tsv
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools structure /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1955/annotations/PXD014131.sdrf.tsv
+Structure OK: acquisition, template declaration and column order are consistent.
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1955/annotations/PXD014131.sdrf.tsv
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1955/annotations/PXD014131.sdrf.tsv
+  Terms checked:     12
+  Verified:          12
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools score /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1955/annotations/PXD014131.sdrf.tsv
+Quality Score: 82/100 (Good)
+
+  Completeness:  60/100 ██████░░░░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        60/100 ██████░░░░
+
+  Completeness issues:
+    - Missing recommended column: comment[precursor mass tolerance]
+    - Missing recommended column: comment[fragment mass tolerance]
+
+  Design issues:
+    - Factor value 'factor value[sample material]' has no matching characteristics or comment column
+    - Factor value 'factor value[experimental condition]' has no matching characteristics or comment column
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools schema-check /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1955/annotations/PXD014131.evidence.json
+/home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1955/annotations/PXD014131.evidence.json: valid evidence-manifest
+exit code: 0
+
+$ /home/thanadol/Documents/GitHub/sdrf-skills/.venv/bin/sdrf-tools manifest-coverage /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1955/annotations/PXD014131.sdrf.tsv /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_1955/annotations/PXD014131.evidence.json
+Manifest covers every column with a value (14 column(s)).
+exit code: 0
+
