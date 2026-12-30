@@ -1,0 +1,76 @@
+# PXD042671 validation — artifact sha256 2f89fab5afb0d452a1fdc77d1e60ba25d7c1c54d39384844b03f5fe66709ead3
+# sdrf-pipelines: sdrf_pipelines 2.0.0
+
+## parse_sdrf validate-sdrf (declared templates: ms-proteomics, human, clinical-metadata, oncology-metadata; live OLS)
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+Most seems to be fine. There were only warnings.
+
+## parse_sdrf validate-sdrf per template (--use_ols_cache_only)
+== parse_sdrf validate-sdrf --template ms-proteomics
+WARNING: The file declares the templates ms-proteomics, human, clinical-metadata, oncology-metadata in comment[sdrf template], but it is validated against ms-proteomics
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+== parse_sdrf validate-sdrf --template human
+WARNING: The file declares the templates ms-proteomics, human, clinical-metadata, oncology-metadata in comment[sdrf template], but it is validated against human
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+Most seems to be fine. There were only warnings.
+== parse_sdrf validate-sdrf --template clinical-metadata
+WARNING: The file declares the templates ms-proteomics, human, clinical-metadata, oncology-metadata in comment[sdrf template], but it is validated against clinical-metadata
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+Most seems to be fine. There were only warnings.
+== parse_sdrf validate-sdrf --template oncology-metadata
+WARNING: The file declares the templates ms-proteomics, human, clinical-metadata, oncology-metadata in comment[sdrf template], but it is validated against oncology-metadata
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+Most seems to be fine. There were only warnings.
+
+## sdrf-tools structure / check / score
+== sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit 0
+== sdrf-tools check
+  Terms checked:     11
+  Verified:          10
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1..1620]: 'Methylthio' in comment[modification parameters]__2
+exit 0
+== sdrf-tools score
+Quality Score: 96/100 (Excellent)
+
+  Completeness:  87/100 ████████░░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[cell type]
+    - Missing recommended column: characteristics[ancestry category]
+    - Missing recommended column: characteristics[developmental stage]
+exit 0
+NOTE: the single 'hallucinated' term is UNIMOD:39 'Methylthio'; live OLS4 (ontologies/unimod/terms?obo_id=UNIMOD:39) returns label 'Methylthio', so this is a checker false positive, identical on the published file.
+
+## parse_sdrf convert-openms -t2
+Conditions (3): not available (8 reference-pool sources, 160 files), breast cancer (1300), normal (160); SUCCESS (WARNINGS=2: no dissociation method -> HCD assumed; no TA= on N-term TMT mod)
+experimental_design.tsv: 8 reference-pool samples, one per MSstats_Mixture 1-8
+
+## Technical-replicate invariants
+files with >1 technical replicate: 0; duplicate (source, techrep, fraction, label, file): 0; duplicate (source, techrep, fraction): 0
+
+## audit-corpus on repaired file
+techrep_varies_within_file: cleared. Remaining minor: fractionation_unspecified, multiplex_without_prep_batch, possible_aliquot_split_sources (intended: one pooled source per set aliquot).
+
+## provenance check --base-sdrf <published> --diff-from <published> --require-reasons: OK
