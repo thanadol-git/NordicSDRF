@@ -63,13 +63,14 @@
       "evidence": "The deposited workbook's 'Sample info' sheet maps sample numbers 1-73 to exact PDS/NT identifiers and maps those sample numbers to TMT reporters in sets F1-F8. Supplementary Methods section 2 states that 65 primary breast cancers and 8 adjacent normal tissues were decellularised."
     },
     {
-      "location": "rows whose source name is reference-pool",
-      "value": "one common pooled reference; disease not available; individual pooled; technical replicates 1-8",
+      "location": "rows whose source name is reference-pool-F1 ... reference-pool-F8",
+      "value": "one source per TMT set (REF 1-REF 8); biological replicate pooled; pooled sample pooled; disease not available; individual pooled; technical replicate 1",
       "source_ids": [
         "channel_map",
+        "raw_sequence",
         "paper_methods"
       ],
-      "evidence": "Reporter 126 is REF1-REF8 in the deposited 'Sample info' sheet. Supplementary Methods section 3 says one representative reference pool was prepared from equal protein amounts from all groups and an aliquot was included in every TMT set. One source identity is therefore used, while technical-replicate values 1-8 preserve the eight set aliquots and keep fraction coordinates unique. The evidence does not support assigning one disease or individual to the pool."
+      "evidence": "Reporter 126 of set Fk is 'REF k' (REF 1-REF 8) in the deposited 'Sample info' sheet and in the 'study design' sheet of MS_Sequence_rawFiles.xlsx. Supplementary Methods section 3 states that a representative reference pool 'to be included in each TMT-set' was prepared from equal protein amounts of all groups, and section 4 states that aliquots of 30 ug from each sample and the reference pool were reduced, FASP-digested and TMT-labelled before the labelled samples were combined into eight TMT sets. Each set therefore received its own unlabelled pool aliquot that was digested and labelled within that set, so each REF k is a separate pooled source (reference-pool-Fk). The set index k of each RAW file is taken from the [Fk.n] entries of the deposited 'Lumos_200525' sequence sheet. The evidence does not support assigning one disease or individual to the pool."
     },
     {
       "location": "comment[label] rows 1-1620",
@@ -99,11 +100,11 @@
     },
     {
       "location": "comment[technical replicate] rows 1-1620",
-      "value": "1 for participant specimens; 1-8 for the eight aliquots of the common reference pool",
+      "value": "1 for every row",
       "source_ids": [
         "raw_sequence"
       ],
-      "evidence": "The deposited sequence contains one RAW acquisition for each set/fraction combination. For participant specimens the technical replicate is 1. For the single common reference source, values 1-8 encode the eight set aliquots described by the protocol and preserve unique source/replicate/fraction coordinates without inventing biological sources."
+      "evidence": "The deposited sequence lists one RAW acquisition per set/fraction combination and no repeated injection of any set; every channel of a multiplexed RAW is one injection, so the technical replicate is 1 for all channels, including the per-set reference pool channel."
     },
     {
       "location": "comment[proteomics data acquisition method] and comment[instrument] rows 1-1620",
@@ -150,9 +151,11 @@
   ],
   "limitations": [
     "No sample-level age or sex mapping was available in the deposited run/channel workbooks used for this annotation; those fields are 'not available' rather than inferred from cohort summaries.",
-    "The evidence does not enumerate the constituent sample identifiers of the study-wide reference pool; it is represented as one pooled source without a disease assignment, with set aliquots distinguished technically.",
+    "The evidence does not enumerate the constituent sample identifiers of the study-wide reference pool; each set's pool aliquot (REF 1-REF 8) is represented as its own pooled source without a disease assignment.",
     "No donor pairing between NT1-NT8 and specific cancer PDS identifiers was asserted because the deposited channel map does not establish such pairing.",
     "Ancestry and developmental-stage values were not added because no sample-level mapping was established.",
-    "Two PDS samples excluded from downstream statistical analyses are not identified by the supplementary Methods; they are retained because the publication says they were acquired by LC-MS/MS and the deposited channel map includes all 73 specimens."
-  ]
+    "Two PDS samples excluded from downstream statistical analyses are not identified by the supplementary Methods; they are retained because the publication says they were acquired by LC-MS/MS and the deposited channel map includes all 73 specimens.",
+    "The deposited 'Sample info' sheet has a 'Relapse of patient' column coded 1/2 for PDS and 3 for NT, but no deposited file or publication text gives the legend for codes 1 and 2 (code counts 33/32 do not uniquely match the published 31 vs 31 recurrence comparison), so recurrence status was not added as a characteristic or factor."
+  ],
+  "artifact_sha256": "2f89fab5afb0d452a1fdc77d1e60ba25d7c1c54d39384844b03f5fe66709ead3"
 }
