@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD030043.sdrf.tsv",
+  "artifact_sha256": "1b35ce7d69aca49f5399b3cb9b38777d64d7f9a28d06c2446d4027ccfb923650",
+  "verdict": "PASS",
+  "summary": "Independent review of the clinical_columns_without_template fix. The only change is one added comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 column on all 36 rows. characteristics[phenotype] is licensed only by clinical-metadata, the template's required columns are present, nothing got worse in validation, and the audit flag is cleared.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261230-1221-r1) without producer transcript; producer defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD030043.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: characteristics[phenotype] usage = clinical-metadata only. The other columns are licensed by sample-metadata/ms-proteomics/vertebrates (treatment = sample-metadata, plants). The previously declared ms-proteomics v1.1.0 and vertebrates v1.1.0 do not license phenotype, and oncology-metadata is not declared, so the flag was real. clinical-metadata v1.0.0 extends sample-metadata, layer sample, 'Applicable to any organism. Combine with organism template (human, vertebrates)', so it is compatible with vertebrates/Mus musculus. No oncology columns (staging, grade, tumor) are present, so clinical-metadata rather than oncology-metadata is correct. Required columns: disease (clinical-metadata, vertebrates), developmental stage (vertebrates), organism, organism part and biological replicate (sample-metadata) are all present. The new column sits immediately after the two existing comment[sdrf template] columns. sdrf-tools structure OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled values changed. 15/16 terms verified by sdrf-tools check, before and after. The one flag (iodoTMT6plex, UNIMOD:1342) is a false positive: the bundled sdrf_pipelines unimod.xml has record_id=1342 title=iodoTMT6plex. The flag is pre-existing and unchanged."},
+    "source_evidence": {"status": "not_applicable", "evidence": "No sample or technical value was added or changed. The only new cell content is a template declaration, which follows from the spec (TERMS.tsv and the clinical-metadata template YAML), not from study sources."},
+    "file_mapping": {"status": "pass", "evidence": "comment[data file] is unchanged versus published (cell-by-cell diff). parse_sdrf convert-openms -t2 output (openms.tsv, experimental_design.tsv) is byte-identical for published and repaired files."},
+    "design_consistency": {"status": "pass", "evidence": "36 rows, 12 source names (FL/ABM x rep1-3 x SH/Sox), TMT126/127/128/131 and factor values are all unchanged. Removing column 20 gives back the published file exactly (all 37 lines), and the new column's only value is NT=clinical-metadata;VV=v1.0.0."},
+    "omission_safety": {"status": "pass", "evidence": "No values were added or removed apart from the declaration and no required column was added. The published copy matches fresh bigbio-main datasets/PXD030043 (cmp identical; sha256 f95b0b24..., which equals the provenance import sha256_after)."},
+    "deterministic_validation": {"status": "pass", "evidence": "sdrf-pipelines 2.0.0 parse_sdrf validate-sdrf --use_ols_cache_only: declared templates exit 0 before (published) and after; with -t ms-proteomics -t vertebrates -t clinical-metadata exit 0 before and after, warnings only. sdrf-tools structure OK/OK, score 100/100 both, check same single pre-existing false positive both. convert-openms -t2 exit 0, outputs identical. python -m tools provenance check --record annotations/PXD030043.provenance.json --diff-from <published> --require-reasons: OK (import + revise entries, hashes match). audit-corpus on the repaired file: action keep, no findings. sdrf-tools schema-check evidence: valid. Evidence sha256 f62da69a... matches the provenance evidence_sha256."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "validation",
+      "location": "characteristics[phenotype], all rows",
+      "message": "Declaring clinical-metadata adds two warning-level ontology warnings for the free-text phenotype values 'fetal liver HSPC (E14.5)' and 'adult bone marrow HSPC' under the declared templates. Judged not a regression.",
+      "evidence": "These warnings are not new defects. Validating the unchanged published file against its full applicable template set (+ -t clinical-metadata) already gives the same two warnings, so the declaration only surfaces them. TERMS.tsv allows 'PATO, EFO, free text' for phenotype, the template validator is error_level: warning, the exit code stays 0, no value changed, and the major audit flag goes away. Optional later improvement, not required here: map the phenotype to a PATO/EFO term, or move developmental origin to developmental stage/organism part only."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "comment[sdrf template] (column 20)",
+      "message": "clinical-metadata is declared for a non-clinical mouse HSPC study only because it is the sole template licensing characteristics[phenotype]. This is permitted ('Applicable to any organism') and matches merged pilot PR #13083.",
+      "evidence": "templates.yaml clinical-metadata description; TERMS.tsv phenotype usage."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "comment[sdrf version], comment[sdrf template] ms-proteomics",
+      "message": "Pre-existing, out of scope: the validator warns that v1.1.0 predates v2.0.0. Unchanged by this fix.",
+      "evidence": "parse_sdrf validate-sdrf warnings appear identically before and after."
+    }
+  ]
+}
