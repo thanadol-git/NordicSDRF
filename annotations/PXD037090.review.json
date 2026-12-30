@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD037090.sdrf.tsv",
+  "artifact_sha256": "4d06770e8a456884bfb27d85849b0b47b8042a1274823336b3c2001d82da92a2",
+  "verdict": "PASS",
+  "summary": "Template-declaration update: one column comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 added on all 9 rows; no other cell changed. The clinical_columns_without_template flag is real (characteristics[genetic modification] is licensed only by clinical-metadata; declared ms-proteomics/vertebrates do not license it and oncology-metadata is not declared). clinical-metadata is the right template for this non-oncology mouse Smg6 cKO testis study. No blocker or important findings; three minor findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-1221-r1); no producer transcript read; producer defect-audit.md treated as untrusted claims and re-derived"
+  },
+  "evidence_manifest": "annotations/PXD037090.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv: genetic modification (EFO:0000510) usage = clinical-metadata only; enrichment process = sample-metadata, crosslinking (inherited by ms-proteomics/vertebrates via extends sample-metadata); sex, developmental stage = vertebrates. templates.yaml: ms-proteomics and vertebrates extend sample-metadata, neither extends clinical-metadata; oncology-metadata (extends clinical-metadata) not declared, so the flag is not a false positive. clinical-metadata 1.0.0 required columns: characteristics[disease] only, present ('normal' on 9/9). New column placed after the two existing comment[sdrf template] columns (col 18 of 31); 10 lines, 31 fields each; sdrf-tools structure OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled value changed. sdrf-tools check before and after: 9 terms checked, 9 verified, CLEAN. The template declaration makes parse_sdrf apply clinical-metadata's warning-level EFO check to characteristics[genetic modification]: 'wild type' and 'Smg6 conditional knockout' warn as not-in-EFO. These warnings are identical when the published file is validated with -t clinical-metadata, so they are latent in unchanged content, now surfaced rather than introduced (see minor finding)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The only new value is a template declaration, supported by spec TERMS.tsv and clinical-metadata.yaml (cited in manifest claim clinical-template). Study identity re-checked against PRIDE project PXD037090 ('Smg6 interacting partners in mouse'; SMG6/SMG7/IgG IP and CB-IP from mouse testis, Orbitrap Fusion Lumos): mouse, non-cancer, so clinical-metadata rather than oncology-metadata. Biological values are unchanged from the published BigBio file."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE files endpoint (projectAccessions = PXD037090) lists 9 .raw files: CTRL_CB_IP1/2, KO_CB_IP1/2, Rabbit_IgG1, SMG6_IP1/2, SMG7_IP1/2; all 9 appear exactly once in comment[data file]; no unmatched or duplicate files. Unchanged from published."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Cell-by-cell: dropping column 18 from the artifact yields a byte-identical copy of the published file (sha256 1a35b510...224d, identical to fresh upstream main datasets/PXD037090). 9 rows, 9 source names, factors (enrichment process, genetic modification) unchanged. provenance check --diff-from published: 2 entries OK, changed values match the diff (9 cells + header, column comment[sdrf template] occurrence 2)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value added beyond the template declaration; no required column of clinical-metadata was missing so none was invented; no published value removed or altered (byte diff). The declaration asserts only what the column set already implies."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): published declared exit 0 warnings only; published -t ms-proteomics -t vertebrates -t clinical-metadata exit 0 warnings only (+ declared-vs-validated template mismatch warning); updated declared exit 0 warnings only; updated with -t clinical-metadata exit 0, output identical to the updated declared run and to published-with-clinical minus the mismatch warning. No errors in any run. sdrf-tools structure/check/score exit 0 before and after: OK / CLEAN / 100 on all five axes, unchanged. convert-openms not applicable (label free). provenance check (sdrf-skills main 89b4662) OK. sdrf-tools schema-check evidence manifest: valid (main schema adds a kind warning, see minor finding)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[genetic modification] rows 1-9 (also factor value[genetic modification])",
+      "message": "Declaring clinical-metadata surfaces its warning-level EFO check: 'wild type' and 'Smg6 conditional knockout' are not EFO terms, and the values describe genotype/condition rather than the modification method the term defines. Not a regression: the same warnings appear for the unchanged published content under -t clinical-metadata, and the published file was already using a column no declared template licensed. Optional follow-up (separate change): use characteristics[genotype] for genotype, or EFO method terms (e.g. 'knockout') with 'not applicable' for wild-type/control, and reconcile 'control' vs 'wild type' wording.",
+      "evidence": "clinical-metadata.yaml genetic modification validator: ontology efo, error_level warning; TERMS.tsv description 'Describes HOW modification was done'."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD037090.evidence.json (top level)",
+      "message": "artifact_sha256 is absent. Not required: evidence-manifest schema (sdrf-skills main) requires it only when a claim has scope, no claim here has scope, json_schema.py errors only in that case, and provenance/qc tooling check it only if present. However 35 of 36 other comparable clinical-template manifests in annotations/ (including the accepted pilot PXD001479, and PXD000554, PXD037681) set it to the current SDRF digest, so this manifest is unbound and qc reports describes_artifact null. Correction criterion if the producer aligns with convention: set artifact_sha256 = 4d06770e8a456884bfb27d85849b0b47b8042a1274823336b3c2001d82da92a2 (sdrf-tools digest), then refresh evidence_sha256 in provenance entry 1 (or append via provenance tooling) so provenance check stays OK; that touches only the manifest, so the SDRF hash and this review stay valid.",
+      "evidence": "Schema property description: 'Required when any claim has scope'; survey of annotations/*.evidence.json."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD037090.evidence.json sources[3].kind",
+      "message": "kind 'deposited search' is not in the controlled list; sdrf-skills main schema-check warns. Use 'search-output'.",
+      "evidence": "schema-check (main 89b4662): warning sources[3].kind 'deposited search' is not one of ... search-output ..."
+    }
+  ]
+}
