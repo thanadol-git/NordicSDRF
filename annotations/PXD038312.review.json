@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD038312.sdrf.tsv",
+  "artifact_sha256": "598ea43de68651e2349a25125d11aa69cb320e34dd6d8f12c9ecad74681fd52f",
+  "verdict": "PASS",
+  "summary": "Template-declaration update of the published BigBio SDRF (b6bbe8b1...). Only change: a 4th comment[sdrf template] column = NT=clinical-metadata;VV=v1.0.0 on all 216 rows (column 16). characteristics[compound] and characteristics[dose] are licensed only by clinical-metadata (TERMS.tsv and the sdrf-pipelines 2.0.0 bundled templates), oncology-metadata is not declared, and the study (2D-TPP, D-arginine on Vibrio cholerae lysate) is not oncology. All required columns are present, validation is unchanged except the template-mismatch warning is gone, and the provenance chain checks out against upstream. Minor pre-existing issues only.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent dispatched with CLINICAL_REVIEW.md brief; no producer transcript read; producer defect-audit.md treated as untrusted claims and independently re-verified"
+  },
+  "evidence_manifest": "annotations/PXD038312.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv: compound (CHEBI:24431) and dose (NCIT:C25488) are usage=clinical-metadata only; in sdrf-pipelines 2.0.0 bundled templates, only clinical-metadata/1.0.0 defines them. Declared before: base, sample-metadata, ms-proteomics v2.0.0, none of which licenses them, and oncology-metadata (extends clinical-metadata) is not declared, so the flag was real. clinical-metadata 1.0.0 is the latest version and extends sample-metadata>=2.0.0,<3.0.0, which matches the declared sample-metadata v2.0.0. Its only own required column is characteristics[disease], which is present (not applicable, allowed). The inherited required columns organism and organism part are present. The new column sits next to the existing template columns, and the column order passes sdrf-tools structure."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled value changed. sdrf-tools check: 10/10 terms verified, CLEAN, before and after. parse_sdrf ontology warnings are the same before and after (study sample not in the cached PRIDE list; parent of pride:0000627 can't be checked offline)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The change adds no biological claim. The template declaration follows from the spec and the columns already in the file. Existing compound/dose values are consistent with the raw file names (..._2DTPP_Vibrio_lysate_DArginine_...) and the manifest's sample_mapping/manuscript sources (doses 0, 0.05, 0.4, 3.2 mM x 54 rows each). clinical-metadata states it applies to any organism and is the only template that licenses drug/compound + dose annotation. Oncology is not applicable."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "comment[data file] is byte-identical to the published file: 27 unique raw files (S2629-S2633), 8 TMT channels x 27 = 216 rows. Unchanged by this update."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Factors (dose, temperature) and characteristics are unchanged. The convert-openms -t2 openms.tsv and experimental_design.tsv are identical before and after."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell-by-cell diff: removing column 16 gives a file byte-identical to upstream bigbio main datasets/PXD038312/PXD038312.sdrf.tsv (sha b6bbe8b1...). No values were added or removed and no required column was added. The documented limitations (two unassigned TMT channels, missing replicate and fractionation info) are pre-existing and disclosed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only). Published, declared templates: exit 0, 0 errors, 4 warnings. Published with -t base -t sample-metadata -t ms-proteomics -t clinical-metadata: exit 0, 5 warnings (one is the template-mismatch warning). Revised, declared: exit 0, the same 4 warnings. Revised with clinical-metadata: exit 0, 4 warnings (mismatch gone). sdrf-tools structure/check/score: OK/CLEAN/93 before and after (all exit 0). convert-openms -t2: exit 0, outputs identical. provenance check --record --diff-from --base-sdrf --base-record (upstream files) --require-reasons --evidence: OK, 4 entries, entry 3 values match diff, exit 0. Evidence schema-check: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "column characteristics[temperature]",
+      "message": "characteristics[temperature] is licensed in TERMS.tsv only by metaproteomics/human-gut/soil/water, none of which fits a TPP heat gradient. The issue is pre-existing and outside the scope of this flag.",
+      "evidence": "TERMS.tsv usage column for temperature. The validator raises no error. To fix: raise it upstream (spec term usage), or follow BigBio guidance in a separate PR."
+    },
+    {
+      "severity": "minor",
+      "category": "omission",
+      "location": "rows: TMT128C/TMT131 channels",
+      "message": "Two TMT10 channels are not annotated in each run (8 of 10 rows per raw file). This is pre-existing and listed as a limitation in the evidence manifest.",
+      "evidence": "comment[label] counts: 8 labels x 27. The manifest limitation says sample_mapping.xlsx leaves 128C/131 unassigned. Unchanged by this update."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "PXD038312.evidence.json (upstream)",
+      "message": "The upstream evidence manifest's artifact_sha256 (9ac3d189...) did not match the upstream SDRF (b6bbe8b1...). The revised manifest now binds the correct digest 598ea43d...",
+      "evidence": "diff of upstream vs revised evidence.json: only artifact_sha256 differs."
+    },
+    {
+      "severity": "minor",
+      "category": "documentation",
+      "location": "scratchpad/PXD038312/defect-audit.md",
+      "message": "The producer note lists the doses as 0/0.05/0.4 mM, but the file also has 3.2 mM. This is a note-only inaccuracy, and the SDRF is unaffected.",
+      "evidence": "characteristics[dose] counts: 0, 0.05, 0.4, 3.2 mM x 54 each."
+    }
+  ]
+}
