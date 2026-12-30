@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD027898.sdrf.tsv",
+  "artifact_sha256": "17cb41a68f21b1e89ac6db8e1c43d051b000c7451f070291b8212bb26be397ad",
+  "verdict": "PASS",
+  "summary": "Template-declaration update to the published BigBio SDRF: one comment[sdrf template] column (NT=clinical-metadata;VV=v1.0.0) added on all 324 rows; no other cell changed. The fix is justified, the template choice is correct, required columns are present, and every deterministic check is unchanged or better.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-1221-r1) without producer transcript; defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD027898.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: 'genetic modification' (EFO:0000510) usage = clinical-metadata only; the file has factor value[genetic modification]. Declared templates before the fix were ms-proteomics, human, cell-lines (v1.1.0); none licenses it (cell-lines YAML has no genetic modification column), and oncology-metadata is not declared, so the flag was not a false positive. pooled sample / sample type are licensed by sample-metadata, which ms-proteomics/human/cell-lines already extend. Required columns of clinical-metadata 1.0.0 + sample-metadata 1.0.0 (disease, organism, organism part, biological replicate) are all present. New column sits at position 23, directly after the three existing comment[sdrf template] columns; 44 columns, 325 lines, rectangular."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled values changed. Pre-existing values spot-checked: UNIMOD:2086 = 'iST-NHS specific cysteine modification' and UNIMOD:765 = 'Met-loss' confirmed in the sdrf-pipelines unimod.xml (sdrf-tools check 'hallucinated' flags are false positives). Validator warnings (study sample, EndoC-betaH1 not in CLO/BTO/EFO, PRIDE:0000627 parent unverifiable offline) are identical before and after."},
+    "source_evidence": {"status": "pass", "evidence": "The only new claim is the template declaration, supported by TERMS.tsv and the clinical-metadata 1.0.0 YAML (re-read locally). The study is an siRNA (PCSK9) knockdown time course in the EndoC-betaH1 beta-cell line, not an oncology study, so clinical-metadata (not oncology-metadata) is the correct and only template licensing genetic modification; matches the accepted BigBio pilot fix (PR #13083)."},
+    "file_mapping": {"status": "pass", "evidence": "comment[data file] unchanged from published: 36 raw files x 9 TMT channels = 324 rows, no duplicate (file, label) pairs."},
+    "design_consistency": {"status": "pass", "evidence": "No sample, factor, label or fraction values changed; convert-openms -t2 outputs (openms.tsv, experimental_design.tsv) byte-identical before and after."},
+    "omission_safety": {"status": "pass", "evidence": "Cell-by-cell diff vs published file (identical to fresh upstream main datasets/PXD027898, sha256 59a51549...): removing column 23 yields the published rows exactly; the added column has a single value on every row. No values added beyond the template declaration; no required column needed adding."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): published declared exit 0 warnings only; published -t ms-proteomics -t human -t cell-lines -t clinical-metadata exit 0 with extra 'declared templates' mismatch warning; revised declared and revised with -t clinical-metadata exit 0, mismatch warning gone, otherwise identical warnings. sdrf-tools structure identical (exit 0); check identical except file path (exit 1, pre-existing false-positive mod flags); score identical. convert-openms -t2 SUCCESS, outputs identical. provenance check --diff-from (and --base-sdrf) published: OK, changed values match entry 1. Evidence manifest schema-check valid; its sha256 2e8a549c... matches provenance evidence_sha256."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "design", "location": "factor value[genetic modification], factor value[time]", "message": "Pre-existing: factor values have no mirroring characteristics column, and 'time' is not a TERMS.tsv term (sampling time is). Out of scope for this template fix.", "evidence": "sdrf-tools score design issues; TERMS.tsv lookup."},
+    {"severity": "minor", "category": "spec", "location": "comment[sdrf version], comment[sdrf template]", "message": "Pre-existing: spec/template versions v1.1.0 predate v2.0.0; age '7W-11W' non-standard; unchanged by this edit.", "evidence": "parse_sdrf warnings identical before and after."}
+  ]
+}
