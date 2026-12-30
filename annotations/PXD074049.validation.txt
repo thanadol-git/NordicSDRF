@@ -1,0 +1,59 @@
+PXD074049 validation  sha256 6960130e0303436f75c1b6cdfc8ae6c65469bf8644c8c153b3863f8d983dbcb8  2026-12-30T11:18:24Z
+sdrf-pipelines: sdrf_pipelines 2.0.0
+
+### parse_sdrf validate-sdrf --sdrf_file annotations/PXD074049.sdrf.tsv --template ms-proteomics --use_ols_cache_only
+WARNING: The file declares the templates ms-proteomics, vertebrates in comment[sdrf template], but it is validated against ms-proteomics
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: intrathecal AAV8-Di-C5 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: intrathecal AAV8-tdTomato in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 4 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+
+### parse_sdrf validate-sdrf --sdrf_file annotations/PXD074049.sdrf.tsv --template vertebrates --use_ols_cache_only
+WARNING: The file declares the templates ms-proteomics, vertebrates in comment[sdrf template], but it is validated against vertebrates
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Term: study sample in column 'characteristics[sample type]', is not found in the given ontology list pride
+WARNING: Term: intrathecal AAV8-Di-C5 in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: intrathecal AAV8-tdTomato in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+
+### sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+### sdrf-tools check
+Hallucination Report: annotations/PXD074049.sdrf.tsv
+  Terms checked:     48
+  Verified:          48
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    32
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+(wrong ontology = 32 comment[label] PRIDE accessions where the checker expects MS; unchanged from the published file)
+
+### sdrf-tools score
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+### parse_sdrf convert-openms -t2
+Factor columns: ['factor value[laterality]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[sample type]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (4): dict_keys(['ipsilateral to SNI|intrathecal AAV8-Di-C5', 'ipsilateral to SNI|intrathecal AAV8-tdTomato', 'contralateral to SNI|intrathecal AAV8-Di-C5', 'contralateral to SNI|intrathecal AAV8-tdTomato'])
+Files per condition: dict_values([128, 128, 128, 128])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 512 times.
+SUCCESS (WARNINGS=1): ../../../annotations/PXD074049.sdrf.tsv
+fraction groups:
+    512 1
