@@ -1,0 +1,73 @@
+# PXD065508 validation — SDRF sha256 85aa47674ae07a45c4e67e2dc1b2632ec28772188ab474158e9506e2202c3940
+# 2026-12-30T07:02:11Z; sdrf-pipelines 2.0.0
+
+## parse_sdrf validate-sdrf --template ms-proteomics --use_ols_cache_only
+WARNING: The file declares the templates ms-proteomics, human, clinical-metadata in comment[sdrf template], but it is validated against ms-proteomics
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+
+## parse_sdrf validate-sdrf --template human --use_ols_cache_only
+WARNING: The file declares the templates ms-proteomics, human, clinical-metadata in comment[sdrf template], but it is validated against human
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+Most seems to be fine. There were only warnings.
+exit=0
+
+## parse_sdrf validate-sdrf --template clinical-metadata --use_ols_cache_only
+WARNING: The file declares the templates ms-proteomics, human, clinical-metadata in comment[sdrf template], but it is validated against clinical-metadata
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+Most seems to be fine. There were only warnings.
+exit=0
+
+## parse_sdrf validate-sdrf -t ms-proteomics -t human -t clinical-metadata (union)
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+
+## sdrf-tools check
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261230_0750/annotations/PXD065508.sdrf.tsv
+  Terms checked:     10
+  Verified:          10
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+
+## sdrf-tools score
+Quality Score: 99/100 (Excellent)
+
+  Completeness:  96/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[developmental stage]
+
+## parse_sdrf convert-openms -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261230_0750/annotations/PXD065508.sdrf.tsv
+Factor columns: ['factor value[bariatric surgery cohort]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]', 'characteristics[pooled sample]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[ancestry category]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[sampling site]']
+Conditions (3): dict_keys(['pooled reference', 'sleeve gastrectomy', 'Roux-en-Y gastric bypass'])
+Files per condition: dict_values([108, 648, 576])
+WARNING: "No dissociation method provided. Assuming HCD." occurred 1332 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 1332 times.
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261230_0750/annotations/PXD065508.sdrf.tsv
+
+## audit-corpus on the repaired file (as datasets/PXD065508)
+fractionation_unspecified minor - PXD065508.sdrf.tsv: 36 distinct fraction identifiers but comment[fractionation method] is missing
+multiplex_without_prep_batch minor - PXD065508.sdrf.tsv: multiplex study spans 108 data files without comment[sample preparation batch]; identify plexes/batches explicitly
+possible_aliquot_split_sources minor - PXD065508.sdrf.tsv: 1 multiplex factor group(s) have source pairs that look like aliquots of one pool (e.g. stem 'pxd065508 pooled reference ref' with 1/2); use one source per pool and distinguish aliquots via label/assay
