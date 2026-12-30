@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD002168.sdrf.tsv",
+  "artifact_sha256": "3ada652cb85f2a677ce41da483ce33b8fb10122700cae847e4fa79a1bc8da765",
+  "verdict": "PASS",
+  "summary": "Update of the published BigBio SDRF adds exactly one column, comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0, on all 24 rows after the existing ms-proteomics template column. characteristics[compound] and characteristics[dose] are licensed only by clinical-metadata in TERMS.tsv; no oncology-metadata is declared, so the flag is genuine. No other cells changed; validators unchanged or improved.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-1221-r1) without producer transcript; producer defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD002168.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv usage: compound (CHEBI:24431) and dose (NCIT:C25488) = clinical-metadata only; neither ms-proteomics nor its parent sample-metadata licenses them; oncology-metadata (extends clinical-metadata) not declared. clinical-metadata 1.0.0 extends sample-metadata, layer sample, usable_alone false (paired with ms-proteomics technology template); its only own required column characteristics[disease] is present (not applicable, allowed); sample-metadata required columns organism, organism part, biological replicate present. Clinical-metadata, not oncology-metadata, fits a yeast biotin dose study. New column placed adjacent to existing comment[sdrf template]; sdrf-tools structure OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No ontology values changed (cell-by-cell diff). sdrf-tools check CLEAN before and after (identical output apart from file path)."},
+    "source_evidence": {"status": "pass", "evidence": "The only change is a template declaration derived from the spec (TERMS.tsv, clinical-metadata.yaml), both cited in evidence.json claim clinical-template-declaration. Biological values (biotin; 0/0.002/0.2 ug/mL) are unchanged from the published BigBio file and outside this update's scope."},
+    "file_mapping": {"status": "not_applicable", "evidence": "comment[data file] column unchanged versus published file (cell-by-cell identical after dropping the added column); 24 rows, 12 raw files x SILAC light/heavy."},
+    "design_consistency": {"status": "pass", "evidence": "Row count 24 before and after; factor value[dose] unchanged; convert-openms -t2 output (openms.tsv, experimental_design.tsv) byte-identical before vs after."},
+    "omission_safety": {"status": "pass", "evidence": "Diff vs published (sha256 2a7dd0f9..., identical to fresh bigbio main) shows only the added column with a constant value on all 24 rows; no values asserted beyond the spec-derived declaration; no required clinical-metadata column missing, none added."},
+    "deterministic_validation": {"status": "pass", "evidence": "sdrf-pipelines 2.0.0 parse_sdrf validate-sdrf --use_ols_cache_only: declared templates rc=0 before/after with identical output (one pre-existing warning: pride:0000627 parent check needs live lookup); -t ms-proteomics -t clinical-metadata rc=0, the 'declares only ms-proteomics' warning present before and gone after; -t clinical-metadata alone rc=0 warnings only. sdrf-tools structure OK, check CLEAN, score 100/100 before and after. convert-openms -t2 SUCCESS, byte-identical outputs. provenance check --diff-from published: OK, changed values match diff for the revise entry. evidence.json schema-check valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD002168.evidence.json",
+      "message": "Evidence manifest carries no claims for the pre-existing characteristics[compound]/[dose] values (biotin; 0, 0.002, 0.2 ug/mL).",
+      "evidence": "Values are inherited unchanged from the published BigBio SDRF; out of scope for this declaration-only fix."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "characteristics[strain or breed] (all rows)",
+      "message": "Column is licensed in TERMS.tsv only by vertebrates/invertebrates/plants, none declared or applicable to S. cerevisiae; validators do not flag it.",
+      "evidence": "Pre-existing in published file; unchanged by this update."
+    }
+  ]
+}
