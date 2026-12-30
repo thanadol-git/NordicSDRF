@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD047102.sdrf.tsv",
+  "artifact_sha256": "115c2b5c7b058b536abcd530b5c406d7acbfc0a49adfee87fd3567679fa626a1",
+  "verdict": "PASS",
+  "summary": "Update of published PXD047102 (sha 63b0e058..., identical to BigBio main and the PRIDE community SDRF) resolves duplicate_row_coordinate by setting comment[fraction identifier]=2 on the 10 trypsin RAWs (Lys-C stays 1), adds characteristics[transfected construct] mirroring the factor value, and adds three comment[modification parameters] columns from the deposited MaxQuant summaries. All three changes verified against PXD047102 deposited files; no other cell changed; no duplicate coordinates; validators pass with version warnings only. Minor pre-existing issues only.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-0709-r1); no producer transcript read; producer defect-audit.md treated as untrusted claims and each claim re-derived from PXD047102 deposited files"
+  },
+  "evidence_manifest": "annotations/PXD047102.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "21 columns, 20 data rows; required ms-proteomics columns present; characteristics[transfected construct] paired with factor value[transfected construct] (BigBio main PXD003116 uses the same pair); modification parameters use NT/AC/TA|PP/MT syntax; sdrf-tools structure OK. Declared v1.1.0 version/template unchanged from published (warning only)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "Resolved: MS:1001309 Lys-C, MS:1001251 Trypsin, MS:1002523 Q Exactive HF, MS:1002038 label free sample, PRIDE:0000627 DDA, UNIMOD:4 Carbamidomethyl, UNIMOD:35 Oxidation, UNIMOD:1 Acetyl; live-OLS parse_sdrf validate passes. sdrf-tools check verified 10/11 terms; the 11th, cell line 'HEK293 Flp-In', is pre-existing, unchanged by this update and not validator-enforced (recorded as minor)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE project.json (accession PXD047102 asserted): 'Using LysC and trypsin, the multi-enzyme digestion filter-aided sample preparation (MED-FASP)'. summary_220322.txt: Experiment US_Sample17..21 each holds one _LysC and one _Try raw; LysC runs acquired first (run numbers 55-64 vs 82-90). summary_220929.txt: Experiment SLC22A10_1..5 each holds _LysC and _Tryp. Both summaries: fixed Carbamidomethyl (C), variable Oxidation (M);Acetyl (Protein N-term) — matches the 3 added columns exactly. Lys-C=1/trypsin=2 order is consistent with the MED-FASP sequential protocol and the 220322 acquisition order, and each row also carries its own cleavage agent, so the encoding is truthful. Precedent BigBio main PXD012824 (commit 2763d9e) opened: same source, Lys-C fraction 1, Trypsin fraction 2."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "files.json (projectAccessions={PXD047102}) lists 20 .raw files; all 20 appear exactly once in comment[data file]; no missing, duplicate or non-raw entries."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Every row checked against Experimental_Design.xlsx (Raw_file_name, Sample, Sample_ID, Experiment): source names, constructs and biological replicate (Experiment 1/2) match for all 20 rows including the reordered 220929 batch (S2/S3 chimpanzee, S4/S5 human); no shifted rows. Recomputed (source, bio rep, label, fraction, tech rep): 20 unique coordinates, 0 duplicates. convert-openms -t2: 10 fraction groups x 2 fractions, 5 MSstats conditions. Construct comparison encoded in characteristics + factor value."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell-by-cell diff vs published: only the 10 trypsin fraction identifiers changed; added columns are fully sourced (construct = xlsx Sample column, newline normalised; mods = MaxQuant summaries). No unsupported specificity added. Omissions noted as minor: mass tolerances (parameters.txt MS/MS 13/15 ppm) not added; Trypsin vs MaxQuant Trypsin/P pre-existing."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "sdrf-pipelines 2.0.0: parse_sdrf validate-sdrf --template ms-proteomics (cache-only and live OLS) exit 0, warnings only (v1.1.0 version/template); default-template run exit 0. parse_sdrf convert-openms -t2 SUCCESS (4 default warnings). sdrf-tools structure OK; check 1 pre-existing cell-line flag; score 88/100. python -m tools provenance check --diff-from published: OK, entry 4 values match diff. sdrf-tools schema-check evidence.json: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[cell line] rows 1-20",
+      "message": "'HEK293 Flp-In' is not an exact Cellosaurus name; nearest is Flp-In-293 (CVCL_U421). Pre-existing, unchanged by this update.",
+      "evidence": "sdrf-tools check flags it on all 20 rows; same value in published BigBio file."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "comment[fragment mass tolerance] / comment[precursor mass tolerance] (absent)",
+      "message": "Fragment tolerance is available from parameters_220322/220929.txt but not encoded; optional recommended columns.",
+      "evidence": "sdrf-tools score completeness 60/100 lists both as missing recommended columns."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[transfected construct] rows with 'HEK293 Flp-In only'",
+      "message": "Control rows carry the submitter's sample label as the construct value; acceptable as a mirror of the deposited Sample column and the factor value, though it describes absence of a construct.",
+      "evidence": "Experimental_Design.xlsx Sample column = 'HEK293 Flp-In only'."
+    }
+  ]
+}
