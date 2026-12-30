@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD057192.sdrf.tsv",
+  "artifact_sha256": "888abadbdf4856accd2bd8e9f8c78a7489cde0dba3ea18096eac7b941b294fe1",
+  "verdict": "PASS",
+  "summary": "Independent review of the PXD057192 update. The duplicate_row_coordinate fix (trypsin rows set to fraction 2, matching the mqpar fractions 1/5 within Experiment <n>) is correct. The 4 added RAW rows are in the PRIDE file list and mqpar. The age group and disease columns follow ID_of_samples.txt, the paper and Supp Table 1, with no row shifts. Sample 50 is encoded as a blank following BigBio precedent. The 3 mqpar modifications are correct. Nothing else changed relative to the published file. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-0750-r1); no producer transcript read; producer notes treated as untrusted claims and re-derived from PXD057192-scoped PRIDE files, mqpar.xml, ID_of_samples.txt, PMC12800244 full text and supplements"
+  },
+  "evidence_manifest": "annotations/PXD057192.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared template ms-proteomics v1.1.0 (unchanged from published). 23 columns, every one of the 100 rows has 23 fields, and the structure check reports OK. The disease column the template requires is now present. 0 duplicate (source, biological replicate, fraction, technical replicate, cleavage agent) coordinates, against 46 duplicates in the published file."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 12 of 13 terms verified. UNIMOD:4/35/1, MS:1001309 Lys-C, MS:1001251 Trypsin, MS:1002523, MS:1002038, PRIDE:0000627, Alzheimer disease, normal (PATO). The only flagged term is 'brain microvessel' (organism part), which is unchanged from the published file. Age group values are free text in a column that 83 or more BigBio datasets use."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "project.json and files.json are scoped to PXD057192 (every projectAccessions = PXD057192). The paper (PMC12800244, PMID 41449219) cites PXD057192. It reports 34 healthy donors plus 3 AD, grouped as Development / Adult / Elderly. Supp Table 1 counts are 7+10 / 5+5 / 7 / 3, which match the key labels Fetus&TermNeonate&infants_1-17, Adult&child_1-10, Adult(>60 years)_1-7 and ALZ1-3. The Supp Data 2 eigengene table names exactly those 34 healthy samples, so the 4 IC samples labelled Adult(>60) are healthy in the paper's analysis. The paper compares AD with healthy elderly (Fig. 5), which supports the disease factor. mqpar sets Carbamidomethyl (C) as fixed and Oxidation (M) and Acetyl (Protein N-term) as variable."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "100 SDRF data files = 100 PRIDE .raw files = 100 mqpar filePaths, both ways. LysCsample19, LysCsample39, TrypSample5 and TrypSample32 are present in PRIDE (1.4-2.3 GB) and in mqpar. For every file, the RAW number equals the mqpar Experiment and the source-name number. The mqpar fraction is 1 for LysC and 5 for trypsin; the SDRF uses 1 and 2."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "50 sources, each with 2 fractions (LysC=1, Trypsin=2), and technical replicate 1. convert-openms -t2 succeeds with 50 fraction groups and 6 conditions: development|normal 17, adult|normal 10, elderly|normal 7, elderly|AD 3, n.a. 12, blank 1. The key's Id ordering is corroborated by Id 50 'Blank', which is the two smallest RAW files (665 and 682 MB). Removing factor value[digest type] is correct: digest now varies within a sample as a fraction and was never a study comparison."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Per data file, the only changes from the published file are fraction (48 trypsin rows), the 4 added rows, the sample 50 blank re-encoding, and the new columns. PD*_SN and PD1-4_IC are left 'not available' because no source expands PD, SN or IC or reports their ages; inferring age from shared name stems would go beyond the evidence. No per-sample age, sex or developmental stage exists in any source. The possible shared donors are recorded as a manifest limitation, not encoded."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf --template ms-proteomics --use_ols_cache_only: exit 0, warnings only, the same warnings as the published file. convert-openms -t2: SUCCESS, exit 0. sdrf-tools structure: OK. sdrf-tools check: exit 1, only for the pre-existing 'brain microvessel'. score: Completeness 60, Consistency 50 (blank 'not applicable' organism; tolerances absent). schema-check evidence: valid. tools provenance check --diff-from published: OK (2 entries; changed values match the diff)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[organism part], all non-blank rows",
+      "message": "'brain microvessel' is not a UBERON or BTO term. The value is unchanged from the published file and is out of scope for this update.",
+      "evidence": "The validator warning and the sdrf-tools check flag are the same on the published file. A future fix should use a resolvable UBERON or BTO term for brain microvasculature, or the cortical region."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "samples 42/43, 44/45, 46/47, 48/49",
+      "message": "The name stems 4804, 5410, 5458 and 5769 pair PD*_SN samples with IC samples that the paper treats as healthy elderly. If they are the same donors, characteristics[individual] would link them, and the healthy status of the IC samples depends on the paper's classification.",
+      "evidence": "In ID_of_samples.txt, 4804SN is PD5_SN and 4804IC is Adult(>60 years)_1. The paper counts 34 healthy donors, and the eigengene table includes Adult(>60 years)_1-7. Add individual or disease only if a source states donor identity or diagnosis."
+    },
+    {
+      "severity": "minor",
+      "category": "semantics",
+      "location": "characteristics/factor value[age group] = adult",
+      "message": "'adult' is the paper's group name, but it includes children aged 4-12 years.",
+      "evidence": "Supp Table 1 defines the Adult group as Child (4-12 y) plus Adolescent/Adult (12-30 y). This is acceptable as a study-defined group label."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file",
+      "message": "Precursor and fragment mass tolerance columns are absent, although mqpar has the search settings.",
+      "evidence": "sdrf-tools score lists them as missing recommended columns. Optional."
+    }
+  ]
+}
