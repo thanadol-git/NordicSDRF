@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD011767.sdrf.tsv",
+  "artifact_sha256": "f269617ee90af680a4ec288dd762ce34ce11f763ca3f1e04879e776dbad36ff8",
+  "verdict": "PASS",
+  "summary": "Template-declaration-only update of the published BigBio SDRF. Adds a third comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 on all 33 rows; with that column removed the file equals the published file (sha256 e210ad9b...) cell for cell. factor value[genetic modification] is licensed in TERMS.tsv only by clinical-metadata; the declared ms-proteomics and human templates (both extend sample-metadata) do not license it and oncology-metadata is not declared, so the flag is genuine. No blocker or important findings; pre-existing issues are recorded as minor.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-1221-r1) without producer transcript; producer defect-audit.md treated as untrusted claims and re-derived"
+  },
+  "evidence_manifest": "annotations/PXD011767.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: genetic modification usage = clinical-metadata only; every other column is licensed by base/sample-metadata/ms-proteomics/human (sample type via sample-metadata, inherited by ms-proteomics). templates.yaml: clinical-metadata 1.0.0 extends sample-metadata, oncology-metadata extends clinical-metadata and is not declared, so no false positive. clinical-metadata 1.0.0 required columns: characteristics[disease] only, present (normal). New column is placed after the existing template columns, as in pilot PR #13083. Version string VV=v1.0.0 matches the template's only version."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value changed. sdrf-tools check: 16 verified, 0 hallucinated, 3 wrong-ontology, identical before and after (pre-existing). The new cell is a template declaration, not an ontology term."},
+    "source_evidence": {"status": "pass", "evidence": "The only new claim is the template declaration, backed by TERMS.tsv and clinical-metadata/1.0.0 YAML (evidence.json claim, sources sdrf-terms-tsv and the template). The study (EGR1 shRNA knockdown vs scramble vs non-transfected primary human bone marrow MSCs, disease normal) has no tumour staging/grading content, so clinical-metadata rather than oncology-metadata is correct. Biological values are unchanged from the published file and were not re-audited beyond this scope."},
+    "file_mapping": {"status": "pass", "evidence": "comment[data file] unchanged from published: 11 raw files NTL_ScrI_shH_Rep1_{1..11,7b}.raw, each on 3 rows (one per dimethyl channel), 33 rows total."},
+    "design_consistency": {"status": "pass", "evidence": "Rows, source names (3), labels (DIMETHYL0/4/8), fractions (11) and factor values are byte-identical to the published file; the change cannot alter the design."},
+    "omission_safety": {"status": "pass", "evidence": "Cell-by-cell diff against published (and fresh bigbio main, same sha256 e210ad9b...): dropping column index 19 yields an identical table; no values added or removed, no required column added. Line endings (LF, trailing newline) unchanged."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): published and repaired both exit 0 on declared templates and with -t ms-proteomics -t human -t clinical-metadata; the 'declares ms-proteomics, human ... validated against ... clinical-metadata' warning present before is gone after; remaining warnings identical (v1.1.0 version, study sample not in PRIDE list, PRIDE:0000627 parent unverifiable offline). sdrf-tools structure OK before/after; check unchanged; score 95/100 before/after. convert-openms -t2 fails identically before/after (precursor mass tolerance not available, pre-existing). tools provenance check --diff-from published: OK, changed values match diff for entry 1. evidence.json schema-check valid; its artifact_sha256 matches the artifact."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "design", "location": "comment[label] x factor value[genetic modification], all rows", "message": "Pre-existing, unchanged: DIMETHYL0/4/8 are assigned to non-transfected control / scramble control / EGR1 knockdown in file-name order (NTL_ScrI_shH); no public source found for this channel-to-condition mapping.", "evidence": "Same values in published file; the template change does not touch these cells. Correction criterion: confirm mapping from a submitter design table or author, or raise upstream."},
+    {"severity": "minor", "category": "design", "location": "factor value[genetic modification]", "message": "Pre-existing: no characteristics[genetic modification] column mirrors the factor value.", "evidence": "sdrf-tools score design issue, before and after. Correction criterion: add a matching characteristics column in a separate change."},
+    {"severity": "minor", "category": "spec", "location": "comment[precursor mass tolerance]; comment[sdrf version]", "message": "Pre-existing: precursor mass tolerance 'not available' blocks convert-openms; sdrf version v1.1.0 predates v2.0.0.", "evidence": "convert-openms ValueError before and after; validator version warnings before and after."}
+  ]
+}
