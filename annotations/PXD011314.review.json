@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD011314.sdrf.tsv",
+  "artifact_sha256": "5af1d4875bf57d3ba3ffd48e0e8f622bbd0131af69d60003638ffe8ea65bf8b3",
+  "verdict": "PASS",
+  "summary": "The update adds one column, comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0, on all 17 rows to license the existing characteristics[dose] column. Every other cell is identical to the published BigBio file. Validators are unchanged or better, and provenance continues the published record.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent dispatched by the batch orchestrator. It did not read any producer transcript. Producer notes in defect-audit.md were treated as claims and re-derived."
+  },
+  "evidence_manifest": "annotations/PXD011314.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: dose (NCIT:C25488) has usage 'clinical-metadata' only. In the sdrf-pipelines 2.0.0 bundled templates, characteristics[dose] appears only in clinical-metadata/1.0.0. ms-proteomics 2.0.0 and human 1.1.0 (both extend sample-metadata) do not define it, and oncology-metadata is not declared, so the flag is genuine. Every other column's usage is covered by base, ms-proteomics or human. Required columns of clinical-metadata, sample-metadata and base are all present: disease, organism, organism part, biological replicate, source name, assay name, technology type, technical replicate, data file. The new column sits after the two existing template columns, which matches the PR #13083 pattern. 37 columns, 17 rows."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value changed. The added value is a template declaration, not an ontology term. sdrf-tools check reports CLEAN (0 mismatches) both before and after."},
+    "source_evidence": {"status": "pass", "evidence": "The added declaration is backed by the spec (TERMS.tsv and clinical-metadata.yaml), and evidence claim sdrf-template-clinical cites both. The study treats donor erythrocytes and plasma in vitro with the alkylating methylglyoxal analog alkMG at mM doses. It is not a cancer study, so clinical-metadata is the right template and oncology-metadata is not. The dose values are unchanged from the published file."},
+    "file_mapping": {"status": "pass", "evidence": "The comment[data file] column is identical to the published file: 17 .raw files, one per row, with no duplicates."},
+    "design_consistency": {"status": "pass", "evidence": "Factor values (organism part, dose) and all sample and assay columns are unchanged cell for cell. The design is the same as the published one."},
+    "omission_safety": {"status": "pass", "evidence": "A Python cell diff that drops column index 33 gives the published table exactly. No value was added, removed or made more specific. The new column carries no biological claim."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only) exits 0 before and after, both with the declared templates and with -t ms-proteomics -t human -t clinical-metadata. Before the change the explicit-template run warned that clinical-metadata was not declared; after it, that warning is gone. The only remaining warning is the same OLS-cache parent check for PRIDE:0000627. sdrf-tools structure gives the same single technical-replicate-not-contiguous problem before and after (pre-existing). check is CLEAN before and after. score is 88/100 before and after. convert-openms was not run because the data is label-free. provenance check with --diff-from published, --base-sdrf upstream and --base-record upstream exits 0 ('changed values match the diff for entries 2'), and the 2 published entries are preserved verbatim. The evidence manifest schema-check passes, and its artifact_sha256 matches the artifact."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "pre-existing", "location": "comment[technical replicate]", "message": "Ten samples number their technical replicates starting at 2. This was already in the published file and this PR does not change it.", "evidence": "sdrf-tools structure gives the same output for the published and updated files."},
+    {"severity": "minor", "category": "completeness", "location": "file", "message": "Now that clinical-metadata is declared, an optional characteristics[compound] column (alkMG) could go alongside dose in a later update. It is out of scope for this declaration-only fix.", "evidence": "The clinical-metadata.yaml guidance recommends compound together with dose for drug and treatment studies. The template marks compound as optional."}
+  ]
+}
