@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD012858.sdrf.tsv",
+  "artifact_sha256": "4c9bf5397eb77e5175609d8529498a23b470d3a96690f7f929e4d1ab5192a596",
+  "verdict": "PASS",
+  "summary": "Template-declaration update. One column was added, comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 on all 18 rows at column 22. No other cell differs from the published BigBio file (e0f4998d...), which matches fresh upstream main byte for byte. The flag is real: characteristics[genetic modification] is licensed only by clinical-metadata. Declaring the template surfaces two latent EFO warnings for free-text siRNA values but adds no errors; judged not a regression.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-1221-r1); producer transcript not read; producer defect-audit.md treated as unverified claims"
+  },
+  "evidence_manifest": "annotations/PXD012858.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: genetic modification usage = clinical-metadata only. The other sample columns are licensed by declared templates or their parent sample-metadata: disease/treatment by sample-metadata, age/sex by human, cell line/cellosaurus accession/cellosaurus name by cell-lines, and organism/organism part/cell type/biological replicate by base/ms-proteomics/human/cell-lines. Declared ms-proteomics, human and cell-lines all extend sample-metadata, not clinical-metadata, and oncology-metadata (which extends clinical-metadata) is not declared, so the flag is not a false positive. clinical-metadata 1.0.0 requires only characteristics[disease], which is present (prostate carcinoma); no required column was added. The new column sits immediately after the three existing comment[sdrf template] columns; sdrf-tools structure is OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value changed. sdrf-tools check: 11 verified, 0 hallucinated or mismatched, CLEAN before and after. Live-OLS parse_sdrf confirms control siRNA and ATF4 siRNA are not EFO terms. That is a warning-level validator (error_level: warning in clinical-metadata.yaml), and the same warnings appear when the unchanged published file is validated with -t clinical-metadata, so the non-conformance is pre-existing and not introduced here."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE v3 project PXD012858 (identity asserted): LNCaP transfected with control or ATF4 siRNA, then thapsigargin 300nM/5h (MS-I) or 30nM/12h (MS-II). This is a cell-line knockdown study, not a clinical or oncology cohort: there are no staging, tumour or clinical-outcome columns, so clinical-metadata (not oncology-metadata) is correct. The template choice is backed by spec sources sdrf-terms and the clinical-metadata 1.0.0 YAML in the evidence manifest."},
+    "file_mapping": {"status": "pass", "evidence": "PRIDE files/all (every record's projectAccessions = PXD012858) lists 18 .raw files, identical to the 18 comment[data file] values; no duplicates."},
+    "design_consistency": {"status": "pass", "evidence": "18 rows: 3 control + 3 ATF4 (MS-I), 6 control + 6 ATF4 (MS-II R1/R2). factor value[genetic modification] matches characteristics. The design is unchanged from the published file."},
+    "omission_safety": {"status": "pass", "evidence": "Cell-by-cell diff vs published: only column 22 added; LF line endings and final newline kept. No values were asserted beyond the published file. The only new assertion is the template declaration, which follows from TERMS.tsv."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0) exit 0 with 0 errors on: published (declared), published (-t ms-proteomics -t human -t cell-lines -t clinical-metadata), updated (declared, OLS cache), updated (with -t), and updated (live OLS). The template-not-declared warning disappears. Remaining warnings: spec v1.1.0 / ms-proteomics v1.1.0 predate v2.0.0, the 2 siRNA EFO warnings, and pride:0000627 parent unverifiable from cache (resolved live). sdrf-tools structure OK, check CLEAN, and score 98/100 before and after (identical). Label-free, so convert-openms is not applicable. provenance check --record --diff-from published (also with --base-sdrf) is OK: 2 entries, changes match the diff. Evidence manifest schema-check is valid, and its artifact_sha256 equals the frozen hash."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[genetic modification] and factor value[genetic modification], rows 1-18",
+      "message": "Free-text values 'control siRNA' and 'ATF4 siRNA' are not EFO terms. Declaring clinical-metadata now surfaces 2 warning-level ontology messages. These are pre-existing, values unchanged, 0 errors.",
+      "evidence": "Live parse_sdrf: 'not found in the given ontology list efo'. The same warnings appear on the published file validated with -t clinical-metadata.",
+      "correction": "In a separate value-normalisation PR (out of scope here), encode the method as an EFO term such as knockdown / siRNA knockdown, with the target (ATF4 vs non-targeting control) kept in a factor column. Re-run the validator to 0 EFO warnings."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[treatment] rows 1-18",
+      "message": "The thapsigargin dose and duration differ between MS-I (300nM/5h) and MS-II (30nM/12h) but are encoded only in source name; this is pre-existing.",
+      "evidence": "PRIDE sampleProcessingProtocol; the evidence manifest limitations acknowledge it.",
+      "correction": "Optionally add characteristics[dose] and characteristics[exposure duration] (now licensed by clinical-metadata) in a later revision."
+    }
+  ]
+}
