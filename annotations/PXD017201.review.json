@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD017201.sdrf.tsv",
+  "artifact_sha256": "343a3029e491ddb1b9a6fe4b801d9ca77b00488644f5f5b0fff6a0e1d548a3a8",
+  "verdict": "PASS",
+  "summary": "Template-declaration update of the published BigBio SDRF: one added comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 column (index 38 of 40) on all 3600 rows; removing it reproduces the published/upstream-main file exactly. compound and phenotype are licensed only by clinical-metadata, which was not declared; the fix is correct, minimal and does not make deterministic results worse.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent dispatched with CLINICAL_REVIEW.md brief; no producer transcript read; producer defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD017201.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv usage: characteristics[compound] and characteristics[phenotype] = clinical-metadata only; neither is in ms-proteomics/base/sample-metadata YAMLs. Published file declared only NT=ms-proteomics;VV=v1.1.0 (no oncology-metadata, so the flag is not a false positive). clinical-metadata 1.0.0 extends sample-metadata; required columns characteristics[disease] (clinical), organism, organism part, biological replicate (sample-metadata) and all base/ms-proteomics required columns are present. clinical-metadata, not oncology-metadata, is the narrowest template licensing the used columns; no oncology-only column (staging, grade, histologic subtype) is present, and oncology-metadata adds no required columns, so clinical-metadata is correct. New column placed after the existing template column, same form as merged pilot #13083."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "The change adds no ontology values. sdrf-tools check on before and after: 11 terms checked, 11 verified, CLEAN in both. Existing free-text compound/phenotype values are now surfaced as warnings by the clinical-metadata ontology validators (see minor finding); values unchanged."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The only claim (template declaration) is backed by the spec: TERMS.tsv usage column and clinical-metadata/1.0.0 YAML, both re-read. Study is plasma from metastatic cutaneous melanoma patients before/during ICI or MAPK-inhibitor treatment, a clinical treatment cohort, consistent with clinical-metadata. No biological values were changed."
+    },
+    "file_mapping": {
+      "status": "not_applicable",
+      "evidence": "comment[data file]/comment[file uri] columns are byte-identical to the published file (cell-by-cell diff); 360 unique data files unchanged."
+    },
+    "design_consistency": {
+      "status": "not_applicable",
+      "evidence": "No design cell changed: 3600 rows, TMT10 (360 rows per channel), factor values compound/phenotype identical to published."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell-by-cell diff vs published (identical to fresh bigbio main datasets/PXD017201) shows only the added template column; no added required column, no value changed, nothing removed. No unsupported specificity introduced."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): declared templates before exit 0 / 0 errors / 7 warnings, after exit 0 / 0 errors / 10 warnings (+3 clinical-metadata ontology warnings on unchanged free-text values); -t ms-proteomics -t clinical-metadata before exit 0 / 11 warnings incl. 'file declares ... ms-proteomics but validated against ms-proteomics, clinical-metadata', after exit 0 / 10 warnings (that mismatch warning gone). sdrf-tools structure: 1 identical pre-existing problem before/after (cell line = not applicable); check CLEAN/CLEAN; score 100/100 both. convert-openms -t2 (TMT10): identical pre-existing failure before/after (precursor mass tolerance 'not available'). provenance check --diff-from published: OK, changed values match entry 1; import sha256 matches published file. Evidence manifest schema-check valid; evidence_sha256 in provenance matches."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "validation",
+      "location": "characteristics[compound] / characteristics[phenotype] (all rows)",
+      "message": "Declaring clinical-metadata activates its warning-level ontology validators, raising three warnings: 'drug immune checkpoint inhibitors' and 'drug MAPK-inhibitors' not in chebi/ncit/efo, 'before_treatment' not in pato/efo. Judged not a regression: values are unchanged, error count stays 0, the same warnings already appear when the published file is validated against the templates its columns require, and under that combined validation the updated file has one fewer warning. These are pre-existing value-quality issues now made visible.",
+      "evidence": "Validator output diff before/after; values identical to published file.",
+      "correction": "Optional follow-up: map compound to ontology drug-class terms (e.g. NCIT immune checkpoint inhibitor / MAPK inhibitor classes) and move before/on-treatment to characteristics[treatment status] (pre-treatment / on treatment), source-backed."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "characteristics[cell line], comment[precursor mass tolerance], characteristics[pool], comment[sdrf version]/ms-proteomics VV",
+      "message": "Pre-existing, unchanged issues outside the scope of this fix: cell line = not applicable (structure problem), precursor mass tolerance = not available (blocks convert-openms), pool holds 1-5 (looks like plex/set number), validator reports newer spec/ms-proteomics versions.",
+      "evidence": "Identical in published and updated file.",
+      "correction": "Address in a separate source-backed update if desired."
+    }
+  ]
+}
