@@ -1,0 +1,54 @@
+# PXD050441 validation (2026-12-30T06:25:19Z); sha256 58c90bc622a4745c7561407d59587b4036535cb850ffe7d62aa3de582a70ec91
+## sdrf-pipelines 2.0.0: parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates
+Warning: Ontology validation is not available because OLS dependencies are not installed. Install them with: pip install sdrf-pipelines[ontology]. Continuing with structural validation only.
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+Most seems to be fine. There were only warnings.
+exit=0
+## sdrf-tools structure
+1 structural problem(s):
+  technical-replicate-varies-within-file [comment[technical replicate]]: 13 data file(s) carry more than one technical replicate value ('Lumos_221109_36.raw' has ['1', '2']; 'Lumos_221109_37.raw' has ['1', '2']; 'Lumos_221109_38.raw' has ['1', '2']; ...); every row of one run shares its injection, so give a sample that two runs share one source name per run instead
+## sdrf-tools check --offline
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261230_0714/annotations/PXD050441.sdrf.tsv
+  Terms checked:     11
+  Verified:          4
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+## sdrf-tools score
+Quality Score: 96/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        75/100 ███████░░░
+
+  Design issues:
+    - Factor value 'factor value[experimental condition]' has no matching characteristics or comment column
+## parse_sdrf convert-openms -t2
+Conditions (4): dict_keys(['NIPC T1', 'IPC T2', 'NIPC T2', 'IPC T1'])
+Files per condition: dict_values([104, 117, 117, 104])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 442 times.
+SUCCESS (WARNINGS=1): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261230_0714/annotations/PXD050441.sdrf.tsv
+      4 IPC T1 1
+      4 IPC T1 2
+      4 IPC T2 1
+      4 IPC T2 2
+      1 MSstats_Condition MSstats_Mixture
+      4 NIPC T1 1
+      4 NIPC T1 2
+      4 NIPC T2 1
+      4 NIPC T2 2
+## sdrf-pipelines 2.0.0 (sdrf-skills venv, ontology, OLS cache): parse_sdrf validate-sdrf -t ms-proteomics -t vertebrates --use_ols_cache_only
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Term: Sprague-Dawley in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+## note: sdrf-tools structure 'technical-replicate-varies-within-file' is the audited flag; judged a false positive (bridging references R30/R18 re-measured in TMT set 2), see scratchpad/PXD050441/defect-audit.md
