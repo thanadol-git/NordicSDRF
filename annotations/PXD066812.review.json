@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD066812.sdrf.tsv",
+  "artifact_sha256": "3cf3d7e66b4d69239b7dbc03b5481d921548958dd5bc44a2c6e6b171eb38d39f",
+  "verdict": "PASS",
+  "summary": "Independent review of the PXD066812 update (technical replicate set to 1 on every row, per-plex pooled reference biological replicate set to pooled, TMTpro K/N-term fixed modifications added). All three changes are supported by the Sci Data descriptor PMC13687023, the PRIDE protocol and MQ_params_orig.xml. No other cell differs from the published BigBio file. The (data file, label) map matches SDRF_orig.tsv and the mqpar Kit folders. The fraction groups that were scrambled in the published file now form 16 groups of 12 files. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent, nordic5-20261230-0750-r1. It did not read the producer transcript. Producer notes (defect-audit.md, evidence.json) were treated as claims and re-derived from PXD066812-scoped sources whose accession was verified."
+  },
+  "evidence_manifest": "annotations/PXD066812.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "52 columns, 2484 rows. The only column changes from the published file are 2 added comment[modification parameters] columns, kept inside the modification-parameter block; structure is OK. Every RAW file has one technical replicate value (0 of 192 files vary). There are no duplicate (data file, label) coordinates. biological replicate 'pooled' pairs with pooled sample 'pooled' on all 192 pool rows only."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 37 terms checked, 37 verified, 0 hallucinated, 0 label mismatches. The 16 wrong-ontology findings are all PRIDE:05xx/06xx TMT label accessions in comment[label]. That is the standard BigBio/sdrf-pipelines encoding, and the findings are unchanged from the published file. The added NT=TMTpro;AC=UNIMOD:2016 matches the dominant BigBio main forms TA=K;MT=Fixed (685k cells) and PP=Any N-term;MT=Fixed (629k cells). convert-openms renders them as TMTpro (K) and TMTpro (N-term) fixed."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PMC13687023.xml (sha256 2ce791db...) has the title 'A dataset supporting ... CoPISA' and names PXD066812 8 times. It states: three technical replicates made by splitting each sample into three aliquots, each PISA-processed separately and labelled with distinct TMT tags; 16 TMT16-plex sets with 12 channels plus 1 pooled reference each, fractionated into 12 fractions (192 RAW); the pooled reference of each TMT set combines equal peptide amounts from that set; 191 of 192 samples retained. The PRIDE v3 record (accession PXD066812) gives fixed modifications 'TMTpro16plex on K/N-term, carbamidomethyl on C' (RTS search). MQ_params_orig.xml uses Reporter MS3 with TMTpro16plex-Lys/-Nter isobaric labels; fixed Carbamidomethyl (C); variable Oxidation (M) and Acetyl (Protein N-term)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "The PRIDE file list (projectAccessions = PXD066812) has 16 Kit*.zip RAW archives. The 192 SDRF data files equal the 192 RAW paths in MQ_params_orig.xml exactly, and the file-to-Kit assignment from source names matches the mqpar Kit folders (diff empty). All 2484 (data file, label) pairs map one-to-one to SDRF_orig.tsv. Cell line, fraction, biological replicate (non-pool) and compound agree on every row, apart from the pre-existing 'NOMO-1 cell' spelling. Row order is identical to the published file."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 16 plexes (4 cell lines x 2 formats x 2 drug pairs) x 13 channels = 208. Kit3_2 has 12 channels, giving 207 sources, which matches the descriptor's one excluded sample. Each source maps to exactly one SDRF_orig (kit, compound, aliquot index, label) key and vice versa, so dropping the 1/2/3 index loses no sample identity. Within a plex, the aliquot triplets stay recoverable from treatment plus plex, and the index itself is arbitrary. Each plex has its own pool built from its own cell line's samples; no labelled sample is bridged across plexes. Technical replicate 1 is correct because each channel is injected once per fraction. convert-openms -t2: 16 fraction groups x 12 files, each file in 1 group (published file: 15 groups, 228 pairs, 32 files in more than 1 group). MSstats BioReplicate and Condition assignments are identical to the published conversion."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "A cell-level diff against the published file (sha256 56e5153c..., byte-identical to bigbio-main) shows only: technical replicate 2->1 (756 cells) and 3->1 (768 cells); biological replicate 1-4 -> pooled on 192 pool rows; and the 2 added TMTpro columns. No sample identity, treatment, cell line, dose or fraction information was removed. The added modifications are supported by the PRIDE protocol and the MaxQuant isobaric-label configuration, and the secondary PEIMAN2 refined-search modifications were correctly not added."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "sdrf-pipelines 2.0.0 parse_sdrf validate-sdrf --use_ols_cache_only exits 0, both with the declared templates and with --template ms-proteomics, human, cell-lines and clinical-metadata each given alone. All runs give warnings only, and the warnings are identical to the published file's (sdrf version missing, v1.1.0 template, treatment free text, 0.1% pattern, PRIDE:0000627 parent check offline). parse_sdrf convert-openms -t2: SUCCESS. sdrf-tools structure: OK. sdrf-tools score: 96/100. provenance check --diff-from published: 2 entries OK, changed values match the diff."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD066812.evidence.json claim pool-biorep; scratchpad/PXD066812/defect-audit.md Extra fix A",
+      "message": "PXD021218 is cited as a merged BigBio precedent, but per the coordinator it is this team's own open PR. PXD018116 in bigbio main ('reference-pool aliquot in TMT set ...', biological replicate pooled, pooled sample pooled) is a valid precedent on its own.",
+      "evidence": "Coordinator instruction for this review. The SDRF value does not depend on the second citation.",
+      "correction": "Remove PXD021218 from the pool-biorep evidence text, or describe it as an open PR rather than a BigBio main precedent."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[biological replicate], 192 pool rows",
+      "message": "Each pool is drawn from one cell line (one plex = one cell line), so the published cell-line number was also accurate. 'pooled' follows the BigBio convention and does not change the MSstats BioReplicate output. This is acceptable and noted only for transparency.",
+      "evidence": "Kit-to-cell-line table recomputed from the SDRF; the descriptor says the pool is made from the samples of that set.",
+      "correction": "None required. Optionally state in the PR text that each pool is single-cell-line."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[cell line], 624 NOMO-1 rows",
+      "message": "The cell line is written 'NOMO-1 cell' while the other three lines use the Cellosaurus name, and characteristics[cellosaurus name] = NOMO-1. This is pre-existing and not touched by this update.",
+      "evidence": "Value counts: MOLM-13, MOLM-16, SKM-1 vs 'NOMO-1 cell' (CVCL_1609).",
+      "correction": "Optionally harmonise to 'NOMO-1' in a later pass; not required for this flag fix."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "file (aliquot index)",
+      "message": "The submitter's 1/2/3 aliquot index is no longer carried in the file. It has no dedicated SDRF column, is arbitrary within each treatment-plex triplet, and remains in PRIDE SDRF_orig.tsv. Keeping it in another column is not needed.",
+      "evidence": "Source-to-SDRF_orig key mapping is one-to-one (207/207).",
+      "correction": "None required."
+    }
+  ]
+}
