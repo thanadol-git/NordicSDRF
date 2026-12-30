@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD056756.sdrf.tsv",
+  "artifact_sha256": "8870b3b8bbb496c4ad3a99a70de2307933807f48da7b1b915fa14e54360d17b3",
+  "verdict": "PASS",
+  "summary": "Independent review of the PXD056756 update (source split per GAD65 state x labeling time, 3 technical-replicate gap fixes, two mirrored characteristics columns). All changes are supported by the PRIDE protocol and the deposited raw file list xlsx; duplicate coordinates are resolved; no regressions versus the published file. Only minor, pre-existing issues remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261230-0714-r1) without producer transcript; producer defect-audit treated as untrusted claims and re-derived from PXD056756-scoped sources"
+  },
+  "evidence_manifest": "annotations/PXD056756.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "59 rows x 32 columns; only additions vs published are characteristics[condition] and characteristics[deuterium labeling time], placed among characteristics before assay name; factor values remain last. Declared template ms-proteomics v1.1.0 (unchanged). Recomputed (source, biorep, techrep, fraction, label) coordinates: 0 duplicates (published file: 42 rows in 12 duplicated coordinates). Each source carries exactly one condition/labeling-time combination. Technical replicates run 1..n within every source."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value changed. sdrf-tools check: 4 terms verified, CLEAN. New columns hold free-text values copied from existing factor values (condition labels; time values '0.25 min'..'360 min', '0 min', 'not applicable'). characteristics[condition] is widely used in the BigBio corpus (417 datasets). Pre-existing NT=MS1 only (HDX) is not in PRIDE ontology (identical in published file)."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE project.json (accession PXD056756, sha256 94e03b26... matches manifest) sampleProcessingProtocol: each state incubated in deuterated PBS and 'quenched after 15 s, 1 min, 10 min, 1 h or 6 h' then frozen; 'All experiments were performed in triplicate'. So each state x time is a separately quenched labeling reaction, a distinct sample; separate sources are truthful. Triplicates are repeat labeling reactions from one protein preparation with no evidence of independent preparations, so technical replicate with biological replicate 1 is the conservative correct encoding. xlsx (sha256 519dabe8... matches manifest, listed in PXD056756 file list) checked run-by-run: state sections and replicate indices match the SDRF; 171202_24 is the only 0 s run; 171202_58 is the only deposited holo 10 min run (171201_47 is in ZIP6, absent from PRIDE)."},
+    "file_mapping": {"status": "pass", "evidence": "59 comment[data file] values unique, assay name = file stem; comment[archive file] unchanged vs published and consistent with PRIDE file list (files.json, all projectAccessions = PXD056756; 13 RAW archives incl. standalone 171202_58.raw.zip). The 4 xlsx runs in ZIP6 (171203_14, 171203_17, 171201_47, 171203_45) are not deposited, so their absence is correct."},
+    "design_consistency": {"status": "pass", "evidence": "22 sources: undeuterated (1 run), maximally labeled control (3), and 20 state x time sources with 1-4 runs each. Only changed cells vs published: 55 source names, 3 technical replicates (171202_24 2->1, 171202_58 2->1, 171203_63 6->4), plus the two new columns which equal the factor values on all 59 rows (verified). Conditions and labeling times per run are unchanged from published."},
+    "omission_safety": {"status": "pass", "evidence": "No new biological or technical claims beyond protocol/xlsx; new characteristics only mirror existing factor values; submitter replicate indices preserved in comment[description]; biological replicate kept at 1 rather than asserting independent preparations; tolerances left not available (PLGS ID runs not deposited)."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0) --use_ols_cache_only: exit 0, warnings only, identical to published. Live OLS: single ERROR on NT=MS1 only (HDX), identical on the published file (not a regression). sdrf-tools structure: OK (published had duplicate-row-coordinate and technical-replicate-not-contiguous); check: CLEAN; score: 100/100. provenance check --diff-from published: 2 entries OK, changed values match the diff."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "rows for 171203_60, 171203_63, 171203_57 (6 h labeling)",
+      "message": "Pre-existing assignment ambiguity at 6 h: holoGAD65 + Fab b96.11 6 h has 4 runs (two labelled replicate 3 in the xlsx: 171203_60 'G*B 6hr labelling 3' and 171203_63 'G+B+PLP 6hr labelling 3') while apoGAD65 + Fab b96.11 6 h has only 2. In the xlsx, 171203_60 sits in the 'GAD PLP' section and 171203_63 / 171203_57 in the 'GAD Ab' section, against their descriptions.",
+      "evidence": "Conditions are unchanged from the published file and follow the run descriptions; renumbering 171203_63 to technical replicate 4 is needed for uniqueness and the original index is kept in comment[description]. Optionally confirm with the submitter or the paper's state replicate counts."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "comment[proteomics data acquisition method]; comment[sdrf version]",
+      "message": "Pre-existing: NT=MS1 only (HDX) fails live PRIDE ontology lookup, and the file declares v1.1.0 rather than v2.0.0.",
+      "evidence": "Same errors/warnings on the published merged file; not introduced by this update."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "characteristics[deuterium labeling time]",
+      "message": "Custom column not in TERMS.tsv; acceptable as a user-defined characteristic mirroring the factor value.",
+      "evidence": "No TERMS.tsv conflict; validators raise no issue for it."
+    }
+  ]
+}
