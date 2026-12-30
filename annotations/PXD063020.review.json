@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD063020.sdrf.tsv",
+  "artifact_sha256": "5af85f4d461803e4d4df0f453ec5f99ad555d5e14ff1b7a5ea57c1973431e079",
+  "verdict": "PASS",
+  "summary": "Independent review of the PXD063020 update: duplicate_row_coordinate resolved by encoding MED-FASP Lys-C/trypsin digests as fractions 1/2 of one sample (matches MaxQuant Experiment grouping, Experimental_Design.xlsx Sample_ID and merged BigBio precedent PXD012824); added variable mods and culture characteristics are supported by deposited files; no other cell changed versus the published file.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-0750-r1) without producer transcript; producer notes treated as untrusted claims"
+  },
+  "evidence_manifest": "annotations/PXD063020.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "24 rows x 23 columns, no CR characters; declared template ms-proteomics v1.1.0 unchanged from published; sdrf-tools structure OK; structured values NT=/AC=/TA=/PP=/MT= well formed; characteristics[culture format]/[culture medium] precede assay name and mirror factor value columns; (source name, fraction identifier, technical replicate, label) unique across all 24 rows."},
+    "ontology_integrity": {"status": "pass", "evidence": "sdrf-tools check: 11/11 terms verified, CLEAN. UNIMOD:35 Oxidation (TA=M) and UNIMOD:1 Acetyl (PP=Protein N-term) match MaxQuant 'Oxidation (M);Acetyl (Protein N-term)'; UNIMOD:4 Carbamidomethyl fixed; MS:1001309 Lys-C, MS:1001251 Trypsin, MS:1002523 Q Exactive HF, MS:1002038 label free, PRIDE:0000627 DDA unchanged."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE project.json and files.json (projectAccessions = PXD063020; 24 RAW). Summary.txt: Experiment column pairs each *_L (LysC) and *_T (Trypsin/P) run into one experiment (2D_ENR_n, 2D_ODM_n for cENR files, 2D_OGM_n, M_OGM_n for 3D files); Variable modifications 'Oxidation (M);Acetyl (Protein N-term)', Fixed 'Carbamidomethyl (C)' for all 24 runs. Experimental_Design.xlsx: same Sample/Sample_ID/Replicate for each L/T pair and abbreviation legend (2D monolayer, 3D enteroids, OGM, ENR, cENR, L=LysC, T=Trypsin). PRIDE protocol and bioRxiv preprint: MED-FASP with Trypsin and Lys-C, three biological replicates per sample type. PRIDE PXD063020_community_annotated.sdrf.tsv is identical to the published BigBio file (sha256 55d64da6...)."},
+    "file_mapping": {"status": "pass", "evidence": "All 24 comment[data file] values equal the 24 PRIDE RAW file names, one row each, no duplicates; assay name = file stem; source name, biological replicate, culture format/medium and cleavage agent recomputed from each filename token (format_medium_replicate_enzyme) with zero mismatches, so no shifted rows."},
+    "design_consistency": {"status": "pass", "evidence": "12 source names (4 conditions x 3 biological replicates), each with Lys-C fraction 1 and trypsin fraction 2; convert-openms experimental_design.tsv gives 12 Fraction_Groups x 2 fractions and 12 samples, conditions = culture format|culture medium. Encoding matches merged BigBio PXD012824 (Lys-C=1, Trypsin=2, shared source name). Culture format and culture medium encoded as characteristics + factor values."},
+    "omission_safety": {"status": "pass", "evidence": "Cell-level diff against published: only the 12 trypsin-row fraction identifiers changed (1->2) plus 4 added columns (96 cells) = 108 cells, matching provenance; every added value traced to Summary.txt or the existing factor values. No unsupported specificity added. Pre-existing gaps (human-template donor fields, mass tolerances) are outside the flag and listed as minor findings."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf (sdrf-pipelines 2.0.0) validate-sdrf on declared template: exit 0, only version warnings (v1.1.0 predates v2.0.0). parse_sdrf convert-openms -t2: SUCCESS, exit 0. sdrf-tools structure exit 0, check exit 0 CLEAN, score 88/100 exit 0. sdrf-tools schema-check evidence.json valid. tools provenance check --record --diff-from published: OK, changed values match diff for entry 1, exit 0."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "completeness", "location": "comment[precursor mass tolerance], comment[fragment mass tolerance]", "message": "Recommended mass tolerance columns absent (pre-existing).", "evidence": "sdrf-tools score completeness issues; MaxQuant parameters.txt is deposited and could supply values."},
+    {"severity": "minor", "category": "template", "location": "comment[sdrf template]", "message": "Only ms-proteomics declared for Homo sapiens samples; human template would require characteristics[age]/[sex]/[disease] (pre-existing, unchanged in this update).", "evidence": "parse_sdrf validate-sdrf -t human reports missing age, sex, disease; per-donor data are not in the deposited files."},
+    {"severity": "minor", "category": "specificity", "location": "characteristics[organism part]", "message": "Preprint states enteroids were established from jejunal tissue; 'small intestine epithelium' is correct but less specific (pre-existing).", "evidence": "bioRxiv 10.1101/2024.07.11.603014 Methods, Ethics statement."}
+  ]
+}
