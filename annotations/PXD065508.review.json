@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD065508.sdrf.tsv",
+  "artifact_sha256": "85aa47674ae07a45c4e67e2dc1b2632ec28772188ab474158e9506e2202c3940",
+  "verdict": "PASS",
+  "summary": "Independent review of the UPDATE to published BigBio PXD065508. Only changes vs published: TMT126 reference split into one source per TMT set (Ref1/Ref2/Ref3) with technical replicate 1 (108 rows), and characteristics[bariatric surgery cohort] added mirroring the factor value. Evidence supports the per-set reference-aliquot reading (pool formed at lysate stage before digestion/labelling; submitter workbooks list three distinct reference samples Ref 1/Ref 2/Ref 3 alongside PCF sample numbers), matching merged BigBio precedent PXD018116; the published encoding had technical replicate varying within 72 RAW files. Channel map, validators and conversion all verified; no blocker or important findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261230-0750-r1); no producer transcript read; producer defect-audit treated as untrusted claims and re-verified against PRIDE/workbook evidence"
+  },
+  "evidence_manifest": "annotations/PXD065508.evidence.json",
+  "confidence": 0.85,
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "1332 rows x 34 columns; header differs from published only by characteristics[bariatric surgery cohort] inserted after characteristics[sampling site] (characteristics block, before assay name); sdrf-tools structure OK; 1332 (data file,label) coordinates unique; templates ms-proteomics/human/clinical-metadata v1.x declared; clinical-metadata required characteristics[disease] present (obesity)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 10/10 terms verified, 0 hallucinated/mismatched/wrong-ontology/UNIMOD swaps (CLEAN). No new ontology-controlled values introduced; new column is free-text cohort labels identical to the existing factor values. Live parse_sdrf run (no cache-only) passed ontology checks."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Sources identity-verified: PRIDE project.json accession PXD065508; files.json projectAccessions all PXD065508; Europe PMC PMID 40652086/PMC12255712 title matches PRIDE reference. PRIDE sample protocol: 'A representative pool of the samples from different locations was mixed and served as reference sample' placed before reduction/digestion/labelling, then 'an aliquot of the reference sample' combined into each of three TMT sets. All three *_statistics_sent.xlsx 'study sample' sheets list Ref 1 / Ref 2 / Ref 3 under Set 1/2/3; 'study design' sheets map 126 to ref1 (2.303), ref2 (3.316), ref3 (2.221). Decision: per-set aliquot of the pool (submitter tracks three distinct reference samples), not a single labelled bridging digest; one source per set with biological replicate pooled and technical replicate 1 is correct (same as merged PXD018116, confirmed in bigbio main: 'reference-pool aliquot in TMT set ...', pooled, techrep 1)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "108 distinct comment[data file] values exactly equal the 108 .raw files in PRIDE files.json (no missing/extra); 12-13 channel rows per RAW; 36 fractions per set; Set1 230331_FAIMS_04-39, Set2 230403_FAIMS_05-40, Set3 230403_FAIMS_50-85."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Channel-to-participant map recomputed against every workbook 'study design' + 'study sample' sheet (PCF# -> Forexai ID/location): Set1 127N..129C = 02.01-02.06 fundus, 130N/130C/131N/131C/132N/132C = 05.02/05.03/05.04/05.05/05.06/05.08 fundus; Set2 127N..129C = 02.01-02.06 corpus, 130N..132N = 05.02/05.03/05.05/05.06/05.08 corpus; Set3 130N..132C = 02.01-02.06 antrum, 133N..135N = 05.02/05.03/05.05/05.06/05.08 antrum; 126 = Ref1/2/3. No shifted rows. Technical replicate now constant (1) in all 108 RAWs (published: 72 RAWs had {1,2} or {1,3}). Characteristics constant per source. convert-openms -t2: SUCCESS, 3 mixtures, conditions pooled reference/sleeve gastrectomy/Roux-en-Y gastric bypass, one reference sample per mixture. New characteristic row counts 648/576/108 equal factor value row-for-row."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell-level diff vs published (after removing the new column): only 108 source name cells and 72 technical replicate cells changed (2->1, 3->1); new column equals factor value on every row. No other value added or altered; no reference-pool membership invented. Pre-existing gaps (fractionation method, developmental stage, demographics not available) are unchanged and not regressions."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "sdrf-pipelines 2.0.0 parse_sdrf validate-sdrf: -t ms-proteomics, -t human, -t clinical-metadata (cache-only) each exit 0 warnings only (v1.1.0 version notices, one offline PRIDE parent check); declared-template run with live OLS exit 0 'only warnings'. parse_sdrf convert-openms -t2 exit 0 SUCCESS. sdrf-tools structure OK, check CLEAN, score completeness 96/specificity/consistency/standards/design 100. tools provenance check --record --diff-from published: OK, changed values match diff (2 entries incl. import)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "evidence",
+      "location": "annotations/PXD065508.evidence.json reference-source claim",
+      "message": "Per-set normalization factors (ref1 2.303 / ref2 3.316 / ref3 2.221) are cited as supporting distinct references, but every channel in every set gets its own normalization factor, so they do not discriminate bridging from per-set aliquots.",
+      "evidence": "Workbook 'study design' sheets list an applied normalization value for all channels. The decision rests on the protocol (pool formed pre-digestion) and the submitter's Ref 1/2/3 sample naming; the protocol does not state explicitly whether the pool was labelled once. Correction: drop the normalization-factor argument or state it as non-discriminating."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "characteristics[bariatric surgery cohort]",
+      "message": "Cohort is carried in a custom characteristic; clinical-metadata's template-native characteristics[treatment status] (perioperative SG vs >8 months post-RYGB) could additionally encode surgical status.",
+      "evidence": "clinical-metadata 1.0.0 template optional columns; PRIDE description: SG biopsies perioperative, RYGB patients >8 months postoperative. Optional improvement, not required."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file-level",
+      "message": "Pre-existing omissions left as published: comment[fractionation method] (bRP-LC, 96 concatenated to 36) and characteristics[developmental stage].",
+      "evidence": "PRIDE sample protocol; sdrf-tools score completeness 96/100. Not regressions of this update."
+    }
+  ]
+}
