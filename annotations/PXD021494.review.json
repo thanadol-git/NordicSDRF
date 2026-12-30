@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD021494.sdrf.tsv",
+  "artifact_sha256": "6376a58dce73594ffa8af167f6a95445a32b7bd567a67959786e2b48fc9df353",
+  "verdict": "PASS",
+  "summary": "Independent review of the clinical-metadata template declaration update to the published BigBio SDRF. The only change is one added comment[sdrf template] column (NT=clinical-metadata;VV=v1.0.0) on all 3240 rows; removing it reproduces the published file byte for byte. The flag clinical_columns_without_template is genuine and the fix is correct. Remaining issues predate this change and are out of scope.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261230-1221-r1) without producer transcript; producer defect-audit.md treated as untrusted claims and independently re-verified"
+  },
+  "evidence_manifest": "annotations/PXD021494.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv: 'compound' (CHEBI:24431) usage = clinical-metadata only; file has factor value[compound]. Every other column is licensed by base/sample-metadata/ms-proteomics/human/cell-lines. Previously declared templates ms-proteomics, human, cell-lines do not license compound; oncology-metadata (which extends clinical-metadata) was not declared, so the flag is not a false positive. clinical-metadata 1.0.0 extends sample-metadata@>=1.0.0; its only required column characteristics[disease] is present (adrenal cortex carcinoma x480, glioblastoma x2760); sample-metadata required columns (organism, organism part, biological replicate) present. 3241 lines x 37 fields, uniform."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled values were added or changed (cell-by-cell diff). The added value NT=clinical-metadata;VV=v1.0.0 matches templates.yaml (clinical-metadata latest 1.0.0) and the sdrf template pattern. Ontology warnings from parse_sdrf (sample type 'study sample' not in cached pride list; pride:0000627 parent check needs live lookup) are identical before and after."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE PXD021494 (title 'New antiviral small molecule inhibitors disturb interactions between cellular HSP70 and virus proteins'): SW-13 cells treated with 20 uM TH6744 or vehicle 0.2% DMSO, i.e. a compound-treatment design, which is what clinical-metadata (treatment metadata) covers. No oncology-only columns (tumor staging/grading, histologic subtype, etc.) are present or warranted, so clinical-metadata rather than oncology-metadata is correct. Evidence claim clinical-metadata-template re-checked against local TERMS.tsv and clinical-metadata/1.0.0 YAML."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "comment[data file] column unchanged versus published BigBio file (byte-identical after removing column 19); 232 raw files x TMT channels, as published."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "No design values changed; factor value[compound] distribution (DMSO 240, TH6744 240, not available 2760) and cell lines (SW 13 CVCL_0542 x480, U-87 MG CVCL_0022 x2760) identical to the published file."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Diff shows only the declared column; no value asserts more than the spec requires. Pre-existing omissions (no characteristics[compound], HAZV infection not encoded, mass tolerances not available) are unchanged and recorded as minor findings, not introduced by this update."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "sdrf-pipelines 2.0.0 parse_sdrf validate-sdrf --use_ols_cache_only: revised (declared templates) exit 0 warnings only; revised with -t ms-proteomics -t human -t cell-lines -t clinical-metadata exit 0 warnings only; published same warnings plus 'declares ... but is validated against ... clinical-metadata' mismatch, now gone. sdrf-tools structure/check/score identical before/after (check CLEAN, score unchanged). convert-openms -t2 fails identically before and after (precursor mass tolerance 'not available', pre-existing). provenance check --diff-from published (and --base-sdrf --require-reasons): OK, changed values match the diff; evidence_sha256 in record matches evidence.json. sdrf-tools schema-check evidence.json: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "comment[precursor mass tolerance], comment[fragment mass tolerance] all rows",
+      "message": "Mass tolerances are 'not available', so parse_sdrf convert-openms fails (identically on the published file).",
+      "evidence": "convert-openms -t2: ValueError: Cannot read precursor mass tolerance: not available, before and after."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "factor value[compound]",
+      "message": "factor value[compound] has no matching characteristics[compound]; 2760 U-87 MG rows carry 'not available'; HAZV infection is not encoded.",
+      "evidence": "sdrf-tools score design issue; PRIDE protocol describes HAZV infection and TH6744/DMSO treatment. Unchanged from published file."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "comment[sdrf version], comment[sdrf template] (ms-proteomics)",
+      "message": "File declares spec v1.1.0 and ms-proteomics v1.1.0; validator recommends v2.0.0.",
+      "evidence": "parse_sdrf warnings, identical before and after."
+    }
+  ]
+}
