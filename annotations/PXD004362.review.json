@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD004362.sdrf.tsv",
+  "artifact_sha256": "247ac612d4ae1fa458a1897f4648d3339a04345b4b3c60d46ff5686bbe68173d",
+  "verdict": "PASS",
+  "summary": "Independent review of the clinical-metadata template declaration. The update adds exactly one column, comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0, on all 40 rows after the two existing template columns; no other cell differs from the published BigBio file (sha256 ae50d9bc..., identical to fresh upstream main). The flag is a true positive and clinical-metadata is the correct template.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; producer transcript not read; defect-audit.md claims re-derived from spec, files and tool runs"
+  },
+  "evidence_manifest": "annotations/PXD004362.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: characteristics[compound] and characteristics[dose] have usage 'clinical-metadata' only; declared templates ms-proteomics and vertebrates (both extend sample-metadata, not clinical-metadata) do not license them; oncology-metadata is not declared, so the flag is not a false positive. sampling time is licensed by sample-metadata (inherited). clinical-metadata 1.0.0 extends sample-metadata, layer sample; its only required column characteristics[disease] is present (not applicable, allowed). 41 columns, 40 rows, uniform row width; new column sits after existing template columns; sdrf-tools structure OK before and after."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled values changed. parse_sdrf with live OLS reports no errors before and after, also under -t clinical-metadata (compound ChEBI and dose number_with_unit mg/kg validators pass). sdrf-tools check reports the same 3 pre-existing notes (UNIMOD:28 Gln->pyro-Glu, UNIMOD:27 Glu->pyro-Glu, UNIMOD:26 Pyro-carbamidomethyl) before and after; these are genuine UNIMOD entries and unchanged by this update."},
+    "source_evidence": {"status": "pass", "evidence": "The only new claim is the template declaration, backed by TERMS.tsv and the clinical-metadata 1.0.0 YAML, which I read directly. The study is a PCB-153 (2,2',4,4',5,5'-hexachlorobiphenyl) dose exposure of Atlantic cod liver (0/0.5/2/8 mg/kg) with no cancer content, so clinical-metadata, not oncology-metadata, fits. Biological values are unchanged from the published reviewed file."},
+    "file_mapping": {"status": "pass", "evidence": "comment[data file] column identical to the published file (40 unique .raw files OAK_{K,05,2,8}_{1..10}); no file rows added or removed."},
+    "design_consistency": {"status": "pass", "evidence": "Cell-by-cell diff: removing column 20 from the revised file reproduces the published file exactly. factor value[dose] matches characteristics[dose]; 4 dose groups x 10 runs unchanged. Label-free (label free sample), so convert-openms -t2 is not applicable."},
+    "omission_safety": {"status": "pass", "evidence": "No values added beyond the declaration; no required column of clinical-metadata was added or needed. Nothing removed."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0) live OLS on declared templates: 'Everything seems to be fine', exit 0, before and after. With -t ms-proteomics -t vertebrates -t clinical-metadata (OLS cache): before warned the file declares only ms-proteomics,vertebrates; after that warning is gone, only an unverifiable cached PRIDE parent check remains (resolved fine in the live run), exit 0. sdrf-tools structure OK, check unchanged (3 pre-existing notes), score 100 on all axes before and after. provenance check --diff-from published: OK, 4 entries, entry 3 values match the diff. Evidence manifest: valid evidence-manifest; artifact_sha256 matches the SDRF and the provenance entry evidence_sha256 matches the manifest."}
+  },
+  "findings": []
+}
