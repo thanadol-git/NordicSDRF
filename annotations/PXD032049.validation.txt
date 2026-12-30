@@ -1,0 +1,66 @@
+# PXD032049 validation (2026-12-29T19:29:13Z), sha256 bd7f570850afc4946ebf4a73a05bb873e048bab7a6572c50ef03473d89201e64
+
+## parse_sdrf validate-sdrf -t ms-proteomics (sdrf-pipelines 2.0.0)
+      1 WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+      1 WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+      1 WARNING: Label 'hcd' / accession 'ms:1000422' in column 'comment[dissociation method]': agreement could not be verified (no live ontology lookup)
+      1 WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+      1 There were only warnings, but 2 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+
+## sdrf-tools structure
+1 structural problem(s):
+  technical-replicate-varies-within-file [comment[technical replicate]]: 23 data file(s) carry more than one technical replicate value ('QEHF3_02717_AN.raw' has ['1', '2']; 'QEHF3_02718_AN.raw' has ['1', '2']; 'QEHF3_02719_AN.raw' has ['1', '2']; ...); every row of one run shares its injection, so give a sample that two runs share one source name per run instead
+
+## sdrf-tools check --offline
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_2018/annotations/PXD032049.sdrf.tsv
+  Terms checked:     14
+  Verified:          5
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+
+## sdrf-tools score
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+## parse_sdrf convert-openms -t2
+Conditions (16): dict_keys(['human urine, 0 h', 'human urine, 1 h', 'human urine, 3 h', 'human urine, 4 h', 'MOPS, 0 h', 'MOPS, 1 h', 'MOPS, 2 h', 'MOPS, 3 h', 'intracellular in J82 bladder cells (trypsin-detached pellet)', 'intracellular in J82 bladder cells (scrape-detached pellet)', 'MOPS, stationary phase', 'MOPS with glucose, stationary phase', 'MOPS, exponential phase', 'MOPS with glucose, exponential phase', 'MOPS, 4 h', 'human urine, 2 h'])
+Files per condition: dict_values([29, 29, 29, 52, 29, 29, 52, 29, 52, 52, 23, 23, 23, 23, 23, 23])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 520 times.
+SUCCESS (WARNINGS=1): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_2018/annotations/PXD032049.sdrf.tsv
+
+## Baseline: published file (sha256 3811e6d5...)
+sdrf-tools structure:
+1 structural problem(s):
+  duplicate-row-coordinate [source name]: 19 row(s) repeat a coordinate that must be unique: 'UTI89_MOPS_T2_repA' (bio 1, tech 1, fraction 1, label tmt129c) x2; 'UTI89_MOPS_T2_repA' (bio 1, tech 1, fraction 2, label tmt129c) x2; ...
+
+## OpenMS Fraction_Group per plex (convert-openms -t2 experimental_design.tsv)
+published:
+      9   Set A groups,1
+     10   Set B groups,2
+     10   Set C groups,3
+     10   Set E groups,1,2
+      1   Set E groups,1,2,4
+      1   Set F groups,2,3
+     11   Set F groups,3
+  samples: 42
+repaired:
+      9   Set A groups,1
+     10   Set B groups,2
+     10   Set C groups,3
+     11   Set E groups,4
+     12   Set F groups,5
+  samples: 42
+
+## sdrf-tools audit-corpus on the repaired file (root = scratchpad/PXD032049/auditroot)
+major techrep_varies_within_file | PXD032049.sdrf.tsv: 23 data file(s) carry more than one technical replicate value (e.g. QEHF3_02717_AN.raw)
+minor multiplex_without_prep_batch | PXD032049.sdrf.tsv: multiplex study spans 52 data files without comment[sample preparation batch]; identify plexes/batches explicitly
