@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD008992.sdrf.tsv",
+  "artifact_sha256": "17e48defd4e32f9e64fe727cc29fc2df48f4e39690d36a162793e50727dd9021",
+  "verdict": "PASS",
+  "summary": "The update adds only comment[sdrf template]=NT=clinical-metadata;VV=v1.0.0 (column 21, all 83 rows) to the published BigBio SDRF. That declares the template that licenses characteristics[phenotype]. No value changed. The 4 new validator warnings are the clinical-metadata phenotype ontology check (warning level) on free-text values that were already there; that is acceptable.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; producer transcript not read; producer defect-audit.md treated as untrusted claims and independently re-verified"
+  },
+  "evidence_manifest": "annotations/PXD008992.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "In TERMS.tsv, 'phenotype' has usage=clinical-metadata only. grep of all template YAMLs finds characteristics[phenotype] only in clinical-metadata/1.0.0. The declared ms-proteomics 2.0.0 and human 1.1.0 do not license it, and oncology-metadata is not declared, so the flag was a true positive. clinical-metadata 1.0.0 (extends sample-metadata) requires characteristics[disease], which is present ('celiac disease'). The inherited sample-metadata required columns organism, organism part and biological replicate are present. The new column sits next to the other comment[sdrf template] columns (19-21). Every row has 36 fields. sdrf-tools structure reports OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value was added or changed. The phenotype values are free text; TERMS.tsv allows 'PATO, EFO, free text' and the template validator is error_level: warning. sdrf-tools check flags Gln->pyro-Glu/UNIMOD:28 and Glu->pyro-Glu/UNIMOD:27 as hallucinated. Both name/accession pairs are correct UNIMOD entries, the flag is a known checker false positive, and both are unchanged from the published file. The PRIDE:0000627 parent check passes in a live (non-cache) parse_sdrf run."},
+    "source_evidence": {"status": "pass", "evidence": "Choosing the template needs no new biological claim. The study is celiac disease small-intestine biopsies (disease=celiac disease, organism part=small intestine) with clinical treatment states (untreated at diagnosis, 1 year gluten-free, gluten challenge day 0/4). That is a clinical, non-oncology design, so clinical-metadata is the right template and oncology-metadata does not apply. The evidence manifest cites TERMS.tsv and the clinical-metadata 1.0.0 spec for the new claim."},
+    "file_mapping": {"status": "pass", "evidence": "comment[data file] is byte-identical to the published file: 83 unique raw files on 83 rows. The update did not touch the mapping."},
+    "design_consistency": {"status": "pass", "evidence": "Design is unchanged: 28 source names, 14 individuals, 10 biological replicate values, technical replicates 1-3, label free, fraction 1. factor value[phenotype] equals characteristics[phenotype] on every row (30/30/11/12)."},
+    "omission_safety": {"status": "pass", "evidence": "Removing column 21 reproduces the published file byte for byte (cmp identical; published sha256 3f3edb20...aa2 equals fresh bigbio-main datasets/PXD008992). No value was added, removed or made more specific. No required column was added."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only) gives exit 0 in all four runs. Published, declared templates: 1 warning (PRIDE parent, cache-only). Published with -t ms-proteomics -t human -t clinical-metadata: template-mismatch warning, 4 phenotype warnings and the PRIDE warning. Revised, declared templates: 4 phenotype warnings and the PRIDE warning. Revised with -t: the same, and the mismatch warning is gone. A live run of the revised file gives exit 0 with only the 4 phenotype warnings. sdrf-tools structure is OK before and after. check is 9 verified / 2 flagged before and after. score is 99/100 before and after. provenance check --diff-from published reports OK (4 entries; entry 3's changed values match the diff). sdrf-tools schema-check on the evidence manifest: valid. Label-free, so convert-openms does not apply."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "validation",
+      "location": "characteristics[phenotype] rows 1-83",
+      "message": "Declaring clinical-metadata turns on its phenotype ontology check, which adds 4 WARNINGS for the 4 free-text phenotype values. This does not count as getting worse: they are warnings, not errors, and the values are unchanged. The published file gives the same 4 warnings when validated against the templates its columns require, and the template mismatch warning goes away.",
+      "evidence": "The template validator has error_level: warning, and its description reads 'PATO or EFO term, or free text'. TERMS.tsv values: 'PATO, EFO, free text'. A later improvement could move the treatment-state semantics to characteristics[treatment]/[sampling time]. That is out of scope for this template-only fix."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "comment[modification parameters] columns 34-35",
+      "message": "sdrf-tools check reports a false positive on Gln->pyro-Glu (UNIMOD:28) and Glu->pyro-Glu (UNIMOD:27). The entries are correct and unchanged, so no action is needed.",
+      "evidence": "UNIMOD:28 = Gln->pyro-Glu and UNIMOD:27 = Glu->pyro-Glu. Identical in the published file."
+    }
+  ]
+}
