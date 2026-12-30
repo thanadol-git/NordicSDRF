@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD020383.sdrf.tsv",
+  "artifact_sha256": "ff0198ff29095561d0328b3a2bc8ef5dd769859ca9cf12d03778d7023f136647",
+  "verdict": "PASS",
+  "summary": "Scoped update review of the clinical_columns_without_template fix. The only change against the published BigBio SDRF (dd37845f..., identical to fresh upstream main) is one added column comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 on all 88 rows, placed after the existing template column. characteristics[phenotype] is licensed only by clinical-metadata (or its child oncology-metadata) and the file declared only ms-proteomics, so the flag was real. clinical-metadata, not oncology-metadata, is the correct template (Mycobacterium tuberculosis complex lineage study, no oncology columns). All required columns of clinical-metadata, sample-metadata, base and ms-proteomics are present. Validators do not get worse. Pre-existing design defects of the published file are recorded as minor, out-of-scope follow-ups.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; no producer transcript read; producer defect-audit.md treated as untrusted claims and checked independently against spec 03df7bc7, the published/upstream files, PRIDE and deterministic tools"
+  },
+  "evidence_manifest": "annotations/PXD020383.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv (sdrf-skills spec submodule 03df7bc7): phenotype usage = clinical-metadata only (the /tmp/sdrf-skills-main-wt copy lists clinical-metadata, oncology-metadata); all other columns licensed by base/sample-metadata/ms-proteomics. Template YAMLs: phenotype defined only in clinical-metadata 1.0.0 (human-gut defines the different column host phenotype). templates.yaml: clinical-metadata extends sample-metadata, layer sample, 'Applicable to any organism'; oncology-metadata extends clinical-metadata and is not declared, so no declared template already licensed phenotype. Required columns present: disease (clinical-metadata); organism, organism part, biological replicate (sample-metadata); source name, assay name, technology type, technical replicate, data file (base); acquisition method, instrument, cleavage agent, label, fraction identifier (ms-proteomics). New column placed after the existing comment[sdrf template] and before factor value[phenotype], matching the PR #13083 pattern. 89 lines x 29 fields, LF endings."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled value changed. sdrf-tools check before and after: 10/10 terms verified, CLEAN. The template value NT=clinical-metadata;VV=v1.0.0 matches the template name and its only version in templates.yaml. Free-text phenotype 'mtbc_lineage_pool' raises a pre-existing PATO/EFO warning; TERMS.tsv permits free text."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The added declaration is supported by the specification itself (TERMS.tsv row phenotype; clinical-metadata.yaml), as the manifest claim template-clinical-metadata states. PRIDE v3 project PXD020383 (accession and title checked): Mycobacterium tuberculosis, cell culture, disease Tuberculosis, lineage proteome study; no tumour content, so oncology-metadata does not apply. No sample-level value was added."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "comment[data file] unchanged: 88 unique .raw names, all in the PRIDE file list (projectAccessions = PXD020383). Two deposited raw files are not annotated in the published file either (minor finding)."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Cell-by-cell diff against the published SDRF: columns 1-27 and 29 byte-identical on all 89 lines; column 28 is the new declaration with one value on all 88 rows. The design is therefore unchanged by this update. Pre-existing design defects (gel fractions encoded as separate sources, constant factor) are recorded as minor out-of-scope findings."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value was added or altered apart from the template declaration; no required clinical-metadata column had to be invented (disease was already present as 'not available'). Producer's out-of-scope notes (constant phenotype factor, disease 'not available' vs PRIDE Tuberculosis) confirmed; producer did not mention the fraction-as-sample encoding or the two unannotated raw files, which are added here as findings."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf_pipelines 2.0.0, --use_ols_cache_only): published default exit 0 warnings only; published -t ms-proteomics -t clinical-metadata exit 0 with the 'declares ms-proteomics but validated against ms-proteomics, clinical-metadata' warning; updated default exit 0 warnings only (now includes the pre-existing free-text phenotype warning because clinical-metadata is active); updated -t ms-proteomics -t clinical-metadata exit 0, mismatch warning gone. sdrf-tools structure: same single constant-factor-value problem before and after (exit 1 both); check CLEAN both; score 100/100 both. Label-free, so no convert-openms. provenance check --record annotations/PXD020383.provenance.json --diff-from/--base-sdrf upstream PXD020383.sdrf.tsv --base-record upstream PXD020383.provenance.json --require-reasons: OK, 4 entries, entry 3 matches the diff; upstream entries 0-2 are an exact prefix. sdrf-tools schema-check evidence manifest: valid; manifest artifact_sha256 = ff0198ff..., retains all published sources and claims."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "source name, characteristics[biological replicate], comment[fraction identifier], all 88 rows (pre-existing, unchanged)",
+      "message": "Each of the 6 SDS-PAGE gel fractions of a lysate is encoded as its own source (mtbc_lineage_pool_1..88) with biological replicate 1..88 and fraction identifier 1 on every row.",
+      "evidence": "PRIDE sample protocol: gel lane divided into 6 fractions; file names end _01.._06 per sample. Correction criterion (follow-up PR): one source name per lysate/strain, fraction identifier 1-6 from the file suffix, biological replicates numbered per group."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[phenotype] / factor value[phenotype], all rows (pre-existing, unchanged)",
+      "message": "The compared MTBC lineages are not encoded; phenotype is the constant 'mtbc_lineage_pool' (sdrf-tools structure constant-factor-value).",
+      "evidence": "Study title compares lineage-specific proteomes; file names carry strain/lineage codes (3R2, L3_1, Rv1 ...). Correction criterion: per-sample lineage/strain from the paper in a characteristic + matching factor value."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[disease], all rows (pre-existing, unchanged)",
+      "message": "disease is 'not available' while PRIDE lists Tuberculosis; for a bacterial culture 'not applicable' or the pathogen-disease term should be decided from the paper.",
+      "evidence": "PRIDE v3 project record diseases = [Tuberculosis], organismParts = [Cell culture]."
+    },
+    {
+      "severity": "minor",
+      "category": "file_mapping",
+      "location": "file (pre-existing, unchanged)",
+      "message": "Two deposited raw files are not annotated: NorBrain_5R2_Top10HCD_25cmEZ_75min_03.raw and NorBrain_L5_1_Top10HCD_25cmEZ_75min_031.raw.",
+      "evidence": "PRIDE files/all lists 90 .raw files; the SDRF has 88. Correction criterion: add them or document why they are excluded."
+    }
+  ]
+}
