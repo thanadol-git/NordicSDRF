@@ -1,0 +1,52 @@
+# PXD047218 validation (2026-12-30T06:28:53Z)
+SDRF sha256: 213b3781cd022aa5c878f1490f3b15f588b8dda7869d224ff5daa7a320a42d4b
+sdrf-pipelines: Version: 2.0.0
+
+## parse_sdrf validate-sdrf (live OLS), one run per declared template
+### --template ms-proteomics
+WARNING: The file declares the templates ms-proteomics, human, dia-acquisition in comment[sdrf template], but it is validated against ms-proteomics
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Value 'Data-independent acquisition' in column 'comment[proteomics data acquisition method]': prefer NT=<OLS label>;AC=<matching accession>
+Most seems to be fine. There were only warnings.
+### --template human
+WARNING: The file declares the templates ms-proteomics, human, dia-acquisition in comment[sdrf template], but it is validated against human
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+Most seems to be fine. There were only warnings.
+### --template dia-acquisition
+WARNING: The file declares the templates ms-proteomics, human, dia-acquisition in comment[sdrf template], but it is validated against dia-acquisition
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Value 'Data-independent acquisition' in column 'comment[proteomics data acquisition method]': prefer NT=<OLS label>;AC=<matching accession>
+Most seems to be fine. There were only warnings.
+
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+## sdrf-tools check
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261230_0714/annotations/PXD047218.sdrf.tsv
+  Terms checked:     7
+  Verified:          7
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            CLEAN
+## sdrf-tools score
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+## parse_sdrf convert-openms -t2
+On the SDRF as is: fails 'Cannot read precursor mass tolerance: not available' (same failure on the published file; tolerances are not stated in the deposit, DIA-NN auto-calibrated).
+Probe copy with placeholder 10 ppm tolerances (scratch only): SUCCESS; experimental_design.tsv has 24 distinct Spectra_Filepath (.d) rows, 12 samples, MSstats_Condition 0 mM / 10 mM. Published probe: all 24 rows Spectra_Filepath=AllRawFiles.zip.
+
+## sdrf-tools audit-corpus (repaired file as datasets/PXD047218)
+action keep severity minor
+- generic_source_names minor

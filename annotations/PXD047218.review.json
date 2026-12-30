@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD047218.sdrf.tsv",
+  "artifact_sha256": "213b3781cd022aa5c878f1490f3b15f588b8dda7869d224ff5daa7a320a42d4b",
+  "verdict": "PASS",
+  "summary": "Independent review of the techrep_varies_within_file update: the 24 per-run .d data files, the bundle-zip file uri and the mirrored paracetamol treatment characteristic are all supported by the zip central directory, Sample_overview.xlsx and the DIA-NN log; no other cell changed versus BigBio main and validation output is unchanged from the published file.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-0714-r1) without producer transcript; re-fetched all PXD047218 sources itself into a reviewer-only scratch directory"
+  },
+  "evidence_manifest": "annotations/PXD047218.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Declared templates ms-proteomics, human, dia-acquisition (v1.1.0). parse_sdrf 2.0.0 validate-sdrf per template, auto and live OLS: exit 0, warnings only (spec/template version v1.1.0, acquisition-method NT/AC preference), identical to warnings on the published file. sdrf-tools structure OK. 25 lines x 37 columns; only added columns are characteristics[paracetamol treatment] and comment[file uri]; no duplicate rows."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled-vocabulary value changed versus published; sdrf-tools check: 7/7 terms verified, 0 hallucinated/mismatched. New values are free-text concentrations (0 mM, 10 mM) and a URI."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-fetched PRIDE v3 project and files/all (projectAccessions=PXD047218, title 'Uncovering the mechanisms responsible for intravenous paracetamol-induced hypotension'); AllRawFiles.zip is the only RAW file (11945920328 bytes). Downloaded Sample_overview.xlsx (sha256 9257d7c8...), report.log.txt (7ccb5f60...) and community SDRF (56edd800..., identical to BigBio main and published copy); hashes match the evidence manifest. Sample_overview gives raw file name, Dublicate 1-12 and treatment 0/10 mM per file; DIA-NN command line lists the same 24 .d inputs; protocol confirms 0 and 10 mM APAP 24 h."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Own FTP range read of the ZIP64 end record and the 75624-byte central directory at offset 11945844606: 616 entries under exactly 24 top-level folders, set-equal to the 24 comment[data file] values (= assay name + .d). Each row's data file / source name (Sample-N = Dublicate N) / treatment matches Sample_overview.xlsx row for row; no shifted rows. 24 unique data files, fraction 1, label free: no duplicate coordinates. comment[file uri] = PRIDE AllRawFiles.zip URL on all rows, matching merged BigBio precedents PXD040205 (6 .d runs -> LFQbench_experiment_RAW_data.zip) and PXD052902-DIA (174 .d runs -> 4 bundle zips) on upstream main; spec README limits archive-as-data-file to single-acquisition archives, so per-run .d naming is the correct choice for a 24-run bundle."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "12 source names, each with 2 injections (technical replicate 1/2) sharing one source name; 6 biological replicates each pairing one 0 mM and one 10 mM sample (unchanged from published). factor value[paracetamol treatment] now mirrored by characteristics[paracetamol treatment] with identical values on all 24 rows: 12 runs 0 mM, 12 runs 10 mM."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell-by-cell comparison with the published file: only comment[data file] changed (24 cells) plus two new columns (48 cells) = 72 cells, matching provenance cells_changed. Every new value traces to Sample_overview.xlsx, the zip central directory or the PRIDE file list; nothing asserts more than the sources. Pre-existing not available values (demographics, tolerances, dissociation) left untouched, which is within scope of a targeted fix."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0) --template ms-proteomics/human/dia-acquisition with --use_ols_cache_only and live: exit 0 each. sdrf-tools structure exit 0, check CLEAN exit 0, score 100/100. tools provenance check --record annotations/PXD047218.provenance.json: 2 entries OK, exit 0 (sha256_after matches artifact, evidence_sha256 matches manifest). convert-openms fails identically on published and updated file (precursor mass tolerance not available): not a regression."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD047218.provenance.json entry 1 changes.reason",
+      "message": "reason.claim names only data-file-per-run although the entry also covers file-uri-bundle and treatment-characteristic (named only in the note).",
+      "evidence": "changes.columns lists three columns; the note lists the three claim ids; provenance check still passes."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "comment[precursor mass tolerance], comment[fragment mass tolerance], comment[dissociation method]",
+      "message": "Still not available, so convert-openms cannot run; unchanged from the published file and outside the flagged defect.",
+      "evidence": "convert-openms ValueError on both published and updated file."
+    }
+  ]
+}
