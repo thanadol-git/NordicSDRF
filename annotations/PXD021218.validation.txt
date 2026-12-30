@@ -1,0 +1,62 @@
+# PXD021218 validation  (2026-12-29T19:25:13Z)
+SDRF: annotations/PXD021218.sdrf.tsv
+sha256: 5af1fdb0d1778699add1a2237afe6b7bbb165368051dfb1eb9c6952c6203a62b
+published base sha256: e5062b2522e9ca54c3aa8c46a1e5e8060a58ce57eca0e8a520af76ad5616239d
+
+## parse_sdrf validate-sdrf (live OLS)
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+Most seems to be fine. There were only warnings.
+exit=0
+
+## parse_sdrf validate-sdrf (ms-proteomics v1.1.0, sdrf-pipelines 2.0.0)
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 1 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+## sdrf-tools check
+Hallucination Report: annotations/PXD021218.sdrf.tsv
+  Terms checked:     9
+  Verified:          8
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [all 970 rows]: 'Methylthio' in comment[modification parameters]
+## sdrf-tools score
+Quality Score: 90/100 (Good)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        30/100 ███░░░░░░░
+
+  Design issues:
+    - Factor value 'factor value[carbon nitrogen ratio]' has no matching characteristics or comment column
+    - Factor value 'factor value[dilution rate]' has no matching characteristics or comment column
+    - Factor value 'factor value[experiment subset]' has no matching characteristics or comment column
+    - Factor value 'factor value[glucose concentration]' has no matching characteristics or comment column
+    - Factor value 'factor value[limiting nutrient]' has no matching characteristics or comment column
+    ... and 2 more
+NOTE: the 'Methylthio' hallucination flag is a lookup gap in sdrf-tools verify ("UNIMOD:39 not found in OLS"); OLS4 unimod returns UNIMOD:39 (Beta-methylthiolation, synonym MMTS) and live parse_sdrf accepts it. Identical on the published file; column unchanged.
+
+## parse_sdrf convert-openms -t2
+SUCCESS (WARNINGS=1): 'no TA= specified' x940 (TMT6plex N-term), 15 conditions, openms.tsv 130 files, experimental_design.tsv 48 samples
+
+## per-RAW invariants (custom check)
+rows 970 files 130 files with >1 technical replicate 0 duplicate coordinates 0
+
+## sdrf-tools audit-corpus on the repaired file
+fractionation_unspecified minor - PXD021218.sdrf.tsv: 20 distinct fraction identifiers but comment[fractionation method] is missing
+multiplex_without_prep_batch minor - PXD021218.sdrf.tsv: multiplex study spans 130 data files without comment[sample preparation batch]; identify plexes/batches explicitly
+possible_aliquot_split_sources minor - PXD021218.sdrf.tsv: 1 multiplex factor group(s) have source pairs that look like aliquots of one pool (e.g. stem 'ref' with 1/2); use one source per pool and distinguish aliquots via label/assay
+factor_without_matching_column minor - PXD021218.sdrf.tsv: factor value[carbon nitrogen ratio] has no mirroring characteristics/comment column (carbon nitrogen ratio, dilution rate, experiment subset (+4 more)); factors must mirror the sample/run property they compare
