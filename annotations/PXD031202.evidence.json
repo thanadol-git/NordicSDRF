@@ -1,67 +1,38 @@
 {
   "schema_version": 1,
-  "artifact": "annotations/PXD031202.sdrf.tsv",
+  "artifact": "PXD031202.sdrf.tsv",
   "dataset": "PXD031202",
   "sources": [
     {
-      "id": "pride",
-      "kind": "repository",
-      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD031202"
+      "id": "raw-files-prideqc",
+      "kind": "raw-file",
+      "location": "the deposited raw files of PXD031202 named in comment[data file], read with prideQC (https://github.com/PRIDE-Archive/prideQC, commit 0515086)"
     },
     {
-      "id": "pride-files",
-      "kind": "repository",
-      "location": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD031202/files/all"
-    },
-    {
-      "id": "paper",
-      "kind": "publication",
-      "location": "PMC9420555"
-    },
-    {
-      "id": "pdtable",
-      "kind": "repository",
-      "location": "deposited 20191902_Linge.csv (PD protein table; Modifications column tallied)"
-    },
-    {
-      "id": "raw-header",
-      "kind": "repository",
-      "location": "RAW method header (ActivationType HCD, CE 30 %)"
+      "id": "sdrf-spec-terms-template",
+      "kind": "specification",
+      "location": "sdrf-proteomics spec: TERMS.tsv row 'phenotype' (usage: clinical-metadata only) and sdrf-templates/clinical-metadata/1.0.0/clinical-metadata.yaml (characteristics[phenotype] is a clinical-metadata column; required column characteristics[disease] is present)"
     }
   ],
   "claims": [
     {
-      "location": "source name, characteristics[individual], [disease]",
-      "value": "5 healthy controls (Ctrl1–5) and 10 SLE patients (P26–P43), triplicate runs 001–003",
+      "id": "ms2-analyzer-orbitrap",
+      "location": "comment[ms2 mass analyzer], 45 rows (45 raw files)",
+      "value": "NT=orbitrap;AC=MS:1000484",
       "source_ids": [
-        "pride-files",
-        "paper"
+        "raw-files-prideqc"
       ],
-      "evidence": "RAW names; paper: 5 SLE-low FSC, 5 SLE-normal FSC, 5 HC"
+      "evidence": "The headers name a hybrid (Orbitrap Fusion); the measured MS2 spectra are high-resolution (prideQC resolution regime of the fragment mass error), so MS2 was read in the orbitrap."
     },
     {
-      "location": "comment[modification parameters]",
-      "value": "CAM fixed (paper); Acetyl protein N-term and Phospho S/T variable (present in the deposited PD table)",
+      "id": "clinical-metadata-template",
+      "location": "comment[sdrf template] (third occurrence), 45 rows",
+      "value": "NT=clinical-metadata;VV=v1.0.0",
       "source_ids": [
-        "paper",
-        "pdtable"
+        "sdrf-spec-terms-template"
       ],
-      "evidence": "Modifications column: Acetyl [N-Term] 98, Phospho [S] 24, [T] 8"
-    },
-    {
-      "location": "comment[precursor mass tolerance], [collision energy], cleavage",
-      "value": "15 ppm; HCD 30 %; trypsin",
-      "source_ids": [
-        "paper",
-        "raw-header"
-      ],
-      "evidence": "Methods; RAW header"
+      "evidence": "characteristics[phenotype] is licensed only by the clinical-metadata template (TERMS.tsv usage), so the file must declare that template; no values change."
     }
   ],
-  "limitations": [
-    "Patient IDs P26–P43 are not linked to the paper's SLE-low / SLE-normal FSC groups or to the per-patient table → FSC group, age and sex 'not available'.",
-    "Runs 001–003 annotated as technical replicates; the paper calls them 'three biological replicates from each sample'.",
-    "Fragment tolerance is printed as '0.05 ppm' (likely 0.05 Da) → omitted. Oxidation not listed in the PD table → not annotated.",
-    "reconcile flags trypsin as not named in the PRIDE record; Methods state trypsin digestion."
-  ]
+  "artifact_sha256": "aa61b6cc3408beb232686bc49e03c9e64df03b662ca5f98a2ce942c02e874d16"
 }

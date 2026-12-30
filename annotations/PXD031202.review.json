@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD031202.sdrf.tsv",
+  "artifact_sha256": "aa61b6cc3408beb232686bc49e03c9e64df03b662ca5f98a2ce942c02e874d16",
+  "verdict": "PASS",
+  "summary": "Update adds exactly one column, comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0, on all 45 rows after the existing ms-proteomics/human declarations; no other cell changes. characteristics[phenotype] is licensed only by clinical-metadata, which is the correct (non-oncology) template for this SLE vs healthy-control platelet study, and its required columns are present. Validation is not worse; the newly surfaced phenotype ontology warning concerns an unchanged, spec-permitted free-text value.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; no producer transcript; producer defect-audit.md read only as claims to verify"
+  },
+  "evidence_manifest": "annotations/PXD031202.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv usage per column: phenotype = clinical-metadata only; age/sex/individual = human; all other columns licensed by base/ms-proteomics/human. Declared templates before: ms-proteomics, human (neither extends clinical-metadata; oncology-metadata not declared, so flag was genuine). templates.yaml: clinical-metadata latest 1.0.0, layer sample, extends sample-metadata, no mutually_exclusive_with; human's mutually_exclusive_with lists only vertebrates/invertebrates/plants. clinical-metadata 1.0.0 required column characteristics[disease] present; sample-metadata required organism/organism part/biological replicate present. New column placed contiguously with the other comment[sdrf template] columns; sdrf-tools structure OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled values changed. sdrf-tools check: 13/13 terms verified, CLEAN, before and after. clinical-metadata phenotype validator is warning-level (pato, efo) with description 'or free text'; TERMS.tsv values for phenotype = 'PATO, EFO, free text', so 'healthy control' is permitted."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE v3 project PXD031202 (title: platelet proteome in SLE; protocol: 23 SLE patients, 10 selected, vs 5 healthy controls) confirms a non-oncology clinical cohort, so clinical-metadata rather than oncology-metadata. The template declaration is a specification-derived fact (evidence claim clinical-metadata-template cites TERMS.tsv and the template YAML). Pre-existing biological values are unchanged from the published BigBio file."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE files/all (projectAccessions = PXD031202) lists 45 .raw files; the SDRF has 45 unique comment[data file] values, set-equal to the PRIDE raw list."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "15 source names (HC1-HC5, 10 SLE patients) x 3 technical replicates = 45 rows; factor value[disease] matches characteristics[disease] (normal / systemic lupus erythematosus). Unchanged from published."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell-by-cell comparison: removing column index 18 from the revised file reproduces the published file exactly (46 lines, 32 columns); the only addition is the template declaration, which asserts nothing biological. No required clinical-metadata column was added or needed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only), exit 0 in all four runs. Published/declared: 3 warnings (spec version v1.1.0, ms-proteomics v1.1.0, pride:0000627 parent unchecked offline). Published -t ms-proteomics -t human -t clinical-metadata: same plus declared-vs-validated mismatch warning and 'healthy control' phenotype warning. Revised/declared and revised/+clinical: identical, the mismatch warning is gone, 'healthy control' warning remains (now surfaced by the declared template; same value, warning level, free text allowed by spec, so judged not a regression). sdrf-tools structure OK / check CLEAN / score 96/100 both before and after. Label-free, so convert-openms not applicable. provenance check --diff-from/--base-sdrf/--base-record (upstream files): 4 entries OK, changed values match the diff for entry 3. schema-check evidence manifest: valid; manifest artifact_sha256 equals the revised digest."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[phenotype], rows HC1-HC5",
+      "message": "Free-text 'healthy control' now triggers a warning-level PATO/EFO check because clinical-metadata is declared.",
+      "evidence": "Value unchanged from published; TERMS.tsv allows free text for phenotype. Optional future cleanup: it duplicates characteristics[disease]=normal and could become 'not applicable' or an ontology term, but that is a value change outside this fix's scope."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "comment[sdrf version], comment[sdrf template]",
+      "message": "Pre-existing version warnings (spec v1.1.0, ms-proteomics v1.1.0 vs v2.0.0 in sdrf-pipelines 2.0.0) remain.",
+      "evidence": "Present in the published file; not introduced by this update."
+    }
+  ]
+}
