@@ -1,0 +1,69 @@
+# PXD025858 validation — 2026-12-29T19:32:04Z
+SDRF sha256: 4ae88e391b09b4ca3847b24575a24558470949d8c30044061e8facf28fc6fdda
+
+## parse_sdrf validate-sdrf (declared templates: ms-proteomics, human, cell-lines) — sdrf-pipelines 2.0.0
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Term: D492M in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: D492 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: D492HER2 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+There were only warnings, but 4 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+exit=0
+(warnings identical to the published file's validate-sdrf output)
+
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+## sdrf-tools check
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_2018/annotations/PXD025858.sdrf.tsv
+  Terms checked:     30
+  Verified:          23
+  Hallucinated:      3
+  Label mismatches:  0
+  Wrong ontology:    3
+  UNIMOD swaps:      0
+  Cellosaurus only:  4
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [...]: 'D492HER2' in characteristics[cell line]
+  Row(s) [...]: 'Gln->pyro-Glu' in comment[modification parameters]__5
+  Row(s) [...]: 'D492HER2' in factor value[cell line]
+
+Cellosaurus only (no ontology term):
+  Row(s) [...]: 'D492M' in characteristics[cell line] - no ontology term (Cellosaurus name or synonym of CVCL_D1HK)
+  Row(s) [...]: 'D492' in characteristics[cell line] - no ontology term (Cellosaurus name or synonym of CVCL_D1HJ)
+  Row(s) [...]: 'D492M' in factor value[cell line] - no ontology term (Cellosaurus name or synonym of CVCL_D1HK)
+  Row(s) [...]: 'D492' in factor value[cell line] - no ontology term (Cellosaurus name or synonym of CVCL_D1HJ)
+exit=0
+## sdrf-tools score
+Quality Score: 98/100 (Excellent)
+
+  Completeness:  93/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[cell type]
+    - Missing recommended column: characteristics[cellosaurus name]
+exit=0
+(check findings identical in kind/count to the published file: 3 hallucinated, 4 Cellosaurus-only; pre-existing)
+
+## parse_sdrf convert-openms -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_2018/annotations/PXD025858.sdrf.tsv
+Factor columns: ['factor value[cell line]', 'factor value[enrichment process]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[material type]', 'characteristics[disease]', 'characteristics[cellosaurus accession]', 'characteristics[age]', 'characteristics[sex]', 'characteristics[developmental stage]', 'characteristics[ancestry category]', 'characteristics[biological replicate]', 'characteristics[pooled sample]']
+Conditions (6): dict_keys(['D492M|not applicable', 'D492|not applicable', 'D492HER2|not applicable', 'D492M|enrichment of phosphorylated protein', 'D492|enrichment of phosphorylated protein', 'D492HER2|enrichment of phosphorylated protein'])
+Files per condition: dict_values([30, 30, 30, 30, 30, 30])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 180 times.
+SUCCESS (WARNINGS=1): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_2018/annotations/PXD025858.sdrf.tsv
+exit=0
+
+## sdrf-tools audit-corpus (repaired file in a mirror datasets/ root, --deep)
+action=keep severity=info findings=[] structure_ok=True check_clean=True score 98/100
+
+## de-duplication coordinate (source, biological replicate, technical replicate, fraction, label): 180 rows, 0 repeats (published: 90 repeats)
