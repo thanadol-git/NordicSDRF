@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD026370.sdrf.tsv",
+  "artifact_sha256": "4f2c27818791226a110f28f3f58bc728731c3a9b8e9754d239b5e1bc0a2b7f30",
+  "verdict": "PASS",
+  "summary": "Independent review of the update to the published BigBio SDRF (sha256 e9ee972f..., identical to fresh upstream main and PRIDE community SDRF). Only 22 comment[technical replicate] cells changed; repeated subject runs are now numbered 1..n per subject in acquisition order, matching MaxQuant experimentalDesign.txt suffixes and the paper's '13 replicates from 11 samples'; QC pool renumbered 1..14 (no QC4 deposited). No duplicate coordinates, no shifted rows, no regressions.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261229-2018-r1); no producer transcript read; producer defect-audit.md treated as untrusted claims and re-derived from PXD026370-scoped sources"
+  },
+  "evidence_manifest": "annotations/PXD026370.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Header (37 columns) and all 102 rows identical in shape to the published file; cell-level diff shows exactly 22 changes, all in comment[technical replicate] (integer per TERMS.tsv MS:1001808). sdrf-tools structure: OK (published file: duplicate-row-coordinate x11 + technical-replicate-not-contiguous). Declared templates ms-proteomics v1.1.0 + human v1.1.0 are appropriate for human brain label-free DDA."},
+    "ontology_integrity": {"status": "pass", "evidence": "No ontology-bearing cell changed. sdrf-tools check: 15/15 unique terms verified, 0 hallucinated/mismatched; parse_sdrf live-OLS validation emitted no ontology errors."},
+    "source_evidence": {"status": "pass", "evidence": "PMC9164190 (PMID 35657417, cited by PRIDE PXD026370 project.json) Methods: QC samples are pools of all samples; '13 replicates were made from 11 samples to test assay variances'; Results: 30 CTRL + 45 MSA + 14 QC + 13 replicates = 102; 'one technical replicate per sample' kept downstream. MQ.txt.output.zip experimentalDesign.txt (102 runs) gives each run its own Experiment; exactly 11 subjects carry replicate suffixes (a/b/c, c1/c2, .1) for 13 extra runs; QC01-03, QC05-15 (no QC04). Repeated runs are replicate measurements of one subject sample, so technical replicate on the same source is correct."},
+    "file_mapping": {"status": "pass", "evidence": "PRIDE files/all (all 104 entries projectAccessions=PXD026370): 102 .raw + MQ zip + community SDRF. The 102 comment[data file] values match the 102 RAW files and the 102 experimentalDesign Names one-to-one; no duplicates; assay name equals data-file stem on every row."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed: 75 subject sources + 1 QC pool source; for every row, characteristics[individual]/source name equals the MaxQuant Experiment with replicate suffix stripped (QC runs -> pooled). Technical replicates per subject follow MQ order: a=1<b<c, c1<c2, base<.1 (e.g. NOR-080 0813/0820/0827 = 1/2/3; NOR-076 b/c1/c2 = 1/2/3; NOR-124 c1/c2 = 1/2). (source, bio rep, tech rep, fraction, label) is unique across all 102 rows. Disease characteristics and factor value agree on every row. QC renumbering preserves label order (QC5..QC15 -> 4..14) and is supported by the absence of QC4 in PRIDE and MaxQuant and the paper's n = 14 QC; it clears the sdrf-tools technical-replicate-not-contiguous rule, so it is a justified (not merely cosmetic) structural fix and should be kept."},
+    "omission_safety": {"status": "pass", "evidence": "No value added beyond technical replicate integers; nothing removed. Producer's limitation (re-injection vs re-processed aliquot not stated) is accurate; technical replicate is the paper's own term and holds in either case. Untouched pre-existing content not regressed (only 22 cells differ from published)."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, live OLS) with declared templates and with explicit -t ms-proteomics -t human: exit 0, only the 2 v1.1.0 version warnings (same as published file, exit 0). sdrf-tools structure OK, check CLEAN 15/15, score 100/100. python -m tools provenance check --record annotations/PXD026370.provenance.json --diff-from published: OK, changed values match diff; evidence.json schema-check valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[technical replicate], rows 45-48, 80-86 (MSA/control QC pool)",
+      "message": "After renumbering, QC technical replicate numbers no longer equal the QCn label in the file name (QC5 -> 4 ... QC15 -> 14).",
+      "evidence": "Traceability is preserved through comment[data file]/assay name; no action required."
+    },
+    {
+      "severity": "minor",
+      "category": "specification",
+      "location": "comment[run order], all rows (pre-existing, unchanged)",
+      "message": "comment[run order] holds per-batch strings (RO-022) that repeat across acquisition dates; not a TERMS.tsv column. Pre-existing in published file; out of scope for this repair.",
+      "evidence": "e.g. RO-021 on rows 31 and 33; values identical to published."
+    },
+    {
+      "severity": "minor",
+      "category": "specification",
+      "location": "comment[sdrf version], comment[sdrf template] (pre-existing)",
+      "message": "File declares v1.1.0; validator warns to declare v2.0.0. Pre-existing and identical to the published file; not a regression.",
+      "evidence": "parse_sdrf 2.0.0 warnings."
+    }
+  ]
+}
