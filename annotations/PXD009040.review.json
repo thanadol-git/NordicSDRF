@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD009040.sdrf.tsv",
+  "artifact_sha256": "aba833c23094c7d2ba9ef4712db078e14907891963f31137433c52c0658cfd8c",
+  "verdict": "PASS",
+  "summary": "Independent review of the clinical-metadata template declaration: one comment[sdrf template] column (NT=clinical-metadata;VV=v1.0.0, all 52 rows) added after the two existing template columns; every other cell byte-identical to the published BigBio file. The flag is real (genetic modification is licensed only by clinical-metadata), clinical-metadata (not oncology-metadata) is the right template, its required columns are present, and validation does not regress. The two new warnings on characteristics[genetic modification] are the template's own ontology check (error_level warning) applied to unchanged pre-existing free text; validating the published file against the same template set already shows them, so they are surfaced rather than introduced, and are acceptable.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent without producer transcript; producer defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD009040.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: characteristics[genetic modification] (EFO:0000510) usage = clinical-metadata only; also factor value[genetic modification]. Declared ms-proteomics/cell-lines (extend sample-metadata -> base) do not license it; oncology-metadata (extends clinical-metadata) is not declared, so the flag is not a false positive. All other characteristics columns are licensed by ms-proteomics/cell-lines/sample-metadata. clinical-metadata 1.0.0 required column characteristics[disease] present (adenocarcinoma); sample-metadata required organism, organism part, biological replicate present. clinical-metadata is layer 'sample', which also satisfies cell-lines' requires: layer sample. 37 columns on all 53 lines; sdrf-tools structure OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value changed. sdrf-tools check CLEAN 12/12 before and after. The template's EFO check on characteristics[genetic modification] flags the two pre-existing free-text values at warning level (template params error_level: warning)."},
+    "source_evidence": {"status": "pass", "evidence": "Only claim added is the template declaration, backed by TERMS.tsv and clinical-metadata 1.0.0 YAML (re-read). Study is HeLa (CVCL_0030) His10-SUMO2 vs parental under formaldehyde/siRNA/5-aza treatments: a mechanistic cell-line study with no tumour staging/grading/outcome data, so oncology-metadata would be unjustified; disease adenocarcinoma describes the cell line origin only."},
+    "file_mapping": {"status": "pass", "evidence": "comment[data file] column identical to published file (cell-by-cell diff); no file rows added or removed (52 runs)."},
+    "design_consistency": {"status": "pass", "evidence": "Design unchanged: 40 His10-SUMO2 / 12 parental rows, factor value[genetic modification] and factor value[treatment] identical to published. Dropping new column 19 from the artifact reproduces the published file exactly (Python csv comparison)."},
+    "omission_safety": {"status": "pass", "evidence": "No values added or altered; no not-available fills; only the template column was added. Published copy in scratchpad matches fresh upstream main byte-for-byte (sha256 e65985f2...)."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): declared templates before rc0 (4 warnings), after rc0 (6 warnings: +2 genetic-modification free text); with -t ms-proteomics -t cell-lines -t clinical-metadata before rc0 (7 warnings incl. declared-vs-validated mismatch), after rc0 (6 warnings, mismatch gone). sdrf-tools structure OK / check CLEAN / score 95 (C92 S100 Co100 St100 D80) identical before and after. provenance check --diff-from published: OK, entry 5 changed values match diff. evidence schema-check valid; evidence artifact_sha256 matches. Label-free, convert-openms not applicable."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "ontology", "location": "characteristics[genetic modification], factor value[genetic modification], all rows", "message": "Values 'stably expressing His10-SUMO2' / 'parental (no His10-SUMO2)' are free text; now flagged by clinical-metadata's EFO check (warning). Pre-existing, out of scope for this fix.", "evidence": "validate-sdrf warnings; TERMS.tsv describes the column as the modification method (e.g. overexpression, transfection)."},
+    {"severity": "minor", "category": "spec_compliance", "location": "factor value[treatment]; comment[experiment]; organism template", "message": "Pre-existing: factor value[treatment] lacks characteristics[treatment]; comment[experiment] not in TERMS.tsv; no human organism template declared; organism part 'cervix' vs UBERON 'uterine cervix' warning.", "evidence": "sdrf-tools score design issue; TERMS.tsv lookup; validate-sdrf warning. Unchanged from published file."}
+  ]
+}
