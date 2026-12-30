@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD003822-freshfrozen-silac.sdrf.tsv",
+  "artifact_sha256": "9b2d2582f5efff51699b71d6c27cc9194d201356c2485f68b230f08ecf2dc840",
+  "verdict": "PASS",
+  "summary": "Update of published BigBio SDRF (sha 559b6b951166) fixing techrep_varies_within_file. Only SILAC heavy rows changed (24 source name + 21 technical replicate cells); each RAW now has one light + one heavy row with equal technical replicate; 8 heavy sources, each named for and mirroring exactly one light source (same TR/fraction set). Validators, OpenMS -t2 conversion, sdrf-tools and provenance check all pass with no regression. No blocker or important findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261230-1206-r1); no producer transcript read; producer defect-audit treated as untrusted claims and independently re-derived"
+  },
+  "evidence_manifest": "annotations/PXD003822-freshfrozen-silac.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Header byte-identical to published; row count identical; declared templates ms-proteomics v2.0.0 + human v1.1.0 (unchanged, appropriate: human primary AML, no other template applicable). parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, both templates, --use_ols_cache_only) exit 0, 0 errors; warnings (PRIDE:0000627 parent check needs live OLS; mixed mode chromatography MS:1003586 not in PRIDE list) identical to published. No duplicate (source, technical replicate, fraction, label) coordinates."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled-vocabulary cell changed: cell-level diff vs published shows only source name (free text) and comment[technical replicate] (integer) on SILAC heavy rows. All ontology terms inherited from the published, merged file; sdrf-tools check CLEAN (0 unverified)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-fetched PRIDE v3 project PXD003822 (accession and title 'Human AML patient samples, Method Optimization, LC-MSMS' verified): sample-processing protocol describes 'SILAC-spiked samples' then FASP/IsD prep, SDB-RPS/SCX fractionation and IMAC/SIMAC/MOAC enrichment, supporting a heavy standard spiked per sample so each RAW = one spiked mixture. Precedents opened in fresh BigBio main: PXD000438 uses 'super-SILAC standard in <sample>', biological replicate pooled, heavy TR = light TR per RAW (light TR 1..3 mirrored); PXD009868 uses '..., aliquot spiked into <sample>', pooled. Encoding matches both."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "24 RAWs, each with exactly one SILAC light and one SILAC heavy row; all present in PRIDE file list (projectAccessions = PXD003822 only, 163 RAWs); union of the six sibling SDRFs covers all 163 PRIDE RAWs with no RAW in more than one file. comment[data file] unchanged vs published."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed per RAW: technical replicate constant (light = heavy) in all 24 RAWs; heavy source = 'super-SILAC spike-in standard in ' + light source of same RAW in every RAW; heavy fraction = light fraction. 8 heavy sources, one per light source, each with exactly the light source's (TR, fraction) set (3 SDB-RPS fractions per source); heavy TR all 1. One heavy source per patient x storage spiked lysate; no heavy name spans different patients or storage arms. Heavy biological replicate and pooled sample = pooled on all heavy rows. convert-openms -t2 SUCCESS; experimental design gives distinct samples per channel and protocol/storage conditions intact."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Diff limited to the flagged defect; no light row, characteristic, factor, modification or file cell altered; no new claims beyond PRIDE protocol and the published structure (heavy granularity mirrors light, not finer). Pre-existing items noted as minor only."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf -t ms-proteomics -t human --use_ols_cache_only: exit 0, 0 errors. parse_sdrf convert-openms -t2: exit 0, SUCCESS. sdrf-tools structure OK; check CLEAN; score 96/100 (= published). provenance check --record <provenance.json> --diff-from published: OK, entry 3 (revise) values match the diff, entries 0-2 identical to published record, evidence_sha256 of revise entry equals current evidence.json; evidence schema-check valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD003822-freshfrozen-silac.report.md",
+      "message": "Local report.md still describes the old shared heavy source with TR 1..N; not part of the contributed artifact. Refresh or drop before PR if it is shipped.",
+      "evidence": "Producer audit notes it; file not under review."
+    }
+  ]
+}
