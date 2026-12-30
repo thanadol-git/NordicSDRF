@@ -1,0 +1,89 @@
+# PXD047102 validation (2026-12-30T06:23:07Z)
+sdrf sha256: 115c2b5c7b058b536abcd530b5c406d7acbfc0a49adfee87fd3567679fa626a1
+declared templates: NT=ms-proteomics;VV=v1.1.0 
+
+## parse_sdrf validate-sdrf --template ms-proteomics (sdrf-pipelines 2.0.0, live OLS)
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+Most seems to be fine. There were only warnings.
+exit=0
+
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+
+## sdrf-tools check
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261230_0709/annotations/PXD047102.sdrf.tsv
+  Terms checked:     11
+  Verified:          10
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]: 'HEK293 Flp-In' in characteristics[cell line]
+(pre-existing: identical 'HEK293 Flp-In' finding on the published file)
+
+## sdrf-tools score
+Quality Score: 88/100 (Good)
+
+  Completeness:  60/100 ██████░░░░
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: comment[precursor mass tolerance]
+    - Missing recommended column: comment[fragment mass tolerance]
+(published file: Quality Score: 83/100 (Good))
+
+## sdrf-tools audit-corpus (repaired file as datasets/PXD047102)
+action keep severity minor
+  minor fractionation_unspecified PXD047102.sdrf.tsv: 2 distinct fraction identifiers but comment[fractionation method] is missing
+(published file: inspect/major duplicate_row_coordinate x10 + minor factor_without_matching_column)
+
+## parse_sdrf convert-openms -t2
+Files per condition: dict_values([4, 4, 4, 4, 4])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 20 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 20 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 20 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 20 times.
+SUCCESS (WARNINGS=4): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261230_0709/annotations/PXD047102.sdrf.tsv
+### experimental_design.tsv
+Fraction_Group	Fraction	Spectra_Filepath	Label	Sample
+1	1	SLC22A10_TPA_220322_LysC_S1.raw	1	1
+2	1	SLC22A10_TPA_220322_LysC_S2.raw	1	2
+3	1	SLC22A10_TPA_220322_LysC_S3.raw	1	3
+4	1	SLC22A10_TPA_220322_LysC_S4.raw	1	4
+5	1	SLC22A10_TPA_220322_LysC_S5.raw	1	5
+1	2	SLC22A10_TPA_220322_Try_S1.raw	1	1
+2	2	SLC22A10_TPA_220322_Try_S2.raw	1	2
+3	2	SLC22A10_TPA_220322_Try_S3.raw	1	3
+4	2	SLC22A10_TPA_220322_Try_S4.raw	1	4
+5	2	SLC22A10_TPA_220322_Try_S5.raw	1	5
+6	1	SLC22A10_TPA_220929_LysC_S1.raw	1	6
+7	1	SLC22A10_TPA_220929_LysC_S2.raw	1	7
+8	1	SLC22A10_TPA_220929_LysC_S3.raw	1	8
+9	1	SLC22A10_TPA_220929_LysC_S4.raw	1	9
+10	1	SLC22A10_TPA_220929_LysC_S5.raw	1	10
+6	2	SLC22A10_TPA_220929_Try_S1.raw	1	6
+7	2	SLC22A10_TPA_220929_Try_S2.raw	1	7
+8	2	SLC22A10_TPA_220929_Try_S3.raw	1	8
+9	2	SLC22A10_TPA_220929_Try_S4.raw	1	9
+10	2	SLC22A10_TPA_220929_Try_S5.raw	1	10
+
+Sample	MSstats_Condition	MSstats_BioReplicate
+1	HEK293 Flp-In only	1
+2	Human SLC22A10 (541 amino acid)	2
+3	Human SLC22A10-P220L (541 amino acid)	3
+4	Chimpanzee SLC22A10 (552 amino acid)	4
+5	Chimpanzee SLC22A10-L220P (552 amino acid)	5
+6	HEK293 Flp-In only	6
+7	Chimpanzee SLC22A10 (552 amino acid)	7
+8	Chimpanzee SLC22A10-L220P (552 amino acid)	8
+9	Human SLC22A10 (541 amino acid)	9
+10	Human SLC22A10-P220L (541 amino acid)	10
