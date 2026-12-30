@@ -1,0 +1,76 @@
+# PXD057192 validation — 2026-12-30T07:12:05Z
+SDRF sha256: 888abadbdf4856accd2bd8e9f8c78a7489cde0dba3ea18096eac7b941b294fe1
+
+## parse_sdrf validate-sdrf --template ms-proteomics (declared template) — sdrf-pipelines 2.0.0
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Term: brain microvessel in column 'characteristics[organism part]', is not found in the given ontology list uberon;bto
+Most seems to be fine. There were only warnings.
+exit=0
+(the same 3 warnings as the published file's validate-sdrf output)
+
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+## sdrf-tools check
+Hallucination Report: annotations/PXD057192.sdrf.tsv
+  Terms checked:     13
+  Verified:          12
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    0
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]: 'brain microvessel' in characteristics[organism part]
+exit=1
+(the one 'hallucinated' term, 'brain microvessel' in organism part, is unchanged from the published file)
+## sdrf-tools score
+Quality Score: 80/100 (Good)
+
+  Completeness:  60/100 ██████░░░░
+  Specificity:   100/100 ██████████
+  Consistency:   50/100 █████░░░░░
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: comment[precursor mass tolerance]
+    - Missing recommended column: comment[fragment mass tolerance]
+
+  Consistency issues:
+    - Organism 'not applicable' — should follow binomial nomenclature
+exit=0
+## sdrf-tools audit-existing --runs (100 PRIDE RAW files)
+PXD057192 is already annotated (100 rows), but the audit found 1 issue(s):
+
+  MINOR    source_name_convention: source name does not follow <ACCESSION>-Sample-<n>  [blank sample 50]
+
+suggested action: fix
+exit=0
+## coordinate check (source, biological replicate, technical replicate, fraction, label)
+rows 100 repeated coordinates 0 duplicate data files 0 row widths [23]
+## parse_sdrf convert-openms -t2
+PROCESSING: ../../../annotations/PXD057192.sdrf.tsv
+Factor columns: ['factor value[age group]', 'factor value[disease]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[cell type]', 'characteristics[biological replicate]']
+Conditions (6): dict_keys(['adult|normal', 'development|normal', 'elderly|normal', 'elderly|Alzheimer disease', 'not available|not available', 'not applicable|not applicable'])
+Files per condition: dict_values([20, 34, 14, 6, 24, 2])
+WARNING: "No precursor mass tolerance set. Assuming 10 ppm." occurred 100 times.
+WARNING: "No fragment mass tolerance set. Assuming 20 ppm." occurred 100 times.
+WARNING: "No dissociation method provided. Assuming HCD." occurred 100 times.
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 100 times.
+SUCCESS (WARNINGS=4): ../../../annotations/PXD057192.sdrf.tsv
+exit=0
+MSstats conditions (samples per condition):
+     10 adult|normal
+     17 development|normal
+      3 elderly|Alzheimer disease
+      7 elderly|normal
+      1 not applicable|not applicable
+     12 not available|not available
+Fraction groups (files per group, count of groups):
+     50 2
