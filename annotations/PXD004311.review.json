@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD004311.sdrf.tsv",
+  "artifact_sha256": "fa4676bb68594c1ab88775a5e8f72788aa14e77daa320261463eb6b1c691710c",
+  "verdict": "PASS",
+  "summary": "Independent review of the clinical-metadata template declaration update. The only change versus the published BigBio file (sha256 2cb3d251..., identical to fresh upstream main) is one added comment[sdrf template] column = NT=clinical-metadata;VV=v1.0.0 on all 28 rows. characteristics[compound], characteristics[dose] and factor value[dose] are licensed only by clinical-metadata in TERMS.tsv; neither ms-proteomics nor vertebrates licenses them, and oncology-metadata is not declared, so the flag was genuine. Clinical-metadata is the correct template (methylmercury chloride exposure study in Atlantic cod; no tumour context). All deterministic checks pass and do not regress.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent (nordic5-20261230-1221-r1) with no producer transcript; producer defect-audit.md treated as untrusted claims and re-verified."
+  },
+  "evidence_manifest": "annotations/PXD004311.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv usage: compound=clinical-metadata, dose=clinical-metadata (factor value[dose] same term); sampling time=sample-metadata (inherited by vertebrates/clinical). clinical-metadata 1.0.0 extends sample-metadata, layer sample, not mutually exclusive with vertebrates (only invertebrates/plants declare mutual exclusion). Own required column characteristics[disease] present; inherited required organism, organism part, biological replicate present. oncology-metadata (extends clinical-metadata) not declared, so no false positive. New column placed after the existing two template columns; 41 columns, all rows 41 fields. sdrf-tools structure OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled values changed. parse_sdrf validate-sdrf with live OLS on the revised file: 'Everything seems to be fine. Well done.' (exit 0). Dose values 0/0.5/2 mg/kg satisfy the clinical-metadata number_with_unit validator."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE v3 project PXD004311 (accession verified): 'Quantitative proteomics of liver from methylmercury-exposed Atlantic cod'; juvenile G. morhua injected i.p. with vehicle, 0.5 or 2 mg/kg methylmercury chloride, matching compound/dose values. Template declaration itself is backed by TERMS.tsv and the clinical-metadata 1.0.0 YAML cited in the evidence manifest."},
+    "file_mapping": {"status": "pass", "evidence": "28 comment[data file] values exactly equal the 28 .raw files in PRIDE files/all (projectAccessions = PXD004311); unchanged from published."},
+    "design_consistency": {"status": "pass", "evidence": "Unchanged design: 10 controls (0 mg/kg), 9 at 0.5 mg/kg, 9 at 2 mg/kg; one run per source name; factor value[dose] matches characteristics[dose] on every row."},
+    "omission_safety": {"status": "pass", "evidence": "Cell-by-cell diff against the published SDRF (== fresh bigbio main): removing column 20 reproduces the published table exactly (29 rows x 40 columns). No values added or altered beyond the template declaration; no required column needed adding. Provenance entries 0-2 identical to the published record; new revise entry 3 sha256_before/after and evidence_sha256 match files on disk."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf 2.0.0 validate-sdrf --use_ols_cache_only: published exit 0 (1 cache-only PRIDE parent warning), revised exit 0 (same warning). With -t ms-proteomics -t vertebrates -t clinical-metadata: published emits the 'declares ... but validated against ... clinical-metadata' mismatch warning; revised does not. Live OLS on revised: exit 0, no warnings. sdrf-tools structure OK before/after; score 100/100 all dimensions before/after; check reports the same 3 pre-existing flags before/after. provenance check --diff-from published: OK, changed values match the diff for entry 3. evidence schema-check: valid. Label-free, so convert-openms not applicable."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "tool_false_positive",
+      "location": "comment[modification parameters] occurrences 4-6, rows 1-28",
+      "message": "sdrf-tools check flags Gln->pyro-Glu, Glu->pyro-Glu and Pyro-carbamidomethyl as hallucinated; these are the official UNIMOD:28/27/26 names. Pre-existing and unchanged by this update.",
+      "evidence": "Identical check output on published and revised files; parse_sdrf live OLS validation passes."
+    },
+    {
+      "severity": "minor",
+      "category": "annotation_quality",
+      "location": "characteristics[compound] rows 1-10 (controls)",
+      "message": "Controls received vehicle (20% acetone/80% soybean oil) i.p.; 'not applicable' is acceptable but a future revision could consider characteristics[treatment] for the vehicle. Out of scope for this template-only fix.",
+      "evidence": "PRIDE sampleProcessingProtocol describes vehicle-injected controls."
+    }
+  ]
+}
