@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD015874.sdrf.tsv",
+  "artifact_sha256": "0552748b0e4be4e71272e6fe80c69f8a093cfe39aa0f8fb62a448444b9427850",
+  "verdict": "PASS",
+  "summary": "Round-2 review of the PXD015874 update. The round-1 blocker is fixed: the ESC/EB/hFF and H9/HS980 comparison is now encoded in characteristics + factor value[cell type] and [cell line]. Every new value was re-checked against the paper, the PRIDE protocol, live Cellosaurus and OLS. The official validator with ms-proteomics + human + cell-lines gives warnings only, and convert-openms gives 5 truthful conditions x 2 mixtures. Nothing from round 1 regressed. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh round-2 reviewer subagent; producer transcript not read; defect-audit.md and evidence.json treated as untrusted claims and re-checked against PXD015874-scoped files plus live Cellosaurus API and OLS4 lookups"
+  },
+  "evidence_manifest": "annotations/PXD015874.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "The file has 432 rows x 35 columns (2 sets x 9 channels x 24 fractions). The human 1.1.0 required columns are present: disease, age, sex. The cell-lines 1.1.0 required columns are present: cell line, cellosaurus accession, disease. Factor value[cell type] and [cell line] match their characteristics columns on every row. Age '<1M' matches the human-template age pattern. There are no duplicate assay names, no duplicate (data file, label) pairs and no duplicate (source, fraction, techrep, label) coordinates. sdrf-tools structure is OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "OLS4 lookups: every term below resolves, is non-obsolete and has a matching label. CL:0002322 embryonic stem cell, BTO:0001718 embryoid body, CL:1001608 foreskin fibroblast, UBERON:0000358 blastocyst, UBERON:0001471 skin of prepuce of penis, MS:1001309 Lys-C, MS:1001251 Trypsin, PATO:0000461 normal, PATO:0000383 female, PATO:0000384 male, MS:1002523 Q Exactive HF, PRIDE:0000627 DDA, and PRIDE:0000516/519/518/522/521/525/524/528/527 = TMT126/127N/127C/128N/128C/129N/129C/130N/130C. Cellosaurus (live API) also checks out. CVCL_9773 is WA09 (synonym H9). CVCL_2Z88 is HS980. CVCL_2769 is CCD-1112Sk, with DR ATCC CRL-2429 and cell type CL_1001608. sdrf-tools check reports 0 hallucinated terms and 0 label mismatches. Its 'wrong ontology 9' is the PRIDE TMT label terms, which sdrf-pipelines accepts. It also flags HS980 and CCD-1112Sk as Cellosaurus-only, and both carry Cellosaurus accessions."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Source identity was verified. project.json has accession PXD015874. files.json lists 48 RAW, with every entry's projectAccessions = PXD015874. The paper XML (PMC8590018) cites PXD015874 as 'EB induction in H9 and HS980'. The paper Methods support 'HFF (ATCC CRL-2429, male)', 'H9 (WiCell WA-09, female)' and the HS980 line. The PRIDE protocol supports the TMT10 table (126-127C ESC, 128N-129N EB, 129C-130C hFF, 131 empty) and the LysC then trypsin digestion. The supplementary description supports 'hFF was added as a reference in both experiment, n=3', and SD2 Table 2-5 has separate RAW_hFF_H9_1-3 and RAW_hFF_H980_1-3 columns. Live Cellosaurus gives sex Female/Female/Male and age Blastocyst stage/Blastocyst stage/<1M. It gives derived-from site Blastocyst (UBERON_0000358) for H9 and HS980 and Foreskin, skin (UBERON_0001471) for CCD-1112Sk. No disease is listed. The PRIDE data-processing protocol and parameters.txt support the modifications and tolerances (4.5 ppm main search; MS/MS tol. FTMS 20 ppm)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "The 48 distinct comment[data file] values exactly equal the 48 PRIDE .raw files. Each RAW has 9 rows. The fraction identifier equals the file suffix, and the assay name equals the file stem plus the channel. Every *_H9_* file maps to H9 / H9 EB / HFF H9 set sources, and every *_980_* file maps to HS980 / HS980 EB / HFF HS980 set sources."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "I recomputed the design. There are 18 sources (3 ESC + 3 EB + 3 hFF per set), each with 24 fractions, technical replicate 1, and a constant cell type / cell line / Cellosaurus / sex / age / organism part. convert-openms -t2 succeeds. It gives the conditions embryonic stem cell|H9, embryoid body|H9, embryonic stem cell|HS980, embryoid body|HS980 and foreskin fibroblast|CCD-1112Sk, in mixture 1 = H9 set and mixture 2 = HS980 set, with distinct MSstats BioReplicates 1-18. One hFF condition across both mixtures is truthful. The hFF channels are the same cell line and cell type, added as the shared reference in each experiment. The set is a mixture/batch, not a biological factor, so no additional factor should distinguish them. The EB/ESC and H9/HS980 contrasts are now in characteristics and factor columns, not only in source names."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No new value asserts more than its source. Sex and age are copied from the Cellosaurus line records, and age is 'not available' where Cellosaurus gives only 'Blastocyst stage'. Organism part is the Cellosaurus derivation site. Disease 'normal' rests on the absence of any disease in Cellosaurus, consistent with wild-type ESCs and normal fibroblasts. EB rows carry their parent ESC line, which the paper states. The diff against the round-1 copy shows that only organism part changed among the pre-existing columns (cell culture -> derivation site). The rest are additive columns. The hFF per-set split remains an evidence-limited judgment and is recorded in the manifest limitations. Recommended items that the paper does supply (passage number, culture medium) are not encoded; this is a minor finding, not unsupported content."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, live OLS) -t ms-proteomics -t human -t cell-lines: exit 0, warnings only. The warnings are v1.1.0 version/template notes and HS980 / CCD-1112Sk not found in clo;bto;efo. parse_sdrf convert-openms -t2: SUCCESS, with 2 generic warnings (HCD assumed; TA for N-term). sdrf-tools structure: OK. sdrf-tools check: 0 hallucinated terms, 0 mismatches. sdrf-tools score: 96/100. python -m tools provenance check --diff-from the round-1 copy: OK; 4 entries; entry 3 changed values match the diff; entry 3 sha256_after equals the artifact hash, and its evidence_sha256 equals the current evidence.json hash (6cf4107d...). The evidence manifest passes schema-check."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design/sample identity",
+      "location": "source name rows HFF H9 set replicate 1-3 / HFF HS980 set replicate 1-3",
+      "message": "Whether the hFF triplicates in the two TMT sets are independent cultures or the same lysates is not stated by any source. The per-set split follows the authors' per-experiment columns and is recorded as a limitation.",
+      "evidence": "Supplementary description: 'hFF was added as a reference in both experiment, n=3'. SD2 Table 2-5 has separate RAW_hFF_H9_n and RAW_hFF_H980_n columns. If the authors confirm shared lysates, merge the sources per replicate."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file (missing recommended cell-lines columns)",
+      "message": "The recommended characteristics[passage number] and [culture medium] are absent although the paper states them (H9 passage 35-40, HS980 9-25, hFF 3-6; NutriStem, IMDM+10% FBS, EB MEM+20% FBS).",
+      "evidence": "PMC8590018 Methods and the PRIDE sample protocol. Optional improvement: confirm that the paper's general passage ranges apply to this experiment before adding them."
+    },
+    {
+      "severity": "minor",
+      "category": "completeness",
+      "location": "file",
+      "message": "The high-pH RP fractionation (96 fractions concatenated to 24) is not encoded in a fractionation-method comment. comment[sdrf version] and the templates remain at v1.1.0, as published, and the validator suggests v2.0.0.",
+      "evidence": "PRIDE sample processing protocol; validate-sdrf version warnings."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology specificity",
+      "location": "characteristics[cell type] / factor value[cell type], 144 EB rows",
+      "message": "'embryoid body' (BTO:0001718) is a multicellular aggregate rather than a cell type. It is acceptable as the paper's own label for the condition and is accepted by the validator.",
+      "evidence": "OLS BTO:0001718; paper 'EBs at the 9th day of the differentiation process'."
+    }
+  ]
+}

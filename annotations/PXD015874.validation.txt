@@ -1,0 +1,61 @@
+# PXD015874 validation, round 2 (2026-12-30T06:14:17Z); sdrf-pipelines 2.0.0
+sha256 0552748b0e4be4e71272e6fe80c69f8a093cfe39aa0f8fb62a448444b9427850
+
+== parse_sdrf validate-sdrf -t ms-proteomics -t human -t cell-lines (live OLS)
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Term: CCD-1112Sk in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+WARNING: Term: HS980 in column 'characteristics[cell line]', is not found in the given ontology list clo;bto;efo
+Most seems to be fine. There were only warnings.
+
+== sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+
+== sdrf-tools check
+  Terms checked:     34
+  Verified:          32
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    9
+  UNIMOD swaps:      0
+  Cellosaurus only:  2
+  Unverified:        0
+  Status:            ISSUES FOUND
+  (Cellosaurus only: HS980 has no CLO/BTO/EFO term, CVCL_2Z88 given; Wrong ontology 9 = PRIDE TMT channel labels, accepted by sdrf-pipelines 2.0.0)
+
+== sdrf-tools score
+Quality Score: 96/100 (Excellent)
+
+  Completeness:  93/100 █████████░
+  Specificity:   100/100 ██████████
+  Consistency:   83/100 ████████░░
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+
+  Completeness issues:
+    - Missing recommended column: characteristics[ancestry category]
+    - Missing recommended column: characteristics[developmental stage]
+
+  Consistency issues:
+    - Age '<1M' not in standard format (e.g. 58Y)
+  ('<1M' is Cellosaurus AG for CCD-1112Sk; accepted by the human template age validator)
+
+== parse_sdrf convert-openms -t2 (output in scratchpad/PXD015874/openms-r2)
+Conditions (5): dict_keys(['embryonic stem cell|H9', 'embryoid body|H9', 'foreskin fibroblast|CCD-1112Sk', 'embryonic stem cell|HS980', 'embryoid body|HS980'])
+Files per condition: dict_values([72, 72, 144, 72, 72])
+SUCCESS (WARNINGS=2): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261229_2015/annotations/PXD015874.sdrf.tsv
+Condition x mixture groups (experimental_design.tsv sample section):
+   embryoid body|H9 | mixture 1 | 3 samples
+   embryoid body|HS980 | mixture 2 | 3 samples
+   embryonic stem cell|H9 | mixture 1 | 3 samples
+   embryonic stem cell|HS980 | mixture 2 | 3 samples
+   foreskin fibroblast|CCD-1112Sk | mixture 1 | 3 samples
+   foreskin fibroblast|CCD-1112Sk | mixture 2 | 3 samples
+
+== sdrf-tools audit-corpus --deep (file as datasets/PXD015874)
+severity: minor
+- minor fractionation_unspecified PXD015874.sdrf.tsv: 24 distinct fraction identifiers but comment[fractionation method] is missing
+
+== provenance check
+  note: values of 1 entry not verified (entries 1): no intermediate version (check --diff-from <the SDRF before the entry> verifies the last one)
+  note: changed values match the diff for entries 3
