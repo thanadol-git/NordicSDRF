@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD010999.sdrf.tsv",
+  "artifact_sha256": "c09767c71216f5fb1d3cd61256cd9f1a5af0e99a017dc376412002b3f2887ea1",
+  "verdict": "PASS",
+  "summary": "Template-declaration-only update of the published BigBio SDRF (dc989a0c...). One comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 column inserted at position 39 (after the three existing template columns) on all 48 rows; no other cell differs. The flag clinical_columns_without_template is real: characteristics[genetic modification] (and its factor value) is licensed in TERMS.tsv only by clinical-metadata, and none of ms-proteomics, vertebrates or cell-lines (nor oncology-metadata) was declared. The new validator warnings are pre-existing free-text values now checked by the declared template, not a regression.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261230-1221-r1); no producer transcript read; defect-audit.md treated as untrusted claims and re-derived"
+  },
+  "evidence_manifest": "annotations/PXD010999.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: genetic modification usage = clinical-metadata only. templates.yaml: clinical-metadata 1.0.0 extends sample-metadata, layer sample, usable_alone false; oncology-metadata extends clinical-metadata but is not declared, so the flag is not a false positive. Required columns: clinical-metadata requires characteristics[disease] (present: breast carcinoma); sample-metadata requires organism, organism part, biological replicate (all present). 42 columns x 48 data rows, structure OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value changed. sdrf-tools check CLEAN before and after (13 terms, 0 hallucinated; 66cl-4 Cellosaurus-only, CVCL_9721). The 4 genetic modification values are free text that the clinical-metadata EFO validator flags at warning level; they were the same in the published file (see minor finding)."},
+    "source_evidence": {"status": "pass", "evidence": "The only new claim (clinical-metadata-template) is a spec claim, re-checked against TERMS.tsv and clinical-metadata.yaml 1.0.0. Study fit: mouse 66cl-4 mammary carcinoma cell line with Npnt overexpression constructs and no staging, grading or outcome data, so clinical-metadata fits and oncology-metadata is not needed. Biological values come unchanged from the published, previously reviewed file."},
+    "file_mapping": {"status": "not_applicable", "evidence": "comment[data file] column is byte-identical to the published file (48 unique raw files); this revision does not touch it."},
+    "design_consistency": {"status": "not_applicable", "evidence": "No characteristics or factor value changed. Design (4 genetic modification groups x 3 cellular components, biological replicates 1-4, 2 batches) is identical to the published file."},
+    "omission_safety": {"status": "pass", "evidence": "A cell-by-cell diff against the published SDRF (identical to upstream bigbio main, sha dc989a0c) shows only the inserted column. No required column was added and no value was introduced or dropped. The evidence manifest keeps the published claim and adds 2 spec sources and 1 claim; artifact_sha256 matches."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf 2.0.0 (OLS cache): with the declared templates, before 0 errors/3 warnings and after 0 errors/7 warnings, exit 0; a live OLS run after also gives exit 0 with only warnings. With -t ms-proteomics -t vertebrates -t cell-lines -t clinical-metadata: before 0 errors/8 warnings (including the undeclared-template mismatch), after 0 errors/7 warnings, exit 0. The 4 extra warnings with the declared templates are the clinical-metadata EFO check on unchanged genetic modification values. They were already present in the explicit run on the published file, so the change only exposes them and the file is not worse. sdrf-tools structure, check and score all exit 0 with identical output before and after; score is 100/100. Label free, so convert-openms is not applicable. provenance check --diff-from published: OK, entry 3 values match the diff, exit 0. schema-check on the evidence manifest: valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[genetic modification] / factor value[genetic modification], rows 1-48",
+      "message": "Values are free-text construct labels rather than EFO genetic-modification terms. Declaring clinical-metadata now makes its warning-level EFO check surface them (4 warnings).",
+      "evidence": "validate-sdrf: 'Npnt overexpression', 'Npnt RGE mutant overexpression', 'Npnt RGE-AIA double mutant overexpression' and 'empty vector control' are not found in efo. The same values and warnings appear in the published file when it is validated explicitly with clinical-metadata. Optional follow-up outside this declaration-only fix: map the method to an EFO term (e.g. overexpression/transfection) and move construct identity to a separate column such as genotype, if source-backed."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "characteristics[age], rows 1-48",
+      "message": "TERMS.tsv lists age usage only under the human template, which this file does not declare. The column is pre-existing, unchanged, all 'not available', and raises no validator error.",
+      "evidence": "TERMS.tsv age row usage = human. Out of scope for this fix."
+    }
+  ]
+}
