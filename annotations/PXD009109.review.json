@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD009109.sdrf.tsv",
+  "artifact_sha256": "1f06c31557e452c043c1f3916a5c31a52084522f883a567fe1b6c46d18f819eb",
+  "verdict": "PASS",
+  "summary": "Template-declaration-only update of the published BigBio PXD009109 SDRF: one comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 column added on all 18 rows; no other cell changed. The clinical_columns_without_template flag is genuine and the fix is correct.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261230-1221-r1) without producer transcript; producer defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD009109.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv: phenotype usage = clinical-metadata only. Published file declared ms-proteomics + vertebrates; neither (nor their parent sample-metadata/base) lists characteristics/factor phenotype, and oncology-metadata is not declared, so the flag is a true positive. clinical-metadata 1.0.0 extends sample-metadata; its only required column characteristics[disease] is present (not available, allowed); sample-metadata required columns (organism, organism part, biological replicate) present. New column placed after the existing template columns, before comment[sdrf annotation tool]; 34 columns on every row, LF endings, trailing newline."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled value changed; the only new value is the template declaration NT=clinical-metadata;VV=v1.0.0, which matches templates.yaml (clinical-metadata latest 1.0.0). Pre-existing ontology warnings are identical before/after."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The only new claim (clinical-metadata-template) is a specification claim; re-checked directly against spec TERMS.tsv and sdrf-templates/clinical-metadata/1.0.0/clinical-metadata.yaml. Biological content is unchanged from the BigBio-published file (sha256 2f84c4bc... identical to fresh upstream main). Phenotype values (high/low intrinsic aerobic capacity, HCR vs LCR rats) are non-oncological, so clinical-metadata rather than oncology-metadata is correct."
+    },
+    "file_mapping": {
+      "status": "not_applicable",
+      "evidence": "comment[data file] column is byte-identical to the published BigBio file (18 .raw files); this update does not touch file mapping."
+    },
+    "design_consistency": {
+      "status": "not_applicable",
+      "evidence": "Cell-by-cell diff: removing column 18 from the artifact reproduces the published file exactly (19x33 cells); sample, replicate and factor structure unchanged."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No values added beyond the template declaration; no characteristics[phenotype] column was invented. Nothing removed (diff shows only the added column)."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): published declared exit 0 / 0 errors / 4 warnings; published with -t ms-proteomics -t vertebrates -t clinical-metadata exit 0 / 0 errors / 5 warnings (incl. declared-vs-validated template mismatch); artifact declared exit 0 / 0 errors / 4 warnings; artifact with explicit clinical-metadata exit 0 / 0 errors / 4 warnings (mismatch warning gone). sdrf-tools structure OK before/after; score 96/100 before/after; check identical before/after. provenance check --diff-from published: 4 entries OK, changed values match the diff. evidence schema-check valid; provenance evidence_sha256 matches evidence.json (b234df34...). convert-openms -t2 fails identically on published and artifact (Label ICAT not recognized) - pre-existing, not introduced."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[phenotype]",
+      "message": "Factor value has no matching characteristics[phenotype] column (pre-existing in published file).",
+      "evidence": "sdrf-tools score design issue, unchanged before/after; out of scope for a template-declaration fix."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "comment[label] (NT=ICAT;AC=PRIDE:0000319)",
+      "message": "parse_sdrf convert-openms -t2 fails with 'Label ICAT is not recognized' (pre-existing, identical on published file).",
+      "evidence": "convert-openms exit 1 on both published and artifact; the ICAT modification rows are flagged 'hallucinated' by sdrf-tools check, but UNIMOD:105 ICAT-C and UNIMOD:106 ICAT-C:13C(9) are genuine Unimod entries, so that is a tool false positive."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "comment[sdrf template] NT=ms-proteomics;VV=v2.0.0",
+      "message": "Pre-existing ms-proteomics v2.0.0 declaration is newer than the local spec snapshot (1.1.0); accepted by sdrf-pipelines 2.0.0 and BigBio, unchanged here.",
+      "evidence": "spec templates.yaml lists ms-proteomics latest 1.1.0; validator raised no version error."
+    }
+  ]
+}
