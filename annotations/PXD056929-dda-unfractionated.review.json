@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD056929-dda-unfractionated.sdrf.tsv",
+  "artifact_sha256": "d07a3bfadb071406d1704878ace8826a8d091811f63e14c756e60d79691c850b",
+  "verdict": "PASS",
+  "summary": "Round-2 independent review of the dda-unfractionated sibling (9 rows): round-1 ancestry finding resolved (European ancestry, HANCESTRO:0005, supported by paper 'Caucasian male'); whole-file comparison against the published rows found no regression; only minor findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh round-2 reviewer subagent (nordic5-20261230-0714-r2), no producer transcript read; producer defect-audit treated as claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD056929-dda-unfractionated.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "9 rows x 37 columns, uniform row width; declared templates ms-proteomics + human independently derived from content (DDA-PASEF, human); header identical to round-1 copy; no duplicate (data file, technical replicate, fraction) coordinates; reserved words used correctly."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: all controlled terms verified, 0 hallucinated/label mismatch/wrong ontology/UNIMOD swap. New value 'European ancestry' = HANCESTRO:0005 in OLS (not obsolete), synonyms Caucasian/European/white; definition covers individuals described by authors as Caucasian. parse_sdrf --strict-ontology (cache) exit 0, only live-lookup-unverifiable warnings for PRIDE:0000627/0000450 and MS:1000133 which are standard terms."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Paper PMC11875191 (doi 10.1016/j.redox.2025.103524, matching PRIDE project.json reference; PRIDE file list projectAccessions = {PXD056929}, 93 files) section 2.1: '#2366, 60 year old Caucasian male; #3003, 38 year old Caucasian male; #3118, 31 year old Caucasian male' supports sex male, ages 60Y/38Y/31Y per donor, and European ancestry on every row. Modifications: Carbamidomethyl C fixed; Oxidation M,Y,W,H,K,P; Acetyl Protein N-term; Nitro Y,W (UNIMOD:4/35/1/354), matching paper 2.7 FragPipe oxidation and nitration searches and residues seen in deposited 3003_oxidation/nitration_combined_modified_peptide.tsv (M,P,K,Y,H,W +15.9949; Y +44.9851)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "9 unique .d data files, all present in the published 72-row SDRF; the four siblings together cover exactly the 72 published files once each (union equals published set, no overlap); file container names .d.zip consistent."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Positional comparison vs published rows: source name, individual, biological replicate, assay name, technical replicate, fraction identifier, fractionation method, acquisition method, tolerances unchanged. Fractionation: not applicable / fraction 1. 3 donors x 3 biological replicates (A/B/C); factor value[individual] mirrors characteristics[individual]. Split by acquisition mode and preparation path follows merged BigBio precedents PXD013386/PXD031918."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Every delta from published (sex, age, ancestry, extended Oxidation targets, Nitro) traced to the paper/deposited outputs; round-2 delta vs round-1 copy is exclusively ancestry not available -> European ancestry on all rows. Cell type, organism part, disease normal, material cell retained. No unsupported per-sample values: donor-level demographics are stated per donor in the paper."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf 2.0.0 validate-sdrf -t ms-proteomics -t human exit 0 (warnings only: v1.1.0 version); --strict-ontology --use_ols_cache_only exit 0; sdrf-tools structure OK, check CLEAN, score 100 on all axes; convert-openms -t2 SUCCESS; tools provenance check --diff-from round-1 copy: 4 entries OK, changed values match diff; last entry sha256_after and evidence_sha256 match current files; evidence manifest schema-check valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "specification",
+      "location": "comment[sdrf version], comment[sdrf template] all rows",
+      "message": "Declares v1.1.0; validator suggests v2.0.0.",
+      "evidence": "parse_sdrf warning; same as published and accepted by BigBio CI."
+    },
+    {
+      "severity": "minor",
+      "category": "modifications",
+      "location": "comment[modification parameters] all rows",
+      "message": "Modification columns are the union of the separate FragPipe oxidation and nitration searches (paper 2.7); downstream reanalysis will search them jointly.",
+      "evidence": "Paper 2.7 describes oxidation (M/Y/W/H/K/P) and nitration (Y/W) as additional variable modifications in separate searches."
+    }
+  ]
+}
