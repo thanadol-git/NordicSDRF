@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD023865.sdrf.tsv",
+  "artifact_sha256": "b1b4cb42d488e5f747357529b618eadd79427d610ee9b6fd4658daf93b67b36c",
+  "verdict": "PASS",
+  "summary": "Template-declaration update of the published BigBio SDRF: one added column comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 on all 363 rows; every other cell is identical to the published file. clinical-metadata is the only template that licenses characteristics[genetic modification]; oncology-metadata is not declared and does not fit this cell-line CRISPRi study. All deterministic checks are equal or better; the only new validator output is four warning-level EFO ontology warnings on pre-existing free-text genetic-modification values, which also appear when the published file is validated with clinical-metadata applied.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; no producer transcript read; producer defect-audit.md treated as untrusted claims and independently re-verified"
+  },
+  "evidence_manifest": "annotations/PXD023865.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv line 34: genetic modification usage = clinical-metadata only. grep of sdrf-templates: characteristics[genetic modification] is defined only in clinical-metadata/1.0.0; ms-proteomics, human and cell-lines 1.1.0 all extend sample-metadata only, so none licenses it; oncology-metadata (which extends clinical-metadata) is not declared, so the flag is genuine. All other characteristics columns are licensed by declared templates (cell-lines: sample storage temperature, culture medium, cellosaurus name, ancestry category; human: age, sex, ancestry category; sample-metadata: cell type, material type, biological replicate). clinical-metadata required columns: characteristics[disease] (clinical) plus sample-metadata required columns, all present; no column added beyond the template declaration. New column placed at column 26, directly after the three existing comment[sdrf template] columns. 45 columns x 364 lines, rectangular."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled value changed. sdrf-tools check: 18 terms checked, 18 verified, 0 hallucinated, CLEAN (identical before/after). Template choice: clinical-metadata rather than oncology-metadata, since THP-1 is a cell line and the file has no tumor staging/grading/outcome columns."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The only new claim (template declaration) is backed by the specification (TERMS.tsv, clinical-metadata 1.0.0 YAML), both re-read by the reviewer. No biological or technical value was added or changed, so no new study-level claim needs source support."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "comment[data file] column byte-identical to the published file (33 unique RAW files); cell-by-cell diff after removing column 26 shows 0 differing rows across all 364 lines."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Design unchanged: 11 source names, labels, fraction identifiers, technical replicates and factor value[genetic modification] identical to published. parse_sdrf convert-openms -t2 openms.tsv and experimental_design.tsv byte-identical before vs after."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Only addition is the template declaration, required by the spec for an existing column; no value asserts more than before. Required clinical-metadata columns were already present, so nothing was invented to satisfy the template."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): published declared templates exit 0, 0 errors, 3 warnings; updated declared templates exit 0, 0 errors, 7 warnings (+4 EFO warning-level on pre-existing genetic modification free text); with -t ms-proteomics -t human -t cell-lines -t clinical-metadata: published exit 0, 8 warnings (incl. undeclared-template warning), updated exit 0, 7 warnings. sdrf-tools structure/check/score identical before/after (score 99/100). convert-openms -t2 exit 0, output identical. audit-corpus: published major clinical_columns_without_template; updated flag gone, only three pre-existing minor findings remain. audit-existing: recommendation leave, no findings, both. provenance check --diff-from published: OK, 2 entries, changed values match diff. Evidence manifest schema-check: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[genetic modification] / factor value[genetic modification], all rows",
+      "message": "Declaring clinical-metadata enables its warning-level EFO check, which flags the four pre-existing free-text values (CRISPRi negative control; CRISPRi knockdown of KANSL2/KANSL3/KAT8). Judged not a regression: values are unchanged, the same warnings appear when the published file is validated with clinical-metadata applied, and errors remain 0. A future value cleanup (e.g. EFO knockdown method term with the target gene encoded separately) would clear them.",
+      "evidence": "val_A.txt vs val_B.txt and val_B_cm.txt in reviewer scratch; values identical to published."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[label], comment[fraction identifier], source name (pre-existing, unchanged)",
+      "message": "Pre-existing concern outside this change: the older local note annotations/PXD023865.BLOCKED.md (not part of this artifact) reports that no defensible TMT11 channel-to-sample map or fraction map (fr1_test, fr2_test, br files) was found in the deposit or paper, so the published file's channel/fraction assignment may not be source-backed. audit-corpus also lists generic source names, missing sample preparation batch and possible aliquot-split sources as pre-existing minor findings.",
+      "evidence": "annotations/PXD023865.BLOCKED.md; audit-corpus output on both published and updated files."
+    }
+  ]
+}
