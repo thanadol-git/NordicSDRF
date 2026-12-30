@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD000554.sdrf.tsv",
+  "artifact_sha256": "2b9ea4dcc76a6dd9f6f6e3eb79e31bba1c3166fa4e953662b508b935f4004b19",
+  "verdict": "PASS",
+  "summary": "Independent review of the clinical-metadata template declaration update: one comment[sdrf template] column (NT=clinical-metadata;VV=v1.0.0) added after the existing template column on all 345 rows; no other cell changed. Flag clinical_columns_without_template is a true positive and the fix matches the accepted pattern (BigBio PR #13083).",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261230-1221-r1) without producer transcript; producer defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD000554.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: characteristics[compound], [dose], [exposure duration] usage = clinical-metadata only; [genotype] = single-cell, invertebrates, clinical-metadata. Published file declared only ms-proteomics, which does not license them; oncology-metadata (extends clinical-metadata) not declared, so the flag is a true positive. templates.yaml: clinical-metadata 1.0.0 extends sample-metadata, layer sample, usable_alone false (combined with ms-proteomics technology template). Required columns: clinical-metadata characteristics[disease] present (not applicable); sample-metadata organism, organism part, biological replicate present. No required column added."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value changed. Live OLS parse_sdrf: 0 errors; warnings pre-existing in value: 'rapamycin' is exact synonym of NCIT:C1212 Sirolimus, 'enrichment of ubiquitinated protein' and 'no fractionation' not in listed ontologies. UNIMOD:108 Nethylmaleimide, UNIMOD:121 GG, UNIMOD:351 Trp->Kynurenin are valid accessions (sdrf-tools check false positive, unchanged from published)."},
+    "source_evidence": {"status": "not_applicable", "evidence": "The change adds only a template declaration derived from the specification (TERMS.tsv, clinical-metadata 1.0.0), both cited in the evidence manifest; no biological or technical value was added or changed. Study is S. cerevisiae BY4742 rapamycin treatment (disease not applicable), so clinical-metadata, not oncology-metadata, is the right template."},
+    "file_mapping": {"status": "pass", "evidence": "Cell-by-cell diff vs published (sha256 d07cb5ec...eda1, identical to fresh bigbio main) shows comment[data file] and all other columns unchanged across 345 rows; convert-openms -t2 experimental_design.tsv and openms.tsv byte-identical before/after."},
+    "design_consistency": {"status": "pass", "evidence": "Row count 346 lines (345 data rows) both versions; 50 vs 49 columns; only inserted column 21 (second comment[sdrf template]) differs; factors compound/exposure duration and their characteristics unchanged (115 mock, 115 rapamycin 1 hour, 115 rapamycin 3 hour)."},
+    "omission_safety": {"status": "pass", "evidence": "Diff shows no added, removed or altered values other than the declaration; no required column fabricated. Evidence manifest adds only spec sources and one declaration claim; artifact_sha256 updated to the reviewed hash."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0) --use_ols_cache_only: published declared 0 errors/4 warnings; published -t ms-proteomics -t clinical-metadata 0 errors plus undeclared-template warning; revised declared exit 0, 0 errors/5 warnings; revised -t ms-proteomics -t clinical-metadata exit 0, no mismatch warning; revised live OLS exit 0. sdrf-tools structure OK, score 100/100, check same 3 pre-existing UNIMOD flags, before and after. convert-openms -t2 exit 0 both, outputs identical. provenance check --diff-from published: OK, changed values match the diff. sdrf-tools schema-check evidence.json: valid."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "ontology", "location": "characteristics[compound], factor value[compound] rows with rapamycin", "message": "'rapamycin' is an exact synonym of NCIT:C1212 'Sirolimus'; the clinical-metadata ontology check now warns.", "evidence": "Live OLS validator warning; pre-existing value, out of scope for a declaration-only change. Correction: optionally relabel to the ontology label in a separate value-change update."},
+    {"severity": "minor", "category": "provenance", "location": "comment[modification parameters] rows 241-345", "message": "sdrf-tools check flags Nethylmaleimide/GG/Trp->Kynurenin as hallucinated, but they are valid UNIMOD:108/121/351 names.", "evidence": "Unchanged from published; parse_sdrf does not flag them."}
+  ]
+}
