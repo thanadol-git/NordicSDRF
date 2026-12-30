@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD020326.sdrf.tsv",
+  "artifact_sha256": "306a5cfc85b7cb959907cb60017a24cb951b6ad8fe173aaf7b997eff28c04eb8",
+  "verdict": "PASS",
+  "summary": "Template-declaration update: one column comment[sdrf template]=NT=clinical-metadata;VV=v1.0.0 added on all 32 rows; every other cell is identical to the published BigBio file. clinical-metadata is the only template licensing characteristics/factor value[genetic modification]; required columns present; 0 validator errors before and after; sdrf-tools unchanged.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261230-1221-r1); producer transcript not read; producer defect-audit treated as untrusted claims and re-derived"
+  },
+  "evidence_manifest": "annotations/PXD020326.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: 'genetic modification' (EFO:0000510) usage = clinical-metadata only; declared ms-proteomics 1.1.0 extends sample-metadata (no genetic modification), so the flag is real, not a false positive (oncology-metadata not declared). clinical-metadata (layer sample, extends sample-metadata) is compatible with ms-proteomics (layer technology). Required columns: characteristics[disease] (clinical-metadata) and organism, organism part, biological replicate (sample-metadata) all present; no column added beyond the template declaration. 33 lines, 37 fields on every line, LF only."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value changed (cell-by-cell diff). The only new value NT=clinical-metadata;VV=v1.0.0 matches templates.yaml (clinical-metadata latest 1.0.0). Pre-existing ontology warnings are unchanged values; see minor finding on genetic modification."},
+    "source_evidence": {"status": "pass", "evidence": "Only claim is the template declaration; verified against spec TERMS.tsv and sdrf-templates/clinical-metadata/1.0.0/clinical-metadata.yaml in the sdrf-skills spec checkout. Study is mouse ES cell clones (WT vs Mcm2-2A histone-binding mutant), disease=normal, no cancer: clinical-metadata, not oncology-metadata, is correct."},
+    "file_mapping": {"status": "not_applicable", "evidence": "comment[data file] untouched (identical to published); 32 unique raw files, no duplicates."},
+    "design_consistency": {"status": "pass", "evidence": "Design unchanged from published: 8 clones x 4 replicates = 32 unique source names / 32 runs; factor value[genetic modification] matches characteristics (16 wild type, 16 Mcm2-2A); label free sample on all rows."},
+    "omission_safety": {"status": "pass", "evidence": "Diff vs BigBio main (sha256 3561e76c..., identical to scratchpad published copy): removing column 17 reproduces the published file exactly; no values added, removed or made more specific."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only) exit 0 and 0 errors for published and new, with declared templates, -t ms-proteomics, -t clinical-metadata, and -t ms-proteomics -t clinical-metadata. New file under declared templates gains 2 warnings (genetic modification values not in EFO) that are exactly those already raised for the published file under -t ms-proteomics -t clinical-metadata; the published 'declared vs validated templates differ' warning disappears. sdrf-tools structure exit 0 both; check exit 1 both with identical 10 flags (8 lab clone names in cell line, Propionyl x2); score 100/100 both. Label-free, convert-openms not applicable. provenance check --diff-from published: OK (2 entries, import + revise; changed values match diff). schema-check evidence.json: valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[genetic modification] and factor value[genetic modification], rows 1-32",
+      "message": "Declaring clinical-metadata activates its warning-level EFO check, surfacing 2 warnings for 'wild type' and 'Mcm2-2A (histone-binding mutant)'. Not a regression: values are unchanged, errors stay 0, and the same warnings already apply to the published file when validated against the template that licenses the column. The values describe genotype rather than modification method.",
+      "evidence": "clinical-metadata.yaml: genetic modification ontology validator error_level warning, 'Method of genetic modification'; characteristics[genotype] in the same template accepts free-text genotypes such as 'wild type'.",
+      "correction_criterion": "Optional follow-up PR: move genotype values to characteristics[genotype] (and a matching factor) and set genetic modification to an EFO method term if supported by the paper; out of scope for this template-declaration fix."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "comment[sdrf version], comment[sdrf template] (ms-proteomics), characteristics[cell line], characteristics[enrichment process]",
+      "message": "Pre-existing, unchanged: file on spec v1.1.0 / ms-proteomics v1.1.0; cell-line values are lab clone names (not Cellosaurus) without cell-lines template; enrichment process is free text.",
+      "evidence": "validate-sdrf and sdrf-tools check warnings identical before and after.",
+      "correction_criterion": "Separate follow-up if desired; does not block this update."
+    }
+  ]
+}
