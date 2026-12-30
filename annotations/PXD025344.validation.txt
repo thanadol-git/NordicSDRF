@@ -1,0 +1,57 @@
+# PXD025344 validation 2026-12-29T19:26:35Z
+# sha256 6d43a9fe3c59cfc04d7b34be9a0faa877e7e9e09a5633aca372eacdaf72148ac
+
+## parse_sdrf validate-sdrf --template ms-proteomics (sdrf-pipelines 2.0.0)
+WARNING: The file declares the templates ms-proteomics, invertebrates in comment[sdrf template], but it is validated against ms-proteomics
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+Most seems to be fine. There were only warnings.
+exit=0
+
+## parse_sdrf validate-sdrf --template invertebrates (sdrf-pipelines 2.0.0)
+WARNING: The file declares the templates ms-proteomics, invertebrates in comment[sdrf template], but it is validated against invertebrates
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+Most seems to be fine. There were only warnings.
+exit=0
+
+## parse_sdrf validate-sdrf (declared templates)
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+Most seems to be fine. There were only warnings.
+exit=0
+
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+exit=0
+
+## sdrf-tools check
+Hallucination Report: PXD025344.sdrf.tsv
+  Terms checked:     19
+  Verified:          18
+  Hallucinated:      1
+  Label mismatches:  0
+  Wrong ontology:    1
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+
+Hallucinated:
+  Row(s) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]: 'HexNAc' in comment[modification parameters]__5
+exit=1
+
+## sdrf-tools score
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+exit=0
+
+## parse_sdrf convert-openms -t2 (sdrf-pipelines 2.0.0)
+ValueError: Error: Label DIMETHYL0 is not recognized
+exit=1
+(not applicable: convert-openms in sdrf-pipelines 2.0.0 has no dimethyl label support; the published file fails the same way)

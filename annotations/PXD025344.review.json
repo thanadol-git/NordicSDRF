@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD025344.sdrf.tsv",
+  "artifact_sha256": "6d43a9fe3c59cfc04d7b34be9a0faa877e7e9e09a5633aca372eacdaf72148ac",
+  "verdict": "PASS",
+  "summary": "Update of the published BigBio SDRF (sha256 30a9fb0d...) changes 2 cells: comment[technical replicate] 1->2 on both channels of 161010_..._LWAC_7_11.raw. This resolves the duplicate_row_coordinate collision with High_pH_1.raw truthfully: the paper states selected WGA-LWAC fractions were pooled and then high-pH fractionated (males), so LWAC_7_11 is an unfractionated injection of the same pooled labelled male mix, i.e. a separate measurement of the same sample, not a member of the high-pH fraction set. Already distinct fractionation method (not applicable) and comment[fraction set] are retained. No regressions.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261229-2018-r1) without producer transcript; producer defect-audit.md treated as untrusted claims and re-verified against PRIDE and PMC8145559"
+  },
+  "evidence_manifest": "annotations/PXD025344.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "40 columns, 42 rows, unchanged structure vs published; sdrf-tools structure OK (published file fails with duplicate-row-coordinate x2); coordinates (source, bio rep, tech rep, fraction, label) all unique; assay names unique; (data file, label) unique; technical replicate constant per RAW. Spec README: technical replicate = repeated measurements of the same sample."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value changed vs published. sdrf-tools check flags only HexNAc UNIMOD:43 (genuine Unimod HexNAc accession; OLS coverage false positive), identical on the published file."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE PXD025344 project + files (projectAccessions verified = PXD025344; 21 RAW). PMC8145559 (Muha et al. 2021 Cells 10:1026, PMID 33925313, identity verified): 'selected WGA-LWAC fractions were pooled and further fractionated by ... high-pH fractionation (males)'; Methods: male O-GlcNAc peptides enriched by sequential WGA before high-pH into 8 fractions. Both file series carry 'Dm_males_OGA_KO_WGA3_Sep2016' and LWAC_7_11 (161010) predates High_pH (161116): an unfractionated run of the pooled WGA3 LWAC 7-11 material that was the input to high-pH fractionation. Same biological material and labels -> same source names, distinct measurement -> technical replicate 2. Encoding it as a new fraction identifier would wrongly place a whole-pool run inside the high-pH fraction set."},
+    "file_mapping": {"status": "pass", "evidence": "21/21 PRIDE RAW files mapped exactly (set equality), 2 rows (DIMETHYL0/DIMETHYL4) per RAW; MSF and SDRF files correctly excluded."},
+    "design_consistency": {"status": "pass", "evidence": "4 sources (female/male x WT/ogadel.1), 1 pooled mix per sex; female IEF fractions 1-12 tech 1; male high-pH fractions 1-8 tech 1; male LWAC_7_11 fraction 1, tech 2, fractionation method not applicable, fraction set 'WGA LWAC fractions 7-11 (pooled), unfractionated'. factor value[genotype] matches characteristics[genotype]. Labels per protocol: light=WT, medium=ogadel.1."},
+    "omission_safety": {"status": "pass", "evidence": "Only 2 cells changed (diff vs published verified); no new values asserted beyond the measurement index. Producer limitation (whether LWAC_7_11 was searched with the high-pH set) does not affect the encoding."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only) declared templates exit 0 and -t ms-proteomics -t invertebrates exit 0, warnings only (v1.1.0 version, free-text enrichment process, 3 unverifiable without live OLS) identical to published; sdrf-tools structure exit 0; check: HexNAc false positive only (same as published); score 100/100; provenance check --diff-from published: 2 entries OK, changed values match diff; revise entry evidence_sha256 0f885e88... equals sha256 of current evidence.json; convert-openms DIMETHYL failure is pre-existing (not a regression)."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "specification",
+      "location": "comment[sdrf version], comment[sdrf template]",
+      "message": "File still declares v1.1.0; validator suggests v2.0.0.",
+      "evidence": "Pre-existing in the published file; warning only in sdrf-pipelines 2.0.0."
+    },
+    {
+      "severity": "minor",
+      "category": "evidence",
+      "location": "comment[technical replicate] rows of 161010_..._LWAC_7_11.raw",
+      "message": "Run's exact role (QC/screening injection vs searched data) is not stated in paper or PRIDE; encoding is still truthful as a second measurement of the same pooled mix.",
+      "evidence": "Paper describes only the 8 high-pH fractions for males; file name and pooling statement support same material."
+    }
+  ]
+}
