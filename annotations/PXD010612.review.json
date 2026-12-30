@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD010612.sdrf.tsv",
+  "artifact_sha256": "b80cd6b79f49b4cc0b599af5649165a8bdb5b9e3e6c40c72cfc02a3582d0995c",
+  "verdict": "PASS",
+  "summary": "Independent review of the clinical-metadata template declaration. The only change from the published BigBio file (sha256 46fbac5c..., identical to fresh upstream main) is one added comment[sdrf template] column (col 30) = NT=clinical-metadata;VV=v1.0.0 on all 48 rows. characteristics[genetic modification] is licensed only by clinical-metadata in TERMS.tsv; oncology-metadata is not declared, so the flag is genuine. Required columns are present and no values change. The two extra validator warnings are pre-existing free-text values that the declaration now surfaces. They are not a regression.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261230-1221-r1) without producer transcript; producer defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD010612.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: characteristics[genetic modification] usage = clinical-metadata only (EFO:0000510). characteristics[enrichment process] = sample-metadata, crosslinking, already licensed because human 1.1.0 extends sample-metadata@>=1.0.0. characteristics[ancestry category] = human. Others are base/ms-proteomics/human. The previously declared templates (ms-proteomics v2.0.0, human v1.1.0) do not license genetic modification. oncology-metadata (which extends clinical-metadata) is not declared, so the flag is not a false positive. clinical-metadata 1.0.0: layer sample, extends sample-metadata, not mutually exclusive with human (human excludes only vertebrates/invertebrates/plants). Required columns: clinical-metadata = characteristics[disease]; sample-metadata = organism, organism part, biological replicate. All are present. The new column sits after the existing template columns and before comment[sdrf annotation tool]. sdrf-tools structure reports OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled values changed. The cell-by-cell diff of the revised file with col 30 removed is identical to the published file. The live OLS run reports warnings only. The two genetic-modification warnings (CIP2A siRNA, non-targeting siRNA not found in EFO) come from the clinical-metadata warning-level ontology validator. The same warnings appear when the unchanged published file is validated with -t clinical-metadata, so they are pre-existing and newly surfaced, not introduced. sdrf-tools check: 0 wrong ontology, CLEAN before and after."},
+    "source_evidence": {"status": "pass", "evidence": "The only new claim (clinical-template) is a specification claim. It was re-verified against TERMS.tsv and clinical-metadata/1.0.0/clinical-metadata.yaml in the sdrf-skills spec. Study choice: primary umbilical-cord-blood Th17 cells with CIP2A versus non-targeting siRNA, pSTAT3 versus IgG immunoprecipitation, disease normal. No cancer/oncology columns are present, so clinical-metadata (not oncology-metadata) is the only template licensing the column. Biological values are inherited unchanged from the published file."},
+    "file_mapping": {"status": "pass", "evidence": "comment[data file] is unchanged from the published file: 48 rows, 48 distinct .raw names, and no duplicate assay/data-file pairs. The run list matches provenance entry 1."},
+    "design_consistency": {"status": "pass", "evidence": "Recomputed: 16 source names = 2 siRNA (CIP2A, non-targeting) x 2 IP (pSTAT3, IgG) x 4 biological replicates, each with 3 technical replicates. That gives 48 runs, label free, matching factor value[genetic modification] and factor value[enrichment process]. Nothing changed versus the published file."},
+    "omission_safety": {"status": "pass", "evidence": "No values were added or altered. Only the template declaration was added, and it is required by the column already in use. No required column was added, so none needs sourcing. No unsupported specificity was introduced."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0), published file: declared templates exit 0 with 3 warnings; with -t ms-proteomics -t human -t clinical-metadata exit 0 with 5 warnings plus a declared-vs-validated mismatch warning. Revised file: declared templates exit 0 with 5 warnings (same set, mismatch warning gone); with -t clinical-metadata exit 0, same; live OLS exit 0, 'only warnings'. sdrf-tools structure OK, check CLEAN and score 99/100 before and after. Not multiplexed, so convert-openms does not apply. provenance check --diff-from published: OK, entry 3 changed values match the diff. Entry 3 sha256_after = artifact hash and evidence_sha256 = a623f6b7... = current evidence.json. sdrf-tools schema-check evidence.json: valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[genetic modification] / factor value[genetic modification], all 48 rows",
+      "message": "The values 'CIP2A siRNA' and 'non-targeting siRNA' are free text. The clinical-metadata warning-level EFO validator now reports them. This is not a regression: the values are unchanged and fail identically when the published file is validated against the template its columns require.",
+      "evidence": "parse_sdrf: 'Term: CIP2A siRNA ... not found in the given ontology list efo' (warning, exit 0). Correction criterion, for a separate source-backed value revision outside this fix: express the method as an EFO genetic-modification term (for example a knockdown term) with the target and control kept in a distinguishing column, keeping factor values consistent."
+    },
+    {
+      "severity": "minor",
+      "category": "specification",
+      "location": "comment[sdrf template] col 30",
+      "message": "clinical-metadata is semantically loose for an in-vitro siRNA knockdown in primary cord-blood T cells. It is nonetheless the only template that licenses characteristics[genetic modification] in TERMS.tsv, and it matches the accepted pilot fix.",
+      "evidence": "TERMS.tsv genetic modification usage = 'clinical-metadata'. Upstream spec gap only, no change needed here."
+    }
+  ]
+}
