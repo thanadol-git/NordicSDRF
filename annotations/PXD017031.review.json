@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD017031.sdrf.tsv",
+  "artifact_sha256": "0d268aa54b4a579f5bddb913dc313d8ff9b4709cdd2c90b523092679558c3e28",
+  "verdict": "PASS",
+  "summary": "Template-declaration update: one column comment[sdrf template]=NT=clinical-metadata;VV=v1.0.0 added on all 14 rows; dropping it reproduces the published BigBio SDRF byte-for-byte. clinical-metadata is the only template licensing characteristics[genetic modification] and characteristics[genotype]/factor value[genotype] in this human HeLa bulk transfection study; its required columns are present; validators unchanged or improved.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261230-1221-r1); no producer transcript read; producer defect-audit.md treated as untrusted claims"
+  },
+  "evidence_manifest": "annotations/PXD017031.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv usage: characteristics[genetic modification] = clinical-metadata only; characteristics[genotype] and factor value[genotype] = single-cell, invertebrates, clinical-metadata. Declared templates were ms-proteomics/human/cell-lines v1.1.0 (none license these; cell-lines 1.1.0 and human 1.1.0 YAMLs have no genotype/genetic modification column; no oncology-metadata declared, so the flag is a true positive). Study is bulk human HeLa (not single-cell, not invertebrate), so clinical-metadata is the fitting license; it is not an oncology study (HeLa used as host for NAA15 variants), so oncology-metadata is not required. clinical-metadata 1.0.0 required: characteristics[disease]; inherited from sample-metadata 1.0.0: organism, organism part, biological replicate - all present and filled. New column placed after the three existing comment[sdrf template] columns; 42 columns, 14 rows."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value changed; the added cell is a template declaration (no ontology term). sdrf-tools check: 14 verified, 0 hallucinated/mismatch, CLEAN before and after. clinical-metadata validators (genetic modification EFO, genotype free-text pattern) raise no errors."},
+    "source_evidence": {"status": "pass", "evidence": "The only new claim (template declaration) is backed by TERMS.tsv and clinical-metadata 1.0.0 YAML, re-read directly. All other values are byte-identical to the published BigBio file (sha256 f0f5e9ef...87d5, equal to fresh upstream main datasets/PXD017031) and out of scope of this change."},
+    "file_mapping": {"status": "not_applicable", "evidence": "comment[data file] column byte-identical to published BigBio SDRF; no file rows added, removed or changed."},
+    "design_consistency": {"status": "pass", "evidence": "Rows, source names (9), genotype factor (3 levels), biological/technical replicates unchanged from published; cut -f1-26,28- of the revised file diffs empty against the published file."},
+    "omission_safety": {"status": "pass", "evidence": "Cell-by-cell diff: only column 27 added, all 14 cells NT=clinical-metadata;VV=v1.0.0; no values added, removed or made more specific. No required clinical-metadata column was missing, so none was added."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): published and revised, declared templates exit 0 warnings only; with -t ms-proteomics -t human -t cell-lines -t clinical-metadata exit 0, the declared-vs-validated template mismatch warning present before is gone after; -t clinical-metadata exit 0. Remaining warnings (sdrf version v1.1.0, ms-proteomics v1.1.0 vs v2.0.0, PRIDE:0000627 parent check cache-only) identical before/after. sdrf-tools structure OK, check CLEAN, score identical (completeness 97, others 100) before/after. Label free, convert-openms not applicable. provenance check --diff-from published: 2 entries OK, changed values match diff; provenance evidence_sha256 df3339db... matches evidence file; evidence artifact_sha256 matches artifact; evidence schema-check valid."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "spec_version", "location": "comment[sdrf version], comment[sdrf template] (ms-proteomics)", "message": "Spec version v1.1.0 and ms-proteomics v1.1.0 predate v2.0.0 per sdrf-pipelines 2.0.0 warnings.", "evidence": "Pre-existing in the published file; unchanged by this fix and outside its scope."},
+    {"severity": "minor", "category": "completeness", "location": "file", "message": "Recommended characteristics[developmental stage] absent.", "evidence": "sdrf-tools score completeness note, identical before and after."}
+  ]
+}

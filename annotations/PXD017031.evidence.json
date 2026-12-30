@@ -15,7 +15,9 @@
     {"id": "supp_info", "kind": "publication-supplement", "location": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-14584-7/MediaObjects/41467_2020_14584_MOESM1_ESM.pdf (Supplementary Figure 2 legend)"},
     {"id": "source_data", "kind": "publication-supplement", "location": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-020-14584-7/MediaObjects/41467_2020_14584_MOESM6_ESM.xlsx (Source Data, sheet 'Fig. 3a')"},
     {"id": "cellosaurus", "kind": "ontology", "location": "https://api.cellosaurus.org/cell-line/CVCL_0030?format=json"},
-    {"id": "ols", "kind": "ontology", "location": "https://www.ebi.ac.uk/ols4/api/"}
+    {"id": "ols", "kind": "ontology", "location": "https://www.ebi.ac.uk/ols4/api/"},
+    {"id": "terms-tsv", "kind": "specification", "location": "https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/TERMS.tsv (characteristics[genetic modification] usage: clinical-metadata; characteristics[genotype] usage: single-cell, invertebrates, clinical-metadata)"},
+    {"id": "clinical-metadata-1.0.0", "kind": "specification", "location": "https://github.com/bigbio/sdrf-templates/blob/main/clinical-metadata/1.0.0/clinical-metadata.yaml"}
   ],
   "claims": [
     {"location": "comment[data file] rows 1-14", "value": "14 RAW file names", "source_ids": ["zip_dirs", "pride_files"], "evidence": "PRIDE lists only three RAW ZIPs; their central directories contain exactly 14 .raw members (Exp1 5, Exp2 6, Exp3 3), each used once."},
@@ -32,7 +34,8 @@
     {"location": "comment[cleavage agent details] rows 1-14", "value": "NT=Trypsin;AC=MS:1001251", "source_ids": ["paper", "mq_exp1", "mq_exp2", "mq_exp3"], "evidence": "Methods: Sequencing Grade Modified Trypsin (Promega), FASP. summary.txt: Enzyme Trypsin, Specific for every raw file."},
     {"location": "comment[modification parameters] rows 1-14", "value": "Carbamidomethyl C fixed; Oxidation M variable; Acetyl Protein N-term variable", "source_ids": ["mq_exp1", "mq_exp2", "mq_exp3", "paper"], "evidence": "summary.txt per raw file: Fixed modifications Carbamidomethyl (C); Variable modifications Oxidation (M);Acetyl (Protein N-term). Same in data processing protocol."},
     {"location": "comment[fragment mass tolerance] rows 1-14", "value": "20 ppm", "source_ids": ["mq_exp1", "mq_exp2", "mq_exp3"], "evidence": "parameters.txt: MS/MS tol. (FTMS) 20 ppm in all three searches."},
-    {"location": "comment[reduction reagent], comment[alkylation reagent] rows 1-14", "value": "DTT (PRIDE:0000608); iodoacetamide (PRIDE:0000599)", "source_ids": ["paper", "pride"], "evidence": "Eluted in FASP buffer with 0.1 M DTT; Cys-alkylated with 50 mM iodoacetamide."}
+    {"location": "comment[reduction reagent], comment[alkylation reagent] rows 1-14", "value": "DTT (PRIDE:0000608); iodoacetamide (PRIDE:0000599)", "source_ids": ["paper", "pride"], "evidence": "Eluted in FASP buffer with 0.1 M DTT; Cys-alkylated with 50 mM iodoacetamide."},
+    {"id": "clinical-template", "location": "comment[sdrf template] (fourth occurrence) rows 1-14", "value": "NT=clinical-metadata;VV=v1.0.0", "source_ids": ["terms-tsv", "clinical-metadata-1.0.0"], "evidence": "TERMS.tsv licenses characteristics[genetic modification] only via clinical-metadata, and characteristics[genotype] via clinical-metadata (or single-cell / invertebrates, neither applicable); neither is licensed by ms-proteomics, human or cell-lines, which the file declares. The clinical-metadata 1.0.0 required columns (disease, plus sample-metadata organism, organism part, biological replicate) are already present. No values change."}
   ],
   "limitations": [
     "Two MaxQuant-searched control runs of Exp2 (1_Ctrl-a, 1_Ctrl-b) are not in the deposit and are not annotated; the deposited Exp1 WT run is the second injection 5_NMC_2 and no 5_NMC_1 run is deposited or searched.",
@@ -43,5 +46,6 @@
     "Ancestry: Cellosaurus genome ancestry is admixed (African 64.7%, European ~32%); no single HANCESTRO category; not available.",
     "Passage number and culture medium are not stated in the paper; not available.",
     "No ontology term under EFO:0009090 fits co-immunoprecipitation, so characteristics[enrichment process] is omitted; the V5 IP is described in the report only."
-  ]
+  ],
+  "artifact_sha256": "0d268aa54b4a579f5bddb913dc313d8ff9b4709cdd2c90b523092679558c3e28"
 }
