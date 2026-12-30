@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD025496.sdrf.tsv",
+  "artifact_sha256": "354c3515126608bb2279e1243ecfb903f8b8d0b44001b37272dcb7224cf9ce21",
+  "verdict": "PASS",
+  "summary": "Independent review of the clinical-metadata template declaration for PXD025496 (germ-free WT mouse colon mucus, label-free DDA, 4 biological samples x 2 technical replicates). The only change from the published BigBio SDRF is one added comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 column on all 8 rows; it is required by TERMS.tsv for characteristics[phenotype]. No blocker or important findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; read no producer transcript; producer defect-audit.md claims were re-derived from the spec and from my own validator runs"
+  },
+  "evidence_manifest": "annotations/PXD025496.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: characteristics[phenotype] usage = clinical-metadata only; characteristics[genotype] usage = single-cell, invertebrates, clinical-metadata. The published file declared only ms-proteomics v1.1.0 and vertebrates v1.1.0, which license neither column. oncology-metadata (extends clinical-metadata) is not declared, so the flag is real. clinical-metadata 1.0.0 is not mutually exclusive with vertebrates or ms-proteomics. It requires disease, plus organism, organism part and biological replicate from sample-metadata; all four are present and none was added. The new template column sits next to the existing template columns (col 21 of 34); sdrf-tools structure OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled values changed. sdrf-tools check: 10/10 verified, CLEAN, before and after. With live OLS, parse_sdrf reports only warnings. Under the newly active template, the phenotype value germ-free gives a warning-level not-in-PATO/EFO message; the template's validator allows free text."},
+    "source_evidence": {"status": "not_applicable", "evidence": "No biological or technical value was added or changed. The template declaration rests on the specification (TERMS.tsv and the clinical-metadata YAML), which I re-read. The sample values are carried over unchanged from the published BigBio file and are outside this change's scope."},
+    "file_mapping": {"status": "pass", "evidence": "The 8 comment[data file] values (AR_13062{7,8}_{62,67,72,77}_w8.RAW) are identical to the published file; no file mapping changed."},
+    "design_consistency": {"status": "pass", "evidence": "Unchanged design: 4 source names (MS375-48/52/56/60) with biological replicates 1-4; each has technical replicates 1 and 2 (runs 130627 and 130628), all label free. A cell-by-cell diff against the published file (identical to upstream bigbio main datasets/PXD025496) shows the only difference is the inserted column 21."},
+    "omission_safety": {"status": "pass", "evidence": "No value asserts more than before: 8 cells were added, all a template declaration, and 0 existing cells changed. No added required column needed sourcing. clinical-metadata, not oncology-metadata, is right: the study is a non-cancer germ-free mouse model with disease = normal."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines, cache-only) exit 0 before and after. Before: declared templates give version warnings only; with -t clinical-metadata added, an undeclared-template warning plus the germ-free warning. After: both runs give the same set (version warnings + germ-free), and the undeclared-template warning is gone. A live-OLS run after: 'only warnings'. sdrf-tools structure OK, check CLEAN, score 95/100 both before and after. audit-corpus --deep on isolated roots: before, inspect with major clinical_columns_without_template + minor no_factors; after, keep with minor no_factors only. Provenance check --diff-from the published file: OK (2 entries, values match the diff). evidence schema-check: valid. Label-free, so convert-openms not applicable."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[phenotype], rows 1-8 (germ-free)",
+      "message": "Declaring clinical-metadata turns on its warning-level PATO/EFO check, which flags germ-free. This is not a regression: the value is unchanged, the same warning already appears for the published file when it is validated against the template its own columns require, the template allows free text, and the CI exit code stays 0.",
+      "evidence": "parse_sdrf on the published file with -t ms-proteomics -t vertebrates -t clinical-metadata already emits 'Term: germ-free ... not found in ... pato;efo'. Optional follow-up: map it to an ontology term for germ-free/axenic status if one exists."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "file",
+      "message": "There are no factor value[...] columns; characteristics[age] is present but licensed only by the human template. Both carry over from the published file and are outside the scope of this change.",
+      "evidence": "sdrf-tools score Design 67/100 'No factor value columns defined', both before and after; TERMS.tsv age usage = human."
+    },
+    {
+      "severity": "minor",
+      "category": "versioning",
+      "location": "comment[sdrf version] / comment[sdrf template]",
+      "message": "The spec version v1.1.0 and the ms-proteomics v1.1.0 template are older than the current v2.0.0. This is pre-existing and was correctly left alone, in line with the minimal-change pilot (PR #13083).",
+      "evidence": "parse_sdrf version warnings appear identically before and after."
+    }
+  ]
+}
