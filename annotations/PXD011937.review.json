@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD011937.sdrf.tsv",
+  "artifact_sha256": "71d85a792893dbec4a8acd0a75c306e210c4ed9301f3d111e371b156f03e6245",
+  "verdict": "PASS",
+  "summary": "Template-declaration update to the published BigBio SDRF. One column was added: comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 on all 96 rows. It licenses characteristics[dose], which TERMS.tsv lists under clinical-metadata only. No other cell changed, the template's required columns are present, and the deterministic checks are the same or better than for the published file.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent. It did not read the producer transcript. Producer notes (defect-audit.md) were treated as claims and re-derived from the spec, the published file and the reviewer's own tool runs."
+  },
+  "evidence_manifest": "annotations/PXD011937.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv licensing was recomputed for every column against the declared templates and their extends chains (ms-proteomics, human and cell-lines each extend sample-metadata, which extends base). Before the change, characteristics[dose] was the only column with no license: its usage is clinical-metadata only. treatment and sample type come from sample-metadata. experiment series and immunoprecipitated target are not in TERMS.tsv, so they are free user columns. oncology-metadata (which extends clinical-metadata) is not declared, so the flag is real, not a false positive. clinical-metadata 1.0.0 is the latest version in templates.yaml. Its required columns are present: disease (its own); organism, organism part and biological replicate (from sample-metadata). The new column sits after the three existing comment[sdrf template] columns and before comment[sdrf annotation tool]. sdrf-tools structure reports OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled values changed. The new value uses NT=<template>;VV=v<semver> syntax, and the version matches the spec manifest. sdrf-tools check: 18/18 terms verified, CLEAN, identical before and after."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The only new claim is the template declaration. It rests on the spec: TERMS.tsv gives characteristics[dose] the usage 'clinical-metadata', and the clinical-metadata 1.0.0 YAML defines compound, dose and exposure duration for any organism. The study is HeLa S3 FANCD2 IP-MS with or without aphidicolin at 0.2 or 0.4 uM, an in-vitro compound treatment. It has no tumour staging, grade or other oncology-specific columns, so clinical-metadata is the right template and oncology-metadata is not. The dose values were already in the published file and were not re-annotated (out of scope)."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "comment[data file] is identical to the published file cell by cell: 32 raw files, 3 SILAC-channel rows each, 96 rows."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Removing column 26 (the new comment[sdrf template]) reproduces the published file exactly: header and all 96 rows, Python csv comparison. Sample, factor, label and fraction structure is unchanged."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "The only addition is the template declaration, and no required column was added. That declaration is fully licensed by the dose column already in the file and by the spec. Nothing in the published file was dropped or changed."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only), exit 0, warnings only, on both files. Declared templates: published and revised outputs are identical (the revised run now applies clinical-metadata). With -t ms-proteomics -t human -t cell-lines -t clinical-metadata: the published file gave an extra 'declares ... but validated against' warning, which is gone in the revised file. sdrf-tools structure OK->OK, check CLEAN->CLEAN, score 96->96 (identical). audit-corpus: clinical_columns_without_template cleared; action inspect->keep. convert-openms -t2 fails identically on both (precursor mass tolerance 'not available'), so this change did not cause it. provenance check --diff-from published (and with --base-sdrf, --require-reasons): OK. evidence schema-check: valid; evidence_sha256 in provenance matches the file."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "comment[precursor mass tolerance], all rows",
+      "message": "The value is 'not available', so parse_sdrf convert-openms fails. This was already true of the published file and is unchanged by this update.",
+      "evidence": "convert-openms -t2: 'ValueError: Error: Cannot read precursor mass tolerance: not available', identical before and after. Correction criterion, for a separate update: fill in a source-backed tolerance from the paper or the search parameters."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "characteristics[compound] (absent)",
+      "message": "clinical-metadata guidance pairs dose with characteristics[compound]. The compound (aphidicolin) is currently encoded only in characteristics[treatment]. The column is optional, so this does not block.",
+      "evidence": "clinical-metadata.yaml documentation; the column is requirement: optional."
+    }
+  ]
+}
