@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD021947.sdrf.tsv",
+  "artifact_sha256": "3ad8b54e172f84dc47d1d74164949d637c02ad35a2351002657fb4f67e2cd474",
+  "verdict": "PASS",
+  "summary": "The update adds one column, comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0, at column 20 on all 40 rows. Removing that column gives a file byte-identical to the published BigBio SDRF (sha256 f7bd151e...). characteristics[compound] is licensed only by clinical-metadata, and neither declared template (ms-proteomics, vertebrates) nor oncology-metadata was present, so the audit flag was genuine and this fix resolves it. Validators show no errors before or after, and quality metrics are unchanged. The three new compound ontology warnings come from published values the template now checks, so the file has not regressed.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-1221-r1) without the producer transcript; producer defect-audit.md treated as untrusted claims and each one re-derived"
+  },
+  "evidence_manifest": "annotations/PXD021947.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv: compound usage = clinical-metadata only. disease, treatment, sex, developmental stage, strain or breed and the other characteristics are covered by sample-metadata, vertebrates or ms-proteomics. The file declared ms-proteomics v1.1.0 and vertebrates v1.1.0, and neither licenses compound. oncology-metadata (which extends clinical-metadata) was not declared, so the flag is not a false positive. clinical-metadata 1.0.0 (layer sample, 'Applicable to any organism', combine with vertebrates) requires characteristics[disease] plus organism, organism part and biological replicate from sample-metadata. All four are present (normal; Xenopus laevis; egg; 1-4). No required column was added. The new column sits right after the two existing template columns (cols 18-19). parse_sdrf reports no declared/validated template mismatch after the change. All 40 rows have 41 fields."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled value changed. sdrf-tools check: 13/13 terms verified, CLEAN, both before and after. Newly validated compound values (talazoparib 10 uM, SUMO E1 inhibitor 50 uM, the combination) raise warning-level ontology messages because each combines a compound with a dose. These are published values, not new ones (see minor finding)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The only new value is a template declaration, backed by spec sources. The evidence sha256s for TERMS.tsv (ab19d9f1...) and clinical-metadata.yaml (d61ec061...) match the local spec files. The study is a Xenopus laevis egg-extract chromatin study (UV-C, talazoparib/SUMO E1 inhibitor), with no tumour or patient material, so clinical-metadata rather than oncology-metadata is correct."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "comment[data file] is unchanged from the published file: 40 unique .raw files, no duplicates, 40 unique source/assay pairs."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Unchanged from published. 5 conditions x 4 biological replicates = 20 source names, each with 2 LC-MS technical replicates (_NN and _NNb, comment[technical replicate] 1/2), all sharing a source name. Treatment and compound are encoded in characteristics and in the matching factor value columns."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "A cell-by-cell and byte-level diff (cut -f1-19,21- vs published) is identical, so no value was added, removed or made more specific beyond the declared template. No required clinical-metadata column was fabricated."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf 2.0.0 (--use_ols_cache_only) exits 0 with warnings only in all runs: published/declared, published/-t ms-proteomics -t vertebrates -t clinical-metadata (includes the declared/validated mismatch warning), updated/declared, and updated/-t ...clinical-metadata (mismatch warning gone). The updated warnings match the published file validated with clinical-metadata. sdrf-tools structure OK, check CLEAN 13/13, score 98/100, all identical before and after, exit 0. audit-corpus: before major clinical_columns_without_template, after keep/info. provenance check with --diff-from/--base-sdrf/--base-record against upstream: 4 entries OK, and entry 3 matches the diff. The upstream record's three entries are preserved as a prefix. Entry 3 evidence_sha256 matches evidence.json (1660eb35...). evidence.json schema-check valid. The file is label free (comment[label] = label free sample), so convert-openms -t2 does not apply."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[compound] and factor value[compound], rows with talazoparib 10 uM / SUMO E1 inhibitor 50 uM / talazoparib 10 uM + SUMO E1 inhibitor 50 uM",
+      "message": "Declaring clinical-metadata turns on its warning-level CHEBI/NCIT/EFO check, which raises 3 new warnings because each value combines a compound with a dose. These are not a regression. The values are byte-identical to the published file, and validating the published file against the template it needs gives the same 3 warnings. There are still zero errors, and structure, check and score are unchanged.",
+      "evidence": "parse_sdrf after.decl matches before.clin, minus the template-mismatch warning.",
+      "correction": "Optional later curation, outside this template-only change: split the values into characteristics[compound] (talazoparib; a SUMO E1 inhibitor named in the paper, e.g. ML-792/TAK-981 if stated) and characteristics[dose] (10 uM, 50 uM), and replace 'none' with 'not applicable' (the score's existing consistency note)."
+    }
+  ]
+}

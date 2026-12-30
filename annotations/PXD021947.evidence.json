@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD021947.sdrf.tsv",
+  "dataset": "PXD021947",
+  "sources": [
+    {
+      "id": "raw-files-prideqc",
+      "kind": "raw-file",
+      "location": "the deposited raw files of PXD021947 named in comment[data file], read with prideQC (https://github.com/PRIDE-Archive/prideQC, commit f615fce)"
+    },
+    {
+      "id": "spec-terms",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/TERMS.tsv (characteristics[compound]: usage = clinical-metadata only)",
+      "sha256": "ab19d9f18a1409b990e08e7b376919c41debd6398a26393fdfc44f59dfdd1e1f"
+    },
+    {
+      "id": "spec-clinical-template",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/sdrf-templates/clinical-metadata/1.0.0/clinical-metadata.yaml (defines characteristics[compound]; only required column characteristics[disease], plus sample-metadata required organism, organism part, biological replicate)",
+      "sha256": "d61ec0612c82d32c93453ba252f9b96150a52c7c8c2b8210e7e8c026949fb0a5"
+    }
+  ],
+  "claims": [
+    {
+      "id": "collision-energy-25",
+      "location": "comment[collision energy], 40 rows (40 raw files)",
+      "value": "25 NCE",
+      "source_ids": [
+        "raw-files-prideqc"
+      ],
+      "evidence": "Every MS2 scan of these files records the energy setting 25 (field collision_energy_ms2; for example 20190903_QE4_LC4_IAH_collab_UK_CrM_C_C_01.raw). On these instruments (Q Exactive HF-X) the recorded setting is the normalised collision energy; the mzML conversion labels it eV."
+    },
+    {
+      "id": "ms2-analyzer-orbitrap",
+      "location": "comment[ms2 mass analyzer], 40 rows (40 raw files)",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "raw-files-prideqc"
+      ],
+      "evidence": "The raw file headers name Q Exactive HF-X, which has a single analyzer for MS2 (orbitrap)."
+    },
+    {
+      "id": "template-clinical-metadata",
+      "location": "comment[sdrf template] (third occurrence), 40 rows",
+      "value": "NT=clinical-metadata;VV=v1.0.0",
+      "source_ids": [
+        "spec-terms",
+        "spec-clinical-template"
+      ],
+      "evidence": "The file uses characteristics[compound] (talazoparib, SUMO E1 inhibitor, none). TERMS.tsv licenses that column only through the clinical-metadata template, which the file did not declare (it declared ms-proteomics and vertebrates). Declaring clinical-metadata v1.0.0 licenses the column; its required columns (disease, organism, organism part, biological replicate) are already present. No cell values change."
+    }
+  ],
+  "artifact_sha256": "3ad8b54e172f84dc47d1d74164949d637c02ad35a2351002657fb4f67e2cd474"
+}
