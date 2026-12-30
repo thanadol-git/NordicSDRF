@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD003549.sdrf.tsv",
+  "artifact_sha256": "53eb39c8b61cd1f4eecab69f6b00daf62463c7f63411e22cc0e8480a5216f981",
+  "verdict": "PASS",
+  "summary": "Template-declaration update to the published BigBio SDRF: one comment[sdrf template] column (col 29) = NT=clinical-metadata;VV=v1.0.0 on all 144 rows. Removing col 29 reproduces the published/upstream file byte for byte (sha256 17274f23...). characteristics[dose] and characteristics[exposure duration] are licensed only by clinical-metadata in TERMS.tsv, and no declared template (ms-proteomics, human, cell-lines) licenses them. Oncology-metadata is not declared, so the flag was real. Clinical-metadata, not oncology, is the right template for an MMS DNA-damage time course in HeLa-S3. Validators are unchanged or better; no blocker or important findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent dispatched with CLINICAL_REVIEW.md brief only; producer transcript not read; defect-audit.md claims independently re-verified"
+  },
+  "evidence_manifest": "annotations/PXD003549.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv usage: dose and exposure duration = clinical-metadata only. All other columns are licensed by base/sample-metadata/ms-proteomics/human/cell-lines, except radiation dose, which TERMS does not list (pre-existing). templates.yaml: clinical-metadata 1.0.0 extends sample-metadata, layer sample, no excludes. oncology-metadata extends clinical-metadata but is not declared. Required columns are present: disease (clinical) plus organism, organism part and biological replicate (sample-metadata). 145 lines x 56 fields; the new column sits after the 3 existing template columns and before sdrf annotation tool. sdrf-tools structure OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value changed. A live-OLS parse_sdrf run on the after file leaves only the pre-existing 'RNA interactome capture' not-in-PRIDE/EFO warning. The two cache-only unverifiable warnings resolved live. sdrf-tools check CLEAN (0 unverified)."},
+    "source_evidence": {"status": "pass", "evidence": "The change is a spec-driven declaration: the evidence claim clinical-metadata-template cites TERMS.tsv and the clinical-metadata 1.0.0 template, and I re-checked both locally. Disease 'cervical adenocarcinoma' (HeLa-S3) satisfies the template's required column. No biological value was added or changed."},
+    "file_mapping": {"status": "not_applicable", "evidence": "comment[data file] is unchanged from the published file (cell-by-cell identical apart from col 29)."},
+    "design_consistency": {"status": "pass", "evidence": "SILAC light/medium/heavy x 48 each, unchanged. convert-openms -t2 outputs (openms.tsv, experimental_design.tsv) are byte-identical before and after. Factor/characteristic combinations are unchanged."},
+    "omission_safety": {"status": "pass", "evidence": "cut -f1-28,30- of the artifact is byte-identical to the published file and to fresh upstream bigbio main. No added required column, no value additions. Provenance entry 3 diff matches (provenance check --diff-from OK). The evidence manifest's artifact_sha256 and the provenance evidence_sha256 match the files on disk."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only), exit 0 everywhere. Before, declared templates: 0 errors, 3 warnings. Before, +clinical: adds a template-mismatch warning. After, declared templates: same 3 warnings. After, -t ms-proteomics -t human -t cell-lines -t clinical-metadata: same 3 warnings, no mismatch. After, live OLS: 1 warning. After, -t clinical-metadata: 0 errors. sdrf-tools structure OK / check CLEAN / score 100 both before and after. convert-openms -t2 OK both. provenance check --diff-from published OK (4 entries). The evidence schema-check is valid."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "spec_compliance", "location": "characteristics[radiation dose] / factor value[radiation dose]", "message": "Column not in TERMS.tsv (pre-existing in published file; unchanged by this update).", "evidence": "TERMS.tsv lookup returned no row for 'radiation dose'. The validator does not error."},
+    {"severity": "minor", "category": "ontology", "location": "characteristics[enrichment process] / factor value[enrichment process] = RNA interactome capture", "message": "Term not found in PRIDE/EFO (pre-existing warning).", "evidence": "parse_sdrf warning, both before and after."},
+    {"severity": "minor", "category": "design", "location": "characteristics[exposure duration], 48 control rows", "message": "Control rows have exposure duration 'not available' while dose is 'not applicable'. This is pre-existing and could be harmonised in a later revision if the source shows that mock exposure duration is unknown and not inapplicable.", "evidence": "uniq -c over cols 15-19."}
+  ]
+}
