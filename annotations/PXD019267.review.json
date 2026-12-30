@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD019267.sdrf.tsv",
+  "artifact_sha256": "c88656fec968197769e156f0d89ece0126fa51832e2d9f0ddbf678413f53c9b5",
+  "verdict": "PASS",
+  "summary": "Independent review of the clinical-metadata template declaration. The only change from the published BigBio SDRF is one added comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 column. It is needed because factor value[dose] is licensed only by clinical-metadata, and oncology-metadata is not warranted. No blocking or important issues found.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261230-1221-r1) without producer transcript; producer defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD019267.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Every header term was looked up in TERMS.tsv. 'dose' (NCIT:C25488) has usage clinical-metadata only, and grep finds [dose] only in clinical-metadata/1.0.0/clinical-metadata.yaml. The declared templates (ms-proteomics, human, cell-lines, all extending sample-metadata->base) do not license it, and oncology-metadata (which extends clinical-metadata) is not declared, so the flag is real. No column in the file is oncology-metadata-specific. The clinical-metadata required column characteristics[disease] and the inherited sample-metadata required columns organism, organism part and biological replicate are present. The new column is column 29, right after the three existing comment[sdrf template] columns. sdrf-tools structure: OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value was added or changed. The only new cell value is the template declaration NT=clinical-metadata;VV=v1.0.0, which matches the latest clinical-metadata version in templates.yaml (1.0.0). sdrf-tools check reports CLEAN both before and after."},
+    "source_evidence": {"status": "not_applicable", "evidence": "No biological or technical value changed. The template choice comes from the spec, not from study sources. The study is a THP-1 (CVCL_0006) nanomaterial-exposure series (Au, Ag, CNT, TiO2, QD, ND at EC10; LPS 100 ng/mL; media 0), not a tumor or clinical cohort, so clinical-metadata is the right template, licensing compound/dose, and oncology-metadata is not."},
+    "file_mapping": {"status": "not_applicable", "evidence": "comment[data file] is unchanged: removing column 29 gives back the published file byte for byte (sha256 7c15b32f...709fc, which equals fresh upstream main)."},
+    "design_consistency": {"status": "pass", "evidence": "Row count (102), factors, replicates and source names are all unchanged from the published file. sdrf-tools score is 97/100 with Design 80 both before and after. The design issue it reports already existed (factor value[dose] has no matching characteristics column)."},
+    "omission_safety": {"status": "pass", "evidence": "Cell-by-cell diff: cut -f1-28,30- of the artifact has sha256 7c15b32fb9040f6b962e2b96e6a436130788e2e988e744950864c88c643709fc, identical to the published and upstream-main copies. Column 29 is the header plus 102 identical NT=clinical-metadata;VV=v1.0.0 cells. Nothing was added that asserts more than the evidence supports."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): published with declared templates exit 0, 0 errors, 38 warnings; published with -t ms-proteomics -t human -t cell-lines -t clinical-metadata exit 0, 0 errors, plus a 'declared templates differ' warning; artifact with declared templates exit 0, 0 errors, 38 warnings; artifact with the explicit four templates exit 0, 0 errors, and the mismatch warning is gone. sdrf-tools structure/check/score exit 0 both before and after (OK / CLEAN / 97). The file is label free (MS:1002038), so convert-openms was not applicable. provenance check --record --diff-from published: OK (import plus revise entry; the changed values match the diff), exit 0. Evidence manifest schema-check: valid, and its sha256 fe876532... matches the evidence_sha256 in the provenance record."}
+  },
+  "findings": [
+    {"severity": "minor", "category": "design", "location": "factor value[dose] (column 44), all rows", "message": "Pre-existing: factor value[dose] has no matching characteristics[dose] column, and the values EC10 and 0 are not number+unit doses.", "evidence": "sdrf-tools score Design 80 both before and after; clinical-metadata characteristics[dose] uses the number_with_unit validator. This is out of scope for a declaration-only change. Correction criterion for a later PR: add characteristics[dose] with source-backed number+unit concentrations per material."},
+    {"severity": "minor", "category": "spec", "location": "comment[sdrf template] ms-proteomics column", "message": "Pre-existing: the validator warns that ms-proteomics v1.1.0 is older than the current v2.0.0.", "evidence": "The same parse_sdrf warning appears before and after. It is out of scope and does not block."}
+  ]
+}
