@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD073925.sdrf.tsv",
+  "artifact_sha256": "61696ef42dfb02deb338874f13ac27e1b92def4a8022dbb4ba26626e82b8a899",
+  "verdict": "PASS",
+  "summary": "Update of the published BigBio PXD073925 SDRF (sha256 42fab2b4...). Diff against published = comment[technical replicate] 2->1 on the 256 deuterated-channel rows plus a new characteristics[laterality] column mirroring factor value[laterality]; nothing else changed. Paper (PMC13293952, Data availability) states each deposit comprises two technical replicates using deuterated or non-deuterated labels; the pdStudy uses the TMTpro 32plex quan method with the Reporter Ions Control Channel Normalizer (requires the same sample in both series; control channels 126/127D), and experimental_design.tsv names every D channel D_<group>, n_. One source per sample carrying two labels in the same injection, technical replicate 1, is the truthful encoding and matches the format rule that channels of one multiplexed run share coordinates and are distinguished by label. Validators pass; only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent (nordic5-20261230-1206-r1); did not read the producer transcript; producer defect-audit and report treated as unverified claims; all evidence re-opened from scratchpad/PXD073925/dl with accession identity asserted (files.json projectAccessions = PXD073925; paper PMC13293952 cites PRIDE PXD073925 as the phosphoproteome deposit)."
+  },
+  "evidence_manifest": "annotations/PXD073925.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "512 rows = 16 RAW x 32 TMTpro channels; 38 columns, column order accepted by sdrf-tools structure; (source, biological replicate, technical replicate, fraction, label) coordinates all unique (0 duplicates); (source, assay name, label) unique; assay name = file stem + label for every row; technical replicate constant (1) within every data file. characteristics[laterality] is a custom free-text column (not in TERMS.tsv) paired with the existing factor value[laterality]."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 48/48 accessioned terms resolved, 0 hallucinated, 0 label mismatches, 0 UNIMOD swaps. Its 32 'wrong ontology' hits are the PRIDE TMT label accessions (PRIDE:0000516 ... PRIDE:0000876) against an MS expectation, but TERMS.tsv defines comment[label] values from PRIDE, so these are tool false positives. Live-OLS parse_sdrf runs raised only free-text warnings for treatment and strain (allowed)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Paper Methods (TMT MS): male SNI C57BL6/J WT mice, i.t. 7 uL AAV8-Di-C5 or AAV8-tdTomato, ipsilateral and contralateral L3-L5 DRGs pooled per mouse per side; AAV8-Di-C5 = AAV8-hSyn-GCN4-HWLKV; TCEP/CAA; 16 high-pH fractions; Orbitrap Ascend, ion-trap CID MS2, Orbitrap HCD SPS-MS3. pdStudy Sequest HT node (phospho analysis): Trypsin (Full), 10 ppm / 0.6 Da, Carbamidomethyl C static, Oxidation M, Phospho STY, TMTpro K dynamic, TMTpro peptide N-terminus. Data availability: two technical replicates with deuterated or non-deuterated labels; non-deuterated retained for analysis."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "Set of comment[data file] equals the 16 RAW files in PRIDE files.json for PXD073925 (Fr1-Fr16); 32 rows per RAW; comment[fraction identifier] equals the _FrN suffix on all 512 rows; SEARCH/OTHER files correctly excluded."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "16 sources = 2 treatments x 2 sides x 4 biological replicates; each source carries exactly one normal and one deuterated label, identical label->source map in all 16 files. All 16 pairs match experimental_design.tsv (126/127D GCN4_ipsi 1; 127C/128CD tdT_ipsi 1; 127N/128ND GCN4_contra 1; 128C/129CD GCN4_ipsi 2; 128N/129ND tdT_contra 1; 129C/130CD tdT_ipsi 2; 129N/130ND GCN4_contra 2; 130C/131CD GCN4_ipsi 3; 130N/131ND tdT_contra 2; 131C/132CD tdT_ipsi 3; 131N/132ND GCN4_contra 3; 132C/133CD GCN4_ipsi 4; 132N/133ND tdT_contra 3; 133C/134CD tdT_ipsi 4; 133N/134ND GCN4_contra 4; 134N/135ND tdT_contra 4). Splitting each label copy into its own source would wrongly double the biological sample count; a per-channel technical replicate 2 inside the same injection triggers techrep_varies_within_file. convert-openms -t2: 16 samples, 4 conditions (laterality|treatment), 128 file-channels each. Laterality characteristic equals factor value on all rows."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Only the two intended changes vs published; new laterality values are supported by experimental_design.tsv groups (_ipsi/_contra) and paper (lesioned ipsilateral vs intact contralateral sides of SNI mice). No new unsupported specificity; developmental stage left not available (no MS-cohort age stated); ipsi/contra same-mouse pairing not asserted since the deposit does not state it. Remaining omissions (Lys-C, MS3 HCD) are minor and pre-existing."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "sdrf-pipelines 2.0.0 parse_sdrf validate-sdrf: declared templates (cache-only) exit 0; --template ms-proteomics (live OLS) exit 0; --template vertebrates (live OLS) exit 0; warnings only (v1.1.0 version, free-text treatment/strain). parse_sdrf convert-openms -t2 exit 0 (SUCCESS, 1 TA warning). sdrf-tools structure OK; check 48/48 verified; score 100/100. python -m tools provenance check --diff-from published: OK, changed values match the diff. sdrf-tools schema-check evidence.json: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[cleavage agent details] (all rows)",
+      "message": "Only Trypsin is encoded; digestion used Trypsin and Lys-C.",
+      "evidence": "Paper Methods: digestion buffer 'containing Trypsin and Lys-C in a 1:50' ratio; pdStudy search enzyme Trypsin (Full). Pre-existing in the published file; disclosed in manifest limitations.",
+      "correction": "Optionally add a second comment[cleavage agent details] column NT=Lys-C;AC=MS:1001309 on all rows."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[label] deuterated rows",
+      "message": "Same-sample identity of D_<group> n with <group> n is explicit in the pdStudy only for the control pair 126/127D; the other 15 pairs rest on the deposited experimental_design.tsv naming plus the paper's technical-replicate statement.",
+      "evidence": "pdStudy Reporter Ions Control Channel Normalizer: control channels 126 and 127D; node requires the same sample in both series.",
+      "correction": "None required; keep the channel map in the evidence manifest."
+    },
+    {
+      "severity": "minor",
+      "category": "tooling",
+      "location": "file",
+      "message": "sdrf-tools check counts 32 wrong-ontology hits for PRIDE TMT label accessions and declared spec/template version is v1.1.0 (validator suggests v2.0.0).",
+      "evidence": "TERMS.tsv lists PRIDE as the value source for label; validator emits warnings only.",
+      "correction": "No change needed for acceptance; bump versions only in a coordinated spec migration."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[dissociation method]",
+      "message": "Only MS2 CID is encoded; reporter-ion quantification used Orbitrap HCD SPS-MS3.",
+      "evidence": "Paper LC-MS Methods.",
+      "correction": "Optional; current value correctly describes the identification spectra."
+    }
+  ]
+}

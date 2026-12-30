@@ -1,0 +1,53 @@
+# PXD073925 validation (2026-12-30); SDRF sha256 61696ef42dfb02deb338874f13ac27e1b92def4a8022dbb4ba26626e82b8a899
+## parse_sdrf validate-sdrf --template ms-proteomics --use_ols_cache_only
+WARNING: The file declares the templates ms-proteomics, vertebrates in comment[sdrf template], but it is validated against ms-proteomics
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Term: AAV8-hSyn-GCN4-HWLKV (AAV8-Di-C5), 7 uL intrathecal in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: AAV8-hSyn-tdTomato, 7 uL intrathecal in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Accession 'pride:0000627' in column 'comment[proteomics data acquisition method]': could not check that it is under parent term 'PRIDE:0000659' without a live ontology lookup
+WARNING: Label 'cid' / accession 'ms:1000133' in column 'comment[dissociation method]': agreement could not be verified (no live ontology lookup)
+There were only warnings, but 4 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+## parse_sdrf validate-sdrf --template vertebrates --use_ols_cache_only
+WARNING: The file declares the templates ms-proteomics, vertebrates in comment[sdrf template], but it is validated against vertebrates
+WARNING: SDRF specification version 'v1.1.0' predates v2.0.0 (pre-release of v2.0.0); declare 'v2.0.0' in comment[sdrf version]
+WARNING: Template 'ms-proteomics' is declared as 'v1.1.0'; the current version is v2.0.0. Update comment[sdrf template]
+WARNING: Term: AAV8-hSyn-GCN4-HWLKV (AAV8-Di-C5), 7 uL intrathecal in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: AAV8-hSyn-tdTomato, 7 uL intrathecal in column 'characteristics[treatment]', is not found in the given ontology list ncit;efo
+WARNING: Term: C57BL/6J in column 'characteristics[strain or breed]', is not found in the given ontology list ncbitaxon
+There were only warnings, but 3 ontology check(s) could not be verified without a live ontology lookup (see the warnings above).
+## sdrf-tools structure
+Structure OK: acquisition, template declaration and column order are consistent.
+## sdrf-tools check
+Hallucination Report: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261230_1206/annotations/PXD073925.sdrf.tsv
+  Terms checked:     48
+  Verified:          48
+  Hallucinated:      0
+  Label mismatches:  0
+  Wrong ontology:    32
+  UNIMOD swaps:      0
+  Cellosaurus only:  0
+  Unverified:        0
+  Status:            ISSUES FOUND
+## sdrf-tools score
+Quality Score: 100/100 (Excellent)
+
+  Completeness:  100/100 ██████████
+  Specificity:   100/100 ██████████
+  Consistency:   100/100 ██████████
+  Standards:     100/100 ██████████
+  Design:        100/100 ██████████
+## parse_sdrf convert-openms -t2
+PROCESSING: /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261230_1206/annotations/PXD073925.sdrf.tsv
+Factor columns: ['factor value[laterality]', 'factor value[treatment]']
+Characteristics columns (those covered by factor columns removed): ['characteristics[organism]', 'characteristics[organism part]', 'characteristics[biological replicate]', 'characteristics[disease]', 'characteristics[material type]', 'characteristics[developmental stage]', 'characteristics[strain or breed]', 'characteristics[sex]']
+Conditions (4): dict_keys(['ipsilateral to spared nerve injury|AAV8-hSyn-GCN4-HWLKV (AAV8-Di-C5), 7 uL intrathecal', 'ipsilateral to spared nerve injury|AAV8-hSyn-tdTomato, 7 uL intrathecal', 'contralateral to spared nerve injury|AAV8-hSyn-GCN4-HWLKV (AAV8-Di-C5), 7 uL intrathecal', 'contralateral to spared nerve injury|AAV8-hSyn-tdTomato, 7 uL intrathecal'])
+Files per condition: dict_values([128, 128, 128, 128])
+WARNING: "Warning no TA= specified. Setting to N-term or C-term if possible." occurred 512 times.
+SUCCESS (WARNINGS=1): /home/thanadol/Documents/GitHub/NordicSDRF/.claude/worktrees/nordic5_20261230_1206/annotations/PXD073925.sdrf.tsv
+    512 Fraction_Group 1
+distinct Samples: 16
+## sdrf-tools audit-corpus (repaired file as datasets/PXD073925)
+findings: none; action keep (published file: techrep_varies_within_file major + factor_without_matching_column minor)
+## note
+check 'Wrong ontology: 32' = the 32 comment[label] PRIDE TMT terms (tool expects MS terms); same as the published file, tool artifact.
