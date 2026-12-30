@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD013134.sdrf.tsv",
+  "artifact_sha256": "aba7036a34462e7e3f22069187a74a7353f2258b3b5035066f00e7b444449106",
+  "verdict": "PASS",
+  "summary": "Template-declaration update of the published BigBio SDRF. The only change is one added comment[sdrf template] column (position 25) = NT=clinical-metadata;VV=v1.0.0 on all 1410 rows; removing it reproduces the published/upstream file (sha256 0487786c...) cell for cell. factor value[compound] uses a term TERMS.tsv licenses only via clinical-metadata; none of the five declared templates (base, sample-metadata, ms-proteomics, human, cell-lines) licenses it and oncology-metadata is not declared, so the flag is real and the fix is correct. clinical-metadata requires only characteristics[disease], already present. No validator result got worse. Pre-existing issues (unquoted TMT channel-to-compound map, missing characteristics[compound], fragment tolerance not available) are recorded as minor and are outside the scope of this change.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent following CLINICAL_REVIEW.md and sdrf-adversarial-review; no producer transcript read; producer defect-audit.md treated as untrusted claims and re-derived independently."
+  },
+  "evidence_manifest": "annotations/PXD013134.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv: compound usage = clinical-metadata only; every other column's term is licensed by a declared template (biorepository/cell line/cellosaurus*/culture medium/passage number by cell-lines, age/sex by human, pooled sample/sample type by sample-metadata, rest by base/ms-proteomics). templates.yaml: clinical-metadata 1.0.0 extends sample-metadata (already declared), layer sample, usable_alone false; oncology-metadata extends clinical-metadata and is not declared, so the flag is not a false positive. clinical-metadata (not oncology-metadata) is right: drug treatments of MCF-7/RKO cell lines with no staging/grading/tumor columns; the template's own guidance names compound for drug studies. Required column characteristics[disease] present on all rows (breast cancer / colon cancer). New column placed after the existing five template columns; sdrf-tools structure OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled values changed. sdrf-tools check on the updated file: 20 terms checked, 20 verified, 0 hallucinated, CLEAN (identical to published). Live-ontology parse_sdrf validate-sdrf on the updated file returned only the comment[technical replicate] warning (the cache-only 'study sample' and PRIDE:0000627 parent warnings resolve live)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The change adds no biological claim; the template is determined by the spec from the existing factor value[compound] column. Existing compound/channel values are unchanged from the published BigBio file; their provenance (evidence manifest claim 'comment[label] and factor value[compound]') is a reconstruction by cross-validating MaxQuant reporter columns with the authors' deep-proteome matrices because the tag-assignment supplementary table was not retrieved; recorded as a minor pre-existing finding."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "comment[data file] is byte-identical to the published file: 141 unique .raw files, each on exactly 10 rows, 1410 unique (file,label) pairs, MCF-7 plexes Frac1-15,17-24 and RKO Frac01-24 as stated in the manifest. A live PRIDE/FTP re-fetch returned empty responses during this review, so the comparison to the deposit relies on the unchanged, previously published column."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 6 TMT10 plexes (MCF-7 Rep1-3 x 23 fractions, RKO Rep1-3 x 24 fractions), 60 source names (one per plex channel), each label maps to one compound consistently across all plexes (69 rows per MCF-7 channel, 72 per RKO channel), 10 compound levels incl. vehicle (DMSO). Design unchanged by this update; sdrf-tools score Design 50 before and after."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell-by-cell diff against the upstream BigBio file: deleting column 25 yields exact equality on all 1411 lines; line endings (LF) and trailing newline unchanged; no value added, removed or altered. No required clinical-metadata column was added, so nothing new needs sourcing. Evidence manifest differs from upstream only in artifact_sha256; provenance appends one revise entry whose cells_changed=1410 matches the diff."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only), exit 0 in all four runs: declared templates published vs updated = identical 3 warnings; with -t base -t sample-metadata -t ms-proteomics -t human -t cell-lines -t clinical-metadata, published adds a declared-vs-validated template mismatch warning that the update removes. Live (no cache flag) on updated: exit 0, warnings only. sdrf-tools structure OK / check CLEAN / score Completeness 85, Specificity 100, Consistency 100, Standards 100, Design 50 identical before and after. convert-openms -t2: fails identically on both (Cannot read fragment mass tolerance: not available; pre-existing). provenance check --record annotations/PXD013134.provenance.json --diff-from/--base-sdrf upstream sdrf --base-record upstream provenance.json: 4 entries OK, changed values match the diff for entry 3, exit 0. schema-check evidence manifest: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[label] / factor value[compound], rows 1-1410 (pre-existing)",
+      "message": "The TMT10 channel-to-compound assignment is reconstructed by cross-validation, not quoted from a deposited or published tag table; the local annotations/PXD013134.BLOCKED.md reached the opposite conclusion (no deposited source maps channels to compounds). Not introduced or endorsed by this change.",
+      "evidence": "Evidence manifest limitation: the Methods say tags are assigned in a Supplementary Table that could not be retrieved; map derived from evidence/channel-map.md. Correction criterion: replace or confirm the map from the Nature Communications supplementary tag table when retrievable."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "factor value[compound] (pre-existing)",
+      "message": "factor value[compound] has no matching characteristics[compound] column.",
+      "evidence": "sdrf-tools score design issue, identical before and after. Correction criterion: add characteristics[compound] mirroring the factor values (now licensed by the declared clinical-metadata template)."
+    },
+    {
+      "severity": "minor",
+      "category": "pipeline_compatibility",
+      "location": "comment[fragment mass tolerance], all rows (pre-existing)",
+      "message": "convert-openms fails because fragment mass tolerance is 'not available'.",
+      "evidence": "parse_sdrf convert-openms -t2 raises 'Cannot read fragment mass tolerance: not available' on both published and updated files. Correction criterion: populate from a source (e.g. mqpar.xml) if one becomes available."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD013134.evidence.json",
+      "message": "The evidence manifest was not extended with a claim for the new comment[sdrf template] clinical-metadata declaration, and its 'spec' source still lists only the five original templates.",
+      "evidence": "Manifest diff vs upstream changes only artifact_sha256. The provenance revise entry carries the reason. Correction criterion (optional): add a claim citing TERMS.tsv compound usage = clinical-metadata."
+    }
+  ]
+}
