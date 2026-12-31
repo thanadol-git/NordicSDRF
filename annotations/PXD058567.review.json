@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD058567.sdrf.tsv",
+  "artifact_sha256": "6d42363b74f15c550911b71d8259495150542840aa72c52856e75bb8e2a3a6d5",
+  "verdict": "PASS",
+  "summary": "Declaration-only update adding comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 on all 79 rows. Independently confirmed: characteristics[genetic modification] (EFO:0000510) is licensed only by clinical-metadata (TERMS.tsv usage; only clinical-metadata/1.0.0 yaml defines it), none of the declared templates (base, sample-metadata, ms-proteomics, human, cell-lines) license it, oncology-metadata is not declared, and clinical-metadata is the correct choice for this cell-line study. The file equals the published BigBio file byte-for-byte once column 25 is removed. No blocker or important findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-1221-r1) without producer transcript; producer defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD058567.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "45 columns on all 80 lines; six comment[sdrf template] columns contiguous (cols 20-25), new one at col 25 after cell-lines. TERMS.tsv: genetic modification usage = clinical-metadata only; grep of sdrf-templates finds it only in clinical-metadata/1.0.0/clinical-metadata.yaml. Every other header term is licensed by an already-declared template (sample type/treatment/enrichment process by sample-metadata, age/sex by human, cell line/cellosaurus accession by cell-lines, material type and disease by several). clinical-metadata extends sample-metadata (declared), its only required column characteristics[disease] is present (amelanotic melanoma 63, osteosarcoma 16). oncology-metadata (extends clinical-metadata) is not declared, so the flag is genuine. Value format NT=clinical-metadata;VV=v1.0.0 matches the latest released version in templates.yaml and the PR #13083 pattern. sdrf-tools structure: OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled values changed vs published. sdrf-tools check: CLEAN (0 label mismatches, 0 wrong ontology, 0 unverified) before and after. Declaring clinical-metadata activates its warning-level EFO validator on characteristics[genetic modification]; live-OLS parse_sdrf confirms GFP overexpression / PIPPI overexpression / PIPPI-GFP overexpression are not EFO labels (warning only, exit 0) - recorded as minor finding."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Re-fetched deposit samplesheet Lafranchi_PXD058567_samplesheet.xlsx (PRIDE PXD058567) independently: Cell Line column (A375/U2OS parental, PIPPI, GFP, PIPPI-GFP) reproduces the genetic modification counts exactly (not applicable 29, PIPPI-GFP overexpression 29, GFP overexpression 12, PIPPI overexpression 9, counting the 4 U2OS _AS/_BS runs present in PRIDE). Clinical-metadata applicability rests on TERMS.tsv and the template YAML, both re-read."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE v3 files API lists 79 .raw files (projectAccessions = PXD058567); comm against the 79 comment[data file] values shows zero differences; no duplicate data files or assay names. Unchanged vs published."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "No sample/factor cells changed (cut -f1-24,26- of the artifact is byte-identical to upstream bigbio-main datasets/PXD058567/PXD058567.sdrf.tsv, sha256 eace49b4...). Factor values (cell line, genetic modification, treatment) mirror characteristics columns; counts recomputed and consistent with samplesheet."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Only the template declaration was added; no value, column or row was added, removed or reordered beyond the single new column (cell-by-cell diff against upstream published file). No required clinical-metadata column was missing, so nothing was fabricated to satisfy the template. Oncology-specific columns are correctly not introduced for cell-line samples."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf_pipelines 2.0.0, --use_ols_cache_only): published exit 0 (2 warnings), updated exit 0 (5 warnings: +3 EFO genetic-modification warnings), updated with -t base -t sample-metadata -t ms-proteomics -t human -t cell-lines -t clinical-metadata exit 0, published with same -t set exit 0 (plus declared-vs-validated mismatch warning, resolved by the update); live-OLS run on updated file exit 0, warnings only. sdrf-tools structure OK / check CLEAN / score 96/100 both before and after (no regression). convert-openms not applicable (label free). provenance check --record annotations/PXD058567.provenance.json --diff-from/--base-sdrf upstream SDRF --base-record upstream provenance.json --require-reasons: 6 entries OK, changed values match the diff for entry 5. sdrf-tools schema-check evidence.json: valid evidence-manifest; artifact_sha256 in evidence matches the artifact."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[genetic modification] and factor value[genetic modification], 50 rows",
+      "message": "Values GFP overexpression, PIPPI overexpression and PIPPI-GFP overexpression are not EFO terms; declaring clinical-metadata now surfaces three warning-level EFO validator messages.",
+      "evidence": "parse_sdrf 2.0.0 live OLS: 'is not found in the given ontology list efo' (warning, exit 0). TERMS.tsv defines the column as the method (knockout, knockdown, overexpression...). Correction criterion for a future curation pass (out of scope for this declaration-only fix): use the EFO method term (overexpression) and carry the construct identity (PIPPI, GFP, PIPPI-GFP) in a separate licensed column so the factor distinction is preserved."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD058567.evidence.json field artifact",
+      "message": "Manifest artifact path is 'revised/PXD058567.sdrf.tsv' (inherited from the published manifest) rather than the repository path of the reviewed file.",
+      "evidence": "Upstream and local manifests both carry 'revised/PXD058567.sdrf.tsv'; artifact_sha256 is correct (6d42363b...). Correction criterion: set artifact to the path the file will have in the PR (e.g. datasets/PXD058567/PXD058567.sdrf.tsv) when next touched."
+    }
+  ]
+}
