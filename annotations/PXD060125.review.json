@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD060125.sdrf.tsv",
+  "artifact_sha256": "235afea27b13806d14d5c7b50c49dd9bf81ebea4c897d1c4dfce0fb0e3b6f313",
+  "verdict": "PASS",
+  "summary": "Round 2. The update to the published BigBio SDRF (sha256 04ea9c69...6828, identical to upstream main and to git HEAD) only renames two headers: characteristics[compound] becomes characteristics[protein] (column 8) and factor value[compound] becomes factor value[protein] (column 32). All 383 data rows are byte-identical, the template declaration (ms-proteomics v1.1.0) is unchanged, and no clinical-metadata column was added. protein (CHEBI:36080, verified) is a valid custom characteristics column under README 'Extending Templates'. TERMS.tsv does not define it, so it is reserved to no undeclared template. BigBio already accepts it as precedent: the upstream main corpus has characteristics[protein] in 56 header occurrences and factor value[protein] in 47. It describes the analyte state of a purified-protein HDX-MS reaction better than compound (clinical-only, 'applied to sample'), treatment (a perturbation), spiked compound (standards) or protein complex (wrong for apo single proteins). The validator output is identical before and after, and the audit flag clinical_columns_without_template is resolved. Both round-1 important findings are fixed.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer subagent, round 2, dispatched with the CLINICAL_REVIEW.md brief. No producer transcript was read. Producer defect-audit.md and the round-1 files were treated as untrusted claims and checked independently."
+  },
+  "evidence_manifest": "annotations/PXD060125.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv has no 'protein' term, so the column is a custom extension. README.adoc Extending Templates (line 654) requires characteristics[...] for sample metadata and a column name that is a valid ontology term: protein is CHEBI:36080 (sdrf-tools verify: label 'protein', chebi). compound, the clinical-only column, is gone. The declared template stays ms-proteomics v1.1.0 only, and no clinical or oncology column remains. factor value[protein] mirrors characteristics[protein] on all 383 rows and sits after the characteristics and comment columns. The header diff against published is exactly the two renames (sed-reverting [protein] to [compound] reproduces the published header byte for byte)."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check gives 7/7 verified, CLEAN, identical before and after. The column-name term CHEBI:36080 'protein' resolves and is not obsolete. Column values are free-text protein mixtures with species, as published. No template constrains a custom column, and validate-sdrf raises no ontology warning on them (round 1's 10 chebi/ncit/efo warnings are gone)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "PRIDE v3 PXD060125 (accession and title asserted on read) is an HDX-MS study of ANGPTL3/8 as an unfoldase of LPL. Its protocol incubates 0.5 uM ANGPTL3 or ANGPTL3/8 with 1 uM bovine LPL in D2O buffer, which confirms purified proteins with nothing applied to a sample. The 10 unique column values match the raw file names, for example Exp.B_Temp_20C_bLPL_GPIHBP1 maps to 'LPL (bovine) + GPIHBP1 (human)'. Values are unchanged from published."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "All 383 comment[data file] values are unique and unchanged: data rows are byte-identical to the published file (diff of rows 2-384 is empty)."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "No design value changed. There are 134 source names, 383 assays, label free, technical replicates 1-3. The factor name changes from compound to protein with the same 10 levels. factor value[time] is unchanged. sdrf-tools structure gives the same single pre-existing problem before and after (ExpA_ANGPTL3-8_bLPL_50s has technical replicates [2,3]; the evidence limitations document that Rep_1 is absent from the deposit)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value was added or removed. The rename removes the unsupported reading 'chemical or drug applied to sample' and asserts nothing new: 'protein' is a strictly more accurate name for values that name purified proteins. No study-level template is claimed. Round 1's clinical-metadata declaration is withdrawn (no comment[sdrf template] for clinical-metadata appears)."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "sdrf-pipelines 2.0.0 parse_sdrf validate-sdrf --use_ols_cache_only, on the declared templates and with -t ms-proteomics: exit 0, 0 errors, and output identical before and after (3 pre-existing warnings: spec v1.1.0, template v1.1.0, PRIDE:0000450 parent check needs a live lookup). sdrf-tools structure (1 problem), check (CLEAN 7/7) and score (100/100) are identical before and after. audit-corpus before: biolrep_all_ones and clinical_columns_without_template. After: biolrep_all_ones only. provenance check --record --diff-from published: OK, 2 entries (import 04ea9c69 then revise to 235afea2), and the changed values match the diff. The revise entry's evidence_sha256 e9184da3 equals the evidence file on disk. The evidence manifest is a valid evidence-manifest, and its artifact_sha256 equals the artifact. convert-openms was not needed because the file is label free."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "out_of_scope_preexisting",
+      "location": "characteristics[temperature] (column 9), characteristics[time] (column 10), factor value[time] (column 33)",
+      "message": "These columns already existed in the published file and fall outside the declared templates. TERMS.tsv defines temperature as the sampling-location temperature for environmental templates, and does not define time. Left unchanged and listed in the evidence limitations. They do not block approval and the audit does not flag them.",
+      "evidence": "TERMS.tsv usage fields. Published sha256 04ea9c69...6828."
+    },
+    {
+      "severity": "minor",
+      "category": "design_preexisting",
+      "location": "characteristics[organism], rows whose protein value mixes bovine LPL with human proteins",
+      "message": "The published file uses a single organism per run (Bos taurus for LPL-first mixtures, Homo sapiens for ANGPTL3-first mixtures), although the mixtures contain both species. The values are unchanged, and the species stays explicit in characteristics[protein]. A future pass could consider listing both organisms.",
+      "evidence": "characteristics[organism] counts are Bos taurus 303 and Homo sapiens 80. Values such as 'LPL (bovine) + GPIHBP1 (human)'."
+    },
+    {
+      "severity": "minor",
+      "category": "design_preexisting",
+      "location": "characteristics[biological replicate], all rows",
+      "message": "audit-corpus biolrep_all_ones already existed and is unchanged. Each of the 134 sources is a distinct condition with technical replicates, so a value of 1 throughout is defensible.",
+      "evidence": "audit-corpus before and after both report biolrep_all_ones."
+    }
+  ]
+}
