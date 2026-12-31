@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD047394.sdrf.tsv",
+  "artifact_sha256": "8a9b9938df36cf6f2ac4995cb6dd3cbe9b977f1a9de4952d17e490e3da6373aa",
+  "verdict": "PASS",
+  "summary": "Independent review of the clinical-metadata template declaration update. The flag clinical_columns_without_template is a true positive: characteristics[compound] and characteristics[dose] are licensed only by clinical-metadata in TERMS.tsv, and the only declared template (ms-proteomics v1.1.0, which extends sample-metadata) does not license them. The only change from the published file is one added comment[sdrf template] column (NT=clinical-metadata;VV=v1.0.0) on all 36 rows. No blocking or important issues.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer agent (nordic5-20261230-1221-r1) without producer transcript; producer defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD047394.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: compound (CHEBI:24431) and dose (NCIT:C25488) usage = clinical-metadata only. ms-proteomics/sample-metadata/base YAMLs do not define these columns (grep). oncology-metadata is not declared, so the flag is not a false positive. clinical-metadata v1.0.0 is the latest version (templates.yaml), extends sample-metadata@>=1.0.0. Its required columns are disease (own) plus organism, organism part and biological replicate (sample-metadata), and all four are present (cols 2, 4, 6, 11). The new column sits at col 30, directly after the existing comment[sdrf template] and before comment[sdrf annotation tool]. sdrf-tools structure reports OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled values changed. The new value NT=clinical-metadata;VV=v1.0.0 matches the template manifest. Under clinical-metadata, 'ciprofloxacin' passes the ChEBI/NCIT/EFO ontology validator and '0.012 ug/mL' passes number_with_unit (ug/mL is an allowed unit). With live OLS, parse_sdrf raises no ontology warnings, so PRIDE:0000627 resolves under PRIDE:0000659. sdrf-tools check reports CLEAN, 10 verified, before and after."},
+    "source_evidence": {"status": "pass", "evidence": "No biological or technical value changed. The only new claim is the template declaration, and it is backed by the spec (TERMS.tsv usage column and clinical-metadata.yaml, both cited in evidence.json). The design is ciprofloxacin treatment vs untreated E. coli K-12 MG1655. The template documentation names compound + dose as the columns for drug studies and calls the template applicable to any organism, so clinical-metadata (not oncology-metadata) is correct for a non-cancer antibiotic study."},
+    "file_mapping": {"status": "not_applicable", "evidence": "comment[data file] (col 27) is byte-identical to the published file. The update does not touch file mapping. There are 36 rows with distinct .d.zip files, as in the published file."},
+    "design_consistency": {"status": "pass", "evidence": "Factors (compound, sampling time), arms (18 ciprofloxacin and 18 control rows, compound/dose not applicable for controls), 3 biological replicates x 6 time points per arm, and source names are all unchanged from the published file. Adding the template column has no effect on the design."},
+    "omission_safety": {"status": "pass", "evidence": "Cell-by-cell diff (python csv): removing column 30 gives rows equal to the published file. `cut -f1-29,31-` is byte-identical to the published file (cmp), and the published copy's sha256 89bee5e7... matches fresh upstream main datasets/PXD047394. Column 30 holds one value on all 36 rows. No required column was added, so no other value needs a source. Nothing is asserted beyond the template licensing."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0) gives exit 0, warnings only, for both declared templates and with -t ms-proteomics -t clinical-metadata, on the published file and the update. The update clears the published file's 'declares ms-proteomics but validated against ms-proteomics, clinical-metadata' warning. The remaining warnings (sdrf version v1.1.0, ms-proteomics VV v1.1.0) are present in both versions, and the live run clears the PRIDE parent warning. sdrf-tools structure OK, check CLEAN and score 100/100 on all axes, both before and after. provenance check --diff-from the published file: 2 entries OK, and the changed values match the diff. evidence.json is a valid evidence-manifest whose artifact_sha256 equals the reviewed hash. The file is label-free, so convert-openms -t2 does not apply."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "column characteristics[strain or breed]",
+      "message": "TERMS.tsv licenses strain or breed only via vertebrates/invertebrates/plants, and none of these covers bacteria. This was already in the published file and no validator flags it.",
+      "evidence": "TERMS.tsv usage = vertebrates, invertebrates, plants; the file declares neither of these."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "comment[sdrf version], comment[sdrf template] (ms-proteomics)",
+      "message": "The file declares sdrf version v1.1.0 and ms-proteomics v1.1.0, and the validator warns that v2.0.0 is current. This was already in the published file and is out of scope for this fix.",
+      "evidence": "parse_sdrf warnings identical before and after."
+    }
+  ]
+}
