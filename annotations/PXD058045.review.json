@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD058045.sdrf.tsv",
+  "artifact_sha256": "151771c67f48434dfde6bee5832a1bacf99c68ba5d099bdf6d47851e30d6aa14",
+  "verdict": "PASS",
+  "summary": "Independent review of the clinical-metadata template declaration fix (flag clinical_columns_without_template). The only change from the published BigBio file is one added comment[sdrf template] column = NT=clinical-metadata;VV=v1.0.0 on all 480 rows (inserted after the three existing template columns); all other 47 columns are cell-identical. characteristics[compound] is licensed only by clinical-metadata, none of the declared templates (ms-proteomics, human, cell-lines; human and cell-lines extend sample-metadata) license it, oncology-metadata is not declared, and the required column characteristics[disease] is present. Validators show no errors and no regression.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-1221-r1); no producer transcript read; producer defect-audit.md treated as untrusted claims and re-derived; leftover partial review output from an interrupted earlier review ignored and overwritten"
+  },
+  "evidence_manifest": "annotations/PXD058045.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv usage: characteristics[compound] = clinical-metadata only; all other characteristics columns licensed by human, cell-lines or sample-metadata (sample type, pooled sample, disease, which human/cell-lines extend per templates.yaml). factor value[compound] mirrors it. clinical-metadata 1.0.0 extends sample-metadata; its only required column characteristics[disease] is present (chronic myeloid leukemia); sample-metadata required organism, organism part and biological replicate are present. oncology-metadata (extends clinical-metadata) not declared, so the flag is real. No oncology-only columns (disease staging etc.) present, so clinical-metadata, not oncology-metadata, is the right minimal template for a K562-lysate compound CETSA study. sdrf-tools structure OK before and after."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled values changed. sdrf-tools check CLEAN (19/19 verified) before and after. The newly active clinical-metadata compound ontology check emits warnings only (UNC737, NMSP830, AS18422856 not in ChEBI/NCIT/EFO; DMSO not matched as label), all warning-level by template design, on pre-existing values."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "Template choice traced to TERMS.tsv and clinical-metadata.yaml; evidence manifest sha256s for both match the local spec files. PRIDE PXD058045 (accession asserted) title 'K562 lysate CHKA target engagement with CETSA', disease chronic myeloid leukemia, Homo sapiens, protocol describes UNC0638/UNC737/DMSO compound treatment, supporting a compound-treatment (clinical-metadata) declaration."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE files/all (projectAccessions = PXD058045) has 30 .raw files; the 30 unique comment[data file] values match exactly. Unchanged from published."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Design unchanged: 480 rows, 30 runs, 16 TMT channels, 16 source names, factor value[compound] equals characteristics[compound]. convert-openms -t2 rc 0 before and after; openms.tsv and experimental_design.tsv byte-identical."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell-by-cell diff vs published (= fresh bigbio main, sha256 1734b0f8...) shows only the inserted column; no values added, removed or altered; no required column needed to be added. The declaration asserts nothing beyond what the existing compound column requires."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): published declared templates rc 0 warnings only; revised declared templates rc 0 warnings only; with -t ms-proteomics -t human -t cell-lines -t clinical-metadata rc 0 for both (published additionally warns its declaration lacks clinical-metadata; revised does not). sdrf-tools structure OK/OK, check CLEAN/CLEAN, score 94/94. convert-openms -t2 rc 0, identical outputs. provenance check --diff-from published: OK, 2 entries, changed values match diff. evidence schema-check valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "characteristics[compound] / factor value[compound]",
+      "message": "NMSP830 and AS18422856 are not mentioned in the PRIDE project record (which names only UNC0638, UNC737, DMSO; 3 replicates x 3 conditions), and DMSO could use the ontology label. Pre-existing and unchanged by this fix.",
+      "evidence": "PRIDE v3 project record text; new clinical-metadata compound ontology warnings. Correction criterion: in a separate change, confirm the extra compounds from the publication/raw-file design or remove them, and consider 'dimethyl sulfoxide'."
+    },
+    {
+      "severity": "minor",
+      "category": "pre-existing",
+      "location": "file",
+      "message": "comment[technical replicate] missing (validator recommended; sdrf-tools score lists it as ms-proteomics required) and generic source names; pre-existing, not worsened.",
+      "evidence": "parse_sdrf warning and sdrf-tools score 94 identical before/after. Correction criterion: add comment[technical replicate] in a separate source-backed change."
+    }
+  ]
+}
