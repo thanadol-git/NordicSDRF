@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD045597.sdrf.tsv",
+  "artifact_sha256": "1c6a5b699a231d6a10faba35fbcb056f1b5e8986e6f6cedf7057cea556f30a78",
+  "verdict": "PASS",
+  "summary": "Scoped update (clinical_columns_without_template): one comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 column added on all 30 rows after the existing template columns; no other cell differs from the published/upstream file. characteristics[genetic modification] is licensed only by clinical-metadata; clinical-metadata required columns and inherited sample-metadata required columns are present; no errors before or after; the only new validator message is a warning-level EFO check on the unchanged pre-existing value 'wild type', judged not a regression.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; no producer transcript read; producer defect-audit.md treated as untrusted claims and independently re-derived"
+  },
+  "evidence_manifest": "annotations/PXD045597.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: 'genetic modification' usage = clinical-metadata only; every other column is licensed by base/ms-proteomics/cell-lines/sample-metadata (comment[dataset], comment[enrichment] absent from TERMS, not clinical-specific). Declared before: ms-proteomics v1.1.0, cell-lines v1.1.0 (neither extends clinical-metadata); oncology-metadata not declared, so the flag is a true positive. clinical-metadata v1.0.0 required: characteristics[disease] (present); sample-metadata required organism, organism part, biological replicate (present); cell-lines required cell line, disease, cellosaurus accession (present). Declaring clinical-metadata (layer: sample) also satisfies cell-lines' 'requires layer: sample'. sdrf-tools structure OK before and after."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled values changed. The added value NT=clinical-metadata;VV=v1.0.0 matches templates.yaml (latest 1.0.0). Pre-existing warnings unchanged (Hep-G2 synonym label, mods Diethyl/Hex flagged by sdrf-tools check but are valid UNIMOD:518/UNIMOD:41 names). The newly surfaced warning 'wild type' not in EFO is on an unchanged value and is reported as a minor finding."},
+    "source_evidence": {"status": "pass", "evidence": "The only new claim (template-clinical-metadata) cites TERMS.tsv and clinical-metadata.yaml; their recorded sha256 values (ab19d9f1..., d61ec061...) match the local spec files. Clinical-metadata rather than oncology-metadata is appropriate: the file carries no tumour staging/grading/outcome columns; the only column needing a sample-layer clinical licence is genetic modification. Biological values are unchanged from the BigBio-published file."},
+    "file_mapping": {"status": "not_applicable", "evidence": "comment[data file] column is byte-identical to the published file (30 unique raw files, no duplicates); this update does not touch file mapping."},
+    "design_consistency": {"status": "pass", "evidence": "30 rows, 5 cell lines x 6 runs, factor value[cell line] matches characteristics[cell line] on every row; unchanged from published. Label-free, so convert-openms -t2 not applicable."},
+    "omission_safety": {"status": "pass", "evidence": "Cell-by-cell diff: inserting column 17 (comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0) into the published file reproduces the revised file exactly (31x40). Published copy is byte-identical to fresh upstream main (sha256 4037ee8c...). No value added, removed or made more specific; upstream provenance entries 0-2 and evidence sources/claims preserved verbatim, only appended."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0): published declared templates exit 0 warnings only; published -t ms-proteomics -t cell-lines -t clinical-metadata exit 0 warnings only (already includes the 'wild type' EFO warning); revised declared templates exit 0 warnings only (cache-only and live OLS); revised with -t clinical-metadata exit 0. sdrf-tools structure OK/OK, check 3 flagged/3 flagged (same), score 98/98. provenance check --record --diff-from upstream --base-sdrf upstream --base-record upstream: OK, 4 entries, changed values match diff for entry 3. sdrf-tools schema-check evidence: valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[genetic modification], rows 1-30",
+      "message": "Value 'wild type' is a genotype, not a modification method, and is not an EFO term; declaring clinical-metadata enables its warning-level EFO check, so the warning now appears with declared templates. Not a regression: value unchanged, zero errors, and validating the published file against clinical-metadata gives the identical warning.",
+      "evidence": "TERMS.tsv defines genetic modification as the method (knockout, knockdown, ...); clinical-metadata.yaml lists 'wild type' as a characteristics[genotype] example. Live OLS validation reports 'wild type' not found in efo.",
+      "correction": "In a separate follow-up, set characteristics[genetic modification] to 'not applicable' for these unmodified lines (or move 'wild type' to characteristics[genotype]); out of scope for this template-declaration fix."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "scratchpad/PXD045597/defect-audit.md",
+      "message": "Producer note says inherited sample-metadata declares no required columns; it requires organism, organism part and biological replicate. All are present, so the conclusion stands.",
+      "evidence": "sample-metadata/1.0.0/sample-metadata.yaml requirement: required on those three columns.",
+      "correction": "Correct the note wording; no SDRF change needed."
+    }
+  ]
+}
