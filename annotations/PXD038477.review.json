@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD038477.sdrf.tsv",
+  "artifact_sha256": "9fff6bbb8d18b5af69163bcb51db36173bb68483c9817e094bf12387d365fcc5",
+  "verdict": "PASS",
+  "summary": "Independent review of the clinical-metadata template declaration update. The only change from the published BigBio file (sha256 3ded2094...) is one added comment[sdrf template] column = NT=clinical-metadata;VV=v1.0.0 on all 8 rows. That declaration is required because characteristics[genetic modification] is licensed only by clinical-metadata. No blocker or important findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-1221-r1) without producer transcript; producer defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD038477.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: genetic modification usage = clinical-metadata only. Declared templates ms-proteomics, human and dia-acquisition (v1.1.0) do not license it, and their YAMLs do not list it; only clinical-metadata/1.0.0/clinical-metadata.yaml line 207 does. oncology-metadata is not declared, so the flag is a true positive. The other characteristics columns are licensed by declared templates (ancestry/age/sex by human; organism/organism part/cell type/material type/biological replicate by base/ms-proteomics/human; disease by sample-metadata/human). clinical-metadata 1.0.0 requires characteristics[disease] (present: normal). Its parent sample-metadata requires organism, organism part and biological replicate, all present. The template is usable_alone:false and is combined with human + ms-proteomics as templates.yaml instructs. The new column is placed after the existing template columns, and sdrf-tools structure is OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value changed. sdrf-tools check: CLEAN, 12/12 verified, both before and after. The new value is a template declaration, not an ontology term. Declaring the template adds a warning-level EFO check that reports the two free-text genetic-modification values. This is a pre-existing condition that is now visible, not a regression (see minor finding)."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE PXD038477 (projectAccessions verified) is the LIRIL2R lncRNA knockdown study in human CD4+ regulatory T cells. It is not an oncology study, so clinical-metadata, not oncology-metadata, is the right template. The evidence claim clinical-template-declaration cites the TERMS.tsv and clinical-metadata 1.0.0 specification sources. Biological values are unchanged from the published, previously reviewed file."},
+    "file_mapping": {"status": "pass", "evidence": "The 8 comment[data file] values exactly match the 8 .raw files in the PRIDE v3 files/all listing for PXD038477. The column is unchanged from the published file."},
+    "design_consistency": {"status": "pass", "evidence": "8 runs: LNA1 gapmer knockdown R1-R4 and non-targeting LNA control R1-R4. Each has a distinct source name and a biological replicate of 1-4 per group, with fraction and technical replicate 1. factor value[genetic modification] matches characteristics. The design is unchanged from the published file."},
+    "omission_safety": {"status": "pass", "evidence": "Cell-by-cell diff against the published SDRF: removing column 37 makes the files identical (9 rows; 39 vs 38 columns; same LF endings and trailing newline). No value was added beyond the template declaration, and no evidence-backed value was dropped. The provenance record keeps the 3 published entries unchanged as a prefix and adds entry 3 (revise), which matches the diff exactly."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): exit 0 both before and after, warnings only, on the declared templates. With -t ms-proteomics -t human -t dia-acquisition -t clinical-metadata: the published file gives warnings plus a declared-vs-validated template mismatch; the revised file gives warnings and no mismatch. A live OLS run on the revised file also exits 0 with warnings only. The added EFO warnings for the 2 genetic-modification values appear identically when the published file is validated with clinical-metadata, so the file is not worse. sdrf-tools structure OK, check CLEAN 12/12 and score 99/100, the same before and after. Not multiplexed (label-free DIA), so convert-openms does not apply. provenance check --diff-from/--base-sdrf <upstream sdrf> --base-record <upstream provenance.json>: OK, 4 entries, changed values match the diff. The upstream bigbio-main copy is byte-identical to the scratchpad published copy. Entry 3 evidence_sha256 400f306b... equals the current evidence.json. schema-check evidence.json: valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[genetic modification] and factor value[genetic modification], rows 1-8",
+      "message": "Free-text values 'LIRIL2R knockdown (LNA1 gapmer)' and 'non-targeting LNA control' are not EFO terms. The declared clinical-metadata template now reports this as a warning.",
+      "evidence": "This existed before the update (the published file gives the same warnings when validated against clinical-metadata) and does not block. Possible later improvement: use a method term (for example an EFO knockdown term) and record the LIRIL2R target and the LNA gapmer reagent in separate columns."
+    },
+    {
+      "severity": "minor",
+      "category": "spec",
+      "location": "characteristics[time], rows 1-8",
+      "message": "characteristics[time] is not a TERMS.tsv term under any template. This existed before the update and the change does not affect it.",
+      "evidence": "TERMS.tsv has no 'time' row. Could be reviewed later against the 'sampling time' term (clinical-metadata)."
+    }
+  ]
+}
