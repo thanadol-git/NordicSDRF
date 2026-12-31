@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD045258.sdrf.tsv",
+  "artifact_sha256": "16fc3f1cca9c63b8b559a50b013c477692094008948758417cbc0ff3696d22a1",
+  "verdict": "PASS",
+  "summary": "Template-declaration fix for clinical_columns_without_template. The only change from the published BigBio SDRF (sha256 ce5cbf19..., identical to fresh upstream main) is one added column comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 on all 30 rows at column 24. characteristics[genetic modification] (and its factor value) is licensed only by clinical-metadata in TERMS.tsv; none of ms-proteomics, human, cell-lines (or sample-metadata/base) licenses it. Errors stay 0; the two new warnings are a pre-existing latent condition surfaced, not a regression.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; no producer transcript read; producer defect-audit.md claims re-verified against spec, published file and own tool runs"
+  },
+  "evidence_manifest": "annotations/PXD045258.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv: genetic modification usage = clinical-metadata only. Declared templates ms-proteomics 1.1.0, human 1.1.0, cell-lines 1.1.0 extend sample-metadata 1.0.0 -> base 1.1.0; none lists characteristics[genetic modification] (grep of all template YAMLs: only clinical-metadata/1.0.0). oncology-metadata not declared, so the flag is genuine. clinical-metadata 1.0.0 required columns: characteristics[disease] (present, 'normal' x30); sample-metadata required organism/organism part/biological replicate all present. templates.yaml: clinical-metadata layer sample, usable_alone false, combine with organism template (human) + technology template (ms-proteomics) - satisfied. oncology-metadata inappropriate: HEK293T, disease normal, no tumour columns. New template column placed contiguous with existing comment[sdrf template] columns; sdrf-tools structure OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled value changed. sdrf-tools check: 12/12 terms verified, CLEAN, before and after. The clinical-metadata EFO check on characteristics[genetic modification] (error_level warning) flags 'GFP-TLNRD1' and 'GFP alone (control)' as not EFO terms; the same two warnings appear on the published file when validated with -t clinical-metadata, so they are pre-existing and only now surfaced by honest declaration (see minor finding)."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The only new claim is the template declaration, backed by spec TERMS.tsv and clinical-metadata.yaml (evidence sources terms-tsv, clinical-template). All biological/technical values are byte-identical to the published BigBio file, so no new sample-level claim requires source re-verification."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "comment[data file] unchanged from published: 30 unique .raw files, no duplicates; provenance revise entry lists the same 30 runs."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "Recomputed: 6 source names (GFP control rep1-3, GFP-TLNRD1 rep1-3) x 5 fraction identifiers = 30 rows; characteristics[genetic modification] equals factor value[genetic modification] on every row; one technical replicate. Unchanged from published."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Cell-by-cell diff vs published: removing column 24 yields identical rows (31 lines, header included); trailing newline identical. No values added, removed or reinterpreted; no required column needed adding."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): published declared-only exit 0, 0 errors, 4 warnings; published -t ms-proteomics -t human -t cell-lines -t clinical-metadata exit 0, 0 errors, 7 warnings incl. declared!=validated mismatch; artifact declared-only exit 0, 0 errors, 6 warnings; artifact with the 4 templates explicit exit 0, 0 errors, 6 warnings, no mismatch warning. sdrf-tools structure OK / check CLEAN 12/12 / score 99/100 before and after (no regression). audit-corpus rerun: before inspect (clinical_columns_without_template major, fractionation_unspecified minor), after keep (fractionation_unspecified minor). provenance check --diff-from published (with and without --base-sdrf): 2 entries OK, changed values match diff. evidence manifest schema-check valid; evidence_sha256 in provenance matches evidence.json (fa850431...). Label-free, convert-openms not required."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[genetic modification] and factor value[genetic modification], rows 1-30",
+      "message": "Values 'GFP-TLNRD1' / 'GFP alone (control)' are free-text construct names, not EFO method terms; declaring clinical-metadata surfaces 2 warning-level EFO warnings (warnings 4 -> 6 on declared-only validation). Judged not a regression: the same warnings occur on the published file under the template set the spec requires for this column, errors stay 0, and no content changed.",
+      "evidence": "parse_sdrf on published file with -t clinical-metadata emits the same two warnings; clinical-metadata.yaml validator error_level: warning; TERMS.tsv describes the column as HOW the modification was done (e.g. overexpression, transfection).",
+      "correction": "Out of scope for this fix (no values change). A future value fix could encode the method with an EFO term (e.g. overexpression/transfection) and move the bait identity (GFP-TLNRD1 vs GFP) into another column, keeping the factor."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "scratchpad/PXD045258/defect-audit.md",
+      "message": "Producer note says clinical-metadata newly licenses characteristics[enrichment process] as a side effect; that column is already licensed via sample-metadata, which all three declared templates extend.",
+      "evidence": "sample-metadata/1.0.0/sample-metadata.yaml line 338 defines characteristics[enrichment process]; ms-proteomics, human, cell-lines all extend sample-metadata@>=1.0.0.",
+      "correction": "Drop or correct the side-effect remark in any PR text; no SDRF change needed."
+    }
+  ]
+}

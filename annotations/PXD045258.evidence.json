@@ -22,6 +22,16 @@
       "id": "raw-header",
       "kind": "deposited raw file",
       "location": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2024/01/PXD045258/180515_GFP_R1_111.raw (instrument string 'Q Exactive' in header)"
+    },
+    {
+      "id": "terms-tsv",
+      "kind": "specification",
+      "location": "sdrf-proteomics/TERMS.tsv (bigbio/proteomics-sample-metadata @ 03df7bc7): row 'genetic modification' usage = clinical-metadata only"
+    },
+    {
+      "id": "clinical-template",
+      "kind": "specification",
+      "location": "sdrf-proteomics/sdrf-templates/clinical-metadata/1.0.0/clinical-metadata.yaml (@ 03df7bc7): defines characteristics[genetic modification] (optional); only required column characteristics[disease]"
     }
   ],
   "claims": [
@@ -51,11 +61,22 @@
         "raw-header"
       ],
       "evidence": "Protocol text and raw header say Q Exactive; PRIDE's 'Orbitrap Fusion Lumos' field is contradicted."
+    },
+    {
+      "id": "clinical-template",
+      "location": "comment[sdrf template] (4th occurrence) rows 1-30",
+      "value": "NT=clinical-metadata;VV=v1.0.0",
+      "source_ids": [
+        "terms-tsv",
+        "clinical-template"
+      ],
+      "evidence": "TERMS.tsv licenses characteristics[genetic modification] only via clinical-metadata; the file uses it (and factor value[genetic modification]) on every row, so it must declare clinical-metadata v1.0.0. The template's one required column, characteristics[disease], is already present (normal); no values changed."
     }
   ],
   "limitations": [
     "PRIDE metadata lists Orbitrap Fusion Lumos but protocol, paper Methods and the RAW header agree on Q Exactive; annotation follows the latter.",
     "Cell type and developmental stage are `not available`.",
     "The pulldown is of transiently expressed GFP-tagged baits; modelled as genetic modification factor."
-  ]
+  ],
+  "artifact_sha256": "16fc3f1cca9c63b8b559a50b013c477692094008948758417cbc0ff3696d22a1"
 }
