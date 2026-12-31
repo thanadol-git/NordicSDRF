@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "artifact": "annotations/PXD057148.sdrf.tsv",
+  "artifact": "PXD057148.sdrf.tsv",
   "dataset": "PXD057148",
   "sources": [
     {
@@ -22,6 +22,16 @@
       "id": "cellosaurus",
       "kind": "cell line lookup",
       "location": "sdrf-tools cellline lookup HEK293 (CVCL_0045)"
+    },
+    {
+      "id": "sdrf-terms-tsv",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata/blob/master/sdrf-proteomics/TERMS.tsv"
+    },
+    {
+      "id": "sdrf-templates-clinical-metadata-1.0.0",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/sdrf-templates/tree/main/clinical-metadata/1.0.0"
     }
   ],
   "claims": [
@@ -125,11 +135,22 @@
         "pride"
       ],
       "evidence": "Protocol says only 'alkylated'; PRIDE PTM string MOD:00397 iodoacetamide derivatized residue. Reduction reagent not stated."
+    },
+    {
+      "id": "template-clinical-metadata",
+      "location": "comment[sdrf template] (fifth occurrence)",
+      "value": "NT=clinical-metadata;VV=v1.0.0",
+      "source_ids": [
+        "sdrf-terms-tsv",
+        "sdrf-templates-clinical-metadata-1.0.0"
+      ],
+      "evidence": "TERMS.tsv lists clinical-metadata as the only template for characteristics[genetic modification], which the SDRF already carries (ATP6AP1-FLAG overexpression vs not applicable); clinical-metadata 1.0.0 requires only characteristics[disease] (present) on top of sample-metadata's organism, organism part and biological replicate (all present). No values changed."
     }
   ],
   "limitations": [
     "Raw zip contents not inspected; file list from DIA-NN log.",
     "DIA-NN used a mouse FASTA for human HEK293 data (log); not reflected in SDRF.",
     "Whole-cell lysate DDA samples described in the processing protocol are not in this deposit (PARTIAL submission)."
-  ]
+  ],
+  "artifact_sha256": "76d2e27143f66c8482bb61e20d1bb543489c80218d460a6d141c5f971b8ae740"
 }

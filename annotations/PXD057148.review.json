@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD057148.sdrf.tsv",
+  "artifact_sha256": "76d2e27143f66c8482bb61e20d1bb543489c80218d460a6d141c5f971b8ae740",
+  "verdict": "PASS",
+  "summary": "Update of the published BigBio SDRF (sha256 469df9af..., identical to fresh upstream main) that only adds a fifth comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 on all 9 rows. characteristics[genetic modification] and factor value[genetic modification] are licensed only by clinical-metadata in TERMS.tsv, none of the declared templates (ms-proteomics, human, cell-lines, dia-acquisition, all extending sample-metadata) and no oncology-metadata licenses them, so the flag is genuine and clinical-metadata (not oncology) is the correct fix for a non-cancer HEK293 IP-MS study. Validation stays exit 0 with warnings only; the one new warning (EFO lookup on the unchanged free-text genetic modification value) surfaces a pre-existing value issue and is not a regression.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; no producer transcript read; producer defect-audit.md treated as untrusted claims and independently re-checked"
+  },
+  "evidence_manifest": "annotations/PXD057148.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Header mapped to TERMS.tsv usage: every column is licensed by a declared template except characteristics[genetic modification] and factor value[genetic modification] (usage: clinical-metadata only). Declared templates' extends chains (dia-acquisition->ms-proteomics->sample-metadata->base; human, cell-lines->sample-metadata) do not include clinical-metadata; oncology-metadata (which extends clinical-metadata) is not declared, so the flag is not a false positive. clinical-metadata 1.0.0 extends sample-metadata, usable_alone false, layer sample; no mutually_exclusive_with conflict with human/cell-lines/ms-proteomics. Its only required column characteristics[disease] is present (not available, 9/9). New column placed at index 28, directly after the four existing comment[sdrf template] columns; 48 columns on all 10 lines; sdrf-tools structure OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled value changed. sdrf-tools check: 7 verified, 0 hallucinated/mismatched, CLEAN before and after. Pre-existing warnings unchanged (actinonin not in NCIT/EFO; plain-text acquisition method). Declaring clinical-metadata activates its warning-level EFO check on characteristics[genetic modification]; 'ATP6AP1-FLAG overexpression' is not an EFO term (confirmed with a live OLS run). The same warning is produced on the published file when validated with -t clinical-metadata, i.e. the value was already non-conformant to the only template that defines the column; the change exposes it rather than introducing it."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The only new claim (template-clinical-metadata) is backed by spec sources cited in the evidence manifest (TERMS.tsv, clinical-metadata 1.0.0 YAML), re-opened and confirmed. Study is ATP6AP1-FLAG IP-MS in HEK293 (CVCL_0045) with actinonin vs ethanol; no cancer/oncology content, so clinical-metadata rather than oncology-metadata is correct. No biological value was added or changed."
+    },
+    "file_mapping": {
+      "status": "not_applicable",
+      "evidence": "Cell-by-cell diff against the published file: removing the inserted column reproduces every published row exactly; comment[data file] values (9 .d runs) unchanged."
+    },
+    "design_consistency": {
+      "status": "not_applicable",
+      "evidence": "No sample, factor, replicate or label value changed (cell-by-cell identical apart from the added template column); factors genetic modification x treatment remain encoded in characteristics + factor value columns."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Only one column added; no values asserted beyond what the spec licenses; no required column added; nothing removed. Provenance check (--diff-from published) OK: 1 column, 9 cells, reason claim:template-clinical-metadata; evidence_sha256 in the revise entry matches the evidence file on disk."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, OLS cache): published declared templates exit 0 (4 warnings); published with -t clinical-metadata exit 0 (6 warnings incl. template-mismatch and genetic-modification EFO); updated declared templates exit 0 (5 warnings = previous 4 + genetic-modification EFO); updated with -t clinical-metadata -t ms-proteomics -t human -t cell-lines -t dia-acquisition exit 0 (same 5, template-mismatch warning gone); updated online OLS run exit 0, warnings only. sdrf-tools structure OK, check CLEAN, score 97/100/100/100/100 before and after (no change). convert-openms not applicable (label-free). provenance check --diff-from published: OK. schema-check evidence: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[genetic modification] and factor value[genetic modification], rows 1-5",
+      "message": "Value 'ATP6AP1-FLAG overexpression' is free text describing the construct; clinical-metadata defines the column as the modification method (EFO, e.g. 'overexpression'), so declaring the template yields a warning-level EFO miss.",
+      "evidence": "parse_sdrf live OLS: 'Term: ATP6AP1-FLAG overexpression ... is not found in the given ontology list efo' (warning, exit 0). Pre-existing value; identical warning on the published file under -t clinical-metadata. Correction criterion (separate, value-changing PR): use the EFO method term (overexpression) and carry the construct in another column if desired."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "scratchpad/PXD057148/defect-audit.md; annotations/PXD057148.report.md line 10",
+      "message": "Producer notes slightly misstate state: audit claims sdrf-tools score 100/100/100 (actual completeness 97, unchanged); report.md still says no directory exists in sdrf-annotated-datasets although this is an update of the published upstream file.",
+      "evidence": "sdrf-tools score shows Completeness 97/100 before and after (missing recommended developmental stage). Correction criterion: fix prose; no SDRF impact."
+    }
+  ]
+}
