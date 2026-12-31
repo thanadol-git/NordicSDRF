@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD046843.sdrf.tsv",
+  "artifact_sha256": "44e5d9739f128d5763059b1c4e614aee3fcc4cb4ea3d7640edddf9b7f2a94914",
+  "verdict": "PASS",
+  "summary": "Template-declaration fix for flag clinical_columns_without_template. The only change from the published BigBio file (sha256 636a8340...c772a6) is one added comment[sdrf template] column = NT=clinical-metadata;VV=v1.0.0 on all 32 rows. characteristics[compound] is licensed only by clinical-metadata, the study is non-oncology mouse limb ischemia, the required columns are present, and validators show no new errors.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-1221-r1); producer transcript not read; defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD046843.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv row 'compound' (characteristics, CHEBI:24431) has usage clinical-metadata only. The declared ms-proteomics v1.1.0 (extends base) and vertebrates v1.1.0 (extends sample-metadata) do not list it, and oncology-metadata (extends clinical-metadata) is not declared, so the flag is genuine. characteristics[treatment] is licensed by sample-metadata. The required columns of clinical-metadata 1.0.0 (disease) and sample-metadata (organism, organism part, biological replicate) are all present. The new column is the third comment[sdrf template], directly after the existing two. 43 columns on all 33 lines. sdrf-tools structure OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value changed. The one new value NT=clinical-metadata;VV=v1.0.0 matches templates.yaml (clinical-metadata latest 1.0.0). With the template declared, its warning-level ontology check runs on 4 free-text characteristics[compound] values. These values are unchanged from the published file, and the published file gives the same 4 warnings when it is validated against the correct template set (-t clinical-metadata). The change exposes them; it does not cause them (see minor finding). sdrf-tools check CLEAN before and after."},
+    "source_evidence": {"status": "pass", "evidence": "PRIDE v3 record PXD046843 (title on limb-threatening ischemia; keywords cell therapy, MSCs, ECFCs; disease Limb ischemia; Balb-c nude mice with femoral artery ligation) confirms a non-oncology interventional study. clinical-metadata, not oncology-metadata, is the correct template. The new evidence claim clinical-template-declared cites the TERMS.tsv and clinical-metadata.yaml spec sources, and they support it."},
+    "file_mapping": {"status": "pass", "evidence": "comment[data file] is byte-identical to the published file: 32 label-free DIA raw files, unchanged. The cell-by-cell diff shows no other changes."},
+    "design_consistency": {"status": "pass", "evidence": "No sample, factor, replicate or label value changed. factor value[treatment] and factor value[compound] are the same as published. Label free sample on all 32 rows, so convert-openms -t2 does not apply."},
+    "omission_safety": {"status": "pass", "evidence": "A cell-by-cell diff of the published file (42 cols) against the artifact (43 cols), with column 21 removed, is identical on all 33 lines. Nothing was added beyond the template declaration and no required column was invented. The published provenance entries 1-3 and the evidence sources and claims were preserved verbatim. Only one source pair, one claim, one provenance entry and artifact_sha256 were appended or updated."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only), exit 0 with 0 errors in all four runs. Published, declared templates: 7 warnings. Artifact, declared templates: 11 warnings (the +4 are the compound ontology warnings). Published with -t ms-proteomics -t vertebrates -t clinical-metadata: 12 warnings, including a declared-versus-validated template mismatch. Artifact with the same templates: 11 warnings (the mismatch is gone). sdrf-tools structure/check/score: exit 0, OK/CLEAN/100 both before and after. provenance check --record --diff-from --base-sdrf --base-record (upstream files): 4 entries OK, entry 3 changed values match the diff, exit 0. schema-check on the evidence manifest: valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[compound] and factor value[compound], rows 1-32",
+      "message": "These 4 values are pre-existing free text, not ChEBI/NCIT/EFO terms: AT-ECFCs + AT-MSCs (human adipose-derived), i.m.; CB-ECFCs + AT-MSCs (human cord blood ECFC), i.m.; saline (ischemic control); none (sham). The clinical-metadata template now reports them at warning level. Follow-up (out of scope for this declaration-only fix): move the cell-therapy descriptions out of compound into treatment/sample description, or use valid terms (for example ChEBI saline, and not applicable for sham). Then keep the factor value column consistent.",
+      "evidence": "The same 4 warnings appear for the published file with -t clinical-metadata. Error level is warning, so this does not block BigBio CI."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "characteristics[age]",
+      "message": "Pre-existing and unrelated to this flag: TERMS.tsv lists characteristics[age] only under the human template, and neither the declared templates nor clinical-metadata license it. No action is needed for this fix.",
+      "evidence": "TERMS.tsv usage for age = human. The validator emits no warning for it."
+    }
+  ]
+}
