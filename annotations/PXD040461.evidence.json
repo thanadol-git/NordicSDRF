@@ -32,6 +32,16 @@
       "id": "paper",
       "kind": "publication",
       "location": "doi:10.1128/aem.01510-23, PMID 38095456, PMC10807428 (abstract only; full text not open access, Europe PMC fullTextXML returns HTTP 500)"
+    },
+    {
+      "id": "terms",
+      "kind": "specification",
+      "location": "sdrf-proteomics spec TERMS.tsv (sdrf-skills/spec/sdrf-proteomics/TERMS.tsv): phenotype usage = clinical-metadata only; disease allow_not_applicable = true"
+    },
+    {
+      "id": "clinical-template",
+      "kind": "specification",
+      "location": "sdrf-skills/spec/sdrf-proteomics/sdrf-templates/clinical-metadata/1.0.0/clinical-metadata.yaml (characteristics[disease] requirement: required; characteristics[phenotype] optional; applicable to any organism)"
     }
   ],
   "claims": [
@@ -123,6 +133,28 @@
         "pride"
       ],
       "evidence": "RAW method MS1 300-1750 and MS2 200-2000 m/z; protocol says 350-1500. Scan ranges are not annotated"
+    },
+    {
+      "id": "template-clinical",
+      "location": "comment[sdrf template] (second occurrence), all rows",
+      "value": "NT=clinical-metadata;VV=v1.0.0",
+      "source_ids": [
+        "terms",
+        "clinical-template"
+      ],
+      "evidence": "characteristics[phenotype] is licensed only by clinical-metadata in TERMS.tsv and ms-proteomics (the only declared template) does not license it; declaring clinical-metadata v1.0.0 is the fix BigBio merged in PR #13083"
+    },
+    {
+      "id": "disease-na",
+      "location": "characteristics[disease], all rows",
+      "value": "not applicable",
+      "source_ids": [
+        "pride",
+        "paper",
+        "terms",
+        "clinical-template"
+      ],
+      "evidence": "clinical-metadata requires characteristics[disease]; the samples are lab-grown Xanthomonas retroflexus biofilm colonies (PRIDE organism NEWT:305959, organism part biofilm; paper: biofilm-adapted wrinkly colony mutant), a bacterial culture with no host or disease state, so disease does not apply; TERMS.tsv allows not applicable for disease"
     }
   ],
   "limitations": [
@@ -131,9 +163,9 @@
     "Biological replicate numbers follow the letters A-E in summary.txt experiment names; no file describes them as independent cultures",
     "Deposited summary.txt and proteinGroups.txt also list D3inter_A..E (RAW files J-N), which are not in the PRIDE deposit and are not annotated",
     "Cleavage agent written as Trypsin (record wording); the deposited search used Trypsin/P; sdrf-tools reconcile still raises cleavage_agent_unsupported although the PRIDE protocol names trypsin (false positive)",
-    "Strain, genotype, disease and growth temperature columns omitted or not annotated: no strain name read; disease not applicable not asserted",
+    "Strain, genotype and growth temperature columns omitted or not annotated: no strain name read. characteristics[disease] = not applicable was added later only because clinical-metadata requires the column",
     "Runs are unfractionated (fraction identifier 1 by default) per the protocol, which describes no fractionation",
-    "characteristics[phenotype] is not in the ms-proteomics contract but build accepted it",
+    "characteristics[phenotype] is not in the ms-proteomics contract; it is licensed by the clinical-metadata template, now declared",
     "Validator reports clean with cache-only OLS; PRIDE and MS accessions were resolved live in OLS4",
     "Collision energy 25 NCE is from the RAW embedded method and scan headers; PRIDE protocol says 28% (conflict, raw preferred)",
     "Phenotype mapping D3 = wild type / D3w = wrinkly remains an inference: the 'w' could mean wildtype, D3inter is unexplained, and the paper full text is unreachable",
@@ -141,5 +173,6 @@
     "The only date in the RAW headers (2016-11-28, tune file 20161129) is not a per-run acquisition timestamp; acquisition date not annotated",
     "Acquisition order is confounded with phenotype (A-D wild type run before E-I wrinkly)",
     "RAW method scan ranges (MS1 300-1750, MS2 200-2000) differ from the protocol (350-1500); not annotated"
-  ]
+  ],
+  "artifact_sha256": "8b3afc8a554a10a5563cc9d3226d498161bcbe64850edd188dc4979217d74e83"
 }
