@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD061498.sdrf.tsv",
+  "artifact_sha256": "fc6035b4dcb00f37cb580360c11fd65e769d0f5cb3e34bb356c908206f8ce0c2",
+  "verdict": "PASS",
+  "summary": "Template-declaration update of the published BigBio SDRF (sha256 c0f44be0...ecfef66). The only change is one added comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 column on all 5024 rows, which licenses characteristics[compound] and characteristics[dose]. The change is correct, minimal and does not make any check worse. The comment[instrument] value Orbitrap Exploris 480 is confirmed by the headers of RAW files from all five arms; the stale local BLOCKED.md (Fusion Lumos) is wrong and does not block.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "Fresh reviewer agent. It did not see the producer transcript. Producer notes (defect-audit.md) were treated as claims and re-derived from the spec, the sdrf-pipelines 2.0.0 templates, PRIDE and RAW headers."
+  },
+  "evidence_manifest": "annotations/PXD061498.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "TERMS.tsv: compound (CHEBI:24431) and dose (NCIT:C25488) have usage 'clinical-metadata' only. In the sdrf-pipelines 2.0.0 bundled templates, only clinical-metadata/1.0.0 (and oncology-metadata, which extends it) define characteristics[compound]/[dose]. None of the declared base 2.0.0, sample-metadata 2.0.0, ms-proteomics 2.0.0, human 1.1.0 or cell-lines 1.1.0 define them. oncology-metadata is not declared, so the flag is not a false positive. clinical-metadata 1.0.0 extends sample-metadata@>=2.0.0,<3.0.0 (declared v2.0.0, compatible) and requires only characteristics[disease], which is present on all rows ('cervical adenocarcinoma'). clinical-metadata is the right choice over oncology-metadata: this is a HeLa-lysate drug-target study with no tumour staging, grading or outcome data. The new column is contiguous with the other template columns (column 27 of 50). sdrf-tools structure: OK."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "No controlled value changed. The added cell uses the template key-value syntax with a template name and version that exist in templates.yaml. sdrf-tools check: 17/19 verified both before and after. The 2 flags are the pre-existing 'Deamidation' label in comment[modification parameters] (UNIMOD:7 name is 'Deamidated'). MS:1003028 Orbitrap Exploris 480 resolves."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The only new claim (sdrf-template-clinical) is specification-derived and was re-checked against TERMS.tsv and the template YAMLs. Out-of-scope instrument check: ranged reads (1-3 MiB) of the PRIDE RAW files AFDIP_MTX_Bohdana_Rep1_F01.raw, AFDIP_FK506_F01_set2.raw, 20230420_Bohdana_Afdip_Rapamicin_8h_TMTset1_F01.raw, AFDIP_DTTIAA_Rep01_Frac01.raw and 20240909_nU5_Exp2_Conc_AFDIP_MTX_Bohdana_F01.raw all contain 'Orbitrap Exploris 480 Method Summary' / Exploris480 .meth paths and no Lumos/Fusion string. PRIDE project metadata (MS:1002732 Orbitrap Fusion Lumos) and the Methods disagree with the data, so the published comment[instrument] is correct."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "PRIDE v3 files/all for PXD061498 (all entries have projectAccessions PXD061498) lists 324 files with 311 .raw. The SDRF has 311 unique comment[data file] values: 0 missing, 0 extra. This is unchanged from the published file."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "A cell-by-cell diff against the published file (identical to fresh bigbio main, sha c0f44be0) gives 5025 lines in both files, the same row order, and 49 to 50 columns. Removing column 27 reproduces every published row exactly. The new column is 'NT=clinical-metadata;VV=v1.0.0' in all 5024 rows. Factors, replicates, labels and fractions are untouched (210 source names, 311 assays, 18 TMT labels, 24 fractions)."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "No value was added or changed beyond the template declaration. No required clinical-metadata column was missing, so none was added. The evidence manifest differs from the published one only by the new claim and the artifact_sha256 update. The provenance record keeps the 5 published entries unchanged and appends one revise entry whose recorded change (1 column, 5024 cells) matches the real diff."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only), declared templates: before exit 0 with 3 warnings, after exit 0. The 2 added warnings are the now-active clinical compound validator: DMSO and rapamycin are not found by label in the OLS cache. With -t clinical-metadata: exit 0 before and after, with the same compound warnings. sdrf-tools structure OK before and after. check 17/19 identical. score 94/100 before and after. audit-corpus: before, major clinical_columns_without_template + 2 minor (action inspect); after, 2 minor only (action keep). convert-openms -t2 fails identically before and after ('Cannot read precursor mass tolerance: not available'; pre-existing). provenance check --record --diff-from/--base-sdrf/--base-record (upstream files) [--require-reasons] gives OK, 6 entries, and entry 5 matches the diff. schema-check of the evidence manifest: valid."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[compound] / factor value[compound], values 'DMSO' and 'rapamycin'",
+      "message": "After the clinical-metadata declaration the compound validator warns that DMSO and rapamycin are not ChEBI/NCIT/EFO labels.",
+      "evidence": "These are ChEBI synonyms of dimethyl sulfoxide (CHEBI:28262) and sirolimus (CHEBI:9168). Only warnings are raised, and the values are pre-existing. Optional follow-up: relabel both in the characteristics and factor columns."
+    },
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "comment[modification parameters] (2nd), NT=Deamidation;AC=UNIMOD:7",
+      "message": "The UNIMOD:7 name is 'Deamidated', not 'Deamidation' (pre-existing; sdrf-tools check flags it).",
+      "evidence": "sdrf-tools check reports 2 label issues, identical before and after. Optional follow-up: NT=Deamidated."
+    },
+    {
+      "severity": "minor",
+      "category": "conversion",
+      "location": "comment[precursor mass tolerance], comment[fragment mass tolerance]",
+      "message": "convert-openms fails on 'not available' tolerances (pre-existing, unchanged by this update).",
+      "evidence": "The same failure occurs on the published file. The tolerances are documented as not stated in the evidence limitations."
+    },
+    {
+      "severity": "minor",
+      "category": "provenance",
+      "location": "annotations/PXD061498.BLOCKED.md",
+      "message": "The stale local BLOCKED.md says the instrument is Orbitrap Fusion Lumos and that no channel map exists. Both statements are superseded.",
+      "evidence": "RAW headers from all five arms say Orbitrap Exploris 480. The published SDRF carries the per-channel mapping from the deposited exports. Remove or update the note so it does not contradict the SDRF."
+    }
+  ]
+}
