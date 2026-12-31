@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD038367.sdrf.tsv",
+  "artifact_sha256": "24bd7aca6a75a6a5ba9eec93a8d03990e39b126c7d1e1d550ad4cec1138c0e9b",
+  "verdict": "PASS",
+  "summary": "Declaration-only update: one comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 column added on all 128 rows after the two existing template columns; no other cell changed. characteristics[compound] is licensed only by clinical-metadata in TERMS.tsv and neither declared template (ms-proteomics, dia-acquisition) licenses it; oncology-metadata is not declared, so the flag is real. clinical-metadata (not oncology-metadata) is correct: no oncology-only columns. The declaration licenses a column whose value is the Python placeholder 'None' on every row; this is pre-existing and recorded as a minor follow-up. Declaring the template on a non-clinical yeast QC standard follows merged BigBio precedent (PXD001479, mouse microbiota phenotype; PXD037681).",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent dispatched with CLINICAL_REVIEW.md brief; no producer transcript read; producer defect-audit.md treated as untrusted claims and re-verified"
+  },
+  "evidence_manifest": "annotations/PXD038367.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv: compound usage = clinical-metadata only; developmental stage/pooled sample etc. pre-existing. clinical-metadata 1.0.0 extends sample-metadata@>=1.0.0, required characteristics[disease] present (not applicable); sample-metadata required organism, organism part, biological replicate present. No excludes. sdrf-tools structure OK before and after (template declaration and column order consistent)."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled value changed (cell-by-cell diff vs upstream datasets/PXD038367 identical except the added column). Only new value NT=clinical-metadata;VV=v1.0.0 matches templates.yaml (clinical-metadata latest 1.0.0). sdrf-tools check CLEAN before and after."},
+    "source_evidence": {"status": "pass", "evidence": "Added claim template-clinical-metadata cites spec-terms and spec-clinical-template; their sha256 (ab19d9f1..., d61ec061...) match the local spec files. Source name PromegaYeastDigest_V7461_500ng supports disease = not applicable and the non-oncology choice."},
+    "file_mapping": {"status": "not_applicable", "evidence": "comment[data file] unchanged from published file (128 unique raw files); no file-level change in this update."},
+    "design_consistency": {"status": "pass", "evidence": "Row count 129 (128 runs) and all sample/assay/factor columns identical to published; added column constant across rows."},
+    "omission_safety": {"status": "pass", "evidence": "No value added or altered other than the template declaration; required columns were already present, so nothing was inferred. Provenance entry 3 (revise) records exactly the header and 128 cells added."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines venv, --use_ols_cache_only) declared templates: exit 0, 0 errors, 9 warnings, identical before/after. With -t ms-proteomics -t dia-acquisition -t clinical-metadata: exit 0 before (10 warnings incl. declared-vs-validated template mismatch) and after (9 warnings, mismatch gone). sdrf-tools structure OK, check CLEAN, score 79/100 before and after. provenance check --record --diff-from/--base-sdrf/--base-record upstream: OK (4 entries; changed values match diff for entry 3). evidence schema-check valid. Label-free DIA: convert-openms not applicable."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "value_quality",
+      "location": "characteristics[compound], rows 1-128",
+      "message": "The only clinical-only column carries the Python placeholder 'None' on every row, so the new template declaration licenses a column with no information (validator: 128 empty cells; score: Python artifact 'None').",
+      "evidence": "Pre-existing in published file; commercial Promega yeast digest QC standard with no compound treatment.",
+      "correction": "Follow-up PR: set characteristics[compound] to 'not applicable' on all rows (keeping the clinical-metadata declaration), or drop the column and the clinical-metadata declaration together."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "characteristics[developmental stage]; factor value[factor]",
+      "message": "Pre-existing: developmental stage is licensed only by organism templates (human, vertebrates, invertebrates, plants, cell-lines), none declared; factor value[factor] has no matching characteristics/comment column; ms-proteomics v1.1.0 and NT/AC key-order warnings.",
+      "evidence": "TERMS.tsv usage column; sdrf-tools score design issues; validator warnings unchanged before/after.",
+      "correction": "Address in a separate update; out of scope for this declaration-only change."
+    }
+  ]
+}
