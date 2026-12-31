@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD056564.sdrf.tsv",
+  "artifact_sha256": "30ff0ec8b5a22ecea452689c6b3bea0483f454faa3f6011c2bdd53fdc7208a20",
+  "verdict": "PASS",
+  "summary": "Update of the published BigBio SDRF that adds one comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 column. TERMS.tsv licenses characteristics[exposure duration] only via clinical-metadata, and characteristics[genotype] only via single-cell, invertebrates or clinical-metadata; none of these is declared (ms-proteomics, human, cell-lines, dia-acquisition) and oncology-metadata is not declared, so the flag is genuine. clinical-metadata is the correct fit. The cell-by-cell diff shows only the added column. Validators are unchanged or better.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent; did not read producer transcript; producer defect-audit.md treated as untrusted claims and independently re-verified"
+  },
+  "evidence_manifest": "annotations/PXD056564.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv usage: exposure duration = clinical-metadata only; genotype = single-cell, invertebrates, clinical-metadata. Declared templates ms-proteomics/human/cell-lines/dia-acquisition (each extends sample-metadata or ms-proteomics) do not define either column (grep of template YAMLs: only invertebrates 1.1.0 and clinical-metadata 1.0.0 define them). oncology-metadata (extends clinical-metadata) is not declared, so no false positive. single-cell is an experiment-layer template for SCP (this study is bulk HA-IP DIA), and invertebrates does not apply (Homo sapiens), so clinical-metadata is the right licensing template. Its extends sample-metadata@>=1.0.0 and its layer=sample are compatible with the declared stack. The only required column, characteristics[disease], is present (osteosarcoma) on all 59 rows. No oncology-specific columns (staging, grade) are present, so oncology-metadata is not warranted. The new column is placed immediately after the four existing comment[sdrf template] columns (column 28), as in pilot PR #13083. Row shape: 60 lines x 50 columns, consistent."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled values changed. The new value NT=clinical-metadata;VV=v1.0.0 matches templates.yaml (clinical-metadata latest 1.0.0). sdrf-tools check: CLEAN (0 label mismatches, 0 wrong ontology, 0 unverified), same before and after."},
+    "source_evidence": {"status": "pass", "evidence": "The change is a specification-driven declaration. The evidence manifest cites TERMS.tsv and the clinical-metadata 1.0.0 template, and both were re-read in the local spec checkout and support the claim. No biological values were added or changed."},
+    "file_mapping": {"status": "pass", "evidence": "The comment[data file] column is byte-identical to the published file (59 .raw files, unique, matching assay names). Unchanged by this update."},
+    "design_consistency": {"status": "pass", "evidence": "The factor values (exposure duration 48/72 hour x genotype, 8 HA-Ub variants = 16 source names) are unchanged and match their characteristics columns. The added column is constant, so the design is unaffected."},
+    "omission_safety": {"status": "pass", "evidence": "Python cell-by-cell diff against the published file (sha256 be891835..., identical to fresh bigbio upstream main): columns 1-27 and 29-50 of the artifact equal published columns 1-27 and 28-49 on all 60 lines. Column 28 is the new header plus 59 identical cells. No added required column, and nothing removed."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): published with declared templates gives 0 errors and 4 warnings; published with clinical-metadata added gives 0 errors and the same 4 warnings plus a template-not-declared warning; the artifact with declared templates (now including clinical-metadata) gives 0 errors and the same 4 warnings (template-not-declared warning gone); the artifact with -t clinical-metadata alone exits 0. sdrf-tools structure: 1 pre-existing problem (technical-replicate-not-contiguous), identical before and after. sdrf-tools check: CLEAN before and after. sdrf-tools score: 99/100 before and after. provenance check --diff-from published: OK, 2 entries, changed values match the diff. schema-check of the evidence manifest: valid, and its sha256 b5e158d8... matches provenance evidence_sha256. convert-openms is not applicable (label-free DIA)."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "comment[technical replicate]; source names U2OS-shUb-HA-Ub(K29R)_DOX48h, (K33R)_DOX48h, (K48R)_DOX72h",
+      "message": "Pre-existing and out of scope: technical replicate numbers have gaps ([1,3,4], [1,2,4], [1,2,4]). They mirror the raw file names, so they likely reflect runs that were not deposited. characteristics[biological replicate] is 1 on all rows while 4 replicates per condition are encoded as technical replicates. This is unchanged from the published file.",
+      "evidence": "sdrf-tools structure reports the same problem on the published and the updated file."
+    }
+  ]
+}
