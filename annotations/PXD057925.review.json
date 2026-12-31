@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD057925.sdrf.tsv",
+  "artifact_sha256": "ce8881eadbbe7d061ec74c725f7546b70f5073522ab229f60e5de01dc51507a0",
+  "verdict": "PASS",
+  "summary": "Declaration-only fix verified: one added comment[sdrf template]=NT=clinical-metadata;VV=v1.0.0 column (col 25) on all 480 rows; dropping it reproduces the published BigBio file (identical to upstream main and the PRIDE-hosted community SDRF) cell for cell. characteristics[dose]/factor value[dose] are licensed only by clinical-metadata; no oncology-only column is present. Pre-existing 100 uM dose groups are not supported by the PRIDE protocol text (minor, out of scope).",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-1221-r1) without producer transcript; producer defect-audit.md treated as untrusted claims and re-derived"
+  },
+  "evidence_manifest": "annotations/PXD057925.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "Every header resolved against sdrf-pipelines 2.0.0 bundled templates ms-proteomics 2.0.0, human 1.1.0, cell-lines 1.1.0, sample-metadata 2.0.0, base: only characteristics[dose] and factor value[dose] are unlicensed; both are defined only in clinical-metadata 1.0.0 (TERMS.tsv usage 'clinical-metadata'). oncology-metadata not declared and no oncology-only columns used, so the flag is a true positive. clinical-metadata required column characteristics[disease] present (hepatoblastoma). New template column sits after the existing template columns; sdrf-tools structure OK."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled values changed; added value is a valid NT/VV template key. parse_sdrf ontology warnings (study sample, UNC0638, UNC0737, DMSO not in NCIT/EFO cache; pride:0000627 parent unverifiable offline) are identical before and after."},
+    "source_evidence": {"status": "pass", "evidence": "Template declaration claim traced to TERMS.tsv and the clinical-metadata 1.0.0 YAML. Sample columns checked against PRIDE PXD057925 (title 'Intact HepG2 CHKA target engagement with CETSA'; UNC0638/UNC0737/DMSO) and PMC11811597 (Bauer et al. 2025, cites PXD057925 as PISA intact HepG2, n=3): HepG2/liver/hepatoblastoma/TMTpro16 match this study. Dose-level discrepancy reported as a minor pre-existing finding."},
+    "file_mapping": {"status": "pass", "evidence": "30 unique comment[data file] values equal the 30 .raw files in the PRIDE file listing (projectAccessions = PXD057925); 16 TMT channels x 30 fractions = 480 rows. Unchanged from published."},
+    "design_consistency": {"status": "pass", "evidence": "Unchanged design: 16 source names, groups UNC0638 30 uM x3, UNC0737 30 uM x3, UNC0638 100 uM x3, UNC0737 100 uM x3, DMSO 0 uM x4; factor values match characteristics. convert-openms -t2 outputs (openms.tsv, experimental_design.tsv) byte-identical before/after."},
+    "omission_safety": {"status": "pass", "evidence": "Cell-by-cell diff: artifact with column 25 removed == published file (481x47). No values added or removed; no new required column needed. The fix asserts nothing beyond the column's spec licensing."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only): published and artifact, declared templates, -t clinical-metadata, and -t ms-proteomics -t human -t cell-lines -t clinical-metadata all exit 0 with 0 errors (published shows extra template-mismatch warning when clinical forced; artifact does not). sdrf-tools structure OK both; check same 2 flagged mods (Met-loss, Met-loss+Acetyl) both; score 94/100 both. convert-openms -t2 exit 0, identical outputs. provenance check --diff-from published: 2 entries OK, changed values match diff. evidence schema-check valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "characteristics[dose] / factor value[dose] = '100 uM', rows for TMT130C, TMT131N, TMT131C, TMT132N, TMT132C, TMT133N (180 rows); DMSO TMT133C/TMT134N",
+      "message": "Pre-existing (unchanged by this fix): the 100 uM UNC0638/UNC0737 groups and the two extra DMSO channels are not supported by the PRIDE sample protocol, which describes 3 replicates treated with 30 uM UNC0638, UNC0737 or DMSO pooled into 'nine individual samples', whereas the TMT16 set has 16 channels. The paper main text (PMC11811597) gives no concentration; its SI (s003.pdf) could not be retrieved. The PRIDE-hosted PXD057925_community_annotated.sdrf.tsv carries the same assignment, so it is not independent evidence.",
+      "evidence": "PRIDE project sampleProcessingProtocol; PMC11811597 full text (Figure 2A legend n=3, data deposition PXD057925 = PISA intact HepG2). Correction criterion for a future separate fix: confirm channel-to-dose mapping from the paper SI or authors; if unconfirmed, set the six non-30 uM treated channels to 'not available' dose rather than '100 uM'. Does not affect the declaration-only fix."
+    },
+    {
+      "severity": "minor",
+      "category": "spec_compliance",
+      "location": "file",
+      "message": "Pre-existing warnings unchanged: recommended comment[technical replicate] missing; generic source names.",
+      "evidence": "parse_sdrf warnings identical before/after."
+    }
+  ]
+}
