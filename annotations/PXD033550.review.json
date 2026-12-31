@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD033550.sdrf.tsv",
+  "artifact_sha256": "7ac9f337d24a1621bdebe418dbe2be2b64b34255b376cb8e967cb52ee3e2c16c",
+  "verdict": "PASS",
+  "summary": "Independent review of the clinical-metadata template declaration. The only change from the published BigBio SDRF (sha256 54159b71...) is one added comment[sdrf template] = NT=clinical-metadata;VV=v1.0.0 column on all 826 rows. characteristics[dose] and characteristics[exposure duration] are licensed only by clinical-metadata, so the declaration is justified. No blocker or important findings.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh reviewer subagent (nordic5-20261230-1221-r1), no producer transcript; producer defect-audit.md treated as untrusted claims and re-derived"
+  },
+  "evidence_manifest": "annotations/PXD033550.evidence.json",
+  "checks": {
+    "spec_compliance": {"status": "pass", "evidence": "TERMS.tsv (spec 03df7bc7): dose and exposure duration usage = clinical-metadata only; grep of all template YAMLs finds these columns only in clinical-metadata/1.0.0. Declared templates ms-proteomics v1.1.0 and human v1.1.0 both extend sample-metadata->base, and neither defines these columns. oncology-metadata is not declared (it extends clinical-metadata), so the flag is a true positive. clinical-metadata 1.0.0 is latest in templates.yaml, and its only required column (characteristics[disease]) is present (normal). It is not mutually exclusive with human or ms-proteomics. The new column sits right after the existing two comment[sdrf template] columns; 39 columns x 826 rows, rectangular."},
+    "ontology_integrity": {"status": "pass", "evidence": "No controlled values changed. sdrf-tools check gives CLEAN before and after (20 terms verified, 0 hallucinated). The template column value matches the declared name/version syntax NT=<name>;VV=v<semver>."},
+    "source_evidence": {"status": "pass", "evidence": "The new claim template-clinical-metadata cites spec TERMS.tsv and clinical-metadata.yaml at 03df7bc7, which matches the local spec checkout HEAD. I re-checked both against the spec. Biological values are unchanged from the published, previously reviewed file. The study is PPARalpha antagonist/vehicle treatment of primary human hepatocyte spheroids (normal liver, one donor) with no tumour samples or oncology columns, so clinical-metadata rather than oncology-metadata is the right template."},
+    "file_mapping": {"status": "pass", "evidence": "comment[data file] cells are identical to the published file (61 unique raw files, 826 rows). The cell-by-cell diff shows no data-file change."},
+    "design_consistency": {"status": "pass", "evidence": "Treatment/dose/exposure combinations are consistent and unchanged: DMSO 0.1% (v/v), GW6471 50 uM, MK886 100 uM, NXT629 not available, at 2 hour or 72 hour. convert-openms -t2 output (openms.tsv, experimental_design.tsv) is byte-identical to the published file's."},
+    "omission_safety": {"status": "pass", "evidence": "Cell-by-cell diff against the published SDRF (identical to fresh upstream main, same sha256): 0 changed cells across 38 shared columns; the only difference is the inserted template column. No required column was added, so nothing unsourced was introduced. Evidence diff adds only two spec sources and one claim, plus the updated artifact_sha256."},
+    "deterministic_validation": {"status": "pass", "evidence": "parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0, --use_ols_cache_only), exit 0 and 0 errors in all four runs. Declared templates: published 7 warnings, new 8 warnings. Explicit -t ms-proteomics -t human -t clinical-metadata: published gives the same dose warning plus an undeclared-template warning; new gives 8 warnings with the undeclared warning gone. sdrf-tools structure output is identical before and after. check is CLEAN before and after. score is 97/100 before and after with identical output. convert-openms -t2 gives SUCCESS for both with identical outputs. provenance check with --record, --diff-from, --base-sdrf and --base-record (upstream files) reports 4 entries OK, and entry 3's changed values match the diff. schema-check of evidence.json is valid."}
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "validation-warning",
+      "location": "characteristics[dose], 225 DMSO rows",
+      "message": "Declaring clinical-metadata turns on its warning-level number_with_unit check, which flags the vehicle dose '0.1% (v/v)' because % is not an allowed unit. This is not a regression. The value is unchanged, and the published file already gives this same warning when validated with -t clinical-metadata. The change only surfaces it under the declared templates. Recasting it into an allowed unit would need a DMSO molarity or density conversion that the source does not state.",
+      "evidence": "new_decl validate output: 'WARNING: Value '0.1% (v/v)' does not match required pattern'; the same line appears in pub_expl. Error count is 0 in both. Correction (optional, out of scope): leave as is, or raise the % (v/v) unit with the spec maintainers."
+    },
+    {
+      "severity": "minor",
+      "category": "versioning",
+      "location": "comment[sdrf version], comment[sdrf template] (ms-proteomics)",
+      "message": "The file still declares spec v1.1.0 and ms-proteomics v1.1.0, and the validator suggests v2.0.0. This predates the change and is out of scope.",
+      "evidence": "validate-sdrf warnings appear identically before and after."
+    }
+  ]
+}

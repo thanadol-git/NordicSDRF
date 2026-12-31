@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "artifact": "PXD033550.sdrf.tsv",
+  "dataset": "PXD033550",
+  "sources": [
+    {
+      "id": "raw-files-prideqc",
+      "kind": "raw-file",
+      "location": "the deposited raw files of PXD033550 named in comment[data file], read with prideQC (https://github.com/PRIDE-Archive/prideQC, commit f615fce)"
+    },
+    {
+      "id": "spec-terms",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata/blob/03df7bc7/sdrf-proteomics/TERMS.tsv (rows characteristics[dose] and characteristics[exposure duration], usage column)"
+    },
+    {
+      "id": "spec-clinical-template",
+      "kind": "specification",
+      "location": "https://github.com/bigbio/proteomics-sample-metadata/blob/03df7bc7/sdrf-proteomics/sdrf-templates/clinical-metadata/1.0.0/clinical-metadata.yaml"
+    }
+  ],
+  "claims": [
+    {
+      "id": "dissociation-hcd",
+      "location": "comment[dissociation method], 2 rows (2 raw files)",
+      "value": "NT=beam-type collision-induced dissociation;AC=MS:1000422",
+      "source_ids": [
+        "raw-files-prideqc"
+      ],
+      "evidence": "Observed in each raw file (field dissociation_ms2): at least 95% of the MS2 scans record beam-type CID (HCD), MS:1000422; for example 2020701_HF2_01_Chris_Spheroids_200622_Vehicle.raw: 38027 of 38027 MS2 scans."
+    },
+    {
+      "id": "collision-energy-28",
+      "location": "comment[collision energy], 2 rows (2 raw files)",
+      "value": "28 NCE",
+      "source_ids": [
+        "raw-files-prideqc"
+      ],
+      "evidence": "Every MS2 scan of these files records the energy setting 28 (field collision_energy_ms2; for example 2020701_HF2_01_Chris_Spheroids_200622_Vehicle.raw). On these instruments (Q Exactive HF) the recorded setting is the normalised collision energy; the mzML conversion labels it eV."
+    },
+    {
+      "id": "collision-energy-33",
+      "location": "comment[collision energy], 824 rows (59 raw files)",
+      "value": "33 NCE",
+      "source_ids": [
+        "raw-files-prideqc"
+      ],
+      "evidence": "Every MS2 scan of these files records the energy setting 33 (field collision_energy_ms2; for example 20210827_HF2_01_CP_1_TMT6_F1.raw). On these instruments (Q Exactive HF) the recorded setting is the normalised collision energy; the mzML conversion labels it eV."
+    },
+    {
+      "id": "ms2-analyzer-orbitrap",
+      "location": "comment[ms2 mass analyzer], 826 rows (61 raw files)",
+      "value": "NT=orbitrap;AC=MS:1000484",
+      "source_ids": [
+        "raw-files-prideqc"
+      ],
+      "evidence": "The raw file headers name Q Exactive HF, which has a single analyzer for MS2 (orbitrap)."
+    },
+    {
+      "id": "template-clinical-metadata",
+      "location": "comment[sdrf template] (third occurrence), 826 rows",
+      "value": "NT=clinical-metadata;VV=v1.0.0",
+      "source_ids": [
+        "spec-terms",
+        "spec-clinical-template"
+      ],
+      "evidence": "TERMS.tsv lists clinical-metadata as the only template licensing characteristics[dose] and characteristics[exposure duration], both present in this file (dose 0.1% (v/v) / 50 uM / 100 uM / not available; exposure duration 2 hour / 72 hour). clinical-metadata 1.0.0 (latest in templates.yaml) defines both columns; its only required column, characteristics[disease], is already present (normal). No oncology-specific column is used, so oncology-metadata does not apply."
+    }
+  ],
+  "artifact_sha256": "7ac9f337d24a1621bdebe418dbe2be2b64b34255b376cb8e967cb52ee3e2c16c"
+}
