@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "artifact": "annotations/PXD041268.sdrf.tsv",
+  "artifact_sha256": "2fbcd8016843cc775e27d788a30f72586abf111716af52d9f3ea0ee2f8499b7b",
+  "verdict": "PASS",
+  "summary": "Independent review found no blocking or important issues. The reviewer re-downloaded all 29 PD exports from PRIDE and SD1/SD3 from Springer, and the hashes match the producer's. An independent correlation of SD1 against log(channel/134N) puts all 434 SD1 samples on distinct channels, the same as the SDRF in 434 of 434 cases. The Tumor/Healthy labels in the PD exports agree in every case, and SD1 column order equals the set-by-channel order. The map comes from deposited data and is not invented. Stage counts, instruments, the file list and protocol values check out. Only minor findings remain.",
+  "reviewer_context": {
+    "independent": true,
+    "context": "fresh subagent reviewer without the producer transcript; producer defect-audit.md treated as claims only; PD exports, SD1, SD3 and 11 RAW headers re-fetched into a private scratchpad and the channel map re-derived with the reviewer's own script"
+  },
+  "evidence_manifest": "annotations/PXD041268.evidence.json",
+  "checks": {
+    "spec_compliance": {
+      "status": "pass",
+      "evidence": "Templates ms-proteomics 1.1.0 (latest in the spec bundle), human 1.1.0, clinical-metadata 1.0.0 and oncology-metadata 1.0.0 fit the file: tumor stage and clinical data need oncology-metadata. parse_sdrf validate-sdrf (sdrf-pipelines 2.0.0) passes both on the declared templates and with -t ms-proteomics -t human -t clinical-metadata -t oncology-metadata: exit 0, and the only warning is that ms-proteomics v1.1.0 is older than v2.0.0. sdrf-tools structure: OK. In biological replicate, 'pooled' is used only for the reference, as the sample-metadata pattern ^\\d+$|^pooled$ allows."
+    },
+    "ontology_integrity": {
+      "status": "pass",
+      "evidence": "sdrf-tools check: 19/19 terms verified, CLEAN. Checked in OLS4 by the reviewer: MONDO:0005611 (primary label 'bladder transitional cell carcinoma', exact synonym 'bladder urothelial carcinoma'; DOID:4006 and NCIT:C39851 carry that exact label), UBERON:0001255 urinary bladder, NCIT pTa C96025, pTis C48738, pT1 C48759, pT2 C48764 and pN1 C48746 TNM Findings, PRIDE:0000564 hpHRP, MS:1002732 Orbitrap Fusion Lumos, MS:1003029 Orbitrap Eclipse and MS:1001309 Lys-C. NCIT:C14161 'Low Grade' is obsolete and C14158 'High Grade' is current, so keeping grade in clinical data is defensible."
+    },
+    "source_evidence": {
+      "status": "pass",
+      "evidence": "The paper Methods give: a pooled sample of 50 biological samples labelled TMTpro-134N in each set; Trypsin+Lys-C (Promega V5073); DTT and IAA; XBridge C18 at pH 10 with 96 fractions combined into 12; Fusion Lumos, MS1 375-1600 m/z, HCD at 35% NCE and MS2 at R=50,000 (Orbitrap); 10 ppm and 0.02 Da; Carbamidomethyl C fixed; TMTpro on K and N-termini, Oxidation M and Deamidation N/Q dynamic. The Results text gives 435 samples labelled (242 T, 193 H), one healthy sample excluded, 29 TMT sets, and stage counts 38/55/14/34/26/50/22/3. Per-sample disease, stage and clinical data were compared with SD3 Stage codes for all 434 SD3 samples: 0 mismatches. RAW headers were fetched by the reviewer for 11 files across H01, H19, L25, L26, L27, L28 and L29. Lumos is found for H/L20-25/L29 and Eclipse for L26-L28, matching the SDRF."
+    },
+    "file_mapping": {
+      "status": "pass",
+      "evidence": "The 348 comment[data file] values equal the 348 .raw files in PRIDE files/all (projectAccessions = PXD041268). This includes 20211218_L1_08_nUT2_PB_58_H13_F8.raw, which is missing from the published file. Every file URI is https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/06/PXD041268/<file>, and that path served downloads. Fraction identifier and TMT set agree with the _<set>_F<n> file name on all rows. Each of the 29 sets has fractions 1-12. Every file has 16 distinct labels and no duplicate (file, label) pair."
+    },
+    "design_consistency": {
+      "status": "pass",
+      "evidence": "The file has 5568 rows (348 files x 16 channels). Each (set, label) maps to exactly one source name across all 12 fractions, and no sample appears in more than one set. The reviewer's own Pearson correlation of log(SD1) against log(PD channel/134N) over shared proteins gave: 434/434 SD1 samples on distinct channels, median r 0.935, minimum r 0.617 (BAC-63_T, next best 0.103), minimum margin 0.122. The _T/_H suffix agrees with the PD Tumor/Healthy label in all 434 cases, and PD counts are 242 Tumor and 193 Healthy. SD1 column order equals set order x channel order. The only channel left over is H17 130N (Healthy), with median abundance 0, which is consistent with the excluded sample. 134N is the leftover channel in every set: 'Control, n/a' in 28 sets and 'Sample, n/a' in H07, whose 134N correlates with other sets' pools as strongly as they do with each other. There are 192 T/H pairs and 50 unpaired tumours, which matches the paper. One pair (TET-47) is split across sets H16 and L23, and that comes from the data. The pool has one source name per set, following the PXD001686 precedent. A single shared name fails sdrf-tools structure with duplicate-row-coordinate (reviewer re-tested). The factor is disease. convert-openms gives 29 fraction groups x 12 fractions with 16 labels."
+    },
+    "omission_safety": {
+      "status": "pass",
+      "evidence": "Age, sex, individual, ancestry and developmental stage are 'not available'. That is correct: PAULA IDs are unique per tumour (242 IDs for 196 patients), so using them as individual would wrongly split patients with metachronous tumours. Stage >pT2 is 'not available' rather than a guessed pT3 or pT4. The pool's disease is 'not available' because its composition is not reported. The excluded H17 sample has its own source name, and its free-text note is supported by the paper. No values were inferred from cohort summaries. The PAULA cluster, survival and labelling amount are left out and listed as limitations. Every channel assignment is backed by deposited data."
+    },
+    "deterministic_validation": {
+      "status": "pass",
+      "evidence": "Commands run by the reviewer: parse_sdrf 2.0.0 validate-sdrf on the declared templates (exit 0, warnings only) and with the 4 explicit -t templates (warnings only); sdrf-tools structure (OK), check (CLEAN, 19/19) and score (100/100 on all axes); parse_sdrf convert-openms -t2 (SUCCESS, tmt16plex); audit-corpus --deep on a root holding the new file (only possible_aliquot_split_sources, minor, the intended per-set pool names); provenance check --diff-from published (c4559011...) --require-reasons, with and without --base-sdrf (OK; revise sha256_after = artifact hash, and evidence_sha256 = current evidence.json); schema-check evidence.json (valid)."
+    }
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "category": "ontology",
+      "location": "characteristics[disease] / factor value[disease], 2904 tumour rows",
+      "message": "'bladder urothelial carcinoma' is an exact synonym of MONDO:0005611, not its primary label ('bladder transitional cell carcinoma'). It is the exact label of DOID:4006 and NCIT:C39851.",
+      "evidence": "OLS4 MONDO:0005611 label and synonyms; validators accept the value.",
+      "correction": "Optional: use the MONDO primary label, or add NT=...;AC=MONDO:0005611 so the term is unambiguous."
+    },
+    {
+      "severity": "minor",
+      "category": "source_evidence",
+      "location": "comment[collision energy], comment[ms1 scan range], comment[ms2 mass analyzer] for the 36 Eclipse files (L26-L28)",
+      "message": "The paper describes only the Lumos method. The Eclipse runs carry the same acquisition parameters by assumption.",
+      "evidence": "The Methods name only the Orbitrap Fusion Lumos. The method summary was not readable in the first 1 MiB of the Eclipse RAW files.",
+      "correction": "Optional: confirm from the full RAW method (or keep and note the assumption in the PR body)."
+    },
+    {
+      "severity": "minor",
+      "category": "design",
+      "location": "characteristics[tumor grading] (absent)",
+      "message": "Grade is recorded only in free-text clinical data. The paper's group comparisons by histopathological stage are not encoded as a factor value.",
+      "evidence": "The NCIT 'High Grade' term (C14158) is current and 'Low Grade' (C14161) is obsolete, so a grading column would be asymmetric. The producer documents this choice.",
+      "correction": "Optional: no change needed. Alternatively, add factor value[tumor stage] if stage-group comparisons are to be machine-readable."
+    }
+  ]
+}
